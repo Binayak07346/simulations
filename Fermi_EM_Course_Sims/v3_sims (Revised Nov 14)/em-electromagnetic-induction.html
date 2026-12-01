@@ -1648,6 +1648,24 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 .kit-hero.kit-one .kit-band:has(.kit-shown){flex:1 1 0;height:auto !important;}
 .kit-stage{position:relative;flex:1 1 auto;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
 .kit-stage > canvas{display:block;flex:0 0 auto;}
+/* Record inset (2026-12-01): the Φ/ℰ (or energy) strip sits in a glass inset at the top right of the bench, which now has the whole
+   stage. A click (or Enter) enlarges it over the lower third; Esc or a second click shrinks it. The View menu drives the same states:
+   Both panels = inset shown, Induction bench = inset hidden, Record against time = enlarged. Under 1000px it is a band under the bench again. */
+.kit-inset{position:absolute;top:12px;right:12px;width:34%;height:30%;min-width:280px;min-height:150px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);z-index:3;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;cursor:zoom-in;
+  background:color-mix(in srgb,var(--surface) 74%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
+  border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:12px;box-shadow:0 4px 18px rgba(15,23,42,.10),inset 0 0 0 1px rgba(255,255,255,.35);
+  transition:top .22s ease,bottom .22s ease,left .22s ease,right .22s ease,width .22s ease,height .22s ease;}
+.kit-inset:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+/* 2026-12-01 (owner): no header row on the inset — no chip, no title; the canvas has the whole box and a small ⤢ sits in the corner as the expand affordance. */
+.kit-inset-x{position:absolute;top:4px;right:6px;font-size:12px;color:var(--muted);line-height:1;opacity:.85;pointer-events:none;z-index:1;}
+.kit-inset > .kit-stage{flex:1 1 auto;min-height:0;}
+#panel-main[data-inset="expanded"] .kit-inset{top:auto;bottom:12px;left:12px;right:12px;width:auto;height:33%;min-height:190px;cursor:zoom-out;}
+#panel-main[data-inset="hidden"] .kit-inset{display:none;}
+.kit-hero.kit-one > #panel-main{display:flex;}
+@media(max-width:1000px){
+  .kit-inset,#panel-main[data-inset="expanded"] .kit-inset{position:relative;width:auto;height:auto;min-width:0;max-width:none;flex:0 0 190px;margin:0 10px 10px;border-radius:10px;cursor:default;-webkit-backdrop-filter:none;backdrop-filter:none;}
+  .kit-inset-x{display:none;}   /* the strip is not enlargeable on a phone, and relative keeps the glyph from escaping to the bench's corner */
+}
 
 /* Hero bar: the readouts and buttons the cards need while a card is open. */
 .kit-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:8px 14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;}
@@ -1670,6 +1688,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 .kit-note-body{padding:6px 16px 12px;font-size:13.5px;line-height:1.5;color:var(--muted);overflow:auto;}
 .kit-actions-row{display:flex;flex-wrap:wrap;gap:8px;}
 .kit-actions-row .kit-btn{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;}
+/* Move card (2026-12-01): Speed and Period sit inside it as plain sub-rows, and the Replay button is its third way of moving things */
+#box-drive .ctrl-box--slider{background:none;border:0;border-radius:0;padding:0;margin:10px 0 0;min-height:0;}
+#box-drive .kit-drive-replay #btn-replay{margin-top:10px;}
 /* A slider's live value never squeezes its label (a long value once rendered the
    label one letter per line): the label keeps >= 45% and the value truncates. */
 #aside-controls .ctrl-box-head .ctrl-box-label{min-width:45%;}
@@ -1677,6 +1698,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 /* Same rule for readout rows: a long value wraps under itself, the label keeps its width. */
 #panel-readouts .stat-row .stat-label{flex:0 0 auto;max-width:48%;min-width:32%;}
 #panel-readouts .stat-row .stat-value{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:right;}
+#panel-readouts #ro-heat{white-space:nowrap;overflow-wrap:normal;}   /* "x / y mJ" stays on one line; its label wraps instead (2026-12-01) */
 .kit-note{font-size:13px;color:var(--muted);margin:10px 2px 0;line-height:1.45;}
 .ctrl-box.kit-changing{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 14px 2px var(--accent-soft);transition:box-shadow 200ms,border-color 200ms;}
 .kit-try{border-color:var(--warn) !important;box-shadow:0 0 0 2px var(--warn),0 0 18px 4px rgba(251,191,36,.45);animation:kit-try 1.2s ease-in-out infinite alternate;}
@@ -1768,8 +1790,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Magnet and ring (3D): a bar magnet 2.5 cm long and 1.2 cm across, north end red and facing right, on a thin glass rail 24 cm long along the axis of an upright copper ring of radius 4 cm (wire 2 mm thick) standing on a small carriage. Twelve field lines of the magnet lie in the vertical plane through the axis, six above it and six below, drawn on the flux surfaces 1.25, 3.75 … 13.75 μWb so that each stands for 1.25 μWb; a line is green when it passes through the ring and closes outside it, grey otherwise, and markers move along it in the direction of B at 2 cm/s. Blue spheres in the wire are conduction electrons (they move against I); a dark cone on the ring shows the direction of I. Eight arrows on the ring show the force on a unit charge, blue from the induced electric field and orange from v × B, a quarter of the ring's radius long at 80 μV. A purple arrow at the ring's centre shows the field of the induced current, as long as the ring's radius at 60 mA. Sliding bar (2D, from above): rails 1.2 m long marked every 10 cm, closed at the left through a resistor R that glows with the power in it (full at 0.45 mW); a 20 cm, 20 g bar with a round handle; the 0.5 T field out of the screen as dots on a 5 cm grid, each 1.25 mWb, green inside the circuit; arrows on the bar show its velocity v and the magnetic force F on the induced current; electrons circulate round the circuit. The strip below: Φ (0 to 16 μWb) and ℰ (−80 to 80 μV) over the last 10 s, or the bar's kinetic energy and the heat in the resistor since release (0 to 0.25 mJ over 12 s).</dd>
-  <dt>Controls</dt><dd>Mode switches between the magnet and ring and the sliding bar. Drag the magnet, or the ring on its carriage, along the rail: it moves exactly as far as the pointer, at your speed, up to 10 cm either side of the other object, which stays put. Replay repeats your last stroke with the magnet held still and the ring moving (with no stroke yet, a steady 5 cm/s push from 5 cm left of the ring to 5 cm beyond). Drag the bar along the rails and let go: the pointer's speed at release, up to 0.15 m/s, becomes its starting speed; a buffer at each end stops it. Resistance R, 0.5 to 2 Ω, closes the rails. A sideways scroll (or shift-scroll) turns the 3D view about the vertical; there is no zoom. Grabbing an object starts the clock. The toggles show or hide the field lines (and the field dots) and the force arrows on the ring.</dd>
+  <dt>On screen</dt><dd>Magnet and ring (3D): a bar magnet 2.5 cm long and 1.2 cm across, north end red and facing right, on a thin glass rail 24 cm long along the axis of an upright copper ring of radius 4 cm (wire 2 mm thick) standing on a small carriage. Twelve field lines of the magnet lie in the vertical plane through the axis, six above it and six below, drawn on the flux surfaces 1.25, 3.75 … 13.75 μWb so that each stands for 1.25 μWb; a line is green when it passes through the ring and closes outside it, grey otherwise, and markers move along it in the direction of B at 2 cm/s. Blue spheres in the wire are conduction electrons (they move against I); a dark cone on the ring shows the direction of I. Eight arrows on the ring show the force on a unit charge, blue from the induced electric field and orange from v × B, a quarter of the ring's radius long at 80 μV. A purple arrow at the ring's centre shows the field of the induced current, as long as the ring's radius at 60 mA. Sliding bar (2D, from above): rails 1.2 m long marked every 10 cm, closed at the left through a resistor R that glows with the power in it (full at 0.45 mW); a 20 cm, 20 g bar with a round handle; the 0.5 T field out of the screen as dots on a 5 cm grid, each 1.25 mWb, green inside the circuit; arrows on the bar show its velocity v and the magnetic force F on the induced current; electrons circulate round the circuit. The record inset at the top right (click it to enlarge it): Φ (0 to 16 μWb) and ℰ (−80 to 80 μV) over the last 10 s, or the bar's kinetic energy and the heat in the resistor since release (0 to 0.25 mJ over 12 s).</dd>
+  <dt>Controls</dt><dd>Mode switches between the magnet and ring and the sliding bar. Drag the magnet, or the ring on its carriage, along the rail: it moves exactly as far as the pointer, at your speed, up to 10 cm either side of the other object, which stays put. Move ring instead, the third choice in the Move card, repeats your last stroke with the magnet held still and the ring moving (with no stroke yet, a steady 5 cm/s push from 5 cm left of the ring to 5 cm beyond). Drag the bar along the rails and let go: the pointer's speed at release, up to 0.15 m/s, becomes its starting speed; a buffer at each end stops it. Resistance R, 0.5 to 2 Ω, closes the rails. A sideways scroll (or shift-scroll) turns the 3D view about the vertical; there is no zoom. Grabbing an object starts the clock. Move switches the object you last held from your hand to a steady back-and-forth about where it sits: Speed sets its peak speed (1 to 10 cm/s) and Period one full swing (1 to 6 s); it runs while the clock does, and grabbing the object hands control back. The toggles show or hide the field lines (and the field dots) and the force arrows on the ring. The record of Φ and ℰ (or of kinetic energy and heat) sits in an inset at the top right of the bench: click it to enlarge it over the lower third, and click again, or press Esc, to shrink it; View shows, hides or enlarges it as well.</dd>
   <dt>Measured</dt><dd>Φ through the ring is the exact flux of a uniformly magnetised cylinder of moment 1 A m² (the mutual-inductance integral over its length); Φ through the rails' circuit is B times its area. The two emf readouts are computed separately from the motion of each object between frames: the part from the changing field (the magnet moving past the fixed ring) and the part from the moving wire (the ring moving through the field). I = ℰ/R, with R = 1.36 mΩ for the ring; self-inductance is neglected. Positive ℰ and I circulate anticlockwise seen from the right (ring) or from above (rails).</dd>
 </dl></div>
     </div>
@@ -1826,7 +1848,12 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip" style="border-color:#2563eb"></i><b>Blue arrows</b>: the force on a unit charge from the induced electric field.</li>
 <li><i class="ps-chip" style="border-color:#ea580c"></i><b>Orange arrows</b>: the force on a unit charge from v × B.</li>
 <li><i class="ps-chip" style="border-color:#7e22ce"></i><b>Purple arrow</b>: the field of the induced current at the centre of the ring.</li>
-<li><i class="ps-chip" style="border-color:#be185d"></i><b>Pink trace</b>: the emf ℰ in the strip below; the green trace there is Φ.</li>
+<li><i class="ps-chip" style="border-color:#be185d"></i><b>Pink trace</b>: the emf ℰ in the record inset at the top right of the bench; the green trace there is Φ. Click the inset to enlarge it.</li>
+</ul>
+<h4 class="ps-sub">Not to scale</h4>
+<ul class="ps-keys">
+<li>Not to scale: electrons go round in 4 s at 60 mA. Real conduction electrons drift about a micrometre per second.</li>
+<li>Induced field drawn large: under 10⁻³ of the magnet's at the ring. On the rails it is under 10⁻⁶ of the 0.5 T field.</li>
 </ul>
 <div class="ps-try">
 <div class="ps-try-txt"><span class="ps-try-tag">See it</span>The magnet 5 cm to the left of the ring, with the field lines on. <span class="ps-watch">Watch for: markers moving along the lines, out of the red north end.</span></div>
@@ -1843,13 +1870,16 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tbody>
 <tr><td><b>Mode</b></td><td>Switches between the magnet and ring and the sliding bar.</td><td>2 choices<br><small>opens on Magnet and ring</small></td><td><button type="button" class="ps-loc" data-locate="#box-mode" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>Drag the magnet or the ring</b></td><td>Slides it along the rail at your speed; the other stays put.</td><td>±10 cm apart<br><small>opens 5 cm apart</small></td><td><button type="button" class="ps-loc" data-locate="#scene" data-locate-prep="#box-mode [data-value=ring]" title="Show me this control">⌖</button></td></tr>
-<tr><td><b>Replay</b></td><td>Repeats your last stroke with the magnet held still and the ring moving.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#btn-replay" data-locate-prep="#box-mode [data-value=ring]" title="Show me this control">⌖</button></td></tr>
+<tr><td><b>Move</b></td><td>By hand, or a steady back-and-forth of the magnet, the ring or the bar about where it sits, while the clock runs; grabbing the object hands control back.</td><td>2 choices<br><small>opens on By hand</small></td><td><button type="button" class="ps-loc" data-locate="#box-drive" title="Show me this control">⌖</button></td></tr>
+<tr><td><b>Speed</b></td><td>The peak speed of the back-and-forth.</td><td>1–10 cm/s<br><small>opens at 8 cm/s</small></td><td><button type="button" class="ps-loc" data-locate="#box-vmax" data-locate-prep="#box-drive [data-value=osc]" title="Show me this control">⌖</button></td></tr>
+<tr><td><b>Period</b></td><td>One full back-and-forth; the flux and the emf then repeat with it.</td><td>1–6 s<br><small>opens at 3 s</small></td><td><button type="button" class="ps-loc" data-locate="#box-period" data-locate-prep="#box-drive [data-value=osc]" title="Show me this control">⌖</button></td></tr>
+<tr><td><b>Move ring instead</b></td><td>The third way of moving things, in the Move card: repeats your last stroke with the magnet held still and the ring moving.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#btn-replay" data-locate-prep="#box-mode [data-value=ring]" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>Drag the bar</b></td><td>Moves the bar along the rails; your speed at release starts it off.</td><td>up to 0.15 m/s<br><small>opens at rest, 20 cm out</small></td><td><button type="button" class="ps-loc" data-locate="#scene" data-locate-prep="#box-mode [data-value=bar]" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>Resistance R</b></td><td>The resistance closing the rails.</td><td>0.50–2.00 Ω<br><small>opens at 1.00 Ω</small></td><td><button type="button" class="ps-loc" data-locate="#box-R" data-locate-prep="#box-mode [data-value=bar]" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>Field lines</b></td><td>Shows or hides the field lines, and the field dots on the rails.</td><td>on / off<br><small>opens on</small></td><td><button type="button" class="ps-loc" data-locate="#box-lines" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>Force arrows on the wire</b></td><td>Shows or hides the eight arrows on the ring.</td><td>on / off<br><small>opens on</small></td><td><button type="button" class="ps-loc" data-locate="#box-arrows" data-locate-prep="#box-mode [data-value=ring]" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>View</b></td><td>Both panels, or one at full size.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#box-view" title="Show me this control">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Φ, dΦ/dt, the two parts of the emf, their sum ℰ and the current I.</td><td>panel</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show me this panel">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Φ, dΦ/dt, the two parts of the emf, their sum ℰ and the current I; with the sliding bar, its speed v, Φ, ℰ, I, the braking force and the heat so far against the kinetic energy at release.</td><td>panel</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show me this panel">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Runs or freezes the clock. Grabbing an object starts it.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the clock runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>↻ Reset</b></td><td>Returns every control and object to its start.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show me this control">⌖</button></td></tr>
@@ -1929,7 +1959,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <p class="ps-p">For a relative speed v along the axis, dΦ/dt = ±v dΦ/dz, which vanishes at z = 0 and is largest in size at z = ±a/2 (about 2.2 cm for the cylinder). The area under each pulse is minus the change in Φ, so a faster push gives taller, narrower pulses of the same area.</p>
 <div class="ps-try">
-<div class="ps-try-txt"><span class="ps-try-tag">See it</span>The magnet pushed through at 15 cm/s, three times the earlier push. <span class="ps-watch">Watch for: two sharp pink pulses of opposite sign in the strip below.</span></div>
+<div class="ps-try-txt"><span class="ps-try-tag">See it</span>The magnet pushed through at 15 cm/s, three times the earlier push. <span class="ps-watch">Watch for: two sharp pink pulses of opposite sign in the record inset.</span></div>
 <button class="shell-btn seesim" data-show="fast" data-live="ℰ=#ro-emf">▶ Show me in the sim</button>
 </div>
 </section>
@@ -1939,7 +1969,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <header class="ps-h"><span class="ps-no">06</span><h3>Moving the ring instead of the magnet</h3></header>
 <p class="ps-p">If the magnet moves, the wire is at rest and only the first term of the flux rule contributes: the blue arrows, the induced electric field.</p>
 <p class="ps-p">If the ring moves past a magnet held still, ∂B/∂t vanishes at every fixed point, and the first term is zero. The emf now comes from the wire crossing the part of the field that points away from the axis: v × B points round the ring and drives its charges. These are the orange arrows.</p>
-<div class="ps-key"><b>Key idea.</b> The green lines come and go exactly as before, so the same relative motion gives the same emf, through a different mechanism. Replay shows it with your own stroke.</div>
+<div class="ps-key"><b>Key idea.</b> The green lines come and go exactly as before, so the same relative motion gives the same emf, through a different mechanism. Pressing Move ring instead shows it with your own stroke.</div>
 <div class="ps-try">
 <div class="ps-try-txt"><span class="ps-try-tag">See it</span>The ring pushed past the magnet held still, at 5 cm/s. <span class="ps-watch">Watch for: orange arrows on the ring, and ℰ from moving wire carrying all of ℰ.</span></div>
 <button class="shell-btn seesim" data-show="pushRing" data-live="ℰ from changing field=#ro-emfB|ℰ from moving wire=#ro-emfV|ℰ=#ro-emf">▶ Show me in the sim</button>
@@ -2083,15 +2113,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-main">
+<div class="plot-box" id="panel-main" data-inset="shown">
   <div class="plot-title">Induction bench<span class="plot-inline">drag the magnet, the ring or the bar</span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
+  <div class="kit-inset" id="panel-plot" role="button" tabindex="0" aria-expanded="false" title="Click to enlarge the record (Esc shrinks it)" data-no-reset>
+    <span class="kit-inset-x" id="inset-x" aria-hidden="true">⤢</span>
+    <div class="kit-stage" id="stage-inset"><canvas id="inset"></canvas></div>
+  </div>
 </div>
-
-<div class="kit-band" id="kit-band" style="height:min(200px, 34%)"><div class="plot-box" id="panel-plot">
-  <div class="plot-title">Record against time<span class="plot-inline">Φ and ℰ, or kinetic energy and heat</span></div>
-  <div class="kit-stage" id="stage-inset"><canvas id="inset"></canvas></div>
-</div></div>
 </div></main>
 
   <aside class="shell-aside">
@@ -2144,7 +2173,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="inq-step" data-gate data-card="8" data-kind="predict">
   <h4>8 · Move the ring instead</h4>
-  <p>Slide the magnet through the ring once more, and then get ready to press Replay, which repeats the same stroke with the magnet held still and the ring moving. Before pressing it, predict the emf and its two parts in the readouts.</p>
+  <p>Slide the magnet through the ring once more, and then get ready to press Move ring instead, in the Move card, which repeats the same stroke with the magnet held still and the ring moving. Before pressing it, predict the emf and its two parts in the readouts.</p>
   <button class="choice" data-fb="With the magnet held still, the field at every fixed point does not change, so the part from the changing field is zero.">The emf is the same as before, and all of it still comes from the changing field</button>
   <button class="choice" data-fb="The field at each fixed point does not change, but the moving wire crosses the field, and the Lorentz force drives its charges round.">There is no emf, since the field of a magnet held still does not change anywhere</button>
   <button class="choice" data-correct data-fb="At every fixed point the field of a stationary magnet does not change, so the first part is zero, but the moving wire crosses the part of the field that points away from the axis, and the Lorentz force on its charges drives them round. The highlighted lines come and go exactly as before, so the total emf is the same.">The emf is the same as before, and all of it now comes from the motion of the wire across the field</button>
@@ -2152,8 +2181,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="predict-eval"></div>
 </div>
 <div class="inq-step" data-card="9" data-kind="observe">
-  <h4>9 · Press Replay</h4>
-  <p>Press Replay. Watch the new ℰ trace fall on the faint recorded one in the inset, the two parts of the emf in the readouts and the colour of the arrows on the ring.</p>
+  <h4>9 · Press Move ring instead</h4>
+  <p>Press Move ring instead, in the Move card. Watch the new ℰ trace fall on the faint recorded one in the inset, the two parts of the emf in the readouts and the colour of the arrows on the ring.</p>
 </div>
 <div class="inq-step" data-gate data-card="10" data-kind="predict">
   <h4>10 · A bar on rails</h4>
@@ -2207,6 +2236,21 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="ctrl-box-head"><span class="ctrl-box-label">Mode</span></div>
   <div class="kit-seg" role="radiogroup" aria-label="Mode" data-kit-seg="mode"><button type="button" class="kit-seg-btn active" data-value="ring" role="radio" aria-checked="true">Magnet and ring</button><button type="button" class="kit-seg-btn" data-value="bar" role="radio" aria-checked="false">Sliding bar</button></div>
 </div>
+<div class="ctrl-box" id="box-drive">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Move</span></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Move" data-kit-seg="drive"><button type="button" class="kit-seg-btn active" data-value="hand" role="radio" aria-checked="true">By hand</button><button type="button" class="kit-seg-btn" data-value="osc" role="radio" aria-checked="false">Oscillate</button></div>
+<div class="ctrl-box ctrl-box--slider" id="box-vmax">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Speed</span><span class="slider-val" id="p-vmax-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-vmax" min="1" max="10" step="0.5" value="8" aria-label="Speed"></div>
+  <div class="control-range"><span id="p-vmax-min">1</span><span id="p-vmax-max">10</span></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-period">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Period</span><span class="slider-val" id="p-period-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-period" min="1" max="6" step="0.5" value="3" aria-label="Period"></div>
+  <div class="control-range"><span id="p-period-min">1</span><span id="p-period-max">6</span></div>
+</div>
+  <div class="kit-actions-row kit-drive-replay" data-no-reset><button type="button" class="shell-btn kit-btn" id="btn-replay">Move ring instead</button></div>
+</div>
 <div class="ctrl-box ctrl-box--slider" id="box-R">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Resistance R</span><span class="slider-val" id="p-R-val">—</span></div>
   <div class="ctrl-slider-row"><input type="range" id="p-R" min="0.5" max="2" step="0.05" value="1" aria-label="Resistance R"></div>
@@ -2222,24 +2266,20 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
   <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-main">Induction bench</option><option value="panel-plot">Record against time</option></select>
 </div>
-<div class="ctrl-box kit-actions" id="box-actions" data-no-reset>
-  <div class="kit-actions-row"><button type="button" class="shell-btn kit-btn" id="btn-replay">Replay</button></div>
-</div>
-<div class="kit-note" id="note-1">Not to scale: electrons go round in 4 s at 60 mA</div>
-<div class="kit-note" id="note-2">Real conduction electrons drift about a micrometre per second</div>
-<div class="kit-note" id="note-3">Induced field drawn large: under 10⁻³ of the magnet's at the ring</div>
-<div class="kit-note" id="note-4">On the rails it is under 10⁻⁶ of the 0.5 T field</div>
 </div>
 </div>
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
+<div class="stat-row" id="row-vb" hidden><span class="stat-label"><span>Bar speed v</span></span><span class="stat-value" id="ro-vb">—</span></div>
 <div class="stat-row" id="row-phi"><span class="stat-label"><span>Φ</span></span><span class="stat-value" id="ro-phi">—</span></div>
 <div class="stat-row" id="row-dphi"><span class="stat-label"><span>dΦ/dt</span></span><span class="stat-value" id="ro-dphi">—</span></div>
 <div class="stat-row" id="row-emfB"><span class="stat-label"><span>ℰ from changing field</span></span><span class="stat-value" id="ro-emfB">—</span></div>
 <div class="stat-row" id="row-emfV"><span class="stat-label"><span>ℰ from moving wire</span></span><span class="stat-value" id="ro-emfV">—</span></div>
 <div class="stat-row" id="row-emf"><span class="stat-label"><span>ℰ</span></span><span class="stat-value highlight" id="ro-emf">—</span></div>
 <div class="stat-row" id="row-cur"><span class="stat-label"><span>I</span></span><span class="stat-value" id="ro-cur">—</span></div>
+<div class="stat-row" id="row-fbr" hidden><span class="stat-label"><span>Braking force</span></span><span class="stat-value" id="ro-fbr">—</span></div>
+<div class="stat-row" id="row-heat" hidden><span class="stat-label"><span>Heat / KE at release</span></span><span class="stat-value" id="ro-heat">—</span></div>
 </div></div>
 </div></div>
 
@@ -4228,7 +4268,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Induction Bench","time":{"mode":"continuous","timeless":false,"autoplay":true,"onParamChange":"keep"},"params":[{"id":"mode","type":"segmented","label":"Mode","default":"ring","options":[{"value":"ring","label":"Magnet and ring"},{"value":"bar","label":"Sliding bar"}],"help":"Switches between the magnet and ring and the bar on rails.","domId":"p-mode"},{"id":"R","type":"slider","label":"Resistance R","min":0.5,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"Ω","showWhen":{"mode":"bar"},"help":"Sets the resistance closing the rails, 0.5 to 2 Ω.","domId":"p-R"},{"id":"lines","type":"toggle","label":"Field lines","default":true,"view":true,"help":"Shows or hides the field lines (the dots on the rails).","domId":"p-lines"},{"id":"arrows","type":"toggle","label":"Force arrows on the wire","default":true,"view":true,"showWhen":{"mode":"ring"},"help":"Shows or hides the eight arrows of the force on a unit charge.","domId":"p-arrows"}],"readouts":[{"id":"phi","label":"Φ","key":"phiTxt","domId":"ro-phi","rowId":"row-phi"},{"id":"dphi","label":"dΦ/dt","key":"dphiTxt","domId":"ro-dphi","rowId":"row-dphi"},{"id":"emfB","label":"ℰ from changing field","key":"fieldTxt","domId":"ro-emfB","rowId":"row-emfB"},{"id":"emfV","label":"ℰ from moving wire","key":"wireTxt","domId":"ro-emfV","rowId":"row-emfV"},{"id":"emf","label":"ℰ","key":"emfTxt","highlight":true,"domId":"ro-emf","rowId":"row-emf"},{"id":"cur","label":"I","key":"curTxt","domId":"ro-cur","rowId":"row-cur"}],"buttons":[{"id":"replay","label":"Replay","action":"replay","when":"always","showWhen":{"mode":"ring"},"help":"Repeats your last stroke with the magnet held still and the ring moving.","where":"sidebar","domId":"btn-replay"}],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"inset","aspect":null}],"stage":[],"steps":[{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"play":true},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true,"try":["play"]},{"set":{"mode":"ring","lines":true,"arrows":true},"pause":true},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true,"try":["play"]},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true,"try":["play"]},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true},{"set":{"mode":"ring","lines":true,"arrows":true},"pause":true,"try":["replay"]},{"set":{"mode":"bar","R":1,"lines":true},"restart":true,"pause":true},{"set":{"mode":"bar","R":1,"lines":true},"restart":true,"pause":true,"try":["play"]},{"set":{"mode":"bar","R":1,"lines":true},"restart":true,"pause":true,"try":["R"]},{"set":{"mode":"bar","R":2,"lines":true},"restart":true,"pause":true,"try":["play"]},{"set":{},"play":true}],"audit":null};
+window.__SIM_MANIFEST = {"title":"Induction Bench","time":{"mode":"continuous","timeless":false,"autoplay":true,"onParamChange":"keep"},"params":[{"id":"mode","type":"segmented","label":"Mode","default":"ring","options":[{"value":"ring","label":"Magnet and ring"},{"value":"bar","label":"Sliding bar"}],"help":"Switches between the magnet and ring and the bar on rails.","domId":"p-mode"},{"id":"drive","type":"segmented","label":"Move","default":"hand","options":[{"value":"hand","label":"By hand"},{"value":"osc","label":"Oscillate"}],"help":"By hand: drag the magnet, the ring or the bar. Oscillate: the object you last held (the magnet at first) swings back and forth about where it sits while the clock runs.","domId":"p-drive"},{"id":"vmax","type":"slider","label":"Speed","min":1,"max":10,"step":0.5,"default":8,"decimals":1,"unit":"cm/s","showWhen":{"drive":"osc"},"help":"The peak speed of the back-and-forth, 1 to 10 cm/s.","domId":"p-vmax"},{"id":"period","type":"slider","label":"Period","min":1,"max":6,"step":0.5,"default":3,"decimals":1,"unit":"s","showWhen":{"drive":"osc"},"help":"One full back-and-forth, 1 to 6 s.","domId":"p-period"},{"id":"R","type":"slider","label":"Resistance R","min":0.5,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"Ω","showWhen":{"mode":"bar"},"help":"Sets the resistance closing the rails, 0.5 to 2 Ω.","domId":"p-R"},{"id":"lines","type":"toggle","label":"Field lines","default":true,"view":true,"help":"Shows or hides the field lines (the dots on the rails).","domId":"p-lines"},{"id":"arrows","type":"toggle","label":"Force arrows on the wire","default":true,"view":true,"showWhen":{"mode":"ring"},"help":"Shows or hides the eight arrows of the force on a unit charge.","domId":"p-arrows"}],"readouts":[{"id":"vb","label":"Bar speed v","key":"vbTxt","domId":"ro-vb","rowId":"row-vb","showWhen":{"mode":"bar"}},{"id":"phi","label":"Φ","key":"phiTxt","domId":"ro-phi","rowId":"row-phi"},{"id":"dphi","label":"dΦ/dt","key":"dphiTxt","domId":"ro-dphi","rowId":"row-dphi","showWhen":{"mode":"ring"}},{"id":"emfB","label":"ℰ from changing field","key":"fieldTxt","domId":"ro-emfB","rowId":"row-emfB","showWhen":{"mode":"ring"}},{"id":"emfV","label":"ℰ from moving wire","key":"wireTxt","domId":"ro-emfV","rowId":"row-emfV","showWhen":{"mode":"ring"}},{"id":"emf","label":"ℰ","key":"emfTxt","highlight":true,"domId":"ro-emf","rowId":"row-emf"},{"id":"cur","label":"I","key":"curTxt","domId":"ro-cur","rowId":"row-cur"},{"id":"fbr","label":"Braking force","key":"fbrTxt","domId":"ro-fbr","rowId":"row-fbr","showWhen":{"mode":"bar"}},{"id":"heat","label":"Heat / KE at release","key":"heatTxt","domId":"ro-heat","rowId":"row-heat","showWhen":{"mode":"bar"}}],"buttons":[{"id":"replay","label":"Move ring instead","action":"replay","when":"always","showWhen":{"mode":"ring"},"help":"Repeats your last stroke with the magnet held still and the ring moving.","where":"sidebar","domId":"btn-replay"}],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"inset","aspect":null}],"stage":[],"steps":[{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"play":true},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true,"try":["play"]},{"set":{"mode":"ring","lines":true,"arrows":true},"pause":true},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true,"try":["play"]},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true,"try":["play"]},{"set":{"mode":"ring","lines":true,"arrows":true},"restart":true,"pause":true},{"set":{"mode":"ring","lines":true,"arrows":true},"pause":true,"try":["replay"]},{"set":{"mode":"bar","R":1,"lines":true},"restart":true,"pause":true},{"set":{"mode":"bar","R":1,"lines":true},"restart":true,"pause":true,"try":["play"]},{"set":{"mode":"bar","R":1,"lines":true},"restart":true,"pause":true,"try":["R"]},{"set":{"mode":"bar","R":2,"lines":true},"restart":true,"pause":true,"try":["play"]},{"set":{},"play":true}],"audit":null};
 // Induction Bench. SI units inside; display units are applied at one site (the readout texts in derive).
 const MU0 = 4e-7 * Math.PI, RAD = Math.PI / 180;
 // magnet and ring: the magnet is a uniformly magnetised cylinder (length, radius in m; moment in A m²; magnetisation in A/m)
@@ -4401,8 +4441,14 @@ function projector(c, F, cx, cy) {
     return { x: cx + F * (dx * c.r[0] + dy * c.r[1] + dz * c.r[2]) / zc, y: cy - F * (dx * c.u[0] + dy * c.u[1] + dz * c.u[2]) / zc, z: zc, k: F / zc };
   };
 }
-function camera3(W, H) {
-  const key = W + 'x' + H;
+function insetReserve(canvas) {              // px at the top of the bench canvas, in the inset's columns, kept clear of the ring's travel (0 when the record is a band under the bench)
+  const ins = document.getElementById('panel-plot'), pm = document.getElementById('panel-main');
+  if (!ins || !pm || !canvas || getComputedStyle(ins).position !== 'absolute') return 0;
+  const ph = pm.getBoundingClientRect(), ct = canvas.getBoundingClientRect().top - ph.top;
+  return Math.max(0, Math.round((12 + Math.max(0.30 * ph.height, 150) - ct + 8) / 4) * 4);   // the inset's nominal box (top 12px, height 30%, min 150px) whatever its current state
+}
+function camera3(W, H, resv = 0) {
+  const key = W + 'x' + H + ':' + resv;
   if (!FITS[key]) {
     const p0 = projector(camAxes(CAMB, 0), 1, 0, 0);
     const a = p0(-RAIL_H, 0, H_AX), b = p0(RAIL_H, 0, H_AX), span = Math.abs(b.x - a.x);
@@ -4410,8 +4456,13 @@ function camera3(W, H) {
       [-XR_LIM, -A_RING, H_AX], [XR_LIM, A_RING, H_AX]];
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const q of keyPts) { const p = p0(...q); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
-    const F = Math.min((2 / 3) * W / span, 0.94 * W / (x1 - x0), 0.84 * H / (y1 - y0));
-    FITS[key] = { F, cx: W / 2 - F * (x0 + x1) / 2, cy: 0.5 * H - F * (y0 + y1) / 2 };
+    // 2026-12-01: the record moved into an inset at the top right, so the bench has the whole stage. The floor's corners reach the
+    // edges, and the ring at the right end of its travel (the lowest of the ring tops, the right end being nearer the camera) stays
+    // below the inset; the drawing sits in the band that leaves, 3% clear of the bottom, centred when there is slack.
+    const yTopR = p0(XR_LIM, 0, H_AX + A_RING + 0.012).y;
+    const F = Math.min(0.985 * W / (x1 - x0), (0.97 * H - resv) / (y1 - yTopR));
+    const slack = Math.max(0, (0.97 * H - resv) - F * (y1 - yTopR));
+    FITS[key] = { F, cx: W / 2 - F * (x0 + x1) / 2, cy: 0.97 * H - F * y1 - 0.5 * slack };
   }
   const fit = FITS[key], c = camAxes(CAMB, YAW * RAD), project = projector(c, fit.F, fit.cx, fit.cy);
   const ray = (X, Y) => ({ o: c.C, d: unit([0, 1, 2].map((i) => c.f[i] + (c.r[i] * (X - fit.cx) + c.u[i] * (fit.cy - Y)) / fit.F)) });
@@ -4442,6 +4493,8 @@ function pick(s, X, Y) {
   return null;
 }
 function grab(s, which, X, Y) {
+  if (s.mode !== 'bar') s.lastMover = which;
+  if (s.osc) { s.osc = null; if (KIT && KIT.setParam) KIT.setParam('drive', 'hand', 'user'); }
   if (s.mode === 'bar') {
     if (!PLAN) return false;
     const wx = (X - PLAN.x0) / PLAN.k;
@@ -4663,7 +4716,6 @@ function paintRing(g, cam, s, p, q, kit) {
   // labels and the parts the guide and the cards point at
   const nl = cam.project(xm + LM / 4, 0, H_AX + RM + 0.006), sl = cam.project(xm - LM / 4, 0, H_AX + RM + 0.006);
   g.label('N', nl.x, nl.y, { size: 13, color: PAL.north, anchor: 's', backing: true }); g.label('S', sl.x, sl.y, { size: 13, color: PAL.south, anchor: 's', backing: true });
-  g.label('one line = 1.25 μWb', 14, 12, { size: 12, color: 'muted', anchor: 'nw', backing: true });
   const mb = bbox(sHull.concat(nHull), 4);
   HIT.magnet = mb; g.region('magnet', fitBox(mb, W, H));
   const rp = ringW.map((w) => { const o = cam.project(w[0], w[1], w[2]); return [o.x, o.y]; });
@@ -4739,7 +4791,6 @@ function paintBar(g, s, p, q, kit) {
       g.label('F', tf + (tf > bx ? 8 : -8), yf, { size: 14, color: 'bad', anchor: tf > bx ? 'w' : 'e', backing: true });
     }
   }
-  g.label('B = 0.5 T out of the screen · one dot = 1.25 mWb', 14, 12, { size: 12, color: 'muted', anchor: 'nw', backing: true });
   if (s.cut) g.label('cut short', bx, Y(D_BAR + 0.06), { size: 13, color: 'bad', anchor: 's', backing: true });
   HIT.bar = { x: bx - Math.max(bw, 16), y: bt, w: 2 * Math.max(bw, 16), h: bbm - bt };
   g.region('bar', fitBox({ x: bx - 14, y: bt - 4, w: 28, h: bbm - bt + 8 }, W, H));
@@ -4747,17 +4798,28 @@ function paintBar(g, s, p, q, kit) {
   g.region('rails', fitBox({ x: X(0) - 4, y: Y(D_BAR) - 8, w: RAIL2 * k + 8, h: D_BAR * k + 16 }, W, H));
 }
 
-// ── the strip below: Φ and ℰ over the last 10 s, or the bar's kinetic energy and the heat since release ──
+// ── the record inset: Φ and ℰ over the last 10 s, or the bar's kinetic energy and the heat since release ──
+function insetLayout(g) {                  // margins and type: compact in the small inset at the top right, roomier when enlarged or as the phone strip
+  const sm = g.h < 230;
+  return sm ? { sm, t: 34, r: 46, b: 38, l: 42, f: 12, tx: 23 } : { sm, t: 38, r: 58, b: 44, l: 50, f: 13, tx: 26 };   // t leaves ~14 px above the axis titles now that the inset has no header row (2026-12-01)
+}
+function insetHead(s) {                    // per frame: keep the inset's shown/expanded state in step with the View menu (the header row with its chip and title was removed 2026-12-01, owner)
+  if (window.__insetSync) window.__insetSync();
+}
 function insetRing(g, s, q) {
-  const P = g.inset(null, 26, 62, 48, 54), vF = g.view({ x0: -T_WIN, x1: 0, y0: 0, y1: 16 }, P), vE = g.view({ x0: -T_WIN, x1: 0, y0: -80, y1: 80 }, P);
+  const L = insetLayout(g), P = g.inset(null, L.t, L.r, L.b, L.l), vF = g.view({ x0: -T_WIN, x1: 0, y0: 0, y1: 16 }, P);
+  // the emf axis follows the window: the largest |emf| on record (and in a replay's ghost), rounded up to a clean tick, never under ±10 uV
+  let eMax = 0; for (const r of LOG.hist) if (r) eMax = Math.max(eMax, Math.abs(r[2]) * 1e6);
+  if (LOG.ghost) for (const r of LOG.ghost.st.samples) eMax = Math.max(eMax, Math.abs(r[3]) * 1e6);
+  const E_AX = [10, 20, 40, 80, 160, 400, 1000].find((v) => v >= eMax * 1.15) || 1000, vE = g.view({ x0: -T_WIN, x1: 0, y0: -E_AX, y1: E_AX }, P);
   g.axes(vF, { x: { labels: [-8, -6, -4, -2, 0], format: (x) => (x < 0 ? '−' + Math.abs(x) : '0'), grid: 1 }, y: { labels: [0, 4, 8, 12, 16], grid: false } });
-  g.label('t − now (s)', vF.x(-5), P.y + P.h + 28, { size: 13, color: 'inkMid', anchor: 'n', avoid: false });
+  g.label('t − now (s)', vF.x(-5), P.y + P.h + L.tx, { size: L.f, color: 'inkMid', anchor: 'n', avoid: false });
   g.line(P.x + P.w, P.y, P.x + P.w, P.y + P.h, { color: 'axis', width: 1.4 });
-  for (const e of [-80, -40, 0, 40, 80]) g.label(e === 0 ? '0' : (e > 0 ? '+' + e : '−' + Math.abs(e)), P.x + P.w + 6, vE.y(e), { size: 12, color: PAL.emf, anchor: 'w', font: 'mono', avoid: false });
-  g.label('Φ (μWb)', P.x - 2, P.y - 6, { size: 13, color: PAL.on, anchor: 'sw', avoid: false });
-  g.label('ℰ (μV)', P.x + P.w + 2, P.y - 6, { size: 13, color: PAL.emf, anchor: 'se', avoid: false });
+  for (const e of [-E_AX, -E_AX / 2, 0, E_AX / 2, E_AX]) g.label(e === 0 ? '0' : (e > 0 ? '+' + e : '−' + Math.abs(e)), P.x + P.w + 6, vE.y(e), { size: 12, color: PAL.emf, anchor: 'w', font: 'mono', avoid: false });
+  g.label('Φ (μWb)', P.x - 2, P.y - 5, { size: L.f, color: PAL.on, anchor: 'sw', avoid: false });
+  g.label('ℰ (μV)', P.x + P.w + 2, P.y - 5, { size: L.f, color: PAL.emf, anchor: 'se', avoid: false });
   g.line(P.x, vE.y(0), P.x + P.w, vE.y(0), { color: 'neutral', width: 1, dash: [4, 4], alpha: 0.7 });
-  const cut = (e) => clamp(e * 1e6, -80, 80);                     // a stroke faster than the axis holds is drawn flat at its edge
+  const cut = (e) => clamp(e * 1e6, -E_AX, E_AX);                 // beyond the top tick (over 1 mV) a stroke is drawn flat at the edge
   if (LOG.ghost) {                                                // the recorded stroke, faint, aligned in time with its replay
     const G = LOG.ghost, xs = G.st.samples.map((r) => G.t0 + r[0] - CLOCK);
     g.series(vF, xs, G.st.samples.map((r) => r[2] * 1e6), { color: PAL.on, width: 6, alpha: 0.22 });
@@ -4769,10 +4831,10 @@ function insetRing(g, s, q) {
   g.region('flux and emf plot', P);
 }
 function insetBar(g, s) {
-  const P = g.inset(null, 26, 24, 48, 54), v = g.view({ x0: 0, x1: T_PLOT, y0: 0, y1: 0.25 }, P);
+  const L = insetLayout(g), P = g.inset(null, L.t, L.sm ? 16 : 28, L.b, L.l), v = g.view({ x0: 0, x1: T_PLOT, y0: 0, y1: 0.25 }, P);
   g.axes(v, { x: { labels: [0, 2, 4, 6, 8, 10, 12], grid: 1 }, y: { labels: [0, 0.05, 0.1, 0.15, 0.2, 0.25], decimals: 2, grid: false } });
-  g.label('t since release (s)', v.x(7), P.y + P.h + 28, { size: 13, color: 'inkMid', anchor: 'n', avoid: false });
-  g.label('energy (mJ)', P.x - 2, P.y - 6, { size: 13, color: 'inkMid', anchor: 'sw', avoid: false });
+  g.label('t since release (s)', v.x(7), P.y + P.h + L.tx, { size: L.f, color: 'inkMid', anchor: 'n', avoid: false });
+  g.label('energy (mJ)', P.x - 2, P.y - 5, { size: L.f, color: 'inkMid', anchor: 'sw', avoid: false });
   if (s.eh.length > 1) {
     const xs = s.eh.map((r) => r[0]);
     g.series(v, xs, s.eh.map((r) => r[1] * 1e3), { color: PAL.ke, width: 2.6 });
@@ -4785,6 +4847,22 @@ function insetBar(g, s) {
   g.region('energy plot', P);
 }
 
+// The periodic drive (2026-11-26): the object last held swings about where it sits, x = x0 + A sin(2pi t / T) with A = v_max T / 2pi,
+// clamped to the bench's limits; it runs while the clock does, Pause freezes it, and grabbing the object hands control back.
+let OSC_PAUSE_T = -1e9;                    // when the student last pressed Play/Pause (the drive's re-kick stays clear of it)
+if (typeof document !== 'undefined') document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#shell-play')) OSC_PAUSE_T = performance.now(); }, true);
+function oscArm(s, p) {
+  const mover = s.mode === 'bar' ? 'bar' : (s.lastMover || 'magnet');
+  const x0 = mover === 'bar' ? s.xb : mover === 'magnet' ? s.xm : s.xr;
+  if (s.mode === 'bar') { s.hold = false; s.run = null; s.cut = false; s.vb = 0; }
+  else { s.replay = null; s.hold = null; if (s.rec) closeRec(s); }
+  s.osc = { mover, x0, ph: 0 };
+}
+function oscGoal(s, p, dt) {
+  const o = s.osc, T = Math.max(0.2, Number(p.period) || 3), A = (Number(p.vmax) || 8) / 100 * T / (2 * Math.PI);
+  o.ph += 2 * Math.PI * dt / T;
+  return o.x0 + A * Math.sin(o.ph);
+}
 function freshRing() { return { mode: 'ring', t: 0, xm: XM0, xr: XR0, hold: null, tgt: 0, off: 0, rec: null, replay: null, th: 0, field: 0, wire: 0 }; }
 function freshBar() { return { mode: 'bar', t: 0, xb: X_HOME, vb: 0, hold: false, run: null, eh: [], heat: 0, cut: false, rel: null, th2: 0, tgt: X_HOME, off: 0, vHand: 0 }; }
 
@@ -4792,9 +4870,11 @@ Kit.sim({
   state(p, kit, reason) {
     YAW = 0;
     if (reason === 'boot' || reason === 'reset') { STROKE = null; LOG.hist = []; LOG.ghost = null; }
-    if (p.mode === 'bar') { LOG.hist = []; LOG.ghost = null; return freshBar(); }
-    LOG.hist.push(null); LOG.ghost = null;                      // the record goes on across a restart, with a break
-    return freshRing();
+    let st;
+    if (p.mode === 'bar') { LOG.hist = []; LOG.ghost = null; st = freshBar(); }
+    else { LOG.hist.push(null); LOG.ghost = null; st = freshRing(); }   // the record goes on across a restart, with a break
+    if (p.drive === 'osc' && reason === 'restart' && kit && kit.free) oscArm(st, p);
+    return st;
   },
 
   advance(s, p, dt) {
@@ -4813,6 +4893,9 @@ Kit.sim({
           s.heat = 0.5 * M_BAR * r.v0 * r.v0 * (1 - ec * ec); x = xl; v = 0; r.done = true; s.cut = true;
         } else s.heat = 0.5 * M_BAR * r.v0 * r.v0 * (1 - e * e);
         s.xb = x; s.vb = v;
+      } else if (s.osc) {
+        const nx = clamp(oscGoal(s, p, dt), X_LO, X_HI);
+        s.vb = (nx - s.xb) / dt; s.xb = nx;
       } else s.vb = 0;
       s.th2 += -V_E2 * rails(s.xb, s.vb, p.R).I * dt;
       if (s.run) { const tr = s.t - s.run.t0; if (tr <= T_PLOT + 0.05) s.eh.push([tr, 0.5 * M_BAR * s.vb * s.vb, s.heat]); }
@@ -4828,6 +4911,10 @@ Kit.sim({
       const lo = Math.max(-lim, other - SEP), hi = Math.min(lim, other + SEP), goal = clamp(s.tgt, lo, hi);
       const nx = Math.abs(goal - cur) < 1e-6 ? goal : cur + (goal - cur) * (1 - Math.exp(-dt / LAG));
       if (mag) s.xm = nx; else s.xr = nx;
+    } else if (s.osc) {
+      const mag = s.osc.mover === 'magnet', other = mag ? s.xr : s.xm, lim = mag ? XM_LIM : XR_LIM;
+      const nx = clamp(oscGoal(s, p, dt), Math.max(-lim, other - SEP), Math.min(lim, other + SEP));
+      if (mag) s.xm = nx; else s.xr = nx;
     }
     const r = faraday(xm0, xr0, s.xm, s.xr, dt);
     s.field = r.field; s.wire = r.wire;
@@ -4841,8 +4928,22 @@ Kit.sim({
     }
   },
 
-  onParam(id) {
+  onParam(id, v, s, p, kit) {
     if (id === 'mode' || id === 'R') return 'restart';
+    if (id === 'drive' && s) {
+      if (v === 'osc') {
+        oscArm(s, p);
+        const kick = () => { if (kit && !kit.playing && kit.play) kit.play(); }; kick();
+        // within about half a second of a Reset the shell's own staging timers pause the clock again (they do the same to Replay):
+        // kick once more, unless the student pressed Pause in the meantime
+        const armed = s.osc; setTimeout(() => { if (s.osc === armed && performance.now() - OSC_PAUSE_T > 700) kick(); }, 650);
+      } else s.osc = null;
+    }
+    if ((id === 'vmax' || id === 'period') && s && s.osc) {   // a new amplitude re-anchors the swing on where the object is now: no jump
+      const o = s.osc, pos = o.mover === 'bar' ? s.xb : o.mover === 'magnet' ? s.xm : s.xr;
+      const T = Math.max(0.2, Number(p.period) || 3), A = (Number(p.vmax) || 8) / 100 * T / (2 * Math.PI);
+      o.x0 = pos - A * Math.sin(o.ph);
+    }
     return 'keep';
   },
 
@@ -4861,11 +4962,15 @@ Kit.sim({
       const r = rails(s.xb, s.vb, p.R);
       return { phiTxt: f(r.phi * 1e3, 2, 'mWb'), dphiTxt: f(r.dphi * 1e3, 2, 'mWb/s', true), fieldTxt: f(0, 2, 'mV', true),
         wireTxt: f(r.wire * 1e3, 2, 'mV', true), emfTxt: f(r.emf * 1e3, 2, 'mV', true), curTxt: f(r.I * 1e3, 2, 'mA', true),
+        // bar-only rows (2026-12-01, owner): the bar's speed, the braking force B·|I|·d, and the heat so far against the kinetic energy at release
+        vbTxt: f(s.vb * 100, 1, 'cm/s', true), fbrTxt: f(B0 * Math.abs(r.I) * D_BAR * 1e3, 2, 'mN'),
+        heatTxt: r1(s.heat * 1e3, 2).toFixed(2) + '\u00a0/\u00a0' + (s.run ? r1(0.5 * M_BAR * s.run.v0 * s.run.v0 * 1e3, 2).toFixed(2) : '—') + '\u00a0mJ',   // no-break spaces: the value stays on one line
         phi: r.phi, emf: r.emf, field: 0, wire: r.wire, I: r.I, F: r.F, P: r.P };
     }
     const phi = phiRing(s.xm - s.xr), emf = s.field + s.wire, I = emf / R_RING;
     return { phiTxt: f(phi * 1e6, 2, 'μWb'), dphiTxt: f(-emf * 1e6, 1, 'μWb/s', true), fieldTxt: f(s.field * 1e6, 1, 'μV', true),
       wireTxt: f(s.wire * 1e6, 1, 'μV', true), emfTxt: f(emf * 1e6, 1, 'μV', true), curTxt: f(I * 1e3, 1, 'mA', true),
+      vbTxt: '—', fbrTxt: '—', heatTxt: '—',                                // bar-only rows, hidden in ring mode
       phi, emf, field: s.field, wire: s.wire, I, F: 0, P: 0 };
   },
 
@@ -4873,8 +4978,9 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const ctx = g.ctx; if (!ctx) return;
       KIT = kit; if (ctx.canvas && ctx.canvas.id === 'scene') attach(ctx.canvas);
+      insetHead(s);
       if (s.mode === 'bar') { paintBar(g, s, p, q, kit); return; }
-      const cam = camera3(g.w, g.h); CAM = cam;
+      const cam = camera3(g.w, g.h, insetReserve(ctx.canvas)); CAM = cam;
       paintRing(g, cam, s, p, q, kit);
     },
     inset(g, s, p, q) {
@@ -4882,6 +4988,34 @@ Kit.sim({
     },
   },
 });</script>
+<script>
+/* Record inset (2026-12-01): one source of truth, the View menu. Both panels = inset shown, Induction bench = inset hidden,
+   Record against time = inset enlarged over the lower third of the bench. A click or Enter on the inset toggles enlarged/shown,
+   Esc shrinks it; the scene painter calls __insetSync every frame so the kit's own setView('all') (each card) is honoured too. */
+(function () {
+  const sel = document.getElementById('kit-view'), inset = document.getElementById('panel-plot'), main = document.getElementById('panel-main'), x = document.getElementById('inset-x');
+  if (!sel || !inset || !main) return;
+  const setSel = (v) => { if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); } };
+  const sync = () => {
+    const st = sel.value === 'panel-plot' ? 'expanded' : sel.value === 'panel-main' ? 'hidden' : 'shown';
+    if (main.dataset.inset === st) return;
+    main.dataset.inset = st;
+    inset.setAttribute('aria-expanded', st === 'expanded' ? 'true' : 'false');
+    inset.title = st === 'expanded' ? 'Click to shrink the record (or press Esc)' : 'Click to enlarge the record (Esc shrinks it)';
+    if (x) x.textContent = st === 'expanded' ? '⤡' : '⤢';
+  };
+  window.__insetSync = sync;
+  sel.addEventListener('change', sync);
+  inset.addEventListener('click', () => { setSel(sel.value === 'panel-plot' ? 'all' : 'panel-plot'); sync(); });
+  inset.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inset.click(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || sel.value !== 'panel-plot' || e.defaultPrevented) return;
+    const modal = [...document.querySelectorAll('[role=dialog],[aria-modal=true]')].some((d) => !d.hidden && d.offsetParent);
+    if (!modal) { setSel('all'); sync(); }
+  });
+  sync();
+})();
+</script>
 
 <script>
 /* ===== Card voiceover engine (recorded clips only) ===== */
@@ -5186,9 +5320,9 @@ const cgSteps = [
     text: "Show every panel, or pick one to fill the whole space."
   },
   {
-    sel: "#box-actions",
+    sel: "#btn-replay",
     mode: "hide",
-    title: "Actions",
+    title: "Move ring instead",
     text: "Repeats your last stroke with the magnet held still and the ring moving."
   },
   {
@@ -6417,14 +6551,14 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
         targets: function(){ return [ { rect: part('scene', 'ring') }, { rect: part('scene', 'magnet'), pad: 4 } ]; },
         text: '<p>The lines are the magnet’s field lines. Each one carries 1.25 μWb.</p><p>A line turns green when it passes through the ring, so the green lines count the flux Φ.</p>',
         say: 'The lines are the magnet’s field lines, and each one carries 1.25 microwebers. A line turns green when it passes through the ring, so counting the green lines gives you the flux through the ring.' },
-      { chap: 'The simulation', title: 'The record below',
-        targets: function(){ return [ { rect: part('inset', 'flux and emf plot') } ]; },
-        text: '<p>The strip below plots Φ through the ring in green and the emf ℰ in pink.</p><p>It shows the last 10 s, with now at the right edge.</p>',
-        say: 'The strip below the bench plots the flux through the ring in green and the emf in pink. It covers the last ten seconds, with now at the right-hand edge.' },
+      { chap: 'The simulation', title: 'The record inset',
+        targets: function(){ return [ { sel: '#panel-plot' }, { rect: part('inset', 'flux and emf plot'), sec: true } ]; },
+        text: '<p>The inset at the top right plots Φ through the ring in green and the emf ℰ in pink.</p><p>It shows the last 10 s, with now at the right edge. Click it to enlarge it; click again, or press Esc, to shrink it.</p>',
+        say: 'The inset at the top right plots the flux through the ring in green and the emf in pink. It covers the last ten seconds, with now at the right-hand edge. Click it to enlarge it, and click again, or press Escape, to shrink it.' },
       { chap: 'Controls', title: 'Mode and Replay',
-        targets: function(){ return [ { sel: '#box-mode' }, { sel: '#btn-replay' }, { rect: part('scene', 'ring'), sec: true } ]; },
-        text: '<p><b>Mode</b> switches to a metal bar sliding on rails, with its own resistance R.</p><p><b>Replay</b> repeats your last stroke with the magnet held still and the ring moving.</p>',
-        say: 'Mode switches to a metal bar sliding on rails, which has its own resistance slider. Replay repeats your last stroke, but with the magnet held still and the ring moving instead.' },
+        targets: function(){ return [ { sel: '#box-mode' }, { sel: '#box-drive' }, { sel: '#btn-replay' }, { rect: part('scene', 'ring'), sec: true } ]; },
+        text: '<p><b>Mode</b> switches to a metal bar sliding on rails, with its own resistance R.</p><p><b>Move</b> gives three ways of moving things: <b>By hand</b>; <b>Oscillate</b>, a steady back-and-forth with its own Speed and Period, so Φ and ℰ repeat; and <b>Move ring instead</b>, which repeats your last stroke with the magnet held still and the ring moving.</p>',
+        say: 'Mode switches to a metal bar sliding on rails, which has its own resistance slider. Move gives three ways of moving things: by hand; Oscillate, a steady back-and-forth with its own speed and period, so the flux and the emf repeat; and Move ring instead, which repeats your last stroke, but with the magnet held still and the ring moving.' },
       { chap: 'Controls', title: 'What you see on the ring',
         targets: function(){ return [ { sel: '#box-lines' }, { sel: '#box-arrows' }, { rect: part('scene', 'ring'), sec: true } ]; },
         text: '<p><b>Field lines</b> shows or hides the magnet’s lines.</p><p><b>Force arrows on the wire</b> shows the force on a unit charge.</p><p>Blue comes from the induced electric field, orange from v × B.</p>',
