@@ -2134,7 +2134,6 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ctrl-box kit-actions" id="box-actions" data-no-reset>
   <div class="kit-actions-row"><button type="button" class="shell-btn kit-btn" id="btn-flick">Flick</button></div>
 </div>
-<div class="kit-note" id="note-1">Drag in the view: the handles, probe, sphere and ring.</div>
 </div>
 </div>
 <div class="shell-panel" id="panel-readouts">
@@ -4156,6 +4155,39 @@ const UI = { probe: 2, ring: 1, yaw: YAW0 };          // view state: the probe l
 const resetUI = () => { UI.probe = 2; UI.ring = 1; UI.yaw = YAW0; };
 let HIT = null, DRAG = null, HOVER = null;
 
+// ── Cues and the landing (free exploration only: the Guided inquiry and the Simulation guide stage their own scenes) ──
+// CUE.pulsesAt: when the student first dragged a handle or pressed Flick; the caption beside the left-hand handle fades from then.
+const CUE = { pulsesAt: 0 }, FADE_MS = 600;
+const guideOn = () => { const b = document.getElementById('btn-cg'); return !!(b && b.classList.contains('active')); };
+const inquiryOn = () => { const b = document.getElementById('btn-gi'); return !!(b && b.classList.contains('active')); };
+// Landing in free exploration (boot, Reset): one Flick fires itself ~0.6 s later, so a pulse is moving within a second.
+// Checked when it fires, so a student already at work, an open inquiry or guide, or another mode leaves it unfired.
+let LAND = 0;
+function landingFlick() {
+  const my = ++LAND;
+  setTimeout(() => {
+    if (my !== LAND || !window.Kit || !Kit.free || Kit.p.mode !== 'pulses' || inquiryOn() || guideOn()) return;
+    const ov = document.getElementById('welcome-overlay'); if (ov && !ov.classList.contains('hidden')) return;
+    const s = Kit.s; if (!s || s.t > 0 || s.flick || DRAG) return;
+    if (window.__gvRelease) window.__gvRelease();          // the guide's wait-for-Play hold ends: this is the landing's own start
+    const b = document.getElementById('btn-flick'); if (b) b.click();
+  }, 600);
+}
+window.__landingFlick = landingFlick;
+document.addEventListener('click', (e) => {
+  if (!e.target || !e.target.closest) return;
+  if (e.target.closest('#shell-reset')) landingFlick();                                            // Reset lands in free exploration
+  if (e.isTrusted && e.target.closest('#btn-flick') && !CUE.pulsesAt) CUE.pulsesAt = performance.now();   // the student's own press
+});
+// Play in Polarisation with no preset chosen starts the linear one, through the kit's own param path (control, state and physics agree)
+document.addEventListener('click', (e) => {
+  if (!e.target || !e.target.closest || !e.target.closest('#shell-play')) return;
+  if (!window.Kit || !Kit.free || Kit.playing || Kit.p.mode !== 'polar' || Kit.p.osc !== 'off') return;
+  Kit.setParam('osc', 'linear', 'user');
+}, true);
+// the cues hide while the Simulation guide is open: redraw when its button's state changes (a paused scene is not redrawn otherwise)
+(() => { const cg = document.getElementById('btn-cg'); if (cg && typeof MutationObserver !== 'undefined') new MutationObserver(() => { if (window.Kit && Kit.render) Kit.render(); }).observe(cg, { attributes: true, attributeFilter: ['class'] }); })();
+
 // ── The physics, in one place ────────────────────────────────────────────────────────────────
 // A sheet's velocity at time tau, read from its history (linear interpolation); at rest before the run.
 function vAt(S, k, tau) {
@@ -4264,9 +4296,11 @@ function wire(el, kit) {
     else if (w === 'L' || w === 'R') {
       const S = s[w]; if (w === 'L') s.flick = null;
       S.ty = S.y; DRAG = { w, my0: my, y0: S.y };
+      if (!CUE.pulsesAt) CUE.pulsesAt = performance.now();   // the student's first drag: the caption fades
     } else {
       // grabbing the sheet stops any steady oscillation and hands it to the student
       if (s.osc || p.osc !== 'off') { s.osc = null; kit.setQuiet('osc', 'off'); }
+      s.moved = true;                                        // the idle caption goes once the sheet has moved
       const S = s.L; S.ty = S.y; S.tz = S.z;
       DRAG = { w, mx0: mx, my0: my, y0: S.y, z0: S.z, k: HIT.k, zsign: HIT.zsign };
     }
@@ -4382,7 +4416,14 @@ function paintPulses(g, s, p, kit, real) {
     g.label(w === 'L' ? 'left-hand sheet' : `right-hand sheet · ${mode}`, sx + sgn * 52, midY, { size: 12, color: 'inkMid', anchor: w === 'L' ? 'w' : 'e', backing: true });
     const hy = midY + off, hot = HOVER === w || (DRAG && DRAG.w === w);
     if (live) { if (hot) g.glow(bx, hy, 22, PAL.handle, 0.35); g.ball(bx, hy, 9, { color: PAL.handle }); }
-    else g.circle(bx, hy, 8, { color: PAL.handle, fill: PAL.sheet, fillAlpha: 0.35, width: 1.5 });
+    else {   // locked to the left-hand sheet: a grey handle and a small tag
+      g.circle(bx, hy, 8, { color: 'muted', fill: 'muted', fillAlpha: 0.3, width: 1.5 });
+      g.label('follows the left', sx + sgn * 52, midY + 17, { size: 11, color: 'muted', anchor: 'ne', avoid: false });
+    }
+    if (w === 'L' && kit.free && !guideOn() && (!CUE.pulsesAt || performance.now() - CUE.pulsesAt < FADE_MS)) {
+      const a = CUE.pulsesAt ? 1 - (performance.now() - CUE.pulsesAt) / FADE_MS : 1;   // fades after the student's first drag or Flick
+      g.label('drag ↕ or press Flick', sx + sgn * 52, midY + 17, { size: 12, color: 'muted', anchor: 'nw', avoid: false, alpha: a });
+    }
     hs[w] = [bx, hy];
     g.region(w === 'L' ? 'left-hand sheet' : 'right-hand sheet', bbox([{ x: bar.x, y: Math.max(1, bar.y) }, { x: bar.x + bar.w, y: Math.min(Hh - 1, bar.y + bar.h) }], W, Hh, 2));
     g.region(w === 'L' ? 'left-hand handle' : 'right-hand handle', { x: bx - 14, y: hy - 14, w: 28, h: 28 });
@@ -4483,6 +4524,8 @@ function paintPolar(g, s, p, kit, real) {
   g.polygon(xy(rp), { fill: 'ink', fillAlpha: 0.05, color: 'ink', width: hotR ? 3 : 2, alpha: 0.45 });
   g.region('inset ring', bbox(rp, W, Hh, 6));
   if (sheetNear) sph = drawSheet(g, V, s, W, Hh);
+  if (kit.free && !guideOn() && p.osc === 'off' && !s.osc && !s.moved)   // at rest with no preset: say what starts it
+    g.label('Press Play or drag the sphere', sph[0] + sph[2] + 22, sph[1] + 22, { size: 12, color: 'muted', anchor: 'nw', backing: true, avoid: false });
   if (real) {
     const rr = Math.max(14, 0.18 * rc.k);
     HIT = { mode: 'polar', V, sphere: [sph[0], sph[1], sph[2]], k: sph[3], zsign: V.r[2] >= 0 ? 1 : -1, ring: [rc.x, rc.y, rr] };
@@ -4529,11 +4572,11 @@ Kit.sim({
   state(p, kit, reason) {
     if (reason === 'reset' || reason === 'boot') resetUI();
     DRAG = null;
-    const s = { k: 0, t: 0, acc: 0, L: newSheet(), R: newSheet(), flick: null, osc: null };
+    const s = { k: 0, t: 0, acc: 0, L: newSheet(), R: newSheet(), flick: null, osc: null, moved: false };
     if (p.mode === 'polar' && p.osc !== 'off') {       // a new run starts the sheet on its orbit, at rest before t = 0
       const d1 = DELTA1[p.osc], to = orbitPos(d1, 0);
       Object.assign(s.L, { y: to[0], z: to[1], ty: to[0], tz: to[1] });
-      s.osc = { kind: p.osc, d1, phase: 'orbit', t0: 0 };
+      s.osc = { kind: p.osc, d1, phase: 'orbit', t0: 0 }; s.moved = true;
     }
     return s;
   },
@@ -4555,11 +4598,15 @@ Kit.sim({
     s.t = s.k * H;
   },
 
-  onParam(id, v, s, p) {
+  onParam(id, v, s, p, kit) {
     if (id === 'showB') return 'keep';
     if (id === 'osc') {                                // one press starts a preset; off leaves the sheet where it is
       if (v === 'off') { s.osc = null; s.L.ty = s.L.y; s.L.tz = s.L.z; }
-      else if (p.mode === 'polar') startOsc(s, v);
+      else if (p.mode === 'polar') { startOsc(s, v); s.moved = true; }
+      return 'keep';
+    }
+    if (id === 'mode' && v === 'polar' && p.osc === 'off') {   // into Polarisation with no preset: a new run that waits, paused, for Play or a drag
+      Object.assign(s, this.state(p, kit, 'restart')); kit.pause();
       return 'keep';
     }
     return 'restart';                                  // mode or right-hand sheet: a new run, sheets at rest on the axis
@@ -6181,6 +6228,7 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
     if(b) b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ userStarted=true; holdUntil=0; } },true);
     var tg=SPEC.trigger&&SPEC.trigger.at&&q(SPEC.trigger.at);   /* using the trigger control also counts: never re-pause after it */
     if(tg&&tg!==b) ['pointerdown','input','change','keydown'].forEach(function(ev){ tg.addEventListener(ev,function(){ if(!tourOn){ userStarted=true; holdUntil=0; } },true); }); })();
+  window.__gvRelease=function(){ userStarted=true; holdUntil=0; };   /* a sim's own landing start (its boot Flick) ends the wait for Play */
   /* Reset puts the experiment back to its starting state and waits for Play again (outside the
      Guided Inquiry, which runs its own flow) */
   (function(){ var r=SPEC.reset&&q(SPEC.reset); if(!r) return;
@@ -6288,6 +6336,7 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
     if(window.__setMode) window.__setMode('free');
     hold(1500); setTimeout(pauseSim,60);
     if(withBoard) setTimeout(showHint,350);
+    if(window.__landingFlick) window.__landingFlick();   /* the sim's own landing start, a moment later */
   }
 
   /* ---------- Explore freely: ONE small trigger hint at one control (Play by default; a slider or toggle

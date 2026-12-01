@@ -1046,6 +1046,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Divergence and Curl</title>
+<style id="dc-refactor">.ro-sub{display:block;font-size:11px;font-weight:400;opacity:.75;line-height:1.25;margin-top:1px}.ctrl-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.3}.stat-row.ro-bad .stat-value{color:var(--danger,#e5484d) !important;font-weight:700}</style>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1721,11 +1722,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div class="welcome-card">
         <div class="welcome-hero">
             <canvas id="welcome-fringes" width="1280" height="240" aria-hidden="true"></canvas>
-            <span class="hero-label">Charges and a Wheel</span>
+            <span class="hero-label">Divergence and Curl</span>
         </div>
         <div class="welcome-body">
-            <h2 id="welcome-title"><span class="welcome-kicker">Welcome to</span><span class="welcome-name">Charges and a Wheel</span></h2>
-            <p class="welcome-blurb">What changes the number of charges in a box, and what makes a paddle wheel turn?</p>
+            <h2 id="welcome-title"><span class="welcome-kicker">Welcome to</span><span class="welcome-name">Divergence and Curl</span></h2>
+            <p class="welcome-blurb">What does the divergence of a field measure, and what does its curl measure? A flux box, a paddle wheel and a box that counts charges.</p>
             <p class="welcome-ask">How would you like to begin?</p>
             <div class="welcome-modes">
 <button type="button" class="welcome-mode" data-mode="controls">
@@ -1763,14 +1764,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: divergence and curl: dots of charge flowing through a box, and a paddle wheel held in a flowing fluid</h2>
+        <h2>About: divergence and curl: a flux box in an electric field, a paddle wheel in a flowing fluid, and a box that counts moving charges</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Charges on the move: the square from −2.5ℓ to 2.5ℓ seen from directly above, with a faint grid at spacing ℓ. The deep-blue dots are equal charges q, 36 for every ℓ × ℓ at the start of a run; the dots inside the box of side ℓ are lighter, with a white ring. An edge of the box flashes green for 0.4 s when a dot comes in and orange when one goes out, with a brighter mark where it crossed. Jumped dots sit still on the grey pad at the top right. The violet arrows, when switched on, are J = ρv on a 9 × 9 grid. Beside the view, the inset plots against t from 0 to 20 s the number in the box (solid) and N<sub>0</sub> + entered − left (dashed). Paddle wheel: the square from −2ℓ to 2ℓ; each pale streak is a tracer carried by the fluid, drawn along its path over the last 0.4 s; the wheel has a white rim, a hub and four vanes, one of them orange; the grey disc is the core of the 1/r swirl.</dd>
-  <dt>Controls</dt><dd>Mode switches the scene and shows only its own controls and readouts; Field chooses the flow. Charges on the move: drag the box by any point inside it (its centre stays within 1.8ℓ of the axis); letting go starts a fresh spread of dots at t = 0. ▶ Play runs the 20 s run. Let charge jump makes each dot inside the box vanish now and then, on average once every 20 s, and reappear on the pad. J arrows adds the arrows of J. Paddle wheel: drag the hub to move the wheel and drag the rim to resize it, radius 0.25ℓ to ℓ; it stays inside the view and clear of the core.</dd>
-  <dt>Measured</dt><dd>The dots follow the exact paths of the flow, with a = ln 2/T and T = 20 s; the tallies count each crossing of an edge, one dot at a time. Γ = ∮v·dx is summed anticlockwise round the rim at 360 points, A = πb² is the area inside the rim of radius b, and ω = Γ/2πb², positive anticlockwise. The fluid fields are 0.2(x<sup>2</sup>, 0, 0) and 0.2(0, x<sup>2</sup>, 0) per ℓ per second, and 0.4(y, −x, 0) and 0.4(y, −x, 0)ℓ<sup>2</sup>/r<sup>2</sup> per second.</dd>
+  <dt>On screen</dt><dd>Divergence: the square from −2ℓ to 2ℓ with a static electric field drawn as grey arrows on a 13 × 13 grid, longer where E is stronger; a point charge is an orange (+q) or blue (−q) disc. The flux box carries on each face five arrows of E·n̂, green out and orange in, with that face’s flux beside it; the box tints green or orange with the net flux per area, and a knob on its bottom-right corner resizes it. Curl: the square from −2ℓ to 2ℓ; purple arrows are the fluid’s velocity on a 7 × 7 grid and each pale streak is a tracer drawn along its path over the last 0.4 s. The wheel has a white rim, a hub, four thin vanes (one orange, with a fading trail), twelve rim arrows of the fluid’s speed along the rim (green anticlockwise, orange clockwise), a spin arc at the hub and a knob on the rim at 45°; the grey disc is the core of the free vortex. Conservation: the square from −2.5ℓ to 2.5ℓ; the deep-blue dots are equal charges q, 36 for every ℓ × ℓ at the start of a run, lighter inside the box of side ℓ. A wall flashes green when a dot comes in and orange when one goes out, each wall shows its in · out tally, and a red ring marks a teleported dot. Beside the view the plot shows the charge inside the box (solid) and start + in − out (dashed) against t from 0 to 20 s, with the gap labelled “jumped”; teleported dots sit on the pad above the plot.</dd>
+  <dt>Controls</dt><dd>Mode chooses the scene and shows only its own Field control, toggles and readouts. Divergence: Field is a point charge, a uniform cloud, a uniform field or two charges; Charge flips the point charge’s sign; drag the box by its inside and the corner knob to resize it (side 0.25ℓ to 1.5ℓ). Curl: Field is straight flow, shear flow, rigid rotation or a free vortex; drag the hub to move the wheel and the rim or its knob to resize it (radius 0.25ℓ to ℓ). Conservation: Field chooses the flow; drag the box by any point inside it (its centre stays within 1.8ℓ of the axis), and letting go starts a fresh spread at t = 0; ▶ Play runs the 20 s run; Teleport a charge (unphysical test) makes a dot inside vanish, on average once every 20 s, and reappear on the pad without crossing a wall; J arrows adds the arrows of J = ρv.</dd>
+  <dt>Measured</dt><dd>Φ = ∮E·n̂ dl is integrated over the four faces with 12-point Gauss–Legendre quadrature on four panels each; the point charge’s field is q r̂/2πε₀r so that Φ = q/ε₀ exactly when it is enclosed, the cloud’s is ρr/2ε₀ with ρ/ε₀ = 1 per ℓ², the uniform field is E₀ x̂, and the two charges are ±q at x = ±0.8ℓ. Γ = ∮v·dx is summed anticlockwise round the rim at 360 points, A = πb², ω = Γ/2πb², and the curl at the hub is the exact (∇×v)<sub>z</sub>. The dots follow the exact paths of the flow, with a = ln 2/T and T = 20 s; the tallies count each crossing of a wall, one dot at a time. The fluid fields are 0.2(x<sup>2</sup>, 0, 0) and 0.2(0, x<sup>2</sup>, 0) per ℓ per second, and 0.4(y, −x, 0) and 0.4(y, −x, 0)ℓ<sup>2</sup>/r<sup>2</sup> per second.</dd>
 </dl></div>
     </div>
   </div>
@@ -1790,52 +1791,57 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 01 · AT A GLANCE ============ -->
 <section class="ps-sec" data-short="At a glance">
   <header class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></header>
-  <p class="lede">Dots of charge move with a chosen flow while a box counts them, and a paddle wheel sits in a flowing fluid. Together they show what the divergence and the curl of a vector field measure.</p>
+  <p class="lede">Three scenes, one idea each. A flux box in a static electric field reads the divergence as net flux per unit area; a paddle wheel in a flowing fluid reads the curl as circulation per unit area; a box that counts moving charges shows why charge conservation is local.</p>
   <div class="ps-glance">
     <div class="ps-card">
       <h4>What you’ll learn</h4>
       <ul class="pts">
-        <li>How the number of charges in a box depends on the flow through its edges.</li>
-        <li>How the rate at which a box empties depends on where it sits.</li>
-        <li>How a paddle wheel’s spin depends on the flow around it.</li>
-        <li>How the circulation round a rim depends on its size.</li>
+        <li>Why the net flux out of a box is the charge inside ÷ ε₀, whatever the box’s size or place.</li>
+        <li>Why Φ ÷ A for a small box is the divergence, ρ/ε₀ in a cloud of charge and 0 where there is none.</li>
+        <li>Why a wheel spins in straight shear flow and stands still in a circling free vortex.</li>
+        <li>Why the charge in a box can change only through its walls.</li>
       </ul>
     </div>
     <div class="fig f0">
-      <svg viewBox="0 0 300 160" role="img" aria-label="Left: the plane seen from above, filled with dots, with a square box. Right: a paddle wheel with four vanes, one orange, among short streaks of fluid.">
-        <defs>
-          <pattern id="f0-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" class="ps-db" fill="#1e3a8a"/></pattern>
-          <pattern id="f0-dotsin" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.9" class="ps-lb" fill="#3b82f6" stroke="#ffffff" stroke-width=".6"/></pattern>
-        </defs>
-        <rect x="8" y="8" width="144" height="144" fill="url(#f0-dots)" stroke="currentColor" stroke-opacity=".35"/>
-        <rect x="88" y="56" width="48" height="48" fill="url(#f0-dotsin)" stroke="currentColor" stroke-width="1.6"/>
-        <text x="112" y="51" font-size="10" text-anchor="middle" fill="currentColor">box, side ℓ</text>
-        <g class="ps-tl" stroke="#0e7490" stroke-width="2" stroke-linecap="round" opacity=".7">
-          <line x1="176" y1="30" x2="186" y2="24"/><line x1="268" y1="40" x2="276" y2="50"/><line x1="182" y1="128" x2="172" y2="120"/>
-          <line x1="272" y1="122" x2="262" y2="132"/><line x1="226" y1="22" x2="238" y2="22"/><line x1="230" y1="144" x2="218" y2="144"/>
+      <svg viewBox="0 0 300 160" role="img" aria-label="Left: a square flux box round a charge, with green outward arrows on every face. Middle: a paddle wheel with green and orange arrows round its rim. Right: a box among dots of charge with a count plot.">
+        <defs><marker id="f0-g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="ps-gn" fill="#047857"/></marker>
+          <marker id="f0-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="ps-or" fill="#c2410c"/></marker>
+          <pattern id="f0-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" class="ps-db" fill="#1e3a8a"/></pattern></defs>
+        <rect x="24" y="44" width="56" height="56" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="52" cy="72" r="6" class="ps-or" fill="#c2410c"/><text x="52" y="75.5" font-size="9" text-anchor="middle" fill="#fff" font-weight="700">+</text>
+        <g class="ps-gn-s" stroke="#047857" stroke-width="1.6" marker-end="url(#f0-g)">
+          <line x1="80" y1="58" x2="94" y2="58"/><line x1="80" y1="72" x2="98" y2="72"/><line x1="80" y1="86" x2="94" y2="86"/>
+          <line x1="24" y1="58" x2="10" y2="58"/><line x1="24" y1="72" x2="6" y2="72"/><line x1="24" y1="86" x2="10" y2="86"/>
+          <line x1="38" y1="44" x2="38" y2="30"/><line x1="52" y1="44" x2="52" y2="26"/><line x1="66" y1="44" x2="66" y2="30"/>
+          <line x1="38" y1="100" x2="38" y2="114"/><line x1="52" y1="100" x2="52" y2="118"/><line x1="66" y1="100" x2="66" y2="114"/>
         </g>
-        <g transform="rotate(0 228 82)"><rect x="234" y="77" width="33" height="10" class="ps-or" fill="#c2410c" stroke="currentColor" stroke-width=".6"/></g>
-        <g transform="rotate(90 228 82)"><rect x="234" y="77" width="33" height="10" class="ps-gy" fill="#64748b" stroke="currentColor" stroke-width=".6"/></g>
-        <g transform="rotate(180 228 82)"><rect x="234" y="77" width="33" height="10" class="ps-gy" fill="#64748b" stroke="currentColor" stroke-width=".6"/></g>
-        <g transform="rotate(270 228 82)"><rect x="234" y="77" width="33" height="10" class="ps-gy" fill="#64748b" stroke="currentColor" stroke-width=".6"/></g>
-        <circle cx="228" cy="82" r="40" fill="none" stroke="currentColor" stroke-width="3"/>
-        <circle cx="228" cy="82" r="6" fill="currentColor"/>
-        <text x="228" y="156" font-size="10" text-anchor="middle" fill="currentColor">paddle wheel</text>
+        <text x="52" y="140" font-size="10" text-anchor="middle" fill="currentColor">flux box: Φ = q/ε₀</text>
+        <circle cx="150" cy="72" r="30" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <rect x="153" y="69" width="25" height="6" class="ps-or" fill="#c2410c"/><rect x="147" y="45" width="6" height="25" class="ps-gy" fill="#64748b"/>
+        <rect x="122" y="69" width="25" height="6" class="ps-gy" fill="#64748b"/><rect x="147" y="75" width="6" height="25" class="ps-gy" fill="#64748b"/>
+        <circle cx="150" cy="72" r="4" fill="currentColor"/>
+        <g class="ps-gn-s" stroke="#047857" stroke-width="1.6" marker-end="url(#f0-g)"><line x1="186" y1="88" x2="186" y2="54"/></g>
+        <g class="ps-or-s" stroke="#c2410c" stroke-width="1.6" marker-end="url(#f0-o)"><line x1="114" y1="80" x2="114" y2="64"/></g>
+        <text x="150" y="140" font-size="10" text-anchor="middle" fill="currentColor">paddle wheel: Γ ÷ A</text>
+        <rect x="214" y="38" width="70" height="70" fill="url(#f0-dots)" stroke="currentColor" stroke-opacity=".35"/>
+        <rect x="236" y="60" width="26" height="26" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.6"/>
+        <polyline points="218,124 236,124 236,120 262,120 262,126 284,126" fill="none" class="ps-lb-s" stroke="#3b82f6" stroke-width="1.6"/>
+        <text x="249" y="140" font-size="10" text-anchor="middle" fill="currentColor">counting box</text>
       </svg>
-      <div class="cap">Left: charges seen from above, and the box that counts them. Right: the paddle wheel, held at its hub in a flowing fluid.</div>
+      <div class="cap">Left: the flux box, green arrows out on every face when the charge is inside. Middle: the wheel’s rim arrows, green anticlockwise and orange clockwise. Right: the counting box and its plot.</div>
     </div>
   </div>
   <h4 class="ps-sub">What’s on screen</h4>
   <ul class="ps-keys">
-    <li><i class="ps-chip ps-c-db"></i><b>Deep-blue dots</b>: equal charges q carried by the flow, 36 for every ℓ × ℓ at the start of a run.</li>
-    <li><i class="ps-chip ps-c-lb"></i><b>Lighter dots</b>: the dots inside the box, which it counts.</li>
-    <li><i class="ps-chip ps-c-gn"></i><b>Green flash</b> / <i class="ps-chip ps-c-or"></i><b>orange flash</b>: an edge a dot has just come in or gone out through.</li>
-    <li><i class="ps-chip ps-c-gy"></i><b>Grey pad</b> (top right): where jumped dots reappear and sit still.</li>
-    <li><i class="ps-chip ps-box"></i><b>Count inset</b>: the number in the box (solid) and N<sub>0</sub> + entered − left (dashed), against t.</li>
-    <li><i class="ps-chip ps-c-tl"></i><b>Pale streaks</b> (Paddle wheel): tracers carried by the fluid over the last 0.4 s.</li>
+    <li><i class="ps-chip ps-c-gy"></i><b>Grey arrows</b> (Divergence): the field E on a 13 × 13 grid, longer where E is stronger.</li>
+    <li><i class="ps-chip ps-c-gn"></i><b>Green</b> / <i class="ps-chip ps-c-or"></i><b>orange face arrows</b>: the part of E through each face of the flux box, out or in, with that face’s flux beside it; the box tints green or orange with Φ ÷ A.</li>
+    <li><i class="ps-chip ps-c-tl"></i><b>Pale streaks and purple arrows</b> (Curl): tracers carried by the fluid, and its velocity on a 7 × 7 grid.</li>
+    <li><i class="ps-chip ps-c-gn"></i><b>Rim arrows</b>: the speed of the fluid along the rim, green where it drags the wheel anticlockwise and orange where clockwise; the blue arc at the hub is the spin ω.</li>
+    <li><i class="ps-chip ps-c-db"></i><b>Deep-blue dots</b> (Conservation): equal charges carried by the flow, 36 for every ℓ × ℓ at the start; lighter inside the box.</li>
+    <li><i class="ps-chip ps-box"></i><b>Count plot</b>: the charge inside the box (solid) and start + in − out (dashed) against t; the pad above it is where teleported dots land.</li>
   </ul>
   <div class="ps-try">
-    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the swirling flow with the box at x = 1.5ℓ. <span class="ps-watch">Watch for: the edges of the box flashing as dots cross them.</span></div>
+    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>The flux box round a point charge. <span class="ps-watch">Watch for: green arrows on all four faces, and Φ = 1.00 q/ε₀.</span></div>
     <button class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button>
   </div>
 </section>
@@ -1843,24 +1849,27 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 02 · THE CONTROLS ============ -->
 <section class="ps-sec" data-short="The controls">
   <header class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></header>
-  <p class="ps-p">Press <b>⌖</b> on a row to see where that control sits in the sim.</p>
+  <p class="ps-p">Press <b>⌖</b> on a row to see where that control sits in the sim. Each mode shows only its own field control, toggles and readouts.</p>
   <table class="ps-ctl">
     <thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead>
     <tbody>
-      <tr><td><b>Mode</b></td><td>Switches between the box of moving charges and the paddle wheel. Each mode shows only its own controls and readouts.</td><td>Charges on the move / Paddle wheel<br><small>opens on Charges on the move</small></td><td><button type="button" class="ps-loc" data-locate="#box-mode" title="Show me this control">⌖</button></td></tr>
-      <tr><td><b>Field</b> <small>(charges)</small></td><td>The flow that carries the dots. A new choice starts a fresh run at t = 0.</td><td>spreading a(x, y, 0) / swirling a(−y, x, 0) / along x (ax, 0, 0)<br><small>opens on spreading</small></td><td><button type="button" class="ps-loc" data-locate="#box-fieldC" title="Show me this control">⌖</button></td></tr>
-      <tr><td><b>The box</b> <small>(drag)</small></td><td>Drag it by any point inside it. Letting go starts a fresh spread of dots at t = 0.</td><td>centre within 1.8ℓ of the axis<br><small>opens at x = 1.5ℓ, y = 0</small></td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show me the scene">⌖</button></td></tr>
-      <tr><td><b>Let charge jump</b></td><td>Dots inside the box vanish now and then, on average once every T, and reappear on the grey pad.</td><td>on / off<br><small>opens off</small></td><td><button type="button" class="ps-loc" data-locate="#box-jump" title="Show me this control">⌖</button></td></tr>
-      <tr><td><b>J arrows</b></td><td>Adds arrows of J = ρv on a 9 × 9 grid.</td><td>on / off<br><small>opens off</small></td><td><button type="button" class="ps-loc" data-locate="#box-jArrows" title="Show me this control">⌖</button></td></tr>
-      <tr><td><b>Field</b> <small>(wheel)</small></td><td>The velocity field of the fluid round the wheel.</td><td>(x², 0, 0) / (0, x², 0) / (y, −x, 0) / 1/r swirl<br><small>opens on (x², 0, 0)</small></td><td><button type="button" class="ps-loc" data-locate="#box-fieldW" data-locate-prep='[data-kit-seg="mode"] [data-value="wheel"]' title="Show me this control">⌖</button></td></tr>
-      <tr><td><b>The wheel</b> <small>(drag)</small></td><td>Drag the hub to move the wheel; drag the rim to resize it. It stays inside the view and clear of the core.</td><td>radius 0.25ℓ to ℓ<br><small>opens at 0.4ℓ, hub at x = 1.5ℓ</small></td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show me the scene">⌖</button></td></tr>
-      <tr><td><b>Readouts</b></td><td>The time and the tallies of the box, or the wheel’s hub, ω, Γ and Γ/A.</td><td>panel</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show me this panel">⌖</button></td></tr>
-      <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Starts the 20 s run of the charges, or sets the fluid flowing.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>Mode</b></td><td>Chooses the scene: the flux box, the paddle wheel or the counting box.</td><td>Divergence / Curl / Conservation<br><small>opens on Divergence</small></td><td><button type="button" class="ps-loc" data-locate="#box-mode" title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>Field</b> <small>(Divergence)</small></td><td>The static field round the flux box: a point charge at the origin, a uniform cloud of charge density ρ, a uniform field E₀ along x, or +q and −q 1.6ℓ apart.</td><td>Point charge / Uniform charge cloud / Uniform field / Two charges<br><small>opens on Point charge</small></td><td><button type="button" class="ps-loc" data-locate="#box-fieldD" data-locate-prep='[data-kit-seg="mode"] [data-value="div"]' title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>Charge</b></td><td>The sign of the point charge.</td><td>+q / −q</td><td><button type="button" class="ps-loc" data-locate="#box-signD" data-locate-prep='[data-kit-seg="mode"] [data-value="div"]' title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>The flux box</b> <small>(drag)</small></td><td>Drag it by any point inside to move it; drag the corner knob to resize it.</td><td>side 0.25ℓ to 1.5ℓ, inside the view<br><small>opens at the origin, side 0.8ℓ</small></td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show me the scene">⌖</button></td></tr>
+      <tr><td><b>Field</b> <small>(Curl)</small></td><td>The velocity field of the fluid round the wheel.</td><td>Straight flow 0.2(x², 0) / Shear flow 0.2(0, x²) / Rigid rotation 0.4(y, −x) / Free vortex 0.4(y, −x)ℓ²/r²<br><small>opens on Shear flow</small></td><td><button type="button" class="ps-loc" data-locate="#box-fieldW" data-locate-prep='[data-kit-seg="mode"] [data-value="wheel"]' title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>The wheel</b> <small>(drag)</small></td><td>Drag the hub to move the wheel; drag the rim or its knob to resize it. It stays inside the view and clear of the core.</td><td>radius 0.25ℓ to ℓ<br><small>opens at 0.4ℓ, hub at x = 1.5ℓ</small></td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show me the scene">⌖</button></td></tr>
+      <tr><td><b>Field</b> <small>(Conservation)</small></td><td>The flow that carries the dots. A new choice starts a fresh run at t = 0.</td><td>spreading a(x, y) / swirling a(−y, x) / along x (ax, 0)<br><small>opens on spreading</small></td><td><button type="button" class="ps-loc" data-locate="#box-fieldC" data-locate-prep='[data-kit-seg="mode"] [data-value="charges"]' title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>The counting box</b> <small>(drag)</small></td><td>Drag it by any point inside it. Letting go starts a fresh spread of dots at t = 0.</td><td>centre within 1.8ℓ of the axis<br><small>opens at x = 1.5ℓ, y = 0</small></td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show me the scene">⌖</button></td></tr>
+      <tr><td><b>Teleport a charge (unphysical test)</b></td><td>A dot inside the box vanishes, on average once every T, and reappears on the pad beside the plot without crossing a wall.</td><td>on / off<br><small>opens off</small></td><td><button type="button" class="ps-loc" data-locate="#box-jump" data-locate-prep='[data-kit-seg="mode"] [data-value="charges"]' title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>J arrows</b></td><td>Adds arrows of J = ρv on a 9 × 9 grid.</td><td>on / off<br><small>opens off</small></td><td><button type="button" class="ps-loc" data-locate="#box-jArrows" data-locate-prep='[data-kit-seg="mode"] [data-value="charges"]' title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>Readouts</b></td><td>Divergence: Net flux Φ, Charge inside ÷ ε₀ (✓ when they agree), Box area A, Φ ÷ A, and ρ ÷ ε₀ in the cloud. Curl: Spin rate ω, Circulation Γ, Rim area A, Γ ÷ A and the curl at the hub (✓ when Γ ÷ A matches it). Conservation: t, Inside the box, Came in, Went out, Teleported, and “Inside = start + in − out?”, which turns red when the answer is no.</td><td>panel</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show me this panel">⌖</button></td></tr>
+      <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Sets the fluid flowing, or starts the 20 s run of the charges. The Divergence scene is static.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show me this control">⌖</button></td></tr>
       <tr><td><b>Speed</b></td><td>Plays the motion faster or slower on screen.</td><td>drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show me this control">⌖</button></td></tr>
-      <tr><td><b>↻ Reset</b></td><td>Returns every control, the box and the wheel to their starting values.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>↻ Reset</b></td><td>Returns every control, the boxes and the wheel to their starting values.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show me this control">⌖</button></td></tr>
     </tbody>
   </table>
-  <p class="ps-note">Fixed: a = ln 2/T with T = 20 s; the fluid fields carry 0.2 per ℓ per second (first two) and 0.4 per second (the swirls).</p>
+  <p class="ps-note">Fixed: the point charge’s field is E = q r̂/2πε₀r (a line charge seen end-on), so that Φ round it is exactly q/ε₀; the cloud has ρ/ε₀ = 1 per ℓ²; a = ln 2/T with T = 20 s; the fluid fields carry 0.2 per ℓ per second (the first two) and 0.4 per second (the rotations).</p>
 </section>
 
 <!-- ============ 03 · LOCAL CONSERVATION ============ -->
@@ -1868,7 +1877,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <header class="ps-h"><span class="ps-no">03</span><h3>The charge in a box changes only through its edges</h3></header>
   <p class="ps-p">Charge is conserved locally: the charge in a region can change only by moving across its boundary. A charge in the palm of your hand cannot vanish and turn up on Jupiter, even though that would leave the total unchanged. Let Q be the charge inside the box, whose boundary is S:</p>
   <div class="board"><div class="ps-eq" data-tex="\frac{dQ}{dt} = -\oint_S \mathbf{J}\cdot d\mathbf{S}" data-display></div><div class="cap">dS points out of the box.</div></div>
-  <p class="ps-p">The charge is carried by particles of charge q, so ρ = qn, with n the number of particles per unit volume, and J = ρv. The flows have no z-component and do not depend on z, so nothing crosses the top and bottom faces; the side faces are the edges of the square seen from above. The Entered and Left tallies are this integral done one particle at a time.</p>
+  <p class="ps-p">The charge is carried by particles of charge q, so ρ = qn, with n the number of particles per unit volume, and J = ρv. The flows have no z-component and do not depend on z, so nothing crosses the top and bottom faces; the side faces are the edges of the square seen from above. The Came in and Went out tallies are this integral done one particle at a time, and the counters beside each wall show its share.</p>
   <div class="fig f1">
     <svg viewBox="0 0 300 150" role="img" aria-label="A square box with an outward arrow dS on each edge; one dot comes in through the left edge (green mark) and one goes out through the right edge (orange mark).">
       <defs><marker id="f1-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
@@ -1889,18 +1898,24 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <text x="232" y="128" font-size="10" class="ps-or" fill="#c2410c">goes out</text>
       <text x="150" y="80" font-size="11" text-anchor="middle" fill="currentColor" font-style="italic">Q</text>
     </svg>
-    <div class="cap">Each crossing adds one to Entered or Left. Nothing else changes the count.</div>
+    <div class="cap">Each crossing adds one to Came in or Went out. Nothing else changes the count.</div>
   </div>
   <div class="ps-try">
     <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the spreading flow with the box at x = 1.5ℓ. <span class="ps-watch">Watch for: the dashed curve in the inset lying on the solid one.</span></div>
-    <button class="shell-btn seesim" data-show="conserve" data-live="N in box=#ro-nin|Entered=#ro-nent|Left=#ro-nleft">▶ Show me in the sim</button>
+    <button class="shell-btn seesim" data-show="conserve" data-live="Inside=#ro-nin|Came in=#ro-nent|Went out=#ro-nleft">▶ Show me in the sim</button>
   </div>
 </section>
 
 <!-- ============ 04 · THE CONTINUITY EQUATION ============ -->
 <section class="ps-sec" data-short="The continuity equation">
   <header class="ps-h"><span class="ps-no">04</span><h3>The continuity equation holds at every point</h3></header>
-  <p class="ps-p">For a small box of side s, the flux out through the pair of faces normal to x is [J<sub>x</sub>(x + s) − J<sub>x</sub>(x)]s² ≈ (∂J<sub>x</sub>/∂x)s³. Adding the other two pairs gives (∇·J)s³, and Q = ρs³, so</p>
+  <p class="ps-p">The Divergence scene does this bookkeeping for a static field E. Each face of the flux box carries five arrows of E·n̂, the part of E that crosses that face, green out and orange in, and the number beside the face is its flux ∫E·n̂ dl. The net flux Φ is the sum of the four faces. For a box of side s that is small compared with the way E changes, the right face minus the left face gives (∂E<sub>x</sub>/∂x)s², the top minus the bottom (∂E<sub>y</sub>/∂y)s², so</p>
+  <div class="board"><div class="ps-eq" data-tex="\frac{\Phi}{A} \to \nabla\cdot\mathbf{E} \quad\text{and, by Gauss’s law,}\quad \nabla\cdot\mathbf{E} = \frac{\rho}{\varepsilon_0}" data-display></div><div class="cap">Flux per unit area of a small box is the divergence; in the cloud it reads ρ/ε₀ at any size, and round a point charge Φ is q/ε₀ or 0.</div></div>
+  <div class="ps-try">
+    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>The uniform charge cloud. Drag the corner knob to shrink the box. <span class="ps-watch">Watch for: Φ falling with the area while Φ ÷ A stays at ρ/ε₀.</span></div>
+    <button class="shell-btn seesim" data-show="cloud" data-live="Φ=#ro-phi|Φ ÷ A=#ro-phiA">▶ Show me in the sim</button>
+  </div>
+  <p class="ps-p">The same step for the current J gives the continuity equation. For a small box of side s, the flux out through the pair of faces normal to x is [J<sub>x</sub>(x + s) − J<sub>x</sub>(x)]s² ≈ (∂J<sub>x</sub>/∂x)s³. Adding the other two pairs gives (∇·J)s³, and Q = ρs³, so</p>
   <div class="board"><div class="ps-eq" data-tex="\frac{\partial\rho}{\partial t} + \nabla\cdot\mathbf{J} = 0" data-display></div></div>
   <p class="ps-p">While the density is uniform, ∇·(ρv) = ρ∇·v, so ∂ρ/∂t = −ρ∇·v and the density stays uniform. With aT = ln 2:</p>
   <ul class="pts">
@@ -1922,21 +1937,21 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div class="cap">More goes out of one face than comes in at the other: the difference is ∂J<sub>x</sub>/∂x times the volume.</div>
   </div>
   <div class="ps-try">
-    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the flow along x with the box at x = 1.5ℓ. <span class="ps-watch">Watch for: N in box falling while only the left and right edges flash.</span></div>
-    <button class="shell-btn seesim" data-show="alongx" data-live="t=#ro-t|N in box=#ro-nin">▶ Show me in the sim</button>
+    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the flow along x with the box at x = 1.5ℓ. <span class="ps-watch">Watch for: Inside the box falling while only the left and right walls flash.</span></div>
+    <button class="shell-btn seesim" data-show="alongx" data-live="t=#ro-t|Inside=#ro-nin">▶ Show me in the sim</button>
   </div>
 </section>
 
 <!-- ============ 05 · JUMPING CHARGE ============ -->
 <section class="ps-sec" data-short="Charge that jumps">
-  <header class="ps-h"><span class="ps-no">05</span><h3>Charge that jumps breaks the box’s equation</h3></header>
-  <p class="ps-p">With <b>Let charge jump</b> on, each dot inside the box vanishes now and then, on average once every T, and reappears on the grey pad, where it sits still. The total number of dots is unchanged.</p>
-  <p class="ps-p">But a dot that vanishes crosses no edge, so the tallies never record it, and the box no longer obeys dQ/dt = −∮J·dS. The gap between the solid and dashed curves in the inset is the number that have jumped.</p>
+  <header class="ps-h"><span class="ps-no">05</span><h3>Teleported charge breaks the box’s equation</h3></header>
+  <p class="ps-p">With <b>Teleport a charge (unphysical test)</b> on, each dot inside the box vanishes now and then, on average once every T, and reappears on the pad beside the plot, where it sits still. A red ring marks the spot where it vanished. The total number of dots is unchanged.</p>
+  <p class="ps-p">But a dot that vanishes crosses no wall, so the tallies never record it, and the box no longer obeys dQ/dt = −∮J·dS. The gap between the solid and dashed curves, labelled “jumped”, is the number teleported, and the readout “Inside = start + in − out?” turns red: no.</p>
   <p class="ps-p">In the swirl, with the box on the axis, the count falls to less than half of 36, while the starting count plus the net inflow rises a little above 36. Local conservation is what forbids this: charge reaches a new place only by flowing there.</p>
   <div class="ps-key"><b>Key idea.</b> A conserved total is not enough. The charge in every region must change only through its boundary.</div>
   <div class="ps-try">
-    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the swirl with jumps on and the box at x = 1.5ℓ. <span class="ps-watch">Watch for: the solid curve dropping below the dashed one as dots land on the pad.</span></div>
-    <button class="shell-btn seesim" data-show="jumps" data-live="N in box=#ro-nin|Jumped=#ro-njump">▶ Show me in the sim</button>
+    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the swirl with Teleport on and the box at x = 1.5ℓ. <span class="ps-watch">Watch for: the solid curve dropping below the dashed one as dots land on the pad.</span></div>
+    <button class="shell-btn seesim" data-show="jumps" data-live="Inside=#ro-nin|Teleported=#ro-njump">▶ Show me in the sim</button>
   </div>
 </section>
 
@@ -1945,11 +1960,12 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <header class="ps-h"><span class="ps-no">06</span><h3>A paddle wheel measures the curl</h3></header>
   <p class="ps-p">Treat the field as the velocity of a fluid in the x–y plane, and hold a wheel of radius b fixed in it, free to turn. It turns at the average angular velocity of the fluid at its rim, ω = Γ/2πb², where Γ = ∮v·dx is the circulation round the rim, taken anticlockwise. For a small rim Γ ≈ (∇×v)<sub>z</sub>πb², so</p>
   <div class="board"><div class="ps-eq" data-tex="\omega = \tfrac{1}{2}\,(\nabla\times\mathbf{v})_z" data-display></div></div>
+  <p class="ps-p">On screen, Γ is drawn as it is computed: twelve arrows round the rim show v·t̂, the speed of the fluid along the rim, green where it drags the wheel anticlockwise and orange where clockwise, each as long as that speed. Γ is their sum round the rim, and the arc at the hub is ω. The readout Curl at the hub ticks when Γ ÷ A matches (∇×v)<sub>z</sub> there.</p>
   <ul class="pts">
-    <li>0.2(x², 0, 0): the curl is zero and the wheel does not turn.</li>
-    <li>0.2(0, x², 0): the curl is 0.4x ẑ, so ω = +0.30 rad/s at x = 1.5ℓ and −0.30 rad/s at x = −1.5ℓ, although the flow lines are straight.</li>
-    <li>0.4(y, −x, 0): the curl is −0.8 ẑ, so ω = −0.40 rad/s everywhere, clockwise, one turn in about 16 s.</li>
-    <li>0.4(y, −x, 0)ℓ²/r²: the curl is zero outside the core, and the wheel does not turn although the fluid circles.</li>
+    <li>Straight flow 0.2(x², 0, 0): the curl is zero and the wheel does not turn.</li>
+    <li>Shear flow 0.2(0, x², 0): the curl is 0.4x ẑ, so ω = +0.30 rad/s at x = 1.5ℓ and −0.30 rad/s at x = −1.5ℓ, although the flow lines are straight. The green arrows on the far side of the rim beat the orange ones on the near side.</li>
+    <li>Rigid rotation 0.4(y, −x, 0): the curl is −0.8 ẑ, every rim arrow is orange and equal, and ω = −0.40 rad/s everywhere, one turn in about 16 s.</li>
+    <li>Free vortex 0.4(y, −x, 0)ℓ²/r²: green arrows on the inner side of the rim exactly balance orange on the outer side, Γ = 0, and the wheel does not turn although the fluid circles.</li>
   </ul>
   <p class="ps-p">The curl measures the spin of the fluid at a point, which is a different thing from the fluid going round.</p>
   <div class="fig f3">
@@ -1960,18 +1976,20 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <rect x="154" y="56" width="27" height="8" class="ps-or" fill="#c2410c"/><rect x="146" y="25" width="8" height="31" class="ps-gy" fill="#64748b"/>
       <rect x="119" y="56" width="27" height="8" class="ps-gy" fill="#64748b"/><rect x="146" y="64" width="8" height="31" class="ps-gy" fill="#64748b"/>
       <circle cx="150" cy="60" r="5" fill="currentColor"/>
+      <g class="ps-gn-s" stroke="#047857" stroke-width="2" marker-end="url(#f3-arr)"><line x1="192" y1="78" x2="192" y2="42"/></g>
+      <g class="ps-or-s" stroke="#c2410c" stroke-width="2" marker-end="url(#f3-arr)"><line x1="108" y1="72" x2="108" y2="50"/></g>
       <path d="M186,40 A40,40 0 0,0 130,22" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#f3-arr)"/>
       <text x="62" y="118" font-size="10" fill="currentColor">slower</text><text x="220" y="118" font-size="10" fill="currentColor">faster</text>
       <text x="196" y="30" font-size="10" fill="currentColor">ω &gt; 0</text>
     </svg>
-    <div class="cap">In 0.2(0, x², 0) the fluid moves faster on the vane farther from the axis, so the wheel turns although every flow line is straight.</div>
+    <div class="cap">Shear flow 0.2(0, x², 0): the fluid is faster on the far side of the rim (long green arrow, anticlockwise drag) than on the near side (short orange arrow, clockwise drag), so the wheel turns although every flow line is straight.</div>
   </div>
   <div class="ps-try">
-    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the wheel at x = 1.5ℓ in 0.2(0, x², 0). <span class="ps-watch">Watch for: the orange vane turning anticlockwise, and ω positive.</span></div>
+    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the wheel at x = 1.5ℓ in the shear flow. <span class="ps-watch">Watch for: the long green rim arrows on the right, and ω positive.</span></div>
     <button class="shell-btn seesim" data-show="shear" data-live="ω=#ro-omega|Γ/A=#ro-goa">▶ Show me in the sim</button>
   </div>
   <div class="ps-try">
-    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the wheel at x = 1.5ℓ in the 1/r swirl. <span class="ps-watch">Watch for: the tracers circling the core while the orange vane stays still.</span></div>
+    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the wheel at x = 1.5ℓ in the free vortex. <span class="ps-watch">Watch for: green inside, orange outside, and Γ = 0 while the tracers circle.</span></div>
     <button class="shell-btn seesim" data-show="vortex" data-live="ω=#ro-omega|Γ=#ro-gamma">▶ Show me in the sim</button>
   </div>
 </section>
@@ -1981,7 +1999,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <header class="ps-h"><span class="ps-no">07</span><h3>Stokes’ theorem adds up the small circulations</h3></header>
   <p class="ps-p">Tile a large loop with small ones and add their circulations. Each shared edge is traversed once in each direction, so it cancels, and the circulation round the large loop remains:</p>
   <div class="board"><div class="ps-eq" data-tex="\oint_C \mathbf{v}\cdot d\mathbf{x} = \int_S (\nabla\times\mathbf{v})\cdot d\mathbf{S}" data-display></div></div>
-  <p class="ps-p">Where the curl is the same everywhere, as in the swirl 0.4(y, −x, 0), Γ is the curl times the area inside the rim. At the origin, a rim of radius 0.4ℓ gives Γ = −0.402 ℓ²/s. At 0.8ℓ the area is four times larger and Γ = −1.608 ℓ²/s, while Γ/A stays at −0.800 s⁻¹, which is 2ω.</p>
+  <p class="ps-p">Where the curl is the same everywhere, as in rigid rotation 0.4(y, −x, 0), Γ is the curl times the area inside the rim. At the origin, a rim of radius 0.4ℓ gives Γ = −0.402 ℓ²/s. At 0.8ℓ the area is four times larger and Γ = −1.608 ℓ²/s, while Γ/A stays at −0.800 s⁻¹, which is 2ω.</p>
   <div class="fig f4">
     <svg viewBox="0 0 300 150" role="img" aria-label="A large square loop tiled by nine small squares, each with its own circulation; the shared inner edges are dashed and cancel, leaving the outer boundary.">
       <defs><marker id="f4-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
@@ -1999,7 +2017,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div class="cap">The small circulations add up to the circulation round the outer boundary C.</div>
   </div>
   <div class="ps-try">
-    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the wheel in the swirl 0.4(y, −x, 0). Then drag its rim outwards. <span class="ps-watch">Watch for: Γ growing with the area while Γ/A stays the same.</span></div>
+    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the wheel in rigid rotation. Then drag its rim knob outwards. <span class="ps-watch">Watch for: Γ growing with the area while Γ/A stays the same.</span></div>
     <button class="shell-btn seesim" data-show="stokes" data-live="Γ=#ro-gamma|Γ/A=#ro-goa|ω=#ro-omega">▶ Show me in the sim</button>
   </div>
 </section>
@@ -2009,6 +2027,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <header class="ps-h"><span class="ps-no">08</span><h3>Where it matters</h3></header>
   <ul class="pts">
     <li>Lecture 2: with J held fixed, the density falls at a steady rate. Here v is held fixed and it falls exponentially. Both obey ∂ρ/∂t + ∇·J = 0.</li>
+    <li>Gauss’s law: ∇·E = ρ/ε₀ is the flux box shrunk to a point; the cloud shows it directly.</li>
     <li>Lecture 15: the fields (x², 0, 0), (0, x², 0) and (y, −x, 0) are the course’s examples of curl; the wheel turns at half of it.</li>
     <li>Stokes’ theorem turns the circulation round any loop into the curl summed over the surface it bounds.</li>
   </ul>
@@ -2017,24 +2036,26 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 09 · SUMMARY ============ -->
 <section class="ps-sec" data-short="Summary">
   <header class="ps-h"><span class="ps-no">09</span><h3>Summary</h3></header>
-  <div class="ps-key"><b>In one line.</b> A box of moving charges shows what the divergence of a flow measures, and a paddle wheel held in a flow shows what its curl measures.</div>
+  <div class="ps-key"><b>In one line.</b> Divergence is net flux per unit area, measured by a box; curl is circulation per unit area, measured by a wheel; and charge changes inside a box only through its walls.</div>
   <h4 class="ps-sub">Key points</h4>
   <ul class="pts">
+    <li>Φ = ∮E·n̂ dl = Q<sub>inside</sub>/ε₀ for any box; Φ ÷ A for a small box is ∇·E.</li>
     <li>dQ/dt = −∮J·dS for every box, and ∂ρ/∂t + ∇·J = 0 at every point.</li>
-    <li>The divergence is the outflow per unit volume, the same wherever the box sits in a uniform-divergence flow.</li>
     <li>ω = ½(∇×v)<sub>z</sub>: the curl is the spin of the fluid at a point.</li>
     <li>Stokes’ theorem: Γ round a loop equals the curl summed over its area.</li>
   </ul>
   <h4 class="ps-sub">Common mix-ups</h4>
   <ul class="ps-myth">
-    <li><span>“Dots that only stream through a box leave its count unchanged.”</span> The flow is faster at the far edge, so more leave than come in.</li>
+    <li><span>“Field lines crossing a box mean flux through it.”</span> In equals out when no charge is inside: Φ = 0.</li>
+    <li><span>“Dots that only stream through a box leave its count unchanged.”</span> The flow is faster at the far wall, so more leave than come in.</li>
     <li><span>“Charge may vanish here and reappear there if the total is kept.”</span> Conservation is local.</li>
     <li><span>“Fluid going round in circles means curl.”</span> The 1/r swirl circles with zero curl; straight flow lines can carry curl.</li>
   </ul>
   <h4 class="ps-sub">Things to try on your own</h4>
   <ul class="pts">
-    <li>Drag the box onto the axis and run the spreading flow again; compare the end count.</li>
-    <li>In 0.2(0, x², 0), drag the wheel to x = 0 and watch ω.</li>
+    <li>Put the flux box round both charges of Two charges, then round one; read Φ each time.</li>
+    <li>In the shear flow, drag the wheel to x = 0 and watch the rim arrows and ω.</li>
+    <li>Drag the counting box onto the axis and run the spreading flow again; compare the end count.</li>
   </ul>
 </section>
 
@@ -2078,7 +2099,6 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-main">
-  <div class="plot-title">The plane from above<span class="plot-inline">x–y plane; count in the box against t</span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 
@@ -2091,90 +2111,85 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="aside-zone-head"><h3>Guided Inquiry</h3></div>
       <div id="inq-dots" class="inq-dots"></div>
       <div id="inq-cards" class="aside-zone-body"><div class="inq-step" data-card="1" data-kind="orient">
-  <h4>1 · Charges and a box</h4>
-  <p>Seen from directly above, deep-blue dots of equal charge fill the plane and move with one flow. The box of side ℓ counts the dots inside it, drawn lighter. Drag the box anywhere; ▶ Play runs a 20 s run.</p>
+  <h4>1 · The flux box</h4>
+  <p>A point charge +q sits at the origin and the grey arrows show its field E, longer where the field is stronger. The square round the charge is a flux box: on each face five arrows show the part of E that crosses that face, green pointing out, orange pointing in, and the number beside the face is its flux. Net flux Φ adds the four faces. Drag the box by its inside; drag the corner knob to resize it.</p>
 </div>
-<div class="inq-step" data-gate data-lock-play data-card="2" data-kind="predict">
-  <h4>2 · A box far from the axis</h4>
-  <p>Choose &quot;Charges on the move&quot; and the spreading flow, and leave the box at x = 1.5ℓ, y = 0, far from the axis, where the dots seem only to stream through it from left to right. Before pressing play, predict what happens to the number of dots in the box.</p>
-  <button class="choice" data-fb="The flow is faster at the far edge than at the near one, so more dots leave than come in.">It stays at about 36, since as many dots stream in as stream out</button>
-  <button class="choice" data-fb="Dots come in slowly at the near edge and leave faster at the far one, so none pile up.">It rises, since dots flowing out from the axis pile up in the box</button>
-  <button class="choice" data-fb="The outward flux per unit area is ∇·v = 2a wherever the box sits, not only on the axis.">It falls only for a box on the axis, where the dots start from</button>
-  <button class="choice" data-correct data-fb="The speed a|x| is larger at the far edge than at the near one, so about 41 dots leave and only about 14 come in, and the outward flux per unit area is ∇·v = 2a wherever the box sits.">It falls, and at the same rate as for a box on the axis</button>
+<div class="inq-step" data-gate data-card="2" data-kind="predict">
+  <h4>2 · Charge just outside</h4>
+  <p>The box has moved so the charge sits just outside its left face. Field arrows still cross the box: in on the left, out on the right and through the top and bottom. Predict the net flux Φ.</p>
+  <button class="choice" data-fb="Flux counts direction: the orange arrows on the near face subtract, and they cancel the green ones on the other three faces exactly.">Φ is a little below 1.00 q/ε₀, since most of the field still passes through the box</button>
+  <button class="choice" data-correct data-fb="Every face is crossed, but the inward flux through the near face is exactly cancelled by the outward flux through the other three. With no charge inside, Φ = ∮E·n̂ dl = 0, however close the charge is.">Φ = 0: what comes in through the near face goes out through the other three</button>
+  <button class="choice" data-fb="The near face carries the most flux, but the other three faces together carry exactly as much flux outward.">Φ is negative, since the arrows on the near face point in and that face is closest to the charge</button>
+  <button class="choice" data-fb="Gauss’s law counts only the charge inside the box; the distance to a charge outside makes no difference.">Φ = 1.00 q/ε₀ still, because the charge is so close to the box</button>
   <div class="predict-eval"></div>
 </div>
 <div class="inq-step" data-card="3" data-kind="observe">
-  <h4>3 · Run the spreading flow</h4>
-  <p>Press ▶ Play. Watch the edges flash green as dots come in and orange as they go out, the Entered and Left tallies, and the solid curve in the inset over the 20 s run.</p>
+  <h4>3 · Read the faces</h4>
+  <p>The face numbers are shown now: orange on the near face, green on the other three, adding to 0.00. Drag the box back over the charge and watch Φ snap to 1.00 q/ε₀ with a tick, whatever the size or position of the box: enclosed is enclosed. Try the corner knob, and switch the charge to −q.</p>
 </div>
-<div class="inq-step" data-gate data-lock-play data-card="4" data-kind="predict">
-  <h4>4 · Flow along x</h4>
-  <p>Now choose the flow along x, v = (ax, 0, 0), with the box in the same place. In the spreading flow the box ended the run with about 9 dots. Before pressing play, predict the number it ends with now.</p>
-  <button class="choice" data-correct data-fb="The divergence of (ax, 0, 0) is a, half that of the spreading flow, so the density falls as e&lt;sup&gt;−at&lt;/sup&gt; and halves in the time T instead of falling to a quarter.">About 18, because the dots now spread out in one direction only</button>
-  <button class="choice" data-fb="The speeds along x match, but nothing spreads the dots along y now, so the divergence is a, not 2a.">About 9, because the dots move along x at the same speeds as before</button>
-  <button class="choice" data-fb="None cross those edges, but more dots still leave through the far edge than come in through the near one.">About 36, because no dots leave through the edges parallel to x</button>
-  <button class="choice" data-fb="Losing the spreading along y removes outflow rather than adding any, so the divergence falls from 2a to a.">About 4, because all of the flow now goes through the two edges parallel to y</button>
+<div class="inq-step" data-gate data-card="4" data-kind="predict">
+  <h4>4 · A cloud of charge, and a smaller box</h4>
+  <p>The field is now a uniform cloud of charge density ρ: E = ρr/2ε₀ points outward everywhere and grows with r. The box of side 1.0ℓ sits off centre and reads Φ and Φ ÷ A. Predict what the two do when the side is halved to 0.5ℓ.</p>
+  <button class="choice" data-correct data-fb="The smaller box encloses a quarter of the charge, so Φ falls to a quarter; its area also falls to a quarter, so Φ ÷ A is unchanged and equals ρ/ε₀, the divergence of E.">Φ falls to a quarter and Φ ÷ A stays the same</button>
+  <button class="choice" data-fb="The enclosed charge goes with the area, which falls to a quarter when the side halves.">Φ halves and Φ ÷ A doubles</button>
+  <button class="choice" data-fb="Φ is the charge inside ÷ ε₀, and a quarter of the area holds a quarter of the charge.">Φ stays the same and Φ ÷ A grows four-fold</button>
+  <button class="choice" data-fb="Φ does fall to a quarter, but so does A, so their ratio is unchanged.">Both fall to a quarter</button>
   <div class="predict-eval"></div>
 </div>
 <div class="inq-step" data-card="5" data-kind="observe">
-  <h4>5 · Run the flow along x</h4>
-  <p>Press ▶ Play. Watch which edges flash, and compare the number in the box at the end of the run with the spreading flow.</p>
+  <h4>5 · Φ ÷ A is the divergence</h4>
+  <p>The side is 0.5ℓ now: Φ reads 0.25 and Φ ÷ A still reads 1.00 = ρ/ε₀, with a tick. Drag the box anywhere in the cloud and resize it: Φ ÷ A never changes. The flux per unit area of a small box is ∇·E, and Gauss’s law makes it ρ/ε₀.</p>
 </div>
-<div class="inq-step" data-gate data-lock-play data-card="6" data-kind="predict">
-  <h4>6 · Jumps in the swirl</h4>
-  <p>Choose the swirl and centre the box on the axis. Without jumps the count stays at about 36. Switch on &quot;let charge jump&quot;. Before pressing play, predict what the two curves in the inset do.</p>
-  <button class="choice" data-fb="A jump takes a dot out without crossing an edge, so the dashed curve, built from the edge tallies, does not record it.">Both fall together, since every jump is a dot leaving the box</button>
-  <button class="choice" data-correct data-fb="A dot that vanishes inside the box and reappears on the pad crosses no edge, so the count falls to about 15 while the starting count plus the net inflow rises to about 39; the total is conserved, but the charge in the box no longer changes only by flowing through its boundary, which is the content of ∂ρ/∂t + ∇·J = 0.">The solid curve falls while the dashed curve does not follow it, since the jumping dots never cross an edge</button>
-  <button class="choice" data-fb="The total is unchanged, but the jumped dots sit on the pad, outside the box, without crossing an edge.">Both stay at about 36, since the total charge is unchanged</button>
-  <button class="choice" data-fb="The jumping dots leave the box, so it is the solid count that falls; the dashed curve follows only the edge crossings.">The solid curve stays at about 36 and the dashed curve falls</button>
-  <div class="predict-eval"></div>
+<div class="inq-step" data-card="6" data-kind="observe">
+  <h4>6 · Fields with no divergence</h4>
+  <p>A uniform field E₀ along x: arrows come in through the left face and equal arrows go out through the right, so Φ = 0 wherever the box sits. Choose Two charges: Φ = 0 with both or neither inside, +1 or −1 with one. Divergence lives only where the charge is.</p>
 </div>
-<div class="inq-step" data-card="7" data-kind="observe">
-  <h4>7 · Run the swirl with jumps</h4>
-  <p>Press ▶ Play. Watch the solid and dashed curves in the inset, the grey pad in the top right-hand corner, and the Jumped tally.</p>
-</div>
-<div class="inq-step" data-gate data-card="8" data-kind="predict">
-  <h4>8 · Straight flow lines</h4>
-  <p>Choose &quot;Paddle wheel&quot; and the field (0, x<sup>2</sup>, 0), whose tracers all move in the +y direction along straight lines. Place the wheel at x = 1.5ℓ. Before letting go of it, and then before dragging it to x = −1.5ℓ, predict how it turns in the two places.</p>
+<div class="inq-step" data-gate data-card="7" data-kind="predict">
+  <h4>7 · Straight flow lines</h4>
+  <p>Mode Curl: the fluid flows up the screen in straight lines, faster the farther it is from the y axis (shear flow, v = 0.2(0, x²)). The paddle wheel is held still at x = 1.5ℓ, and the purple arrows show the speed across it. Predict whether it spins when let go, there and then at x = −1.5ℓ.</p>
   <button class="choice" data-fb="Straight lines can still carry a spin: the fluid moves faster on one side of the wheel than on the other.">It does not turn in either place, since the flow lines are straight</button>
   <button class="choice" data-fb="The flow has the same direction, but the faster side moves from one side of the hub to the other.">It turns the same way in both places, since the fluid moves in the same direction</button>
-  <button class="choice" data-correct data-fb="At x = 1.5ℓ the fluid moves faster on the vane farther from the axis, pushing the wheel round anticlockwise; at x = −1.5ℓ the faster vane is again the one farther from the axis, which now lies on the other side of the hub, and (∇×v)&lt;sub&gt;z&lt;/sub&gt; = ∂v&lt;sub&gt;y&lt;/sub&gt;/∂x changes sign with x.">It turns anticlockwise at x = 1.5ℓ and clockwise at x = −1.5ℓ</button>
-  <button class="choice" data-fb="At x = 1.5ℓ the faster fluid is on the vane farther from the axis, which pushes the wheel anticlockwise, not clockwise.">It turns clockwise at x = 1.5ℓ and anticlockwise at x = −1.5ℓ</button>
+  <button class="choice" data-correct data-fb="At x = 1.5ℓ the fluid is faster on the right-hand vane, pushing the wheel round anticlockwise; at x = −1.5ℓ the faster side is the left, so it turns clockwise. (∇×v)&lt;sub&gt;z&lt;/sub&gt; = ∂v&lt;sub&gt;y&lt;/sub&gt;/∂x = 0.4x changes sign with x.">Anticlockwise at x = 1.5ℓ and clockwise at x = −1.5ℓ</button>
+  <button class="choice" data-fb="At x = 1.5ℓ the faster fluid is on the right-hand vane, which pushes the wheel anticlockwise, not clockwise.">Clockwise at x = 1.5ℓ and anticlockwise at x = −1.5ℓ</button>
   <div class="predict-eval"></div>
 </div>
-<div class="inq-step" data-card="9" data-kind="observe">
-  <h4>9 · Let go of the wheel</h4>
-  <p>The wheel is free now. Watch the orange vane and the sign of ω at x = 1.5ℓ. Then drag the hub to x = −1.5ℓ and watch again.</p>
+<div class="inq-step" data-card="8" data-kind="observe">
+  <h4>8 · Read the rim</h4>
+  <p>The wheel is free. Round the rim, green arrows show where the fluid drags it anticlockwise and orange where it drags it clockwise, each as long as the speed along the rim there. Green wins on the right, so Σ v·dl round the rim, the circulation Γ, is positive, and the spin arrow at the hub shows ω. Drag the hub to x = −1.5ℓ: orange wins. Curl at the hub ticks when Γ ÷ A matches it.</p>
 </div>
-<div class="inq-step" data-gate data-card="10" data-kind="predict">
-  <h4>10 · The 1/r swirl</h4>
-  <p>Choose the 1/r swirl, in which the tracers go round the grey core, and place the wheel at a distance ℓ from the axis. Before letting go of it, predict what it does.</p>
-  <button class="choice" data-fb="Going round the core is not spin: here the faster inner fluid cancels the clockwise carrying exactly.">It turns clockwise, as it did in the swirl (y, −x, 0)</button>
-  <button class="choice" data-correct data-fb="The inner vane sees faster fluid than the outer one, which would turn the wheel anticlockwise, but the fluid is also carried round clockwise, and for a speed falling as 1/r the two effects cancel exactly, so the curl is zero everywhere outside the core.">It does not turn, although the fluid circles the core</button>
-  <button class="choice" data-fb="The faster inner fluid would turn it anticlockwise, but the clockwise carrying round the core cancels that exactly.">It turns anticlockwise, since the inner vanes move faster than the outer ones</button>
-  <button class="choice" data-fb="For a speed falling as 1/r the curl is zero everywhere outside the core, near it or far from it.">It turns clockwise near the core and anticlockwise far from it</button>
+<div class="inq-step" data-gate data-card="9" data-kind="predict">
+  <h4>9 · Free vortex</h4>
+  <p>Now a free vortex: the fluid circles the grey core with a speed falling as 1/r. The wheel is held at a distance ℓ from the centre. Predict what it does when let go.</p>
+  <button class="choice" data-fb="Going round the core is not spin: the faster inner fluid cancels the clockwise carrying exactly.">It turns clockwise, carried round with the fluid</button>
+  <button class="choice" data-correct data-fb="The inner side of the rim sees faster fluid, dragging the wheel anticlockwise (green), the outer side is carried round clockwise (orange), and for a speed falling as 1/r the two cancel exactly: Γ = 0, and the curl is zero everywhere outside the core.">It does not turn, although the fluid circles the core</button>
+  <button class="choice" data-fb="The faster inner fluid would turn it anticlockwise, but the clockwise carrying round the core cancels that exactly.">It turns anticlockwise, since the inner side of the rim moves faster</button>
+  <button class="choice" data-fb="For a speed falling as 1/r the curl is zero everywhere outside the core, near it or far from it.">Clockwise near the core and anticlockwise far out</button>
   <div class="predict-eval"></div>
+</div>
+<div class="inq-step" data-card="10" data-kind="observe">
+  <h4>10 · Green and orange cancel</h4>
+  <p>Let go: the rim shows green arrows on its inner side and orange on its outer side, equal in total, and Γ reads 0.000. The wheel does not spin though the whole fluid goes round. Drag the hub closer to the core or farther out: still zero. Circling is not curl.</p>
 </div>
 <div class="inq-step" data-card="11" data-kind="observe">
-  <h4>11 · Let go in the 1/r swirl</h4>
-  <p>The wheel is free now. Watch the orange vane and ω. Then drag the hub nearer the core or farther out and watch again.</p>
+  <h4>11 · Rigid rotation and the rim</h4>
+  <p>Rigid rotation, v = 0.4(y, −x): every rim arrow is orange and the same length, and Γ ÷ A = −0.800 s⁻¹ equals the curl, with a tick, wherever the hub sits. Drag the rim knob out to 0.8ℓ: Γ grows four-fold with the area while Γ ÷ A stays put. That is Stokes’ theorem: Γ round a loop equals the curl summed over its area.</p>
 </div>
-<div class="inq-step" data-gate data-card="12" data-kind="predict">
-  <h4>12 · A larger rim</h4>
-  <p>Choose the swirl (y, −x, 0) and put the wheel, at its default radius 0.4ℓ, at the origin. Note the circulation Γ round its rim. Before dragging the rim out to a radius 0.8ℓ, predict the new values of Γ and of Γ/A.</p>
-  <button class="choice" data-correct data-fb="The large rim encloses four times the area, which can be tiled by small loops each carrying the same circulation per unit area, and the contributions from their shared edges cancel, leaving only the outer rim; this is Stokes' theorem, ∮&lt;sub&gt;C&lt;/sub&gt; v·dx = ∫&lt;sub&gt;S&lt;/sub&gt; (∇×v)·dS.">Γ grows four-fold and Γ/A is unchanged</button>
-  <button class="choice" data-fb="The fluid on a rim twice as large also moves twice as fast, so Γ grows with the area, not the length.">Γ doubles, in proportion to the length of the rim, and Γ/A halves</button>
-  <button class="choice" data-fb="The same curl everywhere fixes Γ per unit area; a rim enclosing four times the area carries four times Γ.">Γ and Γ/A are both unchanged, since the curl is the same everywhere</button>
-  <button class="choice" data-fb="Γ and the area A both grow four-fold, so their ratio stays the same.">Γ grows four-fold and so does Γ/A</button>
+<div class="inq-step" data-gate data-lock-play data-card="12" data-kind="predict">
+  <h4>12 · Does the count still add up?</h4>
+  <p>Mode Conservation: dots of charge swirl round the origin, and the box centred on the axis counts them. Inside = start + came in − went out, every change through a wall. Teleport a charge (unphysical test) is on: a dot inside will vanish and reappear on the pad beside the plot, crossing no wall. Before pressing play, predict what the two curves in the plot do.</p>
+  <button class="choice" data-fb="A teleport takes a dot out without crossing a wall, so the dashed curve, built from the wall tallies, never records it.">Both fall together, since every teleport is a dot leaving the box</button>
+  <button class="choice" data-correct data-fb="A dot that vanishes inside the box and reappears on the pad crosses no wall, so the tallies miss it and the gap between the curves is the number teleported. The total charge is unchanged, yet the box’s equation fails. That is why charge conservation must be local: ∂ρ/∂t + ∇·J = 0.">The solid curve falls while the dashed one does not: Inside ≠ start + in − out</button>
+  <button class="choice" data-fb="The total is unchanged, but the teleported dots sit on the pad, outside the box, without crossing a wall.">Both stay flat, since the total charge is unchanged</button>
+  <button class="choice" data-fb="The teleported dots leave the box, so it is the solid count that falls; the dashed curve follows only the wall crossings.">The dashed curve falls and the solid one stays flat</button>
   <div class="predict-eval"></div>
 </div>
 <div class="inq-step" data-card="13" data-kind="observe">
-  <h4>13 · Drag the rim out</h4>
-  <p>Drag the rim outwards until the wheel's radius is 0.8ℓ. Watch the Γ and Γ/A readouts as it grows.</p>
+  <h4>13 · Watch the gap open</h4>
+  <p>Press ▶ Play. A red ring marks each dot that vanishes, the dots pile up on the pad beside the plot, the gap between the curves is labelled “jumped” and the Inside row turns red. Then switch Teleport off and choose the spreading flow: the count falls honestly, through the walls, because ∇·J &gt; 0 here. The divergence of the current is the charge leaving per unit area.</p>
 </div>
 <div class="inq-step" data-card="14" data-kind="synthesis">
-  <h4>14 · Two local measures</h4>
-  <p>A box measures ∇·v by the net outflow per unit area through its edges; a wheel measures (∇×v)<sub>z</sub> as twice its spin. Both describe the flow at a point, not its overall shape.</p>
+  <h4>14 · Three faces of one idea</h4>
+  <p>A flux box reads ∇·E as net flux per unit area, and Gauss’s law makes that the charge inside ÷ ε₀. A paddle wheel reads (∇×v)<sub>z</sub> as circulation per unit area, twice its spin. A counting box shows why ∂ρ/∂t = −∇·J: the charge inside changes only by what crosses the walls.</p>
 </div></div>
       <div class="inq-listen">
         <span class="inq-listen-lab">Listen</span>
@@ -2196,21 +2211,30 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-body">
 <div class="ctrl-box" id="box-mode">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Mode</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Mode" data-kit-seg="mode"><button type="button" class="kit-seg-btn active" data-value="charges" role="radio" aria-checked="true">Charges on the move</button><button type="button" class="kit-seg-btn" data-value="wheel" role="radio" aria-checked="false">Paddle wheel</button></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Mode" data-kit-seg="mode"><button type="button" class="kit-seg-btn active" data-value="div" role="radio" aria-checked="true">Divergence</button><button type="button" class="kit-seg-btn" data-value="wheel" role="radio" aria-checked="false">Curl</button><button type="button" class="kit-seg-btn" data-value="charges" role="radio" aria-checked="false">Conservation</button></div>
+</div>
+<div class="ctrl-box" id="box-fieldD">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Field</span></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Field" data-kit-seg="fieldD"><button type="button" class="kit-seg-btn active" data-value="point" role="radio" aria-checked="true">Point charge</button><button type="button" class="kit-seg-btn" data-value="cloud" role="radio" aria-checked="false">Uniform charge cloud</button><button type="button" class="kit-seg-btn" data-value="uniform" role="radio" aria-checked="false">Uniform field</button><button type="button" class="kit-seg-btn" data-value="two" role="radio" aria-checked="false">Two charges</button></div>
+</div>
+<div class="ctrl-box" id="box-signD">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Charge</span></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Charge" data-kit-seg="signD"><button type="button" class="kit-seg-btn active" data-value="pos" role="radio" aria-checked="true">+q</button><button type="button" class="kit-seg-btn" data-value="neg" role="radio" aria-checked="false">−q</button></div>
 </div>
 <div class="ctrl-box" id="box-fieldC">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Field</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Field" data-kit-seg="fieldC"><button type="button" class="kit-seg-btn active" data-value="spread" role="radio" aria-checked="true">spreading a(x, y, 0)</button><button type="button" class="kit-seg-btn" data-value="swirl" role="radio" aria-checked="false">swirling a(−y, x, 0)</button><button type="button" class="kit-seg-btn" data-value="alongx" role="radio" aria-checked="false">along x (ax, 0, 0)</button></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Field" data-kit-seg="fieldC"><button type="button" class="kit-seg-btn active" data-value="spread" role="radio" aria-checked="true">spreading · v = a(x, y)</button><button type="button" class="kit-seg-btn" data-value="swirl" role="radio" aria-checked="false">swirling · v = a(−y, x)</button><button type="button" class="kit-seg-btn" data-value="alongx" role="radio" aria-checked="false">along x · v = (ax, 0)</button></div>
 </div>
 <div class="ctrl-box" id="box-jump">
-  <label class="kit-toggle"><span class="ctrl-box-label">Let charge jump</span><input type="checkbox" id="p-jump"></label>
+  <label class="kit-toggle"><span class="ctrl-box-label">Teleport a charge (unphysical test)</span><input type="checkbox" id="p-jump"></label>
+  <small class="ctrl-sub">a dot inside vanishes and reappears on the pad without crossing a wall</small>
 </div>
 <div class="ctrl-box" id="box-jArrows" data-no-reset>
   <label class="kit-toggle"><span class="ctrl-box-label">J arrows</span><input type="checkbox" id="p-jArrows"></label>
 </div>
 <div class="ctrl-box" id="box-fieldW">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Field</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Field" data-kit-seg="fieldW"><button type="button" class="kit-seg-btn active" data-value="x2" role="radio" aria-checked="true">(x<sup>2</sup>, 0, 0)</button><button type="button" class="kit-seg-btn" data-value="x2y" role="radio" aria-checked="false">(0, x<sup>2</sup>, 0)</button><button type="button" class="kit-seg-btn" data-value="swirl" role="radio" aria-checked="false">(y, −x, 0)</button><button type="button" class="kit-seg-btn" data-value="vortex" role="radio" aria-checked="false">1/r swirl</button></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Field" data-kit-seg="fieldW"><button type="button" class="kit-seg-btn" data-value="x2" role="radio" aria-checked="false">Straight flow, speed ∝ x<sup>2</sup></button><button type="button" class="kit-seg-btn active" data-value="x2y" role="radio" aria-checked="true">Shear flow (0, x<sup>2</sup>)</button><button type="button" class="kit-seg-btn" data-value="swirl" role="radio" aria-checked="false">Rigid rotation</button><button type="button" class="kit-seg-btn" data-value="vortex" role="radio" aria-checked="false">Free vortex (1/r)</button></div>
 </div>
 
 
@@ -2220,15 +2244,22 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
+<div class="stat-row" id="row-phi"><span class="stat-label"><span>Net flux Φ<small class="ro-sub">∮ E·n̂ dl round the box</small></span></span><span class="stat-value" id="ro-phi">—</span></div>
+<div class="stat-row" id="row-qin"><span class="stat-label"><span>Charge inside ÷ ε₀</span></span><span class="stat-value" id="ro-qin">—</span></div>
+<div class="stat-row" id="row-areaD"><span class="stat-label"><span>Box area A</span></span><span class="stat-value" id="ro-areaD">—</span></div>
+<div class="stat-row" id="row-phiA"><span class="stat-label"><span>Φ ÷ A<small class="ro-sub">flux per unit area</small></span></span><span class="stat-value" id="ro-phiA">—</span></div>
+<div class="stat-row" id="row-rhoE"><span class="stat-label"><span>ρ ÷ ε₀<small class="ro-sub">the cloud’s divergence</small></span></span><span class="stat-value" id="ro-rhoE">—</span></div>
+<div class="stat-row" id="row-omega"><span class="stat-label"><span>Spin rate ω<small class="ro-sub">= ½ curl</small></span></span><span class="stat-value" id="ro-omega">—</span></div>
+<div class="stat-row" id="row-gamma"><span class="stat-label"><span>Circulation Γ<small class="ro-sub">= Σ v·dl round the rim</small></span></span><span class="stat-value" id="ro-gamma">—</span></div>
+<div class="stat-row" id="row-areaW"><span class="stat-label"><span>Rim area A</span></span><span class="stat-value" id="ro-areaW">—</span></div>
+<div class="stat-row" id="row-goa"><span class="stat-label"><span>Γ ÷ A</span></span><span class="stat-value" id="ro-goa">—</span></div>
+<div class="stat-row" id="row-curl"><span class="stat-label"><span>Curl at the hub (∇×v)<sub>z</sub></span></span><span class="stat-value" id="ro-curl">—</span></div>
 <div class="stat-row" id="row-t"><span class="stat-label"><span>t</span></span><span class="stat-value" id="ro-t">—</span></div>
-<div class="stat-row" id="row-nin"><span class="stat-label"><span>N in box</span></span><span class="stat-value" id="ro-nin">—</span></div>
-<div class="stat-row" id="row-nent"><span class="stat-label"><span>Entered</span></span><span class="stat-value" id="ro-nent">—</span></div>
-<div class="stat-row" id="row-nleft"><span class="stat-label"><span>Left</span></span><span class="stat-value" id="ro-nleft">—</span></div>
-<div class="stat-row" id="row-njump"><span class="stat-label"><span>Jumped</span></span><span class="stat-value" id="ro-njump">—</span></div>
-<div class="stat-row" id="row-wpos"><span class="stat-label"><span>Hub (x, y)</span></span><span class="stat-value" id="ro-wpos">—</span></div>
-<div class="stat-row" id="row-omega"><span class="stat-label"><span>ω</span></span><span class="stat-value" id="ro-omega">—</span></div>
-<div class="stat-row" id="row-gamma"><span class="stat-label"><span>Γ</span></span><span class="stat-value" id="ro-gamma">—</span></div>
-<div class="stat-row" id="row-goa"><span class="stat-label"><span>Γ/A</span></span><span class="stat-value" id="ro-goa">—</span></div>
+<div class="stat-row" id="row-nin"><span class="stat-label"><span>Inside the box</span></span><span class="stat-value" id="ro-nin">—</span></div>
+<div class="stat-row" id="row-nent"><span class="stat-label"><span>Came in</span></span><span class="stat-value" id="ro-nent">—</span></div>
+<div class="stat-row" id="row-nleft"><span class="stat-label"><span>Went out</span></span><span class="stat-value" id="ro-nleft">—</span></div>
+<div class="stat-row" id="row-njump"><span class="stat-label"><span>Teleported</span></span><span class="stat-value" id="ro-njump">—</span></div>
+<div class="stat-row" id="row-conserv"><span class="stat-label"><span>Inside = start + in − out?</span></span><span class="stat-value" id="ro-conserv">—</span></div>
 </div></div>
 </div></div>
 
@@ -3872,7 +3903,7 @@ window.Kit = (function () {
   const pause = () => { if (sketching) return; if (advancing) ended = true; if (window.Shell && Shell.setPlaying) Shell.setPlaying(false); setTimeout(updateButtons, 0); };
   const defaultOf = (p) => p.type === 'slider' ? snap(p.default, p.step, p.min, p.decimals) : p.default;
   function resetDefaults(reason = 'reset') {
-    for (const p of manifest().params || []) { P[p.id] = defaultOf(p); writeDom(p, P[p.id]); }
+    for (const p of manifest().params || []) { if (reason === 'free' && p.keepOnFree && P[p.id] !== undefined) { writeDom(p, P[p.id]); continue; } P[p.id] = defaultOf(p); writeDom(p, P[p.id]); }   // keepOnFree: the mode survives opening a layer
     S = SIM.state(P, Kit, reason);
   }
   function bindControls() {
@@ -4095,7 +4126,7 @@ window.Kit = (function () {
     const go = () => { if (token !== pace || freeMode) return; if (wantPlay) play(); };
     setTimeout(() => {
       if (token !== pace) return;
-      if (narrating) onNarrationEnd = go; else go();
+      if (narrating && !st.play) onNarrationEnd = go; else go();   // a card that plays (the wheel's) starts at once, not when its narration ends
     }, HOLD_MS);
   }
   function freeExplore() {
@@ -4217,21 +4248,28 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Divergence and Curl","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"mode","type":"segmented","label":"Mode","default":"charges","options":[{"value":"charges","label":"Charges on the move"},{"value":"wheel","label":"Paddle wheel"}],"help":"Switches between the box of moving charges and the paddle wheel in a flow.","domId":"p-mode"},{"id":"fieldC","type":"segmented","label":"Field","default":"spread","showWhen":{"mode":"charges"},"options":[{"value":"spread","label":"spreading a(x, y, 0)"},{"value":"swirl","label":"swirling a(−y, x, 0)"},{"value":"alongx","label":"along x (ax, 0, 0)"}],"help":"Chooses the flow that carries the dots; the run starts again from a fresh spread.","domId":"p-fieldC"},{"id":"jump","type":"toggle","label":"Let charge jump","default":false,"showWhen":{"mode":"charges"},"help":"Dots inside the box vanish now and then and reappear on the grey pad.","domId":"p-jump"},{"id":"jArrows","type":"toggle","label":"J arrows","default":false,"view":true,"showWhen":{"mode":"charges"},"help":"Adds arrows of the current density J = ρv on a 9 × 9 grid.","domId":"p-jArrows"},{"id":"fieldW","type":"segmented","label":"Field","default":"x2","showWhen":{"mode":"wheel"},"options":[{"value":"x2","label":"(x^2, 0, 0)"},{"value":"x2y","label":"(0, x^2, 0)"},{"value":"swirl","label":"(y, −x, 0)"},{"value":"vortex","label":"1/r swirl"}],"help":"Chooses the velocity field of the fluid round the wheel.","domId":"p-fieldW"}],"readouts":[{"id":"t","label":"t","key":"tS","decimals":1,"unit":"s","showWhen":{"mode":"charges"},"domId":"ro-t","rowId":"row-t"},{"id":"nin","label":"N in box","key":"nIn","decimals":0,"unit":"","showWhen":{"mode":"charges"},"domId":"ro-nin","rowId":"row-nin"},{"id":"nent","label":"Entered","key":"nEnt","decimals":0,"unit":"","showWhen":{"mode":"charges"},"domId":"ro-nent","rowId":"row-nent"},{"id":"nleft","label":"Left","key":"nLeft","decimals":0,"unit":"","showWhen":{"mode":"charges"},"domId":"ro-nleft","rowId":"row-nleft"},{"id":"njump","label":"Jumped","key":"nJump","decimals":0,"unit":"","showWhen":{"mode":"charges"},"domId":"ro-njump","rowId":"row-njump"},{"id":"wpos","label":"Hub (x, y)","key":"wpos","showWhen":{"mode":"wheel"},"domId":"ro-wpos","rowId":"row-wpos"},{"id":"omega","label":"ω","key":"omega","decimals":3,"unit":"rad/s","signed":true,"showWhen":{"mode":"wheel"},"domId":"ro-omega","rowId":"row-omega"},{"id":"gamma","label":"Γ","key":"gamma","decimals":3,"unit":"ℓ^2/s","signed":true,"showWhen":{"mode":"wheel"},"domId":"ro-gamma","rowId":"row-gamma"},{"id":"goa","label":"Γ/A","key":"gOverA","decimals":3,"unit":"s^{-1}","signed":true,"showWhen":{"mode":"wheel"},"domId":"ro-goa","rowId":"row-goa"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"mode":"charges","fieldC":"spread","jump":false,"jArrows":false},"restart":true,"pause":true},{"set":{"mode":"charges","fieldC":"spread","jump":false},"pause":true},{"set":{"mode":"charges","fieldC":"spread","jump":false},"pause":true,"try":["play"]},{"set":{"mode":"charges","fieldC":"alongx","jump":false},"restart":true,"pause":true},{"set":{"mode":"charges","fieldC":"alongx","jump":false},"pause":true,"try":["play"]},{"set":{"mode":"charges","fieldC":"swirl","jump":true},"restart":true,"pause":true},{"set":{"mode":"charges","fieldC":"swirl","jump":true},"pause":true,"try":["play"]},{"set":{"mode":"wheel","fieldW":"x2y"},"play":true},{"set":{"mode":"wheel","fieldW":"x2y"},"play":true},{"set":{"mode":"wheel","fieldW":"vortex"},"play":true},{"set":{"mode":"wheel","fieldW":"vortex"},"play":true},{"set":{"mode":"wheel","fieldW":"swirl"},"play":true},{"set":{"mode":"wheel","fieldW":"swirl"},"play":true},{"set":{"mode":"wheel","fieldW":"swirl"},"play":true}],"audit":null};
-// A box of moving charges and a paddle wheel. Lengths in ℓ (the fixed unit of length), times in s.
+window.__SIM_MANIFEST = {"title":"Divergence and Curl","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"mode","type":"segmented","label":"Mode","default":"div","keepOnFree":true,"options":[{"value":"div","label":"Divergence"},{"value":"wheel","label":"Curl"},{"value":"charges","label":"Conservation"}],"help":"Three scenes: a flux box in a static electric field, a paddle wheel in a flowing fluid, and a box that counts moving charges.","domId":"p-mode"},{"id":"fieldD","type":"segmented","label":"Field","default":"point","showWhen":{"mode":"div"},"options":[{"value":"point","label":"Point charge"},{"value":"cloud","label":"Uniform charge cloud"},{"value":"uniform","label":"Uniform field"},{"value":"two","label":"Two charges"}],"help":"The static electric field the flux box sits in.","domId":"p-fieldD"},{"id":"signD","type":"segmented","label":"Charge","default":"pos","showWhen":{"mode":"div","fieldD":"point"},"options":[{"value":"pos","label":"+q"},{"value":"neg","label":"−q"}],"help":"The sign of the point charge.","domId":"p-signD"},{"id":"fieldC","type":"segmented","label":"Field","default":"spread","showWhen":{"mode":"charges"},"options":[{"value":"spread","label":"spreading · v = a(x, y)"},{"value":"swirl","label":"swirling · v = a(−y, x)"},{"value":"alongx","label":"along x · v = (ax, 0)"}],"help":"Chooses the flow that carries the dots; the run starts again from a fresh spread.","domId":"p-fieldC"},{"id":"jump","type":"toggle","label":"Teleport a charge (unphysical test)","default":false,"showWhen":{"mode":"charges"},"help":"A dot inside the box vanishes and reappears on the pad beside the plot without crossing a wall.","domId":"p-jump"},{"id":"jArrows","type":"toggle","label":"J arrows","default":false,"view":true,"showWhen":{"mode":"charges"},"help":"Adds arrows of the current density J = ρv on a 9 × 9 grid.","domId":"p-jArrows"},{"id":"fieldW","type":"segmented","label":"Field","default":"x2y","showWhen":{"mode":"wheel"},"options":[{"value":"x2","label":"Straight flow, speed ∝ x²"},{"value":"x2y","label":"Shear flow (0, x²)"},{"value":"swirl","label":"Rigid rotation"},{"value":"vortex","label":"Free vortex (1/r)"}],"help":"Chooses the velocity field of the fluid round the wheel.","domId":"p-fieldW"}],"readouts":[{"id":"phi","label":"Net flux Φ","key":"phi","showWhen":{"mode":"div"},"domId":"ro-phi","rowId":"row-phi"},{"id":"qin","label":"Charge inside ÷ ε₀","key":"qin","showWhen":{"mode":"div"},"domId":"ro-qin","rowId":"row-qin"},{"id":"areaD","label":"Box area A","key":"areaD","showWhen":{"mode":"div"},"domId":"ro-areaD","rowId":"row-areaD"},{"id":"phiA","label":"Φ ÷ A","key":"phiA","showWhen":{"mode":"div"},"domId":"ro-phiA","rowId":"row-phiA"},{"id":"rhoE","label":"ρ ÷ ε₀","key":"rhoE","showWhen":{"mode":"div","fieldD":"cloud"},"domId":"ro-rhoE","rowId":"row-rhoE"},{"id":"omega","label":"Spin rate ω","key":"omega","showWhen":{"mode":"wheel"},"domId":"ro-omega","rowId":"row-omega","decimals":3,"unit":"rad/s","signed":true},{"id":"gamma","label":"Circulation Γ","key":"gamma","showWhen":{"mode":"wheel"},"domId":"ro-gamma","rowId":"row-gamma","decimals":3,"unit":"ℓ^2/s","signed":true},{"id":"areaW","label":"Rim area A","key":"areaW","showWhen":{"mode":"wheel"},"domId":"ro-areaW","rowId":"row-areaW"},{"id":"goa","label":"Γ ÷ A","key":"gOverA","showWhen":{"mode":"wheel"},"domId":"ro-goa","rowId":"row-goa","decimals":3,"unit":"s^{-1}","signed":true},{"id":"curl","label":"Curl at the hub","key":"curlz","showWhen":{"mode":"wheel"},"domId":"ro-curl","rowId":"row-curl"},{"id":"t","label":"t","key":"tS","showWhen":{"mode":"charges"},"domId":"ro-t","rowId":"row-t","decimals":1,"unit":"s"},{"id":"nin","label":"Inside the box","key":"nIn","showWhen":{"mode":"charges"},"domId":"ro-nin","rowId":"row-nin","decimals":0,"unit":""},{"id":"nent","label":"Came in","key":"nEnt","showWhen":{"mode":"charges"},"domId":"ro-nent","rowId":"row-nent","decimals":0,"unit":""},{"id":"nleft","label":"Went out","key":"nLeft","showWhen":{"mode":"charges"},"domId":"ro-nleft","rowId":"row-nleft","decimals":0,"unit":""},{"id":"njump","label":"Teleported","key":"nJump","showWhen":{"mode":"charges"},"domId":"ro-njump","rowId":"row-njump","decimals":0,"unit":""},{"id":"conserv","label":"Inside = start + in − out?","key":"conserv","showWhen":{"mode":"charges"},"domId":"ro-conserv","rowId":"row-conserv"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"mode":"div","fieldD":"point","signD":"pos"},"restart":true,"pause":true},{"set":{"mode":"div","fieldD":"point","signD":"pos"},"pause":true},{"set":{"mode":"div","fieldD":"point","signD":"pos"},"pause":true},{"set":{"mode":"div","fieldD":"cloud"},"pause":true},{"set":{"mode":"div","fieldD":"cloud"},"pause":true},{"set":{"mode":"div","fieldD":"uniform"},"pause":true},{"set":{"mode":"wheel","fieldW":"x2y"},"play":true},{"set":{"mode":"wheel","fieldW":"x2y"},"play":true},{"set":{"mode":"wheel","fieldW":"vortex"},"play":true},{"set":{"mode":"wheel","fieldW":"vortex"},"play":true},{"set":{"mode":"wheel","fieldW":"swirl"},"play":true},{"set":{"mode":"charges","fieldC":"swirl","jump":true,"jArrows":false},"restart":true,"pause":true},{"set":{"mode":"charges","fieldC":"swirl","jump":true,"jArrows":false},"pause":true,"try":["play"]},{"set":{"mode":"charges","fieldC":"spread","jump":false,"jArrows":true},"restart":true,"play":true}],"audit":null};
+// Divergence and Curl: three modes. Lengths in ℓ (the fixed unit of length), times in s.
+// Divergence: a static electric field with a flux box (Φ = ∮E·n̂ dl in units where a point charge q gives Φ = q/ε₀ exactly).
+// Curl: a paddle wheel in a flowing fluid, with the reading layer (arrow grid, rim arrows, spin arrow). Conservation: the
+// moving charges, the counting box and the teleport test.
 const T = 20, A = Math.LN2 / T;                          // a run lasts T; a = ln 2 / T, so aT = ln 2
-const HC = 2.5, HW = 2;                                  // half-widths of the view: Charges on the move, Paddle wheel
+const HC = 2.5, HW = 2, HD = 2;                          // half-widths of the view: Conservation, Curl, Divergence
 const DENS = 6, SEED = 3.6, R_DOT = 0.035, JIT = 0.2;    // grid spacing ℓ/6 (36 per ℓ²); seeded out to ±3.6ℓ so the swirl never empties a corner; dot radius; jitter (× spacing)
 const BOX_LIM = 1.8, FLASH = 0.4, SAMPLE = 0.1;          // box centre within ±1.8ℓ; an edge flashes for 0.4 s; inset sampling (s)
-const PAD = { x0: 1.9, x1: 2.44, y0: 1.9, y1: 2.44 }, PAD_N = 7;   // the grey pad in the top right-hand corner, 7 × 7 places
+const PAD_N = 7;                                         // the teleport pad: 7 × 7 places, drawn beside the inset (outside the plane)
 const JN = 9, JLEN = 0.4, JMIN = 0.08, J1 = 2 * A;       // J arrows: 9 × 9, length 0.4ℓ(|J|/J1)^½, at least 0.08ℓ; J1 = ρ0·a·2ℓ (J in units of ρ0)
 const K1 = 0.2, K2 = 0.4, CORE = 0.3, B_MIN = 0.25, B_MAX = 1;   // field constants (per ℓ per s; per s); core radius; rim radius range
 const NTR = 250, LIFE = 4, TAIL = 0.4, FADE = 0.6, NR = 360;     // tracers: count, life, streak (s), fade in and out (s); rim samples for Γ
-const GEO0 = { bx: 1.5, by: 0, wx: 1.5, wy: 0, wb: 0.4 };       // box centre; wheel hub and rim radius
-const PREDICT = new Set([1, 3, 5, 7, 9, 11]);            // predict cards: the scene is not edited before the student commits
-const HOLD = new Set([7, 9]);                            // "before letting go of it": the wheel is held on these cards
-const SETUP = { 5: { bx: 0, by: 0 }, 6: { bx: 0, by: 0 }, 9: { wx: 1, wy: 0 }, 10: { wx: 1, wy: 0 },
-  11: { wx: 0, wy: 0 }, 12: { wx: 0, wy: 0 }, 13: { wx: 1.2, wy: 0.8 } };
+const BS_MIN = 0.25, BS_MAX = 1.5, D_LIM = 1.7;          // flux box: side range; centre within ±1.7ℓ
+const GEO0 = { bx: 1.5, by: 0, wx: 1.5, wy: 0, wb: 0.4, dx: 0, dy: 0, bs: 0.8 };   // counting box centre; wheel hub and rim radius; flux box centre and side
+const CH2 = 0.8;                                         // Two charges: ±q at (±0.8ℓ, 0)
+const DOM = { div: { hx: HD, hy: HD }, wheel: { hx: HW, hy: HW }, charges: { hx: HC, hy: HC } };   // the drawn domain per mode: ±hx × ±hy ℓ, widened to fill the stage at equal scale (set by the live paint)
+const PREDICT = new Set([1, 3, 6, 8, 11]);               // predict cards (0-based): the student's hand is off the scene until they commit
+const HOLD = new Set([6, 8]);                            // wheel predict cards: the wheel is held (its readouts withheld) until the student commits
+const HOLD_D = new Set([1]);                             // the flux-box predict card: Φ, the face numbers and the tint are withheld until the student commits
+const SETUP = { 1: { dx: 1.1, dy: 0, bs: 0.8 }, 2: { dx: 1.1, dy: 0, bs: 0.8 }, 3: { dx: 0.6, dy: 0.4, bs: 1.0 }, 4: { dx: 0.6, dy: 0.4, bs: 0.5 }, 5: { dx: 0.6, dy: 0.4, bs: 1.0 },
+  6: { wx: 1.5, wy: 0 }, 7: { wx: 1.5, wy: 0 }, 8: { wx: 1, wy: 0 }, 9: { wx: 1, wy: 0 }, 10: { wx: 0, wy: 0, wb: 0.4 }, 11: { bx: 0, by: 0 }, 12: { bx: 0, by: 0 }, 13: { bx: 1.5, by: 0 } };
 const PAL = {
   dot: { dark: '#60a5fa', light: '#1e3a8a' },
   dotIn: { dark: '#bfdbfe', light: '#3b82f6' },
@@ -4259,6 +4297,12 @@ function vFluid(f, x, y) {
   if (f === 'swirl') return [K2 * y, -K2 * x];
   const r2 = Math.max(x * x + y * y, 1e-6); return [K2 * y / r2, -K2 * x / r2];   // (y, −x, 0)ℓ²/r²
 }
+function curlFluid(f, x, y) {                            // (∇×v)_z, exact
+  if (f === 'x2') return 0;
+  if (f === 'x2y') return 2 * K1 * x;
+  if (f === 'swirl') return -2 * K2;
+  return 0;                                              // 1/r swirl: zero outside the core
+}
 function wheelPhys(f, gm) {                              // Γ = ∮v·dx anticlockwise round the rim; ω = Γ/2πb²
   const b = gm.wb, h = 2 * Math.PI / NR; let G = 0;
   for (let k = 0; k < NR; k++) {
@@ -4267,6 +4311,41 @@ function wheelPhys(f, gm) {                              // Γ = ∮v·dx anticl
   }
   G = clean(G); const area = Math.PI * b * b;
   return { G, GA: clean(G / area), w: clean(G / (2 * area)) };
+}
+// ── the electric fields of the flux box (2D: a line charge q gives Φ = q round any loop that encloses it; units q/ε₀) ──
+function chargesD(p) {                                   // the point charges of the field: [x, y, q]
+  if (p.fieldD === 'point') return [[0, 0, p.signD === 'neg' ? -1 : 1]];
+  if (p.fieldD === 'two') return [[-CH2, 0, 1], [CH2, 0, -1]];
+  return [];
+}
+function eField(p, x, y) {
+  if (p.fieldD === 'cloud') return [0.5 * x, 0.5 * y];   // ρ = 1: E = ρ r / 2, ∇·E = ρ = 1
+  if (p.fieldD === 'uniform') return [1, 0];             // E₀ = 1 along x: ∇·E = 0
+  let ex = 0, ey = 0;
+  for (const [cx, cy, q] of chargesD(p)) { const dx = x - cx, dy = y - cy, r2 = Math.max(dx * dx + dy * dy, 1e-6); ex += q * dx / (2 * Math.PI * r2); ey += q * dy / (2 * Math.PI * r2); }
+  return [ex, ey];
+}
+const GL = [[-0.9815606342, 0.0471753364], [-0.9041172564, 0.1069393260], [-0.7699026742, 0.1600783285], [-0.5873179543, 0.2031674267], [-0.3678314990, 0.2334925365], [-0.1252334085, 0.2491470458],
+  [0.1252334085, 0.2491470458], [0.3678314990, 0.2334925365], [0.5873179543, 0.2031674267], [0.7699026742, 0.1600783285], [0.9041172564, 0.1069393260], [0.9815606342, 0.0471753364]];   // 12-point Gauss–Legendre on [−1, 1]
+function faceFlux(p, gm, e) {                            // outward flux through one face of the flux box: 0 left, 1 right, 2 bottom, 3 top (4 panels × 12 points)
+  const h = gm.bs / 2, cx = gm.dx, cy = gm.dy; let F = 0;
+  for (let s = 0; s < 4; s++) for (const [u, w] of GL) {
+    const t = (-1 + (s + 0.5) / 2 + u / 4) * h;          // position along the face in (−h, h)
+    let x, y, En;
+    if (e === 0) { x = cx - h; y = cy + t; En = -eField(p, x, y)[0]; }
+    else if (e === 1) { x = cx + h; y = cy + t; En = eField(p, x, y)[0]; }
+    else if (e === 2) { x = cx + t; y = cy - h; En = -eField(p, x, y)[1]; }
+    else { x = cx + t; y = cy + h; En = eField(p, x, y)[1]; }
+    F += En * w * h / 4;                                 // panel half-length is h/4
+  }
+  return F;
+}
+function boxPhys(p, gm) {
+  const F = [0, 1, 2, 3].map((e) => faceFlux(p, gm, e)), phi = F.reduce((a, b) => a + b, 0), area = gm.bs * gm.bs;
+  let qin = null;                                        // charge inside ÷ ε₀, where the field has sources
+  if (p.fieldD === 'cloud') qin = area;
+  else if (p.fieldD !== 'uniform') { qin = 0; for (const [cx, cy, q] of chargesD(p)) if (Math.abs(cx - gm.dx) < gm.bs / 2 && Math.abs(cy - gm.dy) < gm.bs / 2) qin += q; }
+  return { F, phi: clean(phi), area, phiA: clean(phi / area), qin };
 }
 const inBox = (gm, x, y) => x > gm.bx - 0.5 && x < gm.bx + 0.5 && y > gm.by - 0.5 && y < gm.by + 0.5;
 function crossing(px, py, qx, qy, gm) {                  // the edge a step from p to q crosses first: 0 left, 1 right, 2 bottom, 3 top
@@ -4277,22 +4356,26 @@ function crossing(px, py, qx, qy, gm) {                  // the edge a step from
   return best || { e: 0, u: 0, x: px, y: py };
 }
 
-// ── the wheel stays inside the view and clear of the core ──
+// ── the wheel stays inside the view and clear of the core; the flux box stays inside its view ──
 function fitWheel(gm, f) {
   gm.wb = clamp(gm.wb, B_MIN, B_MAX);
-  let lim = HW - gm.wb; gm.wx = clamp(gm.wx, -lim, lim); gm.wy = clamp(gm.wy, -lim, lim);
+  const D = DOM.wheel, limx = D.hx - gm.wb, limy = D.hy - gm.wb; gm.wx = clamp(gm.wx, -limx, limx); gm.wy = clamp(gm.wy, -limy, limy);
   if (f !== 'vortex') return;
   const need = CORE + gm.wb, r = Math.hypot(gm.wx, gm.wy);
   if (r >= need) return;
   const ux = r > 1e-6 ? gm.wx / r : 1, uy = r > 1e-6 ? gm.wy / r : 0;
-  gm.wx = clamp(ux * need, -lim, lim); gm.wy = clamp(uy * need, -lim, lim);
+  gm.wx = clamp(ux * need, -limx, limx); gm.wy = clamp(uy * need, -limy, limy);
   const r2 = Math.hypot(gm.wx, gm.wy);
   if (r2 < need) gm.wb = Math.max(B_MIN, r2 - CORE);     // pinned against the edge of the view: the wheel shrinks to fit
 }
 function capRadius(gm, f) {
-  let b = Math.min(gm.wb, HW - Math.max(Math.abs(gm.wx), Math.abs(gm.wy)));
+  let b = Math.min(gm.wb, DOM.wheel.hx - Math.abs(gm.wx), DOM.wheel.hy - Math.abs(gm.wy));
   if (f === 'vortex') b = Math.min(b, Math.hypot(gm.wx, gm.wy) - CORE);
   gm.wb = Math.max(B_MIN, b);
+}
+function fitBoxD(gm) {
+  gm.bs = clamp(gm.bs, BS_MIN, BS_MAX);
+  const limx = DOM.div.hx - gm.bs / 2, limy = DOM.div.hy - gm.bs / 2; gm.dx = clamp(gm.dx, -limx, limx); gm.dy = clamp(gm.dy, -limy, limy);
 }
 
 // ── run state ──
@@ -4301,25 +4384,29 @@ function chargeRun(s, f) {                               // a fresh uniform spre
   const X = f === 'swirl' ? SEED : HC + 0.2;             // the outward flows only carry dots out of the view: the view itself is enough
   s.rs = 20261115; s.t = 0; s.dots = [];
   const i0 = Math.ceil((-X - ox) / h), i1 = Math.floor((X - ox) / h), j0 = Math.ceil((-X - oy) / h), j1 = Math.floor((X - oy) / h);
-  for (let i = i0; i < i1; i++) for (let j = j0; j < j1; j++) {
-    const x = ox + (i + 0.5) * h + (rnd(s) * 2 - 1) * JIT * h, y = oy + (j + 0.5) * h + (rnd(s) * 2 - 1) * JIT * h;
-    s.dots.push({ x0: x, y0: y, x, y, ins: 0, jt: -T * Math.log(1 - rnd(s)), j: -1 });   // jt: time inside before a jump, mean T
-  }
+  const seed = (i, j) => { const x = ox + (i + 0.5) * h + (rnd(s) * 2 - 1) * JIT * h, y = oy + (j + 0.5) * h + (rnd(s) * 2 - 1) * JIT * h;
+    s.dots.push({ x0: x, y0: y, x, y, ins: 0, jt: -T * Math.log(1 - rnd(s)), j: -1 }); };   // jt: time inside before a jump, mean T
+  for (let i = i0; i < i1; i++) for (let j = j0; j < j1; j++) seed(i, j);
+  // the stage is wider than the square view: fill the margins too (these dots never reach the box, so the counts are unchanged)
+  const D = DOM.charges, X2 = f === 'swirl' ? Math.max(SEED, Math.ceil(Math.hypot(D.hx, D.hy) * 10) / 10 + 0.2) : D.hx + 0.2, Y2 = f === 'swirl' ? X2 : Math.max(X, D.hy + 0.2);
+  const I0 = Math.ceil((-X2 - ox) / h), I1 = Math.floor((X2 - ox) / h), J0 = Math.ceil((-Y2 - oy) / h), J1 = Math.floor((Y2 - oy) / h);
+  for (let i = I0; i < I1; i++) for (let j = J0; j < J1; j++) if (i < i0 || i >= i1 || j < j0 || j >= j1) seed(i, j);
   let n = 0; for (const d of s.dots) if (inBox(gm, d.x, d.y)) n++;
   s.N0 = n; s.nIn = n; s.ent = 0; s.left = 0; s.jumped = 0;
-  s.hist = [[0, n, n]]; s.edges = [-9, -9, -9, -9]; s.edgeIn = [false, false, false, false]; s.marks = [];
+  s.wallIn = [0, 0, 0, 0]; s.wallOut = [0, 0, 0, 0];     // per-wall tallies
+  s.hist = [[0, n, n]]; s.edges = [-9, -9, -9, -9]; s.edgeIn = [false, false, false, false]; s.marks = []; s.flashes = [];
 }
 function spawn(s, f, age) {
   for (let k = 0; k < 40; k++) {
-    const x = (rnd(s) * 2 - 1) * HW, y = (rnd(s) * 2 - 1) * HW;
+    const x = (rnd(s) * 2 - 1) * DOM.wheel.hx, y = (rnd(s) * 2 - 1) * DOM.wheel.hy;
     if (f !== 'vortex' || Math.hypot(x, y) > CORE + 0.03) return { x, y, age };
   }
-  return { x: 0.9 * HW, y: 0, age };
+  return { x: 0.9 * DOM.wheel.hx, y: 0, age };
 }
 function seedTracers(s, f) { s.tr = []; for (let k = 0; k < NTR; k++) s.tr.push(spawn(s, f, rnd(s) * LIFE)); }
 function makeState(p, geo) {
-  const s = { geo: { ...geo }, theta: 0, rs: 1 };
-  fitWheel(s.geo, p.fieldW);
+  const s = { geo: { ...geo }, theta: 0, rs: 1, trailTh: [], snap: 0, snapT: 0, lastIn: null };
+  fitWheel(s.geo, p.fieldW); fitBoxD(s.geo);
   chargeRun(s, p.fieldC);
   seedTracers(s, p.fieldW);
   return s;
@@ -4333,18 +4420,19 @@ function stepCharges(s, p, dt, kit) {
     const was = inBox(gm, q.x, q.y), xy = pathAt(p.fieldC, q.x0, q.y0, t1), now = inBox(gm, xy[0], xy[1]);
     if (was !== now) {                                   // crossed an edge: tally it, flash that edge, mark the point
       const c = crossing(q.x, q.y, xy[0], xy[1], gm);
-      if (now) s.ent++; else s.left++;
+      if (now) { s.ent++; s.wallIn[c.e]++; } else { s.left++; s.wallOut[c.e]++; }
       s.edges[c.e] = t1; s.edgeIn[c.e] = now; s.marks.push({ x: c.x, y: c.y, t: t1, inn: now });
     }
     q.x = xy[0]; q.y = xy[1];
     if (now) {
       q.ins += d;
-      if (p.jump && q.ins >= q.jt) { q.j = s.jumped++; continue; }   // vanishes inside the box, reappears on the pad
+      if (p.jump && q.ins >= q.jt) { q.j = s.jumped++; s.flashes.push({ x: q.x, y: q.y, t: t1 }); continue; }   // vanishes inside the box, reappears on the pad
       n++;
     }
   }
   s.nIn = n; s.t = t1;
   s.marks = s.marks.filter((m) => t1 - m.t < FLASH);
+  s.flashes = s.flashes.filter((m) => t1 - m.t < 1.2);
   const last = s.hist[s.hist.length - 1];
   if (t1 - last[0] >= SAMPLE - 1e-9 || t1 >= T) s.hist.push([t1, n, s.N0 + s.ent - s.left]);
   if (t1 >= T) kit.pause();                              // the run ends at T: ▶ starts a fresh one
@@ -4354,9 +4442,12 @@ function stepFluid(s, p, dt, kit) {
   for (let k = 0; k < s.tr.length; k++) {                // RK2 along the field
     const r = s.tr[k], a = vFluid(f, r.x, r.y), b = vFluid(f, r.x + 0.5 * dt * a[0], r.y + 0.5 * dt * a[1]);
     r.x += dt * b[0]; r.y += dt * b[1]; r.age += dt;
-    if (r.age >= LIFE || Math.abs(r.x) > HW || Math.abs(r.y) > HW || (f === 'vortex' && Math.hypot(r.x, r.y) < CORE)) s.tr[k] = spawn(s, f, 0);
+    if (r.age >= LIFE || Math.abs(r.x) > DOM.wheel.hx || Math.abs(r.y) > DOM.wheel.hy || (f === 'vortex' && Math.hypot(r.x, r.y) < CORE)) s.tr[k] = spawn(s, f, 0);
   }
-  if (!held(kit)) s.theta += wheelPhys(f, s.geo).w * dt;
+  if (!held(kit)) {
+    s.theta += wheelPhys(f, s.geo).w * dt;
+    s.trailTh.push(s.theta); if (s.trailTh.length > 40) s.trailTh.shift();   // the orange vane's recent positions, for its fading trail
+  }
 }
 function trail(f, r) {                                   // the path covered in the last 0.4 s (less for a new tracer)
   const n = 6, h = Math.min(r.age, TAIL) / n, pts = [[r.x, r.y]]; let x = r.x, y = r.y;
@@ -4369,17 +4460,24 @@ function trail(f, r) {                                   // the path covered in 
   return pts;
 }
 
-// ── the hands on the scene: drag the box; drag the wheel's hub or its rim ──
+// ── the hands on the scene: drag the box (or its corner knob); drag the wheel's hub or its rim ──
 let KIT = null, VT = null;
-const UI = { drag: null };
+const UI = { drag: null, hover: null };
 const locked = () => !KIT || (!KIT.free && PREDICT.has(KIT.step));
-const held = (kit) => !!kit && ((!kit.free && HOLD.has(kit.step)) || (!!UI.drag && UI.drag.kind !== 'box'));
+const held = (kit) => !!kit && ((!kit.free && HOLD.has(kit.step)) || (!!UI.drag && UI.drag.kind !== 'box' && UI.drag.kind !== 'dbox' && UI.drag.kind !== 'knob'));
 function toWorld(X, Y) { const v = VT.v, kx = v.x(1) - v.x(0), ky = v.y(0) - v.y(1); return [(X - v.x(0)) / kx, (v.y(0) - Y) / ky]; }
 function pick(X, Y) {
   if (!VT || !KIT) return null;
   const [x, y] = toWorld(X, Y), gm = KIT.s.geo, k = VT.v.x(1) - VT.v.x(0);
   if (KIT.p.mode === 'charges') return inBox(gm, x, y) ? { kind: 'box', ox: x - gm.bx, oy: y - gm.by } : null;
+  if (KIT.p.mode === 'div') {
+    const h = gm.bs / 2, kx = gm.dx + h, ky = gm.dy - h;  // the resize knob sits on the bottom-right corner
+    if (Math.hypot(x - kx, y - ky) * k <= 12) return { kind: 'knob' };
+    return Math.abs(x - gm.dx) < h && Math.abs(y - gm.dy) < h ? { kind: 'dbox', ox: x - gm.dx, oy: y - gm.dy } : null;
+  }
   const d = Math.hypot(x - gm.wx, y - gm.wy);
+  const kn = Math.SQRT1_2 * gm.wb;                       // the rim knob at 45°
+  if (Math.hypot(x - (gm.wx + kn), y - (gm.wy + kn)) * k <= 12) return { kind: 'rim' };
   if (Math.abs(d - gm.wb) * k <= 10) return { kind: 'rim' };
   return d < gm.wb ? { kind: 'hub', ox: x - gm.wx, oy: y - gm.wy } : null;
 }
@@ -4397,12 +4495,21 @@ function attach(el) {
   el.addEventListener('pointermove', (e) => {
     if (!KIT || !VT) return;
     const [X, Y] = at(e), d = UI.drag;
-    if (!d) { const h = locked() ? null : pick(X, Y); el.style.cursor = !h ? 'default' : h.kind === 'rim' ? 'nwse-resize' : 'grab'; return; }
+    if (!d) {
+      const h = locked() ? null : pick(X, Y);
+      const hk = h ? h.kind : null;
+      if (hk !== UI.hover) { UI.hover = hk; KIT.render(); }
+      el.style.cursor = !h ? 'default' : (h.kind === 'rim' || h.kind === 'knob') ? 'nwse-resize' : 'grab';
+      el.title = KIT.p.mode === 'wheel' && h ? 'drag the hub to move · drag the rim to resize' : '';
+      return;
+    }
     const [x, y] = toWorld(X, Y), gm = KIT.s.geo, f = KIT.p.fieldW;
-    if (d.kind === 'box') { gm.bx = clamp(x - d.ox, -BOX_LIM, BOX_LIM); gm.by = clamp(y - d.oy, -BOX_LIM, BOX_LIM); }
+    if (d.kind === 'box') { const lx = Math.min(BOX_LIM, DOM.charges.hx - 0.5), ly = Math.min(BOX_LIM, DOM.charges.hy - 0.5); gm.bx = clamp(x - d.ox, -lx, lx); gm.by = clamp(y - d.oy, -ly, ly); }
+    else if (d.kind === 'dbox') { gm.dx = x - d.ox; gm.dy = y - d.oy; fitBoxD(gm); }
+    else if (d.kind === 'knob') { gm.bs = Math.round(clamp(2 * Math.max(x - gm.dx, gm.dy - y), BS_MIN, BS_MAX) * 100) / 100; fitBoxD(gm); }
     else if (d.kind === 'hub') { gm.wx = x - d.ox; gm.wy = y - d.oy; fitWheel(gm, f); }
     else { gm.wb = Math.round(clamp(Math.hypot(x - gm.wx, y - gm.wy), B_MIN, B_MAX) * 100) / 100; capRadius(gm, f); }
-    el.style.cursor = d.kind === 'rim' ? 'nwse-resize' : 'grabbing';
+    el.style.cursor = (d.kind === 'rim' || d.kind === 'knob') ? 'nwse-resize' : 'grabbing';
     KIT.render();
   });
   const up = () => {
@@ -4411,63 +4518,115 @@ function attach(el) {
     KIT.render();
   };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerleave', () => { el.title = ''; if (UI.hover) { UI.hover = null; KIT && KIT.render(); } });
 }
 
 // ── drawing ──
-function layout(g, charges) {                            // the plane square (equal scales), and in the first mode the inset beside it
-  const W = g.w, H = g.h, m = Math.max(8, 0.03 * Math.min(W, H)), pl = 46, pb = 40, pt = 6, pr = 8, gap = 18;
-  if (!charges) {
-    const S = Math.max(80, Math.min(W - pl - pr - 2 * m, H - pt - pb - 2 * m));
-    return { plane: { x: (W - S - pl - pr) / 2 + pl, y: (H - S - pt - pb) / 2 + pt, w: S, h: S }, inset: null };
-  }
+function layout(g, charges) {                            // the plane spans the stage (small margins for the tick labels); in Conservation a column (pad + plot) of at least 380 px takes the right
+  const W = g.w, H = g.h, pl = 24, pr = 8, pt = 8, pb = 22, gap = 16, COL_MIN = 380, INS_MIN_H = 150;
+  const full = { x: pl, y: pt, w: Math.max(80, W - pl - pr), h: Math.max(80, H - pt - pb) };
+  if (!charges) return { plane: full, inset: null };
   if (W >= 1.15 * H) {
-    const S = Math.max(80, Math.min(H - pt - pb - 2 * m, 0.6 * W - pl));
-    const iw = Math.max(120, Math.min(W - 2 * m - pl - S - pr - gap, 0.42 * W)), ih = Math.min(S, Math.max(170, 0.8 * iw));
-    const x0 = Math.max(m, (W - (pl + S + pr + gap + iw)) / 2), y = (H - S - pt - pb) / 2 + pt;
-    return { plane: { x: x0 + pl, y, w: S, h: S }, inset: { x: x0 + pl + S + pr + gap, y: y + (S - ih) / 2, w: iw, h: ih } };
+    const h = full.h, w = Math.max(160, Math.min(h, W - pl - pr - gap - pr - COL_MIN));
+    return { plane: { x: pl, y: pt, w, h }, inset: { x: pl + w + pr + gap, y: pt, w: W - pl - w - pr - gap - pr, h } };
   }
-  const S = Math.max(80, Math.min(W - pl - pr - 2 * m, 0.6 * H - pb));
-  const ih = Math.max(120, Math.min(H - 2 * m - S - pt - pb - gap, 0.36 * H)), iw = Math.min(W - 2 * m, Math.max(220, 1.5 * ih));
-  const y0 = Math.max(m, (H - (pt + S + pb + gap + ih)) / 2);
-  return { plane: { x: (W - S - pl - pr) / 2 + pl, y: y0 + pt, w: S, h: S }, inset: { x: (W - iw) / 2, y: y0 + pt + S + pb + gap, w: iw, h: ih } };
+  const w = full.w, h = Math.max(120, Math.min(w, H - pt - pb - gap - INS_MIN_H - pb));   // stacked: the plane fills the width, the inset takes the rest of the height
+  return { plane: { x: pl, y: pt, w, h }, inset: { x: pl, y: pt + h + pb + gap, w, h: H - pt - h - pb - gap - pb } };
 }
 function base(g, v, H) {                                 // pale ground, faint grid at spacing ℓ, the axes marked
-  g.axes(v, { x: { step: 1, labels: 1, grid: 1, decimals: 0 }, y: { step: 1, labels: 1, grid: 1, title: 'y (ℓ)', decimals: 0 }, frame: 'box' });
-  g.label('x (ℓ)', v.rect.x + v.rect.w, v.rect.y + v.rect.h + 22, { size: 12, color: 'inkMid', anchor: 'ne' });   // below the tick labels, clear of the dots
-  g.line(v.x(-H), v.y(0), v.x(H), v.y(0), { color: 'axis', width: 1.2 });
-  g.line(v.x(0), v.y(-H), v.x(0), v.y(H), { color: 'axis', width: 1.2 });
+  g.axes(v, { x: { step: 1, labels: 1, grid: 1, decimals: 0 }, y: { step: 1, labels: 1, grid: 1, decimals: 0 }, frame: 'box' });
+  // axis names in the mono face: the sans face has no ℓ glyph (it fell back to a bar)
+  g.label('x (ℓ)', v.rect.x + v.rect.w - 6, v.rect.y + v.rect.h - 6, { size: 12, color: 'inkMid', anchor: 'se', font: 'mono', backing: true, avoid: false });   // inside the corners: the plane uses the whole stage
+  g.label('y (ℓ)', v.rect.x + 6, v.rect.y + 6, { size: 12, color: 'inkMid', anchor: 'nw', font: 'mono', backing: true, avoid: false });
+  const Wd = v.world; g.line(v.x(Wd.x0), v.y(0), v.x(Wd.x1), v.y(0), { color: 'axis', width: 1.2 });
+  g.line(v.x(0), v.y(Wd.y0), v.x(0), v.y(Wd.y1), { color: 'axis', width: 1.2 });
+}
+function gridLine(sp, half) {                             // cell centres at spacing sp, symmetric about 0, out to ±half
+  const out = []; for (let x = sp / 2; x < half - 0.1 * sp; x += sp) out.push(-x, x); return out.sort((a, b) => a - b);
 }
 function dotsPath(c, v, list, r) { c.beginPath(); for (const [x, y] of list) { const X = v.x(x), Y = v.y(y); c.moveTo(X + r, Y); c.arc(X, Y, r, 0, 2 * Math.PI); } }
 function paintJ(g, s, p, v) {
-  const rr = rhoRel(p.fieldC, s.t), sp = 2 * HC / JN;
-  for (let i = 0; i < JN; i++) for (let j = 0; j < JN; j++) {
-    const x = -HC + (i + 0.5) * sp, y = -HC + (j + 0.5) * sp, u = vCharge(p.fieldC, x, y), m = Math.hypot(u[0], u[1]);
+  const rr = rhoRel(p.fieldC, s.t), sp = 2 * HC / JN, D = DOM.charges;
+  for (const x of gridLine(sp, D.hx)) for (const y of gridLine(sp, D.hy)) {
+    const u = vCharge(p.fieldC, x, y), m = Math.hypot(u[0], u[1]);
     if (m < 1e-9) { g.dot(v.x(x), v.y(y), 2.5, 'secondary'); continue; }
     const L = Math.max(JMIN, JLEN * Math.sqrt(rr * m / J1)), ux = u[0] / m, uy = u[1] / m;
     g.arrow(v.x(x - 0.5 * L * ux), v.y(y - 0.5 * L * uy), v.x(x + 0.5 * L * ux), v.y(y + 0.5 * L * uy), { color: 'secondary', width: 2.2 });
   }
 }
+const fmtS = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? (0).toFixed(d) : x.toFixed(d)).replace('-', '−');
+// ── Divergence: the flux box in a static field ──
+function paintDiv(g, s, p, v, hid) {
+  const c = g.ctx, k = v.x(1) - v.x(0), R = v.rect, gm = s.geo, B = boxPhys(p, gm), h = gm.bs / 2;
+  c.save(); c.beginPath(); c.rect(R.x, R.y, R.w, R.h); c.clip();
+  // the field: a 13 × 13 arrow grid, length ∝ |E| capped at 0.8 of a cell
+  const N = 13, sp = 2 * HD / N, D = DOM.div; let emax = 0; const cells = [];
+  for (const x of gridLine(sp, D.hx)) for (const y of gridLine(sp, D.hy)) {
+    const E = eField(p, x, y), m = Math.hypot(E[0], E[1]);
+    cells.push([x, y, E, m]); if (m > emax && m < 20) emax = m;
+  }
+  const scale = emax > 0 ? 0.8 * sp / emax : 0;
+  for (const [x, y, E, m] of cells) {
+    if (m < 1e-9) continue;
+    const L = Math.min(0.8 * sp, m * scale), ux = E[0] / m, uy = E[1] / m;
+    if (L * k < 3) { g.dot(v.x(x), v.y(y), 1.5, 'muted'); continue; }
+    g.arrow(v.x(x - 0.5 * L * ux), v.y(y - 0.5 * L * uy), v.x(x + 0.5 * L * ux), v.y(y + 0.5 * L * uy), { color: 'muted', width: 1.4, head: 6, alpha: 0.9 });
+  }
+  // the box: tinted by the net flux per area (green out, orange in), then its outline
+  const X0 = v.x(gm.dx - h), X1 = v.x(gm.dx + h), Y0 = v.y(gm.dy + h), Y1 = v.y(gm.dy - h);
+  const tint = Math.min(0.28, 0.22 * Math.abs(B.phiA) / 1.2 + (Math.abs(B.phi) > 0.02 ? 0.06 : 0));
+  if (!hid && Math.abs(B.phi) > 0.02) { c.fillStyle = g.rgba(B.phi > 0 ? 'good' : 'warm', tint); c.fillRect(X0, Y0, X1 - X0, Y1 - Y0); }
+  c.lineWidth = 1.6; c.strokeStyle = g.color('ink'); c.strokeRect(X0, Y0, X1 - X0, Y1 - Y0);
+  // the charges
+  for (const [cx, cy, q] of chargesD(p)) {
+    const r = Math.max(7, 0.09 * k); g.circle(v.x(cx), v.y(cy), r, { fill: q > 0 ? 'warm' : 'blue', color: 'bg', width: 1.5 });
+    g.label(q > 0 ? '+' : '−', v.x(cx), v.y(cy), { size: 15, color: 'bg', anchor: 'c', backing: false, avoid: false, weight: 700 });
+  }
+  // the faces: five normal-component arrows each (green out, orange in) and the face's flux
+  const nmax = Math.max(0.3, ...[0, 1, 2, 3].flatMap((e) => [0, 1, 2, 3, 4].map((i) => { const t = (-0.8 + 0.4 * i) * h; const q = e < 2 ? [gm.dx + (e ? h : -h), gm.dy + t] : [gm.dx + t, gm.dy + (e === 3 ? h : -h)]; const E = eField(p, q[0], q[1]); return Math.abs(e < 2 ? E[0] : E[1]); })).filter((m) => m < 20));
+  const aL = Math.min(0.55 * h, 0.7 * sp);
+  for (let e = 0; e < 4; e++) for (let i = 0; i < 5; i++) {
+    const t = (-0.8 + 0.4 * i) * h;
+    const q = e === 0 ? [gm.dx - h, gm.dy + t] : e === 1 ? [gm.dx + h, gm.dy + t] : e === 2 ? [gm.dx + t, gm.dy - h] : [gm.dx + t, gm.dy + h];
+    const E = eField(p, q[0], q[1]), nx = e === 0 ? -1 : e === 1 ? 1 : 0, ny = e === 2 ? -1 : e === 3 ? 1 : 0, En = E[0] * nx + E[1] * ny;
+    if (Math.abs(En) < 1e-6) continue;
+    const L = Math.min(aL, aL * Math.abs(En) / nmax), out = En > 0;
+    // an outward arrow starts on the face and points out; an inward one starts outside and points in to the face
+    const sx = out ? q[0] : q[0] + L * nx, sy = out ? q[1] : q[1] + L * ny, tx = out ? q[0] + L * nx : q[0], ty = out ? q[1] + L * ny : q[1];
+    g.arrow(v.x(sx), v.y(sy), v.x(tx), v.y(ty), { color: out ? 'good' : 'warm', width: 2.2, head: 7 });
+  }
+  const lab = (e) => (hid ? '—' : fmtS(B.F[e], 2)), col = (e) => (hid ? 'muted' : B.F[e] >= 0.005 ? 'good' : B.F[e] <= -0.005 ? 'warm' : 'muted'), off = aL * k + 8;   // beyond the face arrows
+  g.label(lab(0), X0 - off, (Y0 + Y1) / 2, { size: 12, color: col(0), anchor: 'e', font: 'mono', backing: true });
+  g.label(lab(1), X1 + off, (Y0 + Y1) / 2, { size: 12, color: col(1), anchor: 'w', font: 'mono', backing: true });
+  g.label(lab(2), (X0 + X1) / 2, Y1 + off, { size: 12, color: col(2), anchor: 'n', font: 'mono', backing: true });
+  g.label(lab(3), (X0 + X1) / 2, Y0 - off, { size: 12, color: col(3), anchor: 's', font: 'mono', backing: true });
+  // the corner knob
+  const kr = UI.hover === 'knob' || (UI.drag && UI.drag.kind === 'knob') ? 7 : 5.5;
+  g.circle(X1, Y1, kr, { fill: 'primary', color: 'bg', width: 1.5 });
+  // the "it happened" flash: Φ just snapped onto the charge inside
+  if (!hid && s.snapT > 0 && performance.now() - s.snapT < 700) {
+    const a = 1 - (performance.now() - s.snapT) / 700;
+    c.save(); c.globalAlpha = 0.9 * a; c.lineWidth = 4 + 10 * (1 - a); c.strokeStyle = g.color('good'); c.strokeRect(X0 - 4, Y0 - 4, X1 - X0 + 8, Y1 - Y0 + 8); c.restore();
+  }
+  c.restore();
+  if (UI.drag && UI.drag.kind === 'knob') g.label('side ' + gm.bs.toFixed(2) + ' ℓ', X1 + 10, Y1 + 10, { size: 13, color: 'ink', anchor: 'nw', backing: true, font: 'mono' });
+  g.region('field', R);
+  g.region('flux box', { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 });
+  g.region('knob', { x: X1 - 9, y: Y1 - 9, w: 18, h: 18 });
+  const ch = chargesD(p); if (ch.length) g.region('charge', { x: v.x(ch[0][0]) - 12, y: v.y(ch[0][1]) - 12, w: 24, h: 24 });
+}
+// ── Conservation: the moving charges and the counting box ──
 function paintCharges(g, s, p, v, L) {
   const c = g.ctx, k = v.x(1) - v.x(0), R = v.rect, gm = s.geo, r = Math.max(1.6, R_DOT * k);
-  const out = [], inn = [], pad = [];
+  const out = [], inn = []; let npad = 0;
   for (const d of s.dots) {
-    if (d.j >= 0) {                                      // on the pad, in rows of 7 from its top left
-      const col = d.j % PAD_N, row = Math.min(PAD_N - 1, Math.floor(d.j / PAD_N)), w = (PAD.x1 - PAD.x0) / PAD_N;
-      pad.push([PAD.x0 + (col + 0.5) * w, PAD.y1 - (row + 0.5) * w]); continue;
-    }
-    if (Math.abs(d.x) > HC + 0.1 || Math.abs(d.y) > HC + 0.1) continue;
+    if (d.j >= 0) { npad++; continue; }
+    if (Math.abs(d.x) > DOM.charges.hx + 0.1 || Math.abs(d.y) > DOM.charges.hy + 0.1) continue;
     (inBox(gm, d.x, d.y) ? inn : out).push([d.x, d.y]);
   }
   c.save(); c.beginPath(); c.rect(R.x, R.y, R.w, R.h); c.clip();
   dotsPath(c, v, out, r); c.fillStyle = g.color(PAL.dot); c.fill();
   if (p.jArrows) paintJ(g, s, p, v);
-  // the grey pad
-  const PX = v.x(PAD.x0), PY = v.y(PAD.y1), PW = v.x(PAD.x1) - PX, PH = v.y(PAD.y0) - PY;
-  c.globalAlpha = p.jump ? 1 : 0.35;                     // faint while jumps are off, solid once they are on
-  g.rect(PX, PY, PW, PH, { fill: 'neutral', color: 'neutral', radius: 4 });
-  c.globalAlpha = 1;
-  g.label(p.jump ? 'pad: jumps on' : 'pad', PX + PW / 2, PY + PH + 4, { size: 12, color: 'ink', anchor: 'n', backing: true });
-  if (pad.length) { dotsPath(c, v, pad, r); c.fillStyle = g.color(PAL.dot); c.fill(); c.lineWidth = 1; c.strokeStyle = g.color('bg'); c.stroke(); }
   // the box: a faint fill and a thin dark outline
   const X0 = v.x(gm.bx - 0.5), X1 = v.x(gm.bx + 0.5), Y0 = v.y(gm.by + 0.5), Y1 = v.y(gm.by - 0.5);
   c.fillStyle = g.rgba('blue', 0.08); c.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
@@ -4484,15 +4643,38 @@ function paintCharges(g, s, p, v, L) {
     c.globalAlpha = a; c.beginPath(); c.arc(v.x(m.x), v.y(m.y), Math.max(4.5, 0.06 * k), 0, 2 * Math.PI);
     c.fillStyle = g.color(m.inn ? 'good' : 'warm'); c.fill(); c.lineWidth = 1.5; c.strokeStyle = g.color('bg'); c.stroke(); c.globalAlpha = 1;
   }
+  // a teleport: a ring opens where the dot vanished
+  for (const f of s.flashes) {
+    const a = 1 - (s.t - f.t) / 1.2; if (a <= 0) continue;
+    c.globalAlpha = a; c.lineWidth = 2; c.strokeStyle = g.color('bad'); c.beginPath(); c.arc(v.x(f.x), v.y(f.y), (0.05 + 0.25 * (1 - a)) * k, 0, 2 * Math.PI); c.stroke(); c.globalAlpha = 1;
+  }
   c.restore();
+  // per-wall counters: "in · out", just outside each wall
+  const wl = (e) => 'in ' + s.wallIn[e] + ' · out ' + s.wallOut[e];
+  g.label(wl(0), X0 - 6, (Y0 + Y1) / 2, { size: 11, color: 'inkMid', anchor: 'e', font: 'mono', backing: true });
+  g.label(wl(1), X1 + 6, (Y0 + Y1) / 2, { size: 11, color: 'inkMid', anchor: 'w', font: 'mono', backing: true });
+  g.label(wl(2), (X0 + X1) / 2, Y1 + 6, { size: 11, color: 'inkMid', anchor: 'n', font: 'mono', backing: true });
+  g.label(wl(3), (X0 + X1) / 2, Y0 - 6, { size: 11, color: 'inkMid', anchor: 's', font: 'mono', backing: true });
   g.region('charges', R);
-  g.region('jump pad', { x: PX, y: PY, w: PW, h: PH });
   g.region('box', { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 });
-  if (L.inset) paintInset(g, s, L.inset);
+  if (L.inset) paintInset(g, s, p, L.inset, npad);
 }
-function paintInset(g, s, rect) {
-  const r = g.inset(rect, 34, 10, 38, 46), vi = g.view({ x0: 0, x1: T, y0: 0, y1: 48 }, r);
-  g.axes(vi, { x: { step: 5, labels: 5, grid: 5, title: 't (s)', decimals: 0 }, y: { step: 12, labels: 12, grid: 12, title: 'N', decimals: 0 }, frame: 'box' });
+function paintInset(g, s, p, rect, npad) {
+  // the pad sits above the plot, outside the plane: the teleported dots land here
+  const padH = Math.max(44, Math.round(0.18 * rect.h));   // the pad is always shown: the teleport test lands its dots here
+  const plotRect = { x: rect.x, y: rect.y + padH, w: rect.w, h: rect.h - padH };
+  {
+    const PX = rect.x + 8, PY = rect.y + 2, PW = rect.w - 16, PH = padH - 8;
+    g.rect(PX, PY, PW, PH, { fill: 'neutral', fillAlpha: 0.35, color: 'bad', width: 1.2, radius: 5 });
+    g.label('teleported here — crossed no wall', PX + PW / 2, PY + PH - 9, { size: 11, color: 'bad', anchor: 's', backing: false, avoid: false });
+    const rr = 3, cols = Math.max(1, Math.floor((PW - 10) / (2 * rr + 3)));
+    const c = g.ctx; c.save(); c.fillStyle = g.color(PAL.dot); c.beginPath();
+    for (let i = 0; i < npad; i++) { const col = i % cols, row = Math.floor(i / cols); const X = PX + 8 + col * (2 * rr + 3), Y = PY + 9 + row * (2 * rr + 3); if (Y > PY + PH - 5) break; c.moveTo(X + rr, Y); c.arc(X, Y, rr, 0, 2 * Math.PI); }
+    c.fill(); c.restore();
+    g.region('jump pad', { x: PX, y: PY, w: PW, h: PH });
+  }
+  const r = g.inset(plotRect, 34, 10, 38, 46), vi = g.view({ x0: 0, x1: T, y0: 0, y1: 48 }, r);
+  g.axes(vi, { x: { step: 5, labels: 5, grid: 5, title: 't (s)', decimals: 0 }, y: { step: 12, labels: 12, grid: 12, title: 'charge inside the box', decimals: 0 }, frame: 'box' });
   const xs = s.hist.map((h) => h[0]), n = s.hist.map((h) => h[1]), d = s.hist.map((h) => h[2]);
   if (xs.length > 1) {
     g.series(vi, xs, n, { color: 'blue', width: 2.6 });
@@ -4500,72 +4682,128 @@ function paintInset(g, s, rect) {
   }
   const h = s.hist[s.hist.length - 1];
   g.dot(vi.x(h[0]), vi.y(h[1]), 3.5, 'blue');
-  // key, above the plot
-  const ly = rect.y + 12, lx = r.x + 22;                  // clear of the axis title N at the top left
+  if (h[2] - h[1] >= 1) {                                // the gap: dots that jumped
+    g.line(vi.x(h[0]), vi.y(h[1]), vi.x(h[0]), vi.y(h[2]), { color: 'bad', width: 2 });
+    g.label('jumped ' + (h[2] - h[1]), vi.x(h[0]) - 6, (vi.y(h[1]) + vi.y(h[2])) / 2, { size: 12, color: 'bad', anchor: 'e', backing: true });
+  }
+  // key, inside the plot along its bottom edge (the curves stay above 12)
+  const ly = r.y + r.h - 11, lx = r.x + 10;
   g.line(lx, ly, lx + 22, ly, { color: 'blue', width: 2.6 });
-  g.label('in box', lx + 28, ly, { size: 12, color: 'inkMid', anchor: 'w' });
-  const lx2 = lx + Math.min(110, 0.42 * r.w);
-  g.line(lx2, ly, lx2 + 22, ly, { color: 'reference', width: 2.2, dash: [6, 5] });
-  g.label('N_0 + in − out', lx2 + 28, ly, { size: 12, color: 'inkMid', anchor: 'w' });
+  g.label('inside', lx + 28, ly, { size: 12, color: 'inkMid', anchor: 'w' });
+  const narrow = r.w < 300, lx2 = narrow ? lx : lx + Math.min(110, 0.42 * r.w), ly2 = narrow ? ly - 17 : ly;
+  g.line(lx2, ly2, lx2 + 22, ly2, { color: 'reference', width: 2.2, dash: [6, 5] });
+  g.label('start + in − out', lx2 + 28, ly2, { size: 12, color: 'inkMid', anchor: 'w' });
   g.region('count inset', rect);
 }
-function drawWheel(g, v, k, gm, theta) {
-  const c = g.ctx, X = v.x(gm.wx), Y = v.y(gm.wy), R = gm.wb * k, rh = Math.max(5, 0.15 * R), hw = Math.max(3, 0.12 * R);
-  for (let n = 0; n < 4; n++) {                          // four broad vanes from the hub to the rim; the first one orange
+// ── Curl: the paddle wheel and its reading layer ──
+function drawWheel(g, v, k, gm, theta, s, f) {
+  const c = g.ctx, X = v.x(gm.wx), Y = v.y(gm.wy), R = gm.wb * k, rh = Math.max(5, 0.15 * R), hw = Math.max(2, 0.07 * R);
+  // the orange vane's fading trail: where it has just been
+  if (s.trailTh.length > 2) {
+    const n = s.trailTh.length;
+    for (let i = 1; i < n; i++) {
+      const a0 = s.trailTh[i - 1], a1 = s.trailTh[i]; if (Math.abs(a1 - a0) < 1e-5) continue;
+      c.save(); c.globalAlpha = 0.35 * i / n; c.lineWidth = 3; c.strokeStyle = g.color('warm'); c.beginPath();
+      c.arc(X, Y, R - 3 - 1.5 * hw, -a1, -a0, a1 < a0); c.stroke(); c.restore();   // the short way round, in the vane's direction
+    }
+  }
+  for (let n = 0; n < 4; n++) {                          // four thin vanes from the hub to the rim; the first one orange
     const ph = theta + n * Math.PI / 2, ux = Math.cos(ph), uy = -Math.sin(ph), nx = -uy, ny = ux, a0 = 0.6 * rh, a1 = R - 3;
     g.polygon([[X + ux * a0 + nx * hw, Y + uy * a0 + ny * hw], [X + ux * a1 + nx * hw, Y + uy * a1 + ny * hw],
       [X + ux * a1 - nx * hw, Y + uy * a1 - ny * hw], [X + ux * a0 - nx * hw, Y + uy * a0 - ny * hw]], { fill: n === 0 ? 'warm' : PAL.vane, fillAlpha: 1, color: 'inkMid' });
   }
   c.save(); c.beginPath(); c.arc(X, Y, R, 0, 2 * Math.PI);  // the rim: a white ring with thin dark edges
-  c.lineWidth = 6.5; c.strokeStyle = g.color('inkMid'); c.stroke(); c.lineWidth = 4; c.strokeStyle = g.color('bg'); c.stroke(); c.restore();
+  c.lineWidth = 5; c.strokeStyle = g.color('inkMid'); c.stroke(); c.lineWidth = 3; c.strokeStyle = g.color('bg'); c.stroke(); c.restore();
+  // 12 tangential-component arrows round the rim: green anticlockwise, orange clockwise, length ∝ |v·t̂| (the Σ v·dl picture)
+  let vmax = 0; const tan = [];
+  for (let i = 0; i < 12; i++) { const th = i * Math.PI / 6, vv = vFluid(f, gm.wx + gm.wb * Math.cos(th), gm.wy + gm.wb * Math.sin(th)); const vt = -vv[0] * Math.sin(th) + vv[1] * Math.cos(th); tan.push([th, vt]); vmax = Math.max(vmax, Math.abs(vt)); }
+  const aL = Math.max(14, Math.min(0.6 * R, 46));
+  for (const [th, vt] of tan) {
+    if (Math.abs(vt) < 1e-4) continue;
+    const px = X + (R + 9) * Math.cos(th), py = Y - (R + 9) * Math.sin(th), L = aL * Math.abs(vt) / Math.max(vmax, 1e-9), sg = vt > 0 ? 1 : -1;
+    const tx = -Math.sin(th) * sg, ty = -Math.cos(th) * sg;   // anticlockwise tangent on screen (y down)
+    g.arrow(px - 0.5 * L * tx, py - 0.5 * L * ty, px + 0.5 * L * tx, py + 0.5 * L * ty, { color: vt > 0 ? 'good' : 'warm', width: 2.6, head: 8 });
+  }
+  // the hub glyph and the spin arrow: a curved arrow round the hub, length ∝ ω
   g.circle(X, Y, rh, { fill: 'inkMid', color: 'ink' });
+  g.circle(X, Y, Math.max(2, 0.35 * rh), { fill: 'bg', color: 'bg' });
+  const w = wheelPhys(f, gm).w;
+  if (Math.abs(w) > 1e-4) {
+    const span = 0.35 * Math.PI + 1.15 * Math.PI * Math.min(1, Math.abs(w) / 0.5), rr = rh + Math.max(8, 0.14 * R);
+    const dir = w > 0 ? 1 : -1, a0 = Math.PI / 2, a1 = a0 + dir * span;   // on screen, anticlockwise is decreasing angle
+    c.save(); c.lineWidth = 2.6; c.strokeStyle = g.color('primary'); c.beginPath(); c.arc(X, Y, rr, -a0, -a1, dir > 0); c.stroke(); c.restore();
+    const ex = X + rr * Math.cos(a1), ey = Y - rr * Math.sin(a1), tx = -Math.sin(a1) * dir, ty = -Math.cos(a1) * dir;
+    g.arrow(ex - 8 * tx, ey - 8 * ty, ex + 1 * tx, ey + 1 * ty, { color: 'primary', width: 2.6, head: 9 });
+  }
+  // the rim knob at 45°
+  const kn = Math.SQRT1_2 * R, kr = UI.hover === 'rim' || (UI.drag && UI.drag.kind === 'rim') ? 7 : 5.5;
+  g.circle(X + kn, Y - kn, kr, { fill: 'primary', color: 'bg', width: 1.5 });
   return { X, Y, R };
 }
 function paintFluid(g, s, p, v) {
   const c = g.ctx, k = v.x(1) - v.x(0), R = v.rect, f = p.fieldW, gm = s.geo;
   c.save(); c.beginPath(); c.rect(R.x, R.y, R.w, R.h); c.clip();
   if (f === 'vortex') g.circle(v.x(0), v.y(0), CORE * k, { fill: 'neutral', color: 'neutral' });
+  // a 7 × 7 velocity-arrow grid, length ∝ |v|: the speed difference across the wheel is what turns it
+  const N = 7, sp = 2 * HW / N, D = DOM.wheel; let vmax = 0; const cells = [];
+  for (const x of gridLine(sp, D.hx)) for (const y of gridLine(sp, D.hy)) {
+    if (f === 'vortex' && Math.hypot(x, y) < CORE + 0.15) continue;
+    const u = vFluid(f, x, y), m = Math.hypot(u[0], u[1]); cells.push([x, y, u, m]); vmax = Math.max(vmax, m);
+  }
+  for (const [x, y, u, m] of cells) {
+    if (m < 1e-9) { g.dot(v.x(x), v.y(y), 2, 'secondary'); continue; }
+    const L = 0.8 * sp * m / vmax, ux = u[0] / m, uy = u[1] / m;
+    if (L * k < 3) { g.dot(v.x(x), v.y(y), 2, 'secondary'); continue; }
+    g.arrow(v.x(x - 0.5 * L * ux), v.y(y - 0.5 * L * uy), v.x(x + 0.5 * L * ux), v.y(y + 0.5 * L * uy), { color: 'secondary', width: 2, head: 7, alpha: 0.85 });
+  }
   c.lineCap = 'round'; c.strokeStyle = g.color('primary');
-  for (const r of s.tr) {                                // pale streaks, tapering towards the tail, fading in and out
+  for (const r of s.tr) {                                // faint streaks, tapering towards the tail, fading in and out
     const a = Math.min(1, r.age / FADE, (LIFE - r.age) / FADE); if (a <= 0) continue;
     const pts = trail(f, r), n = pts.length - 1;
     for (let i = 0; i < n; i++) {
-      c.globalAlpha = a * 0.85 * (1 - 0.6 * i / n); c.lineWidth = 2.8 - 1.2 * i / n;
+      c.globalAlpha = a * 0.45 * (1 - 0.6 * i / n); c.lineWidth = 2.2 - 1 * i / n;
       c.beginPath(); c.moveTo(v.x(pts[i][0]), v.y(pts[i][1])); c.lineTo(v.x(pts[i + 1][0]), v.y(pts[i + 1][1])); c.stroke();
     }
   }
   c.globalAlpha = 1;
-  const w = drawWheel(g, v, k, gm, s.theta);
+  const w = drawWheel(g, v, k, gm, s.theta, s, f);
   c.restore();
   g.region('flow', R);
   if (f === 'vortex') g.region('core', { x: v.x(-CORE), y: v.y(CORE), w: 2 * CORE * k, h: 2 * CORE * k });
-  g.region('paddle wheel', { x: w.X - w.R, y: w.Y - w.R, w: 2 * w.R, h: 2 * w.R });
-  g.region('hub', { x: w.X - 8, y: w.Y - 8, w: 16, h: 16 });
-  if (UI.drag && UI.drag.kind === 'rim') g.label('b = ' + gm.wb.toFixed(2) + 'ℓ', w.X + 0.72 * w.R + 6, w.Y - 0.72 * w.R - 6, { size: 13, color: 'ink', anchor: 'sw', backing: true });
+  g.region('paddle wheel', { x: w.X - w.R - 40, y: w.Y - w.R - 40, w: 2 * w.R + 80, h: 2 * w.R + 80 });
+  g.region('hub', { x: w.X - 10, y: w.Y - 10, w: 20, h: 20 });
+  const kn = Math.SQRT1_2 * w.R; g.region('rim knob', { x: w.X + kn - 9, y: w.Y - kn - 9, w: 18, h: 18 });
+  if (UI.drag && UI.drag.kind === 'rim') g.label('b = ' + gm.wb.toFixed(2) + ' ℓ', w.X + 0.72 * w.R + 14, w.Y - 0.72 * w.R - 14, { size: 13, color: 'ink', anchor: 'sw', backing: true, font: 'mono' });
 }
+
+// a card's set-up scrolls the sidebar to the control it moves; once it has landed, bring the card back into view
+document.addEventListener('sim:change-done', () => { const a = document.querySelector('.shell-aside'), inq = document.getElementById('aside-inquiry'); if (a && inq && inq.offsetParent && a.scrollTop > 0) a.scrollTo({ top: 0, behavior: 'smooth' }); });
 
 Kit.sim({
   state(p, kit, reason) {
     KIT = kit;
     const keep = reason !== 'boot' && reason !== 'reset' && reason !== 'free' && kit && kit.s && kit.s.geo;
     if (!keep) UI.drag = null;
-    return makeState(p, keep ? kit.s.geo : GEO0);       // a restart keeps the box and the wheel where the student left them
+    return makeState(p, keep ? kit.s.geo : GEO0);       // a restart keeps the boxes and the wheel where the student left them
   },
 
   advance(s, p, dt, kit) {
     dt = Math.min(dt, 0.1);
     if (p.mode === 'charges') { if (!UI.drag) stepCharges(s, p, dt, kit); }
-    else stepFluid(s, p, dt, kit);
+    else if (p.mode === 'wheel') stepFluid(s, p, dt, kit);
+    else kit.pause();                                    // Divergence is static: nothing runs
   },
 
   onParam(id, v, s, p, kit, prev, source) {
     if (id === 'jArrows') return 'keep';
     if (id === 'mode') {
-      UI.drag = null;
+      UI.drag = null; UI.hover = null; const cv = document.getElementById('scene'); if (cv) { cv.title = ''; cv.style.cursor = 'default'; }
       if (v === 'wheel') { if (source === 'user') kit.play(); return 'keep'; }   // the fluid flows at once
+      if (v === 'div') { kit.pause(); return 'keep'; }
       return 'restart';                                  // back to the charges: a fresh run, paused until ▶
     }
-    if (id === 'fieldW') { fitWheel(s.geo, v); seedTracers(s, v); return 'keep'; }
+    if (id === 'fieldW') { fitWheel(s.geo, v); seedTracers(s, v); s.trailTh = []; return 'keep'; }
+    if (id === 'fieldD' || id === 'signD') { s.lastIn = null; return 'keep'; }
     return 'restart';                                    // fieldC, jump: a fresh spread from t = 0
   },
 
@@ -4575,12 +4813,26 @@ Kit.sim({
   },
 
   derive(s, p, kit) {
-    const w = wheelPhys(p.fieldW, s.geo), h = !!kit && !kit.free && HOLD.has(kit.step);   // withheld only on the "before letting go" cards, never during a drag
+    const w = wheelPhys(p.fieldW, s.geo), h = !!kit && !kit.free && HOLD.has(kit.step);   // withheld only on the wheel's predict cards, never during a drag
     const f2 = (x) => (Math.abs(x) < 0.005 ? '0.00' : x.toFixed(2).replace('-', '−'));
+    const B = boxPhys(p, s.geo), hd = !!kit && !kit.free && HOLD_D.has(kit.step);
+    const unit = p.fieldD === 'uniform' ? 'E₀ℓ' : 'q/ε₀';
+    const qinTxt = B.qin === null ? 'none (no charge here)' : fmtS(B.qin, 2) + ' ' + unit + (Math.abs(B.qin - B.phi) <= 0.01 * Math.max(1, Math.abs(B.qin)) ? ' ✓' : '');
+    // the snap: Φ just became the charge inside (an enclose/exclude event)
+    const inNow = B.qin === null || p.fieldD === 'cloud' ? null : Math.round(B.qin * 100);
+    if (s.lastIn !== null && inNow !== null && inNow !== s.lastIn) { s.snapT = performance.now(); s.snap = inNow; }
+    s.lastIn = inNow;
+    const row = document.getElementById('row-conserv'); if (row) row.classList.toggle('ro-bad', s.nIn !== s.N0 + s.ent - s.left);
+    const curl = curlFluid(p.fieldW, s.geo.wx, s.geo.wy), ok = Math.abs(w.GA - curl) <= 0.05 * Math.max(0.05, Math.abs(curl)) ? ' ✓' : '';
+    const cons = s.nIn === s.N0 + s.ent - s.left;
     return {
       tS: s.t, nIn: s.nIn, nEnt: s.ent, nLeft: s.left, nJump: s.jumped,
+      conserv: cons ? 'yes ✓' : 'no',
+      phi: hd ? '— (held)' : fmtS(B.phi, 2) + ' ' + unit, qin: hd ? '— (held)' : qinTxt, areaD: fmtS(B.area, 2) + ' ℓ²', phiA: hd ? '— (held)' : fmtS(B.phiA, 2) + (p.fieldD === 'uniform' ? ' E₀/ℓ' : ' q/ε₀ℓ²'),
+      rhoE: '1.00 q/ε₀ℓ²' + (Math.abs(B.phiA - 1) <= 0.01 ? ' ✓' : ''),
       wpos: '(' + f2(s.geo.wx) + ', ' + f2(s.geo.wy) + ') ℓ',
-      omega: h ? '— (held)' : w.w, gamma: h ? '— (held)' : w.G, gOverA: h ? '— (held)' : w.GA,
+      omega: h ? '— (held)' : w.w, gamma: h ? '— (held)' : w.G, areaW: fmtS(Math.PI * s.geo.wb * s.geo.wb, 2) + ' ℓ²', gOverA: h ? '— (held)' : w.GA,
+      curlz: h ? '— (held)' : fmtS(curl, 3) + ' s⁻¹' + ok,
     };
   },
 
@@ -4589,11 +4841,22 @@ Kit.sim({
       KIT = kit;
       const live = !!(g.canvas && g.canvas.id === 'scene');
       if (live) attach(g.canvas);
-      const charges = p.mode === 'charges', H = charges ? HC : HW, L = layout(g, charges);
-      const v = g.view({ x0: -H, x1: H, y0: -H, y1: H }, L.plane, { equal: true });
+      const charges = p.mode === 'charges', H = charges ? HC : p.mode === 'div' ? HD : HW, L = layout(g, charges);
+      // the square ±H view sets the scale; the stage's longer side extends the domain at that scale (Conservation, side by side: the height sets it, the plane may be narrower)
+      const kpx = charges && L.inset && g.w >= 1.15 * g.h ? L.plane.h / (2 * H) : Math.min(L.plane.w, L.plane.h) / (2 * H);
+      const hx = L.plane.w / (2 * kpx), hy = L.plane.h / (2 * kpx);
+      if (live) {
+        const D = DOM[p.mode], changed = Math.abs(D.hx - hx) > 1e-6 || Math.abs(D.hy - hy) > 1e-6;
+        if (changed) {
+          D.hx = hx; D.hy = hy;
+          if (charges) { const lx = Math.min(BOX_LIM, hx - 0.5), ly = Math.min(BOX_LIM, hy - 0.5); s.geo.bx = clamp(s.geo.bx, -lx, lx); s.geo.by = clamp(s.geo.by, -ly, ly); if (s.t === 0) chargeRun(s, p.fieldC); }
+          else if (p.mode === 'div') fitBoxD(s.geo); else { fitWheel(s.geo, p.fieldW); seedTracers(s, p.fieldW); }
+        }
+      }
+      const v = g.view({ x0: -hx, x1: hx, y0: -hy, y1: hy }, L.plane, { equal: true });
       if (live) VT = { v };
       base(g, v, H);
-      if (charges) paintCharges(g, s, p, v, L); else paintFluid(g, s, p, v);
+      if (charges) paintCharges(g, s, p, v, L); else if (p.mode === 'div') paintDiv(g, s, p, v, !!kit && !kit.free && HOLD_D.has(kit.step)); else paintFluid(g, s, p, v);
     },
   },
 });</script>
@@ -4876,19 +5139,31 @@ const cgSteps = [
     sel: "#box-mode",
     mode: "hide",
     title: "Mode",
-    text: "Switches between the box of moving charges and the paddle wheel in a flow."
+    text: "Chooses the scene: the flux box, the paddle wheel or the counting box."
+  },
+  {
+    sel: "#box-fieldD",
+    mode: "hide",
+    title: "Field",
+    text: "The static electric field the flux box sits in."
+  },
+  {
+    sel: "#box-signD",
+    mode: "hide",
+    title: "Charge",
+    text: "The sign of the point charge."
   },
   {
     sel: "#box-fieldC",
     mode: "hide",
-    title: "Field",
+    title: "Field (3)",
     text: "Chooses the flow that carries the dots; the run starts again from a fresh spread."
   },
   {
     sel: "#box-jump",
     mode: "hide",
-    title: "Let charge jump",
-    text: "Dots inside the box vanish now and then and reappear on the grey pad."
+    title: "Teleport a charge (unphysical test)",
+    text: "A dot inside the box vanishes and reappears on the pad without crossing a wall."
   },
   {
     sel: "#box-jArrows",
@@ -4906,7 +5181,7 @@ const cgSteps = [
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: t, N in box, Entered, Left, Jumped, Hub (x, y), ω, Γ, Γ/A."
+    text: "Live values for the scene: Φ, charge inside, A and Φ ÷ A; ω, Γ, A, Γ ÷ A and the curl; or t and the box’s tallies."
   },
   {
     sel: null,
@@ -5107,9 +5382,17 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Runs the spreading flow with the box at x = 1.5ℓ.", scene: {"mode":"charges","fieldC":"spread","jump":false,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  setup:    { msg: 'The flux box round a point charge +q: Φ reads 1.00 q/ε₀.', scene: { mode: 'div', fieldD: 'point', signD: 'pos' } },
+  fluxbox:  { msg: 'The flux box round a point charge. Drag it so the charge is outside and watch Φ fall to 0.', scene: { mode: 'div', fieldD: 'point', signD: 'pos' } },
+  cloud:    { msg: 'The uniform charge cloud: Φ ÷ A reads ρ/ε₀ at any size or place. Drag the corner knob.', scene: { mode: 'div', fieldD: 'cloud' } },
+  conserve: { msg: 'The spreading flow, teleport off: every change in the count comes through a wall.', scene: { mode: 'charges', fieldC: 'spread', jump: false, jArrows: false, launch: true } },
+  alongx:   { msg: 'The flow along x, v = (ax, 0), with the box at x = 1.5ℓ.', scene: { mode: 'charges', fieldC: 'alongx', jump: false, jArrows: false, launch: true } },
+  jumps:    { msg: 'The swirl with <b>Teleport a charge</b> on.', scene: { mode: 'charges', fieldC: 'swirl', jump: true, jArrows: false, launch: true } },
+  shear:    { msg: 'The wheel at x = 1.5ℓ in the shear flow 0.2(0, x²).', scene: { mode: 'wheel', fieldW: 'x2y', launch: true } },
+  vortex:   { msg: 'The wheel at x = 1.5ℓ in the free vortex, clear of the grey core.', scene: { mode: 'wheel', fieldW: 'vortex', launch: true } },
+  stokes:   { msg: 'The wheel in rigid rotation 0.4(y, −x). Drag its rim knob outwards.', scene: { mode: 'wheel', fieldW: 'swirl', launch: true } }
 };
-window.__giSpots = [{"target":"scene","region":"box","label":"The box counts the dots"},null,{"target":"scene","region":"box","label":"Edges flash as dots cross"},null,{"target":"scene","region":"box","label":"Which edges flash now?"},null,{"target":"scene","region":"count inset","label":"Solid: in box; dashed: tallies"},null,{"target":"scene","region":"paddle wheel","label":"Follow the orange vane"},null,{"target":"scene","region":"paddle wheel","label":"Watch the orange vane"},null,{"target":"scene","region":"paddle wheel","label":"Drag the rim outwards"},{"target":"scene","region":"paddle wheel","label":"A wheel reads the local spin"}];</script>
+window.__giSpots = [{"target":"scene","region":"flux box","label":"Green out, orange in: Φ adds the faces"},null,{"target":"scene","region":"flux box","label":"Drag the box back over the charge"},null,{"target":"scene","region":"flux box","label":"Φ ÷ A = ρ/ε₀ at any size"},{"target":"scene","region":"flux box","label":"In equals out: Φ = 0"},null,{"target":"scene","region":"paddle wheel","label":"Green against orange round the rim"},null,{"target":"scene","region":"paddle wheel","label":"Inner green, outer orange: Γ = 0"},{"target":"scene","region":"rim knob","label":"Drag the knob out to 0.8ℓ"},null,{"target":"scene","region":"count inset","label":"The gap is the teleported dots"},{"target":"scene","region":"box","label":"Only wall crossings change the count"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -5668,8 +5951,8 @@ window.__giSpots = [{"target":"scene","region":"box","label":"The box counts the
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to charges and a wheel.',
-'Dots of charge stream through a box, and a paddle wheel sits in a flowing fluid. What changes the count in the box, and what makes the wheel turn?',    'Choose how you would like to begin.',
+'Welcome to divergence and curl.',
+'A flux box reads the divergence of an electric field, a paddle wheel reads the curl of a flow, and a counting box shows why charge conservation is local.',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -6111,41 +6394,70 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
 <div id="gv-hint" class="gv-board" role="status" data-no-reset hidden><span class="gv-notch" aria-hidden="true"></span><p id="gv-hint-text"></p><button type="button" id="gv-hint-x" title="Close" aria-label="Close">&times;</button></div>
 
 <script id="gv-spec">
-/* Divergence and Curl: the Simulation guide. Every scene outline is a part the painter named with g.region (window.__kit.region),
-   so it follows the box when it is dragged. The tour shows the first mode (Charges on the move); it states nothing a Guided
-   Inquiry card asks the student to predict (no counts at the end of a run, no behaviour of the curves or of the wheel). */
+/* Divergence and Curl: the Simulation guide. One short tour per mode, built when the guide opens (stepsFor), so the
+   guide never switches the student's scene. Every scene outline is a part the painter named with g.region. The tour
+   states nothing a Guided Inquiry card asks the student to predict. */
 (function(){
   function part(name){ var k = window.__kit; return k && k.region ? k.region('scene', name) : null; }
+  var DIV = [
+    { chap: 'The simulation', title: 'The field and the flux box',
+      targets: function(){ return [ { rect: part('field') }, { rect: part('flux box'), sec: true } ]; },
+      text: '<p>Grey arrows show the electric field E of a point charge, longer where E is stronger.</p><p>The square is a flux box. Drag it by any point inside; drag the corner knob to resize it.</p>',
+      say: 'The grey arrows show the electric field of a point charge, longer where the field is stronger. The square is a flux box. Drag it by any point inside, and drag the corner knob to resize it.' },
+    { chap: 'The simulation', title: 'The four faces',
+      targets: function(){ return [ { rect: part('flux box') } ]; },
+      text: '<p>On each face, five arrows show the part of E crossing it: green out, orange in. The number beside the face is its flux.</p><p>The box tints green or orange with the net flux per area.</p>',
+      say: 'On each face, five arrows show the part of the field crossing it, green pointing out and orange pointing in. The number beside each face is its flux, and the box tints green or orange with the net flux per area.' },
+    { chap: 'Controls', title: 'Field and charge',
+      targets: function(){ return [ { sel: '#box-fieldD' }, { sel: '#box-signD' }, { sel: '#box-mode', sec: true } ]; },
+      text: '<p><b>Field</b> chooses a point charge, a uniform cloud of charge, a uniform field or two charges.</p><p><b>Charge</b> flips the point charge to −q. <b>Mode</b> opens the other two scenes.</p>',
+      say: 'Field chooses a point charge, a uniform cloud of charge, a uniform field, or two charges. Charge flips the point charge to minus q. Mode opens the other two scenes.' },
+    { chap: 'Readouts', title: 'Flux and charge inside', cue: false,
+      targets: function(){ return [ { sel: '#row-phi' }, { sel: '#row-qin' }, { sel: '#row-phiA', sec: true } ]; },
+      text: '<p><b>Net flux Φ</b> adds the four faces; <b>Charge inside ÷ ε₀</b> ticks when the two agree.</p><p><b>Φ ÷ A</b> is the flux per unit area. Drag the box about and watch them.</p>',
+      say: 'Net flux adds the four faces, and Charge inside ticks when the two agree. Phi over A is the flux per unit area. Drag the box about and watch them.' }
+  ];
+  var WHEEL = [
+    { chap: 'The simulation', title: 'The flow and the wheel',
+      targets: function(){ return [ { rect: part('flow') }, { rect: part('paddle wheel'), sec: true } ]; },
+      text: '<p>Purple arrows show the velocity of a fluid in the plane, and pale streaks are tracers carried by it.</p><p>The paddle wheel is held at its hub and free to turn.</p>',
+      say: 'The purple arrows show the velocity of a fluid in the plane, and the pale streaks are tracers carried along by it. The paddle wheel is held at its hub and free to turn.' },
+    { chap: 'The simulation', title: 'Reading the rim',
+      targets: function(){ return [ { rect: part('paddle wheel') } ]; },
+      text: '<p>Twelve arrows round the rim show the fluid’s speed along it: green where it drags the wheel anticlockwise, orange where clockwise.</p><p>The arc at the hub is the spin ω.</p>',
+      say: 'Twelve arrows round the rim show the fluid’s speed along the rim: green where it drags the wheel anticlockwise, orange where it drags it clockwise. The arc at the hub is the spin.' },
+    { chap: 'Controls', title: 'Field, hub and knob',
+      targets: function(){ return [ { sel: '#box-fieldW' }, { rect: part('hub'), sec: true }, { rect: part('rim knob'), sec: true } ]; },
+      text: '<p><b>Field</b> chooses the flow: straight, shear, rigid rotation or a free vortex.</p><p>Drag the hub to move the wheel; drag the rim knob to resize it.</p>',
+      say: 'Field chooses the flow: straight, shear, rigid rotation, or a free vortex. Drag the hub to move the wheel, and drag the rim knob to resize it.' },
+    { chap: 'Readouts', title: 'Spin, circulation, curl',
+      targets: function(){ return [ { sel: '#row-omega' }, { sel: '#row-gamma' }, { sel: '#row-curl', sec: true } ]; },
+      text: '<p><b>Spin rate ω</b> is half the curl. <b>Circulation Γ</b> sums v·dl round the rim, and <b>Γ ÷ A</b> is compared with the curl at the hub.</p>',
+      say: 'Spin rate is half the curl. Circulation sums v dot d l round the rim, and gamma over A is compared with the curl at the hub.' }
+  ];
+  var CHARGES = [
+    { chap: 'The simulation', title: 'Charges and the box',
+      targets: function(){ return [ { rect: part('charges') }, { rect: part('box'), sec: true } ]; },
+      text: '<p>You look down on the plane. Each deep-blue dot is an equal charge q, carried by one flow.</p><p>The box counts the dots inside it, drawn lighter; its walls flash green as a dot comes in and orange as one goes out, and each wall keeps its own tally. Drag the box by any point inside it.</p>',
+      say: 'You’re looking down on the plane. Each deep blue dot is an equal charge, carried by one flow. The box counts the dots inside it, drawn lighter. Its walls flash green as a dot comes in and orange as one goes out, and each wall keeps its own tally. Drag the box by any point inside it.' },
+    { chap: 'The simulation', title: 'The count plot',
+      targets: function(){ return [ { rect: part('count inset') } ]; },
+      text: '<p>The solid line is the charge inside the box against time; the dashed line is start + in − out.</p><p>The pad above the plot is where teleported dots land.</p>',
+      say: 'The solid line is the charge inside the box against time, and the dashed line is the starting count plus what came in minus what went out. The pad above the plot is where teleported dots land.' },
+    { chap: 'Controls', title: 'Flow, teleport, arrows',
+      targets: function(){ return [ { sel: '#box-fieldC' }, { sel: '#box-jump' }, { sel: '#box-jArrows', sec: true }, { sel: '#row-nin', sec: true } ]; },
+      text: '<p><b>Field</b> chooses how the dots move. <b>Teleport a charge</b> is an unphysical test: a dot inside vanishes and reappears on the pad without crossing a wall.</p><p><b>J arrows</b> draws the current density J = ρv.</p>',
+      say: 'Field chooses how the dots move. Teleport a charge is an unphysical test: a dot inside vanishes and reappears on the pad without crossing a wall. J arrows draws the current density.' }
+  ];
   window.__GV_SPEC = {
     title: 'Divergence and Curl',
-    blurb: 'Dots of charge flow past a box that counts them, and a paddle wheel sits in a flowing fluid. Choose a flow, run it and watch the count.',
+    blurb: 'A flux box in an electric field, a paddle wheel in a flowing fluid, and a box that counts moving charges. Three readings of one idea.',
     reset: '#shell-reset', play: '#shell-play',
-    steps: [
-      { chap: 'The simulation', title: 'Charges and the box',
-        targets: function(){ return [ { rect: part('charges') }, { rect: part('box'), sec: true } ]; },
-        text: '<p>You are looking down on the x–y plane. Each deep-blue dot is an equal charge q, carried by one flow.</p><p>The square box of side ℓ counts the dots inside it, drawn lighter. Drag the box by any point inside it.</p>',
-        say: 'You’re looking straight down on the x y plane. Each deep blue dot is an equal charge, carried along by one flow. The square box, one ell on a side, counts the dots inside it, which are drawn lighter. You can drag the box by any point inside it.' },
-      { chap: 'The simulation', title: 'Edges and the pad',
-        targets: function(){ return [ { rect: part('box') }, { rect: part('jump pad') } ]; },
-        text: '<p>An edge of the box flashes green when a dot comes in and orange when one goes out.</p><p>The grey pad at the top right is where jumped dots reappear.</p>',
-        say: 'An edge of the box flashes green when a dot comes in through it, and orange when a dot goes out. The grey pad, top right, is where jumped dots reappear and sit still.' },
-      { chap: 'The simulation', title: 'The count plot',
-        targets: function(){ return [ { rect: part('count inset') } ]; },
-        text: '<p>The solid line is the number of dots in the box against time.</p><p>The dashed line is the starting number plus the dots that entered, minus the dots that left.</p>',
-        say: 'In the plot beside the plane, the solid line is the number of dots in the box over time. The dashed line is the starting number, plus the dots that came in, minus the dots that went out.' },
-      { chap: 'Controls', title: 'Mode and flow',
-        targets: function(){ return [ { sel: '#box-mode' }, { sel: '#box-fieldC' }, { rect: part('charges'), sec: true, tag: 'v' } ]; },
-        text: '<p><b>Mode</b> switches to a paddle wheel in a flowing fluid, with its own fields and readouts.</p><p><b>Field</b> chooses how the dots move: spreading, swirling or along x.</p>',
-        say: 'Mode switches to the second scene, a paddle wheel in a flowing fluid, with its own fields and readouts. Field chooses how the dots move: spreading out, swirling, or along x.' },
-      { chap: 'Controls', title: 'Jumps and arrows',
-        targets: function(){ return [ { sel: '#box-jump' }, { sel: '#box-jArrows' }, { rect: part('jump pad'), sec: true }, { rect: part('charges'), sec: true, tag: 'J' } ]; },
-        text: '<p><b>Let charge jump</b> makes dots inside the box vanish now and then and reappear on the pad.</p><p><b>J arrows</b> draws the current density J = ρv across the plane.</p>',
-        say: 'Let charge jump makes dots inside the box vanish now and then, and reappear on the grey pad. J arrows draws the current density, J equals rho v, across the plane.' },
-      { chap: 'Controls', title: 'The tallies',
-        targets: function(){ return [ { sel: '#row-nin' }, { sel: '#row-nent' }, { sel: '#row-nleft' } ]; },
-        text: '<p><b>N in box</b> is the number of dots in the box now.</p><p><b>Entered</b> and <b>Left</b> count the dots that crossed its edges, one at a time.</p>',
-        say: 'N in box is the number of dots in the box right now. Entered and Left count the dots that have crossed its edges, one at a time.' }
-    ],
+    steps: DIV.concat(WHEEL, CHARGES),
+    stepsFor: function(){ var k = window.__kit, m = k && k.p ? k.p.mode : 'div';
+      if (m === 'wheel') { this.playText = '<p>Press <b>Play</b> to set the fluid flowing.</p>'; this.playSay = 'When you’re ready, press Play in the top bar to set the fluid flowing.'; return WHEEL; }
+      if (m === 'charges') { this.playText = '<p>Press <b>Play</b> to start the 20 s run.</p>'; this.playSay = 'When you’re ready, press Play in the top bar to start the twenty second run.'; return CHARGES; }
+      this.playText = ''; this.playSay = ''; return DIV; },
     playText: '<p>Press <b>Play</b> to start the 20 s run.</p>',
     playSay: 'When you’re ready, press Play in the top bar to start the twenty second run.',
     trigger: { text: '<p>Press <b>Play</b> and watch the dots in the box.</p>', say: 'Press Play, and watch the dots in the box.' }
@@ -6166,10 +6478,11 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
      Explore freely gets one trigger step: press Play and watch what changes. ---------- */
   /* CUE: what the last card and the Done cue point at: Play, or the trigger control in static sims (no SPEC.play) */
   var CUE=SPEC.play||(SPEC.trigger&&SPEC.trigger.at)||null, STATIC=!SPEC.play;
-  var GUIDE=SPEC.steps.map(function(s,k,arr){ if(k<arr.length-1) return s;
+  function buildGuide(list){ return list.map(function(s,k,arr){ if(k<arr.length-1) return s;
     var o={}; for(var x in s) o[x]=s[x];
-    o.final=true; o.points=function(){ return [CUE]; };
-    o.text=s.text+(SPEC.playText||''); o.say=s.say+(SPEC.playSay?' '+SPEC.playSay:''); return o; });
+    o.final=true; o.noCue=s.cue===false; o.points=function(){ return o.noCue?[]:[CUE]; };
+    o.text=s.text+(o.noCue?'':(SPEC.playText||'')); o.say=s.say+(!o.noCue&&SPEC.playSay?' '+SPEC.playSay:''); return o; }); }
+  var GUIDE=buildGuide(SPEC.steps);
   var TRIGGER={chap:'Explore freely', title:'Start here', final:true, trigger:true, points:function(){ return [CUE]; },
     text:SPEC.trigger.text, say:SPEC.trigger.say};
   var steps=GUIDE, triggerOn=false;
@@ -6197,7 +6510,7 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
   /* a short cue (about 3 s) pointing at Play; it never nags and never comes back on its own */
   function flashAttn(){ if(!STATIC&&isPlaying()) return; setAttn(true); attnT=setTimeout(function(){ setAttn(false); },3000); }
   function placeTip(){
-    var t=$('gv-playtip'), b=cueEl(), show=attn&&(!tourOn||(steps[i]&&steps[i].final))&&$('gv-free').hidden&&$('gv-start').hidden&&vis(b);
+    var t=$('gv-playtip'), b=cueEl(), show=attn&&(!tourOn||(steps[i]&&steps[i].final&&!steps[i].noCue))&&$('gv-free').hidden&&$('gv-start').hidden&&vis(b);
     t.hidden=!show; if(!show) return;
     var r=b.getBoundingClientRect(), w=t.offsetWidth;
     var left=Math.max(8,Math.min(r.right-w, innerWidth-w-8));
@@ -6404,7 +6717,7 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
     if(!tourOn) return;
     var st=steps[i];
     var all0=st.targets?st.targets():[];
-    var av=all0.filter(function(t){ return t&&t.avoid&&t.rect; }).map(function(t){ return t.rect; }); var fsimCue=st.final?fsimCueZone():null;   /* keep the card clear of these; not outlined */
+    var av=all0.filter(function(t){ return t&&t.avoid&&t.rect; }).map(function(t){ return t.rect; }); var fsimCue=st.final&&!st.noCue?fsimCueZone():null;   /* keep the card clear of these; not outlined */
     var ts=all0.filter(function(t){ return !(t&&t.avoid); }).map(function(t){
         if(t&&t.ellipse){ var e=t.ellipse; if(!e||e.width<3||e.height<3) return {r:null};
           var cx=e.left+e.width/2, cy=e.top+e.height/2, rx=e.width/2*1.22+6, ry=e.height/2*1.22+6, E=[];
@@ -6513,7 +6826,7 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
     /* the voice control stays on every card, the last one included */
     var vb=$('gv-voice'); if(st.final){ if(vb.parentNode!==fin) fin.insertBefore(vb,$('gv-fin-back').nextSibling); } else if(vb.parentNode!==foot) foot.insertBefore(vb,$('gv-back').nextSibling);
     if(st.final){
-      foot.hidden=true; fin.hidden=false; setAttn(!isPlaying());
+      foot.hidden=true; fin.hidden=false; setAttn(!isPlaying()&&!st.noCue);
       $('gv-fin-back').hidden=!!st.trigger; $('gv-fin-gi').hidden=!!st.trigger; $('gv-fin-free').textContent=st.trigger?'Close':'Done';
       if(isPlaying()) setTry('ok','It’s running.','');   /* otherwise the card line + the tag under Play say it once */
       poll=setInterval(function(){
@@ -6554,7 +6867,7 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
       },80); }); })();
   function begin(mode){
     closeStart(); if(!freeEl.hidden) freeEl.hidden=true;
-    triggerOn=mode==='trigger'; steps=triggerOn?[TRIGGER]:GUIDE; tour.classList.toggle('gv-trigger',triggerOn);
+    triggerOn=mode==='trigger'; if(!triggerOn&&SPEC.stepsFor){ GUIDE=buildGuide(SPEC.stepsFor()); } steps=triggerOn?[TRIGGER]:GUIDE; tour.classList.toggle('gv-trigger',triggerOn);   /* per-mode tour, built in the scene the student is in */
     if(!triggerOn){
       var sh=$('shell'), tab=$('sb-hide-tab'); if(sh&&sh.classList.contains('shell-max')&&tab) tab.click();
       stage();
@@ -7000,13 +7313,15 @@ html[data-theme="light"] .ps-chip.ps-c-tl, body.light-theme .ps-chip.ps-c-tl{bor
   'use strict';
   /* See-it map: scene = manifest param ids (the box and the wheel start where the sim opens them: x = 1.5ℓ, y = 0) */
   window.__psShow = {
-    setup:    { msg: 'The swirling flow a(−y, x, 0), with the box at x = 1.5ℓ.', scene: { mode: 'charges', fieldC: 'swirl', jump: false, jArrows: false, launch: true } },
-    conserve: { msg: 'The spreading flow, jumps off: every change in the count comes through an edge.', scene: { mode: 'charges', fieldC: 'spread', jump: false, jArrows: false, launch: true } },
-    alongx:   { msg: 'The flow along x, (ax, 0, 0), with the box at x = 1.5ℓ.', scene: { mode: 'charges', fieldC: 'alongx', jump: false, jArrows: false, launch: true } },
-    jumps:    { msg: 'The swirl a(−y, x, 0) with <b>Let charge jump</b> on.', scene: { mode: 'charges', fieldC: 'swirl', jump: true, jArrows: false, launch: true } },
-    shear:    { msg: 'The wheel at x = 1.5ℓ in the field 0.2(0, x², 0).', scene: { mode: 'wheel', fieldW: 'x2y', launch: true } },
-    vortex:   { msg: 'The wheel at x = 1.5ℓ in the 1/r swirl, clear of the grey core.', scene: { mode: 'wheel', fieldW: 'vortex', launch: true } },
-    stokes:   { msg: 'The wheel in the swirl 0.4(y, −x, 0). Drag its rim outwards.', scene: { mode: 'wheel', fieldW: 'swirl', launch: true } }
+    setup:    { msg: 'The flux box round a point charge +q: Φ reads 1.00 q/ε₀.', scene: { mode: 'div', fieldD: 'point', signD: 'pos' } },
+    fluxbox:  { msg: 'The flux box round a point charge. Drag it so the charge is outside and watch Φ fall to 0.', scene: { mode: 'div', fieldD: 'point', signD: 'pos' } },
+    cloud:    { msg: 'The uniform charge cloud: Φ ÷ A reads ρ/ε₀ at any size or place. Drag the corner knob.', scene: { mode: 'div', fieldD: 'cloud' } },
+    conserve: { msg: 'The spreading flow, teleport off: every change in the count comes through a wall.', scene: { mode: 'charges', fieldC: 'spread', jump: false, jArrows: false, launch: true } },
+    alongx:   { msg: 'The flow along x, v = (ax, 0), with the box at x = 1.5ℓ.', scene: { mode: 'charges', fieldC: 'alongx', jump: false, jArrows: false, launch: true } },
+    jumps:    { msg: 'The swirl with <b>Teleport a charge</b> on.', scene: { mode: 'charges', fieldC: 'swirl', jump: true, jArrows: false, launch: true } },
+    shear:    { msg: 'The wheel at x = 1.5ℓ in the shear flow 0.2(0, x²).', scene: { mode: 'wheel', fieldW: 'x2y', launch: true } },
+    vortex:   { msg: 'The wheel at x = 1.5ℓ in the free vortex, clear of the grey core.', scene: { mode: 'wheel', fieldW: 'vortex', launch: true } },
+    stokes:   { msg: 'The wheel in rigid rotation 0.4(y, −x). Drag its rim knob outwards.', scene: { mode: 'wheel', fieldW: 'swirl', launch: true } }
   };
 })();
 </script>
