@@ -2873,6 +2873,13 @@ function wire() {
       requestAnimationFrame(refit);
     });
   });
+  // ↻ Reset folds the Readouts back to their default, collapsed (owner, 2026-12-02). Capture phase, ahead of every reset handler,
+  // so a card or guide step the reset re-stages can still open them as it does today.
+  document.addEventListener('click', e => {
+    if (!(e.target && e.target.closest && e.target.closest('#shell-reset'))) return;
+    const rp = document.getElementById('panel-readouts'), rh = rp && rp.querySelector('.shell-panel-head');
+    if (rh && !rp.classList.contains('collapsed')) rh.click();
+  }, true);
 
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 80); });
 }

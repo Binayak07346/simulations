@@ -2008,7 +2008,6 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-main">
-  <div class="plot-title">Strip of metal<span class="plot-inline">electrons, field E and their average position</span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas>
     <div class="view-hints" id="view-hints" role="toolbar" aria-label="How to use the stage">
       <span class="vh" tabindex="0" data-tip="Drag the dot at the tip of the E arrow to change the field" aria-label="Drag the dot at the tip of the E arrow to change the field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.3" fill="currentColor"/><path d="M4.4 9.4 1.8 12l2.6 2.6M19.6 9.4 22.2 12l-2.6 2.6"/></svg></span>
@@ -2016,7 +2015,6 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
 </div>
 
 <div class="kit-band" id="kit-band" style="height:min(210px, 34%)"><div class="plot-box" id="panel-plot">
-  <div class="plot-title">Average displacement<span class="plot-inline">⟨x⟩ against t, band ⟨x⟩ ± σ<sub>x</sub></span></div>
   <div class="kit-stage" id="stage-inset"><canvas id="inset"></canvas></div>
 </div></div>
 </div></main>
@@ -2846,6 +2844,13 @@ function wire() {
       requestAnimationFrame(refit);
     });
   });
+  // ↻ Reset folds the Readouts back to their default, collapsed (owner, 2026-12-02). Capture phase, ahead of every reset handler,
+  // so a card or guide step the reset re-stages can still open them as it does today.
+  document.addEventListener('click', e => {
+    if (!(e.target && e.target.closest && e.target.closest('#shell-reset'))) return;
+    const rp = document.getElementById('panel-readouts'), rh = rp && rp.querySelector('.shell-panel-head');
+    if (rh && !rp.classList.contains('collapsed')) rh.click();
+  }, true);
 
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 80); });
 }
@@ -4449,6 +4454,10 @@ Kit.sim({
           g.series(v, Hh.t, Hh.x, { color: PAL.gold, width: 2.6 });
         }
       });
+      // legend, top right inside the plot: a swatch filled like the band + its meaning, in the tick labels' muted style
+      { const lt = 'band = ⟨x⟩ ± σ_x', lw = g.measure(lt, 12).w + 6, lx = v.rect.x + v.rect.w - 6 - lw, ly = v.rect.y + 6;
+        g.rect(lx - 20, ly + 4, 14, 10, { fill: 'blue', fillAlpha: 0.16 });
+        g.label(lt, lx, ly, { size: 12, color: 'muted', anchor: 'nw', avoid: false }); }
       if (Hh.t.length) { const n = Hh.t.length - 1; g.dot(v.x(Hh.t[n]), v.y(Math.max(-35, Math.min(35, Hh.x[n]))), 3.5, PAL.gold); }
     },
   },

@@ -1849,7 +1849,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <tr><td><b>Battery V</b></td><td>The cell's voltage. With R<sub>s</sub> = 1 kΩ in series the charging current starts at V/R<sub>s</sub> and decays with the time constant τ = R<sub>s</sub>C.</td><td>1 to 10 V<br><small>opens at 6 V</small></td><td><button type="button" class="ps-loc" data-locate="#box-V" title="Show it in the sim">⌖</button></td></tr>
       <tr><td><b>Plate separation d</b></td><td>The gap between the plates (radius R = 5 cm). The loop moves with the left plate, 4.5 cm before it.</td><td>1.25 to 5 cm<br><small>opens at 2.5 cm</small></td><td><button type="button" class="ps-loc" data-locate="#box-d" title="Show it in the sim">⌖</button></td></tr>
       <tr><td><b>View</b></td><td>Both panels, the scene alone, or the plot enlarged over the lower third. Dragging the picture turns it, scrolling zooms it, and a double-click on the scene puts the camera back.</td><td>menu</td><td><button type="button" class="ps-loc" data-locate="#box-view" title="Show it in the sim">⌖</button></td></tr>
-      <tr><td><b>Readouts</b></td><td>A chip for the half of the cycle (Charging / Discharging); through the surface, what pierces it, the wire current, the field term ε<sub>0</sub>dΦ<sub>E</sub>/dt and their Total; round the loop, ∮B·dl/μ<sub>0</sub> and B on the loop; and E in the gap. Collapsed, the panel keeps the chip and "Total = loop" in its head.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+      <tr><td><b>Readouts</b></td><td>A chip for the half of the cycle (Charging / Discharging); through the surface, the wire current, the field term ε<sub>0</sub>dΦ<sub>E</sub>/dt and their Total; round the loop, ∮B·dl/μ<sub>0</sub> and B on the loop; and E in the gap. Collapsed, the panel keeps the chip and "Total = loop" in its head.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
       <tr><td><b>Play / Pause</b></td><td>Runs or freezes the charging.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
       <tr><td><b>Speed</b></td><td>How fast the charging runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
       <tr><td><b>Reset</b></td><td>Returns every control and the camera to its starting state, with the plates uncharged.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
@@ -1960,7 +1960,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <p class="ps-p">Slide the cap slowly towards the plate. While it is left of the plate, the wire pierces it and I passes through. Inside the metal the current still flows on to the inner face, so I still passes through the cap; and E is zero inside a conductor, so the displacement term is zero there. The moment the cap passes the inner face, where the charge sits, no current crosses it any more and the full changing flux does. The two meters trade at exactly that face, and their sum never changes.</p>
   <p class="ps-p">The same thing said with charge conservation: the disc and the sock together make a closed surface. If no charge sits inside it (cap left of the inner face), what flows in through the disc flows out through the sock: I. If the charge Q sits inside it (cap in the gap), the current in is I and the current out is zero, the difference being dQ/dt = I piling up inside; and by Gauss' law that growing charge is exactly the growing flux of E out through the cap, ε<sub>0</sub> dΦ<sub>E</sub>/dt = dQ/dt.</p>
   <div class="ps-try">
-    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>The cap inside the left plate's metal. <span class="ps-watch">Watch for: the bright ring round the plate's rim, Wire current I still at the Total, and "pierced by the plate" in the Readouts heading.</span></div>
+    <div class="ps-try-txt"><span class="ps-try-tag">See it</span>The cap inside the left plate's metal. <span class="ps-watch">Watch for: the bright ring round the plate's rim, and in the Readouts Wire current I still equal to the Total while the Field term reads zero: inside the metal the current still crosses the cap, and E there is zero.</span></div>
     <button class="shell-btn seesim" data-show="metal" data-live="Wire current I=#rv-is|Field term ε0dΦE/dt=#rv-id">▶ Show me in the sim</button>
   </div>
 </section>
@@ -2039,7 +2039,6 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-main" style="flex:1 1 0" data-inset="shown">
-  <div class="plot-title">Two surfaces, one loop<span class="plot-inline">a loop round the wire of a charging capacitor · drag to turn, scroll to zoom</span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
   <div class="kit-inset" id="panel-plot" role="button" tabindex="0" aria-expanded="false" title="Click to enlarge the plot (Esc shrinks it)" data-no-reset>
     <span class="kit-inset-x" id="inset-x" aria-hidden="true">⤢</span>
@@ -2061,7 +2060,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="inq-step" data-card="2" data-kind="observe">
   <h4>2 · What pierces the flat disc</h4>
-  <p>The wire pierces the disc, so the current passes through it: read <b>Wire current I</b> in the Readouts. The disc sits where E is zero, so the <b>Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</b> reads zero. Read <b>B on the loop</b>, and compare the <b>Total</b> through the surface with ∮B·dl/μ<sub>0</sub> round the loop: they agree.</p>
+  <p>The wire pierces the disc, so the current passes through it: open Readouts and read <b>Wire current I</b>. The disc sits where E is zero, so the <b>Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</b> reads zero. Read <b>B on the loop</b>, and compare the <b>Total</b> through the surface with ∮B·dl/μ<sub>0</sub> round the loop: they agree.</p>
 </div>
 <div class="inq-step" data-gate data-card="3" data-kind="predict">
   <h4>3 · Through the gap</h4>
@@ -2074,7 +2073,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="inq-step" data-card="4" data-kind="observe">
   <h4>4 · The sock in the gap</h4>
-  <p>The surface now reaches round the left plate and closes in the gap. No charge crosses it, so <b>Wire current I</b> reads zero, yet <b>B on the loop</b> is unchanged. Read the second part: the <b>Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</b> equals the current in the wire, and the Total still equals ∮B·dl/μ<sub>0</sub>.</p>
+  <p>The surface now reaches round the left plate and closes in the gap. Open Readouts: no charge crosses it, so <b>Wire current I</b> reads zero, yet <b>B on the loop</b> is unchanged. Read the second part: the <b>Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</b> equals the current in the wire, and the Total still equals ∮B·dl/μ<sub>0</sub>.</p>
 </div>
 <div class="inq-step" data-card="5" data-kind="observe">
   <h4>5 · Watch the trade</h4>
@@ -2091,7 +2090,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="inq-step" data-card="7" data-kind="observe">
   <h4>7 · The same count in half the gap</h4>
-  <p>The gap is now 1.25 cm. The E arrows are shorter because the gap is shorter, but <b>E in the gap</b> reads the same value as before for the same Q, and the <b>Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</b> still equals the current in the wire.</p>
+  <p>The gap is now 1.25 cm. The E arrows are shorter because the gap is shorter, but open Readouts: <b>E in the gap</b> reads the same value as before for the same Q, and the <b>Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</b> still equals the current in the wire.</p>
 </div>
 <div class="inq-step" data-gate data-card="8" data-kind="predict">
   <h4>8 · Let the current die away</h4>
@@ -2163,7 +2162,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
 </div>
 </div>
-<div class="shell-panel" id="panel-readouts">
+<div class="shell-panel collapsed" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="dc-pin" id="dc-pin" aria-hidden="true"><span class="dc-chip" id="dc-pin-chip" data-cyc="charge">—</span><span class="dc-pin-v" id="dc-pin-v">—</span></span><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box dc-ro">
 <div class="dc-chiprow"><span class="dc-chip" id="row-cycle" data-cyc="charge"><span id="ro-cycle">—</span></span></div>
@@ -2173,7 +2172,6 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="dc-row" id="row-id"><span class="dc-l">Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</span><span class="dc-n" id="rv-id"><span id="ro-id">—</span><span class="dc-u"> mA</span></span></div>
   <div class="dc-rule" aria-hidden="true"></div>
   <div class="dc-row dc-tot" id="row-sum"><span class="dc-l">Total</span><span class="dc-n" id="rv-sum"><span id="ro-sum">—</span><span class="dc-u"> mA</span></span></div>
-  <div class="dc-eqrow"><span class="dc-badge" style="background:#16a34a;color:#fff" aria-label="equals" title="Always equal: Maxwell's term makes the law hold for every surface">=</span></div>
   <div class="dc-head"><span class="dc-k">Round the loop</span></div>
   <div class="dc-row dc-tot" id="row-circ"><span class="dc-l">∮B·dl / μ<sub>0</sub></span><span class="dc-n" id="rv-circ"><span id="ro-circ">—</span><span class="dc-u"> mA</span></span></div>
   <div class="dc-row dc-sub" id="row-b"><span class="dc-l">B on the loop</span><span class="dc-n" id="rv-b"><span id="ro-b">—</span><span class="dc-u"> nT</span></span></div>
@@ -2862,6 +2860,13 @@ function wire() {
       requestAnimationFrame(refit);
     });
   });
+  // ↻ Reset folds the Readouts back to their default, collapsed (owner, 2026-12-02). Capture phase, ahead of every reset handler,
+  // so a card or guide step the reset re-stages can still open them as it does today.
+  document.addEventListener('click', e => {
+    if (!(e.target && e.target.closest && e.target.closest('#shell-reset'))) return;
+    const rp = document.getElementById('panel-readouts'), rh = rp && rp.querySelector('.shell-panel-head');
+    if (rh && !rp.classList.contains('collapsed')) rh.click();
+  }, true);
 
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 80); });
 }
@@ -4187,7 +4192,7 @@ window.Kit = (function () {
   .kit-inset,#panel-main[data-inset="expanded"] .kit-inset{position:static;width:auto;height:auto;min-width:0;max-width:none;flex:0 0 206px;margin:0 10px 10px;border-radius:10px;cursor:default;-webkit-backdrop-filter:none;backdrop-filter:none;}
 }
 /* The Readouts (2026-12-02, owner): one card — the cycle chip; THROUGH THE SURFACE (what pierces it, muted) with the wire current, the
-   field term and their total; the green =; ROUND THE LOOP with ∮B·dl/μ0 and B; E in the gap. One line per row, values right-aligned in
+   field term and their total; ROUND THE LOOP with ∮B·dl/μ0 and B; E in the gap. One line per row, values right-aligned in
    tabular numerals with smaller units. Collapsed, the panel head keeps the chip and "total = loop" pinned. */
 .dc-ro{display:flex;flex-direction:column;gap:2px;}
 .dc-chiprow{margin:0 0 6px;}
@@ -4195,7 +4200,7 @@ html body .dc-chip{display:inline-block;padding:3px 10px;border-radius:999px;fon
 html body .dc-chip[data-cyc="discharge"]{background-color:rgba(37,99,235,.14) !important;color:#1e40af !important;}
 html body .dc-chip[data-cyc="off"],html body .dc-chip[data-cyc="rest"]{background-color:rgba(100,116,139,.18) !important;color:#334155 !important;}
 .dc-head{display:flex;align-items:baseline;gap:0;margin:6px 0 2px;white-space:nowrap;overflow:hidden;}
-.dc-head2{flex-direction:column;align-items:flex-start;gap:1px;}   /* the zone on its own muted line: heading + zone do not fit one sidebar line */
+.dc-head2{display:none !important;}   /* owner 2026-12-02: the "Through the surface / pierced by …" heading removed; ids kept for the kit */   /* the zone on its own muted line: heading + zone do not fit one sidebar line */
 .dc-k{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);}
 html body .dc-zone{font-size:12px;font-weight:500;color:var(--muted) !important;text-transform:none;overflow:hidden;text-overflow:ellipsis;}
 .dc-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0;font-size:13.5px;white-space:nowrap;}
@@ -4206,8 +4211,6 @@ html body .dc-u{font-size:11px;font-weight:500;color:var(--muted) !important;}
 .dc-rule{height:0;border-top:1px solid var(--border);margin:3px 0 1px;}
 .dc-tot .dc-l,.dc-tot .dc-n{font-weight:700;}
 .dc-tot .dc-n{font-size:15px;}
-.dc-eqrow{display:flex;justify-content:center;margin:4px 0 0;}
-html body .dc-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#16a34a !important;color:#fff !important;font-weight:700;font-size:16px;line-height:1;}
 html body .dc-sub .dc-l,html body .dc-sub .dc-n{font-size:12.5px;font-weight:500;color:var(--muted) !important;}
 .dc-e{margin-top:6px;padding-top:7px;border-top:1px solid var(--border);}
 .dc-pin{display:none;align-items:center;gap:8px;white-space:nowrap;}
@@ -6790,9 +6793,9 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
         text: '<p>The glass disc filling the loop is a surface the loop bounds.</p><p><b>Surface</b> morphs it into a sock that reaches round the left plate and closes with a flat cap in the gap. <b>Morph the surface</b> sweeps it there and back.</p><p>A bright ring marks where the wire pierces the surface; the E arrows that pass through the cap light up.</p>',
         say: 'The glass disc filling the loop is a surface the loop bounds. The Surface slider morphs it into a sock that reaches round the left plate and closes with a flat cap in the gap, and Morph the surface sweeps it there and back. A bright ring marks where the wire pierces the surface, and the E arrows that pass through the cap light up.' },
       { chap: 'Controls', title: 'The two meters and the sum',
-        targets: function(){ return [ { sel: '#panel-readouts' } ]; },
-        text: '<p>The chip at the top says whether the plates are charging or discharging. Under <b>Through the surface</b>, with what pierces it beside the heading, <b>Wire current I</b> is the current that pierces the surface and the <b>Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</b> counts the changing field E that passes through it.</p><p>Their <b>Total</b> sits above the green =, and <b>Round the loop</b> gives ∮B·dl/μ<sub>0</sub> and B on the loop. E in the gap is at the bottom.</p>',
-        say: 'The chip at the top says whether the plates are charging or discharging. Under Through the surface, with what pierces it beside the heading, Wire current I is the current that pierces the surface, and the field term, epsilon zero d phi E d t, counts the changing field E that passes through it. Their total sits above the green equals sign, and Round the loop gives the circulation of B over mu zero, and B on the loop. E in the gap is at the bottom.' },
+        targets: function(){ var rp=document.getElementById('panel-readouts'); if(rp&&rp.classList.contains('collapsed')){ var rh=rp.querySelector('.shell-panel-head'); if(rh) rh.click(); } return [ { sel: '#panel-readouts' } ]; },
+        text: '<p>The chip at the top says whether the plates are charging or discharging. <b>Wire current I</b> is the current that pierces the surface and the <b>Field term ε<sub>0</sub>dΦ<sub>E</sub>/dt</b> counts the changing field E that passes through it.</p><p>Their <b>Total</b> comes next, and <b>Round the loop</b> gives ∮B·dl/μ<sub>0</sub> and B on the loop: Total and ∮B·dl/μ<sub>0</sub> always read the same. E in the gap is at the bottom.</p>',
+        say: 'The chip at the top says whether the plates are charging or discharging. Wire current I is the current that pierces the surface, and the field term, epsilon zero d phi E d t, counts the changing field E that passes through it. Their total comes next, and Round the loop gives the circulation of B over mu zero, and B on the loop: the total and the circulation always read the same. E in the gap is at the bottom.' },
       { chap: 'Controls', title: 'The plot',
         targets: function(){ return [ { sel: '#panel-plot' } ]; },
         text: '<p>The plot records the last ten seconds: I through the surface in orange, ε<sub>0</sub> dΦ<sub>E</sub>/dt through it in blue, and their sum in black.</p><p>Click it to enlarge it; click again or press Esc to shrink it.</p>',
@@ -7663,10 +7666,10 @@ html[data-theme="light"] .phys-art .ps-chip.ch-vi, body.light-theme .phys-art .p
   function view(v){ return function(){ var sel = document.getElementById('kit-view'); if (sel) { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); } }; }
   window.__psShow = {
     setup:   { msg: 'The flat disc filling the loop, with the battery charging the plates.', scene: { s: 0, sw: 'auto', V: 6, d: 2.5, launch: true }, run: view('all') },
-    gap:     { msg: 'The sock through the gap: no wire pierces it, B round the loop is unchanged.', scene: { s: 1, sw: 'auto', V: 6, d: 2.5, launch: true }, run: view('all') },
+    gap:     { msg: 'The sock through the gap: no wire pierces it, B round the loop is unchanged.', scene: { s: 1, sw: 'auto', V: 6, d: 2.5, launch: true }, panel: 'panel-readouts', run: view('all') },
     morph:   { msg: 'The surface morphs from the disc to the gap and back; watch the plot.', scene: { s: 0, sw: 'auto', V: 6, d: 2.5, launch: true }, run: function(){ view('panel-plot')(); if (window.__dcMorph) window.__dcMorph(); } },
-    halfgap: { msg: 'The sock through half the gap: the same count, and a time constant twice as long.', scene: { s: 1, sw: 'auto', V: 6, d: 1.25, launch: true }, run: view('all') },
-    metal:   { msg: 'The cap inside the left plate\u2019s metal: the current still passes through it.', scene: { s: 0.76, sw: 'auto', V: 6, d: 2.5, launch: true }, run: view('all') },
+    halfgap: { msg: 'The sock through half the gap: the same count, and a time constant twice as long.', scene: { s: 1, sw: 'auto', V: 6, d: 1.25, launch: true }, panel: 'panel-readouts', run: view('all') },
+    metal:   { msg: 'The cap inside the left plate\u2019s metal: the current still passes through it.', scene: { s: 0.76, sw: 'auto', V: 6, d: 2.5, launch: true }, panel: 'panel-readouts', run: view('all') },
     stop:    { msg: 'The plates full on Charge: a steady E is no displacement current.', scene: { s: 1, sw: 'charge', V: 6, d: 2.5, launch: true }, run: function(){ view('all')(); if (window.__dcFull) window.__dcFull(); } }
   };
 })();
