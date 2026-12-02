@@ -2114,7 +2114,6 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-main" data-inset="shown">
-  <div class="plot-title">Induction bench<span class="plot-inline">drag the magnet, the ring or the bar</span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
   <div class="kit-inset" id="panel-plot" role="button" tabindex="0" aria-expanded="false" title="Click to enlarge the record (Esc shrinks it)" data-no-reset>
     <span class="kit-inset-x" id="inset-x" aria-hidden="true">⤢</span>
@@ -2182,7 +2181,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="inq-step" data-card="9" data-kind="observe">
   <h4>9 · Press Move ring instead</h4>
-  <p>Press Move ring instead, in the Move card. Watch the new ℰ trace fall on the faint recorded one in the inset, the two parts of the emf in the readouts and the colour of the arrows on the ring.</p>
+  <p>Open Readouts, then press Move ring instead, in the Move card. Watch the new ℰ trace fall on the faint recorded one in the inset, the two parts of the emf in the readouts and the colour of the arrows on the ring.</p>
 </div>
 <div class="inq-step" data-gate data-card="10" data-kind="predict">
   <h4>10 · A bar on rails</h4>
@@ -2268,7 +2267,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 </div>
 </div>
-<div class="shell-panel" id="panel-readouts">
+<div class="shell-panel collapsed" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
 <div class="stat-row" id="row-vb" hidden><span class="stat-label"><span>Bar speed v</span></span><span class="stat-value" id="ro-vb">—</span></div>
@@ -2962,6 +2961,13 @@ function wire() {
       requestAnimationFrame(refit);
     });
   });
+  // ↻ Reset folds the Readouts back to their default, collapsed (owner, 2026-12-02). Capture phase, ahead of every reset handler,
+  // so a card or guide step the reset re-stages can still open them as it does today.
+  document.addEventListener('click', e => {
+    if (!(e.target && e.target.closest && e.target.closest('#shell-reset'))) return;
+    const rp = document.getElementById('panel-readouts'), rh = rp && rp.querySelector('.shell-panel-head');
+    if (rh && !rp.classList.contains('collapsed')) rh.click();
+  }, true);
 
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 80); });
 }
@@ -6545,7 +6551,7 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
     steps: [
       { chap: 'The simulation', title: 'The magnet and the ring',
         targets: function(){ return [ { rect: part('scene', 'magnet'), pad: 4 }, { rect: part('scene', 'ring') } ]; },
-        text: '<p>A bar magnet, north end red, sits on a glass rail through a copper ring.</p><p>Drag the magnet along the rail. A sideways scroll turns the view.</p>',
+        text: '<p>A bar magnet, north end red, sits on a glass rail through a copper ring.</p><p>Drag the magnet along the rail. The ring drags the same way, and in <b>Sliding bar</b> mode so does the bar. A sideways scroll turns the view.</p>',
         say: 'A bar magnet, with its north end in red, sits on a glass rail that runs through a copper ring. You can drag the magnet along the rail, and a sideways scroll turns the view.' },
       { chap: 'The simulation', title: 'The field lines',
         targets: function(){ return [ { rect: part('scene', 'ring') }, { rect: part('scene', 'magnet'), pad: 4 } ]; },
@@ -6564,7 +6570,7 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
         text: '<p><b>Field lines</b> shows or hides the magnet’s lines.</p><p><b>Force arrows on the wire</b> shows the force on a unit charge.</p><p>Blue comes from the induced electric field, orange from v × B.</p>',
         say: 'Field lines shows or hides the magnet’s lines. Force arrows on the wire shows the push on a unit charge in the ring. Blue means it comes from the induced electric field, and orange means it comes from v cross B.' },
       { chap: 'Controls', title: 'The readouts',
-        targets: function(){ return [ { sel: '#panel-readouts' } ]; },
+        targets: function(){ var rp=document.getElementById('panel-readouts'); if(rp&&rp.classList.contains('collapsed')){ var rh=rp.querySelector('.shell-panel-head'); if(rh) rh.click(); } return [ { sel: '#panel-readouts' } ]; },
         text: '<p>The readouts give Φ and its rate of change dΦ/dt.</p><p>They split the emf into its two parts, then give their sum ℰ and the current I.</p>',
         say: 'The readouts give the flux and how fast it is changing. They split the emf into its two parts, and then give their sum and the current in the circuit.' }
     ],
@@ -7433,13 +7439,13 @@ html[data-theme="light"] .ibs-gl, body.light-theme .ibs-gl{stroke:#3f7fb5;}
   function curR(){ var k=window.__kit; return (k && k.p && typeof k.p.R==='number') ? k.p.R : 1; }
   window.__psShow={
     setup:      { msg:'The magnet 5 cm to the left of the ring, north end facing it.', scene:ring, run:function(){ view(); } },
-    pushMagnet: { msg:'The magnet pushed from 5 cm left of the ring to 5 cm beyond, at <b>5 cm/s</b>.', scene:ring, run:function(){ stage({push:'magnet', v:0.05}); } },
-    hold:       { msg:'The magnet held still at the centre of the ring.', scene:ring, run:function(){ stage({xm:0}); } },
+    pushMagnet: { msg:'The magnet pushed from 5 cm left of the ring to 5 cm beyond, at <b>5 cm/s</b>.', scene:ring, panel:'panel-readouts', run:function(){ stage({push:'magnet', v:0.05}); } },
+    hold:       { msg:'The magnet held still at the centre of the ring.', scene:ring, panel:'panel-readouts', run:function(){ stage({xm:0}); } },
     fast:       { msg:'The magnet pushed through the ring at <b>15 cm/s</b>.', scene:ring, run:function(){ stage({push:'magnet', v:0.15}); } },
-    pushRing:   { msg:'The magnet held still; the ring pushed past it at <b>5 cm/s</b>, the same relative motion.', scene:ring, run:function(){ stage({push:'ring', v:0.05}); } },
+    pushRing:   { msg:'The magnet held still; the ring pushed past it at <b>5 cm/s</b>, the same relative motion.', scene:ring, panel:'panel-readouts', run:function(){ stage({push:'ring', v:0.05}); } },
     lenz:       { msg:'The magnet pushed in and out of the ring at <b>5 cm/s</b>.', scene:ring, run:function(){ stage({push:'magnet', v:0.05}); } },
     flick:      { msg:function(){ return 'The bar released at <b>12 cm/s</b> from 20 cm, with <b>R = '+curR().toFixed(2)+' Ω</b>.'; },
-                  scene:function(){ return {mode:'bar', R:curR(), lines:true, launch:true, playing:true}; },
+                  scene:function(){ return {mode:'bar', R:curR(), lines:true, launch:true, playing:true}; }, panel:'panel-readouts',
                   run:function(){ stage({flick:0.12}); } }
   };
 })();

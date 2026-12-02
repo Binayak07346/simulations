@@ -2874,6 +2874,13 @@ function wire() {
       requestAnimationFrame(refit);
     });
   });
+  // ↻ Reset folds the Readouts back to their default, collapsed (owner, 2026-12-02). Capture phase, ahead of every reset handler,
+  // so a card or guide step the reset re-stages can still open them as it does today.
+  document.addEventListener('click', e => {
+    if (!(e.target && e.target.closest && e.target.closest('#shell-reset'))) return;
+    const rp = document.getElementById('panel-readouts'), rh = rp && rp.querySelector('.shell-panel-head');
+    if (rh && !rp.classList.contains('collapsed')) rh.click();
+  }, true);
 
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 80); });
 }
@@ -7595,7 +7602,7 @@ html[data-theme="light"] .ps-chip.ps-c-prb, body.light-theme .ps-chip.ps-c-prb{b
     plane:    { msg: 'The grounded plate with <b>q</b> at <b>1.5R</b> from its face, and the image shown.',
                 scene: sc('plate', true, true), run: function(){ stage([[1.5, 0]], [-1.5, 2.2]); } },
     sphere:   { msg: 'The grounded sphere with <b>q</b> at <b>d = 2R</b>, and the image shown.',
-                scene: sc('sphere', true, true), run: function(){ stage([[2, 0]], [-0.45, 0.5]); } },
+                scene: sc('sphere', true, true), panel: 'panel-readouts', run: function(){ stage([[2, 0]], [-0.45, 0.5]); } },
     isolated: { msg: 'The switch is opened: the sphere is isolated and neutral, with <b>q</b> at <b>d = 2R</b> and the image shown.',
                 scene: sc('sphere', false, true), run: function(){ stage([[2, 0]], [-0.45, 0.5]); } },
     three:    { msg: 'Three charges on the plane round the grounded sphere, with the images shown.',

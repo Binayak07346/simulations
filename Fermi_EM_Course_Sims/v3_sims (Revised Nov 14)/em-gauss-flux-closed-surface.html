@@ -2059,7 +2059,6 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-main" style="flex:1 1 0">
-  <div class="plot-title">Closed surface and charges<span class="plot-inline">coloured by E·n̂</span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas>
     <div class="view-hints" id="view-hints" role="toolbar" aria-label="How to use the stage">
       <span class="vh" id="vh-add" tabindex="0" data-tip="Click the disc: add a +q" aria-label="Click the disc: add a +q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>
@@ -2900,6 +2899,13 @@ function wire() {
       requestAnimationFrame(refit);
     });
   });
+  // ↻ Reset folds the Readouts back to their default, collapsed (owner, 2026-12-02). Capture phase, ahead of every reset handler,
+  // so a card or guide step the reset re-stages can still open them as it does today.
+  document.addEventListener('click', e => {
+    if (!(e.target && e.target.closest && e.target.closest('#shell-reset'))) return;
+    const rp = document.getElementById('panel-readouts'), rh = rp && rp.querySelector('.shell-panel-head');
+    if (rh && !rp.classList.contains('collapsed')) rh.click();
+  }, true);
 
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 80); });
 }
@@ -7285,17 +7291,17 @@ html[data-theme="light"] .ps-chip.ps-c-ink, body.light-theme .ps-chip.ps-c-ink{b
     setup:   { msg: 'One charge <b>+q</b> at the centre of the sphere, with the field lines on.',
                scene: { sign: 'pos', arrows: false, lines: true }, run: stage({ charges: [[0, 0, 0, 1, 'main']] }) },
     lumpy:   { msg: 'The charge at <b>R/2</b> on the +x axis; the −x handle out at <b>2R</b>, the +x handle in at <b>0.7R</b>.',
-               scene: OFF, run: stage({ handles: [0.7, 2], charges: [[0.5, 0, 0, 1, 'main']] }) },
+               scene: OFF, panel: 'panel-readouts', run: stage({ handles: [0.7, 2], charges: [[0.5, 0, 0, 1, 'main']] }) },
     outside: { msg: 'A <b>+q</b> at the centre and a second <b>+q</b> on the disc, <b>1.5R</b> in front.',
-               scene: OFF, run: stage({ charges: [[0, 0, 0, 1, 'main'], [0, -1.5, 0, 1, '']] }) },
+               scene: OFF, panel: 'panel-readouts', run: stage({ charges: [[0, 0, 0, 1, 'main'], [0, -1.5, 0, 1, '']] }) },
     pair:    { msg: 'A pair <b>+q</b> and <b>−q</b>, 0.4R apart, inside the sphere; a <b>+q</b> 0.1R outside it.',
-               scene: OFF, run: stage({ charges: PAIR, yaw: 75 }) },
+               scene: OFF, panel: 'panel-readouts', run: stage({ charges: PAIR, yaw: 75 }) },
     half:    { msg: 'The charge at <b>d = R/2</b> on the +x axis, inside the sphere.',
                scene: OFF, run: stage({ charges: [[0.5, 0, 0, 1, 'main']] }) },
     justIn:  { msg: 'The charge <b>0.1R inside</b> the sphere, between the +x and +y handles.',
-               scene: OFF, run: stage({ charges: [az(0.9, 35, 1, 'main')], yaw: 75 }) },
+               scene: OFF, panel: 'panel-readouts', run: stage({ charges: [az(0.9, 35, 1, 'main')], yaw: 75 }) },
     justOut: { msg: 'The same charge <b>0.1R outside</b> the sphere.',
-               scene: OFF, run: stage({ charges: [az(1.1, 35, 1, 'main')], yaw: 75 }) }
+               scene: OFF, panel: 'panel-readouts', run: stage({ charges: [az(1.1, 35, 1, 'main')], yaw: 75 }) }
   };
   /* the download's snapshot line */
   window.__psSnapshot = function(){
