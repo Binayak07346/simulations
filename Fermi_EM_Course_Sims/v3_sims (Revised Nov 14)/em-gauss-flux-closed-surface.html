@@ -1717,6 +1717,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </style>
 <style id="gauss-view-hints">
 #box-arrows{display:none !important}   /* the Field arrows toggle is retired (owner 2026-11-19); the param stays so the kit wiring is untouched */
+html.gs-off #box-aperture,html.gs-off #box-actions,html.gs-off #row-flux,html.gs-off #vh-reshape{display:none !important}   /* Gaussian surface off (2026-12-03): the hole, Reset surface, Φ and the reshape hint go with the surface */
 #view-hints{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:5;pointer-events:auto}
 #view-hints .vh{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.14);color:#475569;box-shadow:0 1px 2px rgba(15,23,42,.08);padding:0;cursor:default;outline:none}
 #view-hints .vh:hover,#view-hints .vh:focus-visible{z-index:20;color:#0f172a;border-color:rgba(15,23,42,.35)}
@@ -1778,8 +1779,8 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A closed surface, starting as a sphere of radius R, drawn as a shaded sheet about 60% opaque with a light mesh, half above and half below a faint grey disc of radius 3R with grid lines every 0.5R. The sheet is coloured by E·n̂ on a fixed scale: deep blue at −2E<sub>R</sub>, white at 0, deep red at +2E<sub>R</sub> (held beyond), red where the field leaves and blue where it enters, with E<sub>R</sub> = q/4πε<sub>0</sub>R<sup>2</sup>. The thin dark line is where the surface meets the disc. Charges are lit spheres, red +q and blue −q; a lifted charge has a line down to its shadow on the disc, and the selected charge has a small knob above it. Six white handles sit where the ±x, ±y and ±z axes meet the surface. Field lines: eight from each +q and to each −q, static, with small arrowheads along E. Open a hole: a round cap of the surface on the +y side (the far side at the opening view), up to a quarter of its area, is left out of the drawing and of the flux; its rim is a thin dark line.</dd>
-  <dt>Controls</dt><dd>Charge sign: the sign of the next charge. Click the disc (through the surface) to add a charge at that point; drag a charge to move it across the disc; drag the knob above the selected charge to lift or lower it, up to 1.5R; double-click a charge to remove it. Charges stay within 2.8R of the vertical axis through the centre, at most 1.5R above or below the disc, and never within 0.05R of the surface: they jump over that layer. Drag a white handle along its axis, from 0.6R to 2R from the centre, to raise a bulge or press a dent (the surface moves by e<sup>−θ<sup>2</sup>/2σ<sup>2</sup></sup>, σ = 25°, around it); Reset surface returns the closed sphere, and closes the hole. Field lines shows or hides the lines. Open a hole opens the cap, from closed to a quarter of the surface. Drag empty space to turn the view any way, and scroll (or pinch) to zoom; a horizontal or shift-scroll also turns it about the vertical axis.</dd>
+  <dt>On screen</dt><dd>A closed surface, starting as a sphere of radius R, drawn as a shaded sheet about 60% opaque with a light mesh, half above and half below a faint grey disc of radius 3R with grid lines every 0.5R. The sheet is coloured by E·n̂ on a fixed scale: deep blue at −2E<sub>R</sub>, white at 0, deep red at +2E<sub>R</sub> (held beyond), red where the field leaves and blue where it enters, with E<sub>R</sub> = q/4πε<sub>0</sub>R<sup>2</sup>. The thin dark line is where the surface meets the disc. Charges are lit spheres, red +q and blue −q; a lifted charge has a line down to its shadow on the disc, and the selected charge has a small knob above it. Six white handles sit where the ±x, ±y and ±z axes meet the surface. The surface, its handles, the colour bar, the hole and Φ show only while Gaussian surface is on; the sim opens with it off. Field lines: eight from each +q and to each −q, static, with small arrowheads along E, traced out to 12R from the centre and fading beyond 4R. Open a hole: a round cap of the surface on the +y side (the far side at the opening view), up to a quarter of its area, is left out of the drawing and of the flux; its rim is a thin dark line.</dd>
+  <dt>Controls</dt><dd>Charge sign: the sign of the next charge. Click the disc (through the surface) to add a charge at that point; drag a charge to move it across the disc; drag the knob above the selected charge to lift or lower it, up to 1.5R; double-click a charge to remove it. Charges stay within 2.8R of the vertical axis through the centre, at most 1.5R above or below the disc, and never within 0.05R of the surface: they jump over that layer. Drag a white handle along its axis, from 0.6R to 2R from the centre, to raise a bulge or press a dent (the surface moves by e<sup>−θ<sup>2</sup>/2σ<sup>2</sup></sup>, σ = 25°, around it); Reset surface returns the closed sphere, and closes the hole. Field lines shows or hides the lines (on at the start). Gaussian surface shows or hides the surface (off at the start); switching it off and on keeps its shape and hole. Open a hole opens the cap, from closed to a quarter of the surface. Drag empty space to turn the view any way, and scroll (or pinch) to zoom; a horizontal or shift-scroll also turns it about the vertical axis.</dd>
   <dt>Measured</dt><dd>Φ adds E·n̂ times the area over the 5120 flat triangles of the surface (those inside the hole left out), a triangle being split into four, again and again, wherever it is larger than 0.12 times its distance to a charge, so that Φ is accurate to 0.01 q/ε<sub>0</sub>. The charge enclosed is not shown.</dd>
 </dl></div>
     </div>
@@ -1844,6 +1845,7 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
     <li><i class="ps-chip ps-box"></i><b>Φ</b> and <b>charges placed</b> (Readouts): the flux through the surface, in units of q/ε₀, and the number of charges.</li>
   </ul>
   <p class="ps-note">E<sub>R</sub> = q/4πε₀R² is the field of one charge at distance R.</p>
+  <p class="ps-note">The sim opens on the charge and its field lines; <b>Gaussian surface</b> switches on the surface, its colours and Φ.</p>
   <div class="ps-try">
     <div class="ps-try-txt"><span class="ps-try-tag">See it</span>One charge +q at the centre of the sphere, with the field lines on. <span class="ps-watch">Watch for: the lines leaving the sphere straight out, evenly spaced.</span></div>
     <button class="shell-btn seesim" data-show="setup" data-live="Φ=#ro-flux">▶ Show me in the sim</button>
@@ -1859,13 +1861,14 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
     <tbody>
       <tr><td><b>Click the disc</b></td><td>Adds a charge of the chosen sign at the point you click, through the surface.</td><td>within 2.8R of the centre</td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show it in the sim">⌖</button></td></tr>
       <tr><td><b>Drag a charge</b></td><td>Moves it across the disc. Double-click removes it. The knob above the selected charge lifts or lowers it.</td><td>lift up to 1.5R</td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show it in the sim">⌖</button></td></tr>
-      <tr><td><b>White handles</b></td><td>Drag one along its axis to raise a bulge or press a dent in the surface.</td><td>0.6R–2R from the centre</td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show it in the sim">⌖</button></td></tr>
+      <tr><td><b>White handles</b></td><td>Drag one along its axis to raise a bulge or press a dent in the surface (while the Gaussian surface is on).</td><td>0.6R–2R from the centre</td><td><button type="button" class="ps-loc" data-locate="#scene" title="Show it in the sim">⌖</button></td></tr>
       <tr><td><b>Charge sign</b></td><td>The sign of the next charge a click adds.</td><td>+q / −q<br><small>opens on +q</small></td><td><button type="button" class="ps-loc" data-locate="#box-sign" title="Show it in the sim">⌖</button></td></tr>
-            <tr><td><b>Field lines</b></td><td>Eight static field lines from each +q and to each −q, with small arrowheads along E.</td><td>on / off<br><small>opens off</small></td><td><button type="button" class="ps-loc" data-locate="#box-lines" title="Show it in the sim">⌖</button></td></tr>
-      <tr><td><b>Open a hole</b></td><td>Opens a round hole in the far side of the surface. Φ then counts only the surface that is left, so it is no longer a whole number; closing the hole brings the enclosed charge back.</td><td>closed – 25% open<br><small>opens closed</small></td><td><button type="button" class="ps-loc" data-locate="#box-aperture" title="Show it in the sim">⌖</button></td></tr>
-      <tr><td><b>Reset surface</b></td><td>Returns the surface to the sphere of radius R and closes the hole. The charges stay where they are. Greyed out while the surface is already the closed sphere.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#btn-resetSurface" title="Show it in the sim">⌖</button></td></tr>
-      <tr><td><b>Readouts</b></td><td>Φ, the flux in units of q/ε₀, and the number of charges placed.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-      <tr><td><b>↻ Reset</b></td><td>Returns the scene to one +q at the centre of the sphere.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
+            <tr><td><b>Field lines</b></td><td>Eight static field lines from each +q and to each −q, with small arrowheads along E. They run out to 12R from the centre, fading beyond 4R.</td><td>on / off<br><small>opens on</small></td><td><button type="button" class="ps-loc" data-locate="#box-lines" title="Show it in the sim">⌖</button></td></tr>
+      <tr><td><b>Gaussian surface</b></td><td>Shows the closed surface with its colours, its handles, the colour bar, the hole, Reset surface and Φ. Switching it off and on keeps the shape and the hole.</td><td>on / off<br><small>opens off</small></td><td><button type="button" class="ps-loc" data-locate="#box-surface" title="Show it in the sim">⌖</button></td></tr>
+      <tr><td><b>Open a hole</b></td><td>Opens a round hole in the far side of the surface. Φ then counts only the surface that is left, so it is no longer a whole number; closing the hole brings the enclosed charge back. Shown while the Gaussian surface is on.</td><td>closed – 25% open<br><small>opens closed</small></td><td><button type="button" class="ps-loc" data-locate="#box-aperture" data-locate-prep="#p-surface" title="Show it in the sim">⌖</button></td></tr>
+      <tr><td><b>Reset surface</b></td><td>Returns the surface to the sphere of radius R and closes the hole. The charges stay where they are. Greyed out while the surface is already the closed sphere; shown while the Gaussian surface is on.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#btn-resetSurface" data-locate-prep="#p-surface" title="Show it in the sim">⌖</button></td></tr>
+      <tr><td><b>Readouts</b></td><td>Φ, the flux in units of q/ε₀ (while the Gaussian surface is on), and the number of charges placed.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+      <tr><td><b>↻ Reset</b></td><td>Returns the scene to one +q at the centre, with its field lines on and the Gaussian surface off.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
     </tbody>
   </table>
   <p class="ps-note">Fixed: every charge is +q or −q of the same size. No charge is ever left within 0.05R of the surface: it jumps over that thin layer. Drag empty space to turn the view, and scroll to zoom.</p>
@@ -2064,7 +2067,7 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
       <span class="vh" id="vh-add" tabindex="0" data-tip="Click the disc: add a +q" aria-label="Click the disc: add a +q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>
       <span class="vh" tabindex="0" data-tip="Drag a charge to move it across the disc (the small knob above a selected charge lifts it)" aria-label="Drag a charge to move it across the disc (the small knob above a selected charge lifts it)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9.5 5.5 12 3l2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5"/></svg></span>
       <span class="vh" tabindex="0" data-tip="Double-click a charge to remove it" aria-label="Double-click a charge to remove it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg></span>
-      <span class="vh" tabindex="0" data-tip="Reshape the surface: drag a white handle on the ±x, ±y or ±z axis to bulge or dent it" aria-label="Reshape the surface: drag a white handle on the ±x, ±y or ±z axis to bulge or dent it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.2c-3.9 0-6.8 2.6-6.8 6.1s2.9 6.2 6.8 6.2 6.8-2.7 6.8-6.2-2.9-6.1-6.8-6.1z"/><circle cx="12" cy="9.2" r="2" fill="currentColor"/><path d="M12 6.6V1.8M9.7 4 12 1.7 14.3 4"/></svg></span>
+      <span class="vh" id="vh-reshape" tabindex="0" data-tip="Reshape the surface: drag a white handle on the ±x, ±y or ±z axis to bulge or dent it" aria-label="Reshape the surface: drag a white handle on the ±x, ±y or ±z axis to bulge or dent it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.2c-3.9 0-6.8 2.6-6.8 6.1s2.9 6.2 6.8 6.2 6.8-2.7 6.8-6.2-2.9-6.1-6.8-6.1z"/><circle cx="12" cy="9.2" r="2" fill="currentColor"/><path d="M12 6.6V1.8M9.7 4 12 1.7 14.3 4"/></svg></span>
       <span class="vh" tabindex="0" data-tip="Drag empty space to turn the view" aria-label="Drag empty space to turn the view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span>
       <span class="vh" tabindex="0" data-tip="Scroll or pinch to zoom" aria-label="Scroll or pinch to zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span>
     </div></div>
@@ -2079,11 +2082,16 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
       <div class="aside-zone-head"><h3>Guided Inquiry</h3></div>
       <div id="inq-dots" class="inq-dots"></div>
       <div id="inq-cards" class="aside-zone-body"><div class="inq-step" data-card="1" data-kind="orient">
-  <h4>1 · A closed surface and a charge</h4>
+  <h4>1 · A charge and its field lines</h4>
+  <p>One +q sits at the centre of the disc, with its field lines on. They leave the charge in every direction and keep going out, fading only far away. Drag empty space to turn the view, and scroll to zoom out and follow them.</p>
+</div>
+<div class="inq-step" data-card="2" data-kind="orient">
+  <h4>2 · The Gaussian surface</h4>
+  <p>Now the <b>Gaussian surface</b> is on: a closed surface around the charge. We will count the field lines that cross it.</p>
   <p>The closed surface, a sphere of radius R, is coloured by E·n̂: red where the field leaves, blue where it enters, white where E·n̂ = 0. One +q sits at its centre, and Φ reads the flux.</p>
 </div>
-<div class="inq-step" data-gate data-card="2" data-kind="predict">
-  <h4>2 · The charge moves off centre</h4>
+<div class="inq-step" data-gate data-card="3" data-kind="predict">
+  <h4>3 · The charge moves off centre</h4>
   <p>Place one charge +q at the centre of the sphere, which is then the same medium red all over. Before dragging the charge along the +x axis to a point halfway to the surface, predict how the colours change.</p>
   <button class="choice" data-fb="The charge is the same, but the field falls as the inverse square of the distance from it, and those distances change.">They stay as they are, since the charge inside has not changed</button>
   <button class="choice" data-fb="Only the near side comes closer: the farthest point, now at 3R/2, sees 4/9 of the field it saw before.">The whole surface turns a deeper red, since the charge is now closer to the surface</button>
@@ -2091,12 +2099,12 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
   <button class="choice" data-fb="The field still points away from the charge, which is inside, so it leaves the surface everywhere, far side included.">The far side turns blue, since the charge has moved away from it</button>
   <div class="predict-eval"></div>
 </div>
-<div class="inq-step" data-card="3" data-kind="observe">
-  <h4>3 · Drag the charge</h4>
+<div class="inq-step" data-card="4" data-kind="observe">
+  <h4>4 · Drag the charge</h4>
   <p>Drag the charge +q to the right along the +x axis until it is halfway to the surface, one grid square (0.5R) from the centre. Watch the side nearest the charge and the far side.</p>
 </div>
-<div class="inq-step" data-gate data-card="4" data-kind="predict">
-  <h4>4 · The flux off centre</h4>
+<div class="inq-step" data-gate data-card="5" data-kind="predict">
+  <h4>5 · The flux off centre</h4>
   <p>Keep the charge halfway to the surface. Before looking at the flux readout, and before pulling the −x handle out to 2R and pushing the +x handle in to 0.7R (which does not pass the charge), predict the flux.</p>
   <button class="choice" data-fb="The stronger field near the charge falls on patches that look smaller from the charge, so it adds no extra flux.">More than q/ε<sub>0</sub>, since the surface near the charge is now a much deeper red</button>
   <button class="choice" data-fb="The weaker field far away falls on patches that look larger from the charge, which makes up for it.">Less than q/ε<sub>0</sub>, since most of the surface is now further from the charge</button>
@@ -2104,12 +2112,12 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
   <button class="choice" data-correct data-fb="The stronger field near the charge falls on patches that look smaller from the charge, and the weaker field far away on patches that look larger, and the two effects balance exactly for any closed surface around the charge.">q/ε<sub>0</sub> for the sphere and for the lumpy surface</button>
   <div class="predict-eval"></div>
 </div>
-<div class="inq-step" data-card="5" data-kind="observe">
-  <h4>5 · Read the flux, then reshape</h4>
+<div class="inq-step" data-card="6" data-kind="observe">
+  <h4>6 · Read the flux, then reshape</h4>
   <p>Read Φ. Then drag the −x handle out to 2R, four grid squares from the centre, and push the +x handle in to 0.7R. Watch Φ as the surface changes shape.</p>
 </div>
-<div class="inq-step" data-gate data-card="6" data-kind="predict">
-  <h4>6 · A hole in the surface</h4>
+<div class="inq-step" data-gate data-card="7" data-kind="predict">
+  <h4>7 · A hole in the surface</h4>
   <p>Reset the surface, with the charge +q back at the centre; the view has turned to the far side, where the hole opens. Before dragging <b>Open a hole</b> all the way, to a round hole a quarter of the surface’s area, predict the flux through the surface that is left.</p>
   <button class="choice" data-fb="Gauss’ law counts the flux through a closed surface. The field that passes out through the hole is no longer counted, so the flux through what is left falls short of q/ε&lt;sub&gt;0&lt;/sub&gt;.">Still exactly q/ε<sub>0</sub>, since the charge is still inside</button>
   <button class="choice" data-correct data-fb="The charge at the centre sends its field out evenly in every direction, and a hole of a quarter of the sphere lets a quarter of it escape uncounted: Φ reads 0.75 q/ε&lt;sub&gt;0&lt;/sub&gt;, and it depends on where the hole is and how big it is. Close the hole and Φ is exactly q/ε&lt;sub&gt;0&lt;/sub&gt; again.">Less than q/ε<sub>0</sub>: about three quarters of it, the share escaping through the hole no longer counted</button>
@@ -2117,8 +2125,8 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
   <div class="predict-eval"></div>
   <p>Now drag <b>Open a hole</b> to the right and read Φ; then close it again and watch Φ return.</p>
 </div>
-<div class="inq-step" data-gate data-card="7" data-kind="predict">
-  <h4>7 · A second charge outside</h4>
+<div class="inq-step" data-gate data-card="8" data-kind="predict">
+  <h4>8 · A second charge outside</h4>
   <p>Reset the surface and put the charge +q back at the centre. Before adding a second charge +q on the disc outside the sphere, at a distance 1.5R from the centre, predict the colours and the flux.</p>
   <button class="choice" data-correct data-fb="At the nearest point the outside charge, at distance R/2, gives a field 4E&lt;sub&gt;R&lt;/sub&gt; pointing in, against the E&lt;sub&gt;R&lt;/sub&gt; pointing out from the centre, so E·n̂ = −3E&lt;sub&gt;R&lt;/sub&gt; there; but the outside charge sends as much flux out of the far side as it sends in at the near side, and adds nothing to the total.">A patch nearest the new charge turns blue, and the flux stays at q/ε<sub>0</sub></button>
   <button class="choice" data-fb="At the nearest point the outside charge, at R/2, gives 4E&lt;sub&gt;R&lt;/sub&gt; pointing in, which beats the E&lt;sub&gt;R&lt;/sub&gt; pointing out, so the field enters there.">The colours are unchanged, since the new charge is outside, and the flux stays at q/ε<sub>0</sub></button>
@@ -2126,12 +2134,12 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
   <button class="choice" data-fb="Near the new charge the field now enters the surface, and a charge outside adds nothing to the total.">The whole surface turns a deeper red, and the flux becomes 2q/ε<sub>0</sub></button>
   <div class="predict-eval"></div>
 </div>
-<div class="inq-step" data-card="8" data-kind="observe">
-  <h4>8 · Add the charge outside</h4>
+<div class="inq-step" data-card="9" data-kind="observe">
+  <h4>9 · Add the charge outside</h4>
   <p>With the sign switch on +q, click the disc in front of the sphere, 1.5R from the centre (three grid squares), to add a second +q. Watch the colours nearest it and read Φ.</p>
 </div>
-<div class="inq-step" data-gate data-card="9" data-kind="predict">
-  <h4>9 · Carrying the charge out</h4>
+<div class="inq-step" data-gate data-card="10" data-kind="predict">
+  <h4>10 · Carrying the charge out</h4>
   <p>Remove the outside charge and drag the charge +q across the disc, between the +x and +y handles, to a point just inside the surface. Before carrying it across the dark line to a point about 0.1R outside, predict what happens.</p>
   <button class="choice" data-fb="Far from the crossing point the field hardly changes, and the flux stays fixed while the charge is inside.">The flux falls steadily as the charge approaches the surface, and reaches zero as it crosses</button>
   <button class="choice" data-fb="Far from the crossing point the charge has moved only a little, so most of the surface keeps nearly the same colour.">The whole surface turns from red to blue, and the flux becomes −q/ε<sub>0</sub></button>
@@ -2139,12 +2147,12 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
   <button class="choice" data-correct data-fb="Far from the crossing point the charge has moved only a little, so the field there is nearly unchanged. Close to the crossing point the normal component reverses, and that small region, which looks from the charge like half of everything around it, changes its flux from about +q/2ε&lt;sub&gt;0&lt;/sub&gt; to about −q/2ε&lt;sub&gt;0&lt;/sub&gt;.">Most of the surface hardly changes colour, a small spot nearest the charge turns from deep red to deep blue, and the flux drops by q/ε<sub>0</sub></button>
   <div class="predict-eval"></div>
 </div>
-<div class="inq-step" data-card="10" data-kind="observe">
-  <h4>10 · Across the dark line</h4>
+<div class="inq-step" data-card="11" data-kind="observe">
+  <h4>11 · Across the dark line</h4>
   <p>Drag the charge +q slowly outwards across the dark line, to about 0.1R outside the surface. Watch the spot nearest the crossing point, the rest of the surface, and Φ.</p>
 </div>
-<div class="inq-step" data-gate data-card="11" data-kind="predict">
-  <h4>11 · A pair inside</h4>
+<div class="inq-step" data-gate data-card="12" data-kind="predict">
+  <h4>12 · A pair inside</h4>
   <p>Leave the charge +q just outside the surface, and place a pair of charges +q and −q on the disc inside it, a distance 0.4R apart. Before looking at the readout, predict the flux and the colours.</p>
   <button class="choice" data-fb="The field on the surface is far from zero: it leaves near the +q of the pair and enters near the −q.">The flux is zero, since the field on the surface is zero</button>
   <button class="choice" data-correct data-fb="The net charge inside is q − q = 0, and the charge outside contributes nothing, so the flux is zero; the field leaves the surface near the positive charge and enters near the negative one, and the contributions cancel only in the total.">The flux is zero, although the surface is red near the +q of the pair and blue near the −q</button>
@@ -2152,12 +2160,12 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
   <button class="choice" data-fb="Only the net charge inside counts: the pair gives q − q = 0 and the charge outside nothing.">The flux is 2q/ε<sub>0</sub>, counting the +q inside and the +q just outside</button>
   <div class="predict-eval"></div>
 </div>
-<div class="inq-step" data-card="12" data-kind="observe">
-  <h4>12 · The pair</h4>
+<div class="inq-step" data-card="13" data-kind="observe">
+  <h4>13 · The pair</h4>
   <p>A pair, +q and −q 0.4R apart, now sits on the disc inside the surface, and the +q you carried out stays just outside. Read Φ and compare the colours near each charge of the pair.</p>
 </div>
-<div class="inq-step" data-gate data-card="13" data-kind="predict">
-  <h4>13 · Pulling the surface past a charge</h4>
+<div class="inq-step" data-gate data-card="14" data-kind="predict">
+  <h4>14 · Pulling the surface past a charge</h4>
   <p>Now take whichever of the +x and +y handles is nearer the charge +q outside the surface, and get ready to pull it out along its axis until the bulge passes the charge. Before pulling, predict how the flux behaves.</p>
   <button class="choice" data-fb="The flux depends only on which charges are inside, so it cannot change while the charge is still outside.">It rises smoothly from 0 to q/ε<sub>0</sub> as the bulge approaches the charge</button>
   <button class="choice" data-fb="Moving the surface past the charge encloses it, just as carrying the charge in would.">It stays at zero, because the charge has not moved</button>
@@ -2165,12 +2173,12 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
   <button class="choice" data-fb="No charge is ever left on the surface: it is either inside, adding q/ε&lt;sub&gt;0&lt;/sub&gt;, or outside, adding nothing.">It jumps to q/2ε<sub>0</sub> when the bulge touches the charge and stays there</button>
   <div class="predict-eval"></div>
 </div>
-<div class="inq-step" data-card="14" data-kind="observe">
-  <h4>14 · Pull the bulge</h4>
+<div class="inq-step" data-card="15" data-kind="observe">
+  <h4>15 · Pull the bulge</h4>
   <p>Drag the +x handle slowly outwards along its axis until the surface passes the +q outside it. Watch Φ all the way.</p>
 </div>
-<div class="inq-step" data-card="15" data-kind="synthesis">
-  <h4>15 · Only the charge inside counts</h4>
+<div class="inq-step" data-card="16" data-kind="synthesis">
+  <h4>16 · Only the charge inside counts</h4>
   <p>In your own words: why does reshaping the surface or moving a charge outside leave Φ unchanged, while carrying a charge across the surface changes it by q/ε<sub>0</sub>?</p>
 </div></div>
       <div class="inq-listen">
@@ -2199,7 +2207,10 @@ html[data-theme="dark"] #view-hints .vh{background:rgba(15,23,42,.82);border-col
   <label class="kit-toggle"><span class="ctrl-box-label">Field arrows</span><input type="checkbox" id="p-arrows"></label>
 </div>
 <div class="ctrl-box" id="box-lines" data-no-reset>
-  <label class="kit-toggle"><span class="ctrl-box-label">Field lines</span><input type="checkbox" id="p-lines"></label>
+  <label class="kit-toggle"><span class="ctrl-box-label">Field lines</span><input type="checkbox" id="p-lines" checked></label>
+</div>
+<div class="ctrl-box" id="box-surface" data-no-reset>
+  <label class="kit-toggle"><span class="ctrl-box-label">Gaussian surface</span><input type="checkbox" id="p-surface"></label>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-aperture" data-no-reset>
   <div class="ctrl-box-head"><span class="ctrl-box-label">Open a hole</span><span class="slider-val" id="p-aperture-val">—</span></div>
@@ -4212,7 +4223,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Flux Through Closed Surfaces","time":{"mode":"timeless","timeless":true,"autoplay":true,"onParamChange":"keep"},"params":[{"id":"sign","type":"segmented","label":"Charge sign","default":"pos","view":true,"options":[{"value":"pos","label":"+q"},{"value":"neg","label":"−q"}],"help":"Chooses the sign of the next charge a click on the disc adds.","domId":"p-sign"},{"id":"arrows","type":"toggle","label":"Field arrows","default":false,"view":true,"help":"Shows about 30 arrows of E spread over the surface.","domId":"p-arrows"},{"id":"lines","type":"toggle","label":"Field lines","default":false,"view":true,"help":"Shows eight static field lines from each +q and to each −q, with arrowheads along E.","domId":"p-lines"},{"id":"aperture","type":"slider","label":"Open a hole","default":0,"min":0,"max":1,"step":0.05,"decimals":2,"unit":"","view":true,"help":"Opens a round hole in the surface, up to a quarter of its area; while it is open, Φ counts only the surface that is left.","domId":"p-aperture"}],"readouts":[{"id":"flux","label":"Φ","key":"flux","decimals":2,"unit":"q/ε_0","domId":"ro-flux","rowId":"row-flux"},{"id":"count","label":"charges placed","key":"count","decimals":0,"unit":"","domId":"ro-count","rowId":"row-count"}],"buttons":[{"id":"resetSurface","label":"Reset surface","action":"resetSurface","when":"always","help":"Returns the surface to the sphere of radius R; the charges stay where they are.","where":"sidebar","domId":"btn-resetSurface"}],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}},{"set":{"sign":"pos","aperture":0}}],"audit":null};
+window.__SIM_MANIFEST = {"title":"Flux Through Closed Surfaces","time":{"mode":"timeless","timeless":true,"autoplay":true,"onParamChange":"keep"},"params":[{"id":"sign","type":"segmented","label":"Charge sign","default":"pos","view":true,"options":[{"value":"pos","label":"+q"},{"value":"neg","label":"−q"}],"help":"Chooses the sign of the next charge a click on the disc adds.","domId":"p-sign"},{"id":"arrows","type":"toggle","label":"Field arrows","default":false,"view":true,"help":"Shows about 30 arrows of E spread over the surface.","domId":"p-arrows"},{"id":"lines","type":"toggle","label":"Field lines","default":true,"view":true,"help":"Shows eight static field lines from each +q and to each −q, with arrowheads along E.","domId":"p-lines"},{"id":"surface","type":"toggle","label":"Gaussian surface","default":false,"view":true,"help":"Shows the closed surface, its colours, its handles and the flux through it.","domId":"p-surface"},{"id":"aperture","type":"slider","label":"Open a hole","default":0,"min":0,"max":1,"step":0.05,"decimals":2,"unit":"","view":true,"help":"Opens a round hole in the surface, up to a quarter of its area; while it is open, Φ counts only the surface that is left.","domId":"p-aperture"}],"readouts":[{"id":"flux","label":"Φ","key":"flux","decimals":2,"unit":"q/ε_0","domId":"ro-flux","rowId":"row-flux"},{"id":"count","label":"charges placed","key":"count","decimals":0,"unit":"","domId":"ro-count","rowId":"row-count"}],"buttons":[{"id":"resetSurface","label":"Reset surface","action":"resetSurface","when":"always","help":"Returns the surface to the sphere of radius R; the charges stay where they are.","where":"sidebar","domId":"btn-resetSurface"}],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"sign":"pos","lines":true,"surface":false,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}},{"set":{"sign":"pos","surface":true,"aperture":0}}],"audit":null};
 // Flux of E through a closed surface the student reshapes. Units: R = 1, E_R = q/4πε0R² = 1, flux in q/ε0.
 const RAD = Math.PI / 180;
 const SIG = 25 * RAD, H_MIN = 0.6, H_MAX = 2, LAYER = 0.05;            // bulge width σ; handle range (R); exclusion layer (R)
@@ -4220,7 +4231,8 @@ const Q_HOR = 2.8, Q_LIFT = 1.5, DISC = 3, GRID = 0.5;                // charges
 const Q_RAD = 0.08, H_RAD = 0.07, KNOB = 0.34;                       // charge and handle radii; the lift knob's height above its charge
 const CAM_D = 6, CAM_EL = 25 * RAD;                                   // camera: distance and elevation
 const K_SPLIT = 0.12, MAX_DEPTH = 8;                                 // flux: a triangle larger than 0.12 × its distance to a charge is split in four
-const ARROW_GAP = 0.6, LINE_H = 0.02, LINE_LEN = 12, LINE_OUT = 3.4;   // field lines: arrowhead spacing (R); RK4 step; length; extent
+const ARROW_GAP = 0.6, LINE_H = 0.02, LINE_LEN = 30, LINE_OUT = 3.4;   // field lines: arrowhead spacing (R); RK4 step; longest path; the step grows beyond 3.4R
+const LINE_FAR = 12, LINE_FADE = 4, LINE_NEAR = 0.25;                 // field lines run out to 12R from the centre, fading beyond 4R, so they leave the stage even at 0.5× zoom (Prof. Tong, 2026-12-03); cut where they reach the camera
 const HOLE_DIR = [0, 1, 0], HOLE_FRAC = 0.25;                          // the aperture: a cap of the surface about +y (the far side at the home view), up to a quarter of its area
 const holeCos = (ap) => (ap > 0 ? 1 - 2 * HOLE_FRAC * ap : 2);         // cos of the cap's half-angle: area fraction (1 − cos θ)/2 = HOLE_FRAC × ap
 const inHole = (u, ap) => ap > 0 && dot(u, HOLE_DIR) > holeCos(ap);
@@ -4354,8 +4366,9 @@ function fieldLines(s) {
   const dir = (x, y, z, sg) => { const E = field(x, y, z, Q), m = len3(E); return m > 1e-12 ? [sg * E[0] / m, sg * E[1] / m, sg * E[2] / m] : null; };
   for (const c of Q) for (const d0 of DIR8) {
     let x = c.x + 0.09 * d0[0], y = c.y + 0.09 * d0[1], z = c.z + 0.09 * d0[2], total = 0;
-    const pts = [[x, y, z]], cum = [0], h = LINE_H;
-    for (let k = 0; k < LINE_LEN / h; k++) {
+    const pts = [[x, y, z]], cum = [0];
+    for (let k = 0; total < LINE_LEN; k++) {
+      const h = LINE_H * Math.max(1, Math.hypot(x, y, z) / LINE_OUT);   // 0.02R out to 3.4R (every charge is inside that); longer steps further out, where E is smooth
       const k1 = dir(x, y, z, c.sg); if (!k1) break;
       const k2 = dir(x + 0.5 * h * k1[0], y + 0.5 * h * k1[1], z + 0.5 * h * k1[2], c.sg); if (!k2) break;
       const k3 = dir(x + 0.5 * h * k2[0], y + 0.5 * h * k2[1], z + 0.5 * h * k2[2], c.sg); if (!k3) break;
@@ -4363,12 +4376,13 @@ function fieldLines(s) {
       x += h * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]) / 6; y += h * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) / 6; z += h * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]) / 6;
       total += h;
       if (k % 2 === 1) { pts.push([x, y, z]); cum.push(total); }
-      if (x * x + y * y + z * z > LINE_OUT * LINE_OUT) break;
+      if (x * x + y * y + z * z > LINE_FAR * LINE_FAR) break;
       let hit = false; for (const o of Q) if (o.sg !== c.sg && Math.hypot(x - o.x, y - o.y, z - o.z) < Q_RAD) hit = true;
       if (hit) break;
     }
     pts.push([x, y, z]); cum.push(total);
-    lines.push({ pts, cum, len: total, flow: c.sg });     // markers move along E: away from +q, towards −q
+    const al = pts.map((P) => { const t = clamp((len3(P) - LINE_FADE) / (LINE_FAR - LINE_FADE), 0, 1); return 1 - t * t * (3 - 2 * t); });   // opacity: 1 inside 4R, a smooth fade to 0 at 12R
+    lines.push({ pts, cum, al, len: total, flow: c.sg });     // arrowheads point along E: away from +q, towards −q
   }
   LC = { id: s.id, ver: s.qver, lines };
   return lines;
@@ -4423,16 +4437,18 @@ const mk = (x, y, z, sg, tag) => ({ x, y, z, sg, tag: tag || '', inside: true })
 const polar = (r, azDeg, sg, tag) => mk(r * Math.cos(azDeg * RAD), r * Math.sin(azDeg * RAD), 0, sg, tag);
 function inBounds(P) { return Math.hypot(P[0], P[1]) <= Q_HOR + 1e-9 && Math.abs(P[2]) <= Q_LIFT + 1e-9; }
 // a charge put at P: if P is in the layer, it goes to the layer's edge on the side P is on (it jumps over the layer as the pointer crosses)
-function place(h, P) {
+function place(h, P, free) {      // free: the Gaussian surface is off, so there is no layer to jump
   let [x, y, z] = P; const hr = Math.hypot(x, y);
   if (hr > Q_HOR) { x *= Q_HOR / hr; y *= Q_HOR / hr; } z = clamp(z, -Q_LIFT, Q_LIFT);
   const d = Math.hypot(x, y, z); if (d < 1e-9) return { P: [x, y, z], inside: true };
   const u = [x / d, y / d, z / d], S = surf(h, u), w = LAYER / Math.max(0.2, S.ca);   // normal distance 0.05R, measured along the ray
-  if (Math.abs(d - S.r) >= w) return { P: [x, y, z], inside: d < S.r };
+  if (free || Math.abs(d - S.r) >= w) return { P: [x, y, z], inside: d < S.r };
   let nd = d >= S.r ? S.r + w : S.r - w;
   if (!inBounds([u[0] * nd, u[1] * nd, u[2] * nd])) nd = S.r - w;
   return { P: [u[0] * nd, u[1] * nd, u[2] * nd], inside: nd < S.r };
 }
+// the Gaussian surface switched on: a charge left in the thin layer steps out of it, to the side it is on
+function unlayer(s) { for (const c of s.q) { const o = place(s.h, [c.x, c.y, c.z]); c.x = o.P[0]; c.y = o.P[1]; c.z = o.P[2]; c.inside = o.inside; } bump(s, true); }
 // the surface dragged onto a charge: the charge jumps to the far side of the layer (the surface passes it)
 function sweep(s) {
   for (const c of s.q) {
@@ -4447,7 +4463,7 @@ function sweep(s) {
 }
 function flags(s) { for (const c of s.q) { const d = Math.hypot(c.x, c.y, c.z); c.inside = d < 1e-9 || d < surf(s.h, [c.x / d, c.y / d, c.z / d]).r; } }
 function bump(s, charges) { s.ver++; if (charges) s.qver++; }
-function moveCharge(s, c, P) { const o = place(s.h, P); c.x = o.P[0]; c.y = o.P[1]; c.z = o.P[2]; c.inside = o.inside; bump(s, true); }
+function moveCharge(s, c, P) { const o = place(s.h, P, !!(KIT && KIT.p && !KIT.p.surface)); c.x = o.P[0]; c.y = o.P[1]; c.z = o.P[2]; c.inside = o.inside; bump(s, true); }
 
 // ── the student's hands: click the disc to add, drag a charge or a handle, drag the knob to lift, double-click to remove, drag empty space to orbit, scroll to zoom
 function pickCharge(s, X, Y) {
@@ -4487,7 +4503,7 @@ function attach(el) {
     let i, k;
     if (pickKnob(s, X, Y)) { const h = hitV(SEL, X, Y); DRAG = { mode: 'lift', c: SEL, off: h ? SEL.z - h[2] : 0 }; }
     else if ((i = pickCharge(s, X, Y)) >= 0) { const c = s.q[i], h = hitZ(c.z, X, Y); SEL = c; DRAG = { mode: 'charge', c, off: h ? [c.x - h[0], c.y - h[1]] : [0, 0] }; }
-    else if ((k = pickHandle(s, X, Y)) >= 0) DRAG = { mode: 'handle', k, r0: handleR(s.h, k), t0: axisParam(k, X, Y) };
+    else if (KIT.p.surface && (k = pickHandle(s, X, Y)) >= 0) DRAG = { mode: 'handle', k, r0: handleR(s.h, k), t0: axisParam(k, X, Y) };   // no handles while the surface is off
     else DRAG = { mode: 'empty' };
     DRAG.X0 = X; DRAG.Y0 = Y; DRAG.moved = false;
     try { el.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
@@ -4496,7 +4512,7 @@ function attach(el) {
   el.addEventListener('pointermove', (e) => {
     if (!CAM || !KIT) return;
     const [X, Y] = at(e), s = KIT.s; if (!s || !s.q) return;
-    if (!DRAG) { el.style.cursor = pickKnob(s, X, Y) ? 'ns-resize' : pickCharge(s, X, Y) >= 0 || pickHandle(s, X, Y) >= 0 ? 'grab' : 'crosshair'; return; }
+    if (!DRAG) { el.style.cursor = pickKnob(s, X, Y) ? 'ns-resize' : pickCharge(s, X, Y) >= 0 || (KIT.p.surface && pickHandle(s, X, Y) >= 0) ? 'grab' : 'crosshair'; return; }
     if (!DRAG.moved && Math.hypot(X - DRAG.X0, Y - DRAG.Y0) < 4) return;
     DRAG.moved = true;
     if (DRAG.mode === 'charge' || DRAG.mode === 'lift') {
@@ -4655,9 +4671,9 @@ const SETUP = {
   justOut: () => [polar(1.1, 35, 1, 'main')],
   pair: () => [polar(1.1, 35, 1, 'main'), polar(0.6, -36.06, 1, 'pair'), polar(0.6, -75, -1, 'pair')],   // the pair 0.40R apart
 };
-const CARDS = [['centre', 0], ['centre', 0], ['centre', 0], ['half', 0], ['half', 0], ['centre', 145], ['centre', 0], ['centre', 0],
-               ['justIn', 75], ['justIn', 75], ['justOut', 75], ['pair', 75], ['pair', 75], ['pair', 75], ['pair', 75]];   // card 6 (the hole) looks at the far side, where the hole opens
-const HIDE_FLUX = [3, 10];     // the two predictions made "before looking at the readout"
+const CARDS = [['centre', 0], ['centre', 0], ['centre', 0], ['centre', 0], ['half', 0], ['half', 0], ['centre', 145], ['centre', 0], ['centre', 0],
+               ['justIn', 75], ['justIn', 75], ['justOut', 75], ['pair', 75], ['pair', 75], ['pair', 75], ['pair', 75]];   // card 1: the charge and its field lines (surface off); card 7 (the hole) looks at the far side, where the hole opens
+const HIDE_FLUX = [4, 11];     // the two predictions made "before looking at the readout" (cards 5 and 12)
 function fresh(name) { const s = { id: ++SID, t: 0, h: [1, 1, 1, 1, 1, 1], q: SETUP[name](), ver: 0, qver: 0, ap: 0 }; flags(s); return s; }
 function openReadouts() {       // the same idiom as the Simulation guide's readouts step and the sheet's See-its
   const rp = document.getElementById('panel-readouts'), rh = rp && rp.querySelector('.shell-panel-head');
@@ -4667,6 +4683,7 @@ function openReadouts() {       // the same idiom as the Simulation guide's read
 // the Physics sheet's See-its stage a scene as the student's hands would: handle distances [6], charges [x, y, z, sign, tag], the view's turn
 if (typeof window !== 'undefined') window.__fluxStage = (cfg) => {
   const k = window.__kit, s = k && k.s; if (!s || !s.q) return;
+  k.setParam('surface', cfg.surface !== false, 'sheet');      // every See-it is about the surface
   s.h = [1, 1, 1, 1, 1, 1];
   (cfg.handles || []).forEach((r, i) => { if (Number.isFinite(r)) setHandle(s.h, i, clamp(r, H_MIN, H_MAX)); });
   s.q = (cfg.charges || []).map(([x, y, z, sg, tag]) => mk(x, y, z, sg, tag));
@@ -4683,6 +4700,7 @@ Kit.sim({
 
   onParam(id, v, s, p, kit, prev, source) {              // the sign is for the next click; the toggles are display only; the aperture reshapes the surface
     if (id === 'aperture' && s) { s.ap = v || 0; bump(s); if (v > 0 && !(prev > 0) && source === 'user') openReadouts(); }
+    if (id === 'surface' && s && s.q) { if (v && !prev) unlayer(s); if (!v && DRAG && DRAG.mode === 'handle') DRAG = null; }   // on: shape and hole as they were left
     return 'keep';
   },
 
@@ -4712,7 +4730,9 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const ctx = g.ctx; if (!ctx || !s || !s.q) return;
       const W = g.w, H = g.h, cam = makeCam(W, H), el = ctx.canvas;
+      const SURF = !!p.surface;                         // the Gaussian surface (off at the start, 2026-12-03): the sheet, its line on the disc, the hole, the handles, the tags, the colour bar
       if (el && el.id === 'scene') { CAM = cam; KIT = kit; attach(el); syncResetSurface(s);
+        const de = document.documentElement; if (de.classList.contains('gs-off') === SURF) de.classList.toggle('gs-off', !SURF);   // its controls, Φ and the reshape hint (CSS)
         const lab = document.querySelector('#row-flux .stat-label span'), lt = s.ap > 0 ? 'Φ through the open surface' : 'Φ';   // the readout says what it now counts
         if (lab && lab.textContent !== lt) lab.textContent = lt; }
       if (SEL && s.q.indexOf(SEL) < 0) SEL = null;
@@ -4746,12 +4766,13 @@ Kit.sim({
       // the curve where the surface meets the disc
       const cut = []; for (let k = 0; k <= 180; k++) { const a = 2 * Math.PI * k / 180, u = [Math.cos(a), Math.sin(a), 0], S = surf(s.h, u), X = [u[0] * S.r, u[1] * S.r, 0]; cut.push({ p: cam.project(X[0], X[1], 0), front: faces(X, S.N) }); }
       const drawCut = (front) => {
+        if (!SURF) return;
         ctx.save(); ctx.beginPath();
         for (let k = 1; k < cut.length; k++) if (cut[k].front === front) { ctx.moveTo(cut[k - 1].p.x, cut[k - 1].p.y); ctx.lineTo(cut[k].p.x, cut[k].p.y); }
         ctx.strokeStyle = kit.rgba('ink', front ? 0.85 : 0.55); ctx.lineWidth = front ? 1.6 : 1.2; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
       };
       // the aperture's rim: the cap's boundary on the surface, a thin dark line split into its far and near halves
-      const rim2 = []; if (s.ap > 0) {
+      const rim2 = []; if (SURF && s.ap > 0) {
         const cH = holeCos(s.ap), sH = Math.sqrt(Math.max(0, 1 - cH * cH));
         for (let k = 0; k <= 120; k++) { const a = 2 * Math.PI * k / 120, u = unit([sH * Math.cos(a), cH, sH * Math.sin(a)]), S = surf(s.h, u), X = [u[0] * S.r, u[1] * S.r, u[2] * S.r]; rim2.push({ p: cam.project(X[0], X[1], X[2]), front: faces(X, S.N) }); }
       }
@@ -4778,11 +4799,11 @@ Kit.sim({
       const inkCol = kit.color('ink');
 
       // far half of the sheet, then what is inside or behind it, then the near half
-      const L = sheetLayers(ctx, s, G, cam, kit, W, H);
+      const L = SURF ? sheetLayers(ctx, s, G, cam, kit, W, H) : null;
       if (L) layOn(ctx, L.back);
       drawCut(false); drawRim(false);
       for (const A of arrows) if (!A.front) { ctx.save(); ctx.globalAlpha = 0.55; drawArrow(ctx, cam, A, inkCol); ctx.restore(); }
-      for (let k = 0; k < 6; k++) if (!hpos[k].front) drawHandle(k);
+      if (SURF) for (let k = 0; k < 6; k++) if (!hpos[k].front) drawHandle(k);
       // the axis tags (2026-11-19): out along each axis beyond its handle, joined by a short stub; drawn straight to the canvas
       // (no label-avoidance, so nothing jumps while the view turns). Tags on axes pointing away sit behind the surface, faded.
       const camDir = unit(cam.C), tagBack = (k) => dot(AXES[k], camDir) < -0.2;   // an axis pointing away from the viewer: its tag goes behind
@@ -4805,16 +4826,27 @@ Kit.sim({
         ctx.fillStyle = light ? '#ffffff' : '#0f172a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, T.x, T.y + 0.5);
         ctx.restore();
       };
-      for (let k = 0; k < 6; k++) if (tagBack(k)) axisTag(k);
+      if (SURF) for (let k = 0; k < 6; k++) if (tagBack(k)) axisTag(k);
       if (p.lines && s.q.length) {                     // field lines: static, with small arrowheads along E (Prof. Tong, 2026-12-01: moving lines mislead)
-        const lines = fieldLines(s);
-        ctx.save(); ctx.lineWidth = 1.2; ctx.strokeStyle = kit.rgba('muted', 0.75); ctx.beginPath();
-        for (const ln of lines) ln.pts.forEach((pt, j) => { const pp = cam.project(pt[0], pt[1], pt[2]); if (j) ctx.lineTo(pp.x, pp.y); else ctx.moveTo(pp.x, pp.y); });
-        ctx.stroke(); ctx.fillStyle = kit.rgba('inkMid', 0.9); ctx.beginPath();
+        const lines = fieldLines(s), NB = 12, band = Array.from({ length: NB + 1 }, () => new Path2D());   // NB opacity bands: the outer stretch fades out
+        ctx.save(); ctx.lineWidth = 1.2; ctx.lineCap = 'round';
         for (const ln of lines) {
-          let j = 0;                                   // one arrowhead every ARROW_GAP along the line, the first half a gap out; at least one per line
+          let prev = null, pb = -1;
+          ln.pts.forEach((pt, j) => {
+            const pp = cam.project(pt[0], pt[1], pt[2]);
+            if (pp.z < LINE_NEAR) { prev = null; pb = -1; return; }      // at or behind the camera: the line is cut there
+            const b = Math.round(NB * ln.al[j]);
+            if (prev && b > 0) { if (b !== pb) band[b].moveTo(prev.x, prev.y); band[b].lineTo(pp.x, pp.y); pb = b; } else pb = -1;   // pb: the band of the segment that ends at prev
+            prev = pp;
+          });
+        }
+        for (let b = 1; b <= NB; b++) { ctx.strokeStyle = kit.rgba('muted', 0.75 * b / NB); ctx.stroke(band[b]); }
+        ctx.fillStyle = kit.rgba('inkMid', 0.9); ctx.beginPath();
+        for (const ln of lines) {
+          let j = 0;                                   // one arrowhead every ARROW_GAP along the line, the first half a gap out; at least one per line; none on the fading stretch
           for (let a = Math.min(0.5 * ARROW_GAP, 0.5 * ln.len); a < ln.len; a += ARROW_GAP) {
             while (j < ln.cum.length - 2 && ln.cum[j + 1] < a) j++;
+            if (ln.al[j] < 0.999 || (ln.al[j + 1] ?? 1) < 0.999) continue;
             const s0 = ln.cum[j], s1 = ln.cum[j + 1], w = s1 > s0 ? clamp((a - s0) / (s1 - s0), 0, 1) : 0, A = ln.pts[j], B = ln.pts[j + 1] || A;
             const pp = cam.project(A[0] + (B[0] - A[0]) * w, A[1] + (B[1] - A[1]) * w, A[2] + (B[2] - A[2]) * w), pb = cam.project(B[0], B[1], B[2]), pa = cam.project(A[0], A[1], A[2]);
             let dx = pb.x - pa.x, dy = pb.y - pa.y; const dl = Math.hypot(dx, dy); if (dl < 1e-6) continue;
@@ -4824,11 +4856,11 @@ Kit.sim({
           }
         }
         ctx.fill(); ctx.restore();
-        const ends = []; for (const ln of lines) for (let j = 0; j < ln.pts.length; j += 10) ends.push(cam.project(ln.pts[j][0], ln.pts[j][1], ln.pts[j][2]));
+        const ends = []; for (const ln of lines) for (let j = 0; j < ln.pts.length; j += 10) if (ln.al[j] >= 0.999) ends.push(cam.project(ln.pts[j][0], ln.pts[j][1], ln.pts[j][2]));   // the region: the full-strength part
         if (ends.length) g.region('field lines', boxOf(ends, W, H, 4));
       }
       if (L) layOn(ctx, L.front);
-      if (p.lines && s.q.length && s.ap > 0) {        // the lines that leave through the hole: over the near sheet, at full strength
+      if (SURF && p.lines && s.q.length && s.ap > 0) {        // the lines that leave through the hole: over the near sheet, at full strength
         ctx.save(); ctx.lineWidth = 1.6; ctx.strokeStyle = kit.rgba('inkMid', 1); ctx.lineCap = 'round'; ctx.beginPath();
         for (const ln of fieldLines(s)) { let open = false; for (const pt of ln.pts) { const r = len3(pt), S = r > 1e-6 ? surf(s.h, [pt[0] / r, pt[1] / r, pt[2] / r]) : null, through = S && r > S.r - 0.02 && r < S.r + 1.6 && inHole([pt[0] / r, pt[1] / r, pt[2] / r], s.ap);
           const pp = cam.project(pt[0], pt[1], pt[2]); if (through) { if (open) ctx.lineTo(pp.x, pp.y); else ctx.moveTo(pp.x, pp.y); open = true; } else open = false; } }
@@ -4839,8 +4871,8 @@ Kit.sim({
       const tips = [];
       for (const A of arrows) if (A.front) tips.push(...drawArrow(ctx, cam, A, inkCol));
       if (tips.length) g.region('field arrows', boxOf(tips, W, H, 4));
-      for (let k = 0; k < 6; k++) if (hpos[k].front) drawHandle(k);
-      if (DRAG && DRAG.mode === 'handle') {            // the axis the dragged handle moves along
+      if (SURF) for (let k = 0; k < 6; k++) if (hpos[k].front) drawHandle(k);
+      if (SURF && DRAG && DRAG.mode === 'handle') {            // the axis the dragged handle moves along
         const a = AXES[DRAG.k], p0 = cam.project(0, 0, 0), p1 = cam.project(a[0] * 2.2, a[1] * 2.2, a[2] * 2.2);
         g.line(p0.x, p0.y, p1.x, p1.y, { color: 'muted', width: 1.2, dash: [5, 4], alpha: 0.75 });
       }
@@ -4870,20 +4902,21 @@ Kit.sim({
         if (c.tag === 'pair') pair.push({ x: x - rr, y: y - rr }, { x: x + rr, y: y + rr });
       });
       if (pair.length) g.region('charge pair', boxOf(pair, W, H, 8));
-      hpos.forEach((hp, k) => {
+      if (SURF) hpos.forEach((hp, k) => {
         const rr = Math.max(4, H_RAD * hp.p.k);
         if (!tagBack(k)) axisTag(k);                    // front tags on top of everything (the back ones went in before the surface)
         g.region(AXIS_NAME[k] + ' handle', { x: hp.p.x - rr - 6, y: hp.p.y - rr - 6, w: 2 * rr + 12, h: 2 * rr + 12 });
       });
-      const sp = []; for (let i = 0; i < MESH.NV; i += 7) sp.push(cam.project(G.P[3 * i], G.P[3 * i + 1], G.P[3 * i + 2]));
-      g.region('closed surface', boxOf(sp, W, H, 4));
-      g.region('dark line', boxOf(cut.map(c => c.p), W, H, 3));
-      if (!kit.free && kit.step === 7) {               // where the inquiry asks for the second charge: on the disc, 1.5R in front
+      if (SURF) { const sp = []; for (let i = 0; i < MESH.NV; i += 7) sp.push(cam.project(G.P[3 * i], G.P[3 * i + 1], G.P[3 * i + 2]));
+        g.region('closed surface', boxOf(sp, W, H, 4));
+        g.region('dark line', boxOf(cut.map(c => c.p), W, H, 3)); }
+      if (!kit.free && kit.step === 8) {               // where the inquiry asks for the second charge: on the disc, 1.5R in front
         const t = cam.project(0, -1.5, 0), r0 = 0.16 * t.k;
         g.region('point 1.5R in front', { x: t.x - r0, y: t.y - 0.6 * r0, w: 2 * r0, h: 1.2 * r0 });
       }
 
-      // the fixed colour scale of E·n̂, pinned in the top-right corner (2026-11-19): its right edge, "(E_R)" included, 14 px in
+      // the fixed colour scale of E·n̂, pinned in the top-right corner (2026-11-19): its right edge, "(E_R)" included, 14 px in; only with the surface
+      if (SURF) {
       ctx.save(); ctx.font = '600 12px sans-serif'; const unitW = ctx.measureText('(ER)').width + 4; ctx.restore();
       const bw = Math.min(170, 0.22 * W), bh = 10, bx = W - 14 - unitW - 6 - bw, by = 16;
       const gr = ctx.createLinearGradient(bx, 0, bx + bw, 0);
@@ -4895,6 +4928,7 @@ Kit.sim({
       ctx.restore();
       g.label('(E_R)', bx + bw + 6, by + bh / 2, { anchor: 'w', size: 12, color: 'inkMid', avoid: false });
       g.region('colour scale', { x: bx - 40, y: by - 4, w: bw + 84, h: bh + 26 });
+      }
       // the how-to lives in the corner icons now (#view-hints); only the add icon's tip follows the charge sign
       if (el && el.id === 'scene') { const va = document.getElementById('vh-add'), t = `Click the disc: add a ${p.sign === 'neg' ? '−q' : '+q'}`; if (va && va.dataset.tip !== t) { va.dataset.tip = t; va.setAttribute('aria-label', t); } }
     },
@@ -5185,6 +5219,12 @@ const cgSteps = [
     text: "Shows eight static field lines from each +q and to each −q, with arrowheads along E."
   },
   {
+    sel: "#box-surface",
+    mode: "hide",
+    title: "Gaussian surface",
+    text: "Shows the closed surface, its colours, its handles and the flux through it."
+  },
+  {
     sel: "#box-aperture",
     mode: "hide",
     title: "Open a hole",
@@ -5403,7 +5443,7 @@ const cgSteps = [
 window.__psShow = {
   "see1": { msg: "Shows the field lines round the charge at the centre of the sphere.", scene: {"lines":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"scene","region":"closed surface","label":"the closed surface"},null,{"target":"scene","region":"charge","label":"drag this charge"},null,{"target":"scene","region":"−x handle","label":"pull this handle out"},null,{"target":"scene","region":"point 1.5R in front","label":"click the disc here"},null,{"target":"scene","region":"charge","label":"carry it across"},null,{"target":"scene","region":"charge pair","label":"the pair inside"},null,{"target":"scene","region":"+x handle","label":"pull this handle"},{"target":"scene","region":"closed surface","label":"any closed surface"}];</script>
+window.__giSpots = [null,{"target":"scene","region":"closed surface","label":"the closed surface"},null,{"target":"scene","region":"charge","label":"drag this charge"},null,{"target":"scene","region":"−x handle","label":"pull this handle out"},null,null,{"target":"scene","region":"point 1.5R in front","label":"click the disc here"},null,{"target":"scene","region":"charge","label":"carry it across"},null,{"target":"scene","region":"charge pair","label":"the pair inside"},null,{"target":"scene","region":"+x handle","label":"pull this handle"},{"target":"scene","region":"closed surface","label":"any closed surface"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6410,35 +6450,52 @@ function drawHero(){ const c = document.getElementById('welcome-fringes'); if (c
 (function(){
   function part(name){ var k = window.__kit; return k && k.region ? k.region('scene', name) : null; }
   function handles(){ return ['+x', '−x', '+y', '−y', '+z', '−z'].map(function(n){ var r = part(n + ' handle'); return r ? { ellipse: r } : null; }).filter(Boolean); }
+  /* the story (Prof. Tong, 2026-12-03): the charge and its field lines first, then the Gaussian surface "when it is needed" */
+  function surfaceOn(on){ var k = window.__kit; if(k && k.p && !!k.p.surface !== on) k.setParam('surface', on, 'sim'); }
   window.__GV_SPEC = {
     title: 'Flux Through Closed Surfaces',
-    blurb: 'Place charges in and around a closed surface, reshape it, and read the flux through it.',
+    blurb: 'Start from a charge and its field lines, then put a closed surface around it, reshape it, and read the flux through it.',
     reset: '#shell-reset',
     steps: [
-      { chap: 'The simulation', title: 'The closed surface',
-        targets: function(){ return [ { rect: part('closed surface') }, { rect: part('colour scale'), sec: true } ]; },
-        text: '<p>A closed surface starts as a sphere of radius R, with one charge +q at its centre.</p><p>Its colour shows E·n̂: red where the field leaves, blue where it enters.</p><p>The bar at the top right is the fixed colour scale.</p>',
-        say: 'The closed surface starts as a sphere of radius R, with one charge plus q at its centre. Its colour shows E dot n hat: red where the field leaves the surface, blue where it enters. The bar at the top right is the fixed colour scale.' },
-      { chap: 'The simulation', title: 'The disc and the charges',
+      { chap: 'The simulation', title: 'A charge and its field lines',
+        enter: function(){ surfaceOn(false); },
         targets: function(){ return [ { rect: part('disc') }, { ellipse: part('charge'), sec: true } ]; },
-        text: '<p>A grey disc passes through the centre, with grid lines every 0.5R.</p><p>The dark line is where the surface meets the disc.</p><p>Click the disc to add a charge, drag a charge to move it, double‑click it to remove it.</p>',
-        say: 'A grey disc passes through the centre, with grid lines every half R. The dark line is where the surface meets the disc. Click the disc to add a charge, drag a charge to move it, and double-click a charge to remove it.' },
-      { chap: 'The simulation', title: 'The six handles',
+        text: '<p>One charge +q sits at the centre of a grey disc, with grid lines every 0.5R.</p><p>Its field lines leave it in every direction and keep going. Drag empty space to turn the view; scroll to zoom.</p><p>Click the disc to add a charge, drag a charge to move it, double‑click it to remove it.</p>',
+        say: 'One charge plus q sits at the centre of a grey disc, with grid lines every half R. Its field lines leave it in every direction and keep going. Drag empty space to turn the view, and scroll to zoom. Click the disc to add a charge, drag a charge to move it, and double-click a charge to remove it.' },
+      { chap: 'Controls', title: 'Charge sign and field lines',
+        enter: function(){ surfaceOn(false); },
+        targets: function(){ return [ { sel: '#box-sign' }, { sel: '#box-lines' } ]; },
+        text: '<p><b>Charge sign</b> picks the sign of the next charge you add.</p><p><b>Field lines</b> shows or hides the lines of E, with arrowheads along them.</p>',
+        say: 'Charge sign picks the sign of the next charge you add. Field lines shows or hides the lines of E, with arrowheads along them.' },
+      { chap: 'The surface', title: 'The Gaussian surface',
+        enter: function(){ surfaceOn(true); },
+        targets: function(){ return [ { sel: '#box-surface' }, { rect: part('closed surface') }, { rect: part('colour scale'), sec: true } ]; },
+        text: '<p><b>Gaussian surface</b> puts a closed surface around the charge: a sphere of radius R to begin with.</p><p>Its colour shows E·n̂: red where the field leaves, blue where it enters. The bar at the top right is the fixed scale.</p><p>The dark line is where the surface meets the disc.</p>',
+        say: 'Gaussian surface puts a closed surface around the charge: a sphere of radius R to begin with. Its colour shows E dot n hat: red where the field leaves the surface, blue where it enters. The bar at the top right is the fixed colour scale. The dark line is where the surface meets the disc.' },
+      { chap: 'The surface', title: 'The six handles',
+        enter: function(){ surfaceOn(true); },
         targets: function(){ return handles().concat([ { sel: '#btn-resetSurface' } ]); },
         text: '<p>The white handles sit where the x, y and z axes meet the surface.</p><p>Drag one along its axis to raise a bulge or press a dent.</p><p><b>Reset surface</b> brings back the sphere.</p>',
         say: 'The white handles sit where the x, y and z axes meet the surface. Drag one along its axis to raise a bulge or press in a dent. Reset surface brings back the sphere.' },
-      { chap: 'Controls', title: 'Sign and field displays',
-        targets: function(){ return [ { sel: '#box-sign' }, { sel: '#box-lines' }, { sel: '#box-aperture' }, { rect: part('closed surface'), sec: true } ]; },
-        text: '<p><b>Charge sign</b> picks the sign of the next charge you add.</p><p><b>Field lines</b> adds static lines of E with arrowheads along them.</p><p><b>Open a hole</b> cuts a round hole in the far side of the surface; Φ then counts only the surface that is left.</p>',
-        say: 'Charge sign picks the sign of the next charge you add. Field lines adds static lines of E, with arrowheads along them. Open a hole cuts a round hole in the far side of the surface; phi then counts only the surface that is left.' },
+      { chap: 'The surface', title: 'Open a hole',
+        enter: function(){ surfaceOn(true); },
+        targets: function(){ return [ { sel: '#box-aperture' }, { rect: part('closed surface'), sec: true } ]; },
+        text: '<p><b>Open a hole</b> cuts a round hole in the far side of the surface; Φ then counts only the surface that is left.</p>',
+        say: 'Open a hole cuts a round hole in the far side of the surface; phi then counts only the surface that is left.' },
       { chap: 'Controls', title: 'The readouts',
+        enter: function(){ surfaceOn(true); },
         targets: function(){ var rp=document.getElementById('panel-readouts'); if(rp&&rp.classList.contains('collapsed')){ var rh=rp.querySelector('.shell-panel-head'); if(rh) rh.click(); } return [ { sel: '#row-flux' }, { sel: '#row-count' } ]; },
-        text: '<p><b>Φ</b> is the total flux of E through the closed surface, in units of q/ε₀.</p><p><b>charges placed</b> counts the charges in the scene.</p>',
-        say: 'Phi is the total flux of E through the closed surface, in units of q over epsilon zero. Charges placed counts the charges in the scene.' }
+        text: '<p><b>Φ</b> is the total flux of E through the closed surface, in units of q/ε₀. It shows while the surface is on.</p><p><b>charges placed</b> counts the charges in the scene.</p>',
+        say: 'Phi is the total flux of E through the closed surface, in units of q over epsilon zero. It shows while the surface is on. Charges placed counts the charges in the scene.' },
+      { chap: 'Your turn', title: 'Back to the field lines',
+        enter: function(){ surfaceOn(false); },
+        targets: function(){ return [ { ellipse: part('charge') } ]; },
+        text: '<p>The surface is off again: the sim starts from the charge and its field lines.</p>',
+        say: 'The surface is off again: the sim starts from the charge and its field lines.' }
     ],
-    playText: '<p>Try it: switch on <b>Field lines</b> and follow the arrowheads along E.</p>',
-    playSay: 'Try it: switch on Field lines, and follow the arrowheads along E.',
-    trigger: { at: '#box-lines', text: '<p>Switch on <b>Field lines</b> and follow the arrowheads.</p>', say: 'Switch on Field lines, and follow the arrowheads.' }
+    playText: '<p>Try it: switch on <b>Gaussian surface</b> and read Φ.</p>',
+    playSay: 'Try it: switch on Gaussian surface, and read phi.',
+    trigger: { at: '#box-surface', text: '<p>Switch on <b>Gaussian surface</b> and read Φ.</p>', say: 'Switch on Gaussian surface, and read phi.' }
   };
 })();
 
@@ -7285,11 +7342,11 @@ html[data-theme="light"] .ps-chip.ps-c-ink, body.light-theme .ps-chip.ps-c-ink{b
      charges [x, y, z, sign, tag] in R, and the view's turn in degrees). */
   function stage(cfg){ return function(){ if (window.__fluxStage) window.__fluxStage(cfg); }; }
   function az(r, deg, sg, tag){ var a = deg * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a), 0, sg, tag]; }
-  var OFF = { sign: 'pos', arrows: false, lines: false };
+  var OFF = { sign: 'pos', arrows: false, lines: false, surface: true };
   var PAIR = [az(1.1, 35, 1, 'main'), az(0.6, -36.06, 1, 'pair'), az(0.6, -75, -1, 'pair')];
   window.__psShow = {
     setup:   { msg: 'One charge <b>+q</b> at the centre of the sphere, with the field lines on.',
-               scene: { sign: 'pos', arrows: false, lines: true }, run: stage({ charges: [[0, 0, 0, 1, 'main']] }) },
+               scene: { sign: 'pos', arrows: false, lines: true, surface: true }, run: stage({ charges: [[0, 0, 0, 1, 'main']] }) },
     lumpy:   { msg: 'The charge at <b>R/2</b> on the +x axis; the −x handle out at <b>2R</b>, the +x handle in at <b>0.7R</b>.',
                scene: OFF, panel: 'panel-readouts', run: stage({ handles: [0.7, 2], charges: [[0.5, 0, 0, 1, 'main']] }) },
     outside: { msg: 'A <b>+q</b> at the centre and a second <b>+q</b> on the disc, <b>1.5R</b> in front.',
