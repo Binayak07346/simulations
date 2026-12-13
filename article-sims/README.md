@@ -34,7 +34,7 @@ build's own article.
 | Set | Sims | Built |
 |---|---|---|
 | Wiki golden set: 15 wiki articles, live on stage | 20 (21 levels) | 20–24 Nov |
-| QuantSim classical mechanics (graduate); also in `../Fermi_QuantSim_Mechanics_sims/`, whose Pages links stay | 20 | 9–10 Dec |
+| QuantSim classical mechanics (graduate); its old gallery page (`../Fermi_QuantSim_Mechanics_sims/`) is retired and forwards here; its sim files stay so old links work | 20 | 9–10 Dec |
 | Da Vinci lab demo sims (one is the swing's alternative version; Escape Velocity dropped, it was made for a modern physics course) | 8 | 4–9 Dec |
 | Sim builder farm run, one-call design planner, HS and UG courses | 17 | 12 Dec |
 | Farm, stage's sim pipeline after the merge (PR #1759), free play: HS and UG articles, then UG Mechanics in course order; replaces the run above where both built an article | 23 | 12–13 Dec |
@@ -44,5 +44,14 @@ will be rebuilt.
 
 ## Adding sims
 
-Pipeline deliveries are filed by article slug and level into the same folders, then `python3 tools/make_index.py .` rebuilds
-`index.html` and the catalog's thumbnails.
+Pipeline deliveries are filed by article slug and level into the same folders (a farm build replaces an older build of the
+same article; git keeps the old one), then:
+
+```
+python3 tools/stage_courses.py .   # stage's course lists -> courses.json (modules, article titles, coverage)
+python3 tools/make_index.py .      # thumbnails into the catalog, then index.html
+```
+
+`index.html` is the one internal page for every article sim: level, course, module, article in stage's order, each stage
+course's coverage (and, with "Show articles without a sim", the articles still to build), a search box and source filters.
+It replaces the QuantSim Mechanics gallery, which now forwards here.
