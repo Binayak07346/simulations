@@ -1045,7 +1045,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radioactive Decay Sample</title>
+<title>Half-Life of a Sample</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: a sample of identical nuclei, each decaying at a random moment with the same fixed chance per second</h2>
+        <h2>About: random decay of single nuclei and the half-life of a whole sample</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The sample is a square grid of nuclei. Blue ones have not decayed yet and grey ones have decayed, and each one flashes orange at the moment it decays. The clock above the sample shows the time in seconds and in half-lives. Under the grid, a label gives the number of undecayed nuclei and the fraction left, and a second label gives the activity in decays per second. At 1, 2 and 3 half-lives a record appears beside the sample, giving the measured count and the predicted one. The graph card plots the nuclei left against time from 0 to 60 s. The jagged blue line is this run. The dashed curve is the smooth law N<sub>0</sub> (1/2)<sup>t/T½</sup>, and it is drawn as the run goes.</dd>
-  <dt>Controls</dt><dd>Number of nuclei sets how many the sample starts with, from 16 to 1000. Half-life sets the half-life of every nucleus, from 2 to 20 s. Changing either one makes a fresh sample at t = 0, and ▶ Play runs it. Every run draws a new set of random decay moments.</dd>
-  <dt>Measured</dt><dd>When a run starts, each nucleus gets its own decay time t<sub>i</sub> = −ln(u<sub>i</sub>)/λ, with u<sub>i</sub> random and λ = ln2/T½. N counts the nuclei whose time has not come yet. The activity is A = λN, in decays per second (Bq).</dd>
+  <dt>On screen</dt><dd>A radioactive source on a lab bench with a GM tube beside it, wired to a ratemeter that reads decays per second. A large round magnifier shows the nuclei of the source as dots: blue undecayed, grey decayed, with a brief amber ring at each decay. A timer above it gives the elapsed time in seconds and in half-lives. Tags appear beside the sample at 1, 2 and 3 half-lives. The graph card plots the number of nuclei left against time, over the expected curve N<sub>0</sub> (1/2)<sup>t/T½</sup>.</dd>
+  <dt>Controls</dt><dd>Starting number of nuclei (16 to 1000) and Half-life (2 to 20 s); changing either starts a fresh, paused run. New run draws a fresh random run with the same settings; Reset replays the run you just watched.</dd>
+  <dt>Measured</dt><dd>Nuclei left is the number of blue dots. Activity is the number of decays counted in the most recent second, in becquerels (1 Bq = 1 decay per second). Expected left is N<sub>0</sub> (1/2)<sup>t/T½</sup>.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,7 +1840,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Radioactive Decay Sample</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
+      <div class="phys-title"><div class="phys-title-row"><h2>Half-Life of a Sample</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
       <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
@@ -1850,55 +1850,69 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 01 · AT A GLANCE ============ -->
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">A radioactive sample is a crowd of identical nuclei, and each one decays at a moment nobody can predict. This sim lets you watch those single random events add up to one of the most regular laws in physics.</p>
+<p class="lede">Four hundred radioactive nuclei sit under a magnifier, and each one decays at random. This sim follows every nucleus one by one, so you can see how a chance for each nucleus becomes a steady law for the whole sample.</p>
 <div class="ps-glance">
 <div class="ps-card"><h4>What you’ll learn</h4><ul class="pts">
-<li>How the number of undecayed nuclei depends on the time measured in half-lives.</li>
-<li>Why a fixed chance of decay, the same at every age, leads to that law.</li>
-<li>How the activity depends on the number of nuclei still undecayed.</li>
-<li>How the scatter about the smooth law depends on the size of the sample.</li>
+<li>How the number of nuclei left depends on the number of half-lives passed.</li>
+<li>How the half-life sets the pace of decay and the activity.</li>
+<li>How the activity depends on the number of nuclei left.</li>
+<li>How the scatter about the expected count depends on the starting number.</li>
 </ul></div>
 <div class="fig f0">
-<svg viewBox="0 0 300 165" role="img" aria-label="A square grid of nuclei, most blue, some grey and one flashing orange, with a clock above and a count below">
-<rect x="92" y="6" width="116" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="150" y="22" font-size="10" text-anchor="middle" fill="currentColor" font-family="monospace">3.0 s = 0.60 T½</text>
-<text x="86" y="22" font-size="9" text-anchor="end" fill="currentColor" opacity=".7">clock</text>
-<g class="rd-nb" fill="#2563eb">
-<circle cx="110" cy="46" r="6.4"/><circle cx="126" cy="46" r="6.4"/><circle cx="158" cy="46" r="6.4"/><circle cx="174" cy="46" r="6.4"/><circle cx="190" cy="46" r="6.4"/>
-<circle cx="110" cy="62" r="6.4"/><circle cx="126" cy="62" r="6.4"/><circle cx="142" cy="62" r="6.4"/><circle cx="158" cy="62" r="6.4"/><circle cx="190" cy="62" r="6.4"/>
-<circle cx="126" cy="78" r="6.4"/><circle cx="142" cy="78" r="6.4"/><circle cx="158" cy="78" r="6.4"/><circle cx="174" cy="78" r="6.4"/>
-<circle cx="110" cy="94" r="6.4"/><circle cx="126" cy="94" r="6.4"/><circle cx="142" cy="94" r="6.4"/><circle cx="190" cy="94" r="6.4"/>
-<circle cx="110" cy="110" r="6.4"/><circle cx="142" cy="110" r="6.4"/><circle cx="158" cy="110" r="6.4"/><circle cx="174" cy="110" r="6.4"/>
-<circle cx="110" cy="126" r="6.4"/><circle cx="126" cy="126" r="6.4"/><circle cx="158" cy="126" r="6.4"/><circle cx="174" cy="126" r="6.4"/><circle cx="190" cy="126" r="6.4"/>
+<svg viewBox="0 0 320 200" role="img" aria-label="A source on a bench with a GM tube wired to a ratemeter, a timer above, and a round magnifier showing the nuclei as blue and grey dots">
+<line x1="10" y1="182" x2="310" y2="182" stroke="currentColor" stroke-width="2"/>
+<rect x="64" y="6" width="112" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="120" y="21" font-size="10.5" text-anchor="middle" fill="currentColor" font-family="monospace">0.0 s · 0.00 T½</text>
+<text x="182" y="21" font-size="10" fill="currentColor" opacity=".75">timer</text>
+<line x1="108" y1="160" x2="87" y2="128" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity=".5"/>
+<line x1="124" y1="160" x2="153" y2="128" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity=".5"/>
+<circle cx="120" cy="88" r="56" fill="none" stroke="currentColor" stroke-width="4" opacity=".5"/>
+<circle cx="120" cy="88" r="52" fill="#eef3f6" stroke="currentColor" stroke-width="1"/>
+<g class="hl-nu" fill="#0e7490">
+<circle cx="100.5" cy="49" r="4.5"/><circle cx="126.5" cy="49" r="4.5"/><circle cx="139.5" cy="49" r="4.5"/>
+<circle cx="94" cy="62" r="4.5"/><circle cx="107" cy="62" r="4.5"/><circle cx="120" cy="62" r="4.5"/><circle cx="133" cy="62" r="4.5"/>
+<circle cx="100.5" cy="75" r="4.5"/><circle cx="113.5" cy="75" r="4.5"/><circle cx="139.5" cy="75" r="4.5"/><circle cx="152.5" cy="75" r="4.5"/>
+<circle cx="81" cy="88" r="4.5"/><circle cx="94" cy="88" r="4.5"/><circle cx="120" cy="88" r="4.5"/><circle cx="146" cy="88" r="4.5"/>
+<circle cx="87.5" cy="101" r="4.5"/><circle cx="113.5" cy="101" r="4.5"/><circle cx="126.5" cy="101" r="4.5"/><circle cx="152.5" cy="101" r="4.5"/>
+<circle cx="94" cy="114" r="4.5"/><circle cx="107" cy="114" r="4.5"/><circle cx="133" cy="114" r="4.5"/><circle cx="146" cy="114" r="4.5"/>
+<circle cx="100.5" cy="127" r="4.5"/><circle cx="126.5" cy="127" r="4.5"/><circle cx="139.5" cy="127" r="4.5"/>
 </g>
-<g class="rd-ng" fill="#94a3b8">
-<circle cx="142" cy="46" r="6.4"/><circle cx="174" cy="62" r="6.4"/><circle cx="110" cy="78" r="6.4"/><circle cx="158" cy="94" r="6.4"/>
-<circle cx="174" cy="94" r="6.4"/><circle cx="126" cy="110" r="6.4"/><circle cx="190" cy="110" r="6.4"/><circle cx="142" cy="126" r="6.4"/>
+<g class="hl-dec" fill="#94a3b8">
+<circle cx="113.5" cy="49" r="4.5"/><circle cx="146" cy="62" r="4.5"/><circle cx="87.5" cy="75" r="4.5"/><circle cx="126.5" cy="75" r="4.5"/>
+<circle cx="107" cy="88" r="4.5"/><circle cx="133" cy="88" r="4.5"/><circle cx="159" cy="88" r="4.5"/><circle cx="100.5" cy="101" r="4.5"/>
+<circle cx="139.5" cy="101" r="4.5"/><circle cx="120" cy="114" r="4.5"/><circle cx="113.5" cy="127" r="4.5"/>
 </g>
-<circle cx="190" cy="78" r="6.4" class="rd-orf" fill="#ea580c"/>
-<circle cx="190" cy="78" r="9.5" fill="none" class="rd-ors" stroke="#ea580c" stroke-width="1.6"/>
-<g stroke="currentColor" stroke-width="1" opacity=".55">
-<line x1="198" y1="46" x2="210" y2="46"/><line x1="201" y1="78" x2="210" y2="78"/><line x1="198" y1="110" x2="210" y2="110"/>
-</g>
-<text x="213" y="49" font-size="9.5" class="rd-tb" fill="#3b82f6">undecayed</text>
-<text x="213" y="81" font-size="9.5" class="rd-to" fill="#ea580c">decaying now</text>
-<text x="213" y="113" font-size="9.5" class="rd-tg" fill="#64748b">decayed</text>
-<text x="150" y="153" font-size="10" text-anchor="middle" fill="currentColor" font-family="monospace">N = 27 of 36 (0.75)</text>
+<circle class="hl-ring" cx="133" cy="88" r="7.5" fill="none" stroke="#b45309" stroke-width="1.6"/>
+<text x="182" y="64" font-size="10" fill="currentColor" opacity=".8">magnified nuclei</text>
+<rect x="104" y="160" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="116" cy="171" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="98" y="176" font-size="10" text-anchor="end" fill="currentColor" opacity=".8">source</text>
+<rect x="150" y="166" width="56" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="153" y1="166" x2="153" y2="178" stroke="currentColor" stroke-width="2.4"/>
+<text x="178" y="160" font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">GM tube</text>
+<polyline points="206,172 220,176 236,176" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
+<rect x="236" y="128" width="64" height="54" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<path d="M249.2,159.2 A20,20 0 0,1 286.8,159.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<line x1="268" y1="166" x2="262" y2="150" stroke="currentColor" stroke-width="1.6"/>
+<circle class="hl-am" cx="292" cy="136" r="3" fill="#b45309"/>
+<text x="268" y="178" font-size="9" text-anchor="middle" fill="currentColor" opacity=".8">Bq</text>
+<text x="268" y="122" font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">ratemeter</text>
 </svg>
-<div class="cap">The sample: a grid of identical nuclei, the clock above it, the count below it.</div>
+<div class="cap">A source on the bench, a GM tube wired to the ratemeter, and a magnifier showing the source’s nuclei.</div>
 </div>
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><span class="ps-chip" style="border-color:#2563eb"></span><b>Blue spheres</b>: nuclei not yet decayed.</li>
-<li><span class="ps-chip" style="border-color:#94a3b8"></span><b>Grey spheres</b>: decayed nuclei, which stay in place.</li>
-<li><span class="ps-chip" style="border-color:#ea580c"></span><b>Orange flash</b>: a nucleus decaying at that moment.</li>
-<li><span class="ps-chip ps-box"></span><b>Clock</b> above the sample: the time in seconds and in half-lives.</li>
-<li><span class="ps-chip ps-box"></span><b>Records</b> beside the sample: the count at 1, 2 and 3 T½ next to the prediction.</li>
-<li><span class="ps-chip" style="border-color:#2563eb"></span><b>Jagged blue line</b> (graph): the count in this run.</li>
-<li><span class="ps-chip ps-dash" style="border-color:#b45309"></span><b>Dashed curve</b> (graph): the smooth law, drawn as the run goes, with guides at a half, a quarter and an eighth.</li>
+<li><i class="ps-chip" style="border-color:#0e7490;background:#0e7490"></i><b>Blue dots</b>: undecayed nuclei in the magnifier.</li>
+<li><i class="ps-chip" style="border-color:#94a3b8;background:#94a3b8"></i><b>Grey dots</b>: nuclei that have decayed.</li>
+<li><i class="ps-chip" style="border-color:#b45309"></i><b>Amber ring</b>: a decay, as it happens.</li>
+<li><i class="ps-chip ps-box"></i><b>Timer</b>: time in seconds and in half-lives (T½).</li>
+<li><i class="ps-chip ps-box"></i><b>Ratemeter</b>: decays counted in the last second, in Bq.</li>
+<li><i class="ps-chip ps-box"></i><b>Tags</b> at 1, 2 and 3 T½: the count left and the expected count.</li>
+<li><i class="ps-chip" style="border-color:#0e7490"></i><b>Teal trace</b> on the graph: nuclei left in this run.</li>
+<li><i class="ps-chip ps-dash" style="border-color:#5b6b80"></i><b>Dashed grey curve</b>: the expected count, drawn as the run goes.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the opening sample: 400 nuclei, T½ = 5 s. <span class="ps-watch">Watch for: blue nuclei flashing orange and turning grey one at a time, at random places.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the default sample: 400 nuclei, T½ = 5 s. <span class="ps-watch">Watch for: blue dots turning grey one at a time, each with a brief amber ring.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 02 · THE CONTROLS ============ -->
@@ -1906,197 +1920,214 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Number of nuclei N0</b></td><td>How many undecayed nuclei the sample starts with. The grid redraws to fit them.</td><td>16 to 1000<br><small>opens at 400</small></td><td><button type="button" class="ps-loc" data-locate="#box-n0" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Half-life T½</b></td><td>The half-life of every nucleus, which sets the pace of the decay.</td><td>2.0 s to 20.0 s<br><small>opens at 5.0 s</small></td><td><button type="button" class="ps-loc" data-locate="#box-halfLife" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values, such as Nuclei left and Half-lives passed.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Play / Pause</b></td><td>Runs or freezes the sample’s clock. Moving a slider makes a fresh sample at t = 0.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Speed</b></td><td>How fast the run plays on screen. The half-life itself does not change.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Starting number of nuclei</b></td><td>How many undecayed nuclei the sample starts with. A change starts a fresh, paused run.</td><td>16 to 1000<br><small>opens at 400</small></td><td><button type="button" class="ps-loc" data-locate="#box-n0" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Half-life</b></td><td>T½, the pace of decay. A change starts a fresh, paused run.</td><td>2.0 s to 20.0 s<br><small>opens at 5.0 s</small></td><td><button type="button" class="ps-loc" data-locate="#box-tHalf" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>New run</b></td><td>Draws a fresh random run with the same settings (key N).</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#box-actions" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values such as Nuclei left and Activity.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Play / Pause</b></td><td>Runs or freezes the decay. A run ends after five half-lives, or sooner if every nucleus has gone.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Reset</b></td><td>Replays the run you just watched from t = 0.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Fixed: one kind of nucleus, decaying to a stable product. The graph runs from 0 to 60 s. A run stops at 60 s, or once every nucleus has decayed and 3 T½ have passed. Every new run draws fresh random decay moments.</p>
+<p class="ps-note">Fixed: the counter catches every decay, with no background radiation. At 1× the timer runs at twice real time.</p>
 </section>
 
-<!-- ============ 03 · HALF OF WHAT IS LEFT ============ -->
-<section class="ps-sec" data-short="Each half-life removes half">
-<div class="ps-h"><span class="ps-no">03</span><h3>Each half-life removes half of what is left</h3></div>
-<p class="ps-p">Every undecayed nucleus has the same odds at every moment. So in any half-life, half of the nuclei still present decay, on average. The count falls to a half, then a quarter, then an eighth of the start.</p>
-<div class="board"><div class="ps-eq" data-tex="N = N_0\left(\tfrac{1}{2}\right)^{t/T_{1/2}} = N_0\,e^{-\lambda t}" data-display></div><div class="cap">The average count halves in every half-life.</div></div>
-<p class="ps-p">Two half-lives do not empty the sample. The first removes half of the start. The second removes half of what the first left, so a quarter remains.</p>
-<p class="ps-p">With 400 nuclei the law predicts 200, 100 and 50 at 1, 2 and 3 T½. These are the predicted numbers in the records beside the sample. The measured numbers sit close to them and change from run to run.</p>
-<div class="fig f1">
-<svg viewBox="0 0 300 170" role="img" aria-label="Graph card: the dashed halving law falling through a half, a quarter and an eighth at one, two and three half-lives, with a stepped sketch of one run">
-<rect x="4" y="4" width="292" height="162" rx="8" fill="#f7f8fb" stroke="#cbd5e1"/>
-<line x1="40" y1="140" x2="286" y2="140" stroke="#334155" stroke-width="1.2"/>
-<line x1="40" y1="140" x2="40" y2="16" stroke="#334155" stroke-width="1.2"/>
-<g stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4" fill="none">
-<polyline points="40,80 100,80 100,140"/><polyline points="40,110 160,110 160,140"/><polyline points="40,125 220,125 220,140"/>
-</g>
-<g font-size="9" fill="#64748b">
-<text x="104" y="76">half</text><text x="164" y="106">quarter</text><text x="224" y="121">eighth</text>
-</g>
-<g font-size="9.5" fill="#334155" text-anchor="end">
-<text x="36" y="23">N₀</text><text x="36" y="83">N₀/2</text><text x="36" y="110">N₀/4</text><text x="36" y="128">N₀/8</text>
-</g>
-<g font-size="9.5" fill="#334155" text-anchor="middle">
-<text x="40" y="154">0</text><text x="100" y="154">1 T½</text><text x="160" y="154">2 T½</text><text x="220" y="154">3 T½</text><text x="276" y="154">4 T½</text>
-</g>
-<polyline fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" points="40,20 55,39.1 70,55.1 85,68.6 100,80 115,89.5 130,97.6 145,104.3 160,110 175,114.8 190,118.8 205,122.2 220,125 235,127.4 250,129.4 265,131.1 280,132.5"/>
-<path d="M40,20 H48 V30 H58 V38 H63 V47 H71 V55 H80 V64 H86 V70 H95 V77 H104 V83 H116 V90 H124 V96 H135 V100 H150 V106 H158 V109 H172 V114 H184 V117 H196 V120 H215 V125 H232 V127 H250 V130 H268 V131 H285" fill="none" stroke="#2563eb" stroke-width="1.8"/>
-<g fill="#2563eb"><circle cx="100" cy="77" r="3.6"/><circle cx="160" cy="109" r="3.6"/><circle cx="220" cy="125" r="3.6"/></g>
-<line x1="176" y1="26" x2="196" y2="26" stroke="#2563eb" stroke-width="2"/>
-<text x="201" y="29" font-size="9.5" fill="#334155">one run (sketch)</text>
-<line x1="176" y1="42" x2="196" y2="42" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="201" y="45" font-size="9.5" fill="#334155">the law</text>
-</svg>
-<div class="cap">Like the sim’s graph: the law (dashed), its half, quarter and eighth guides, and a sketch of one run with its records (dots).</div>
-</div>
-<div class="ps-key"><b>Key idea.</b> A half-life removes half of what is left, not half of what you started with.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run 400 nuclei with T½ = 2 s. <span class="ps-watch">Watch for: the records beside the sample at 1, 2 and 3 T½, close to 200, 100 and 50, never 0.</span></div><button type="button" class="shell-btn seesim" data-show="halves" data-live="Nuclei left=#ro-left|Half-lives passed=#ro-elapsed">▶ Show me in the sim</button></div>
-</section>
-
-<!-- ============ 04 · A FIXED CHANCE, NO MEMORY ============ -->
+<!-- ============ 03 · A FIXED CHANCE ============ -->
 <section class="ps-sec" data-short="A fixed chance per second">
-<div class="ps-h"><span class="ps-no">04</span><h3>A fixed chance per second, with no memory</h3></div>
-<p class="ps-p">Each nucleus has a decay constant λ = ln2/T½. In any short time Δt its chance of decaying is λΔt, whatever its age and whatever its neighbours do. At the opening T½ = 5 s, λ ≈ 0.139 per second.</p>
-<div class="board"><div class="ps-eq" data-tex="P(t) = e^{-\lambda t} = \left(\tfrac{1}{2}\right)^{t/T_{1/2}}, \qquad \lambda = \frac{\ln 2}{T_{1/2}}" data-display></div><div class="cap">The chance that one nucleus is still undecayed at time t.</div></div>
-<p class="ps-p">When a run starts, the sim gives every nucleus its own decay moment t<sub>i</sub> = −ln(u<sub>i</sub>)/λ, where u<sub>i</sub> is a random number between 0 and 1. That draw has exactly this survival chance. A nucleus turns grey when the clock passes its t<sub>i</sub>.</p>
-<p class="ps-p">The chance never changes with age, so a nucleus that has lasted one half-life still has a ½ chance of lasting the next. Multiply the halves: after n half-lives, (1/2)<sup>n</sup> of the nuclei are left on average.</p>
-<div class="fig f2">
-<svg viewBox="0 0 300 150" role="img" aria-label="Tree for one nucleus: at each half-life it survives with chance one half or decays with chance one half">
-<defs><marker id="rd4-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
-<g stroke="currentColor" stroke-width="1.2" opacity=".6" marker-end="url(#rd4-arr)">
-<line x1="39" y1="40" x2="89" y2="40"/><line x1="37" y1="46" x2="92" y2="93"/>
-<line x1="109" y1="40" x2="159" y2="40"/><line x1="107" y1="46" x2="162" y2="93"/>
-<line x1="179" y1="40" x2="229" y2="40"/><line x1="177" y1="46" x2="232" y2="93"/>
+<div class="ps-h"><span class="ps-no">03</span><h3>A fixed chance per second, whatever its age</h3></div>
+<p class="ps-p">In each short step Δt (the sim uses 1/60 s), every undecayed nucleus decays with the same chance p, decided at random for each nucleus on its own:</p>
+<div class="board"><p class="hl-eq"><i>p</i> = 1 − (½)<sup>Δ<i>t</i>/<i>T</i>½</sup> = 1 − e<sup>−<i>λ</i>Δ<i>t</i></sup> ≈ <i>λ</i>Δ<i>t</i>,&nbsp;&nbsp; <i>λ</i> = ln 2 / <i>T</i>½</p><div class="cap">The chance that one nucleus decays in a step Δt. λ is the decay constant.</div></div>
+<p class="ps-p">With T½ = 5 s, λ ≈ 0.139 per second and p ≈ 0.23% per step. Over a whole second the chance is 1 − (½)<sup>1/5</sup> ≈ 12.9%.</p>
+<div class="fig f1">
+<svg viewBox="0 0 300 160" role="img" aria-label="Equal bars: the chance of decaying in the next second is 12.9 percent at every age">
+<text x="44" y="12" font-size="10" fill="currentColor" opacity=".8">chance of decaying in the next second</text>
+<line x1="40" y1="125" x2="285" y2="125" stroke="currentColor" stroke-width="1.2"/>
+<line x1="40" y1="125" x2="40" y2="20" stroke="currentColor" stroke-width="1.2"/>
+<text x="36" y="128" font-size="9.5" text-anchor="end" fill="currentColor">0</text>
+<text x="36" y="88" font-size="9.5" text-anchor="end" fill="currentColor">10%</text>
+<text x="36" y="48" font-size="9.5" text-anchor="end" fill="currentColor">20%</text>
+<g class="hl-cf" fill="#0e7490" opacity=".85">
+<rect x="44" y="73.2" width="16" height="51.8"/><rect x="68" y="73.2" width="16" height="51.8"/><rect x="92" y="73.2" width="16" height="51.8"/><rect x="116" y="73.2" width="16" height="51.8"/><rect x="140" y="73.2" width="16" height="51.8"/>
+<rect x="164" y="73.2" width="16" height="51.8"/><rect x="188" y="73.2" width="16" height="51.8"/><rect x="212" y="73.2" width="16" height="51.8"/><rect x="236" y="73.2" width="16" height="51.8"/><rect x="260" y="73.2" width="16" height="51.8"/>
 </g>
-<g font-size="10" fill="currentColor" text-anchor="middle">
-<text x="64" y="35">½</text><text x="56" y="78">½</text><text x="134" y="35">½</text><text x="126" y="78">½</text><text x="204" y="35">½</text><text x="196" y="78">½</text>
-</g>
-<g class="rd-nb" fill="#2563eb"><circle cx="30" cy="40" r="9"/><circle cx="100" cy="40" r="9"/><circle cx="170" cy="40" r="9"/><circle cx="240" cy="40" r="9"/></g>
-<g class="rd-ng" fill="#94a3b8"><circle cx="100" cy="100" r="9"/><circle cx="170" cy="100" r="9"/><circle cx="240" cy="100" r="9"/></g>
-<text x="266" y="44" font-size="12" fill="currentColor">…</text>
-<g font-size="9.5" class="rd-tb" fill="#3b82f6" text-anchor="middle">
-<text x="30" y="23">all</text><text x="100" y="23">½ left</text><text x="170" y="23">¼ left</text><text x="240" y="23">⅛ left</text>
-</g>
-<g font-size="9.5" class="rd-tg" fill="#64748b" text-anchor="middle">
-<text x="100" y="124">½ decay</text><text x="170" y="124">¼ decay</text><text x="240" y="124">⅛ decay</text>
-</g>
-<g font-size="9" fill="currentColor" opacity=".7" text-anchor="middle">
-<text x="30" y="143">t = 0</text><text x="100" y="143">1 T½</text><text x="170" y="143">2 T½</text><text x="240" y="143">3 T½</text>
-</g>
+<line x1="40" y1="73.2" x2="285" y2="73.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity=".6"/>
+<text x="284" y="67" font-size="10" text-anchor="end" fill="currentColor">12.9% at every age</text>
+<text x="40" y="139" font-size="9.5" text-anchor="middle" fill="currentColor">0</text>
+<text x="160" y="139" font-size="9.5" text-anchor="middle" fill="currentColor">5</text>
+<text x="280" y="139" font-size="9.5" text-anchor="middle" fill="currentColor">10</text>
+<text x="160" y="154" font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">age of the nucleus (s)</text>
 </svg>
-<div class="cap">One nucleus, half-life by half-life: at every step it survives or decays with equal chance, however long it has already lasted.</div>
+<div class="cap">For T½ = 5 s, the chance in the next second is the same at every age.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run 400 nuclei with T½ = 5 s, the sample filling the view. <span class="ps-watch">Watch for: flashes at scattered places, with no pattern in which nucleus goes next.</span></div><button type="button" class="shell-btn seesim" data-show="chance">▶ Show me in the sim</button></div>
+<p class="ps-p">Nothing in the rule depends on age. A nucleus that has survived 20 s is no more due to decay than a fresh one.</p>
+<div class="ps-key"><b>Key idea.</b> Each decay is random, but the chance per second is fixed. That fixed chance is what gives a sample a half-life.</div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run 400 nuclei with T½ = 5 s. <span class="ps-watch">Watch for: dots greying at random places across the magnifier, in no order.</span></div><button type="button" class="shell-btn seesim" data-show="chance">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 05 · ACTIVITY ============ -->
-<section class="ps-sec" data-short="Activity follows the count">
-<div class="ps-h"><span class="ps-no">05</span><h3>Activity follows the count</h3></div>
-<p class="ps-p">Every undecayed nucleus brings the same λ, so the number of decays per second, the activity, is proportional to the number left:</p>
-<div class="board"><div class="ps-eq" data-tex="A = \lambda N" data-display></div><div class="cap">Activity in becquerel (Bq): one decay per second.</div></div>
-<p class="ps-p">At the opening settings, 400 nuclei with T½ = 5 s start at A = 55.5 Bq. On average it falls to about 27.7, 13.9 and 6.9 Bq after 1, 2 and 3 half-lives: the flashes thin out in step with the blue nuclei.</p>
-<p class="ps-p">The same proportion settles how long a bigger sample takes to halve. 1000 nuclei give 2.5 times as many decays per second as 400, but they also have 2.5 times as many to lose. The fraction lost per second, A/N = λ, does not depend on N, so on average half is left after one T½ at any size.</p>
-<div class="fig f3">
-<svg viewBox="0 0 300 165" role="img" aria-label="Bars of average activity at zero, one, two and three half-lives, each half the one before">
-<text x="290" y="14" font-size="9" fill="currentColor" opacity=".75" text-anchor="end">A = λN (Bq) · 400 nuclei · T½ = 5 s</text>
-<g class="rd-orf" fill="#ea580c" opacity=".85">
-<rect x="52" y="28" width="36" height="100" rx="2"/><rect x="112" y="78" width="36" height="50" rx="2"/>
-<rect x="172" y="103" width="36" height="25" rx="2"/><rect x="232" y="115.5" width="36" height="12.5" rx="2"/>
+<!-- ============ 04 · HALF OF WHAT IS LEFT ============ -->
+<section class="ps-sec" data-short="Half of what is left">
+<div class="ps-h"><span class="ps-no">04</span><h3>Half of what is left goes in each half-life</h3></div>
+<p class="ps-p">Every nucleus has the same chance, so in equal times the same fraction of the survivors decays, on average. The half-life T½ is the time in which that fraction is a half:</p>
+<div class="board"><p class="hl-eq"><i>N</i> = <i>N</i><sub>0</sub> (½)<sup><i>t</i>/<i>T</i>½</sup></p><div class="cap">The expected number left after a time t: the dashed grey curve on the graph.</div></div>
+<div class="fig f2">
+<svg viewBox="0 0 300 160" role="img" aria-label="The expected count falls to a half, a quarter and an eighth of the start at one, two and three half-lives">
+<text x="48" y="12" font-size="10" fill="currentColor" opacity=".8">nuclei left</text>
+<line x1="44" y1="130" x2="290" y2="130" stroke="currentColor" stroke-width="1.2"/>
+<line x1="44" y1="130" x2="44" y2="16" stroke="currentColor" stroke-width="1.2"/>
+<g stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".4">
+<line x1="104" y1="130" x2="104" y2="20"/><line x1="164" y1="130" x2="164" y2="20"/><line x1="224" y1="130" x2="224" y2="20"/>
 </g>
-<line x1="30" y1="128" x2="286" y2="128" stroke="currentColor" stroke-width="1.2"/>
-<g font-size="10" fill="currentColor" text-anchor="middle">
-<text x="70" y="24">55.5</text><text x="130" y="74">27.7</text><text x="190" y="99">13.9</text><text x="250" y="111">6.9</text>
+<g class="hl-g" stroke="#5b6b80" stroke-width="1" stroke-dasharray="5 4" opacity=".75">
+<line x1="44" y1="75" x2="104" y2="75"/><line x1="44" y1="102.5" x2="164" y2="102.5"/><line x1="44" y1="116.25" x2="224" y2="116.25"/>
 </g>
-<g font-size="9.5" fill="currentColor" opacity=".75" text-anchor="middle">
-<text x="70" y="142">t = 0</text><text x="130" y="142">1 T½</text><text x="190" y="142">2 T½</text><text x="250" y="142">3 T½</text>
-</g>
-<g font-size="9.5" class="rd-tb" fill="#3b82f6" text-anchor="middle">
-<text x="70" y="157">N = 400</text><text x="130" y="157">200</text><text x="190" y="157">100</text><text x="250" y="157">50</text>
-</g>
+<polyline class="hl-g" points="44,20 59,37.5 74,52.2 89,64.6 104,75 119,83.8 134,91.1 149,97.3 164,102.5 179,106.9 194,110.6 209,113.6 224,116.25 239,118.4 254,120.3 269,121.8 284,123.1" fill="none" stroke="#5b6b80" stroke-width="1.8" stroke-dasharray="6 4"/>
+<g class="hl-cf" fill="#0e7490"><circle cx="104" cy="75" r="3.5"/><circle cx="164" cy="102.5" r="3.5"/><circle cx="224" cy="116.25" r="3.5"/></g>
+<text x="110" y="70" font-size="9.5" fill="currentColor">a half</text>
+<text x="170" y="97" font-size="9.5" fill="currentColor">a quarter</text>
+<text x="230" y="111" font-size="9.5" fill="currentColor">an eighth</text>
+<text x="40" y="23" font-size="9.5" text-anchor="end" fill="currentColor">N₀</text>
+<text x="40" y="78" font-size="9.5" text-anchor="end" fill="currentColor">N₀/2</text>
+<text x="40" y="104" font-size="9.5" text-anchor="end" fill="currentColor">N₀/4</text>
+<text x="40" y="119" font-size="9.5" text-anchor="end" fill="currentColor">N₀/8</text>
+<text x="44" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">0</text>
+<text x="104" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">1 T½</text>
+<text x="164" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">2 T½</text>
+<text x="224" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">3 T½</text>
+<text x="284" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">4 T½</text>
+<text x="290" y="156" font-size="10" text-anchor="end" fill="currentColor" opacity=".8">time</text>
 </svg>
-<div class="cap">Average activity at whole half-lives: it halves in step with the count N.</div>
+<div class="cap">The expected count halves at every half-life.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run 1000 nuclei with T½ = 5 s. <span class="ps-watch">Watch for: Nuclei left dropping through 500 when Half-lives passed is close to 1.00, as for 400.</span></div><button type="button" class="shell-btn seesim" data-show="size" data-live="Nuclei left=#ro-left|Half-lives passed=#ro-elapsed">▶ Show me in the sim</button></div>
+<table class="ps-num"><thead><tr><th>half-lives passed</th><th>fraction left</th><th>expected, from 400</th></tr></thead><tbody>
+<tr><td>1</td><td>½</td><td>200</td></tr>
+<tr><td>2</td><td>¼</td><td>100</td></tr>
+<tr><td>3</td><td>⅛</td><td>50</td></tr>
+</tbody></table>
+<p class="ps-p">The sample is not gone after two half-lives. The survivors keep the same chance, so a quarter remains, then an eighth. At each whole half-life the timer pauses briefly and a tag beside the sample gives the count left and the expected count.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run 400 nuclei with T½ = 5 s to three half-lives. <span class="ps-watch">Watch for: tags at 1, 2 and 3 T½ near 200, 100 and 50 left.</span></div><button type="button" class="shell-btn seesim" data-show="halve" data-live="Nuclei left=#ro-left|Activity=#ro-activity">▶ Show me in the sim</button></div>
+</section>
+
+<!-- ============ 05 · PACE AND ACTIVITY ============ -->
+<section class="ps-sec" data-short="The half-life sets the pace">
+<div class="ps-h"><span class="ps-no">05</span><h3>The half-life sets the pace and the activity</h3></div>
+<p class="ps-p">The activity A is the number of decays per second, in becquerels (1 Bq = 1 decay per second). Each of the N nuclei left decays at the rate λ, so on average:</p>
+<div class="board"><p class="hl-eq"><i>A</i> = <i>λN</i>,&nbsp;&nbsp; <i>λ</i> = ln 2 / <i>T</i>½</p><div class="cap">The activity is proportional to the nuclei left, so it halves every half-life too.</div></div>
+<p class="ps-p">The ratemeter counts the decays in the most recent second, so it flickers about λN as single decays come and go.</p>
+<table class="ps-num"><thead><tr><th>half-life</th><th>λ</th><th>activity of 400 fresh nuclei</th></tr></thead><tbody>
+<tr><td>2 s</td><td>0.347 per s</td><td>≈ 139 Bq</td></tr>
+<tr><td>5 s</td><td>0.139 per s</td><td>≈ 55 Bq</td></tr>
+<tr><td>20 s</td><td>0.035 per s</td><td>≈ 14 Bq</td></tr>
+</tbody></table>
+<p class="ps-p">A shorter half-life speeds everything up, but changes only the time scale. At each whole half-life the expected fraction left is still ½, then ¼, then ⅛.</p>
+<div class="fig f3">
+<svg viewBox="0 0 300 160" role="img" aria-label="Expected count against time for half-lives of 2 s and 5 s, reaching the same halving levels at different times">
+<text x="48" y="12" font-size="10" fill="currentColor" opacity=".8">nuclei left</text>
+<line x1="44" y1="130" x2="290" y2="130" stroke="currentColor" stroke-width="1.2"/>
+<line x1="44" y1="130" x2="44" y2="16" stroke="currentColor" stroke-width="1.2"/>
+<g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".35">
+<line x1="44" y1="75" x2="284" y2="75"/><line x1="44" y1="102.5" x2="284" y2="102.5"/><line x1="44" y1="116.25" x2="284" y2="116.25"/>
+</g>
+<polyline points="44,20 60,34.2 76,46.6 92,57.4 108,66.8 124,75 140,82.1 156,88.3 172,93.7 188,98.4 204,102.5 220,106.1 236,109.2 252,111.9 268,114.2 284,116.25" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<polyline points="44,20 52,37.5 60,52.2 68,64.6 76,75 84,83.8 92,91.1 100,97.3 108,102.5 124,110.6 140,116.25 156,120.3 172,123.1 188,125.1 204,126.6 236,128.3 284,129.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 3"/>
+<g class="hl-cf" fill="#0e7490">
+<circle cx="76" cy="75" r="3.2"/><circle cx="108" cy="102.5" r="3.2"/><circle cx="140" cy="116.25" r="3.2"/>
+<circle cx="124" cy="75" r="3.2"/><circle cx="204" cy="102.5" r="3.2"/><circle cx="284" cy="116.25" r="3.2"/>
+</g>
+<line x1="196" y1="30" x2="216" y2="30" stroke="currentColor" stroke-width="1.8"/>
+<text x="220" y="33" font-size="10" fill="currentColor">T½ = 5 s</text>
+<line x1="196" y1="46" x2="216" y2="46" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="220" y="49" font-size="10" fill="currentColor">T½ = 2 s</text>
+<text x="40" y="23" font-size="9.5" text-anchor="end" fill="currentColor">N₀</text>
+<text x="40" y="78" font-size="9.5" text-anchor="end" fill="currentColor">N₀/2</text>
+<text x="40" y="104" font-size="9.5" text-anchor="end" fill="currentColor">N₀/4</text>
+<text x="40" y="119" font-size="9.5" text-anchor="end" fill="currentColor">N₀/8</text>
+<text x="44" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">0</text>
+<text x="124" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">5</text>
+<text x="204" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">10</text>
+<text x="284" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">15</text>
+<text x="290" y="156" font-size="10" text-anchor="end" fill="currentColor" opacity=".8">time (s)</text>
+</svg>
+<div class="cap">The same halving levels, reached at times set by T½.</div>
+</div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run 400 nuclei with a short half-life, T½ = 2 s. <span class="ps-watch">Watch for: the ratemeter starting near 139 Bq and falling as the dots thin out.</span></div><button type="button" class="shell-btn seesim" data-show="fast" data-live="Activity=#ro-activity|Nuclei left=#ro-left">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the same 400 nuclei with T½ = 20 s. <span class="ps-watch">Watch for: the ratemeter near 14 Bq, and the dots greying slowly.</span></div><button type="button" class="shell-btn seesim" data-show="slow" data-live="Activity=#ro-activity|Nuclei left=#ro-left">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 06 · SCATTER ============ -->
 <section class="ps-sec" data-short="Small samples scatter">
 <div class="ps-h"><span class="ps-no">06</span><h3>Small samples scatter, large ones follow the law</h3></div>
-<p class="ps-p">Each nucleus either survives to time t or not, like a coin toss with chance p = (1/2)<sup>t/T½</sup>. So the count in one run scatters about N₀p by a typical amount σ:</p>
-<div class="board"><div class="ps-eq" data-tex="\sigma \approx \sqrt{N_0\,p\,(1-p)}, \qquad p = \left(\tfrac{1}{2}\right)^{t/T_{1/2}}" data-display></div><div class="cap">The typical scatter of one run about the law. At one half-life p = ½, so σ = √N₀ / 2.</div></div>
-<table class="ps-num">
-<thead><tr><th>start N₀</th><th>law at 1 T½</th><th>typical scatter σ</th><th>σ as a share of N₀</th></tr></thead>
-<tbody>
-<tr><td>16</td><td>8</td><td>± 2</td><td>12.5%</td></tr>
-<tr><td>400</td><td>200</td><td>± 10</td><td>2.5%</td></tr>
-<tr><td>1000</td><td>500</td><td>± 16</td><td>1.6%</td></tr>
-</tbody>
-</table>
-<p class="ps-p">The scatter grows as √N₀ while the count grows as N₀, so as a share of the sample it shrinks like 1/√N₀. A run of 16 nuclei wanders, and near its end it can go seconds without a flash. A run of 1000 hugs the dashed curve. The law gives the average: no single run follows it exactly.</p>
+<p class="ps-p">The law gives the average. In a real run each nucleus decides by its own chance, so the count scatters about the expected curve. Its typical miss is the standard deviation:</p>
+<div class="board"><p class="hl-eq"><i>σ</i> = √(<i>N</i><sub>0</sub> <i>q</i> (1 − <i>q</i>)),&nbsp;&nbsp; <i>q</i> = (½)<sup><i>t</i>/<i>T</i>½</sup></p><div class="cap">At one half-life q = ½, so σ = √N₀ / 2.</div></div>
+<p class="ps-p">At one half-life each nucleus has had a fifty-fifty chance, like tossing N₀ coins. The miss grows only as √N₀, so as a share of the expected N₀/2 it is 1/√N₀, and it shrinks as the sample grows.</p>
+<table class="ps-num"><thead><tr><th>N₀</th><th>expected at 1 T½</th><th>typical miss</th><th>share</th></tr></thead><tbody>
+<tr><td>16</td><td>8</td><td>2</td><td>25%</td></tr>
+<tr><td>400</td><td>200</td><td>10</td><td>5%</td></tr>
+<tr><td>1000</td><td>500</td><td>16</td><td>3%</td></tr>
+</tbody></table>
 <div class="fig f4">
-<svg viewBox="0 0 300 150" role="img" aria-label="Typical scatter of the fraction left at one half-life, wide for 16 nuclei and narrow for 400 and 1000">
-<line x1="180" y1="16" x2="180" y2="108" class="rd-ams" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="180" y="11" font-size="9" class="rd-am" fill="#b45309" text-anchor="middle">law: half left</text>
-<g font-size="10" fill="currentColor">
-<text x="10" y="34">16 nuclei</text><text x="10" y="66">400 nuclei</text><text x="10" y="98">1000 nuclei</text>
+<svg viewBox="0 0 320 160" role="img" aria-label="Error bars on the fraction left at one half-life: wide for 16 nuclei, narrow for 400 and 1000">
+<line x1="160" y1="18" x2="160" y2="128" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
+<text x="164" y="14" font-size="9.5" fill="currentColor" opacity=".8">½ expected</text>
+<text x="40" y="30" font-size="10" fill="currentColor">16 nuclei · ±25%</text>
+<text x="40" y="68" font-size="10" fill="currentColor">400 nuclei · ±5%</text>
+<text x="40" y="104" font-size="10" fill="currentColor">1000 nuclei · ±3%</text>
+<g class="hl-c" stroke="#0e7490" stroke-width="2.5" fill="none">
+<line x1="85" y1="40" x2="235" y2="40"/><line x1="85" y1="35" x2="85" y2="45"/><line x1="235" y1="35" x2="235" y2="45"/>
+<line x1="145" y1="78" x2="175" y2="78"/><line x1="145" y1="73" x2="145" y2="83"/><line x1="175" y1="73" x2="175" y2="83"/>
+<line x1="150.5" y1="114" x2="169.5" y2="114"/><line x1="150.5" y1="109" x2="150.5" y2="119"/><line x1="169.5" y1="109" x2="169.5" y2="119"/>
 </g>
-<g class="rd-nbs" stroke="#2563eb" stroke-width="3" stroke-linecap="round">
-<line x1="117.5" y1="30" x2="242.5" y2="30"/><line x1="167.5" y1="62" x2="192.5" y2="62"/><line x1="172.1" y1="94" x2="187.9" y2="94"/>
-</g>
-<g class="rd-nb" fill="#2563eb"><circle cx="180" cy="30" r="3.5"/><circle cx="180" cy="62" r="3.5"/><circle cx="180" cy="94" r="3.5"/></g>
-<g font-size="9.5" class="rd-tb" fill="#3b82f6">
-<text x="248" y="34">±12.5%</text><text x="198" y="66">±2.5%</text><text x="193" y="98">±1.6%</text>
-</g>
-<line x1="80" y1="118" x2="280" y2="118" stroke="currentColor" stroke-width="1"/>
-<g stroke="currentColor" stroke-width="1"><line x1="130" y1="118" x2="130" y2="122"/><line x1="180" y1="118" x2="180" y2="122"/><line x1="230" y1="118" x2="230" y2="122"/></g>
-<g font-size="9" fill="currentColor" text-anchor="middle" opacity=".8">
-<text x="130" y="132">40%</text><text x="180" y="132">50%</text><text x="230" y="132">60%</text>
-<text x="180" y="146">fraction left at 1 T½, typical scatter ± σ</text>
-</g>
+<g class="hl-cf" fill="#0e7490"><circle cx="160" cy="40" r="3.5"/><circle cx="160" cy="78" r="3.5"/><circle cx="160" cy="114" r="3.5"/></g>
+<line x1="40" y1="128" x2="280" y2="128" stroke="currentColor" stroke-width="1.2"/>
+<g stroke="currentColor" stroke-width="1"><line x1="40" y1="128" x2="40" y2="132"/><line x1="100" y1="128" x2="100" y2="132"/><line x1="160" y1="128" x2="160" y2="132"/><line x1="220" y1="128" x2="220" y2="132"/><line x1="280" y1="128" x2="280" y2="132"/></g>
+<text x="40" y="142" font-size="9.5" text-anchor="middle" fill="currentColor">0.3</text>
+<text x="100" y="142" font-size="9.5" text-anchor="middle" fill="currentColor">0.4</text>
+<text x="160" y="142" font-size="9.5" text-anchor="middle" fill="currentColor">0.5</text>
+<text x="220" y="142" font-size="9.5" text-anchor="middle" fill="currentColor">0.6</text>
+<text x="280" y="142" font-size="9.5" text-anchor="middle" fill="currentColor">0.7</text>
+<text x="160" y="156" font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">fraction left at one half-life</text>
 </svg>
-<div class="cap">The same law, three sizes: the typical spread of one run shrinks as the sample grows.</div>
+<div class="cap">Typical miss (one standard deviation) at one half-life, for three sample sizes.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run only 16 nuclei with T½ = 5 s, on the graph. <span class="ps-watch">Watch for: the jagged blue line wandering off the dashed curve, with long flat stretches.</span></div><button type="button" class="shell-btn seesim" data-show="small" data-live="Nuclei left=#ro-left|Half-lives passed=#ro-elapsed">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run 1000 nuclei with T½ = 5 s, on the graph. <span class="ps-watch">Watch for: the jagged blue line staying close to the dashed curve the whole way.</span></div><button type="button" class="shell-btn seesim" data-show="large">▶ Show me in the sim</button></div>
+<p class="ps-p">Later tags miss by more, as a share, because fewer nuclei are left: for 1000 nuclei about 3%, 5.5% and 8.4% at 1, 2 and 3 T½. The average time to halve is the same for any N₀.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run a large sample: 1000 nuclei, T½ = 5 s. <span class="ps-watch">Watch for: the tag at one half-life landing within a few percent of 500.</span></div><button type="button" class="shell-btn seesim" data-show="big" data-live="Nuclei left=#ro-left|Activity=#ro-activity">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run a small sample: 16 nuclei, T½ = 5 s. <span class="ps-watch">Watch for: the tags often missing 8, 4 and 2, and the teal trace jumping in big steps.</span></div><button type="button" class="shell-btn seesim" data-show="small" data-live="Nuclei left=#ro-left|Activity=#ro-activity">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · WHERE IT MATTERS ============ -->
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">07</span><h3>Where it matters</h3></div>
 <ul class="pts">
-<li><b>Hospital scans.</b> Technetium-99m has a half-life of about 6 hours. A dose keeps a quarter of its activity after 12 hours and a sixteenth after a day, so it is prepared close to when it is used.</li>
-<li><b>Radiocarbon dating.</b> Carbon-14 halves about every 5,700 years. A bone with a quarter of its original carbon-14 left died about 11,400 years ago.</li>
-<li><b>Counting decays.</b> A detector counting decays faces the same scatter as the sim’s runs: a count of n varies by about √n. Counting 10,000 decays pins the rate to about 1%.</li>
+<li><b>Medical scans.</b> Technetium-99m has a half-life of 6.0 h. A day later, after four half-lives, 1/16 of the dose (about 6%) is left.</li>
+<li><b>Radiocarbon dating.</b> Carbon-14 halves about every 5,700 years. Bone with a quarter of the living level is about two half-lives, 11,400 years, old.</li>
+<li><b>Uranium–lead dating.</b> Uranium-238 has a half-life of about 4.5 billion years, close to the age of the Earth, so the oldest rocks have lost about half of theirs.</li>
 </ul>
-<details class="ps-deep"><summary>Go deeper: the average lifetime</summary>
-<div class="board"><div class="ps-eq" data-tex="\tau = \frac{1}{\lambda} = \frac{T_{1/2}}{\ln 2} \approx 1.44\,T_{1/2}" data-display></div><div class="cap">The mean lifetime of one nucleus.</div></div>
-<p class="ps-p">At the opening T½ = 5 s, τ ≈ 7.2 s. It is longer than the half-life because a few nuclei survive for many half-lives.</p>
+<p class="ps-p">Real sources hold vast numbers of nuclei. Even N₀ = 10¹², a speck too small to see, gives 1/√N₀ = one part in a million, so real samples follow the law almost exactly. The sim’s samples are tiny so you can watch single nuclei.</p>
+<details class="ps-deep"><summary>Go deeper: the same law with e</summary>
+<p class="ps-p">Since λ = ln 2 / T½, (½)<sup>t/T½</sup> = e<sup>−λt</sup>. The mean lifetime of a nucleus is τ = 1/λ = T½ / ln 2 ≈ 1.44 T½, which is 7.2 s for T½ = 5 s.</p>
 </details>
 </section>
 
 <!-- ============ 08 · SUMMARY ============ -->
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">08</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Single nuclei decay at random, each with the same fixed chance per unit time, so a sample loses half of what is left in every half-life.</div>
+<div class="ps-key"><b>In one line.</b> Each nucleus has a fixed chance per second, so a sample loses half of what is left in every half-life, and a small sample scatters about that law.</div>
 <h4 class="ps-sub">Key points</h4>
 <ul class="pts">
-<li>After n half-lives, (1/2)<sup>n</sup> of the nuclei are left on average.</li>
-<li>A nucleus has no memory: its λ = ln2/T½ never changes with age.</li>
-<li>The activity A = λN falls in step with N, so the halving time does not depend on N₀.</li>
-<li>Small samples scatter widely about the law; large ones follow it closely.</li>
+<li>Every undecayed nucleus has the same chance of decay per step, whatever its age.</li>
+<li>After n half-lives, N₀(½)<sup>n</sup> is left: a half, a quarter, an eighth.</li>
+<li>Activity A = λN, with λ = ln 2 / T½, halves every half-life too.</li>
+<li>The typical miss at one half-life is √N₀/2, a share 1/√N₀ of the expected count.</li>
 </ul>
 <h4 class="ps-sub">Common mix-ups</h4>
 <ul class="ps-myth">
-<li><span>“After two half-lives the sample is gone.”</span> The second half-life removes half of what is left, so a quarter remains.</li>
-<li><span>“A bigger sample takes longer to halve.”</span> Its decays per second grow in the same proportion as its size, so it halves in the same time.</li>
-<li><span>“Old nuclei are due to decay.”</span> A survivor has exactly the same chance per second as a fresh nucleus.</li>
+<li><span>“After two half-lives the sample is gone.”</span> Only half of what is left goes in each half-life, so a quarter remains.</li>
+<li><span>“Old nuclei are due to decay.”</span> A nucleus has no memory: its chance per second never changes.</li>
+<li><span>“The halving is exact for any sample.”</span> It is the average. Sixteen nuclei typically miss by 25%, a thousand by about 3%.</li>
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Run 16 nuclei five times and compare the records at 1 T½ with 8 ± 2.</li>
-<li>Set 1000 nuclei and read Half-lives passed when Nuclei left first reaches 500; repeat with 40.</li>
-<li>Set T½ = 20 s and follow the curve to the eighth guide at 60 s.</li>
+<li>Run 16 nuclei three times with New run, and note the three tags each time.</li>
+<li>Set the half-life to 2 s, then 20 s, and read the ratemeter at the start of each run.</li>
+<li>Run 1000 nuclei and compare each tag with its expected count.</li>
 </ul>
 </section>
 
@@ -2117,7 +2148,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Radioactive Decay Sample</div>
+    <div class="shell-title">Half-Life of a Sample</div>
     <div class="shell-group" hidden>
       
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
@@ -2140,7 +2171,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-scene">
-  <div class="plot-title">Radioactive sample<span class="plot-inline">undecayed and decayed nuclei</span></div>
+  <div class="plot-title">Source, counter and magnified nuclei</div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 <div class="plot-box" id="panel-graph" data-place="float">
@@ -2158,20 +2189,22 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-n0">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Number of nuclei N0</span><span class="slider-val" id="p-n0-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-n0" min="16" max="1000" step="1" value="400" aria-label="Number of nuclei N0"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Starting number of nuclei</span><span class="slider-val" id="p-n0-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-n0" min="16" max="1000" step="1" value="400" aria-label="Starting number of nuclei"></div>
   <div class="control-range"><span id="p-n0-min">16</span><span id="p-n0-max">1000</span></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-halfLife">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Half-life T½</span><span class="slider-val" id="p-halfLife-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-halfLife" min="2" max="20" step="0.5" value="5" aria-label="Half-life T½"></div>
-  <div class="control-range"><span id="p-halfLife-min">2</span><span id="p-halfLife-max">20</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-tHalf">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Half-life</span><span class="slider-val" id="p-tHalf-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-tHalf" min="2" max="20" step="0.5" value="5" aria-label="Half-life"></div>
+  <div class="control-range"><span id="p-tHalf-min">2</span><span id="p-tHalf-max">20</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Radioactive sample</option><option value="panel-graph">How many nuclei are left?</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Source, counter and magnified nuclei</option><option value="panel-graph">How many nuclei are left?</option></select>
 </div>
-
+<div class="ctrl-box kit-actions" id="box-actions" data-no-reset>
+  <div class="kit-actions-row"><button type="button" class="shell-btn kit-btn" id="btn-newRun">New run</button></div>
+</div>
 
 </div>
 </div>
@@ -2179,9 +2212,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
 <div class="stat-row" id="row-left"><span class="stat-label"><span>Nuclei left</span></span><span class="stat-value highlight" id="ro-left">—</span></div>
-<div class="stat-row" id="row-elapsed"><span class="stat-label"><span>Half-lives passed</span></span><span class="stat-value" id="ro-elapsed">—</span></div>
-<div class="stat-row" id="row-fraction"><span class="stat-label"><span>Fraction left</span></span><span class="stat-value" id="ro-fraction">—</span></div>
 <div class="stat-row" id="row-activity"><span class="stat-label"><span>Activity</span></span><span class="stat-value" id="ro-activity">—</span></div>
+<div class="stat-row" id="row-halves"><span class="stat-label"><span>Half-lives passed</span></span><span class="stat-value" id="ro-halves">—</span></div>
+<div class="stat-row" id="row-expected"><span class="stat-label"><span>Expected left</span></span><span class="stat-value" id="ro-expected">—</span></div>
 </div></div>
 </div></div>
 
@@ -5691,236 +5724,397 @@ window.Kit = (function () {
 (function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,G=new WeakMap;function V(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function D(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=V(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},I=T*2+f*.05;if(i&&o){var R=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));I+=R*10}for(var d=0;d<v.length;d++)I+=D(k,v[d])*1;for(d=0;d<u.length;d++)I+=D(k,u[d])*1;for(d=0;d<S.length;d++)I+=D(k,S[d])*.25;l.w!=null&&(I+=D(k,l)*1),(!s||I<s.score)&&(s={score:I,box:k,side:P[f],a:_})}var p=s.box;if(h){var H=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},E=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),U=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(E-s.a.x,U-s.a.y)>3&&sa(h,s.a.x,s.a.y,E,U,H),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=Z(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],V(a)),u=Q(a);function S(m){var z={x:v[m].x,y:v[m].y,w:y,h:l},O=0,B;for(B=0;B<x.length;B++)O+=D(z,x[B]);for(var $ in u)O+=D(z,u[$])*.5;var J=28;return O+=D(z,{x:n.x-J,y:n.y-J,w:2*J,h:2*J})*4,O+.001*Math.hypot(z.x+y/2-n.x,z.y+l/2-n.y)}var P=a&&a.canvas&&G.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(m,z){return S(m)-S(z)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,G.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};V(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(m){r.moveTo(m[0],m[1]),r.lineTo(m[2],m[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,I=f.y+l*.52,R=t.body||{},d=R.r||Math.min(y,l)*.09,p=t.arrows||[],H=0;p.forEach(function(m){H=Math.max(H,Math.hypot(m.x||0,m.y||0))});var F=Math.min(y,l)*.38,E=H>0?F/H:0;if(W.scale=E,p.forEach(function(m){var z=(m.x||0)*E,O=-(m.y||0)*E,B=Math.hypot(z,O);if(!(B<1)){var $=k+z/B*d,J=I+O/B*d,g=k+z,aa=I+O;a&&typeof a.arrow=="function"&&(a.arrow($,J,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow($,J,g,aa,{color:m.color||"primary",width:3})),m.label&&N(a,m.label,g+z/B*14,aa+O/B*12,{size:12,color:m.color||"primary"})}}),R.material?C.mat.paint(r,R.material,{x:k-d,y:I-d,w:2*d,h:2*d},{shape:R.shape||"circle",color:R.color}):(r.save(),r.fillStyle=L.color(R.color||"primary"),r.beginPath(),r.arc(k,I,d,0,Math.PI*2),r.fill(),r.restore()),E>0&&t.unit){var U=ia(H);U*E>F*.9&&(U/=2);var A=U*E,K=f.x+14,q=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(K,q-4),r.lineTo(K,q+4),r.moveTo(K,q),r.lineTo(K+A,q),r.moveTo(K+A,q-4),r.lineTo(K+A,q+4),r.stroke(),r.restore(),N(a,j(U)+" "+t.unit,K+A+8,q,{size:12,anchor:"w",font:"mono"})}return W};function Z(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=Z,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=Z(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&G.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,G.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=Z(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return V(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/place.js:',e);}
+/* kit2d/parts/_common.js */try{
+(function(c){"use strict";if(!c||c._parts)return;const $=new Set,y={"polished steel":["#6c7580","#e9ecef","#b9c1c9","#5f6873"],"brushed steel":["#7c8590","#e6e9ed","#b3bbc4","#6c7580"],"brushed aluminium":["#9aa4ae","#f3f5f7","#c9d0d7","#8d97a2"],"black anodised aluminium":["#22272d","#5a626b","#383f47","#1a1e23"],"polished brass":["#8a6418","#fbe7a6","#dcb14e","#7a5714"],copper:["#7a3d1c","#f2b48a","#c8703f","#6e3517"],"cast iron":["#22272e","#7d8590","#4a525d","#1c2026"],"painted steel":["#2f4f7a","#7fa3cf","#3f6696","#26425f"],oak:["#9c6d3d","#e2bb85","#c3925a","#8d602f"],beech:["#b48a5c","#f0d4ab","#d8b384","#a57b4e"],"painted wood":["#5f7f5c","#a9c6a2","#7fa078","#506b4d"],"white laminate":["#d6d9dc","#ffffff","#eef0f2","#cfd3d7"],"black epoxy":["#15181c","#4a5058","#2a2f35","#111417"],"clear glass":["rgba(150,185,210,0.30)","rgba(245,250,255,0.55)","rgba(190,215,232,0.22)","rgba(130,165,190,0.38)"],"frosted glass":["rgba(220,228,236,0.75)","rgba(250,252,255,0.85)","rgba(232,238,244,0.78)","rgba(205,214,224,0.8)"],plastic:["#2b3138","#6b7580","#434b54","#23292f"],rubber:["#1d2024","#4b5056","#2c3035","#17191c"],"white ceramic":["#cfd2d4","#ffffff","#f1f2f3","#c4c8cb"],paper:["#ebe6da","#fffdf6","#f7f2e6","#e3ddcf"],card:["#d9cdb4","#f5ecd8","#e8dcc2","#cdbfa4"],liquid:["rgba(60,120,200,0.55)","rgba(140,190,240,0.55)","rgba(80,140,215,0.55)","rgba(40,90,170,0.65)"],water:["rgba(70,140,210,0.40)","rgba(170,210,245,0.45)","rgba(100,160,225,0.42)","rgba(50,110,185,0.50)"],glow:["#ffd98a","#fffbe8","#ffe7a8","#ffcc66"],"magnet red":["#8e1b1b","#f08a7a","#d23b31","#7a1515"],"magnet blue":["#1f3f7a","#8fb0e8","#3d66b8","#1a3466"],"enamelled copper":["#5e2a10","#e8a070","#b45a28","#562610"]},E={"clear glass":"rgba(90,120,145,0.75)","frosted glass":"rgba(120,135,150,0.8)",water:"rgba(40,100,170,0.7)",liquid:"rgba(30,80,150,0.7)"},I={"polished steel":["steel"],"brushed steel":["steel"],"brushed aluminium":["aluminium"],"black anodised aluminium":["painted",{color:"#2b3036"}],"polished brass":["brass"],copper:["copper"],"cast iron":["iron"],"painted steel":["painted",{color:"#2f5f9a"}],oak:["oak"],beech:["pine"],card:["pine"],"painted wood":["painted",{color:"#5f8a5a"}],"white laminate":["ceramic"],"black epoxy":["plastic",{color:"#2a2f36"}],"clear glass":["glass"],"frosted glass":["glass"],"refractive glass":["refractive-glass"],plastic:["plastic",{color:"#3a4149"}],rubber:["rubber"],"white ceramic":["ceramic"],paper:["ceramic"],"enamelled copper":["enamel-wire"],glow:["glowing-gas",{color:"#ffcf70"}],"magnet red":["painted",{color:"#c8322b"}],"magnet blue":["painted",{color:"#2f5fb0"}],liquid:["liquid"],water:["liquid",{tint:"water"}]},z={y:"h",x:"v",r:"radial"};function P(t,e,a,n="y",o){const r=I[e]||[e];if(c.mat&&c.mat.fill)try{const u=c.mat.fill(t,r[0],a,Object.assign({axis:z[n]||"h"},r[1]||{},o||{}));if(u)return u}catch{}const s=y[e]||y[j[e]]||y.plastic;$.add(e);const{x:i,y:l,w:d,h}=a;let f;if(n==="r"){const u=Math.max(d,h)/2;return f=t.createRadialGradient(i+d*.35,l+h*.32,u*.05,i+d/2,l+h/2,Math.max(.01,u*1.02)),f.addColorStop(0,s[1]),f.addColorStop(.45,s[2]),f.addColorStop(.85,s[0]),f.addColorStop(1,s[3]),f}return f=n==="x"?t.createLinearGradient(i,0,i+d,0):t.createLinearGradient(0,l,0,l+h),f.addColorStop(0,s[0]),f.addColorStop(.3,s[1]),f.addColorStop(.62,s[2]),f.addColorStop(1,s[3]),f}function N(t){const e=I[t]||[t];if(c.mat&&c.mat.stroke)try{const n=c.mat.stroke(e[0],e[1]||{});if(n)return n}catch{}if(E[t])return E[t];const a=y[t]||y[j[t]];return a?G(a[3],-.35):"rgba(0,0,0,0.5)"}const j={brass:"polished brass",steel:"polished steel",wood:"oak",glass:"clear glass",aluminium:"brushed aluminium"},J=Object.keys(I);function G(t,e){const a=/^#([0-9a-f]{6})$/i.exec(t);if(!a)return t;const n=parseInt(a[1],16);return"#"+[n>>16,n>>8&255,n&255].map(r=>Math.round(e<0?r*(1+e):r+(255-r)*e)).map(r=>Math.max(0,Math.min(255,r)).toString(16).padStart(2,"0")).join("")}function F(t,e,a,n,o,r){const s=t.createLinearGradient(e,a,n,o);for(const[i,l]of r)s.addColorStop(i,l);return s}function K(t,e,a,n,o,r){t.beginPath();const s=Math.max(0,Math.min(n/2,o/2));r=Array.isArray(r)?r.map(i=>Math.max(0,Math.min(+i||0,s))):Math.max(0,Math.min(+r||0,s)),t.roundRect?t.roundRect(e,a,n,o,r):t.rect(e,a,n,o)}function X(t,e,a,n,o,r,s=2,i="y",l=1,d){K(t,a,n,o,r,s),t.fillStyle=P(t,e,{x:a,y:n,w:o,h:r},i,d),t.fill(),l&&(t.lineWidth=l,t.strokeStyle=N(e),t.stroke())}function U(t,e,a,n,o,r=.26){if(!(n>0))return;t.save();const s=t.createRadialGradient(e,a,0,e,a,n);s.addColorStop(0,`rgba(40,30,20,${r})`),s.addColorStop(.6,`rgba(40,30,20,${r*.45})`),s.addColorStop(1,"rgba(40,30,20,0)"),t.fillStyle=s,t.translate(e,a),t.scale(1,Math.max(.001,o/n)),t.beginPath(),t.arc(0,0,n,0,Math.PI*2),t.fill(),t.restore()}const w="#1f2933",H="#52606d",O=(t,e=500)=>`${e} ${t}px 'JetBrainsMonoNums','JetBrains Mono',ui-monospace,monospace`,Q=(t,e=600)=>`${e} ${t}px 'DMSansUser','DM Sans',system-ui,sans-serif`;function R(){let t=1/0,e=1/0,a=-1/0,n=-1/0;const o={pt(r,s,i=0){return t=Math.min(t,r-i),e=Math.min(e,s-i),a=Math.max(a,r+i),n=Math.max(n,s+i),o},rect(r,s,i,l,d=0){return o.pt(r,s,d),o.pt(r+i,s+l,d),o},out(){return{x:t,y:e,w:a-t,h:n-e}}};return o}function x(t,e){return Number.isFinite(+t)?+t:e}function _(t,e,a){return Math.max(e,Math.min(a,t))}function q(t,e,a){const n=Array.isArray(t.a)?t.a:e,o=Array.isArray(t.b)?t.b:a,r=o[0]-n[0],s=o[1]-n[1],i=Math.hypot(r,s)||1;return{a:n,b:o,L:i,ux:r/i,uy:s/i,nx:-s/i,ny:r/i,ang:Math.atan2(s,r)}}function V(t){return{p(e,a){return[t.a[0]+t.ux*e+t.nx*a,t.a[1]+t.uy*e+t.ny*a]},enter(e){e.save(),e.translate(t.a[0],t.a[1]),e.rotate(t.ang)}}}function A(t,e=2){t.strokeStyle=w,t.fillStyle=w,t.lineWidth=e,t.lineCap="round",t.lineJoin="round"}function C(t,e,a,n=2){if(e.length<2)return;const o=()=>{t.beginPath(),t.moveTo(e[0][0],e[0][1]);for(let r=1;r<e.length;r++)t.lineTo(e[r][0],e[r][1])};t.save(),t.lineCap="round",t.lineJoin="round",a?(o(),t.strokeStyle="#6e3517",t.lineWidth=n+1,t.stroke(),o(),t.strokeStyle="#d0824e",t.lineWidth=n*.7,t.stroke(),o(),t.strokeStyle="rgba(255,225,190,0.8)",t.lineWidth=Math.max(.6,n*.22),t.stroke()):(A(t,n),o(),t.stroke()),t.restore()}function Y(t,e,a,n,o,r){t.save(),o?(t.beginPath(),t.arc(e,a,n,0,Math.PI*2),t.fillStyle=P(t,"polished brass",{x:e-n,y:a-n,w:2*n,h:2*n},"r"),t.fill(),t.lineWidth=1,t.strokeStyle="#6e4f14",t.stroke(),r&&(t.beginPath(),t.arc(e,a,n*.45,0,Math.PI*2),t.fillStyle=r,t.fill())):(t.beginPath(),t.arc(e,a,n,0,Math.PI*2),t.fillStyle="#ffffff",t.fill(),A(t,1.5),t.stroke()),t.restore()}function Z(t,e,a,n,o,r=w,s="center",i="middle",l=O){t.save(),t.font=l(o),t.fillStyle=r,t.textAlign=s,t.textBaseline=i,t.fillText(String(e),a,n),t.restore()}function tt(t,e){const a=t/Math.max(1,e),n=Math.pow(10,Math.floor(Math.log10(a))),o=a/n;return(o<1.5?1:o<3.5?2:o<7.5?5:10)*n}function et(t,e){const a=Math.max(0,-Math.floor(Math.log10(e)+1e-9));return Math.abs(t)<e*1e-6?"0":(Number.isInteger(Math.round(t*1e9)/1e9)?String(Math.round(t)):t.toFixed(a)).replace("-","\u2212")}function at(t,e,a,n){const o=e.style!=="schematic",r=q(e,[0,0],[a.L,0]),s=[(r.a[0]+r.b[0])/2,(r.a[1]+r.b[1])/2],i=Math.max(4,Math.min(x(e.size,o?a.real:a.sch),r.L*.92)),l=(b,m)=>[s[0]+r.ux*b+r.nx*m,s[1]+r.uy*b+r.ny*m],d=o?Math.max(1.6,x(e.wire,2.2)):x(e.line,2),h=a.leadAt?a.leadAt(i,o):i/2;C(t,[r.a,l(-h,0)],o,d),C(t,[l(h,0),r.b],o,d),t.save(),t.translate(s[0],s[1]),t.rotate(r.ang);const f=n(t,i,o)||{};t.restore();const u=f.v||[-i*.2,i*.2],p=R().pt(r.a[0],r.a[1],d).pt(r.b[0],r.b[1],d);for(const b of[-i/2,i/2,...f.u||[]])for(const m of u){const M=l(b,m);p.pt(M[0],M[1])}const g={a:r.a,b:r.b,centre:s};for(const[b,m]of Object.entries(f.anchors||{}))g[b]=l(m[0],m[1]);return{bbox:p.out(),anchors:g,...f.extra||{}}}function nt(t,e,a,n=6){t.beginPath(),t.moveTo(-e/2,0);for(let o=0;o<n;o++)t.lineTo(-e/2+e*(o+.5)/n,o%2?a:-a);t.lineTo(e/2,0),t.stroke()}function rt(t){const e=_(x(t,532),380,780);let a=0,n=0,o=0;e<440?(a=(440-e)/60,o=1):e<490?(n=(e-440)/50,o=1):e<510?(n=1,o=(510-e)/20):e<580?(a=(e-510)/70,n=1):e<645?(a=1,n=(645-e)/65):a=1;const r=e<420?.3+.7*(e-380)/40:e>700?.3+.7*(780-e)/80:1;return[a,n,o].map(s=>Math.round(255*Math.pow(s*r,.8)))}const D={},B=[];function ot(t){const e=D[t]||(D[t]={state:0});return e.state===0&&typeof Image<"u"&&typeof document<"u"&&document.createElement&&(e.state=1,B.push(new Promise(a=>{const n=new Image;n.onload=()=>{try{const o=document.createElement("canvas");o.width=n.width,o.height=n.height;const r=o.getContext("2d");r.drawImage(n,0,0),e.pix=r.getImageData(0,0,o.width,o.height).data,e.w=o.width,e.h=o.height,e.state=2}catch{e.state=3}try{typeof Kit<"u"&&Kit&&Kit.render&&Kit.render()}catch{}a()},n.onerror=()=>{e.state=3,a()},n.src=t}))),e.state===2?e:null}function it(){return Promise.all(B.slice())}function st(t,e,a,n,o){const r=c.util&&c.util.scale?c.util.scale(t):1,s=Math.round((o%(2*Math.PI)+2*Math.PI)%(2*Math.PI)/(Math.PI/180)),i=Math.max(4,Math.round(2*n*r)),l=s*Math.PI/180,d=h=>{const f=h.createImageData(i,i),u=f.data,p=e.pix;for(let g=0;g<i;g++)for(let b=0;b<i;b++){const m=(b+.5)/i*2-1,M=(g+.5)/i*2-1,L=m*m+M*M;if(L>1)continue;const k=Math.sqrt(1-L),ut=Math.asin(-M),ht=Math.atan2(m,k)+l,bt=Math.floor(((ht/(2*Math.PI)+.5)%1+1)%1*e.w)%e.w,T=(Math.min(e.h-1,Math.max(0,Math.floor((.5-ut/Math.PI)*e.h)))*e.w+bt)*4,S=(g*i+b)*4,v=.86+.34*k,mt=Math.min(1,(1-Math.sqrt(L))*i*.5);u[S]=Math.min(255,p[T]*v),u[S+1]=Math.min(255,p[T+1]*v),u[S+2]=Math.min(255,p[T+2]*v),u[S+3]=255*mt}h.setTransform(1,0,0,1,0,0),h.putImageData(f,0,0)};return c.util&&c.util.cache?c.util.cache("k2p-globe|"+a+"|"+i+"|"+s,i/r,i/r,r,d):null}const W=()=>{},lt=new Proxy({},{get:(t,e)=>e in t?t[e]:e==="createLinearGradient"||e==="createRadialGradient"?()=>({addColorStop:W}):e==="measureText"?()=>({width:0}):W,set:(t,e,a)=>(t[e]=a,!0)});function ft(t,e,a){return{name:t,fn:ct(e),meta:a}}function ct(t){return function(e,a){const n=c.util&&c.util.ctx(e)||lt;n.save();try{return t(n,a||{},e)}finally{n.restore()}}}function dt(t){for(const e of t){const a=e.meta,n=/^(x|y|a|b|pivot|x0|x1)$/,o=Object.entries(a.options).map(([s,i])=>`${s}${n.test(s)?" ("+(i.unit?i.unit+": ":"")+i.what+")":i.unit?" ("+i.unit+")":""}`).join(", "),r=/\breturns (.*)$/.exec(a.for||"");c.register("part",e.name,e.fn,{doc:a.what+"; anchors "+a.anchors.join(", ")+(r?"; also returns "+r[1]:""),args:"g, { "+o+" }",returns:"{ bbox, anchors: { "+a.anchors.join(", ")+" } }",family:a.family,variants:a.options.style?["real","schematic"]:["real"],anchors:a.anchors,options:a.options,for:a.for||"",demo:a.demo})}}c._parts={two:at,zigzag:nt,nmRGB:rt,texture:ot,ready:it,globe:st,FALLBACKS:$,MATERIALS:J,fill:P,edge:N,shade:G,lgrad:F,rr:K,slab:X,contact:U,INK:w,INK_MID:H,MONO:O,SANS:Q,Box:R,num:x,clamp:_,seg:q,frame:V,ink:A,lead:C,post:Y,print:Z,nice:tt,fmtTick:et,part:ft,install:dt}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+
+}catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/_common.js:',e);}
+/* kit2d/parts/alphaSource.js */try{
+(function(h){"use strict";if(!h||!h._parts)return;const{part:u,Box:g,fill:S,edge:w,slab:y,rr:P,contact:_,print:M,num:c,clamp:T,lgrad:I,seg:v,nice:k,fmtTick:z,ink:B,lead:D,post:F,nmRGB:K,INK:L,SANS:N,MONO:R}=h._parts,s=(t,l,a)=>({default:l,unit:t,what:a}),O=246;function m(t,l){const a=c(l.x,120),i=c(l.y,150),e=c(l.size,60),f=l.facing==="left"?-1:1,x=Math.max(2,c(l.slit,e*.06)),n=f>0?a-e:a,r=i-e/2;y(t,"cast iron",n,r,e,e,3,"y"),t.strokeStyle="rgba(255,255,255,0.12)",t.lineWidth=1;for(let o=1;o<3;o++)t.beginPath(),t.moveTo(n,r+e*o/3),t.lineTo(n+e,r+e*o/3),t.stroke();t.fillStyle="#0d1014",t.fillRect(f>0?a-e*.6:a,i-x/2,e*.6,x);const d=[f>0?a-e*.6:a+e*.6,i];if(t.beginPath(),t.arc(d[0],d[1],Math.max(2.5,e*.07),0,Math.PI*2),t.fillStyle="#e0b43a",t.fill(),e>=36){t.fillStyle="#f2c230";const o=n+e/2,b=r+e*.2;t.beginPath(),t.arc(o,b,e*.09,0,Math.PI*2),t.fill(),t.fillStyle="#1b1f24",t.beginPath(),t.arc(o,b,e*.025,0,Math.PI*2),t.fill()}return{bbox:g().rect(n,r,e,e,1).out(),anchors:{exit:[a,i],source:d,centre:[n+e/2,i]}}}const p=u("alphaSource",m,{family:"modern",what:"a radioactive source in a lead block with a slit (a trefoil on it): the collimated beam of alpha particles leaves at (x, y) toward facing",options:{x:s("px",120,"the slit's mouth"),y:s("px",150,"the beam line"),size:s("px",60,"block size"),slit:s("px",4,"slit width"),facing:s("","right","'right' or 'left'")},anchors:["exit","source","centre"],for:"Rutherford scattering, radioactivity, absorption"});p.meta.demo=(t,l)=>{const a=l.part.alphaSource(t,{x:150,y:140,size:80});l.part.goldFoil(t,{x:330,y:140,height:140});const i=t.ctx;i.strokeStyle="rgba(220,120,40,0.7)",i.setLineDash([4,4]),i.beginPath(),i.moveTo(a.anchors.exit[0],140),i.lineTo(330,140),i.stroke(),i.setLineDash([])},h._parts.install([p])})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+
+}catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/alphaSource.js:',e);}
+/* kit2d/parts/geiger.js */try{
+(function(y){"use strict";if(!y||!y._parts)return;const{part:M,Box:_,fill:k,edge:B,slab:g,rr:G,contact:P,print:z,num:d,clamp:I,lgrad:K,seg:N,nice:F,fmtTick:O,ink:W,lead:q,post:A,nmRGB:D,INK:E,SANS:H,MONO:R}=y._parts,h=(t,o,s)=>({default:o,unit:t,what:s}),T=246;function v(t,o){const s=d(o.x,260),p=d(o.y,240),e=d(o.size,150),a=e*.6,i=s-e/2,n=p-a,C=Math.max(0,Math.round(d(o.count,0))),c=I(d(o.flash,0),0,1),l=o.tube||[i-e*.7,n+a*.3],u=e*.55,f=Math.max(8,e*.08);P(t,s,p,e*.56,Math.max(2,e*.04)),t.strokeStyle="#1b1f24",t.lineWidth=Math.max(2,e*.02),t.lineCap="round",t.beginPath(),t.moveTo(l[0]+u,l[1]),t.bezierCurveTo(l[0]+u+e*.25,l[1],i-e*.1,n+a*.6,i,n+a*.6),t.stroke(),g(t,"painted steel",i,n,e,a,e*.05,"y",1,{color:"#e2b02f"}),t.fillStyle="#0c1410",t.fillRect(i+e*.1,n+a*.16,e*.62,a*.34),z(t,String(C).padStart(5,"0"),i+e*.68,n+a*.34,a*.25,"#7dffb4","right","middle",r=>R(r,600));const b=i+e*.84,w=n+a*.33,x=e*.05;if(c>.02){const r=t.createRadialGradient(b,w,0,b,w,x*4);r.addColorStop(0,`rgba(255,80,60,${.8*c})`),r.addColorStop(1,"rgba(255,80,60,0)"),t.fillStyle=r,t.beginPath(),t.arc(b,w,x*4,0,Math.PI*2),t.fill()}t.beginPath(),t.arc(b,w,x,0,Math.PI*2),t.fillStyle=c>.02?"#ff6a50":"#7a2a1a",t.fill(),t.fillStyle="#2b3036";for(let r=0;r<5;r++)t.fillRect(i+e*(.12+r*.07),n+a*.68,e*.04,a*.18);g(t,"brushed steel",l[0],l[1]-f/2,u,f,f/2,"y"),t.fillStyle="rgba(210,200,170,0.9)",t.fillRect(l[0]-1,l[1]-f*.38,2.5,f*.76);const S=_().rect(i,n,e,a).pt(s-e*.56,p+Math.max(2,e*.04)).pt(s+e*.56,p+Math.max(2,e*.04)).rect(l[0]-2,l[1]-f/2,u+2,f).pt(b,w,c>.02?x*4:x);return S.pt(l[0]+u+e*.25,l[1],2).pt(i-e*.1,n+a*.6,2),{bbox:S.out(),anchors:{foot:[s,p],window:[l[0],l[1]],display:[i+e*.41,n+a*.33]}}}const m=M("geiger",v,{family:"modern",what:"a Geiger-M\xFCller counter: a steel tube with a mica window on a lead to a yellow counter box whose display shows count and whose lamp flashes on a click",options:{x:h("px",260,"centre of the box's foot"),y:h("px",240,"the bench line"),size:h("px",150,"box width"),count:h("",0,"counts shown"),flash:h("",0,"the click lamp, 0..1"),tube:h("px",null,"where the tube's window is (default left of the box)")},anchors:["foot","window","display"],for:"radioactivity, half-life, inverse square of radiation, absorption"});m.meta.demo=(t,o)=>{o.part.alphaSource(t,{x:110,y:160,size:50}),o.part.geiger(t,{x:360,y:T,size:160,count:1287,flash:1,tube:[150,160]})},y._parts.install([m])})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+
+}catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/geiger.js:',e);}
+/* kit2d/parts/meter.js */try{
+(function(A){"use strict";if(!A||!A._parts)return;const{part:X,Box:O,fill:Y,edge:fe,slab:R,rr:j,contact:Z,print:P,num:x,clamp:$,nice:ee,fmtTick:V,lgrad:te,post:C,lead:E,ink:ae,seg:ne,INK:ie,MONO:de,SANS:W}=A._parts,p=Math.PI/180;function re(e,i){const D=i.style==="schematic"?"schematic":"real",z=i.unit??"A",h=x(i.min,0),S=x(i.max,1),le=x(i.value,h);if(D==="schematic"){const a=ne(i,[0,0],[120,0]),r=x(i.r,16),n=[(a.a[0]+a.b[0])/2,(a.a[1]+a.b[1])/2];return E(e,[a.a,[n[0]-a.ux*r,n[1]-a.uy*r]],!1),E(e,[[n[0]+a.ux*r,n[1]+a.uy*r],a.b],!1),e.beginPath(),e.arc(n[0],n[1],r,0,Math.PI*2),e.fillStyle="#fff",e.fill(),ae(e,2),e.stroke(),P(e,z,n[0],n[1]+.5,Math.max(9,r*.95),ie,"center","middle",W),{bbox:O().pt(a.a[0],a.a[1],2).pt(a.b[0],a.b[1],2).pt(n[0],n[1],r+2).out(),anchors:{a:a.a,b:a.b,centre:n}}}const d=x(i.x,100),M=x(i.y,200),t=x(i.size,140),T=t*.8,v=d-t/2,k=M-T;Z(e,d,M,t*.56,t*.06),R(e,"rubber",v+t*.08,M-t*.035,t*.16,t*.035,2,"y",0),R(e,"rubber",v+t*.76,M-t*.035,t*.16,t*.035,2,"y",0),R(e,"plastic",v,k,t,T-t*.03,t*.07,"y",1.2),e.fillStyle="rgba(255,255,255,0.12)",j(e,v+3,k+3,t-6,Math.max(1.5,t*.015),2),e.fill();const y=v+t*.07,m=k+t*.07,f=t*.86,g=T*.62;j(e,y,m,f,g,t*.04),e.fillStyle=te(e,0,m,0,m+g,[[0,"#fbf8ef"],[1,"#efe9da"]]),e.fill(),e.lineWidth=1,e.strokeStyle="#151a1f",e.stroke();const l=d,s=m+g*.93,u=f*.42,c=96,w=-90-c/2,b=ee(S-h,5),F=b/5,q=Math.max(7,t*.062),J=Math.round((S-h)/b),se=u*1.07*(c*p)/Math.max(1,J),oe=Math.max(...Array.from({length:J+1},(a,r)=>V(h+r*b,b).length))*q*.62,he=se>oe*1.15?1:2;e.save(),e.beginPath(),j(e,y,m,f,g,t*.04),e.clip(),e.strokeStyle="#2a2f35",e.lineWidth=Math.max(.8,t*.007),e.beginPath(),e.arc(l,s,u*.86,w*p,(w+c)*p),e.stroke();const me=a=>(w+c*(a-h)/(S-h))*p;for(let a=Math.ceil(h/F-1e-9)*F;a<=S+1e-9;a+=F){const r=Math.abs(a/b-Math.round(a/b))<1e-6,n=me(a),G=u*.86,U=u*(r?.97:.92);e.lineWidth=r?Math.max(1,t*.009):Math.max(.6,t*.005),e.beginPath(),e.moveTo(l+G*Math.cos(n),s+G*Math.sin(n)),e.lineTo(l+U*Math.cos(n),s+U*Math.sin(n)),e.stroke(),r&&Math.round((a-h)/b)%he===0&&P(e,V(a,b),l+u*1.1*Math.cos(n),s+u*1.1*Math.sin(n),q,"#2a2f35")}e.strokeStyle="rgba(150,165,180,0.55)",e.lineWidth=Math.max(1.5,t*.018),e.beginPath(),e.arc(l,s,u*.78,(w+4)*p,(w+c-4)*p),e.stroke(),P(e,z,l,s-u*.4,Math.max(9,t*.11),"#2a2f35","center","middle",W);const ue=$((le-h)/(S-h),-.03,1.03),Q=(w+c*ue)*p,_=[l+u*.95*Math.cos(Q),s+u*.95*Math.sin(Q)];e.strokeStyle="rgba(0,0,0,0.18)",e.lineWidth=Math.max(1,t*.01),e.beginPath(),e.moveTo(l+2,s+2),e.lineTo(_[0]+2,_[1]+2),e.stroke(),e.strokeStyle="#c0262d",e.lineWidth=Math.max(1,t*.01),e.lineCap="round",e.beginPath(),e.moveTo(l,s),e.lineTo(_[0],_[1]),e.stroke(),e.restore(),e.fillStyle="rgba(255,255,255,0.18)",e.beginPath(),e.moveTo(y+f*.06,m),e.lineTo(y+f*.26,m),e.lineTo(y+f*.1,m+g),e.lineTo(y-f*.1+f*.06,m+g),e.closePath(),e.fill(),e.beginPath(),e.arc(l,s,Math.max(2.5,t*.03),0,Math.PI*2),e.fillStyle=Y(e,"black anodised aluminium",{x:l-5,y:s-5,w:10,h:10},"r"),e.fill();const I=k+T*.84,B=Math.max(3,t*.045),K=[d+t*.28,I],N=[d-t*.28,I];return C(e,K[0],K[1],B,!0,"#c0262d"),C(e,N[0],N[1],B,!0,"#1b1f24"),P(e,"+",K[0]+B*1.9,I,Math.max(8,t*.07),"#e8e8e8","center","middle",W),P(e,"\u2212",N[0]-B*1.9,I,Math.max(8,t*.07),"#e8e8e8","center","middle",W),{bbox:O().rect(v,k,t,T).pt(d-t*.56,M+t*.06).pt(d+t*.56,M+t*.06).out(),anchors:{foot:[d,M],pivot:[l,s],tip:_,plus:K,minus:N,face:[y+f/2,m+g/2]}}}const o=(e,i,D,z)=>({default:D,unit:i,what:z}),H=X("meter",re,{family:"instruments",what:"an analogue moving-coil meter: ammeter, voltmeter or galvanometer by its unit and range (a range from negative to positive is a centre-zero galvanometer). Real: a desk meter whose red needle follows value; schematic: a circle with its letter between two leads",options:{style:o("style","","real","'real' or 'schematic'"),x:o("x","px",100,"real: centre of the foot on the bench"),y:o("y","px",200,"real: the bench line under it"),size:o("size","px",140,"real: width of the case"),value:o("value","unit",0,"the reading: the needle follows it (pegs 3% past either end)"),min:o("min","unit",0,"scale start"),max:o("max","unit",1,"scale end"),unit:o("unit","","A","the face letter: A, mA, V, G\u2026"),a:o("a","px",[0,0],"schematic: one terminal"),b:o("b","px",[120,0],"schematic: the other terminal"),r:o("r","px",16,"schematic: circle radius")},anchors:["foot","pivot","tip","plus","minus","face","a","b","centre"],for:"circuits, induction, any current or voltage read live"}),L=246;H.meta.demo=(e,i)=>{i.part.meter(e,{x:120,y:L,size:150,value:.62,unit:"A"}),i.part.meter(e,{x:290,y:L,size:130,value:.3,min:-1,max:1,unit:"G"}),i.part.meter(e,{style:"schematic",a:[370,120],b:[470,120],unit:"V"})},A._parts.install([H])})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+
+}catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/meter.js:',e);}
+/* kit2d/parts/wire.js */try{
+(function(i){"use strict";if(!i||!i._parts)return;const{part:_,Box:M,fill:v,edge:W,slab:z,rr:I,contact:P,print:j,num:b,clamp:F,lgrad:K,lead:N,post:B,ink:S,seg:D,INK:E,SANS:C}=i._parts,{two:J,zigzag:L}=i._parts,y={red:["#7a1414","#e0453d","#ff9a90"],black:["#0d0f12","#2f343a","#7b838c"],blue:["#123a7a","#2f6fd0","#9cc0f5"],green:["#145a2c","#2f9e55","#9be0b4"],yellow:["#7a5a08","#e5b316","#ffe58a"]};function k(a,n){let t=Array.isArray(n.points)&&n.points.length>=2?n.points.map(e=>[+e[0],+e[1]]):null;if(!t){const e=n.a||[0,0],o=n.b||[100,0];t=Number.isFinite(+n.along)&&n.along!==null?[e,[e[0],+n.along],[o[0],+n.along],o]:[e,o]}t=t.filter((e,o)=>o===0||Math.hypot(e[0]-t[o-1][0],e[1]-t[o-1][1])>.01),t.length<2&&t.push([t[0][0]+.01,t[0][1]]);const h=n.style!=="schematic",r=h?b(n.width,3.2):b(n.line,2),T=b(n.radius,h?10:0),d=()=>{a.beginPath(),a.moveTo(t[0][0],t[0][1]);for(let e=1;e<t.length-1;e++){const o=t[e-1],s=t[e],f=t[e+1],x=Math.min(T,Math.hypot(s[0]-o[0],s[1]-o[1])/2,Math.hypot(f[0]-s[0],f[1]-s[1])/2);x>.5?a.arcTo(s[0],s[1],f[0],f[1],x):a.lineTo(s[0],s[1])}a.lineTo(t[t.length-1][0],t[t.length-1][1])};if(a.lineCap="round",a.lineJoin="round",h){const e=y[n.color]||y.red;a.save(),a.globalAlpha=.18,a.translate(0,r*.7),d(),a.strokeStyle="#000",a.lineWidth=r,a.stroke(),a.restore(),d(),a.strokeStyle=e[0],a.lineWidth=r+1,a.stroke(),d(),a.strokeStyle=e[1],a.lineWidth=r*.72,a.stroke(),a.save(),a.translate(-r*.12,-r*.15),d(),a.strokeStyle=e[2],a.globalAlpha=.7,a.lineWidth=Math.max(.6,r*.2),a.stroke(),a.restore()}else{S(a,r),d(),a.stroke();for(const e of n.dots||[])a.beginPath(),a.arc(e[0],e[1],r*1.8,0,Math.PI*2),a.fill()}let u=0;const p=[];for(let e=1;e<t.length;e++){const o=Math.hypot(t[e][0]-t[e-1][0],t[e][1]-t[e-1][1]);p.push(o),u+=o}let g=u/2,m=t[0];for(let e=0;e<p.length;e++){if(g<=p[e]){const o=g/p[e];m=[t[e][0]+(t[e+1][0]-t[e][0])*o,t[e][1]+(t[e+1][1]-t[e][1])*o];break}g-=p[e]}const c=M();for(const e of t)c.pt(e[0],e[1],r+1);if(h)for(const e of t)c.pt(e[0],e[1]+r*.7,r+1);for(const e of h?[]:n.dots||[])c.pt(e[0],e[1],r*1.8+1);return{bbox:c.out(),anchors:{a:t[0],b:t[t.length-1],mid:m},length:u,points:t}}const l=(a,n,t)=>({default:n,unit:a,what:t}),O={style:l("","real","'real' (the component, copper leads) or 'schematic' (the symbol in ink)"),a:l("px",[0,0],"one terminal"),b:l("px",[160,0],"the other terminal; the body is centred between them"),size:l("px",null,"body length along a -> b (default: the style's own)")},w=_("wire",k,{family:"electrical",what:"a connecting wire: an insulated lead with a highlight and a soft shadow, corners rounded (real), or an ink line with junction dots (schematic). Route it along a surface with along",options:{style:l("","real","'real' or 'schematic'"),points:l("px",null,"the path [[x, y], ...]"),a:l("px",[0,0],"start, with b and along"),b:l("px",[100,0],"end"),along:l("px",null,"a y to run along (a -> to it -> across -> b)"),color:l("","red","red, black, blue, green, yellow"),width:l("px",3.2,"real thickness"),radius:l("px",10,"corner radius"),dots:l("px",[],"schematic junction dots")},anchors:["a","b","mid"],for:"joining every electrical part; returns .length and .points (for current dots)"}),A=246;w.meta.demo=(a,n)=>{const t=A-6;n.part.wire(a,{a:[190,t],b:[220,t],color:"red"}),n.part.wire(a,{a:[300,t],b:[330,t],color:"red"}),n.part.wire(a,{points:[[440,t],[460,t],[460,70],[20,70],[20,t],[50,t]],color:"black"}),n.part.battery(a,{a:[50,t],b:[190,t],cells:2,emf:3}),n.part.switch(a,{a:[220,t],b:[300,t],closed:!0}),n.part.bulb(a,{a:[330,t],b:[440,t],brightness:.8}),n.part.meter(a,{x:260,y:170,size:90,value:.42,unit:"A"})},i._parts.install([w])})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+
+}catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/wire.js:',e);}
 
 ;(function(){var k=(typeof window!=='undefined'?window:globalThis).__SIM_K2;if(k&&typeof Kit!=='undefined'&&Kit&&!Kit.k2)Kit.k2=k;})();
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Radioactive Decay Sample","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"n0","type":"slider","label":"Number of nuclei N0","quantity":"number of nuclei","min":16,"max":1000,"step":1,"default":400,"decimals":0,"unit":"","help":"Sets how many undecayed nuclei the sample starts with, 16 to 1000.","group":"The sample","info":"Sets how many nuclei fill the grid","domId":"p-n0"},{"id":"halfLife","type":"slider","label":"Half-life T½","quantity":"half-life","min":2,"max":20,"step":0.5,"default":5,"decimals":1,"unit":"s","help":"Sets the half-life of every nucleus, 2 to 20 s.","group":"The nuclei","info":"Sets each nucleus's chance of decaying per second","domId":"p-halfLife"}],"readouts":[{"id":"left","label":"Nuclei left","key":"N","decimals":0,"unit":"","highlight":true,"domId":"ro-left","rowId":"row-left"},{"id":"elapsed","label":"Half-lives passed","key":"halfLives","decimals":2,"unit":"","domId":"ro-elapsed","rowId":"row-elapsed"},{"id":"fraction","label":"Fraction left","key":"fraction","decimals":2,"unit":"","from":3,"domId":"ro-fraction","rowId":"row-fraction"},{"id":"activity","label":"Activity","key":"activity","decimals":1,"unit":"Bq","from":6,"domId":"ro-activity","rowId":"row-activity"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"n0":400,"halfLife":5},"restart":true,"pause":true},{"set":{"n0":400,"halfLife":5},"restart":true,"pause":true},{"set":{"n0":400,"halfLife":5},"restart":true,"pause":true,"try":["play"]},{"set":{"halfLife":5}},{"set":{"n0":400,"halfLife":5},"restart":true,"pause":true},{"set":{"halfLife":5},"restart":true,"pause":true,"try":["n0","play"]},{"set":{"halfLife":5}},{"set":{"halfLife":5}}],"audit":null,"tutor":[{"id":"law","type":"toggle","default":true,"what":"the smooth law curve and the half, quarter and eighth guides on the graph, drawn as the run goes"},{"id":"forecast","type":"toggle","default":false,"what":"draws the whole smooth law curve on the graph before the run"}],"keep":{"canvas":"graph","readouts":["left"]},"parts":[{"name":"sample","label":"sample","what":"The square grid of nuclei standing for a radioactive sample; blue nuclei are undecayed, grey ones have decayed."},{"name":"one nucleus","label":"one nucleus","what":"A single nucleus in the grid; it stays blue until its random moment of decay, then flashes and turns grey."},{"name":"clock","label":"clock","what":"The timer above the sample showing elapsed time in seconds and in half-lives."},{"name":"nucleus count","label":"nucleus count","what":"The label giving how many nuclei are still undecayed, out of the starting number, and the fraction left."},{"name":"activity","label":"activity","what":"The label under the count giving the activity A = λN, the decays per second, which falls as the nuclei run out."},{"name":"halving record","label":"halving record","what":"The record of the measured undecayed count at one, two and three half-lives beside the predicted count."},{"name":"nuclei left graph","label":"nuclei left graph","what":"Graph of undecayed nuclei against time: the jagged simulated count over the smooth halving law, with half, quarter, eighth guides."}],"state":[{"key":"t","meaning":"time elapsed since Play","unit":"s"},{"key":"N","meaning":"number of undecayed nuclei left","unit":""},{"key":"n0","meaning":"starting number of nuclei","unit":""},{"key":"fraction","meaning":"fraction of nuclei still undecayed","unit":""},{"key":"halfLives","meaning":"elapsed time measured in half-lives","unit":""},{"key":"activity","meaning":"activity, decays per second","unit":"Bq"},{"key":"decayConstant","meaning":"decay constant, chance of decay per second","unit":"1/s"},{"key":"halfLife","meaning":"half-life of the nuclei","unit":"s"},{"key":"decays","meaning":"number of nuclei decayed so far","unit":""},{"key":"predicted","meaning":"count predicted by the halving law now","unit":""},{"key":"reached1","meaning":"whether one half-life has passed","unit":""},{"key":"reached2","meaning":"whether two half-lives have passed","unit":""},{"key":"reached3","meaning":"whether three half-lives have passed","unit":""},{"key":"at1","meaning":"measured count left at one half-life (−1 before)","unit":""},{"key":"at2","meaning":"measured count left at two half-lives (−1 before)","unit":""},{"key":"at3","meaning":"measured count left at three half-lives (−1 before)","unit":""},{"key":"predicted1","meaning":"predicted count at one half-life","unit":""},{"key":"predicted2","meaning":"predicted count at two half-lives","unit":""},{"key":"predicted3","meaning":"predicted count at three half-lives","unit":""},{"key":"scatter1","meaning":"typical random scatter of the count at one half-life","unit":""},{"key":"halvingTime","meaning":"measured time for the count to fall to half (−1 before)","unit":"s"},{"key":"halvingTimeInHalfLives","meaning":"measured halving time in half-lives (−1 before)","unit":""},{"key":"allGone","meaning":"whether every nucleus has decayed","unit":""},{"key":"lastDecayTime","meaning":"time the last nucleus decayed (−1 before)","unit":"s"},{"key":"ended","meaning":"whether the run has finished","unit":""}]};
-// Radioactive decay of N0 independent nuclei, each with decay constant λ = ln2 / T½.
-// At the start of a run each nucleus gets its own exponential decay time t_i = −ln(u_i)/λ (seeded generator);
-// a nucleus is decayed once the clock passes t_i. N(t) is the count not yet decayed; A = λN.
-const PAL = { card: { dark: '#f7f8fb', light: '#f7f8fb' } };   // the graph card is a light card in every setting
-const LN2 = Math.LN2, T_MAX = 60, FLASH = 0.4;   // graph time axis (s); flash lasts 0.4 s of sample time
-let RUN = 0;                                       // sim-level run counter: each new run draws fresh decay times
+window.__SIM_MANIFEST = {"title":"Half-Life of a Sample","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"n0","type":"slider","label":"Starting number of nuclei","quantity":"number of nuclei","min":16,"max":1000,"step":1,"default":400,"decimals":0,"unit":"","help":"Sets how many undecayed nuclei the sample starts with, 16 to 1000.","group":"The sample","info":"Sets how many nuclei start undecayed","domId":"p-n0"},{"id":"tHalf","type":"slider","label":"Half-life","quantity":"half-life","min":2,"max":20,"step":0.5,"default":5,"decimals":1,"unit":"s","help":"Sets the half-life, T½, from 2 to 20 s: the pace of decay.","group":"The sample","info":"Sets each nucleus's chance of decaying per second","domId":"p-tHalf"}],"readouts":[{"id":"left","label":"Nuclei left","key":"nLeft","decimals":0,"unit":"","highlight":true,"domId":"ro-left","rowId":"row-left"},{"id":"activity","label":"Activity","key":"activity","decimals":0,"unit":"Bq","domId":"ro-activity","rowId":"row-activity"},{"id":"halves","label":"Half-lives passed","key":"halfLives","decimals":2,"unit":"","from":2,"domId":"ro-halves","rowId":"row-halves"},{"id":"expected","label":"Expected left","key":"nExpected","decimals":0,"unit":"","from":3,"domId":"ro-expected","rowId":"row-expected"}],"buttons":[{"id":"newRun","label":"New run","action":"newRun","when":"always","help":"Starts a fresh random run with the same settings.","where":"sidebar","domId":"btn-newRun"}],"keys":{"n":"newRun"},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"n0":400,"tHalf":5},"restart":true,"pause":true},{"set":{"n0":400,"tHalf":5},"restart":true,"pause":true},{"set":{"n0":400,"tHalf":5},"try":["play"]},{"set":{"n0":400,"tHalf":5}},{"set":{"n0":1000,"tHalf":5},"restart":true,"pause":true},{"set":{"n0":1000,"tHalf":5},"try":["play","n0"]},{"set":{}},{"set":{"n0":400,"tHalf":5},"restart":true,"pause":true,"try":["tHalf"]}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":false,"what":"draws the whole expected curve and its halving levels on the graph before the run"},{"id":"tags","type":"toggle","default":true,"what":"shows the tags pinned beside the sample at 1, 2 and 3 half-lives"}],"keep":{"canvas":"graph","readouts":["left"]},"parts":[{"name":"timer","label":"clock","what":"The clock above the window, showing elapsed time in seconds and in half-lives; it ticks at each whole half-life."},{"name":"source","label":"radioactive source","what":"The small radioactive sample on the bench, whose nuclei decay at random and are shown magnified in the window."},{"name":"GM tube","label":"Geiger–Müller tube","what":"The detector facing the source; it picks up each decay and passes it to the counter."},{"name":"ratemeter","label":"counter","what":"The counter that clicks and flashes on each decay and shows the activity: decays counted in the last second."},{"name":"magnified sample","label":"magnified window","what":"A magnified view of the nuclei as dots: blue for undecayed, grey for decayed, each flashing as it decays."},{"name":"undecayed count","label":"undecayed count","what":"The label beside the window giving how many nuclei are still undecayed out of the starting number."},{"name":"half-life tags","label":"half-life tags","what":"Tags pinned at one, two and three half-lives, each giving the actual count left and the expected count."},{"name":"half-life lines","label":"half-life lines","what":"Vertical lines at one, two and three half-lives meeting dashed lines at a half, quarter and eighth of N0."},{"name":"decay graph","label":"decay graph","what":"Graph of undecayed nuclei against time: the jagged live count drawn over the smooth expected halving curve."}],"state":[{"key":"t","meaning":"elapsed time","unit":"s"},{"key":"nLeft","meaning":"number of undecayed nuclei left","unit":""},{"key":"n0","meaning":"starting number of nuclei","unit":""},{"key":"tHalf","meaning":"half-life","unit":"s"},{"key":"halfLives","meaning":"elapsed time measured in half-lives","unit":""},{"key":"nExpected","meaning":"expected number left, N0 (1/2)^(t/T½)","unit":""},{"key":"activity","meaning":"activity: decays counted in the last second","unit":"Bq"},{"key":"activityExpected","meaning":"expected activity, λN","unit":"Bq"},{"key":"decayConstant","meaning":"decay constant λ = ln2 / T½","unit":"1/s"},{"key":"fracLeft","meaning":"fraction of starting nuclei still undecayed","unit":""},{"key":"decays","meaning":"total number of decays so far","unit":""},{"key":"halvingsPassed","meaning":"number of whole half-lives completed","unit":""},{"key":"left1","meaning":"nuclei left at one half-life (−1 until reached)","unit":""},{"key":"left2","meaning":"nuclei left at two half-lives (−1 until reached)","unit":""},{"key":"left3","meaning":"nuclei left at three half-lives (−1 until reached)","unit":""},{"key":"expected1","meaning":"expected nuclei left at one half-life, N0/2","unit":""},{"key":"expected2","meaning":"expected nuclei left at two half-lives, N0/4","unit":""},{"key":"expected3","meaning":"expected nuclei left at three half-lives, N0/8","unit":""},{"key":"missPct1","meaning":"percent miss from expected at one half-life (−1 until reached)","unit":"%"},{"key":"missPct2","meaning":"percent miss from expected at two half-lives (−1 until reached)","unit":"%"},{"key":"missPct3","meaning":"percent miss from expected at three half-lives (−1 until reached)","unit":"%"},{"key":"typicalMiss1","meaning":"typical scatter of the count at one half-life, √N0 / 2","unit":""},{"key":"spreadNow","meaning":"standard deviation of the count at the current time","unit":""},{"key":"holding","meaning":"scene briefly frozen at a whole half-life","unit":""},{"key":"allGone","meaning":"every nucleus has decayed","unit":""},{"key":"allGoneTime","meaning":"time the last nucleus decayed (−1 if not yet)","unit":"s"},{"key":"ended","meaning":"the run has finished","unit":""}]};
+// Random radioactive decay, nucleus by nucleus.
+// Each undecayed nucleus decays in a step h with probability p = 1 - (1/2)^(h/T½) = 1 - e^(-λh),
+// decided by its own random number (a seeded generator kept in the run state).
+const LN2 = Math.LN2;
+const TIME_SCALE = 2;      // seconds of the sample's time per screen second (dt already carries the Speed select)
+const SUB = 1 / 60;        // the decay step Δt (s), small next to T½
+const HOLD = 0.7;          // screen time the scene holds at each whole half-life
+const TAGS = 3, SPAN = 5;  // tags at 1, 2, 3 half-lives; the run (and graph) spans 5 half-lives
+const FLASH = 0.35;        // s of sample time a decay ring lasts
+const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' }, lens: { dark: '#eef3f6', light: '#eef3f6' } };   // the graph card is light in every setting
 
-function rng(seed) {
-  let a = seed >>> 0;
-  return function () {
-    a = (a + 0x6D2B79F5) >>> 0; let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const law = (n0, T, t) => n0 * Math.pow(0.5, t / T);
-function countUpTo(times, t) { let lo = 0, hi = times.length; while (lo < hi) { const m = (lo + hi) >> 1; if (times[m] <= t) lo = m + 1; else hi = m; } return lo; }
+let seedCounter = 0, lastSeed = 1;
 
-// THE physics, used by derive and the painters
-function phys(s, p) {
-  const T = p.halfLife, lam = LN2 / T, N = s.n0 - s.k;
-  return { T, lam, N, fraction: N / s.n0, halfLives: s.t / T, activity: lam * N, predicted: law(s.n0, T, s.t) };
-}
-
-// The square grid: n columns, rows centred in an L×L square at (x0, y0)
-function grid(n0, x0, y0, L) {
-  const n = Math.ceil(Math.sqrt(n0)), rows = Math.ceil(n0 / n), cell = L / n;
-  const top = y0 + (n - rows) * cell / 2, lastCount = n0 - (rows - 1) * n;
+// ONE physics site: expected count, activity, decay constant, step probability, spread
+function phys(n0, tHalf, t, h) {
+  const lambda = LN2 / tHalf;
+  const q = Math.pow(0.5, t / tHalf);
+  const expected = n0 * q;
   return {
-    n, rows, cell, R: cell * 0.4, top, bottom: top + rows * cell,
-    at(i) {
-      const row = Math.floor(i / n), col = i % n;
-      const off = row === rows - 1 ? (n - lastCount) * cell / 2 : 0;
-      return [x0 + off + (col + 0.5) * cell, top + (row + 0.5) * cell];
-    },
+    lambda,
+    expected,
+    activity: lambda * expected,
+    pStep: 1 - Math.pow(0.5, (h || 0) / tHalf),
+    sigma: Math.sqrt(n0 * q * (1 - q)),
   };
 }
 
-function niceStep(raw) {
-  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
-  for (const m of [1, 2, 2.5, 5, 10]) if (m * mag >= raw) return m * mag;
-  return 10 * mag;
+function rand(s) {                        // mulberry32, state in s.rs
+  s.rs = (s.rs + 0x6D2B79F5) | 0;
+  let t = s.rs;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
-function stepPts(v, times, k, n0, t, yTop, dx, dy) {
-  const Y = (N) => v.y(Math.min(N, yTop)) + (dy || 0), X = (x) => v.x(x) + (dx || 0);
-  const pts = [[X(0), Y(n0)]];
-  let N = n0;
-  for (let j = 0; j < k; j++) { const x = X(times[j]); pts.push([x, Y(N)]); N -= 1; pts.push([x, Y(N)]); }
-  pts.push([X(t), Y(N)]);
-  return pts;
+function fresh(p, seed) {
+  const n0 = Math.max(1, Math.round(p.n0));
+  const decT = new Array(n0);
+  for (let i = 0; i < n0; i++) decT[i] = -1;
+  return {
+    t: 0, n0, tHalf: p.tHalf, alive: n0, decT,
+    hT: [0], hN: [n0], recent: [], tags: [null, null, null],
+    marks: 0, hold: 0, ended: false, decays: 0, lastDecay: -10, allGoneT: -1, rs: seed | 0,
+  };
 }
 
-function fmtCount(x) { return Number.isInteger(x) ? String(x) : x.toFixed(1); }
+// hex-packed dot positions in a unit disc, nearest the centre first (cached per count)
+const LAYOUTS = {};
+function layoutFor(n) {
+  if (LAYOUTS[n]) return LAYOUTS[n];
+  const u = Math.sqrt(2 * Math.PI / (Math.sqrt(3) * n));
+  const pts = [], m = Math.ceil(1.4 / u) + 2;
+  for (let j = -m; j <= m; j++) for (let i = -m; i <= m; i++) {
+    const x = (i + ((j & 1) ? 0.5 : 0)) * u, y = j * u * Math.sqrt(3) / 2;
+    pts.push([x, y, Math.hypot(x, y) + 1e-9 * (i + 3 * j)]);
+  }
+  pts.sort((a, b) => a[2] - b[2]);
+  const take = pts.slice(0, n);
+  const rmax = take[n - 1][2] + u * 0.55;
+  const L = { xs: take.map((q) => q[0] / rmax), ys: take.map((q) => q[1] / rmax), u: u / rmax };
+  LAYOUTS[n] = L;
+  return L;
+}
+
+function niceCeil(x) {
+  const e = Math.pow(10, Math.floor(Math.log10(Math.max(x, 1e-9))));
+  for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * e >= x) return m * e;
+  return 10 * e;
+}
+function niceStep(x) {
+  const e = Math.pow(10, Math.floor(Math.log10(Math.max(x, 1e-9))));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * e >= x) return m * e;
+  return 10 * e;
+}
+const trim = (x) => String(Math.round(x * 10) / 10);
+const expText = (e) => (Math.abs(e - Math.round(e)) < 1e-9 ? String(Math.round(e)) : e.toFixed(1));
 
 Kit.sim({
   state(p, kit, reason) {
-    RUN += 1;
-    const n0 = Math.max(1, Math.round(p.n0)), lam = LN2 / p.halfLife;
-    const r = rng(0x2545F491 ^ Math.imul(RUN, 0x9E3779B1));
-    const tn = new Array(n0);
-    for (let i = 0; i < n0; i++) tn[i] = -Math.log(1 - r()) / lam;
-    const order = tn.map((_, i) => i).sort((a, b) => tn[a] - tn[b]);
-    const times = order.map((i) => tn[i]);
-    return { t: 0, n0, tn, order, times, k: 0, rec: [-1, -1, -1, -1], halfT: -1, lastT: -1, ended: false };
+    if (reason !== 'reset') { seedCounter++; lastSeed = 1009 + seedCounter * 7919; }
+    return fresh(p, lastSeed);
   },
 
   advance(s, p, dt, kit) {
     if (s.ended) return;
-    const T = p.halfLife, nt = Math.min(T_MAX, s.t + dt);
-    for (let k = 1; k <= 3; k++) if (s.rec[k] < 0 && k * T <= nt + 1e-9) s.rec[k] = s.n0 - countUpTo(s.times, k * T);
-    while (s.k < s.n0 && s.times[s.k] <= nt) s.k++;
-    const need = Math.ceil(s.n0 / 2);
-    if (s.halfT < 0 && s.k >= need) s.halfT = s.times[need - 1];
-    if (s.k >= s.n0 && s.lastT < 0) s.lastT = s.times[s.n0 - 1];
-    s.t = nt;
-    if (nt >= T_MAX || (s.k >= s.n0 && nt >= 3 * T)) { s.ended = true; kit.pause(); }
+    if (s.hold > 0) {
+      s.hold -= dt;
+      if (s.hold > 0) return;
+      dt = -s.hold; s.hold = 0;
+    }
+    const T = s.tHalf;
+    let rem = dt * TIME_SCALE;
+    while (rem > 1e-9) {
+      const next = (s.marks + 1) * T;
+      const h = Math.max(0, Math.min(SUB, rem, next - s.t));
+      const tn = s.t + h;
+      if (h > 0 && s.alive > 0) {
+        const pd = phys(s.n0, T, s.t, h).pStep;
+        for (let i = 0; i < s.n0; i++) {
+          if (s.decT[i] < 0 && rand(s) < pd) {
+            s.decT[i] = tn; s.alive--; s.decays++; s.lastDecay = tn;
+            s.recent.push(tn); s.hT.push(tn); s.hN.push(s.alive);
+          }
+        }
+        if (s.alive === 0 && s.allGoneT < 0) s.allGoneT = tn;
+      }
+      s.t = tn; rem -= h;
+      if (s.t >= next - 1e-9) {
+        s.t = next; s.marks++;
+        if (s.marks <= TAGS) s.tags[s.marks - 1] = s.alive;
+        if (s.marks >= SPAN || (s.alive === 0 && s.marks >= TAGS)) { s.ended = true; kit.pause(); break; }
+        if (s.marks <= TAGS) { s.hold = HOLD; break; }   // the scene holds at the whole half-life
+      }
+    }
+    while (s.recent.length && s.recent[0] <= s.t - 1) s.recent.shift();
   },
 
   onParam(id, v, s, p, kit) { return 'restart'; },
 
   formatParam(id, v) {
     if (id === 'n0') return Math.round(v) + ' nuclei';
-    if (id === 'halfLife') return (+v).toFixed(1) + ' s';
+    if (id === 'tHalf') return v.toFixed(1) + ' s';
     return undefined;
   },
 
+  actions: {
+    newRun(s, p, kit) {
+      seedCounter++; lastSeed = 1009 + seedCounter * 7919;
+      Object.assign(s, fresh(p, lastSeed));
+      kit.pause();
+    },
+  },
+
   derive(s, p) {
-    const r = phys(s, p);
+    const ph = phys(s.n0, s.tHalf, s.t, SUB);
+    let activity = 0;
+    for (const td of s.recent) if (td > s.t - 1) activity++;
+    const tag = (k) => (s.tags[k] == null ? -1 : s.tags[k]);
+    const missPct = (k) => (s.tags[k] == null ? -1 : 100 * Math.abs(s.tags[k] - s.n0 / Math.pow(2, k + 1)) / (s.n0 / Math.pow(2, k + 1)));
     return {
-      t: s.t, N: r.N, n0: s.n0, fraction: r.fraction, halfLives: r.halfLives, activity: r.activity,
-      decayConstant: r.lam, halfLife: r.T, decays: s.k, predicted: r.predicted,
-      reached1: s.rec[1] >= 0, reached2: s.rec[2] >= 0, reached3: s.rec[3] >= 0,
-      at1: s.rec[1], at2: s.rec[2], at3: s.rec[3],
-      predicted1: s.n0 / 2, predicted2: s.n0 / 4, predicted3: s.n0 / 8,
-      scatter1: Math.sqrt(s.n0 * 0.25),
-      halvingTime: s.halfT, halvingTimeInHalfLives: s.halfT >= 0 ? s.halfT / r.T : -1,
-      allGone: s.k >= s.n0, lastDecayTime: s.lastT, ended: s.ended,
+      t: s.t,
+      nLeft: s.alive,
+      n0: s.n0,
+      tHalf: s.tHalf,
+      halfLives: s.t / s.tHalf,
+      nExpected: ph.expected,
+      activity,
+      activityExpected: ph.activity,
+      decayConstant: ph.lambda,
+      fracLeft: s.alive / s.n0,
+      decays: s.decays,
+      halvingsPassed: s.marks,
+      left1: tag(0), left2: tag(1), left3: tag(2),
+      expected1: s.n0 / 2, expected2: s.n0 / 4, expected3: s.n0 / 8,
+      missPct1: missPct(0), missPct2: missPct(1), missPct3: missPct(2),
+      typicalMiss1: Math.sqrt(s.n0) / 2,
+      spreadNow: ph.sigma,
+      holding: s.hold > 0,
+      allGone: s.alive === 0,
+      allGoneTime: s.allGoneT,
+      ended: s.ended,
     };
   },
 
   paint: {
     scene(g, s, p, q, kit) {
-      const k2 = kit.k2, ctx = g.ctx, T = p.halfLife;
-      // the view: the grid is the unit square; the clock above it, the count label below
-      // on a wide stage the records column sits beside the grid and is part of the fitted box; on a narrow one it goes below
-      const wide = g.w > g.h * 1.05;
-      const box = wide ? { x0: -0.5, x1: 1.5, y0: -0.22, y1: 1.16 } : { x0: -0.05, x1: 1.05, y0: -0.48, y1: 1.16 };
-      const v = k2.fit(g, [box], { fill: 0.97 });
-      k2.setting(g, 'micro', { variant: 'medium', focus: { x: v.x(0.5), y: v.y(0.5) } });
-      const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
-      const L = v.len(1), gx = v.x(0), gy = v.y(1);
-      const G = grid(s.n0, gx, gy, L), R = G.R;
-      g.reserve(gx, gy, L, L);
+      const k2 = kit.k2, ctx = g.ctx, tut = kit.tutor || {};
+      const fv = k2.fit(g, [{ x0: 0, x1: 1.6, y0: 0, y1: 1 }], { fill: 0.94 });
+      const st = (fv && fv.stage) || { x: 0, y: 0, w: g.w, h: g.h };
+      const floorWant = st.y + st.h * 0.86;
+      const geo = k2.setting(g, 'lab', { floorY: floorWant });
+      const floorY = (geo && geo.floorY) || floorWant;
 
-      // shaded spheres: one gradient per kind, moved to each nucleus
-      const mk = (a, b, c) => { const gr = ctx.createRadialGradient(-R * 0.35, -R * 0.4, R * 0.08, 0, 0, R); gr.addColorStop(0, a); gr.addColorStop(0.55, b); gr.addColorStop(1, c); return gr; };
-      const gBlue = mk(g.mix('blue', 'grid', 0.5), g.rgba('blue', 1), g.mix('blue', 'ink', 0.35));
-      const gGrey = mk(g.mix('neutral', 'grid', 0.8), g.mix('neutral', 'grid', 0.5), g.mix('neutral', 'grid', 0.15));
-      const shade = g.rgba('ink', 0.12);
+      // composition: the magnifier large in the centre-left, the bench apparatus under it, tags at its right
+      const top = st.y + Math.max(78, st.h * 0.11);
+      const R = Math.max(60, Math.min(st.w * 0.25, (floorY - top - Math.max(90, st.h * 0.17)) / 2));
+      const cx = st.x + st.w * 0.40, cy = top + R;
+
+      // the timer above the magnifier
+      const cw = 250, ch = 46, cxL = cx - cw / 2, cyT = top - ch - 18;
+      k2.mat.paint(ctx, 'painted', { x: cxL, y: cyT, w: cw, h: ch }, { shape: 'round', color: 'neutral' });
+      g.rect(cxL + 8, cyT + 7, cw - 16, ch - 14, { fill: 'grid', color: s.hold > 0 ? 'reference' : 'inkMid', radius: 4 });
+      if (s.hold > 0) g.rect(cxL + 6, cyT + 5, cw - 12, ch - 10, { color: 'reference', radius: 5 });
+      g.label(kit.fmt(s.t, 1, 's') + '   ' + (s.t / s.tHalf).toFixed(2) + ' T½', cx, cyT + ch / 2, { size: 15, font: 'mono', color: 'ink', anchor: 'c' });
+      g.region('timer', { x: cxL, y: cyT, w: cw, h: ch });
+
+      // bench apparatus: the source under the magnifier, the GM tube facing it, the ratemeter at the right
+      const srcSize = Math.max(48, st.h * 0.095);
+      const sx = cx - R * 0.12;
+      // measure the part's overhang below its y in a clipped (invisible) call, then stand its base on the bench top
+      let srcY = floorY;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 0, 0); ctx.clip();
+      const probe = k2.part.alphaSource(g, { x: sx, y: floorY, size: srcSize });
+      ctx.restore();
+      if (probe && probe.bbox) srcY = floorY - (probe.bbox.y + probe.bbox.h - floorY);
+      const src = k2.part.alphaSource(g, { x: sx, y: srcY, size: srcSize });
+      const sb = (src && src.bbox) || { x: sx - srcSize / 2, y: floorY - srcSize, w: srcSize, h: srcSize };
+      g.region('source', sb);
+
+      const gmSize = Math.max(74, st.h * 0.155);
+      const gx = sb.x + sb.w + Math.max(70, R * 0.55);
+      const gm = k2.part.geiger(g, { x: gx, y: floorY, size: gmSize, facing: 'left', count: q.decays });
+      const gb = (gm && gm.bbox) || { x: gx - gmSize / 2, y: floorY - gmSize * 0.4, w: gmSize, h: gmSize * 0.4 };
+      g.region('GM tube', gb);
+
+      const A0 = phys(s.n0, s.tHalf, 0).activity;
+      const mMax = Math.max(5, niceCeil(1.25 * A0));
+      const ms = Math.max(90, Math.min(st.h * 0.22, st.w * 0.17));
+      const mx = Math.max(gb.x + gb.w + ms * 0.8, st.x + st.w - ms * 0.75 - 24);
+      const meter = k2.part.meter(g, { style: 'real', x: mx, y: floorY, size: ms, value: Math.min(q.activity, mMax * 1.05), min: 0, max: mMax, unit: 'Bq' });
+      const mb = (meter && meter.bbox) || { x: mx - ms / 2, y: floorY - ms, w: ms, h: ms };
+      g.region('ratemeter', mb);
+      // the lead from the tube to the ratemeter, along the bench
+      const a0 = (gm && gm.anchors && (gm.anchors.lead || gm.anchors.b || gm.anchors.right)) || [gb.x + gb.w, gb.y + gb.h * 0.6];
+      const a1 = (meter && meter.anchors && (meter.anchors.minus || meter.anchors.a)) || [mb.x, mb.y + mb.h * 0.8];
+      k2.part.wire(g, { points: [a0, [a0[0] + 14, floorY - 5], [a1[0] - 14, floorY - 5], a1], color: 'inkMid' });
+      // the count lamp: lit for an instant at each decay
+      const lit = s.t - s.lastDecay < 0.07 && s.lastDecay >= 0;
+      g.circle(mb.x + mb.w - 10, mb.y + 10, 5, { fill: lit ? 'reference' : 'neutral', fillAlpha: lit ? 1 : 0.35, color: 'inkMid' });
+
+      // the magnifier cone from the source up to the lens
+      const a1x = cx + R * Math.cos(Math.PI * 0.72), a1y = cy + R * Math.sin(Math.PI * 0.72);
+      const a2x = cx + R * Math.cos(Math.PI * 0.28), a2y = cy + R * Math.sin(Math.PI * 0.28);
+      g.line(sb.x + sb.w * 0.2, sb.y + 2, a1x, a1y, { color: 'neutral', width: 1, dash: [6, 5] });
+      g.line(sb.x + sb.w * 0.8, sb.y + 2, a2x, a2y, { color: 'neutral', width: 1, dash: [6, 5] });
+
+      // the magnifier: a steel rim and a pale field of view
+      k2.mat.paint(ctx, 'steel', { x: cx - R - 8, y: cy - R - 8, w: 2 * R + 16, h: 2 * R + 16 }, { shape: 'circle' });
+      g.circle(cx, cy, R, { fill: PAL.lens, fillAlpha: 1, color: 'inkMid' });
+      g.region('magnified sample', { x: cx - R - 8, y: cy - R - 8, w: 2 * R + 16, h: 2 * R + 16 });
+
+      // the nuclei
+      const L = layoutFor(s.n0);
+      const rc = Math.min(R * 0.88, R * 0.36 / L.u);
+      const dr = Math.max(2.2, 0.42 * L.u * rc);
+      const TAU = Math.PI * 2;
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i < s.n0; i++) if (s.decT[i] >= 0) {
+        const x = cx + L.xs[i] * rc, y = cy + L.ys[i] * rc;
+        ctx.moveTo(x + dr, y); ctx.arc(x, y, dr, 0, TAU);
+      }
+      ctx.fillStyle = g.rgba('neutral', 0.55); ctx.fill();
+      ctx.beginPath();
+      for (let i = 0; i < s.n0; i++) if (s.decT[i] < 0) {
+        const x = cx + L.xs[i] * rc, y = cy + L.ys[i] * rc;
+        ctx.moveTo(x + dr, y); ctx.arc(x, y, dr, 0, TAU);
+      }
+      ctx.fillStyle = g.rgba('primary', 1); ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = g.mix('primary', 'ink', 0.4); ctx.stroke();
+      if (dr >= 6) {
+        ctx.beginPath();
+        for (let i = 0; i < s.n0; i++) if (s.decT[i] < 0) {
+          const x = cx + L.xs[i] * rc - dr * 0.32, y = cy + L.ys[i] * rc - dr * 0.32;
+          ctx.moveTo(x + dr * 0.3, y); ctx.arc(x, y, dr * 0.3, 0, TAU);
+        }
+        ctx.fillStyle = g.mix('primary', 'grid', 0.55); ctx.fill();
+      }
+      ctx.lineWidth = 2;
       for (let i = 0; i < s.n0; i++) {
-        const [cx, cy] = G.at(i), gone = s.tn[i] <= s.t;
-        ctx.translate(cx, cy);
-        if (R >= 4) { ctx.fillStyle = shade; ctx.beginPath(); ctx.ellipse(R * 0.12, R * 0.22, R * 0.98, R * 0.9, 0, 0, Math.PI * 2); ctx.fill(); }
-        ctx.fillStyle = gone ? gGrey : gBlue;
-        ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
-        ctx.translate(-cx, -cy);
+        const td = s.decT[i];
+        if (td < 0) continue;
+        const age = s.t - td;
+        if (age < 0 || age > FLASH) continue;
+        const a = 1 - age / FLASH;
+        ctx.beginPath();
+        ctx.arc(cx + L.xs[i] * rc, cy + L.ys[i] * rc, dr * (1.15 + 1.1 * (1 - a)) + 1.5, 0, TAU);
+        ctx.strokeStyle = g.rgba('reference', a);
+        ctx.stroke();
       }
-      // the flash at each decay, on its event, fading over 0.4 s of sample time
-      for (let j = s.k - 1; j >= 0 && s.t - s.times[j] < FLASH; j--) {
-        const f = Math.max(0, (s.t - s.times[j]) / FLASH), [cx, cy] = G.at(s.order[j]);
-        g.circle(cx, cy, R * 0.96, { fill: 'warm', fillAlpha: 0.85 * (1 - f) });
-        g.circle(cx, cy, R * (1.05 + 0.9 * f), { color: 'warm', width: 2, alpha: 1 - f });
+      ctx.restore();
+
+      // the live count beside the sample, at the lower right of the rim
+      const ux = cx + R * 0.72 + 22, uy = cy + R * 0.72;
+      g.label('undecayed: ' + s.alive + ' of ' + s.n0, ux, uy, { size: 15, font: 'mono', color: 'primary', anchor: 'w', backing: true });
+      g.region('undecayed count', { x: ux - 4, y: uy - 15, w: 230, h: 30 });
+
+      // tags pinned on the magnifier's rim at 1, 2, 3 half-lives (named where they will appear from the first frame)
+      const tagAng = [-55, -30, -5].map((d) => d * Math.PI / 180);
+      const rimPt = (a) => ({ x: cx + (R + 8) * Math.cos(a), y: cy + (R + 8) * Math.sin(a) });
+      const tTop = rimPt(tagAng[0]).y - 18, tBot = rimPt(tagAng[2]).y + 18;
+      g.region('half-life tags', { x: rimPt(tagAng[0]).x, y: tTop, w: cx + R + 290 - rimPt(tagAng[0]).x, h: tBot - tTop });
+      if (tut.tags !== false) {
+        for (let k = 0; k < TAGS; k++) {
+          if (s.tags[k] == null) continue;
+          const e = s.n0 / Math.pow(2, k + 1);
+          k2.callout(g, (k + 1) + ' T½: ' + s.tags[k] + ' left · ' + expText(e) + ' expected', rimPt(tagAng[k]), { side: 'e', color: 'ink' });
+        }
       }
-      g.region('sample', { x: gx - 4, y: G.top - 4, w: L + 8, h: G.bottom - G.top + 8 });
-      const [c0x, c0y] = G.at(0);
-      g.region('one nucleus', { x: c0x - R - 2, y: c0y - R - 2, w: 2 * R + 4, h: 2 * R + 4 });
 
-      // the clock above the sample
-      const cBot = Math.min(G.top, gy) - 10, ch = Math.max(34, Math.min(52, v.len(0.15)));
-      const cw = Math.max(250, ch * 5.6), cx0 = v.x(0.5) - cw / 2, cy0 = cBot - ch;
-      k2.mat.paint(ctx, 'painted', { x: cx0, y: cy0, w: cw, h: ch }, { shape: 'round', color: 'inkMid' });
-      k2.mat.paint(ctx, 'ceramic', { x: cx0 + 5, y: cy0 + 5, w: cw - 10, h: ch - 10 }, { shape: 'round' });
-      g.label(s.t.toFixed(1) + ' s = ' + (s.t / T).toFixed(2) + ' T½', v.x(0.5), cy0 + ch / 2,
-        { size: Math.max(13, Math.min(19, ch * 0.42)), font: 'mono', color: 'ink', anchor: 'c', avoid: false });
-      g.region('clock', { x: cx0, y: cy0, w: cw, h: ch });
-
-      // the still count label under the sample
-      const N = s.n0 - s.k, nTxt = 'N = ' + N + ' of ' + s.n0 + ' (' + (N / s.n0).toFixed(2) + ')';
-      const ly = Math.max(G.bottom, v.y(0)) + 10;
-      g.label(nTxt, v.x(0.5), ly, { size: 15, font: 'mono', color: 'ink', anchor: 'n' });
-      const nw = nTxt.length * 9;
-      g.region('nucleus count', { x: v.x(0.5) - nw / 2, y: ly - 2, w: nw, h: 24 });
-      // the activity A = λN, a still label under the count: it falls as the blue nuclei run out
-      const aTxt = 'A = ' + q.activity.toFixed(1) + ' decays/s';
-      g.label(aTxt, v.x(0.5), ly + 24, { size: 14, font: 'mono', color: 'ink', anchor: 'n' });
-      const aw = aTxt.length * 8.6;
-      g.region('activity', { x: v.x(0.5) - aw / 2, y: ly + 22, w: aw, h: 22 });
-
-      // the records at 1, 2 and 3 half-lives, beside the sample (named from the first frame)
-      const room = st.x + st.w - (gx + L), right = room >= 262;
-      const dyR = right ? 30 : 22, rx = right ? gx + L + 30 : v.x(0.5), ry0 = right ? gy + L * 0.5 - dyR : ly + 56;
-      const nRec = (s.rec[1] >= 0) + (s.rec[2] >= 0) + (s.rec[3] >= 0);
-      if (nRec > 0) {   // a frosted record card behind the measured rows, grown as each half-life is reached
-        const bx = right ? rx - 12 : rx - 120, by = right ? ry0 - 20 : ry0 - 8;
-        k2.mat.paint(ctx, 'ceramic', { x: bx, y: by, w: 240, h: nRec * dyR + (right ? 10 : 12) }, { shape: 'round' });
-      }
-      for (let k = 1; k <= 3; k++) {
-        if (s.rec[k] < 0) continue;
-        g.label(k + ' T½: ' + s.rec[k] + ', predicted ' + fmtCount(s.n0 / Math.pow(2, k)), rx, ry0 + (k - 1) * dyR,
-          { size: 14, font: 'mono', color: 'ink', anchor: right ? 'w' : 'n' });
-      }
-      g.region('halving record', right ? { x: rx - 12, y: ry0 - 20, w: 240, h: 3 * dyR + 10 }
-                                       : { x: rx - 120, y: ry0 - 8, w: 240, h: 3 * dyR + 12 });
-
+      k2.callout(g, 'source', 'source', { side: 'w' });
+      const ta = gm && gm.anchors && (gm.anchors.tube || gm.anchors.probe || gm.anchors.tip);
+      const tubePt = ta ? (Array.isArray(ta) ? { x: ta[0], y: ta[1] } : ta) : { x: gb.x + gb.w * 0.17, y: gb.y + gb.h * 0.28 };
+      k2.callout(g, 'GM tube', tubePt, { side: 'n' });
+      k2.callout(g, 'counter', { x: gb.x + gb.w * 0.42, y: gb.y, w: gb.w * 0.58, h: gb.h }, { side: 's' });
+      k2.callout(g, 'ratemeter', 'ratemeter', { side: 'n' });
       g.key([
-        { text: 'undecayed nucleus', color: 'blue', mark: 'dot' },
-        { text: 'decayed nucleus', color: 'neutral', mark: 'dot' },
-        { text: 'decaying now', color: 'warm', mark: 'dot' },
+        { text: 'undecayed nucleus', color: 'primary', mark: 'dot' },
+        { text: 'decayed nucleus', color: g.rgba('neutral', 0.55), mark: 'dot' },
+        { text: 'a decay', color: 'reference', mark: 'dot' },
       ]);
     },
 
     graph(g, s, p, q, kit) {
-      const T = p.halfLife, n0 = s.n0, ctx = g.ctx;
-      g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // a light card ground, never a transparent (dark-reading) canvas
-      const r = g.inset(null, 14, 16, 46, 62);
-      const yTop = n0 * 1.1, ys = niceStep(yTop / 4);
-      const v = g.view({ x0: 0, x1: T_MAX, y0: 0, y1: yTop }, r);
-      const yl = []; for (let y = 0; y <= yTop + 1e-9; y += ys) yl.push(y);
-      g.axes(v, { x: { step: 10, labels: [0, 10, 20, 30, 40, 50, 60], title: 'time (s)', grid: 10, decimals: 0 },
-                  y: { step: ys, labels: yl, title: 'nuclei left', grid: ys, decimals: 0 } });
-      g.region('nuclei left graph', v.rect);
-
-      // the kept run, faint and shifted a few px so an equal run stays in view
-      const K = kit.kept;
-      if (K && K.s && K.s.times && K.s.n0) {
-        const ks = K.s;
-        ctx.save(); ctx.beginPath(); ctx.rect(v.rect.x, v.rect.y, v.rect.w, v.rect.h); ctx.clip();
-        g.path(stepPts(v, ks.times, ks.k, ks.n0, ks.t, yTop, 2, -2), Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}));
-        ctx.restore();
-        if (typeof g.drewKept === 'function') g.drewKept(v.rect);
+      const tut = kit.tutor || {};
+      // the card's own light ground (never a scene ground here)
+      g.rect(0, 0, g.w, g.h, { fill: PAL.card });
+      const T = s.tHalf, N0 = s.n0, X1 = SPAN * T, Y1 = N0 * 1.12;
+      const v = g.view({ x0: 0, x1: X1, y0: 0, y1: Y1 }, g.inset(null, 12, 14, 46, 62));
+      const ys = niceStep(N0 / 4.5);
+      const xl = []; for (let k = 0; k <= SPAN; k++) xl.push(k * T);
+      g.axes(v, {
+        x: { labels: xl, format: trim, title: 'time (s)', grid: T },
+        y: { step: ys, labels: ys, title: 'nuclei left', decimals: 0, grid: ys },
+      });
+      // whole half-lives
+      for (let k = 1; k <= TAGS; k++) {
+        g.line(v.x(k * T), v.y(0), v.x(k * T), v.y(Y1), { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.7 });
+        g.label(k + ' T½', v.x(k * T), v.y(Y1) + 2, { size: 12, color: 'muted', anchor: 'n', backing: true });
+      }
+      g.region('half-life lines', { x: v.x(T) - 5, y: v.y(Y1), w: v.x(3 * T) - v.x(T) + 10, h: v.y(0) - v.y(Y1) });
+      // halving levels, each drawn once its half-life is reached
+      for (let k = 1; k <= TAGS; k++) {
+        if (s.marks >= k || tut.forecast) g.line(v.x(0), v.y(N0 / Math.pow(2, k)), v.x(k * T), v.y(N0 / Math.pow(2, k)), { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.7 });
+      }
+      // the expected curve grows with the run (whole only under the tutor's forecast)
+      const xe = tut.forecast ? X1 : s.t;
+      if (xe > 0) g.plot(v, (t) => phys(N0, T, t).expected, { x0: 0, x1: xe, color: 'neutral', width: 1.5, dash: [6, 5] });
+      // a two-line key in the empty upper middle of the plot, once both series show
+      if (xe > 0) {
+        const lx = v.x(2 * T) + 6, ly1 = v.y(0.72 * Y1), ly2 = ly1 + 20;
+        g.line(lx, ly1, lx + 20, ly1, { color: 'primary', width: 2.5 });
+        g.label('this run', lx + 26, ly1, { size: 12, color: 'ink', anchor: 'w', backing: true });
+        g.line(lx, ly2, lx + 20, ly2, { color: 'neutral', width: 1.5, dash: [6, 5] });
+        g.label('expected count', lx + 26, ly2, { size: 12, color: 'ink', anchor: 'w', backing: true });
       }
 
-      if (kit.tutor && kit.tutor.forecast) g.plot(v, (t) => law(n0, T, t), { x0: 0, x1: T_MAX, color: 'reference', width: 1.5, dash: [6, 5], alpha: 0.5 });
-      const showLaw = !kit.tutor || kit.tutor.law !== false;
-      if (showLaw && s.t > 0) g.plot(v, (t) => law(n0, T, t), { x0: 0, x1: Math.max(0.01, s.t), color: 'reference', width: 2, dash: [6, 5] });
-
-      // guides at half, quarter and eighth, drawn as the run reaches each half-life
-      const words = ['', 'half', 'quarter', 'eighth'];
-      for (let k = 1; k <= 3; k++) {
-        if (s.rec[k] < 0) continue;
-        const y = n0 / Math.pow(2, k), x = k * T;
-        if (showLaw) {
-          g.line(v.x(0), v.y(y), v.x(x), v.y(y), { color: 'neutral', width: 1, dash: [6, 5] });
-          g.line(v.x(x), v.y(0), v.x(x), v.y(y), { color: 'neutral', width: 1, dash: [6, 5] });
-          g.label(words[k], v.x(x) + 4, v.y(y) - 3, { size: 12, color: 'muted', anchor: 'sw' });
+      // a kept run, faint, in its own units
+      const kept = kit.kept && kit.kept.s;
+      if (kept && kept.hT && kept.hN) {
+        const kp = [];
+        for (let i = 0; i < kept.hT.length; i++) {
+          const tt = Math.min(kept.hT[i], X1);
+          if (i > 0) kp.push([v.x(tt), v.y(Math.min(kept.hN[i - 1], Y1))]);
+          kp.push([v.x(tt), v.y(Math.min(kept.hN[i], Y1))]);
+          if (kept.hT[i] > X1) break;
         }
-        g.dot(v.x(x), v.y(s.rec[k]), 5, 'blue');
+        kp.push([v.x(Math.min(kept.t, X1)), v.y(Math.min(kept.alive, Y1))]);
+        g.path(kp, Object.assign({ color: 'neutral', width: 1.5, alpha: 0.5 }, kit.keptStyle || {}));
+        if (g.drewKept) g.drewKept(v.rect);
       }
 
-      // this run: the jagged count, generated as the decays happen
-      g.path(stepPts(v, s.times, s.k, n0, s.t, yTop), { color: 'blue', width: 2.5 });
-      g.dot(v.x(s.t), v.y(Math.min(n0 - s.k, yTop)), 4.5, 'blue', true);
+      // this run: a step trace, one step per decay
+      const pts = [[v.x(0), v.y(N0)]];
+      for (let i = 1; i < s.hT.length; i++) {
+        pts.push([v.x(s.hT[i]), v.y(s.hN[i - 1])]);
+        pts.push([v.x(s.hT[i]), v.y(s.hN[i])]);
+      }
+      pts.push([v.x(s.t), v.y(s.alive)]);
+      g.path(pts, { color: 'primary', width: 2.5 });
+      for (let k = 0; k < TAGS; k++) if (s.tags[k] != null) g.dot(v.x((k + 1) * T), v.y(s.tags[k]), 5, 'primary');
+      g.dot(v.x(s.t), v.y(s.alive), 4.5, 'primary', true);
+
+      g.region('decay graph', v.rect);
+      g.pickArea('time on graph', v.rect, { view: v, axis: 'x', snap: T / 2, accept: [0, X1] });
     },
   },
 });</script>
@@ -6033,7 +6227,7 @@ Kit.sim({
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
 .replace(/½/g,' one half ')
-.replace(/λ/g,'lambda')
+.replace(/√/g,'root ')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
     .replace(/·/g,' ').replace(/—/g,', ')
@@ -6293,20 +6487,26 @@ const cgSteps = [
   {
     sel: "#box-n0",
     mode: "hide",
-    title: "Number of nuclei N0",
+    title: "Starting number of nuclei",
     text: "Sets how many undecayed nuclei the sample starts with, 16 to 1000."
   },
   {
-    sel: "#box-halfLife",
+    sel: "#box-tHalf",
     mode: "hide",
-    title: "Half-life T½",
-    text: "Sets the half-life of every nucleus, 2 to 20 s."
+    title: "Half-life",
+    text: "Sets the half-life, T½, from 2 to 20 s: the pace of decay."
+  },
+  {
+    sel: "#box-actions",
+    mode: "hide",
+    title: "Actions",
+    text: "Starts a fresh random run with the same settings."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Nuclei left, Half-lives passed."
+    text: "Live values: Nuclei left, Activity."
   },
   {
     sel: null,
@@ -6507,9 +6707,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Starts 400 nuclei with a half-life of 2 s and runs them.", scene: {"n0":400,"halfLife":2,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Starts 1000 nuclei with a 5 s half-life and lets them decay.", scene: {"n0":1000,"tHalf":5,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"scene","region":"sample","label":"400 undecayed nuclei"},null,{"target":"scene","region":"halving record","label":"Records appear here"},{"target":"scene","region":"halving record","label":"Measured against predicted"},null,{"target":"graph","region":"nuclei left graph","label":"Jagged count against the law"},{"target":"graph","region":"nuclei left graph","label":"Scatter shrinks with size"},{"target":"scene","region":"sample","label":"Random events, regular law"}];</script>
+window.__giSpots = [{"target":"scene","region":"magnified sample","label":"the nuclei"},null,{"target":"scene","region":"half-life tags","label":"tags appear here"},{"target":"scene","region":"half-life tags","label":"a half, a quarter, an eighth"},null,{"target":"graph","region":"decay graph","label":"trace and expected curve"},{"target":"scene","region":"magnified sample","label":"few nuclei, big jumps"},{"target":"scene","region":"timer","label":"time in half-lives"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -7068,8 +7268,8 @@ window.__giSpots = [{"target":"scene","region":"sample","label":"400 undecayed n
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to radioactive decay.',
-'Four hundred nuclei, each one decaying at its own random moment. After two half-lives, how much of the sample is still there?',    'Choose how you would like to begin.',
+'Welcome to half-life of a sample.',
+'Here are four hundred radioactive nuclei, and each one decays at random. How many are left after one half-life, after two, and after three?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7634,61 +7834,49 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>
-/* Radioactive decay sample · figure colours (the sim's own: blue #2563eb, grey #94a3b8, flash #ea580c, law #b45309) */
-#phys-art .rd-nb{fill:#2563eb;}
-#phys-art .rd-nbs{stroke:#3b82f6;}
-#phys-art .rd-ng{fill:#94a3b8;}
-#phys-art .rd-orf{fill:#ea580c;}
-#phys-art .rd-ors{stroke:#fb923c;}
-#phys-art .rd-tb{fill:#60a5fa;}
-#phys-art .rd-tg{fill:#94a3b8;}
-#phys-art .rd-to{fill:#fb923c;}
-#phys-art .rd-am{fill:#fbbf24;}
-#phys-art .rd-ams{stroke:#fbbf24;}
-html[data-theme="light"] #phys-art .rd-nbs, body.light-theme #phys-art .rd-nbs{stroke:#2563eb;}
-html[data-theme="light"] #phys-art .rd-ng, body.light-theme #phys-art .rd-ng{fill:#94a3b8;}
-html[data-theme="light"] #phys-art .rd-ors, body.light-theme #phys-art .rd-ors{stroke:#c2410c;}
-html[data-theme="light"] #phys-art .rd-tb, body.light-theme #phys-art .rd-tb{fill:#1d4ed8;}
-html[data-theme="light"] #phys-art .rd-tg, body.light-theme #phys-art .rd-tg{fill:#64748b;}
-html[data-theme="light"] #phys-art .rd-to, body.light-theme #phys-art .rd-to{fill:#c2410c;}
-html[data-theme="light"] #phys-art .rd-am, body.light-theme #phys-art .rd-am{fill:#b45309;}
-html[data-theme="light"] #phys-art .rd-ams, body.light-theme #phys-art .rd-ams{stroke:#b45309;}
+/* Half-Life of a Sample · figure colours. Inside the magnifier the field is light in every theme,
+   so the nuclei keep the sim's own colours in both themes; curves drawn on the sheet follow the theme. */
+.hl-nu{fill:#0e7490;} .hl-dec{fill:#94a3b8;} .hl-ring{stroke:#b45309;}
+html[data-theme="light"] .hl-nu, body.light-theme .hl-nu{fill:#0e7490;}
+html[data-theme="light"] .hl-dec, body.light-theme .hl-dec{fill:#94a3b8;}
+html[data-theme="light"] .hl-ring, body.light-theme .hl-ring{stroke:#b45309;}
+.hl-c{stroke:#22d3ee;} .hl-cf{fill:#22d3ee;}
+.hl-g{stroke:#94a3b8;} .hl-am{fill:#fbbf24;}
+html[data-theme="light"] .hl-c, body.light-theme .hl-c{stroke:#0e7490;}
+html[data-theme="light"] .hl-cf, body.light-theme .hl-cf{fill:#0e7490;}
+html[data-theme="light"] .hl-g, body.light-theme .hl-g{stroke:#5b6b80;}
+html[data-theme="light"] .hl-am, body.light-theme .hl-am{fill:#b45309;}
+/* the formulas set in the boards */
+.board .hl-eq{font-family:"STIX Two Text",Georgia,"Times New Roman",serif;font-size:1.2em;text-align:center;margin:.35em 0;line-height:1.6;overflow-wrap:anywhere;}
+.board .hl-eq sup{font-size:.7em;}
+.board .hl-eq sub{font-size:.7em;}
 </style>
 <script>
 (function(){
   'use strict';
-  /* fill the stage with one hero panel ("panel-scene", "panel-graph") or show both ("all") */
+  /* pick the hero view: the wanted panel if the sim offers it, else the full view */
   function view(v){
-    var sel = document.getElementById('kit-view');
-    if (!sel) return;
-    if (sel.options) {
-      var ok = false;
-      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) ok = true;
-      if (!ok) return;
-    }
-    sel.value = v;
-    sel.dispatchEvent(new Event('change'));
+    var sel=document.getElementById('kit-view'); if(!sel) return;
+    var has=function(x){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===x) return true; } return false; };
+    var pick=has(v)?v:(has('all')?'all':null);
+    if(pick===null) return;
+    sel.value=pick; sel.dispatchEvent(new Event('change'));
   }
-  /* Each See-it fixes both sliders on purpose (a fresh sample, then Play). */
   window.__psShow = {
-    "setup":  { msg: "400 nuclei with T\u00bd = 5 s, running from t = 0.",
-                scene: { "n0": 400, "halfLife": 5, "launch": true },
-                run() { view('all'); } },
-    "halves": { msg: "400 nuclei with T\u00bd = 2 s: the records appear at 2 s, 4 s and 6 s.",
-                scene: { "n0": 400, "halfLife": 2, "launch": true },
-                run() { view('panel-scene'); } },
-    "chance": { msg: "400 nuclei with T\u00bd = 5 s, the sample filling the view.",
-                scene: { "n0": 400, "halfLife": 5, "launch": true },
-                run() { view('panel-scene'); } },
-    "size":   { msg: "1000 nuclei with T\u00bd = 5 s: half are expected to be left at 5 s.",
-                scene: { "n0": 1000, "halfLife": 5, "launch": true },
-                run() { view('panel-scene'); } },
-    "small":  { msg: "16 nuclei with T\u00bd = 5 s, the graph filling the view.",
-                scene: { "n0": 16, "halfLife": 5, "launch": true },
-                run() { view('panel-graph'); } },
-    "large":  { msg: "1000 nuclei with T\u00bd = 5 s, the graph filling the view.",
-                scene: { "n0": 1000, "halfLife": 5, "launch": true },
-                run() { view('panel-graph'); } }
+    "setup":  { msg: "The default sample: <b>400 nuclei</b>, <b>T½ = 5 s</b>, now decaying.",
+                scene: {"n0":400,"tHalf":5,"launch":true}, run() { view('all'); } },
+    "chance": { msg: "<b>400 nuclei</b>, <b>T½ = 5 s</b>: every nucleus has the same chance in every step.",
+                scene: {"n0":400,"tHalf":5,"launch":true}, run() { view('panel-scene'); } },
+    "halve":  { msg: "<b>400 nuclei</b>, <b>T½ = 5 s</b>. Tags appear at 1, 2 and 3 half-lives.",
+                scene: {"n0":400,"tHalf":5,"launch":true}, run() { view('all'); } },
+    "fast":   { msg: "<b>400 nuclei</b> with a short half-life, <b>T½ = 2 s</b>.",
+                scene: {"n0":400,"tHalf":2,"launch":true}, run() { view('panel-scene'); } },
+    "slow":   { msg: "<b>400 nuclei</b> with a long half-life, <b>T½ = 20 s</b>.",
+                scene: {"n0":400,"tHalf":20,"launch":true}, run() { view('panel-scene'); } },
+    "big":    { msg: "A large sample: <b>1000 nuclei</b>, <b>T½ = 5 s</b>.",
+                scene: {"n0":1000,"tHalf":5,"launch":true}, run() { view('all'); } },
+    "small":  { msg: "A small sample: <b>16 nuclei</b>, <b>T½ = 5 s</b>. Press New run to draw another run.",
+                scene: {"n0":16,"tHalf":5,"launch":true}, run() { view('all'); } }
   };
 })();
 </script>
