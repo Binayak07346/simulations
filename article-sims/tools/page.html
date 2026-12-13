@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article simulations</title>
+<meta name="claude:search" content="An internal catalogue of interactive physics simulations built for stage curriculum articles. Shows how many articles in each course have a simulation as a bar chart, then each course's modules with a picture card per simulation and the articles still to build. Search and source filters across every simulation. A course coverage dashboard and simulation gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--raise:#241629;--line:#3a2742;--ink:#fff;--sub:#cdbfd9;--dusk:#8f7aa8;--rose:#ff8fa3;--track:#2e1e35;
+--farm:#ff8fa3;--builder:#f2c48d;--polished:#8fcfff;--wiki:#b9a2ff;--davinci:#7fe0c2;--other:#8f7aa8;
+--head:"Inter Tight",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);height:100%}
+aside{border-right:1px solid var(--line);overflow-y:auto;padding:28px 14px 32px}
+.brand{padding:0 10px 18px}
+.brand b{display:block;font:600 18px/1.2 var(--head)}
+.brand span{color:var(--dusk);font-size:13px}
+.navi{display:block;padding:9px 10px;border-radius:9px;text-decoration:none;color:var(--sub)}
+.navi:hover{background:var(--raise);color:var(--ink)}
+.navi.on{background:var(--raise);color:var(--ink);box-shadow:inset 3px 0 0 var(--rose)}
+.navi .row{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.navi .row em{font-style:normal;color:var(--dusk);font-variant-numeric:tabular-nums;font-size:13px}
+.navi .tr{display:block;height:3px;border-radius:3px;background:var(--track);margin-top:6px;overflow:hidden}
+.navi .tr i{display:block;height:100%;background:var(--rose)}
+.grp{margin:20px 10px 6px;color:var(--dusk);font-size:13px}
+main{overflow-y:auto;height:100%}
+.bar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px max(4vw,16px)}
+.bar input{width:min(320px,100%);height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--raise);font-size:16px}
+.bar input::placeholder{color:var(--dusk)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:14px;color:var(--sub)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips em{font-style:normal;opacity:.7;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.mnav{display:none}
+.view{padding:clamp(24px,4vw,48px) max(4vw,16px) 64px;max-width:1340px}
+h1{font:300 clamp(34px,4.6vw,52px)/1.05 var(--head);margin:0 0 14px;letter-spacing:-.01em}
+h1 b{font-weight:600;color:var(--rose)}
+.lede{color:var(--sub);margin:0;max-width:62ch}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:28px 0 8px}
+.figs div{font:300 40px/1 var(--head)}
+.figs span{display:block;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--dusk);margin-top:6px}
+h2{font:500 22px/1.2 var(--head);margin:48px 0 6px}
+.note{color:var(--dusk);font-size:14px;margin:0 0 18px}
+.chart{display:grid;gap:4px}
+.crow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 72px;gap:16px;align-items:center;padding:9px 12px;border-radius:10px;text-decoration:none}
+.crow:hover{background:var(--raise)}
+.crow .n{font-size:15px}
+.crow .n small{display:block;color:var(--dusk);font-size:13px}
+.crow .t{height:14px;border-radius:7px;background:var(--track);display:flex;overflow:hidden}
+.crow .t i{display:block;height:100%}
+.crow .v{text-align:right;font:500 16px/1 var(--head);font-variant-numeric:tabular-nums}
+.crow .v small{display:block;color:var(--dusk);font:13px Inter,system-ui,sans-serif;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px}
+.card{position:relative;background:var(--raise);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--rose)}
+.card img,.card .ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#2b1d31}
+.card .ph{display:grid;place-items:center;color:var(--dusk);font-size:13px}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card h3{margin:0;font:600 15px/1.3 Inter,system-ui,sans-serif}
+.card h3 a{text-decoration:none}.card h3 a::after{content:"";position:absolute;inset:0}
+.card p{margin:0;color:var(--sub);font-size:13px;line-height:1.4}
+.card .w{color:var(--builder)}
+.card .f{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dusk);white-space:nowrap}
+.card .f .k{border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.card .f a{margin-left:auto;position:relative;z-index:1;color:var(--rose);text-decoration:none}
+.card .f a:hover{text-decoration:underline}
+.strip{display:flex;gap:3px;margin:26px 0 6px;height:46px}
+.seg{flex:var(--w) 1 0;position:relative;border-radius:6px;background:var(--track);overflow:hidden;text-decoration:none;display:flex;align-items:center;justify-content:center;font:500 13px var(--head);color:var(--sub)}
+.seg i{position:absolute;inset:0 auto 0 0;background:var(--rose);opacity:.9}
+.seg span{position:relative;background:var(--bg);color:var(--ink);border-radius:5px;padding:1px 7px}
+.seg:hover{outline:1px solid var(--rose)}
+.legend{display:flex;justify-content:space-between;gap:12px;color:var(--dusk);font-size:13px;flex-wrap:wrap}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;color:var(--sub);margin-top:4px}
+.meta a{color:var(--rose);text-decoration:none}
+.mod{margin-top:44px;scroll-margin-top:84px}
+.mod h2{margin:0 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mod h2 span{color:var(--dusk);font:400 14px Inter,system-ui,sans-serif}
+.mod .gap{margin-top:14px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--sub);font-size:14px;list-style:none;display:flex;gap:8px;align-items:center;min-height:32px}
+summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:13px}
+details[open] summary::before{content:"−"}
+details ul{margin:8px 0 0;padding:0;list-style:none;columns:3 220px;column-gap:28px;color:var(--sub);font-size:14px}
+details li{padding:3px 0;break-inside:avoid}details li b{color:var(--dusk);font-weight:500;margin-right:6px}
+.quiet{margin-top:44px;color:var(--sub)}
+.quiet h2{margin:0 0 2px;font-size:18px;color:var(--sub)}
+@media(max-width:900px){
+ .app{display:block;height:auto}aside{display:none}main{height:auto;overflow:visible}
+ .mnav{display:block;padding:16px max(4vw,16px) 0}
+ .mnav b{display:block;font:600 18px/1.2 var(--head);margin-bottom:10px}
+ .mnav select{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--raise);padding:0 12px;font-size:16px}
+ .bar{position:static}
+ .crow{grid-template-columns:minmax(0,1fr) 64px;gap:6px 12px}.crow .t{grid-column:1/-1;grid-row:2}
+ .seg span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="brand"><b>Article simulations</b><span id="bsub"></span></div><nav id="nav"></nav></aside>
+<main id="main">
+<div class="mnav"><b>Article simulations</b><select id="msel" aria-label="Course"></select></div>
+<div class="bar"><input id="q" type="search" placeholder="Search every sim" aria-label="Search every sim"><div class="chips" id="chips" role="group" aria-label="Source"></div></div>
+<div class="view" id="view"></div>
+</main>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent), L = D.labels, SH = D.short;
+const order = ['farm', 'builder', 'polished', 'wiki', 'davinci', 'other'];
+const courses = [], all = [];
+D.levels.forEach(l => l.courses.forEach(c => { c.level = l.name; courses.push(c); c.modules.forEach(m => m.sims.forEach(s => { s.c = c; all.push(s); })); }));
+const stage = courses.filter(c => c.total), rest = courses.filter(c => !c.total);
+let src = 'all', q = '';
+const h = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const ok = s => (src === 'all' || s.s === src) && (!q || (s.t + ' ' + s.a + ' ' + s.n + ' ' + s.c.full).toLowerCase().includes(q));
+const dot = k => `<i class="dot" style="background:var(--${k})"></i>`;
+
+const card = (s, wide) => `<article class="card">${s.th ? `<img loading="lazy" src="${h(s.th)}" alt="">` : '<div class="ph">no picture</div>'}
+<div class="b"><h3><a href="${h(s.f)}">${h(s.t)}</a></h3><p>${h(s.n)} · ${h(s.a)}${wide ? ' · ' + h(s.c.name) : ''}</p>${s.x ? `<p class="w">${h(s.x)}</p>` : ''}
+<div class="f">${dot(s.s)}<span title="${h(L[s.s])}">${h(SH[s.s])}</span><span class="k">${h(s.lv)}</span>${s.g ? `<span class="k">${h(s.g)}</span>` : ''}${s.u ? `<a href="${h(s.u)}" target="_blank" rel="noopener">Article ↗</a>` : ''}</div></div></article>`;
+
+function nav(cur) {
+  let html = `<a class="navi${cur === 'overview' ? ' on' : ''}" href="#overview"><span class="row"><span>Overview</span></span></a>`;
+  let opts = '<option value="overview">Overview</option>';
+  D.levels.forEach(l => {
+    html += `<div class="grp">${h(l.name)}</div>`; opts += `<optgroup label="${h(l.name)}">`;
+    l.courses.forEach(c => {
+      html += `<a class="navi${cur === c.id ? ' on' : ''}" href="#${h(c.id)}"><span class="row"><span>${h(c.name)}</span><em>${c.total ? c.done + '/' + c.total : c.count}</em></span>${c.total ? `<span class="tr"><i style="width:${pct(c.done, c.total)}%"></i></span>` : ''}</a>`;
+      opts += `<option value="${h(c.id)}"${cur === c.id ? ' selected' : ''}>${h(c.full)}</option>`;
+    });
+    opts += '</optgroup>';
+  });
+  document.getElementById('nav').innerHTML = html;
+  document.getElementById('msel').innerHTML = opts;
+}
+
+function crow(c) {
+  const segs = order.filter(k => c.src[k]).map(k => `<i style="width:${pct(c.src[k], c.total)}%;background:var(--${k})" title="${h(L[k])}: ${c.src[k]}"></i>`).join('');
+  return `<a class="crow" href="#${h(c.id)}"><span class="n">${h(c.name)}<small>${h(c.level)}</small></span><span class="t">${segs}</span><span class="v">${c.done}<small>of ${c.total}</small></span></a>`;
+}
+
+function overview() {
+  const tot = stage.reduce((a, c) => a + c.total, 0), done = stage.reduce((a, c) => a + c.done, 0);
+  const recent = all.filter(s => s.s === 'farm').sort((a, b) => b.o - a.o).slice(0, 8);
+  return `<h1><b>${done}</b> of ${tot} stage articles have a simulation</h1>
+<p class="lede">Every simulation built for a stage article, placed by the curriculum. Each bar is a course; its colours show where the sims came from, and the rest is still to build.</p>
+<div class="figs"><div>${D.count}<span>simulations</span></div><div>${D.farm}<span>built on the farm</span></div><div>${stage.length}<span>stage courses started</span></div><div>${rest.reduce((a, c) => a + c.count, 0)}<span>for wiki and QuantSim articles</span></div></div>
+<h2>Coverage by course</h2><p class="note">Click a course to see its modules, sims and the articles still to build.</p>
+<div class="chart">${stage.map(crow).join('')}</div>
+${recent.length ? `<h2>Latest from the farm</h2><p class="note">The newest builds, filed as they land.</p><div class="grid">${recent.map(s => card(s, true)).join('')}</div>` : ''}
+<div class="quiet"><h2>Outside the stage courses</h2><div class="chart">${rest.map(c => `<a class="crow" href="#${h(c.id)}"><span class="n">${h(c.full)}<small>${h(c.level)}</small></span><span></span><span class="v">${c.count}<small>sims</small></span></a>`).join('')}</div></div>`;
+}
+
+function course(c) {
+  let o = `<h1>${h(c.full)}</h1><div class="meta"><span>${h(c.level)} · ${plural(c.count, 'sim')}</span>${c.total ? `<span><b style="color:var(--ink)">${c.done}</b> of ${c.total} articles have a sim</span>` : ''}${c.stage ? `<a href="${h(c.stage)}" target="_blank" rel="noopener">Course on stage ↗</a>` : ''}</div>`;
+  if (c.total) {
+    o += `<div class="strip">${c.modules.map(m => { const n = m.sims.length ? new Set(m.sims.map(s => s.n)).size : 0, t = n + m.missing.length;
+      return `<a class="seg${n === t ? ' full' : ''}" style="--w:${t}" href="#${h(c.id)}~m${m.no}" title="${m.no}. ${h(m.name)}: ${n} of ${t}"><i style="width:${pct(n, t)}%"></i><span>${m.no}</span></a>`; }).join('')}</div>
+<div class="legend"><span>Modules, sized by their number of articles; the filled part has a sim</span><span>Click one to jump to it</span></div>`;
+  }
+  let shown = 0;
+  c.modules.forEach(m => {
+    const sims = m.sims.filter(ok);
+    if (src !== 'all' && !sims.length) return;
+    shown++;
+    o += `<section class="mod" id="${h(c.id)}~m${m.no}"><h2>${m.no}. ${h(m.name)}<span>${plural(m.sims.length, 'sim')}${m.missing.length ? ' · ' + m.missing.length + ' to build' : ''}</span></h2>
+${sims.length ? `<div class="grid gap">${sims.map(s => card(s, false)).join('')}</div>` : ''}
+${m.missing.length ? `<details><summary>${plural(m.missing.length, 'article')} without a sim</summary><ul>${m.missing.map(a => `<li><b>${h(a.n)}</b>${h(a.t)}</li>`).join('')}</ul></details>` : ''}</section>`;
+  });
+  if (!shown) o += `<p class="quiet">No ${h(L[src])} sims in this course yet.</p>`;
+  return o;
+}
+
+function results() {
+  const r = all.filter(ok);
+  return `<h1>${plural(r.length, 'sim')}${q ? ` for “${h(q)}”` : ''}</h1><p class="lede">${src !== 'all' ? h(L[src]) + ', a' : 'A'}cross every course. Clear the search${src !== 'all' ? ' and pick All' : ''} to go back.</p>
+${r.length ? `<div class="grid" style="margin-top:28px">${r.map(s => card(s, true)).join('')}</div>` : ''}`;
+}
+
+function render() {
+  const hs = location.hash.slice(1), id = hs.split('~')[0] || 'overview', c = courses.find(x => x.id === id);
+  nav(c ? c.id : 'overview');
+  document.getElementById('view').innerHTML = q || (src !== 'all' && !c) ? results() : c ? course(c) : overview();
+  const a = hs.includes('~') && document.getElementById(hs);
+  if (a) a.scrollIntoView(); else { document.getElementById('main').scrollTop = 0; window.scrollTo(0, 0); }
+}
+
+const cnt = {}; all.forEach(s => cnt[s.s] = (cnt[s.s] || 0) + 1);
+document.getElementById('bsub').textContent = `${D.count} sims · ${courses.length} courses`;
+document.getElementById('chips').innerHTML = '<button type="button" id="src-all" data-s="all" aria-pressed="true">All</button>' +
+  order.filter(k => cnt[k]).map(k => `<button type="button" id="src-${k}" data-s="${k}" aria-pressed="false">${dot(k)}${h(L[k])} <em>${cnt[k]}</em></button>`).join('');
+document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; src = b.dataset.s;
+  document.querySelectorAll('#chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+document.getElementById('msel').addEventListener('change', e => { location.hash = e.target.value; });
+addEventListener('hashchange', render);
+render();
+}
+</script>
+</body>
+</html>
