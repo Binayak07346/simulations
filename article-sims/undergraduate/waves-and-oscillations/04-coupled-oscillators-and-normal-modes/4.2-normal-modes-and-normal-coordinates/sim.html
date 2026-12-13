@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: two identical pendulums joined by a spring, started from rest at chosen displacements</h2>
+        <h2>About: two identical pendulums joined by a light spring, released from rest</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Two 0.50 m pendulums with 0.20 kg bobs (bob 1 blue, bob 2 orange) hang from a bar between two stands, with a coil spring between the bobs. Dashed lines mark each bob's resting point, and a centimetre scale runs under the bobs. Under each bob a bar shows that pendulum's share of the energy. On the right, two bars show the together mode's and the opposite mode's share, each labelled with its amplitude and frequency. The graph card plots both bobs' displacements against time over the last 20 s.</dd>
-  <dt>Controls</dt><dd>Bob 1 and bob 2 displacement set where each bob is held before release, from 5 cm left to 5 cm right of its resting point. Spring constant sets the coupling (0 to 2 N/m). Changing any of them returns the run to t = 0 and waits for ▶ Play.</dd>
-  <dt>Measured</dt><dd>Each pendulum's energy is its kinetic plus gravitational energy plus half the spring's energy, shown as a share of the total. The mode energies are (m/4)ω²A², shares of the same total. All values come from the exact normal-mode solution for small swings.</dd>
+  <dt>On screen</dt><dd>Two pendulums of length 0.50 m with 0.20 kg bobs hang from a steel bar, and a coil spring joins the bobs. Faint dashed lines mark each bob's resting position. Under each bob, a gauge shows that pendulum's energy as a share of the total. The card under the controls shows each bob's displacement against time, with a dot where bob 1's swing is at its smallest. The corner card shows the energy in the together mode and in the opposite mode as shares of the total, with each mode's frequency.</dd>
+  <dt>Controls</dt><dd>Bob 1 and bob 2 starting displacements set where each bob is pulled before release, from −5 to +5 cm, measured to the right of its resting line. Both bobs start from rest. Spring constant sets the spring's stiffness, from 0 to 2 N/m. Changing any of them returns the run to t = 0 and pauses it.</dd>
+  <dt>Measured</dt><dd>Frequencies come from ω<sub>s</sub> = √(g/ℓ) and ω<sub>a</sub> = √(g/ℓ + 2k/m), and the exchange time from π/(ω<sub>a</sub> − ω<sub>s</sub>). Each pendulum's energy is its kinetic plus gravitational energy, E<sub>1</sub> = ½mẋ<sub>1</sub>² + ½mω<sub>s</sub>²x<sub>1</sub>², in the small-angle model. The mode energies are E<sub>s</sub> = ¼m(q̇<sub>s</sub>² + ω<sub>s</sub>²q<sub>s</sub>²) and E<sub>a</sub> = ¼m(q̇<sub>a</sub>² + ω<sub>a</sub>²q<sub>a</sub>²). All energies are shown as shares of the total, and the spring holds the remainder.</dd>
 </dl></div>
     </div>
   </div>
@@ -1850,231 +1850,210 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 01 · AT A GLANCE ============ -->
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">Two identical pendulums hang side by side with their bobs joined by a light spring. This is the simplest pair of coupled oscillators. You choose where each bob starts and how stiff the spring is, then watch where the swing and the energy go.</p>
+<p class="lede">Two identical pendulums hang side by side, joined by a light spring. Pull one aside, let both go from rest, and this sim follows where the swing goes and how the energy is held in the pair's two normal modes.</p>
 <div class="ps-glance">
-<div class="ps-card"><h4>What you’ll learn</h4><ul class="pts">
-<li>How the two bobs' starting displacements decide the whole motion.</li>
-<li>What the two normal modes are, and how the spring sets their frequencies.</li>
-<li>How energy is shared between the pendulums, and between the modes.</li>
-<li>How the spring's stiffness sets the pace of any exchange.</li>
-</ul></div>
-<div class="fig f0">
-<svg viewBox="0 0 300 172" role="img" aria-label="Two pendulums hang from one bar between two stands. Bob 1 is held to the right of its resting line, bob 2 hangs at rest, and a coil spring joins the bobs.">
-<defs><marker id="f0-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
-<line x1="40" y1="160" x2="40" y2="20" stroke="currentColor" stroke-width="2" opacity=".6"/>
-<line x1="260" y1="160" x2="260" y2="20" stroke="currentColor" stroke-width="2" opacity=".6"/>
-<line x1="22" y1="160" x2="58" y2="160" stroke="currentColor" stroke-width="4" opacity=".6"/>
-<line x1="242" y1="160" x2="278" y2="160" stroke="currentColor" stroke-width="4" opacity=".6"/>
-<line x1="36" y1="22" x2="264" y2="22" stroke="currentColor" stroke-width="3"/>
-<line x1="110" y1="28" x2="110" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
-<line x1="190" y1="28" x2="190" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
-<line x1="110" y1="24" x2="128" y2="122.4" stroke="currentColor" stroke-width="1.3"/>
-<line x1="190" y1="24" x2="190" y2="124" stroke="currentColor" stroke-width="1.3"/>
-<circle cx="110" cy="24" r="2.5" fill="currentColor"/>
-<circle cx="190" cy="24" r="2.5" fill="currentColor"/>
-<path d="M137,123 h4 l3,-5 l5,10 l5,-10 l5,10 l5,-10 l5,10 l5,-10 l3,5 h4" fill="none" stroke="currentColor" stroke-width="1.3"/>
-<circle cx="128" cy="122.4" r="9" class="cp-f1" fill="#3b82c4"/>
-<circle cx="190" cy="124" r="9" class="cp-f2" fill="#e08a1a"/>
-<line x1="110" y1="146" x2="127" y2="146" stroke="currentColor" stroke-width="1.1" marker-end="url(#f0-arr)"/>
-<line x1="110" y1="142" x2="110" y2="150" stroke="currentColor" stroke-width="1.1"/>
-<text x="114" y="159" font-size="11" font-style="italic" fill="currentColor">x₁</text>
-<text x="196" y="75" font-size="11" font-style="italic" fill="currentColor">ℓ</text>
-<text x="159" y="108" font-size="10" text-anchor="middle" fill="currentColor">spring k</text>
-<text x="100" y="128" font-size="10.5" text-anchor="end" class="cp-t1" fill="#3b82c4">bob 1</text>
-<text x="204" y="128" font-size="10.5" class="cp-t2" fill="#e08a1a">bob 2</text>
-</svg>
-<div class="cap">Both bobs start from rest. Bob 1 is held a distance x₁ from its resting line (dashed); here bob 2 starts at rest.</div>
-</div>
+  <div class="ps-card"><h4>What you’ll learn</h4><ul class="pts">
+    <li>What the two normal modes are, and what sets each one's frequency.</li>
+    <li>How any start is a mixture of the two modes.</li>
+    <li>Why the swing passes back and forth between the bobs, and how long one crossing takes.</li>
+    <li>How the spring constant changes the exchange time.</li>
+  </ul></div>
+  <div class="fig f0">
+    <svg viewBox="0 0 300 175" role="img" aria-label="A support bar with two pendulums of length l. Bob 1 is pulled aside by x1, bob 2 hangs at rest, and a coil spring k joins the two bobs. Dashed lines mark each bob's resting position.">
+      <defs><marker id="cp0-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+      <line x1="60" y1="24" x2="240" y2="24" stroke="currentColor" stroke-width="2.6"/>
+      <g stroke="currentColor" stroke-width="1" opacity=".45">
+        <line x1="70" y1="24" x2="64" y2="17"/><line x1="90" y1="24" x2="84" y2="17"/><line x1="110" y1="24" x2="104" y2="17"/><line x1="130" y1="24" x2="124" y2="17"/><line x1="150" y1="24" x2="144" y2="17"/><line x1="170" y1="24" x2="164" y2="17"/><line x1="190" y1="24" x2="184" y2="17"/><line x1="210" y1="24" x2="204" y2="17"/><line x1="230" y1="24" x2="224" y2="17"/>
+      </g>
+      <line x1="110" y1="24" x2="110" y2="138" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
+      <line x1="190" y1="24" x2="190" y2="138" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
+      <line x1="110" y1="24" x2="128" y2="121.4" stroke="currentColor" stroke-width="1.3"/>
+      <line x1="190" y1="24" x2="190" y2="123" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="110" cy="24" r="3" fill="currentColor"/><circle cx="190" cy="24" r="3" fill="currentColor"/>
+      <path d="M137,121.4 L141,121.5 L143.5,116.6 L147.5,126.8 L151.5,116.9 L155.5,127.1 L159.5,117.2 L163.5,127.4 L167.5,117.5 L171.5,127.7 L175.5,117.8 L177.5,122.9 L181,123" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="128" cy="121.4" r="9" class="cp-f1" fill="#0b5a98"/>
+      <circle cx="190" cy="123" r="9" class="cp-f2" fill="#c97a00"/>
+      <text x="96" y="80" font-size="11" font-style="italic" fill="currentColor">ℓ</text>
+      <text x="196" y="80" font-size="10" fill="currentColor" opacity=".85">ℓ = 0.50 m</text>
+      <text x="156" y="111" font-size="11" font-style="italic" fill="currentColor">k</text>
+      <text x="128" y="145" font-size="10" text-anchor="middle" class="cp-f1" fill="#0b5a98">bob 1</text>
+      <text x="190" y="145" font-size="10" text-anchor="middle" class="cp-f2" fill="#c97a00">bob 2</text>
+      <text x="190" y="157" font-size="9" text-anchor="middle" fill="currentColor" opacity=".8">at rest</text>
+      <line x1="110" y1="160" x2="127" y2="160" stroke="currentColor" stroke-width="1.1" marker-end="url(#cp0-arr)"/>
+      <text x="131" y="164" font-size="11" font-style="italic" fill="currentColor">x₁</text>
+    </svg>
+    <div class="cap">Bob 1 pulled aside by x₁, bob 2 at rest. Strings ℓ = 0.50 m, bobs m = 0.20 kg; the spring k joins the bobs.</div>
+  </div>
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><i class="ps-chip" style="border-color:#0b5a98"></i><b>Blue bob and trace</b>: bob 1, the bar under it (its share of the energy) and its line on the swing graph.</li>
-<li><i class="ps-chip" style="border-color:#c97a00"></i><b>Orange bob and trace</b>: the same for bob 2.</li>
-<li><i class="ps-chip" style="border-color:#0e7490"></i><b>Teal bars</b> on the right: the together mode's and the opposite mode's shares of the energy, each labelled with its amplitude and frequency.</li>
-<li><i class="ps-chip ps-dash" style="border-color:#5b6b80"></i><b>Dashed lines</b>: each bob's resting point. The centimetre scale under the bobs reads their displacements.</li>
-<li><i class="ps-chip ps-box"></i><b>Swing graph</b>: both bobs' displacements against time over the last 20 s.</li>
+  <li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue bob and trace</b>: bob 1, its energy gauge E₁ and its displacement x₁ on the graph.</li>
+  <li><span class="ps-chip" style="border-color:#c97a00"></span><b>Amber bob and trace</b>: bob 2, its gauge E₂ and its displacement x₂.</li>
+  <li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed lines</b>: each bob's resting position.</li>
+  <li><span class="ps-chip ps-box"></span><b>Bob swings over time</b>: x₁ and x₂ against time, with a dot where bob 1's swing is smallest.</li>
+  <li><span class="ps-chip ps-box"></span><b>Energy in each mode</b>: the green together bar and the purple opposite bar, as shares of the total, each with its frequency.</li>
+  <li><span class="ps-chip ps-box"></span><b>Exchange time</b>: how long the swing takes to pass from bob 1 to bob 2.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release bob 1 from 4 cm with bob 2 at rest. <span class="ps-watch">Watch for: the spring between the bobs squeezing and stretching as soon as bob 1 swings.</span></div><button class="shell-btn seesim" data-show="start">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Bob 1 released from 4 cm, bob 2 at rest. <span class="ps-watch">Watch for: bob 2 starting to swing within a few swings, and its gauge E₂ filling.</span></div><button class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 02 · THE CONTROLS ============ -->
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
-<p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
+<p class="ps-p">Changing a slider returns the run to t = 0 and pauses it. Press ⌖ to find a control in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Bob 1 displacement</b></td><td>Where bob 1 is held before release, measured from its resting point (right is positive).</td><td>5 cm left to 5 cm right<br><small>opens at 4.0 cm right</small></td><td><button type="button" class="ps-loc" data-locate="#box-x1" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Bob 2 displacement</b></td><td>Where bob 2 is held before release, measured the same way.</td><td>5 cm left to 5 cm right<br><small>opens at 0.0 cm</small></td><td><button type="button" class="ps-loc" data-locate="#box-x2" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Spring constant</b></td><td>How stiff the spring joining the bobs is. At 0 the bobs are not coupled. A stiffer spring has thicker coils.</td><td>0–2 N/m<br><small>opens at 0.40 N/m</small></td><td><button type="button" class="ps-loc" data-locate="#box-k" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Each bob's share of the energy. Later in the lesson, also the swap time and the opposite-mode frequency.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>▶ Play / ⏸ Pause</b></td><td>Releases both bobs from rest, or freezes them.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Speed</b></td><td>How fast the run plays on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>↻ Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Bob 1 starting displacement</b></td><td>Where bob 1 is pulled before release; + is to the right of its resting line. It starts from rest there.</td><td>−5 to +5 cm, steps of 0.5<br><small>opens at 4.0 cm right</small></td><td><button type="button" class="ps-loc" data-locate="#box-x1" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Bob 2 starting displacement</b></td><td>Where bob 2 is pulled before release; + is to the right of its resting line.</td><td>−5 to +5 cm, steps of 0.5<br><small>opens at 0.0 cm</small></td><td><button type="button" class="ps-loc" data-locate="#box-x2" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Spring constant</b></td><td>The stiffness k of the spring joining the bobs; a stiffer spring looks thicker, and 0 removes it.</td><td>0 to 2 N/m, steps of 0.05<br><small>opens at 0.40 N/m</small></td><td><button type="button" class="ps-loc" data-locate="#box-k" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: Exchange time, Together frequency, Opposite frequency.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Play / Pause</b></td><td>Releases the bobs, or freezes them so you can compare positions.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Speed</b></td><td>How fast the run plays on screen; the times and frequencies stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Fixed: g = 9.81 m/s², string length ℓ = 0.50 m and bob mass m = 0.20 kg. There is no friction or air drag, so the motion never dies away. Changing any control returns the run to t = 0 and waits for ▶ Play.</p>
+<p class="ps-note">Fixed: ℓ = 0.50 m, m = 0.20 kg, g = 9.81 m/s², small swings, no friction or air drag. Both bobs always start from rest.</p>
 </section>
 
 <!-- ============ 03 · TWO NORMAL MODES ============ -->
 <section class="ps-sec" data-short="Two normal modes">
-<div class="ps-h"><span class="ps-no">03</span><h3>Two normal modes: together and opposite</h3></div>
-<p class="ps-p">For small swings, two forces pull each bob back toward rest. Gravity pulls with m ω<sub>p</sub>² x. The spring pulls with k times its stretch, x₁ − x₂:</p>
-<div class="board"><div class="cp-eq">m ẍ₁ = −m ω<sub>p</sub>² x₁ − k (x₁ − x₂)<br>m ẍ₂ = −m ω<sub>p</sub>² x₂ + k (x₁ − x₂)</div><div class="cap">ω<sub>p</sub> = √(g/ℓ) = 4.43 rad/s, the frequency of one pendulum alone.</div></div>
-<p class="ps-p">Adding and subtracting these equations gives two coordinates. Each one moves on its own, at one fixed frequency. These are the normal modes:</p>
+<div class="ps-h"><span class="ps-no">03</span><h3>Two normal modes, two frequencies</h3></div>
+<p class="ps-p">A normal mode is a motion in which both bobs swing at one shared frequency and keep a fixed pattern. This pair has two.</p>
 <ul class="pts">
-<li><b>Together mode</b>, q<sub>s</sub> = x₁ + x₂. The bobs swing in step and the spring keeps its length, so ω<sub>s</sub> = ω<sub>p</sub>, as for one pendulum alone.</li>
-<li><b>Opposite mode</b>, q<sub>a</sub> = x₁ − x₂. The bobs swing as mirror images. The spring pulls on both bobs, so it acts twice on their separation: ω<sub>a</sub> = √(ω<sub>p</sub>² + 2k/m) = 4.86 rad/s at k = 0.4 N/m.</li>
+  <li><b>Together mode</b> (x₁ = x₂): the bobs swing equally and in step. The gap between them never changes, so the spring never pushes, and each bob swings like a lone pendulum.</li>
+  <li><b>Opposite mode</b> (x₁ = −x₂): the bobs swing equally and against each other. The gap changes by 2x₁, so the spring adds a pull of 2kx₁ back toward rest on top of gravity's, and the swing is faster.</li>
 </ul>
+<div class="board"><div class="ps-math">ω<sub>s</sub> = √(g/ℓ) = 4.43 rad/s &nbsp;&nbsp;·&nbsp;&nbsp; ω<sub>a</sub> = √(g/ℓ + 2k/m) = 4.86 rad/s</div><div class="cap">At k = 0.40 N/m (periods 1.42 s and 1.29 s). Only ω<sub>a</sub> contains the spring.</div></div>
 <div class="fig f1">
-<svg viewBox="0 0 300 150" role="img" aria-label="Left: both bobs displaced the same way, spring at its natural length. Right: bobs displaced in opposite directions, spring stretched.">
-<defs><marker id="f1-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
-<line x1="30" y1="18" x2="120" y2="18" stroke="currentColor" stroke-width="2.5"/>
-<line x1="50" y1="22" x2="50" y2="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".45"/>
-<line x1="100" y1="22" x2="100" y2="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".45"/>
-<line x1="50" y1="18" x2="62" y2="102" stroke="currentColor" stroke-width="1.2"/>
-<line x1="100" y1="18" x2="112" y2="102" stroke="currentColor" stroke-width="1.2"/>
-<path d="M70,102 h3 l3.5,-5 l7,10 l7,-10 l7,10 l3.5,-5 h3" fill="none" stroke="currentColor" stroke-width="1.2"/>
-<circle cx="62" cy="102" r="8" class="cp-f1" fill="#3b82c4"/>
-<circle cx="112" cy="102" r="8" class="cp-f2" fill="#e08a1a"/>
-<line x1="54" y1="122" x2="70" y2="122" stroke="currentColor" stroke-width="1.1" marker-end="url(#f1-arr)"/>
-<line x1="104" y1="122" x2="120" y2="122" stroke="currentColor" stroke-width="1.1" marker-end="url(#f1-arr)"/>
-<text x="87" y="88" font-size="9" text-anchor="middle" fill="currentColor" opacity=".8">spring idle</text>
-<text x="75" y="141" font-size="11" text-anchor="middle" fill="currentColor">together</text>
-<line x1="180" y1="18" x2="270" y2="18" stroke="currentColor" stroke-width="2.5"/>
-<line x1="200" y1="22" x2="200" y2="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".45"/>
-<line x1="250" y1="22" x2="250" y2="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".45"/>
-<line x1="200" y1="18" x2="188" y2="102" stroke="currentColor" stroke-width="1.2"/>
-<line x1="250" y1="18" x2="262" y2="102" stroke="currentColor" stroke-width="1.2"/>
-<path d="M196,102 h3 l6.5,-3.5 l13,7 l13,-7 l13,7 l6.5,-3.5 h3" fill="none" stroke="currentColor" stroke-width="1.2"/>
-<circle cx="188" cy="102" r="8" class="cp-f1" fill="#3b82c4"/>
-<circle cx="262" cy="102" r="8" class="cp-f2" fill="#e08a1a"/>
-<line x1="192" y1="122" x2="176" y2="122" stroke="currentColor" stroke-width="1.1" marker-end="url(#f1-arr)"/>
-<line x1="258" y1="122" x2="274" y2="122" stroke="currentColor" stroke-width="1.1" marker-end="url(#f1-arr)"/>
-<text x="225" y="90" font-size="9" text-anchor="middle" fill="currentColor" opacity=".8">stretched</text>
-<text x="225" y="141" font-size="11" text-anchor="middle" fill="currentColor">opposite</text>
-</svg>
-<div class="cap">The two mode shapes. Only the opposite mode changes the spring's length.</div>
+  <svg viewBox="0 0 300 150" role="img" aria-label="Left: both bobs displaced the same way, spring at its natural length. Right: bobs displaced in opposite directions, spring squeezed.">
+    <defs><marker id="cp1-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+    <line x1="30" y1="18" x2="120" y2="18" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="50" y1="18" x2="50" y2="104" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+    <line x1="100" y1="18" x2="100" y2="104" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+    <line x1="50" y1="18" x2="62" y2="92" stroke="currentColor" stroke-width="1.2"/>
+    <line x1="100" y1="18" x2="112" y2="92" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M70,92 L73,92 L75,87 L79,97 L83,87 L87,97 L91,87 L95,97 L99,87 L101,92 L104,92" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="62" cy="92" r="7" class="cp-f1" fill="#0b5a98"/>
+    <circle cx="112" cy="92" r="7" class="cp-f2" fill="#c97a00"/>
+    <line x1="56" y1="74" x2="70" y2="74" stroke="currentColor" stroke-width="1.1" marker-end="url(#cp1-arr)"/>
+    <line x1="106" y1="74" x2="120" y2="74" stroke="currentColor" stroke-width="1.1" marker-end="url(#cp1-arr)"/>
+    <text x="75" y="122" font-size="11" text-anchor="middle" class="cp-gn" fill="#00825a">together</text>
+    <text x="75" y="137" font-size="9" text-anchor="middle" fill="currentColor" opacity=".85">spring keeps its length</text>
+    <line x1="180" y1="18" x2="270" y2="18" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="200" y1="18" x2="200" y2="104" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+    <line x1="250" y1="18" x2="250" y2="104" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+    <line x1="200" y1="18" x2="212" y2="92" stroke="currentColor" stroke-width="1.2"/>
+    <line x1="250" y1="18" x2="238" y2="92" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M219,92 L220.5,87 L222.5,97 L224.5,87 L226.5,97 L228.5,87 L231,92" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="212" cy="92" r="7" class="cp-f1" fill="#0b5a98"/>
+    <circle cx="238" cy="92" r="7" class="cp-f2" fill="#c97a00"/>
+    <line x1="206" y1="74" x2="220" y2="74" stroke="currentColor" stroke-width="1.1" marker-end="url(#cp1-arr)"/>
+    <line x1="244" y1="74" x2="230" y2="74" stroke="currentColor" stroke-width="1.1" marker-end="url(#cp1-arr)"/>
+    <text x="225" y="122" font-size="11" text-anchor="middle" class="cp-pu" fill="#6d28d9">opposite</text>
+    <text x="225" y="137" font-size="9" text-anchor="middle" fill="currentColor" opacity=".85">spring squeezed, then stretched</text>
+  </svg>
+  <div class="cap">Left: the together mode. Right: the opposite mode, half a swing before the spring is stretched.</div>
 </div>
-<div class="ps-key"><b>Key idea.</b> A pair started in one mode stays in that mode. Each bob's swing keeps a steady size, and each bob keeps half the energy.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release both bobs from 4 cm to the right. <span class="ps-watch">Watch for: the spring keeping its length, and both energy bars steady at half.</span></div><button class="shell-btn seesim" data-show="together">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release bob 1 from 4 cm right and bob 2 from 4 cm left. <span class="ps-watch">Watch for: mirror-image swings, the spring stretching and squeezing, and the energy bars still steady at half.</span></div><button class="shell-btn seesim" data-show="opposite">▶ Show me in the sim</button></div>
+<div class="ps-key"><b>Key idea.</b> The spring acts only through the gap x₁ − x₂. In the together mode that gap is fixed, so the spring constant has no effect on it.</div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Both bobs released from 4 cm right. <span class="ps-watch">Watch for: the spring's coils keeping one length, and only the green together bar filled.</span></div><button class="shell-btn seesim" data-show="together">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Bob 1 from 4 cm right, bob 2 from 4 cm left. <span class="ps-watch">Watch for: the coils squeezing and stretching each swing, and only the purple opposite bar filled.</span></div><button class="shell-btn seesim" data-show="opposite">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 04 · BEATS ============ -->
-<section class="ps-sec" data-short="Releasing one bob">
-<div class="ps-h"><span class="ps-no">04</span><h3>Releasing one bob makes the modes beat</h3></div>
-<p class="ps-p">Any start from rest is a mix of both modes, with amplitudes A<sub>s</sub> = x₁(0) + x₂(0) and A<sub>a</sub> = x₁(0) − x₂(0). Hold bob 1 at 4 cm with bob 2 at rest, and both amplitudes are 4.0 cm. Each bob moves as half the sum or half the difference of the two modes:</p>
-<div class="board"><div class="cp-eq">x₁ = ½ (A<sub>s</sub> cos ω<sub>s</sub>t + A<sub>a</sub> cos ω<sub>a</sub>t)<br>x₂ = ½ (A<sub>s</sub> cos ω<sub>s</sub>t − A<sub>a</sub> cos ω<sub>a</sub>t)</div><div class="cap">Both bobs released from rest.</div></div>
-<p class="ps-p">At first the modes add on bob 1 and cancel on bob 2. The opposite mode runs slightly faster and slowly gains. Once it is half a cycle ahead, the modes cancel on bob 1, which falls still, and add on bob 2:</p>
-<div class="board"><div class="cp-eq">t<sub>swap</sub> = π / (ω<sub>a</sub> − ω<sub>s</sub>) = 7.3 s</div><div class="cap">At k = 0.4 N/m.</div></div>
-<div class="fig f2">
-<svg viewBox="0 0 300 165" role="img" aria-label="Sketch of each bob's swing size against time: bob 1's shrinks to zero at the swap time and regrows; bob 2's grows from zero to full at the swap time and shrinks back.">
-<line x1="40" y1="45" x2="280" y2="45" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".3"/>
-<line x1="40" y1="115" x2="280" y2="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".3"/>
-<path d="M40,20 C80,20 120,31.9 160,45 C200,31.9 240,20 280,20 L280,70 C240,70 200,58.1 160,45 C120,58.1 80,70 40,70 Z" class="cp-f1 cp-s1" fill="#3b82c4" fill-opacity=".35" stroke="#3b82c4" stroke-width="1.4"/>
-<path d="M40,115 C80,101.9 120,90 160,90 C200,90 240,101.9 280,115 C240,128.1 200,140 160,140 C120,140 80,128.1 40,115 Z" class="cp-f2 cp-s2" fill="#e08a1a" fill-opacity=".35" stroke="#e08a1a" stroke-width="1.4"/>
-<line x1="160" y1="12" x2="160" y2="145" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>
-<line x1="40" y1="145" x2="284" y2="145" stroke="currentColor" stroke-width="1.2"/>
-<text x="4" y="49" font-size="10.5" class="cp-t1" fill="#3b82c4">bob 1</text>
-<text x="4" y="119" font-size="10.5" class="cp-t2" fill="#e08a1a">bob 2</text>
-<text x="166" y="34" font-size="9.5" class="cp-t1" fill="#3b82c4">bob 1 still</text>
-<text x="40" y="158" font-size="10" text-anchor="middle" fill="currentColor">0</text>
-<text x="160" y="158" font-size="10" text-anchor="middle" fill="currentColor" font-style="italic">t<tspan font-size="7.5" dy="2">swap</tspan></text>
-<text x="280" y="158" font-size="10" text-anchor="middle" fill="currentColor" font-style="italic">2t<tspan font-size="7.5" dy="2">swap</tspan></text>
-</svg>
-<div class="cap">The size of each bob's swing over two swap times, for bob 1 released alone. The swing passes to bob 2, then flows back.</div>
-</div>
-<p class="ps-p">Nothing removes energy, so the exchange repeats for as long as the run goes. If the two mode amplitudes are unequal, the trade is only partial and neither bob falls fully still.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release bob 1 alone and follow the swing graph. <span class="ps-watch">Watch for: the blue trace shrinking to nothing as the orange one grows, with a “bob 1 still” mark at 7.3 s.</span></div><button class="shell-btn seesim" data-show="beat">▶ Show me in the sim</button></div>
-</section>
-
-<!-- ============ 05 · MODE ENERGY ============ -->
-<section class="ps-sec" data-short="Each mode keeps its own energy">
-<div class="ps-h"><span class="ps-no">05</span><h3>Each mode keeps its own energy</h3></div>
-<p class="ps-p">Each normal coordinate obeys its own equation, so each mode keeps the energy it starts with for the whole run:</p>
-<div class="board"><div class="cp-eq">E<sub>s</sub> = (m/4) ω<sub>s</sub>² A<sub>s</sub>²&nbsp;&nbsp;&nbsp;&nbsp;E<sub>a</sub> = (m/4) ω<sub>a</sub>² A<sub>a</sub>²</div><div class="cap">Both are constant. Their sum is the total energy.</div></div>
-<ul class="pts">
-<li>The teal bars on the right show these two shares. They do not move during a run.</li>
-<li>The bars under the bobs show each pendulum's kinetic and gravitational energy, plus half the spring's energy. These shares trade back and forth.</li>
-<li>Equal amplitudes do not mean equal energies. With bob 1 released alone at 0.4 N/m, the opposite mode holds 55% and the together mode 45%, because ω<sub>a</sub> &gt; ω<sub>s</sub>.</li>
-</ul>
-<div class="ps-key"><b>Key idea.</b> The pendulums trade energy; the modes never do. That is why a start in one mode stays in that mode.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release bob 1 alone and compare the two kinds of bar. <span class="ps-watch">Watch for: bob 1's share falling toward 0% as bob 2's climbs toward 100%, while the teal bars do not move.</span></div><button class="shell-btn seesim" data-show="energy" data-live="Bob 1's share=#ro-e1|Bob 2's share=#ro-e2">▶ Show me in the sim</button></div>
-</section>
-
-<!-- ============ 06 · STIFFER SPRING ============ -->
-<section class="ps-sec" data-short="A stiffer spring">
-<div class="ps-h"><span class="ps-no">06</span><h3>A stiffer spring speeds up the swap</h3></div>
-<p class="ps-p">The spring constant k appears only in ω<sub>a</sub>. The together mode never stretches the spring, so ω<sub>s</sub> stays at 4.43 rad/s for every k. A stiffer spring widens the gap ω<sub>a</sub> − ω<sub>s</sub>. The modes then slip out of step sooner, and the swap comes sooner.</p>
-<div class="fig f3">
-<svg viewBox="0 0 300 182" role="img" aria-label="Graph of the two mode frequencies against spring constant from 0 to 2 newtons per metre: the together-mode line is flat at 4.43, the opposite-mode curve rises to 6.29.">
-<path d="M40,14 V150 H288" fill="none" stroke="currentColor" stroke-width="1.2"/>
-<line x1="160" y1="150" x2="160" y2="154" stroke="currentColor"/>
-<line x1="280" y1="150" x2="280" y2="154" stroke="currentColor"/>
-<line x1="36" y1="98" x2="40" y2="98" stroke="currentColor"/>
-<line x1="36" y1="46" x2="40" y2="46" stroke="currentColor"/>
-<text x="40" y="164" font-size="10" text-anchor="middle" fill="currentColor">0</text>
-<text x="160" y="164" font-size="10" text-anchor="middle" fill="currentColor">1</text>
-<text x="280" y="164" font-size="10" text-anchor="middle" fill="currentColor">2</text>
-<text x="33" y="153" font-size="10" text-anchor="end" fill="currentColor">4</text>
-<text x="33" y="101" font-size="10" text-anchor="end" fill="currentColor">5</text>
-<text x="33" y="49" font-size="10" text-anchor="end" fill="currentColor">6</text>
-<text x="46" y="12" font-size="10" fill="currentColor">ω (rad/s)</text>
-<text x="164" y="178" font-size="10" text-anchor="middle" fill="currentColor">spring constant k (N/m)</text>
-<line x1="40" y1="127.7" x2="280" y2="127.7" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"/>
-<polyline points="40,127.7 70,113.4 100,100 130,87.2 160,75 190,63.3 220,52 250,41.2 280,30.7" fill="none" class="cp-sm" stroke="#1f9bb0" stroke-width="2.2"/>
-<circle cx="88" cy="105.3" r="3.5" class="cp-fm" fill="#1f9bb0"/>
-<line x1="88" y1="109" x2="88" y2="125" stroke="currentColor" stroke-width="1"/>
-<line x1="84" y1="109" x2="92" y2="109" stroke="currentColor" stroke-width="1"/>
-<line x1="84" y1="125" x2="92" y2="125" stroke="currentColor" stroke-width="1"/>
-<text x="95" y="120" font-size="9.5" fill="currentColor" font-style="italic">ω<tspan font-size="7" dy="2">a</tspan><tspan dy="-2"> − ω</tspan><tspan font-size="7" dy="2">s</tspan></text>
-<text x="196" y="46" font-size="11" font-style="italic" class="cp-tm" fill="#1f9bb0">ω<tspan font-size="8" dy="3">a</tspan></text>
-<text x="196" y="121" font-size="11" font-style="italic" fill="currentColor">ω<tspan font-size="8" dy="3">s</tspan><tspan dy="-3"> = ω</tspan><tspan font-size="8" dy="3">p</tspan></text>
-</svg>
-<div class="cap">The two mode frequencies across the spring slider. The dot marks the opening spring, 0.4 N/m, and the bar shows the gap that sets the swap time.</div>
-</div>
-<table class="ps-num"><thead><tr><th>spring k</th><th>ω<sub>a</sub></th><th>swap time</th></tr></thead><tbody>
-<tr><td>0.05 N/m</td><td>4.49 rad/s</td><td>56 s</td></tr>
-<tr><td>0.4 N/m</td><td>4.86 rad/s</td><td>7.3 s</td></tr>
-<tr><td>1 N/m</td><td>5.44 rad/s</td><td>3.1 s</td></tr>
-<tr><td>2 N/m</td><td>6.29 rad/s</td><td>1.7 s</td></tr>
+<!-- ============ 04 · ANY START IS A MIXTURE ============ -->
+<section class="ps-sec" data-short="Any start is a mixture">
+<div class="ps-h"><span class="ps-no">04</span><h3>Any start is a mixture of the two modes</h3></div>
+<p class="ps-p">Any motion can be written in mode coordinates instead of bob positions:</p>
+<div class="board"><div class="ps-math">q<sub>s</sub> = x₁ + x₂, &nbsp; q<sub>a</sub> = x₁ − x₂ &nbsp;&nbsp;⇔&nbsp;&nbsp; x₁ = ½(q<sub>s</sub> + q<sub>a</sub>), &nbsp; x₂ = ½(q<sub>s</sub> − q<sub>a</sub>)</div></div>
+<p class="ps-p">Released from rest, each runs as a pure cosine at its own frequency, q<sub>s</sub> = A<sub>s</sub> cos ω<sub>s</sub>t and q<sub>a</sub> = A<sub>a</sub> cos ω<sub>a</sub>t, with amplitudes set by the start: A<sub>s</sub> = x₁(0) + x₂(0), A<sub>a</sub> = x₁(0) − x₂(0). Neither equation contains the other coordinate, so each mode keeps its energy for the whole run:</p>
+<div class="board"><div class="ps-math">E<sub>s</sub> = ¼m(q̇<sub>s</sub>² + ω<sub>s</sub>²q<sub>s</sub>²), &nbsp;&nbsp; E<sub>a</sub> = ¼m(q̇<sub>a</sub>² + ω<sub>a</sub>²q<sub>a</sub>²)</div><div class="cap">Constant in time. The two bars show them as shares of the total.</div></div>
+<table class="ps-num"><thead><tr><th>start: bob 1, bob 2</th><th>together bar</th><th>opposite bar</th></tr></thead><tbody>
+<tr><td>4 cm, 0 cm</td><td>45%</td><td>55%</td></tr>
+<tr><td>4 cm, 2 cm</td><td>88%</td><td>12%</td></tr>
+<tr><td>4 cm, 4 cm</td><td>100%</td><td>0%</td></tr>
+<tr><td>4 cm, −4 cm</td><td>0%</td><td>100%</td></tr>
 </tbody></table>
-<p class="ps-p">Across the slider, doubling k roughly halves the swap time. At k = 0 nothing joins the bobs and both modes share one frequency. A bob released alone then swings on unchanged, while the other stays at rest.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release bob 1 alone with the spring at 2 N/m. <span class="ps-watch">Watch for: the swing passing to bob 2 and back every few seconds on the graph.</span></div><button class="shell-btn seesim" data-show="stiff">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release bob 1 alone with no spring. <span class="ps-watch">Watch for: bob 2 hanging at rest while bob 1 swings on with its full swing.</span></div><button class="shell-btn seesim" data-show="uncoupled">▶ Show me in the sim</button></div>
+<p class="ps-p">Bob 1 alone gives equal amplitudes, A<sub>s</sub> = A<sub>a</sub> = 4 cm, yet the opposite mode holds more energy, because a mode's energy grows as ω²A². All values at k = 0.40 N/m.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Bob 1 from 4 cm, bob 2 from 2 cm, both to the right. <span class="ps-watch">Watch for: the bars at 88% and 12%, and bob 1's swing shrinking to about 2 cm on the graph, never to zero.</span></div><button class="shell-btn seesim" data-show="partial">▶ Show me in the sim</button></div>
+</section>
+
+<!-- ============ 05 · WHY THE SWING PASSES ============ -->
+<section class="ps-sec" data-short="Why the swing passes">
+<div class="ps-h"><span class="ps-no">05</span><h3>Why the swing passes back and forth</h3></div>
+<p class="ps-p">Release bob 1 alone from A = 4 cm. Both modes start with amplitude A, and adding them gives each bob's motion:</p>
+<div class="board"><div class="ps-math">x₁ = ½A(cos ω<sub>s</sub>t + cos ω<sub>a</sub>t), &nbsp;&nbsp; x₂ = ½A(cos ω<sub>s</sub>t − cos ω<sub>a</sub>t)</div></div>
+<p class="ps-p">At t = 0 the modes add on bob 1 and cancel on bob 2. The opposite mode gains ω<sub>a</sub> − ω<sub>s</sub> = 0.43 rad of phase on the together mode every second. Once it is half a cycle ahead, the modes cancel on bob 1 and add on bob 2: the whole swing has crossed, after about five swings.</p>
+<div class="board"><div class="ps-math">t<sub>ex</sub> = π / (ω<sub>a</sub> − ω<sub>s</sub>) = 7.3 s</div><div class="cap">The exchange time at the opening settings.</div></div>
+<div class="fig f2">
+  <svg viewBox="0 0 300 162" role="img" aria-label="Bob 1's swing shrinks to nothing at 7.3 seconds while bob 2's grows to full size, then they swap back by 14.6 seconds.">
+    <line x1="30" y1="45" x2="290" y2="45" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".4"/>
+    <line x1="30" y1="110" x2="290" y2="110" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".4"/>
+    <line x1="160" y1="16" x2="160" y2="142" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+    <line x1="290" y1="16" x2="290" y2="142" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+    <path d="M30,23 Q33.5,23 36.03,45 Q42.05,88.54 48.08,45 Q54.10,2.86 60.13,45 Q66.15,84.86 72.18,45 Q78.20,8.26 84.23,45 Q90.25,77.84 96.28,45 Q102.30,16.74 108.33,45 Q114.35,68.06 120.38,45 Q126.40,27.64 132.43,45 Q138.45,56.32 144.48,45 Q150.50,39.98 156.53,45 Q162.55,43.64 168.58,45 Q174.60,52.74 180.63,45 Q186.65,31.06 192.68,45 Q198.70,64.86 204.73,45 Q210.75,19.68 216.78,45 Q222.80,75.28 228.83,45 Q234.85,10.40 240.88,45 Q246.90,83.18 252.93,45 Q258.95,4.06 264.98,45 Q271.00,87.86 277.03,45 Q283.05,1.16 289.08,45" fill="none" class="cp-s1" stroke="#0b5a98" stroke-width="1.6"/>
+    <path d="M30,110 Q36.03,106.80 42.05,110 Q48.08,119.54 54.10,110 Q60.13,94.34 66.15,110 Q72.18,131.48 78.20,110 Q84.23,83.18 90.25,110 Q96.28,141.58 102.30,110 Q108.33,74.30 114.35,110 Q120.38,149.06 126.40,110 Q132.43,68.42 138.45,110 Q144.48,153.24 150.50,110 Q156.53,66.04 162.55,110 Q168.58,153.76 174.60,110 Q180.63,67.36 186.65,110 Q192.68,150.64 198.70,110 Q204.73,72.28 210.75,110 Q216.78,144.06 222.80,110 Q228.83,80.38 234.85,110 Q240.88,134.60 246.90,110 Q252.93,90.94 258.95,110 Q264.98,123.12 271.00,110 Q277.03,103.16 283.05,110 L290,110" fill="none" class="cp-s2" stroke="#c97a00" stroke-width="1.6"/>
+    <text x="30" y="12" font-size="10" class="cp-f1" fill="#0b5a98">bob 1, x₁</text>
+    <text x="30" y="84" font-size="10" class="cp-f2" fill="#c97a00">bob 2, x₂</text>
+    <text x="165" y="28" font-size="9" class="cp-f1" fill="#0b5a98">bob 1 still</text>
+    <line x1="30" y1="142" x2="290" y2="142" stroke="currentColor" stroke-width="1"/>
+    <line x1="30" y1="142" x2="30" y2="146" stroke="currentColor" stroke-width="1"/>
+    <line x1="160" y1="142" x2="160" y2="146" stroke="currentColor" stroke-width="1"/>
+    <line x1="290" y1="142" x2="290" y2="146" stroke="currentColor" stroke-width="1"/>
+    <text x="30" y="157" font-size="9.5" fill="currentColor">0</text>
+    <text x="160" y="157" font-size="9.5" text-anchor="middle" fill="currentColor">t = 7.3 s</text>
+    <text x="290" y="157" font-size="9.5" text-anchor="end" fill="currentColor">14.6 s</text>
+  </svg>
+  <div class="cap">Computed from the sim's equations at the opening settings: bob 1's swing shrinks to nothing at 7.3 s and is fully back at 14.6 s.</div>
+</div>
+<p class="ps-p">The swing keeps crossing and returning, every 14.6 s, because nothing in the model damps it. The gauges under the bobs fill and empty in turn. Each shows that bob's kinetic plus gravitational energy, ½mẋ² + ½mω<sub>s</sub>²x²; the spring holds the rest (about 9% at release). The mode bars stay level throughout.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Bob 1 released alone, on the swing graph. <span class="ps-watch">Watch for: the blue trace shrinking to a dot marked bob 1 still at about 7.3 s, while the amber trace grows.</span></div><button class="shell-btn seesim" data-show="beat" data-live="Exchange time=#ro-exchange">▶ Show me in the sim</button></div>
+</section>
+
+<!-- ============ 06 · A STIFFER SPRING ============ -->
+<section class="ps-sec" data-short="A stiffer spring">
+<div class="ps-h"><span class="ps-no">06</span><h3>A stiffer spring speeds the exchange</h3></div>
+<p class="ps-p">The spring appears only in ω<sub>a</sub>. Stiffening it leaves the together frequency at 4.43 rad/s and raises the opposite one, so the modes drift out of step faster and the swing crosses sooner.</p>
+<table class="ps-num"><thead><tr><th>spring k</th><th>opposite ω<sub>a</sub></th><th>exchange time</th></tr></thead><tbody>
+<tr><td>0.10 N/m</td><td>4.54 rad/s</td><td>28.2 s</td></tr>
+<tr><td>0.40 N/m</td><td>4.86 rad/s</td><td>7.3 s</td></tr>
+<tr><td>1.20 N/m</td><td>5.62 rad/s</td><td>2.6 s</td></tr>
+<tr><td>2.00 N/m</td><td>6.29 rad/s</td><td>1.7 s</td></tr>
+</tbody></table>
+<p class="ps-p">For a weak spring, ω<sub>a</sub> − ω<sub>s</sub> ≈ k/(mω<sub>s</sub>), so t<sub>ex</sub> ≈ πmω<sub>s</sub>/k: doubling a weak spring roughly halves the exchange time (14.3 s at 0.20 N/m, 7.3 s at 0.40 N/m).</p>
+<p class="ps-p">With k = 0 the two modes share one frequency and never drift apart, so the bobs never trade motion and the Exchange time reads never.</p>
+<div class="ps-key" id="cp-live"><b>Your sim now.</b> At k = 0.40 N/m: ω<sub>a</sub> = 4.86 rad/s, and the Exchange time reads 7.3 s.</div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Bob 1 alone with a stiffer spring, k = 1.20 N/m. <span class="ps-watch">Watch for: the Exchange time reading 2.6 s, and bob 1 going still that soon.</span></div><button class="shell-btn seesim" data-show="stiff" data-live="Exchange time=#ro-exchange">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Bob 1 alone with no spring. <span class="ps-watch">Watch for: bob 2 staying at rest, and the Exchange time reading never.</span></div><button class="shell-btn seesim" data-show="nospring" data-live="Exchange time=#ro-exchange">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · WHERE IT MATTERS ============ -->
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">07</span><h3>Where it matters</h3></div>
 <ul class="pts">
-<li><b>Tuned circuits.</b> Two identical resonant circuits that share magnetic flux split into two resonant frequencies, just as ω<sub>s</sub> and ω<sub>a</sub> split here. Wireless power links must allow for this splitting. Band-pass radio filters use it to set their pass band.</li>
-<li><b>Molecules.</b> The two bonds in carbon dioxide stretch in a symmetric mode and an antisymmetric mode, each at its own frequency. Only the antisymmetric stretch absorbs infrared light. The symmetric one never gives the molecule a dipole moment.</li>
+  <li><b>Wireless charging.</b> The charger's coil and the phone's coil are tuned circuits coupled through their shared magnetic field. Coupled closely, their single resonance splits into two frequencies, just as ω<sub>s</sub> and ω<sub>a</sub> split here.</li>
+  <li><b>Molecules.</b> Carbon dioxide's two stretching motions are normal modes of its three atoms, one in step and one opposed, at different frequencies. Only the opposed stretch absorbs infrared light, because the in-step stretch leaves the molecule's charge balanced.</li>
+  <li><b>Wilberforce pendulum.</b> A mass on a spring that can both bounce and twist, tuned so the two frequencies are close, trades its motion between bouncing and twisting in the same back-and-forth way.</li>
 </ul>
-<details class="ps-deep"><summary>Go deeper: a weak spring</summary>
-<p class="ps-p">When 2k/m is small next to ω<sub>p</sub>², the gap is close to ω<sub>a</sub> − ω<sub>s</sub> ≈ k/(m ω<sub>p</sub>). At 0.4 N/m (2k/m = 4 rad²/s² against ω<sub>p</sub>² = 19.62 rad²/s²), this estimate gives 0.45 rad/s, against the exact 0.43 rad/s. The swap takes 7.0 s instead of 7.3 s. So for a weak spring the swap time is close to π m ω<sub>p</sub>/k, which is why doubling k roughly halves it.</p>
-</details>
 </section>
 
 <!-- ============ 08 · SUMMARY ============ -->
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">08</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> With the spring attached, every motion of the pair is a fixed mix of a together mode and a faster opposite mode. The swing passes between the bobs only when both modes are present.</div>
+<div class="ps-key"><b>In one line.</b> Any release from rest is a fixed mixture of two normal modes; as they drift in and out of step, the swing passes between the bobs while each mode's energy stays constant.</div>
 <h4 class="ps-sub">Key points</h4>
 <ul class="pts">
-<li>The together mode leaves the spring idle and swings at ω<sub>p</sub>. The opposite mode swings at √(ω<sub>p</sub>² + 2k/m).</li>
-<li>The start fixes the mix: A<sub>s</sub> = x₁(0) + x₂(0) and A<sub>a</sub> = x₁(0) − x₂(0).</li>
-<li>Each mode keeps its energy; only the pendulums trade.</li>
-<li>A mixed start swaps the swing in π/(ω<sub>a</sub> − ω<sub>s</sub>), which is 7.3 s at 0.4 N/m.</li>
+  <li>Together mode: the spring idles, ω<sub>s</sub> = √(g/ℓ). Opposite mode: the spring works, ω<sub>a</sub> = √(g/ℓ + 2k/m).</li>
+  <li>The start sets A<sub>s</sub> = x₁(0) + x₂(0) and A<sub>a</sub> = x₁(0) − x₂(0), and so each mode's constant energy.</li>
+  <li>The swing crosses after t<sub>ex</sub> = π/(ω<sub>a</sub> − ω<sub>s</sub>), and crosses completely only when one bob starts at rest.</li>
+  <li>A stiffer spring raises only ω<sub>a</sub>, so the swing crosses sooner; with no spring it never crosses.</li>
 </ul>
 <h4 class="ps-sub">Common mix-ups</h4>
 <ul class="ps-myth">
-<li><span>“Releasing one bob starts one simple motion.”</span> It is an equal mix of the two modes, and the two modes beat.</li>
-<li><span>“Energy drains into bob 2 until both share it equally.”</span> Nothing removes energy here. With the opening spring, the swing is back on bob 1 every 14.6 s.</li>
-<li><span>“The spring makes the pair swing faster.”</span> Only in the opposite mode. In the together mode the spring never stretches.</li>
+  <li><span>"The swing leaks into bob 2 until both swing equally."</span> It crosses completely, then comes back, again and again; nothing in the model settles it.</li>
+  <li><span>"Once bob 2 has the swing, it keeps it."</span> The spring pushes both ways, so the swing flows back after another exchange time.</li>
+  <li><span>"The spring always does something."</span> With equal starts the gap never changes, and the spring never pushes.</li>
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Hold bob 1 at 4 cm and bob 2 at 2 cm, and watch bob 1's swing shrink only to 2 cm.</li>
-<li>Set the spring to 0.05 N/m, release bob 1 alone, and time the first swap.</li>
+  <li>Set k to 0.20 N/m, then 0.80 N/m, and note the Exchange time each time.</li>
+  <li>Start bob 2 at 2 cm and read bob 1's smallest swing off the graph.</li>
 </ul>
 </section>
 
@@ -2118,12 +2097,16 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-scene">
-  <div class="plot-title">Two pendulums joined by a spring<span class="plot-inline">x<sub>1</sub>, x<sub>2</sub> from rest</span></div>
+  <div class="plot-title">Two pendulums and a spring<span class="plot-inline">x<sub>1</sub>, x<sub>2</sub> from rest</span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 <div class="plot-box" id="panel-trace" data-place="float">
-  <div class="plot-title">Each bob's swing over time<span class="plot-inline">x<sub>1</sub> and x<sub>2</sub> against t</span></div>
+  <div class="plot-title">Bob swings over time<span class="plot-inline">x<sub>1</sub> and x<sub>2</sub> against t</span></div>
   <div class="kit-stage" id="stage-trace"><canvas id="trace"></canvas></div>
+</div>
+<div class="plot-box" id="panel-modes" data-place="float">
+  <div class="plot-title">Energy in each mode<span class="plot-inline">E<sub>s</sub> and E<sub>a</sub> as shares of E</span></div>
+  <div class="kit-stage" id="stage-modes"><canvas id="modes"></canvas></div>
 </div>
 
 
@@ -2136,13 +2119,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-x1">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Bob 1 displacement</span><span class="slider-val" id="p-x1-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-x1" min="-5" max="5" step="0.5" value="4" aria-label="Bob 1 displacement"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Bob 1 starting displacement</span><span class="slider-val" id="p-x1-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-x1" min="-5" max="5" step="0.5" value="4" aria-label="Bob 1 starting displacement"></div>
   <div class="control-range"><span id="p-x1-min">-5</span><span id="p-x1-max">5</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-x2">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Bob 2 displacement</span><span class="slider-val" id="p-x2-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-x2" min="-5" max="5" step="0.5" value="0" aria-label="Bob 2 displacement"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Bob 2 starting displacement</span><span class="slider-val" id="p-x2-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-x2" min="-5" max="5" step="0.5" value="0" aria-label="Bob 2 starting displacement"></div>
   <div class="control-range"><span id="p-x2-min">-5</span><span id="p-x2-max">5</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-k">
@@ -2152,7 +2135,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Two pendulums joined by a spring</option><option value="panel-trace">Each bob's swing over time</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">All panels</option><option value="panel-scene">Two pendulums and a spring</option><option value="panel-trace">Bob swings over time</option><option value="panel-modes">Energy in each mode</option></select>
 </div>
 
 
@@ -2161,10 +2144,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-e1"><span class="stat-label"><span>Bob 1's energy share</span></span><span class="stat-value" id="ro-e1">—</span></div>
-<div class="stat-row" id="row-e2"><span class="stat-label"><span>Bob 2's energy share</span></span><span class="stat-value" id="ro-e2">—</span></div>
-<div class="stat-row" id="row-swap"><span class="stat-label"><span>Swap time</span></span><span class="stat-value highlight" id="ro-swap">—</span></div>
-<div class="stat-row" id="row-wa"><span class="stat-label"><span>Opposite-mode frequency</span></span><span class="stat-value" id="ro-wa">—</span></div>
+<div class="stat-row" id="row-exchange"><span class="stat-label"><span>Exchange time</span></span><span class="stat-value highlight" id="ro-exchange">—</span></div>
+<div class="stat-row" id="row-omegaS"><span class="stat-label"><span>Together frequency</span></span><span class="stat-value" id="ro-omegaS">—</span></div>
+<div class="stat-row" id="row-omegaA"><span class="stat-label"><span>Opposite frequency</span></span><span class="stat-value" id="ro-omegaA">—</span></div>
 </div></div>
 </div></div>
 
@@ -5682,218 +5664,289 @@ window.Kit = (function () {
 (function(f){"use strict";if(!f||!f._parts)return;const{part:y,Box:T,fill:I,edge:j,slab:N,rr:A,contact:B,print:F,num:b,clamp:_,lgrad:H,seg:S,nice:K,fmtTick:O,SANS:W,MONO:C}=f._parts;function k(e,a){const t=S(a,[0,0],[200,0]),p=_(Math.round(b(a.turns,12)),1,80),h=b(a.radius,10),r=Math.max(.8,b(a.wire,2)),M=Math.min(h*.9,t.L*.1),m=Math.max(1,t.L-2*M),d=Math.ceil(p*40),P=-.45*(m/p)/(2*Math.PI),u=a.material==="polished brass"?["#6e4f14","#a87a22","#e5c56a","#fff3c4"]:["#3a434d","#6b7682","#aeb8c2","#eef2f6"];e.save(),e.translate(t.a[0],t.a[1]),e.rotate(t.ang),e.lineCap="round",e.lineJoin="round";const s=[];for(let n=0;n<=d;n++){const i=n/d*p*2*Math.PI;s.push([M+m*n/d+P*Math.sin(i),-h*Math.cos(i),Math.sin(i)])}const c=(n,i,v)=>{e.strokeStyle=i,e.lineWidth=v,e.beginPath();let w=!1;for(let o=1;o<=d;o++)(s[o][2]+s[o-1][2])/2>=0===n?(w||(e.moveTo(s[o-1][0],s[o-1][1]),w=!0),e.lineTo(s[o][0],s[o][1])):w=!1;e.stroke()};e.strokeStyle=u[0],e.lineWidth=r,e.beginPath(),e.moveTo(0,0),e.lineTo(s[0][0],s[0][1]),e.moveTo(s[d][0],s[d][1]),e.lineTo(t.L,0),e.stroke(),c(!1,u[1],r*.85),c(!0,u[0],r+1.2),c(!0,u[2],r*.75),e.globalAlpha=.85,c(!0,u[3],Math.max(.8,r*.25)),e.restore();const x=T().pt(t.a[0],t.a[1],r).pt(t.b[0],t.b[1],r);for(const[n,i]of[[0,-h],[0,h],[t.L,-h],[t.L,h]])x.pt(t.a[0]+t.ux*n+t.nx*i,t.a[1]+t.uy*n+t.ny*i,r+1);return{bbox:x.out(),anchors:{a:t.a,b:t.b,mid:[(t.a[0]+t.b[0])/2,(t.a[1]+t.b[1])/2]},pitch:m/p,turns:p}}const l=(e,a,t)=>({default:a,unit:e,what:t}),g=y("spring",k,{family:"mechanics",what:"a helical coil spring between a and b, seen side-on: back turns dark and thin, front turns lit, straight leads to the hooks. The turns are fixed, so the coils spread as it stretches",options:{a:l("px",[0,0],"one end"),b:l("px",[200,0],"the other end: its length follows the physics"),turns:l("",12,"number of coils"),radius:l("px",10,"coil radius"),wire:l("px",2,"wire thickness (thicker for a stiffer spring)"),material:l("","polished steel","'polished steel' or 'polished brass'")},anchors:["a","b","mid"],for:"SHM, Hooke, coupled oscillators, energy; returns .pitch"}),L=246;g.meta.demo=(e,a)=>{const t=a.part.stand(e,{x:90,y:L,height:220,arm:"rod",reach:90});a.part.spring(e,{a:t.anchors.jaw,b:[t.anchors.jaw[0],t.anchors.jaw[1]+120],turns:14,radius:9}),a.part.spring(e,{a:[230,120],b:[450,120],turns:12,radius:12,wire:2.4}),a.part.spring(e,{a:[230,190],b:[380,190],turns:12,radius:12,wire:2.4})},f._parts.install([g])})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/spring.js:',e);}
+/* kit2d/parts/stand.js */try{
+(function(T){"use strict";if(!T||!T._parts)return;const{part:N,Box:O,fill:R,edge:A,slab:i,rr:z,contact:D,print:C,num:c,clamp:E,lgrad:G,seg:J,nice:L,fmtTick:Q,SANS:U,MONO:V}=T._parts;function H(e,n){const a=c(n.x,100),o=c(n.y,300),h=c(n.height,260),r=n.side==="left"?-1:1,F=c(n.base,h*.5),t=Math.max(5,c(n.rod,h*.026)),s=o-E(c(n.boss,h*.85),t*3,h-t*2),u=c(n.reach,h*.38),x=n.arm==="rod"||n.arm==="none"?n.arm:"clamp",l=Math.max(8,h*.04),M=a-r*F*.22,_=a+r*F*.78,m=Math.min(M,_),p=Math.abs(_-M);D(e,(M+_)/2,o,p*.6,l*.5),i(e,"rubber",m+p*.06,o-3,p*.14,3,1,"y",0),i(e,"rubber",m+p*.8,o-3,p*.14,3,1,"y",0),e.beginPath(),e.moveTo(m,o-3),e.lineTo(m+l*.5,o-3-l),e.lineTo(m+p-l*.5,o-3-l),e.lineTo(m+p,o-3),e.closePath(),e.fillStyle=R(e,"painted steel",{x:m,y:o-3-l,w:p,h:l},"y"),e.fill(),e.lineWidth=1,e.strokeStyle=A("painted steel"),e.stroke(),i(e,"polished steel",a-t/2,o-h,t,h-3-l+1,t/2,"x");const W=[a,o-h],q=[a,o];let j=null,I=[a,s];if(x!=="none"){const g=a+r*u,b=Math.max(4,t*.8);i(e,"polished steel",Math.min(a,g),s-b/2,Math.abs(g-a),b,b/2,"y");const y=t*3.2;if(i(e,"cast iron",a-y/2,s-y/2,y,y,2,"x"),i(e,"polished steel",a-r*(y/2+t*1.4),s-t*.3,t*1.4,t*.6,1,"y"),i(e,"polished steel",a-r*(y/2+t*1.4)-t*.25,s-t*.9,t*.5,t*1.8,1,"x"),x==="clamp"){const f=t*2.6,S=t*1.6,w=g-(r>0?0:f);i(e,"cast iron",w,s-S-1,f,S,2,"y"),i(e,"cast iron",w,s+1,f,S,2,"y"),e.fillStyle="#b9895a",e.fillRect(w+1,s-2,f-2,1.5),e.fillRect(w+1,s+.5,f-2,1.5),i(e,"polished brass",w+f/2-t*.3,s-S-t*1.4,t*.6,t*1.4,1,"x"),i(e,"polished brass",w+f/2-t*.9,s-S-t*1.7,t*1.8,t*.5,1,"y"),j=[g+r*f/2*0,s]}else i(e,"polished steel",g-b,s-b,b*2,b*2,b,"r"),j=[g,s+b];I=[a,s]}const P=O().rect(m,o-3-l,p,l+3).pt((M+_)/2-p*.6,o+l*.5).pt((M+_)/2+p*.6,o+l*.5).rect(a-t/2,o-h,t,h);x!=="none"&&(P.pt(a-r*(t*3.2/2+t*1.4+t*.25),s-t*1.6).pt(a+t*1.6,s+t*1.6).pt(a+r*u,s).pt(a+r*(u+t*2.6)*(x==="clamp"?1:0)+(x==="clamp"?0:r*t),s+(x==="clamp"?t*1.6+1:t)).pt(a+r*u,s-t*1.6-t*1.7),x==="clamp"&&P.pt(a+r*u+(r>0?t*2.6:-t*2.6),s));const K={foot:q,top:W,boss:I};return j&&(K.jaw=j),{bbox:P.out(),anchors:K}}const d=(e,n,a)=>({default:n,unit:e,what:a}),v=N("stand",H,{family:"mechanics",what:"a retort stand: a painted cast base with rubber feet, a steel rod, a boss head with its T-screw, and an arm ending in a clamp (or a plain rod to hang from)",options:{x:d("px",100,"the rod's axis"),y:d("px",300,"the bench line"),height:d("px",260,"rod height"),base:d("px",130,"base length"),rod:d("px",7,"rod width"),boss:d("px",220,"boss height above the bench"),reach:d("px",100,"arm length from the rod"),arm:d("","clamp","'clamp', 'rod' or 'none'"),side:d("","right","'right' or 'left': where the arm reaches")},anchors:["foot","top","boss","jaw"],for:"hanging a spring, a pendulum, a mass; holding a tube or a probe"}),B=246;v.meta.demo=(e,n)=>{n.part.stand(e,{x:120,y:B,height:220,reach:110}),n.part.stand(e,{x:360,y:B,height:200,arm:"rod",side:"left",reach:80})},T._parts.install([v])})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+
+}catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/stand.js:',e);}
 
 ;(function(){var k=(typeof window!=='undefined'?window:globalThis).__SIM_K2;if(k&&typeof Kit!=='undefined'&&Kit&&!Kit.k2)Kit.k2=k;})();
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Coupled Pendulums","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"x1","type":"slider","label":"Bob 1 displacement","quantity":"displacement","min":-5,"max":5,"step":0.5,"default":4,"decimals":1,"unit":"cm","help":"Where bob 1 is held before release, measured right from its resting point.","group":"The start","info":"Sets where bob 1 is held before release","domId":"p-x1"},{"id":"x2","type":"slider","label":"Bob 2 displacement","quantity":"displacement","min":-5,"max":5,"step":0.5,"default":0,"decimals":1,"unit":"cm","help":"Where bob 2 is held before release, measured right from its resting point.","group":"The start","info":"Sets where bob 2 is held before release","domId":"p-x2"},{"id":"k","type":"slider","label":"Spring constant","quantity":"spring constant","min":0,"max":2,"step":0.05,"default":0.4,"decimals":2,"unit":"N/m","help":"Stiffness of the spring joining the bobs; 0 means no coupling.","group":"The spring","info":"Sets how stiff the coupling spring is","domId":"p-k"}],"readouts":[{"id":"e1","label":"Bob 1's energy share","key":"e1Pct","decimals":0,"unit":"%","domId":"ro-e1","rowId":"row-e1"},{"id":"e2","label":"Bob 2's energy share","key":"e2Pct","decimals":0,"unit":"%","domId":"ro-e2","rowId":"row-e2"},{"id":"swap","label":"Swap time","key":"swapTime","decimals":1,"unit":"s","highlight":true,"from":3,"domId":"ro-swap","rowId":"row-swap"},{"id":"wa","label":"Opposite-mode frequency","key":"omegaA","decimals":2,"unit":"rad/s","from":3,"domId":"ro-wa","rowId":"row-wa"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"trace","aspect":null}],"stage":[],"steps":[{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true},{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true},{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"play":true},{"set":{"x1":4,"x2":0,"k":0.4}},{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true},{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true,"try":["x2","play"]},{"set":{"x1":4,"x2":4,"k":0.4},"restart":true,"play":true},{"set":{"x1":4,"x2":0,"k":2},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"swapLabel","type":"toggle","default":false,"what":"shows the swap-time label between the pendulums (it answers the first prediction)"}],"keep":{"canvas":"trace","readouts":["swap"]},"parts":[{"name":"support bar","label":"support bar","what":"The rigid horizontal bar both pendulum strings hang from; it never moves."},{"name":"centimetre scale","label":"centimetre scale","what":"A ruler along the bobs' path for reading each bob's sideways displacement in centimetres."},{"name":"bob 1 energy bar","label":"bob 1 energy bar","what":"A bar under bob 1 showing its share of the total energy, which sloshes as swing passes across."},{"name":"bob 2 energy bar","label":"bob 2 energy bar","what":"A bar under bob 2 showing its share of the total energy, which sloshes as swing passes across."},{"name":"spring","label":"coupling spring","what":"The light coil spring joining the bobs; it squeezes and stretches, and thicker coils mean a stiffer spring."},{"name":"bob 1","label":"bob 1","what":"The blue pendulum bob, 0.20 kg on a 0.50 m string, swinging about its dashed resting line."},{"name":"bob 2","label":"bob 2","what":"The orange pendulum bob, identical to bob 1, swinging about its own dashed resting line."},{"name":"mode energy bars","label":"mode energy bars","what":"Two bars showing the together mode's and opposite mode's shares of total energy; each mode keeps its energy."},{"name":"swap time","label":"swap time","what":"A label giving π/(ω_a − ω_s), the time for the swing to shift from one bob to the other; the shift is complete only when the two mode amplitudes are equal."},{"name":"swing graph","label":"swing graph","what":"A rolling graph of bob 1 (blue) and bob 2 (orange) displacement against time, revealing beats."}],"state":[{"key":"tS","meaning":"elapsed time since release","unit":"s"},{"key":"x1Cm","meaning":"bob 1 displacement from its resting point","unit":"cm"},{"key":"x2Cm","meaning":"bob 2 displacement from its resting point","unit":"cm"},{"key":"e1Pct","meaning":"bob 1's share of total energy","unit":"%"},{"key":"e2Pct","meaning":"bob 2's share of total energy","unit":"%"},{"key":"esPct","meaning":"together mode's share of total energy","unit":"%"},{"key":"eaPct","meaning":"opposite mode's share of total energy","unit":"%"},{"key":"AsCm","meaning":"together-mode amplitude, x1(0) + x2(0)","unit":"cm"},{"key":"AaCm","meaning":"opposite-mode amplitude, x1(0) − x2(0)","unit":"cm"},{"key":"omegaS","meaning":"together-mode angular frequency","unit":"rad/s"},{"key":"omegaA","meaning":"opposite-mode angular frequency","unit":"rad/s"},{"key":"swapTime","meaning":"time for the swing to pass from one bob to the other","unit":"s"},{"key":"exchanges","meaning":"whether motion passes back and forth between the bobs","unit":""},{"key":"swaps","meaning":"number of completed swing transfers so far","unit":""},{"key":"bob1Still","meaning":"whether bob 1 has fallen nearly still","unit":""},{"key":"bob1SwingCm","meaning":"current swing size of bob 1","unit":"cm"},{"key":"bob2SwingCm","meaning":"current swing size of bob 2","unit":"cm"},{"key":"springSqueezeCm","meaning":"how far the spring is stretched or squeezed from natural length","unit":"cm"}]};
-// Two identical spring-coupled pendulums released from rest: the exact normal-mode solution (small swings).
-const GRAV = 9.81, LEN = 0.5, MASS = 0.2, WP = Math.sqrt(GRAV / LEN);   // SI; ω_p = 4.43 rad/s
-const SEP = 0.4;        // resting separation of the bobs in the drawing (m)
-const GAIN = 2.5;       // the few-cm swing is drawn enlarged (silent); the cm scale reads true values
-const WINDOW = 20;      // graph: rolling window (s)
-const BAR_Y = 0.68;     // height of the support bar above the bench (m)
+window.__SIM_MANIFEST = {"title":"Coupled Pendulums","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"x1","type":"slider","label":"Bob 1 starting displacement","quantity":"displacement","min":-5,"max":5,"step":0.5,"default":4,"decimals":1,"unit":"cm","help":"Where bob 1 is pulled before release; + is to the right of its resting line.","group":"The start","info":"Sets bob 1's pull; + is right","domId":"p-x1"},{"id":"x2","type":"slider","label":"Bob 2 starting displacement","quantity":"displacement","min":-5,"max":5,"step":0.5,"default":0,"decimals":1,"unit":"cm","help":"Where bob 2 is pulled before release; + is to the right of its resting line.","group":"The start","info":"Sets bob 2's pull; + is right","domId":"p-x2"},{"id":"k","type":"slider","label":"Spring constant","quantity":"spring constant","min":0,"max":2,"step":0.05,"default":0.4,"decimals":2,"unit":"N/m","help":"Stiffness of the spring joining the bobs; 0 removes it.","group":"The spring","info":"Sets how stiff the coupling spring is","domId":"p-k"}],"readouts":[{"id":"exchange","label":"Exchange time","key":"tExchangeText","highlight":true,"from":2,"domId":"ro-exchange","rowId":"row-exchange"},{"id":"omegaS","label":"Together frequency","key":"omegaS","decimals":2,"unit":"rad/s","domId":"ro-omegaS","rowId":"row-omegaS"},{"id":"omegaA","label":"Opposite frequency","key":"omegaA","decimals":2,"unit":"rad/s","domId":"ro-omegaA","rowId":"row-omegaA"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"trace","aspect":null},{"id":"modes","aspect":null}],"stage":[],"steps":[{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true},{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true},{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true,"try":["play"]},{"set":{"x1":4,"x2":0,"k":0.4}},{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true},{"set":{"x1":4,"x2":0,"k":0.4},"restart":true,"pause":true,"try":["x2","play"]},{"set":{"x1":4,"x2":4,"k":0.4},"restart":true,"play":true},{"set":{"x1":4,"x2":0,"k":1.2},"restart":true,"pause":true,"try":["k"]}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":false,"what":"Draws each bob's swing envelope across the whole graph window, ahead of the run"}],"keep":{"canvas":"trace","readouts":["exchange"]},"parts":[{"name":"left stand","label":"left stand","what":"The upright post holding up the left end of the support bar; it is just the frame."},{"name":"right stand","label":"right stand","what":"The upright post holding up the right end of the support bar; it is just the frame."},{"name":"support bar","label":"support bar","what":"The horizontal bar both pendulum strings hang from; it stays fixed and does not move."},{"name":"bob 1 rest line","label":"bob 1 rest line","what":"A faint dashed vertical line marking where bob 1 hangs at rest; its displacement is measured from here."},{"name":"bob 2 rest line","label":"bob 2 rest line","what":"A faint dashed vertical line marking where bob 2 hangs at rest; its displacement is measured from here."},{"name":"bob 1 energy bar","label":"bob 1 energy","what":"The small bar E1 under bob 1 showing how much of the total energy bob 1's swing currently holds."},{"name":"bob 2 energy bar","label":"bob 2 energy","what":"The small bar E2 under bob 2 showing how much of the total energy bob 2's swing currently holds."},{"name":"bob 1 still spot","label":"bob 1 still marker","what":"A marker that flashes when bob 1 first becomes nearly still, having handed its swing to bob 2."},{"name":"spring","label":"coupling spring","what":"The light coil spring joining the two bobs; its turns stretch and squeeze as their separation changes."},{"name":"bob 1","label":"bob 1","what":"The first pendulum's 0.20 kg bob on a 0.50 m string; its swing is drawn exaggerated."},{"name":"bob 2","label":"bob 2","what":"The second identical pendulum's bob on a 0.50 m string, joined to bob 1 by the spring."},{"name":"position trace","label":"position graph","what":"A rolling graph of both bobs' displacements against time in two colours, showing the beat pattern or steady swings."},{"name":"together mode bar","label":"together mode bar","what":"Bar showing the energy in the together mode, where both bobs swing in step; it stays level."},{"name":"opposite mode bar","label":"opposite mode bar","what":"Bar showing the energy in the opposite mode, where the bobs swing against each other; it stays level."}],"state":[{"key":"t","meaning":"time since release","unit":"s"},{"key":"x1Cm","meaning":"bob 1's current displacement from its rest line","unit":"cm"},{"key":"x2Cm","meaning":"bob 2's current displacement from its rest line","unit":"cm"},{"key":"swing1Cm","meaning":"current swing amplitude of bob 1","unit":"cm"},{"key":"swing2Cm","meaning":"current swing amplitude of bob 2","unit":"cm"},{"key":"springChangeCm","meaning":"current stretch or squeeze of the spring from its natural length","unit":"cm"},{"key":"springMaxChangeCm","meaning":"largest change in spring length during the motion","unit":"cm"},{"key":"springIdle","meaning":"whether the spring never changes length (pure together swing)","unit":""},{"key":"omegaS","meaning":"together-mode angular frequency","unit":"rad/s"},{"key":"omegaA","meaning":"opposite-mode angular frequency","unit":"rad/s"},{"key":"tExchangeText","meaning":"exchange time as shown on the readout","unit":""},{"key":"exchangeTimeS","meaning":"time for the swing to pass from bob 1 to bob 2","unit":"s"},{"key":"hasExchange","meaning":"whether the swing passes between the bobs at all","unit":""},{"key":"fullExchange","meaning":"whether the swing passes across completely","unit":""},{"key":"reachedExchange","meaning":"whether the run has reached bob 1's first near-stillness","unit":""},{"key":"bob1QuietCount","meaning":"number of times bob 1 has become nearly still","unit":""},{"key":"swingsCount","meaning":"number of swings completed","unit":""},{"key":"e1Share","meaning":"bob 1's share of the total energy","unit":"%"},{"key":"e2Share","meaning":"bob 2's share of the total energy","unit":"%"},{"key":"springShare","meaning":"spring's share of the total energy","unit":"%"},{"key":"togetherShare","meaning":"together mode's share of the total energy","unit":"%"},{"key":"oppositeShare","meaning":"opposite mode's share of the total energy","unit":"%"},{"key":"togetherMJ","meaning":"energy in the together mode","unit":"mJ"},{"key":"oppositeMJ","meaning":"energy in the opposite mode","unit":"mJ"},{"key":"totalMJ","meaning":"total energy of the system","unit":"mJ"},{"key":"bob1MJ","meaning":"energy of bob 1's swing","unit":"mJ"},{"key":"bob2MJ","meaning":"energy of bob 2's swing","unit":"mJ"}]};
+// Two identical pendulums (l = 0.50 m, m = 0.20 kg) joined by a light spring k, both released from rest.
+// Exact normal-mode solution: q_s = A_s cos(ws t), q_a = A_a cos(wa t); x1 = (q_s + q_a)/2, x2 = (q_s - q_a)/2.
+const G = 9.81, LEN = 0.5, MASS = 0.2;
+const SX = 3.5;            // sideways swing drawn larger than life (no note on the page)
+const SPACING = 0.5;       // distance between the two pivots (m); spring natural length = bob spacing
+const PIV = 0.80;          // pivot height above the bench (m): the bobs hang well clear of the gauges
+const STAND = 0.50;        // the stands' rods, just outside the bobs' widest sweep (m)
+const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' } };   // the graph cards are light in every setting
 
-// x1cm, x2cm: starting displacements (cm), k (N/m), t (s) -> every quantity in SI
-function phys(x1cm, x2cm, k, t) {
-  const As = (x1cm + x2cm) / 100, Aa = (x1cm - x2cm) / 100;           // normal-coordinate amplitudes (m)
-  const ws = WP, wa = Math.sqrt(WP * WP + 2 * k / MASS);
-  const qs = As * Math.cos(ws * t), qa = Aa * Math.cos(wa * t);
-  const vqs = -As * ws * Math.sin(ws * t), vqa = -Aa * wa * Math.sin(wa * t);
-  const x1 = 0.5 * (qs + qa), x2 = 0.5 * (qs - qa), v1 = 0.5 * (vqs + vqa), v2 = 0.5 * (vqs - vqa);
-  const Es = MASS / 4 * ws * ws * As * As, Ea = MASS / 4 * wa * wa * Aa * Aa, E = Es + Ea;
-  const half = 0.25 * k * (x1 - x2) * (x1 - x2);                       // half the spring's energy to each pendulum
-  const E1 = 0.5 * MASS * v1 * v1 + 0.5 * MASS * WP * WP * x1 * x1 + half;
-  const E2 = 0.5 * MASS * v2 * v2 + 0.5 * MASS * WP * WP * x2 * x2 + half;
-  const dw = wa - ws, c = Math.cos(dw * t);
-  const env1 = 0.5 * Math.sqrt(Math.max(0, As * As + Aa * Aa + 2 * As * Aa * c));
-  const env2 = 0.5 * Math.sqrt(Math.max(0, As * As + Aa * Aa - 2 * As * Aa * c));
-  return { As, Aa, ws, wa, dw, x1, x2, E, Es, Ea, E1, E2, env1, env2 };
+// The modes fixed by the settings (SI units).
+function modes(p) {
+  const a = p.x1 / 100, b = p.x2 / 100, k = p.k;
+  const ws = Math.sqrt(G / LEN), wa = Math.sqrt(G / LEN + 2 * k / MASS);
+  const As = a + b, Aa = a - b;
+  const tex = k > 1e-9 ? Math.PI / (wa - ws) : Infinity;
+  const hasExchange = k > 1e-9 && Math.abs(As) > 1e-9 && Math.abs(Aa) > 1e-9;
+  return { a, b, k, ws, wa, As, Aa, tex, hasExchange, sameSign: As * Aa > 0 };
 }
 
-const cmText = (v) => (v < -0.04 ? '−' : '') + Math.abs(v).toFixed(1) + ' cm';
-// the graph card is a light card in every setting: its own pale ground
-const PAL = { card: { dark: '#f4f6f9', light: '#f4f6f9' } };
+// Positions only (m), for the graph and the drawing.
+function pos(p, t) {
+  const m = modes(p);
+  const qs = m.As * Math.cos(m.ws * t), qa = m.Aa * Math.cos(m.wa * t);
+  return [0.5 * (qs + qa), 0.5 * (qs - qa)];
+}
+
+// The full state at time t: positions, velocities, energies (J), swing envelopes (m).
+function phys(p, t) {
+  const m = modes(p);
+  const cs = Math.cos(m.ws * t), ca = Math.cos(m.wa * t), ss = Math.sin(m.ws * t), sa = Math.sin(m.wa * t);
+  const qs = m.As * cs, qa = m.Aa * ca, vqs = -m.As * m.ws * ss, vqa = -m.Aa * m.wa * sa;
+  const x1 = 0.5 * (qs + qa), x2 = 0.5 * (qs - qa), v1 = 0.5 * (vqs + vqa), v2 = 0.5 * (vqs - vqa);
+  const Es = 0.25 * MASS * (vqs * vqs + m.ws * m.ws * qs * qs);
+  const Ea = 0.25 * MASS * (vqa * vqa + m.wa * m.wa * qa * qa);
+  const E1 = 0.5 * MASS * v1 * v1 + 0.5 * MASS * m.ws * m.ws * x1 * x1;
+  const E2 = 0.5 * MASS * v2 * v2 + 0.5 * MASS * m.ws * m.ws * x2 * x2;
+  const Esp = 0.5 * m.k * (x1 - x2) * (x1 - x2);
+  const E = Es + Ea;
+  const c = Math.cos((m.wa - m.ws) * t);
+  const env1 = 0.5 * Math.sqrt(Math.max(0, m.As * m.As + m.Aa * m.Aa + 2 * m.As * m.Aa * c));
+  const env2 = 0.5 * Math.sqrt(Math.max(0, m.As * m.As + m.Aa * m.Aa - 2 * m.As * m.Aa * c));
+  return { m, x1, x2, v1, v2, Es, Ea, E1, E2, Esp, E, env1, env2 };
+}
+
+// The n-th moment (n >= 1) when bob 1's swing is at its smallest.
+function quietTime(m, n) { return m.sameSign ? (2 * n - 1) * m.tex : 2 * n * m.tex; }
+function quietCount(m, t) {
+  if (!m.hasExchange) return 0;
+  if (m.sameSign) return t >= m.tex ? Math.floor((t - m.tex) / (2 * m.tex)) + 1 : 0;
+  return Math.floor(t / (2 * m.tex));
+}
 
 Kit.sim({
-  state(p, kit) { return { t: 0 }; },
+  state(p) {
+    return { t: 0, quiet: 0, lastQuietT: null, ghostX: null };
+  },
 
-  advance(s, p, dt, kit) { s.t += dt; },                 // real time; exact closed form at the absolute time
-
-  onParam(id, v, s, p, kit) { return 'restart'; },
-
-  formatParam(id, v, kit) {
-    if (id === 'x1' || id === 'x2') {
-      if (Math.abs(v) < 1e-9) return '0.0 cm';
-      return Math.abs(v).toFixed(1) + ' cm ' + (v > 0 ? 'right' : 'left');
+  advance(s, p, dt) {
+    s.t += dt;                                       // 1 s of the pendulums' time per screen second x Speed
+    const m = modes(p);
+    const n = quietCount(m, s.t);
+    if (n > s.quiet) {
+      s.quiet = n;
+      s.lastQuietT = quietTime(m, n);
+      if (s.ghostX === null) s.ghostX = pos(p, s.lastQuietT)[0];
     }
+  },
+
+  onParam() { return 'restart'; },
+
+  formatParam(id, v) {
+    if (id === 'x1' || id === 'x2') return Math.abs(v).toFixed(1) + ' cm' + (v > 0 ? ' right' : v < 0 ? ' left' : '');
     if (id === 'k') return v.toFixed(2) + ' N/m';
     return undefined;
   },
 
-  derive(s, p, kit) {
-    const r = phys(p.x1, p.x2, p.k, s.t);
-    const moving = r.E > 1e-12;
-    const mixed = Math.abs(r.As) > 1e-6 && Math.abs(r.Aa) > 1e-6;
-    const coupled = p.k > 1e-9;
-    const tr = coupled ? Math.PI / r.dw : Infinity;
-    const exchanges = moving && mixed && coupled;
-    const swapTime = !moving ? 'no motion' : !coupled ? 'never' : !mixed ? 'no exchange' : tr;
-    const envMax = 0.5 * (Math.abs(r.As) + Math.abs(r.Aa));
+  derive(s, p) {
+    const r = phys(p, s.t), m = r.m;
+    const share = (e) => (r.E > 1e-15 ? 100 * e / r.E : 0);
+    const minEnv1 = 0.5 * Math.abs(Math.abs(m.As) - Math.abs(m.Aa));
     return {
-      tS: s.t,
-      x1Cm: r.x1 * 100, x2Cm: r.x2 * 100,
-      e1Pct: moving ? 100 * r.E1 / r.E : 0, e2Pct: moving ? 100 * r.E2 / r.E : 0,
-      esPct: moving ? 100 * r.Es / r.E : 0, eaPct: moving ? 100 * r.Ea / r.E : 0,
-      AsCm: r.As * 100, AaCm: r.Aa * 100,
-      omegaS: r.ws, omegaA: r.wa,
-      swapTime, swapTimeS: isFinite(tr) ? tr : 0, exchanges,
-      swaps: exchanges ? Math.floor((s.t / tr + 1) / 2) : 0,          // times bob 1 has reached its quietest point
-      bob1Still: exchanges && r.env1 < 0.15 * envMax,
-      bob1SwingCm: r.env1 * 100, bob2SwingCm: r.env2 * 100,
-      springSqueezeCm: (r.x1 - r.x2) * 100,
+      t: s.t,
+      x1Cm: 100 * r.x1, x2Cm: 100 * r.x2,
+      swing1Cm: 100 * r.env1, swing2Cm: 100 * r.env2,
+      springChangeCm: 100 * (r.x1 - r.x2),
+      springMaxChangeCm: 100 * Math.abs(m.Aa),
+      springIdle: Math.abs(m.Aa) < 1e-9 || m.k < 1e-9,
+      omegaS: m.ws, omegaA: m.wa,
+      tExchangeText: m.hasExchange ? m.tex.toFixed(1) + ' s' : (m.k > 1e-9 ? 'none' : 'never'),
+      exchangeTimeS: m.hasExchange ? m.tex : 0,
+      hasExchange: m.hasExchange,
+      fullExchange: m.hasExchange && minEnv1 < 0.05 * Math.max(Math.abs(m.a), Math.abs(m.b)),
+      reachedExchange: m.hasExchange && s.quiet > 0,
+      bob1QuietCount: s.quiet,
+      swingsCount: Math.floor(s.t * m.ws / (2 * Math.PI)),
+      e1Share: share(r.E1), e2Share: share(r.E2), springShare: share(r.Esp),
+      togetherShare: share(r.Es), oppositeShare: share(r.Ea),
+      togetherMJ: 1000 * r.Es, oppositeMJ: 1000 * r.Ea, totalMJ: 1000 * r.E,
+      bob1MJ: 1000 * r.E1, bob2MJ: 1000 * r.E2,
     };
   },
 
   paint: {
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx;
-      const v = k2.fit(g, [{ x0: -0.36, x1: 1.06, y0: -0.02, y1: 0.76 }], { fill: 0.94 });
+      const v = k2.fit(g, [{ x0: -STAND - 0.07, x1: STAND + 0.07, y0: -0.04, y1: PIV + 0.03 }], { fill: 0.94 });
       const Y = v.y(0);
       k2.setting(g, 'lab', { floorY: Y });
-      const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
-      g.reserve(st.x, st.y + st.h - 110, 110, 110);                    // the tutor's orb
+      const st = v.stage || { w: g.w, h: g.h };
+      const big = Math.min(st.w, st.h);
+      const rb = Math.max(v.len(0.034), big * 0.03, 14);
+      const r1 = -SPACING / 2, r2 = SPACING / 2;
+      const bobAt = (rest, xm) => {
+        const d = SX * xm;
+        return [v.x(rest + d), v.y(PIV - Math.sqrt(LEN * LEN - d * d))];
+      };
 
-      // the support: two stands and a steel bar across them
-      const barY = v.y(BAR_Y), rB = Math.max(v.len(0.035), 18), Lpx = v.len(LEN);
-      const sx = [v.x(-0.2), v.x(SEP + 0.2)];
-      const baseW = Math.max(v.len(0.16), 60), baseH = Math.max(v.len(0.018), 10), rodW = Math.max(v.len(0.012), 7);
-      const rodTop = barY - Math.max(v.len(0.04), 22), barH = Math.max(v.len(0.012), 8);
-      for (const x of sx) {
-        k2.mat.paint(ctx, 'steel', { x: x - rodW / 2, y: rodTop, w: rodW, h: Y - baseH - rodTop + 2 }, { shape: 'round', axis: 'v' });
-        k2.mat.paint(ctx, 'painted', { x: x - baseW / 2, y: Y - baseH, w: baseW, h: baseH }, { shape: 'round', color: 'inkMid' });
-      }
-      k2.mat.paint(ctx, 'steel', { x: sx[0] - rodW, y: barY - barH / 2, w: sx[1] - sx[0] + 2 * rodW, h: barH }, { shape: 'round', axis: 'h' });
-      for (const x of sx) k2.mat.paint(ctx, 'aluminium', { x: x - rodW * 1.3, y: barY - barH * 1.1, w: rodW * 2.6, h: barH * 2.2 }, { shape: 'round' });
-      g.region('support bar', { x: sx[0] - rodW * 1.3, y: barY - barH * 1.1, w: sx[1] - sx[0] + rodW * 2.6, h: barH * 2.2 });
+      // the support: two retort stands and a steel bar across their tops
+      const barY = v.y(PIV + 0.012);
+      const standH = Y - barY + 18;
+      const stL = k2.part.stand(g, { x: v.x(-STAND), y: Y, height: standH, base: Math.max(v.len(0.12), 50), arm: false, side: 'right' });
+      const stR = k2.part.stand(g, { x: v.x(STAND), y: Y, height: standH, base: Math.max(v.len(0.12), 50), arm: false, side: 'left' });
+      if (stL && stL.bbox) g.region('left stand', stL.bbox);
+      if (stR && stR.bbox) g.region('right stand', stR.bbox);
+      const barRect = { x: v.x(-STAND) - 6, y: barY - 5, w: v.x(STAND) - v.x(-STAND) + 12, h: 10 };
+      k2.mat.paint(ctx, 'steel', barRect, { shape: 'round', axis: 'h' });
+      g.region('support bar', { x: barRect.x, y: barRect.y - 4, w: barRect.w, h: barRect.h + 8 });
 
-      // pendulum geometry: true string length, the swing drawn enlarged
-      const piv = [[v.x(0), barY + barH / 2], [v.x(SEP), barY + barH / 2]];
-      const xs = [q.x1Cm / 100, q.x2Cm / 100];
-      const bob = xs.map((x, i) => {
-        const sn = Math.max(-0.9, Math.min(0.9, GAIN * x / LEN));
-        return [piv[i][0] + Lpx * sn, piv[i][1] + Lpx * Math.sqrt(1 - sn * sn)];
-      });
-      const restY = piv[0][1] + Lpx;
-
-      // the centimetre scale under the bobs' path
-      const rulerTop = restY + rB + 10, rulerH = 26, pxPerCm = v.len(GAIN * 0.01);
-      const rx0 = piv[0][0] - 5.6 * pxPerCm, rx1 = piv[1][0] + 5.6 * pxPerCm;
-      k2.mat.paint(ctx, 'pine', { x: rx0, y: rulerTop, w: rx1 - rx0, h: rulerH }, { shape: 'rect', axis: 'h' });
-      for (let i = 0; i < 2; i++) {
-        for (let c = -5; c <= 5; c++) {
-          const xc = piv[i][0] + c * pxPerCm;
-          g.line(xc, rulerTop, xc, rulerTop + (c % 5 === 0 ? 10 : 6), { color: 'ink', width: 1 });
-        }
-        for (const c of [-5, 0, 5]) g.label(c < 0 ? '−5' : String(c), piv[i][0] + c * pxPerCm, rulerTop + rulerH - 1, { size: 12, anchor: 's', font: 'mono', color: 'ink' });
-      }
-      g.label('cm', rx1 + 6, rulerTop + rulerH / 2, { size: 12, anchor: 'w', color: 'inkMid' });
-      g.region('centimetre scale', { x: rx0, y: rulerTop, w: rx1 - rx0 + 28, h: rulerH });
-
-      // resting points
-      for (let i = 0; i < 2; i++) g.line(piv[i][0], piv[i][1] + 6, piv[i][0], rulerTop - 2, { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.8 });
-
-      // pendulum energy bars, one under each bob
-      const eTop = rulerTop + rulerH + 26, eH = 12, eW = Math.max(v.len(0.2), 90);
-      const shares = [q.e1Pct / 100, q.e2Pct / 100];
-      ['bob 1', 'bob 2'].forEach((nm, i) => {
-        const x0 = piv[i][0] - eW / 2;
-        g.rect(x0, eTop, eW, eH, { fill: g.rgba('inkMid', 0.12), color: 'inkMid', radius: 3 });
-        if (shares[i] > 0.003) g.rect(x0, eTop, eW * Math.min(1, shares[i]), eH, { fill: i ? 'series2' : 'series1', radius: 3 });
-        g.label(nm + ' energy', x0, eTop - 3, { size: 13, anchor: 'sw', color: 'ink' });
-        g.region(nm + ' energy bar', { x: x0, y: eTop - 22, w: eW, h: eH + 25 });
-      });
-
-      // the spring between the bobs: thicker wire for a stiffer spring; none at k = 0
-      const a = [bob[0][0] + rB * 0.92, bob[0][1]], b = [bob[1][0] - rB * 0.92, bob[1][1]];
-      if (p.k > 1e-9) k2.part.spring(g, { a, b, turns: 10, radius: Math.max(6, rB * 0.34), wire: 1.2 + 1.4 * p.k, material: 'steel' });
-      g.region('spring', { x: a[0], y: Math.min(a[1], b[1]) - rB * 0.5, w: Math.max(8, b[0] - a[0]), h: Math.abs(b[1] - a[1]) + rB });
-
-      // strings, pivot pins, bobs
-      for (let i = 0; i < 2; i++) {
-        g.line(piv[i][0], piv[i][1], bob[i][0], bob[i][1], { color: 'inkMid', width: 1.5 });
-        k2.mat.paint(ctx, 'brass', { x: piv[i][0] - 4, y: piv[i][1] - 4, w: 8, h: 8 }, { shape: 'circle' });
-        g.ball(bob[i][0], bob[i][1], rB, { color: i ? 'series2' : 'series1', shadow: true });
-        g.region('bob ' + (i + 1), { x: bob[i][0] - rB, y: bob[i][1] - rB, w: 2 * rB, h: 2 * rB });
-        g.label('bob ' + (i + 1), piv[i][0], barY - barH - 4, { size: 13, anchor: 's', color: i ? 'series2' : 'series1' });
+      // resting lines
+      const pivY = v.y(PIV), restBobY = v.y(PIV - LEN);
+      for (const [rest, name] of [[r1, 'bob 1 rest line'], [r2, 'bob 2 rest line']]) {
+        g.line(v.x(rest), pivY, v.x(rest), restBobY + rb + 14, { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.6 });
+        g.region(name, { x: v.x(rest) - 5, y: pivY, w: 10, h: restBobY + rb + 14 - pivY });
       }
 
-      // the two mode-energy bars on the right, with each mode's amplitude and frequency
-      const mx0 = v.x(0.72), mW = Math.max(v.x(1.0) - mx0, 120), mH = 14;
-      const rows = [
-        { y: v.y(0.52), share: q.esPct / 100, text: 'together · ' + cmText(q.AsCm) + ' · ' + q.omegaS.toFixed(2) + ' rad/s' },
-        { y: v.y(0.36), share: q.eaPct / 100, text: 'opposite · ' + cmText(q.AaCm) + ' · ' + q.omegaA.toFixed(2) + ' rad/s' },
-      ];
-      for (const r of rows) {
-        g.rect(mx0, r.y, mW, mH, { fill: g.rgba('inkMid', 0.12), color: 'inkMid', radius: 3 });
-        if (r.share > 0.003) g.rect(mx0, r.y, mW * Math.min(1, r.share), mH, { fill: 'primary', radius: 3 });
-        g.label(r.text, mx0, r.y - 6, { size: 13, anchor: 'sw', color: 'ink' });
+      // energy gauges under each bob: the pendulum's energy as a share of the total
+      const bw = Math.max(v.len(0.035), 16), bh = Math.max(v.len(0.13), 56);
+      const gauges = [[r1, q.e1Share, 'series1', 'E_1', 'w', 'bob 1 energy bar'], [r2, q.e2Share, 'series2', 'E_2', 'e', 'bob 2 energy bar']];
+      for (const [rest, sh, role, lab, side, name] of gauges) {
+        const cx = v.x(rest), top = Y - bh;
+        k2.mat.paint(ctx, 'aluminium', { x: cx - bw * 0.9, y: Y - 7, w: bw * 1.8, h: 7 }, { shape: 'rect' });
+        const tube = { x: cx - bw / 2, y: top, w: bw, h: bh - 7 };
+        g.rect(tube.x, tube.y, tube.w, tube.h, { fill: g.rgba('inkMid', 0.07), color: 'inkMid', radius: 4 });
+        const H = tube.h - 6, f = Math.max(0, Math.min(1, sh / 100));
+        if (f > 0.002) g.rect(tube.x + 3, tube.y + 3 + H * (1 - f), tube.w - 6, H * f, { fill: role, radius: 2 });
+        k2.callout(g, lab, tube, { side, avoid: [{ x: v.x(r1) - v.len(SX * 0.05) - rb - 4, y: v.y(PIV - LEN) - rb - 8, w: v.x(r2) - v.x(r1) + 2 * (v.len(SX * 0.05) + rb + 4), h: 2 * rb + 34 }] });
+        const ext = 52;
+        g.region(name, side === 'w' ? { x: tube.x - ext, y: tube.y - 4, w: tube.w + ext, h: tube.h + 11 } : { x: tube.x, y: tube.y - 4, w: tube.w + ext, h: tube.h + 11 });
       }
-      g.region('mode energy bars', { x: mx0, y: rows[0].y - 24, w: mW, h: rows[1].y + mH - rows[0].y + 24 });
 
-      // the swap time, between the pendulums (staged: it answers the first prediction)
-      const tx = v.x(SEP / 2), ty = v.y(0.58);
-      g.region('swap time', { x: tx - 72, y: ty - 12, w: 144, h: 24 });
-      const tut = kit.tutor || {};
-      const reveal = tut.swapLabel === true || (!kit.free && kit.step >= 3);
-      if (reveal && typeof q.swapTime === 'number') g.label('swap time ' + q.swapTime.toFixed(1) + ' s', tx, ty, { size: 13, anchor: 'c', color: 'ink', backing: true });
-      else if (reveal && (q.swapTime === 'never' || q.swapTime === 'no exchange')) g.label(q.swapTime === 'never' ? 'no coupling' : 'no swap', tx, ty, { size: 13, anchor: 'c', color: 'ink', backing: true });
+      // where bob 1's swing will first be smallest: named from the first frame, drawn once the run reaches it
+      const [gx0, gy0] = bobAt(r1, 0);
+      g.region('bob 1 still spot', { x: gx0 - rb - 4, y: gy0 - rb - 4, w: 2 * rb + 8, h: 2 * rb + 8 });
+      if (s.ghostX !== null) {
+        const [gx, gy] = bobAt(r1, s.ghostX);
+        g.circle(gx, gy, rb, { fill: 'neutral', fillAlpha: 0.35, color: g.rgba('neutral', 0.35) });
+      }
 
-      g.key([
-        { text: 'mode energy', color: 'primary', mark: 'swatch' },
-        { text: 'resting point', color: 'neutral', mark: 'dash' },
-      ]);
+      // strings, spring, bobs
+      const [b1x, b1y] = bobAt(r1, q.x1Cm / 100), [b2x, b2y] = bobAt(r2, q.x2Cm / 100);
+      g.line(v.x(r1), pivY, b1x, b1y, { color: 'inkMid', width: 1.4 });
+      g.line(v.x(r2), pivY, b2x, b2y, { color: 'inkMid', width: 1.4 });
+
+      const dx = b2x - b1x, dy = b2y - b1y, dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+      const sa = [b1x + ux * rb * 0.9, b1y + uy * rb * 0.9], sb = [b2x - ux * rb * 0.9, b2y - uy * rb * 0.9];
+      const springBox = { x: v.x(r1) + rb, y: restBobY - rb, w: v.len(SPACING) - 2 * rb, h: 2 * rb };
+      if (p.k > 1e-9) {
+        // a stiffer spring is drawn in thicker wire (the cause, seen)
+        const sp = k2.part.spring(g, { a: sa, b: sb, turns: 16, radius: rb * 0.42, wire: 1.2 + 1.1 * p.k, material: 'steel' });
+        const bb = (sp && sp.bbox) || { x: Math.min(sa[0], sb[0]), y: Math.min(sa[1], sb[1]) - rb * 0.5, w: Math.abs(sb[0] - sa[0]), h: rb };
+        g.region('spring', { x: bb.x, y: Math.min(bb.y, springBox.y) - 28, w: bb.w, h: Math.max(bb.h, springBox.h) + 28 });
+        k2.callout(g, 'spring', springBox, { side: 'n', avoid: [springBox] });
+      } else {
+        g.region('spring', { x: springBox.x, y: springBox.y, w: springBox.w, h: springBox.h });
+      }
+
+      for (const [bx, by, role, name] of [[b1x, b1y, 'series1', 'bob 1'], [b2x, b2y, 'series2', 'bob 2']]) {
+        k2.mat.paint(ctx, 'painted', { x: bx - rb, y: by - rb, w: 2 * rb, h: 2 * rb }, { shape: 'circle', axis: 'radial', color: role });
+        g.region(name, { x: bx - rb - 3, y: by - rb - 3, w: 2 * rb + 6, h: 2 * rb + 6 });
+      }
+      for (const rest of [r1, r2]) {
+        k2.mat.paint(ctx, 'steel', { x: v.x(rest) - 5, y: pivY - 5, w: 10, h: 10 }, { shape: 'circle', axis: 'radial' });
+      }
+
+      // a short pulse on bob 1 at the moment its swing is smallest
+      if (s.lastQuietT !== null) {
+        const u = (s.t - s.lastQuietT) / 1.0;
+        if (u >= 0 && u < 1) g.circle(b1x, b1y, rb * (1.15 + 1.1 * u), { color: g.rgba('series1', 0.8 * (1 - u)), width: 2 });
+      }
+
+      // still names for the bobs, just under each bob's lowest point (a swinging bob only rises, so it never covers them)
+      for (const [rest, name] of [[r1, 'bob 1'], [r2, 'bob 2']]) {
+        g.label(name, v.x(rest), restBobY + rb + 6, { size: 12, color: 'ink', anchor: 'n', backing: true });
+      }
     },
 
     trace(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const rect = g.inset(null, 12, 14, 46, 62);
-      const tEnd = Math.max(WINDOW, s.t), t0 = tEnd - WINDOW;
-      const v = g.view({ x0: t0, x1: tEnd, y0: -6, y1: 9 }, rect);   // headroom above +5 cm keeps the key off the traces
-      g.axes(v, { x: { labels: 5, grid: 5, title: 'time (s)', decimals: 0 }, y: { labels: [-5, 0, 5], grid: 5, title: 'displacement (cm)' } });
-      g.line(v.x(t0), v.y(0), v.x(tEnd), v.y(0), { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.6 });
-      g.region('swing graph', v.rect);
+      const W = 20, YM = 6;
+      const tA = Math.max(0, s.t - W);
+      const rect = g.inset(null, 30, 14, 46, 62);
+      const v = g.view({ x0: tA, x1: tA + W, y0: -YM, y1: YM }, rect);
+      g.axes(v, { x: { step: 5, labels: 5, title: 'time (s)', decimals: 0 },
+                  y: { step: 3, labels: [-6, -3, 0, 3, 6], title: 'swing from rest (cm)' } });
+      g.line(v.x(tA), v.y(0), v.x(tA + W), v.y(0), { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.6 });
+      g.region('position trace', v.rect);
+      const m = modes(p);
+      const env = (t, sgn) => 50 * Math.sqrt(Math.max(0, m.As * m.As + m.Aa * m.Aa + sgn * 2 * m.As * m.Aa * Math.cos((m.wa - m.ws) * t)));
 
-      // the kept run: bob 1's trace, faint
-      const kept = kit.kept;
-      if (kept && kept.p && kept.s && kept.s.t > t0) {
-        const kp = kept.p, ks = kit.keptStyle || { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 };
-        g.plot(v, (t) => phys(kp.x1, kp.x2, kp.k, t).x1 * 100, Object.assign({}, ks, { x0: Math.max(t0, 0), x1: Math.min(tEnd, kept.s.t), samplesPerPx: 2 }));
-        if (g.drewKept) g.drewKept(v.rect);
+      // tutor forecast: the swing envelopes across the window
+      if (kit.tutor && kit.tutor.forecast) {
+        g.plot(v, (t) => env(t, 1), { x0: tA, x1: tA + W, color: 'series1', width: 1.5, dash: [6, 5], alpha: 0.6 });
+        g.plot(v, (t) => env(t, -1), { x0: tA, x1: tA + W, color: 'series2', width: 1.5, dash: [6, 5], alpha: 0.6 });
       }
 
-      // this run, generated as it goes
+      // a kept run: its bob 1 trace, faint, shifted a few px so equal runs both stay in view
+      if (kit.kept && kit.kept.p && kit.kept.s) {
+        const kp = kit.kept.p, kEnd = Math.min(kit.kept.s.t || 0, tA + W);
+        if (kEnd > tA) {
+          const off = 3 / Math.max(1e-6, Math.abs(v.y(0) - v.y(1)));
+          const ks = kit.keptStyle || { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 };
+          g.plot(v, (t) => 100 * pos(kp, t)[0] + off, Object.assign({}, ks, { x0: tA, x1: kEnd, samplesPerPx: 2 }));
+          if (g.drewKept) g.drewKept(v.rect);
+        }
+      }
+
       if (s.t > 1e-6) {
-        const a = Math.max(t0, 0);
-        g.plot(v, (t) => phys(p.x1, p.x2, p.k, t).x2 * 100, { x0: a, x1: s.t, color: 'series2', width: 2.5, samplesPerPx: 2 });
-        g.plot(v, (t) => phys(p.x1, p.x2, p.k, t).x1 * 100, { x0: a, x1: s.t, color: 'series1', width: 2.5, samplesPerPx: 2 });
+        g.plot(v, (t) => 100 * pos(p, t)[1], { x0: tA, x1: s.t, color: 'series2', width: 2.5, samplesPerPx: 2 });
+        g.plot(v, (t) => 100 * pos(p, t)[0], { x0: tA, x1: s.t, color: 'series1', width: 2.5, samplesPerPx: 2 });
       }
       g.dot(v.x(s.t), v.y(q.x2Cm), 4, 'series2', true);
       g.dot(v.x(s.t), v.y(q.x1Cm), 4, 'series1', true);
 
-      // the event on the trace: bob 1 at its quietest, once the run has reached it
-      if (q.exchanges && q.swapTimeS > 0 && s.t >= q.swapTimeS && q.swapTimeS >= t0) {
-        const te = q.swapTimeS, xe = phys(p.x1, p.x2, p.k, te).x1 * 100;
-        g.dot(v.x(te), v.y(xe), 5, 'series1');
-        const ratio = Math.abs(Math.abs(q.AsCm) - Math.abs(q.AaCm)) / (Math.abs(q.AsCm) + Math.abs(q.AaCm));
-        if (ratio < 0.15) g.label('bob 1 still', v.x(te), v.y(5.8), { size: 12, anchor: 'n', color: 'series1', backing: true });
+      // events: each moment bob 1's swing is smallest, marked on its trace
+      if (m.hasExchange && s.quiet > 0) {
+        const lab = q.fullExchange ? 'bob 1 still' : 'smallest swing';
+        let last = null;
+        for (let n = 1; n <= s.quiet; n++) {
+          const te = quietTime(m, n);
+          if (te < tA) continue;
+          const y = 100 * pos(p, te)[0];
+          g.dot(v.x(te), v.y(y), 5, 'series1');
+          last = te;
+        }
+        if (last !== null) g.label(lab, v.x(last), v.y(-YM * 0.62), { size: 12, color: 'series1', anchor: 'n', backing: true });
       }
 
-      g.key([
-        { text: 'bob 1', color: 'series1', mark: 'line' },
-        { text: 'bob 2', color: 'series2', mark: 'line' },
-      ]);
+      // key, above the plot
+      const ky = rect.y - 15;
+      g.line(rect.x, ky, rect.x + 18, ky, { color: 'series1', width: 2.5 });
+      g.label('bob 1', rect.x + 24, ky, { size: 12, color: 'ink', anchor: 'w' });
+      g.line(rect.x + 82, ky, rect.x + 100, ky, { color: 'series2', width: 2.5 });
+      g.label('bob 2', rect.x + 106, ky, { size: 12, color: 'ink', anchor: 'w' });
+    },
+
+    modes(g, s, p, q, kit) {
+      g.rect(0, 0, g.w, g.h, { fill: PAL.card });
+      const rect = g.inset(null, 28, 18, 52, 66);
+      const v = g.view({ x0: 0, x1: 2, y0: 0, y1: 100 }, rect);
+      g.axes(v, { x: { labels: false }, y: { step: 25, labels: [0, 50, 100], title: 'share of energy (%)' } });
+      const bars = [
+        { c: 0.5, f: q.togetherShare, role: 'series3', name: 'together', w: q.omegaS },
+        { c: 1.5, f: q.oppositeShare, role: 'secondary', name: 'opposite', w: q.omegaA },
+      ];
+      for (const b of bars) {
+        const x0 = v.x(b.c - 0.28), x1 = v.x(b.c + 0.28), base = v.y(0);
+        const f = Math.max(0, Math.min(100, b.f)), top = v.y(f);
+        if (base - top > 0.5) g.rect(x0, top, x1 - x0, base - top, { fill: b.role, radius: 2 });
+        g.label(Math.round(f) + '%', v.x(b.c), top - 4, { size: 12, color: b.role, anchor: 's', font: 'mono' });
+        g.label(b.name, v.x(b.c), base + 6, { size: 12, color: 'ink', anchor: 'n' });
+        g.label(kit.fmt(b.w, 2, 'rad/s'), v.x(b.c), base + 22, { size: 12, color: 'inkMid', anchor: 'n', font: 'mono' });
+        g.region(b.name + ' mode bar', { x: x0 - 8, y: v.y(100) - 18, w: x1 - x0 + 16, h: base - v.y(100) + 52 });
+      }
     },
   },
 });</script>
@@ -6006,8 +6059,6 @@ Kit.sim({
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
 .replace(/√/g,'root ')
-.replace(/π/g,'pi')
-.replace(/ω/g,'omega')
 .replace(/ℓ/g,'l')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
@@ -6268,26 +6319,26 @@ const cgSteps = [
   {
     sel: "#box-x1",
     mode: "hide",
-    title: "Bob 1 displacement",
-    text: "Where bob 1 is held before release, measured right from its resting point."
+    title: "Bob 1 starting displacement",
+    text: "Where bob 1 is pulled before release; + is to the right of its resting line."
   },
   {
     sel: "#box-x2",
     mode: "hide",
-    title: "Bob 2 displacement",
-    text: "Where bob 2 is held before release, measured right from its resting point."
+    title: "Bob 2 starting displacement",
+    text: "Where bob 2 is pulled before release; + is to the right of its resting line."
   },
   {
     sel: "#box-k",
     mode: "hide",
     title: "Spring constant",
-    text: "Stiffness of the spring joining the bobs; 0 means no coupling."
+    text: "Stiffness of the spring joining the bobs; 0 removes it."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Bob 1's energy share, Bob 2's energy share."
+    text: "Live values: Together frequency, Opposite frequency."
   },
   {
     sel: null,
@@ -6488,9 +6539,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Releases bob 1 alone with a stiffer spring of 1 N/m.", scene: {"x1":4,"x2":0,"k":1,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Releases bob 1 from 4 cm with bob 2 at rest and a 0.4 N/m spring.", scene: {"x1":4,"x2":0,"k":0.4,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"scene","region":"spring","label":"the coupling spring"},null,{"target":"scene","region":"bob 2 energy bar","label":"bob 2's share"},{"target":"scene","region":"mode energy bars","label":"fixed mode energies"},null,{"target":"scene","region":"spring","label":"watch the spring"},{"target":"scene","region":"bob 1 energy bar","label":"a steady half share"},{"target":"scene","region":"swap time","label":"a shorter swap"}];</script>
+window.__giSpots = [{"target":"scene","region":"spring","label":"the light spring"},null,{"target":"scene","region":"bob 2 energy bar","label":"bob 2's energy"},{"target":"modes","region":"opposite mode bar","label":"opposite mode energy"},null,{"target":"scene","region":"spring","label":"watch the coils"},{"target":"scene","region":"spring","label":"spring keeps its length"},{"target":"trace","region":"position trace","label":"both bobs' swings"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -7050,7 +7101,7 @@ window.__giSpots = [{"target":"scene","region":"spring","label":"the coupling sp
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
 'Welcome to coupled pendulums.',
-'Two identical pendulums hang side by side, their bobs joined by a light spring. Pull one aside and let go. What happens to the other one?',    'Choose how you would like to begin.',
+'Two identical pendulums hang side by side, joined by a light spring. If you pull one aside and let go, where does its swing end up?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7615,57 +7666,71 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>
-/* Coupled Pendulums · the sheet's figure colours (bob 1 blue, bob 2 orange, mode teal), dark and light */
-.phys-art .cp-f1{fill:#5aa6e6;} .phys-art .cp-f2{fill:#f0a43a;} .phys-art .cp-fm{fill:#2fb5c9;}
-.phys-art .cp-s1{stroke:#5aa6e6;} .phys-art .cp-s2{stroke:#f0a43a;} .phys-art .cp-sm{stroke:#2fb5c9;}
-.phys-art .cp-t1{fill:#7fbcf0;} .phys-art .cp-t2{fill:#f3b45a;} .phys-art .cp-tm{fill:#4cc6d8;}
-html[data-theme="light"] .phys-art .cp-f1, body.light-theme .phys-art .cp-f1{fill:#0b5a98;}
-html[data-theme="light"] .phys-art .cp-f2, body.light-theme .phys-art .cp-f2{fill:#c97a00;}
-html[data-theme="light"] .phys-art .cp-fm, body.light-theme .phys-art .cp-fm{fill:#0e7490;}
-html[data-theme="light"] .phys-art .cp-s1, body.light-theme .phys-art .cp-s1{stroke:#0b5a98;}
-html[data-theme="light"] .phys-art .cp-s2, body.light-theme .phys-art .cp-s2{stroke:#c97a00;}
-html[data-theme="light"] .phys-art .cp-sm, body.light-theme .phys-art .cp-sm{stroke:#0e7490;}
-html[data-theme="light"] .phys-art .cp-t1, body.light-theme .phys-art .cp-t1{fill:#0b5a98;}
-html[data-theme="light"] .phys-art .cp-t2, body.light-theme .phys-art .cp-t2{fill:#9a5b00;}
-html[data-theme="light"] .phys-art .cp-tm, body.light-theme .phys-art .cp-tm{fill:#0e7490;}
-/* display equations written as text */
-.phys-art .cp-eq{font-family:"STIX Two Text",Georgia,"Times New Roman",serif;font-size:1.12em;text-align:center;line-height:1.75;margin:.15em 0;}
-.phys-art .cp-eq sub{font-size:.7em;}
+/* Coupled Pendulums · sheet figure colours (the sim's bob and mode colours), dark then light */
+.cp-f1{fill:#5aa9e6;} .cp-f2{fill:#f2a93b;} .cp-gn{fill:#34c28f;} .cp-pu{fill:#a78bfa;}
+.cp-s1{stroke:#5aa9e6;} .cp-s2{stroke:#f2a93b;}
+html[data-theme="light"] .cp-f1, body.light-theme .cp-f1{fill:#0b5a98;}
+html[data-theme="light"] .cp-f2, body.light-theme .cp-f2{fill:#c97a00;}
+html[data-theme="light"] .cp-gn, body.light-theme .cp-gn{fill:#00825a;}
+html[data-theme="light"] .cp-pu, body.light-theme .cp-pu{fill:#6d28d9;}
+html[data-theme="light"] .cp-s1, body.light-theme .cp-s1{stroke:#0b5a98;}
+html[data-theme="light"] .cp-s2, body.light-theme .cp-s2{stroke:#c97a00;}
+.phys-art .ps-math{font-family:"STIX Two Text",Georgia,"Times New Roman",serif;font-size:1.1em;text-align:center;line-height:1.7;padding:.2em 0;}
+.phys-art .ps-math sub{font-size:.72em;}
 </style>
 <script>
 (function(){
   'use strict';
-  /* fill the hero with one panel ("panel-scene" or "panel-trace"); fall back to all panels */
-  function view(id){
-    var sel = document.getElementById('kit-view'); if (!sel) return;
-    var want = 'panel-' + id;
-    if (sel.options) {
-      var ok = false, i;
-      for (i = 0; i < sel.options.length; i++) { if (sel.options[i].value === want) { ok = true; break; } }
-      if (!ok) { for (i = 0; i < sel.options.length; i++) { if (sel.options[i].value === 'all') { want = 'all'; ok = true; break; } } }
-      if (!ok) return;
+  var G = 9.81, LEN = 0.5, MASS = 0.2;
+
+  function view(v){
+    var sel = document.getElementById('kit-view');
+    if (!sel) return;
+    if (sel.options && sel.options.length) {
+      var ok = false;
+      for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === v) { ok = true; break; } }
+      if (!ok) v = 'all';
     }
-    sel.value = want;
+    sel.value = v;
     sel.dispatchEvent(new Event('change'));
   }
 
-  /* See-it map: every entry fixes all three controls on purpose */
   window.__psShow = {
-    start:     { msg: 'Bob 1 released from 4 cm right, bob 2 from rest, spring 0.40 N/m.',
-                 scene: { x1: 4, x2: 0, k: 0.4, launch: true }, run() { view('scene'); } },
-    together:  { msg: 'Both bobs released from 4 cm right: the together mode alone.',
-                 scene: { x1: 4, x2: 4, k: 0.4, launch: true }, run() { view('scene'); } },
-    opposite:  { msg: 'Bob 1 from 4 cm right, bob 2 from 4 cm left: the opposite mode alone.',
-                 scene: { x1: 4, x2: -4, k: 0.4, launch: true }, run() { view('scene'); } },
-    beat:      { msg: 'Bob 1 released alone, spring 0.40 N/m: the swing graph fills the view.',
-                 scene: { x1: 4, x2: 0, k: 0.4, launch: true }, run() { view('trace'); } },
-    energy:    { msg: 'Bob 1 released alone, spring 0.40 N/m: compare the bars under the bobs with the teal bars.',
-                 scene: { x1: 4, x2: 0, k: 0.4, launch: true }, run() { view('scene'); } },
-    stiff:     { msg: 'Bob 1 released alone with the stiffest spring, 2 N/m.',
-                 scene: { x1: 4, x2: 0, k: 2, launch: true }, run() { view('trace'); } },
-    uncoupled: { msg: 'Bob 1 released alone with the spring set to 0 N/m.',
-                 scene: { x1: 4, x2: 0, k: 0, launch: true }, run() { view('scene'); } }
+    setup:    { msg: 'Bob 1 released from rest at <b>4 cm right</b>, bob 2 at rest, spring <b>0.40 N/m</b>.',
+                scene: { x1: 4, x2: 0, k: 0.4, launch: true }, run() { view('all'); } },
+    together: { msg: 'Both bobs released from <b>4 cm right</b>: the together mode.',
+                scene: { x1: 4, x2: 4, k: 0.4, launch: true }, run() { view('all'); } },
+    opposite: { msg: 'Bob 1 from <b>4 cm right</b>, bob 2 from <b>4 cm left</b>: the opposite mode.',
+                scene: { x1: 4, x2: -4, k: 0.4, launch: true }, run() { view('all'); } },
+    partial:  { msg: 'Bob 1 from <b>4 cm</b>, bob 2 from <b>2 cm</b>, both to the right: a mixed start.',
+                scene: { x1: 4, x2: 2, k: 0.4, launch: true }, run() { view('all'); } },
+    beat:     { msg: 'Bob 1 released alone from <b>4 cm</b>, shown on the swing graph.',
+                scene: { x1: 4, x2: 0, k: 0.4, launch: true }, run() { view('panel-trace'); } },
+    stiff:    { msg: 'Bob 1 alone from 4 cm with a stiffer spring, <b>k = 1.20 N/m</b>.',
+                scene: { x1: 4, x2: 0, k: 1.2, launch: true }, run() { view('all'); } },
+    nospring: { msg: 'Bob 1 alone from 4 cm with <b>no spring</b> (k = 0).',
+                scene: { x1: 4, x2: 0, k: 0, launch: true }, run() { view('all'); } }
   };
+
+  /* §06 live line: the sim's own formulas at the current settings */
+  function refresh(){
+    try {
+      var el = document.getElementById('cp-live');
+      var p = window.__kit && window.__kit.p;
+      if (!el || !p) return;
+      var x1 = Number(p.x1), x2 = Number(p.x2), k = Number(p.k);
+      if (!isFinite(x1) || !isFinite(x2) || !isFinite(k)) return;
+      var ws = Math.sqrt(G / LEN), wa = Math.sqrt(G / LEN + 2 * k / MASS);
+      var As = x1 / 100 + x2 / 100, Aa = x1 / 100 - x2 / 100;
+      var has = k > 1e-9 && Math.abs(As) > 1e-9 && Math.abs(Aa) > 1e-9;
+      var txt = has ? (Math.PI / (wa - ws)).toFixed(1) + ' s' : (k > 1e-9 ? 'none' : 'never');
+      var tail = '';
+      if (txt === 'none') tail = ' (your start is a single mode)';
+      el.innerHTML = '<b>Your sim now.</b> At k = ' + k.toFixed(2) + ' N/m: \u03c9<sub>a</sub> = ' + wa.toFixed(2) +
+        ' rad/s, and the Exchange time reads ' + txt + tail + '.';
+    } catch (e) { /* keep the static line */ }
+  }
+  window.__psRefresh = refresh;
 })();
 </script>
 <style id="sb-sheet-head">
