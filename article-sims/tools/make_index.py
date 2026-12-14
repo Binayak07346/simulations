@@ -53,6 +53,8 @@ def title_of(r):
 
 def sim(r, order):
     note = ("Same sim as " + r["shared_with"].upper()) if r.get("shared_with") else ("Alternative version" if r.get("variant") else "")
+    if r.get("second_sim"):
+        note = "Second sim for this article"
     if r.get("article_match") == "probable":
         note = (note + "; " if note else "") + "article match not confirmed"
     at = title_of(r)
