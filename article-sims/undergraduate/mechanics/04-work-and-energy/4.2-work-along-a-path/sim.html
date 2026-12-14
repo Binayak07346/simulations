@@ -5862,6 +5862,8 @@ Kit.sim({
       ctx.restore();
       g.line(bx - bw * 0.2, top + bh * 0.22, bx + bw * 0.2, top + bh * 0.22, { color: 'inkMid', width: 2.5, cap: 'round' });
       g.region('bag', box(bagBox.x, bagBox.y, bagBox.x + bagBox.w, bagBox.y + bagBox.h, 4, 20));
+      // the bag is carried at a steady pace by a person, against its weight or the friction (farm review 14 Dec)
+      if (kit.playing) g.label('carried at a steady pace by you', bx, top - 6, { anchor: 's', size: 13, color: 'warm', backing: true });
 
       // the force on the bag (gray) and its component along the path (teal), on one scale
       const fx1 = bx + L(q.Fx * ARROW_M_PER_N), fy1 = by - L(q.Fy * ARROW_M_PER_N);

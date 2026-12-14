@@ -5926,6 +5926,8 @@ Kit.sim({
         dx0 = Math.min(dx0, D[0] - rr - 56); dx1 = Math.max(dx1, D[0] + rr); dy0 = Math.min(dy0, D[1] - rr); dy1 = Math.max(dy1, D[1] + rr);
       }
       const dockBox = { x: dx0 - 6, y: dy0 - 6, w: dx1 - dx0 + 12, h: dy1 - dy0 + 12 };
+      // each charge is carried in slowly by an outside agent, doing the work the tally counts (farm review 14 Dec)
+      if (kit.playing) g.label('you carry each charge in slowly', dockBox.x + dockBox.w / 2, dockBox.y + dockBox.h + 4, { anchor: 'n', size: 13, color: 'warm', backing: true });
       g.region('waiting charges', dockBox);
 
       // the charges: solid discs sized by magnitude, red positive, blue negative, a dashed ring at zero

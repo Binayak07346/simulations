@@ -5982,6 +5982,8 @@ Kit.sim({
       // the test charge and its arrows: E (purple) and E's component along the step
       g.ball(T[0], T[1], tstR, { color: 'positive', shadow: true });
       g.region('test charge', { x: T[0] - tstR - 4, y: T[1] - tstR - 4, w: 2 * tstR + 8, h: 2 * tstR + 8 });
+      // the test charge is carried by a hand at a steady pace, with or against the field (farm review 14 Dec)
+      if (kit.playing) g.label('carried slowly by you', T[0], T[1] + tstR + 8, { anchor: 'n', size: 13, color: 'warm', backing: true });
       // tail at the centre; the part beyond the ball grows as √|E| (still ordered by |E|), never hidden inside the ball
       const Epx = Math.abs(F.Er) < 1e-9 ? 0 : Math.min(0.3 * big, tstR + Math.max(18, 0.12 * big * Math.sqrt(Math.abs(F.Er) / E_REF)));
       const dir = Math.sign(F.Er) || 1, ex = F.ux * dir, ey = F.uy * dir;

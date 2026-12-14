@@ -6005,6 +6005,8 @@ Kit.sim({
         if (L > 4) g.arrow(mx, ay, mx + sgnF * L, ay, { color: 'bad', width: 3, head: 10 });
       }
       g.region('force on the magnet', { x: mx - Lmax - 6, y: ay - 10, w: 2 * Lmax + 12, h: 20 });
+      // the magnet is moved by a hand at a steady speed, against the force drawn on it (farm review 14 Dec)
+      if (q.moving && (s.phase === 'in' || s.phase === 'out')) g.label(s.phase === 'in' ? 'your hand pushes it in at a steady speed' : 'your hand pulls it out at a steady speed', mx, ay - 14, { anchor: 's', size: 13, color: 'warm', backing: true });
 
       // the induced pole on the coil's near (right) face, while current flows
       const faceX = cx + halfL;
