@@ -5872,8 +5872,11 @@ Kit.sim({
       const footH = q.landed ? dock0 : deckA + (dock0 - deckA) * fr;
       const footY = Y(footH);
       const who = m < 48 ? 'kid' : m < 62 ? 'teen' : 'man';
-      const moving = s.t > 0 && !q.landed;
-      const phase = s.t <= r.T ? 0.25 * (s.t / r.T) : (0.25 + (xYou - xAtT) / 1.4) % 1;
+      const moving = s.t > 0;   // the run stops at the instant the feet touch the dock: still mid-step, at the speed shown
+      // stride near 1.4 m, fitted so the touchdown falls on a whole half-cycle (phase 0 or 0.5): feet wide apart, mid-step
+      const dWalk = Math.max(0.05, X_LAND - xAtT), halves = Math.max(1, Math.round((dWalk / 1.4 + 0.25) * 2));
+      const stride = dWalk / (halves / 2 - 0.25);
+      const phase = s.t <= r.T ? 0.25 * (s.t / r.T) : (0.25 + (xYou - xAtT) / stride) % 1;
       const per = moving
         ? k2.part.person(g, { who, pose: 'walk', phase, facing: 'right', x: X(xYou), y: footY, ppm })
         : k2.part.person(g, { who, pose: 'stand', phase: 0, facing: 'right', x: X(xYou), y: footY, ppm });

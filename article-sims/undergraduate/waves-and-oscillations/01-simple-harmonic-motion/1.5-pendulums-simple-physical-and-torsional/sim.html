@@ -5852,18 +5852,20 @@ Kit.sim({
       g.region('angle arc', { x: Px - 84, y: Py - 4, w: arcR + 84, h: arcR + 30 });
 
       // the pull along the arc, mg sin θ, to one scale for every mass at this release angle
-      const kF = 0.36 * big / (2.0 * G * Math.max(Math.sin(Math.min(a0, Math.PI / 2)), Math.sin(5 * DEG)));
+      // drawn from the bob's surface, so the whole length shows: the heaviest bob's pull at release is 0.2 of the stage
+      const kF = 0.2 * big / (2.0 * G * Math.max(Math.sin(Math.min(a0, Math.PI / 2)), Math.sin(5 * DEG)));
       const ths = Math.atan2(Bx - Px, By - Py);           // the drawn angle from the downward vertical
       const F = p.mass * G * Math.sin(ths);
-      const ax = -F * Math.cos(ths) * kF, ay = F * Math.sin(ths) * kF;
-      const tipX = Bx + ax, tipY = By + ay;
-      g.arrow(Bx, By, tipX, tipY, { color: 'bad', width: 4, head: 12 });
+      const ax = -F * Math.cos(ths) * kF, ay = F * Math.sin(ths) * kF, aL = Math.hypot(ax, ay);
+      const ux = aL > 1e-9 ? ax / aL : 0, uy = aL > 1e-9 ? ay / aL : 0;
+      const baseX = Bx + ux * rB, baseY = By + uy * rB, tipX = baseX + ax, tipY = baseY + ay;
+      if (aL > 1) g.arrow(baseX, baseY, tipX, tipY, { color: 'bad', width: 4, head: Math.min(12, Math.max(6, 0.6 * aL)) });
       g.region('restoring pull', { x: Math.min(Bx, tipX) - 10, y: Math.min(By, tipY) - 10, w: Math.abs(tipX - Bx) + 20, h: Math.abs(tipY - By) + 20 });
       // its still name, with a thin dotted leader to the arrow
       const stX = (v.stage && v.stage.x) || 0, stY = (v.stage && v.stage.y) || 0, Rl = Lpx + rB + 40;
       const lx = Math.max(stX + 50, Math.min(stX + st.w - 60, Px + Rl * Math.sin(a0)));
       const ly = Math.max(stY + 16, Math.min(Y - 22, Py + Rl * Math.cos(a0) - 20));
-      const mx = (Bx + tipX) / 2, my = (By + tipY) / 2;
+      const mx = (baseX + tipX) / 2, my = (baseY + tipY) / 2;
       g.line(lx, ly, mx, my, { color: 'neutral', width: 1, dash: [2, 3] });
       g.label('mg sin θ', lx, ly, { size: 13, color: 'bad', anchor: 'n', backing: true });
 

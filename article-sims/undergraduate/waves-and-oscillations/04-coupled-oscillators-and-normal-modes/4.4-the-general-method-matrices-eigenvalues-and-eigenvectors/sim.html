@@ -5859,6 +5859,12 @@ Kit.sim({
       // a still marker on the crossing of the mode being played (all three for the mixture)
       const M = modes(p.massRatio);
       const idx = p.start === 'pull1' ? [0, 1, 2] : [START_IDX[p.start]];
+      // every crossing is ringed and numbered by its mode, so two close roots still read as two (review 14 Dec)
+      for (let j = 0; j < 3; j++) {
+        const X = v.x(M.lam[j]);
+        g.circle(X, v.y(0), 5, { color: 'primary', width: 1.5 });
+        g.label(String(j + 1), X, v.y(0) + 9, { anchor: 'n', size: 11, color: 'inkMid', backing: true });
+      }
       let bx0 = Infinity, bx1 = -Infinity;
       for (const j of idx) { const X = v.x(M.lam[j]); g.dot(X, v.y(0), 5, 'primary', true); bx0 = Math.min(bx0, X); bx1 = Math.max(bx1, X); }
       g.region('mode dot', { x: bx0 - 9, y: v.y(0) - 9, w: bx1 - bx0 + 18, h: 18 });

@@ -5859,8 +5859,12 @@ Kit.sim({
       if (s.tCross != null && tut.stampTag !== false)
         g.label('ℓ/v = ' + kit.fmt(s.tCross, 2, 'ms'), lx, top - 26, { size: 13, color: 'ink', anchor: 'se', backing: true });
       g.region('crossing time', cbox);
-      if (q.reflected && tut.echoTag !== false)
-        g.label(m.free ? 'stretch echo' : 'squeeze echo', lx, top - 52, { size: 13, color: m.free ? 'series2' : 'primary', anchor: 'se', backing: true });
+      // the echo tag names the pulse coming back from the far end, with the sign it has on this pass
+      // (each free end flips it; after the hammer end sends it right again there is no echo to name)
+      const nPass = Math.floor((t - TAU / 2) / m.tc), back = nPass % 2 === 1;
+      const echoStretch = m.free ? true : nPass >= 2;
+      if (q.reflected && back && tut.echoTag !== false)
+        g.label(echoStretch ? 'stretch echo' : 'squeeze echo', lx, top - 52, { size: 13, color: echoStretch ? 'series2' : 'primary', anchor: 'se', backing: true });
       g.region('echo', ebox);
 
       // the wall clock in milliseconds since the tap

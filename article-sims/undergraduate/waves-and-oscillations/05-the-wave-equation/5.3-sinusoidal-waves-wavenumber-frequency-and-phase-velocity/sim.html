@@ -5795,9 +5795,9 @@ Kit.sim({
       g.circle(xr, yr, 5.5, { fill: PAL.ribbon, color: PAL.ribbon, fillAlpha: 1 });
       g.label('ribbon', xr + 8, Y0 + AMAX + 20, { anchor: 'w', color: PAL.ribbon, size: 13 });
       g.region('ribbon', { x: xr - 14, y: Y0 - AMAX - 8, w: 64, h: 2 * AMAX + 40 });
-      const vScaleR = 0.16 * H / 0.63;  // px per m/s (0.63 m/s is the largest top speed)
-      const vl = q.ribbonVel * vScaleR, ax = xr + 12;
-      if (Math.abs(vl) > 1.5) g.arrow(ax, yr, ax, yr - vl, { color: 'good', width: 3, head: 10 });
+      const vScale = 0.042 * st.w;      // px per m/s: ONE scale for both velocities in the scene (the crest speed's arrow below uses it too)
+      const vl = q.ribbonVel * vScale, ax = xr + 12;
+      if (Math.abs(vl) > 1.5) g.arrow(ax, yr, ax, yr - vl, { color: 'good', width: 3, head: Math.min(10, Math.max(5, 0.45 * Math.abs(vl))) });
       g.region('ribbon velocity arrow', { x: ax - 8, y: Math.min(yr, yr - vl) - 6, w: 16, h: Math.max(Math.abs(vl), 12) + 12 });
 
       // a still close-up of the ribbon on the bare wall below the rope: its height and velocity on fixed scales, with the values
@@ -5817,7 +5817,7 @@ Kit.sim({
       g.region('ribbon close-up', { x: cx0, y: cy0, w: cw, h: chh });
 
       // the crest marker riding one crest, with the crest speed
-      const vScaleW = 0.042 * st.w;     // px per m/s
+      const vScaleW = vScale;           // px per m/s, the ribbon's scale
       const hasCrest = q.crestX >= 0;
       const Xc = hasCrest ? X(q.crestX) : X0, Yc = Y0 - P.A * ys;
       const aLen = P.v * vScaleW;

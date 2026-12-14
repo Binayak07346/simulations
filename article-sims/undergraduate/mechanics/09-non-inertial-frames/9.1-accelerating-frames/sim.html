@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A cutaway car on a straight road, with roadside posts passing the windows. A bob (teal) hangs on a string from the roof beside a dashed true-vertical line, and the arc marks the string's angle from it. A glass of water stands on the dashboard beside a dashed level line. Red arrows are the real forces on the bob: the tension T along the string and the weight mg. In the car frame a dashed red arrow is the fictitious force −mA, and purple arrows show the effective gravity g<sub>eff</sub> = g − A, at the bob and in the water. In the ground frame a grey arrow shows the bob's own acceleration. The graph card plots the bob's tilt against the car's acceleration A/g.</dd>
+  <dt>On screen</dt><dd>A cutaway car on a straight road, with roadside posts passing the windows. A bob (teal) hangs on a string from the roof beside a dashed true-vertical line, and the arc marks the string's angle from it. A glass of water stands on the dashboard beside a dashed level line. Red arrows are the real forces on the bob: the tension T along the string and the weight mg. In the car frame a dashed red arrow is the fictitious force −mA, and purple arrows show the effective gravity g<sub>eff</sub> = g − A, at the bob and in the water. In the ground frame a green arrow shows the bob's own acceleration. The graph card plots the bob's tilt against the car's acceleration A/g.</dd>
   <dt>Controls</dt><dd>Car acceleration sets A from −1 g (braking) to +1 g. Changing it puts the bob back at rest and pauses the run. The car starts at 144 km/h, so it can brake for a while. The frame switch only changes which arrows are drawn on the bob. The run never restarts when you switch it.</dd>
   <dt>Measured</dt><dd>The tilt is the string's angle from the true vertical, taken from the motion of a point bob on a 0.60 m string, with a little damping added so it settles. The water surface settles within a few seconds, with sloshing ignored. The tension is T/mg along the string, including the share the swing itself needs. The effective gravity is |g − A| = √(g² + A²), with g = 9.81 m/s².</dd>
 </dl></div>
@@ -5890,7 +5890,7 @@ Kit.sim({
         g.region('fictitious force arrow', arrowOn(g, B, sx, 0, rb, Fp * Math.abs(aG), 'bad', true));
       } else {
         const axs = q.bobAx / G, ays = -q.bobAy / G, am = Math.hypot(axs, ays);
-        g.region('bob acceleration arrow', arrowOn(g, B, am > 1e-6 ? axs / am : 1, am > 1e-6 ? ays / am : 0, rb, Fp * am, 'neutral', false));
+        g.region('bob acceleration arrow', arrowOn(g, B, am > 1e-6 ? axs / am : 1, am > 1e-6 ? ays / am : 0, rb, Fp * am, 'good', false));
       }
       g.region('tension arrow', arrowOn(g, B, tux, tuy, rb, Fp * q.tensionMg, 'bad', false));
 
@@ -5907,7 +5907,7 @@ Kit.sim({
       g.key(car
         ? [{ text: 'real force', color: 'bad', mark: 'arrow' }, { text: 'fictitious force', color: 'bad', mark: 'dash' },
            { text: 'effective gravity', color: 'secondary', mark: 'arrow' }, { text: 'true vertical', color: 'neutral', mark: 'dash' }].filter((it) => effOn || it.color !== 'secondary')
-        : [{ text: 'real force', color: 'bad', mark: 'arrow' }, { text: "bob's acceleration", color: 'neutral', mark: 'arrow' },
+        : [{ text: 'real force', color: 'bad', mark: 'arrow' }, { text: "bob's acceleration", color: 'good', mark: 'arrow' },
            { text: 'true vertical', color: 'neutral', mark: 'dash' }]);
     },
 

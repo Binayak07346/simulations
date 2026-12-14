@@ -5708,7 +5708,7 @@ const KC = 8.9875517923e9;            // 1/(4π ε0), N m² C⁻²
 const R_END = 20;                     // cm: Play eases sphere 2 out to here when the spheres repel
 const R_MIN = 5;                      // cm: and in to here when they attract (the way the force pushes it)
 const SPEED = 2.5;                    // cm per second of the sim clock (quasi-static, moved by hand)
-const ARROW_CAP_M = 0.10, ARROW_CAP_UN = 100;   // one fixed arrow scale: 100 µN is drawn as 10 cm of the bench
+const ARROW_CAP_M = 0.10, ARROW_CAP_UN = 40;    // one fixed arrow scale: 40 µN is drawn as 10 cm of the bench (review 14 Dec: 5.6 µN at 20 cm must still read)
 const CY_M = 0.17, SPHERE_M = 0.017;  // sphere centre height above the rail and sphere radius (m)
 
 // charges in nC, separation in cm -> forces in µN. Fs > 0: repulsion (F12 along +x, from 1 towards 2)
@@ -5837,14 +5837,16 @@ Kit.sim({
       // the two forces, one fixed scale; along the line of centres (attraction: a few px apart so both show)
       const c = coulomb(p.q1, p.q2, s.r);
       const Lc = v.len(ARROW_CAP_M), ppu = Lc / ARROW_CAP_UN;
-      const L = Math.min(c.F * ppu, Lc), capped = c.F * ppu > Lc + 0.5;
       const rep = c.Fs >= 0, off = rep ? 0 : R * 0.38, sx = Math.sqrt(R * R - off * off);
+      // attraction points across the gap: an arrow stops short of the other sphere, with a break mark when it is longer
+      const cap = rep ? Lc : Math.max(0, Math.min(Lc, (x2 - x1) - 2 * sx - 10));
+      const L = Math.min(c.F * ppu, cap), capped = c.F * ppu > cap + 0.5;
       const drawF = (X, d, y) => {
         const tx = X + d * sx, hx = tx + d * L;
         if (L >= 1) g.arrow(tx, y, hx, y, { color: 'primary', width: 4, head: 13 });
         if (capped) {   // longer than the bench shows: a break in the shaft
-          const xb = tx + d * L * 0.45;
-          for (const k of [-4, 4]) g.line(xb + k - 3, y + 8, xb + k + 3, y - 8, { color: 'ink', width: 2 });
+          const xb = tx + d * Math.max(L - 13, 0) * 0.5, sm = L < 40 ? 0.6 : 1;   // on the shaft, smaller on a short arrow
+          for (const k of [-4, 4]) g.line(xb + k * sm - 3 * sm, y + 8 * sm, xb + k * sm + 3 * sm, y - 8 * sm, { color: 'ink', width: 2 });
         }
         return { x: Math.min(tx, hx) - 6, y: y - 12, w: Math.max(Math.abs(hx - tx), 12) + 12, h: 24 };
       };

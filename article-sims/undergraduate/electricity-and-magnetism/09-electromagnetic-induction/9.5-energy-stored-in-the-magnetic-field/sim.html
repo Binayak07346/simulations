@@ -5742,7 +5742,7 @@ const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' } };   // the graph card
 const R_COIL = 0.05, LEN = 0.50, AREA = Math.PI * R_COIL * R_COIL, VOL = AREA * LEN;   // m, m, m^2, m^3
 const TAU_BUILD = 0.6, TAU_LAMP = 0.45;      // display seconds of the rise and of the decay (slowed for the eye)
 const I_MAX = 5;                              // A, the slider's top: the graph's current axis
-const U_SHADE = Math.pow(MU0 * 2000 * I_MAX, 2) / (2 * MU0);   // J/m^3 for full shading (2000 turns/m at 5 A); opacity is linear in u_B
+const U_SHADE = Math.pow(MU0 * 4000 * I_MAX, 2) / (2 * MU0);   // J/m^3 for full shading (4000 turns/m at 5 A, the largest u_B the controls reach); opacity is linear in u_B
 const B_REF = MU0 * 4000 * I_MAX, U_REF = B_REF * B_REF / (2 * MU0), LAMP_REF = 0.25;   // T for full arrow length, J/m^3 for full shading, J for full lamp glow
 // the bench layout (world metres, bench top at y = 0); the coil's drawn radius is larger than life
 const XL = -0.08, XR = XL + LEN, YA = 0.30, RW = 0.075, XA = -0.16, XB = 0.48, XLAMP = 0.56, YTOP = 0.53;
@@ -5898,14 +5898,14 @@ Kit.sim({
 
       // the field: slender arrows on a grid, length following B (a faint copy of the field at the moment the switch opened)
       const Lmax = 0.92 * (x1p - x0p), xm = 0.5 * (x0p + x1p);
-      const arrowLen = (B) => (B > 1e-9 ? Math.max(12, Lmax * Math.min(1, B / B_REF)) : 0);
+      const arrowLen = (B) => (B > 1e-9 ? Lmax * Math.min(1, B / B_REF) : 0);   // one scale, no floor: twice the field is twice the arrow
       const rows = [-0.5, 0, 0.5].map((j) => v.y(YA + j * RW));
       if ((s.phase === 'releasing' || s.done) && s.Uopen > 0) {
         const lg = arrowLen(phys(s.I0, p.turns).B);
-        for (const yy of rows) g.arrow(xm - lg / 2, yy, xm + lg / 2, yy, { color: g.rgba('neutral', 0.35), width: 1.5, head: 8 });
+        for (const yy of rows) g.arrow(xm - lg / 2, yy, xm + lg / 2, yy, { color: g.rgba('neutral', 0.35), width: 1.5, head: Math.min(8, 0.6 * lg) });
       }
       const len = arrowLen(q.BmT / 1000);
-      if (len > 2) for (const yy of rows) g.arrow(xm - len / 2, yy, xm + len / 2, yy, { color: 'secondary', width: 3, head: 10 });
+      if (len > 0.5) for (const yy of rows) g.arrow(xm - len / 2, yy, xm + len / 2, yy, { color: 'secondary', width: 3, head: Math.min(10, 0.6 * len) });
 
       // the former and the copper turns: dots (out of the page) on top, crosses (into the page) below
       k2.mat.paint(ctx, 'plastic', { x: x0p - 4, y: yT + tr, w: x1p - x0p + 8, h: 4 }, { shape: 'rect', color: 'neutral' });

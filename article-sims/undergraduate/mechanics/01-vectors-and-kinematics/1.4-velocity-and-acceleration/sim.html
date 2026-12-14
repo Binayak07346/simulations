@@ -5793,7 +5793,7 @@ Kit.sim({
   paint: {
     track(g, s, p, q, kit) {
       const k2 = kit.k2;
-      const E = Math.max(p.radius, 50) + 18;   // the track and its arrows; below 50 m one scale, so a tighter bend is seen smaller
+      const E = 100 + 18;   // the track and its arrows: one scale for every radius (the largest track fits), so a 2x radius is drawn 2x
       const v = k2.fit(g, [{ x0: -1.55 * E, x1: E, y0: -E, y1: E }], { fill: 0.96 });
       const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
       k2.setting(g, 'studio', { floorY: st.y + st.h });
@@ -5881,7 +5881,9 @@ Kit.sim({
       }
       g.label('v ' + kit.fmt(r.v, 1, 'm/s'), Cx + cw * 0.18, Cy + Wc * 0.5 + 10, { size: 12, color: 'good', anchor: 'n' });
       if (show) {
-        g.label('dv/dt ' + kit.fmt(r.at, 1, 'm/s²', { signed: true }), Cx - cw * 0.14, Cy + Wc * 0.5 + 30, { size: 12, color: 'bad', anchor: 'n' });
+        // at a speed limit the throttle or brake no longer changes the speed: say which limit holds it
+        const held = r.at === 0 && p.accel !== 0 ? (p.accel > 0 ? ' (top speed)' : ' (stopped)') : '';
+        g.label('dv/dt ' + kit.fmt(r.at, 1, 'm/s²', { signed: true }) + held, Cx - cw * 0.14 + (held ? cw * 0.1 : 0), Cy + Wc * 0.5 + 30, { size: 12, color: 'bad', anchor: 'n' });
         g.label('v^2/R ' + kit.fmt(Math.round(r.an * 10) / 10, 1, 'm/s²'), Cx - 8, Cy - ch * 0.3, { size: 12, color: 'bad', anchor: 'e' });
         const angTxt = r.angleDeg === null ? '' : ' at ' + Math.round(r.angleDeg) + '°';
         g.label('|a| ' + kit.fmt(r.aTot, 1, 'm/s²') + angTxt, cb.x + cw / 2, cb.y + 8, { size: 12, color: 'bad', anchor: 'n' });

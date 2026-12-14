@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Two point charges seen from above, 8.0 cm apart in a 20 cm by 14 cm view: red discs are positive, blue negative, grey uncharged, each with its charge in nC. On Play the field lines grow out of the charges, 4 lines per nC, with arrowheads in the field's direction. At the yellow probe P: the field of the left charge E<sub>1</sub> and of the right charge E<sub>2</sub>, each in its charge's colour, and their vector sum E in black, with dashed lines completing the parallelogram. Very long arrows are shortened together, so their directions and proportions stay true.</dd>
+  <dt>On screen</dt><dd>Two point charges seen from above, 8.0 cm apart in a 20 cm by 14 cm view: red discs are positive, blue negative, grey uncharged, each with its charge in nC. On Play the field lines grow out of the charges, 4 lines per nC, with arrowheads in the field's direction. At the yellow probe P: the field of the left charge E<sub>1</sub> and of the right charge E<sub>2</sub>, each in its charge's colour, and their vector sum E in black, with dashed lines completing the parallelogram. All arrows keep one scale at every probe spot; an arrow with no room for its full length is drawn shorter with a break mark across it.</dd>
   <dt>Controls</dt><dd>Left charge and Right charge set each charge from −6.0 to +6.0 nC; changing either starts the run again and the lines regrow on Play. Probe position moves the test charge P to one of six spots; the lines stay as they are.</dd>
   <dt>Measured</dt><dd>Each field is kQ/r² with k = 8.99 × 10⁹ N m²/C², pointing away from a positive charge and toward a negative one; the field at P is their vector sum, and the force is F = qE on a +1.0 nC test charge.</dd>
 </dl></div>
@@ -5858,34 +5858,69 @@ Kit.sim({
         g.region(names[i], { x: cx - r - 8, y: cy - r - 4, w: 2 * r + 16, h: 2 * r + 30 });
       }
 
-      // the probe and its arrows: E_1, E_2 and their sum E on one scale (shortened together when long)
+      // the probe and its arrows: E_1, E_2 and their sum E on ONE fixed scale at every probe spot (1.2 cm per 10⁴ N/C);
+      // an arrow with no room for its true length (screen edge of its reach, or a charge in the way) is drawn shorter with a break mark
       const pr = PROBES[p.probe] || PROBES.above, px = v.x(pr[0]), py = v.y(pr[1]);
       const rp = Math.max(8, Math.round(r * 0.4));
       const showArrows = kit.free || kit.step >= 3, hideSum = !!(kit.tutor || {}).hideSum;
       let arrowBox = null;
       if (showArrows) {
-        const dNear = Math.min(Math.hypot(px - v.x(-HALF), py - v.y(0)), Math.hypot(px - v.x(HALF), py - v.y(0)));
-        const S = v.len(0.015) / 1e4, cap = Math.max(16, Math.min(v.len(0.045), dNear - r - 10));
-        const tagAt = (t, L) => { const ux = (t[0] - px) / L, uy = (t[1] - py) / L; let nx = -uy, ny = ux; if (nx * (q.Ex) + ny * (-q.Ey) > 0) { nx = -nx; ny = -ny; } return [t[0] - ux * 4 + nx * 13, t[1] - uy * 4 + ny * 13]; };
-        const v1 = [q.E1x * S, -q.E1y * S], v2 = [q.E2x * S, -q.E2y * S], vE = [q.Ex * S, -q.Ey * S];
-        const maxL = Math.max(Math.hypot(v1[0], v1[1]), Math.hypot(v2[0], v2[1]), Math.hypot(vE[0], vE[1]));
-        const f = maxL > cap ? cap / maxL : 1;
-        const t1 = [px + v1[0] * f, py + v1[1] * f], t2 = [px + v2[0] * f, py + v2[1] * f], tE = [px + vE[0] * f, py + vE[1] * f];
-        const L1 = Math.hypot(t1[0] - px, t1[1] - py), L2 = Math.hypot(t2[0] - px, t2[1] - py), LE = Math.hypot(tE[0] - px, tE[1] - py);
-        if (L1 > 2 && L2 > 2 && !hideSum) {
+        const S = v.len(0.012) / 1e4, capFix = v.len(0.045), OFF = 11;
+        const ctrs = [[v.x(-HALF), v.y(0)], [v.x(HALF), v.y(0)]];
+        const room = (ux, uy) => {
+          let m = capFix;
+          for (const c of ctrs) {
+            const cx = c[0] - px, cy = c[1] - py, along = cx * ux + cy * uy, perp = Math.abs(cx * uy - cy * ux), rr = r + 8;
+            if (along > 0 && perp < rr) m = Math.min(m, along - Math.sqrt(rr * rr - perp * perp) - 4);
+          }
+          return Math.max(16, m);
+        };
+        const mk = (vx, vy) => {
+          const L = Math.hypot(vx, vy);
+          if (!(L > 1e-9)) return { L: 0, cut: false, ux: 0, uy: 0, o: 0 };
+          const ux = vx / L, uy = vy / L, R = room(ux, uy);
+          return { L: Math.min(L, R), cut: L > R, ux, uy, o: 0 };
+        };
+        const a1 = mk(q.E1x * S, -q.E1y * S), a2 = mk(q.E2x * S, -q.E2y * S), aE = mk(q.Ex * S, -q.Ey * S);
+        const par = (a, b) => a.L > 1 && b.L > 1 && Math.abs(a.ux * b.uy - a.uy * b.ux) < 0.14 && a.ux * b.ux + a.uy * b.uy > 0;
+        const p1 = (!hideSum && par(a1, aE)) || par(a1, a2), p2 = (!hideSum && par(a2, aE)) || par(a1, a2);
+        a1.o = p1 ? OFF : 0; a2.o = p2 ? (p1 ? -OFF : OFF) : 0;       // an arrow lying along another is drawn beside it
+        const base = aE.L > 1 ? aE : (a1.L > 1 ? a1 : a2), nx = -base.uy, ny = base.ux;
+        const tail = (a) => [px + nx * a.o, py + ny * a.o], tip = (a) => [px + nx * a.o + a.ux * a.L, py + ny * a.o + a.uy * a.L];
+        const brk = (a, role) => {                                   // two slashes across a shortened arrow
+          if (!a.cut) return;
+          const t0 = tail(a), mx = t0[0] + a.ux * a.L * 0.5, my = t0[1] + a.uy * a.L * 0.5, w = 9;
+          const sx = a.ux * 0.5 - a.uy * 0.87, sy = a.uy * 0.5 + a.ux * 0.87;
+          const ctx = g.ctx; ctx.save(); ctx.fillStyle = '#eef2f6';
+          ctx.beginPath();
+          ctx.moveTo(mx - a.ux * 3 + sx * w, my - a.uy * 3 + sy * w); ctx.lineTo(mx + a.ux * 3 + sx * w, my + a.uy * 3 + sy * w);
+          ctx.lineTo(mx + a.ux * 3 - sx * w, my + a.uy * 3 - sy * w); ctx.lineTo(mx - a.ux * 3 - sx * w, my - a.uy * 3 - sy * w);
+          ctx.closePath(); ctx.fill(); ctx.restore();
+          for (const d of [-3, 3]) g.line(mx + a.ux * d - sx * w, my + a.uy * d - sy * w, mx + a.ux * d + sx * w, my + a.uy * d + sy * w, { color: role, width: 1.8 });
+        };
+        const tagAt = (a) => {
+          const t = tip(a); let sx, sy;
+          if (a.o) { sx = Math.sign(a.o) * nx; sy = Math.sign(a.o) * ny; }               // beside: tag on its own side
+          else { sx = -a.uy; sy = a.ux; if (sx * aE.ux + sy * aE.uy > 0) { sx = -sx; sy = -sy; } }   // away from E
+          return [t[0] - a.ux * 4 + sx * 13, t[1] - a.uy * 4 + sy * 13];
+        };
+        const t1 = tip(a1), t2 = tip(a2), tE = tip(aE);
+        if (a1.L > 2 && a2.L > 2 && !hideSum && !a1.o && !a2.o && !a1.cut && !a2.cut && !aE.cut) {
           g.line(t1[0], t1[1], tE[0], tE[1], { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.8 });
           g.line(t2[0], t2[1], tE[0], tE[1], { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.8 });
         }
-        if (!hideSum && LE > 1) g.arrow(px, py, tE[0], tE[1], { color: 'ink', width: 4, head: 12 });
-        if (L1 > 1) {
-          g.arrow(px, py, t1[0], t1[1], { color: roleOf(p.leftQ), width: 2.5, head: 10 });
-          const a1 = tagAt(t1, L1);
-          g.label('E_1', a1[0], a1[1], { color: roleOf(p.leftQ), size: 13, avoid: true });
+        if (!hideSum && aE.L > 1) { g.arrow(px, py, tE[0], tE[1], { color: 'ink', width: 4, head: 12 }); brk(aE, 'ink'); }
+        if (a1.L > 1) {
+          const s0 = tail(a1);
+          g.arrow(s0[0], s0[1], t1[0], t1[1], { color: roleOf(p.leftQ), width: 2.5, head: 10 }); brk(a1, roleOf(p.leftQ));
+          const l1 = tagAt(a1);
+          g.label('E_1', l1[0], l1[1], { color: roleOf(p.leftQ), size: 13, avoid: true });
         }
-        if (L2 > 1) {
-          g.arrow(px, py, t2[0], t2[1], { color: roleOf(p.rightQ), width: 2.5, head: 10 });
-          const a2 = tagAt(t2, L2);
-          g.label('E_2', a2[0], a2[1], { color: roleOf(p.rightQ), size: 13, avoid: true });
+        if (a2.L > 1) {
+          const s0 = tail(a2);
+          g.arrow(s0[0], s0[1], t2[0], t2[1], { color: roleOf(p.rightQ), width: 2.5, head: 10 }); brk(a2, roleOf(p.rightQ));
+          const l2 = tagAt(a2);
+          g.label('E_2', l2[0], l2[1], { color: roleOf(p.rightQ), size: 13, avoid: true });
         }
         const xs = [px, t1[0], t2[0], hideSum ? px : tE[0]], ys = [py, t1[1], t2[1], hideSum ? py : tE[1]];
         const x0 = Math.min(...xs) - 16, y0 = Math.min(...ys) - 16;

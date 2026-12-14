@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Two aluminium plates seen edge-on, standing on ceramic posts on a lab bench. The gap between them is drawn wider than life. A battery is wired to the plates and a voltmeter reads the voltage across them. Purple arrows show the field: the number of arrows per height of plate follows the charge per unit area σ (one faint arrow when the field is weak), so the closer together they are, the stronger the field E = σ/ε₀. The teal shading in the gap deepens as the energy density grows. Small balls are bits of charge dq on their way round the circuit. The graph card plots plate voltage against charge moved, with one strip for each bit, a dashed QV rectangle and the outline of the previous run.</dd>
+  <dt>On screen</dt><dd>Two aluminium plates seen edge-on, standing on ceramic posts on a lab bench. The gap between them is drawn about three times wider than life, but still small next to the plates. A battery is wired to the plates and a voltmeter reads the voltage across them. Purple arrows show the field: the number of arrows per height of plate follows the charge per unit area σ (one faint arrow when the field is weak), so the closer together they are, the stronger the field E = σ/ε₀. The teal shading in the gap deepens as the energy density grows. Small balls are bits of charge dq on their way round the circuit. The graph card plots plate voltage against charge moved, with one strip for each bit, a dashed QV rectangle and the outline of the previous run.</dd>
   <dt>Controls</dt><dd>Battery voltage (200 to 2000 V) sets the voltage the plates charge up to. Plate area (100 to 400 cm²) sets the size of each plate, and Plate separation (1 to 5 mm) sets the gap. Any change empties the capacitor, and ▶ Play charges it again in 16 equal bits.</dd>
   <dt>Measured</dt><dd>C = ε₀A/d comes from the plate area and separation. The charge moved, q, counts the bits that have arrived (16 equal bits make up the full charge Q = CV). The plate voltage is q/C, the stored energy is the work done carrying every bit so far, and the energy per volume follows from the field E = q/(ε₀A) in the gap. The plates are ideal: there is no fringing, the gap is treated as vacuum, and the wires have no resistance.</dd>
 </dl></div>
@@ -1907,7 +1907,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Battery voltage</b></td><td>The voltage V the plates charge up to. It sets the final charge Q = CV.</td><td>200 V to 2000 V<br><small>opens at 1000 V</small></td><td><button type="button" class="ps-loc" data-locate="#box-voltage" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Plate area</b></td><td>The area A of each plate. Larger plates are drawn taller and hold more charge per volt.</td><td>100 cm² to 400 cm²<br><small>opens at 200 cm²</small></td><td><button type="button" class="ps-loc" data-locate="#box-area" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Plate separation</b></td><td>The gap d between the plates, drawn wider than life.</td><td>1.0 mm to 5.0 mm<br><small>opens at 2.0 mm</small></td><td><button type="button" class="ps-loc" data-locate="#box-separation" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Plate separation</b></td><td>The gap d between the plates, drawn about three times wider than life but still small next to the plates.</td><td>1.0 mm to 5.0 mm<br><small>opens at 2.0 mm</small></td><td><button type="button" class="ps-loc" data-locate="#box-separation" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Stored energy, Charge moved, Capacitance and Energy per volume in gap, updated as each bit lands.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>View</b></td><td>What fills the stage: the bench, the voltage graph, or both.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#kit-view" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Charges the plates in 16 equal bits, or freezes the run. Charging stops on its own at the battery voltage.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
@@ -5725,7 +5725,7 @@ window.__SIM_MANIFEST = {"title":"Energy in a Capacitor","time":{"mode":"continu
 const EPS0 = 8.8541878128e-12;
 const NBITS = 16, TAU = 0.25, TRAVEL = 0.9, TEND = (NBITS - 1) * TAU + TRAVEL + 0.25;   // s of the run's clock
 const VMAX = 2000, EMAX = VMAX / 1e-3, SIGMA_MAX = EPS0 * EMAX, U_DENS_MAX = 0.5 * EPS0 * EMAX * EMAX;
-const GAP_CM_PER_MM = 4.4, PLATE_T = 1.0, POST_H = 4, TOP_ABOVE = 5.5, HK = 1.6, H_MAX = 20 * HK;   // display geometry (cm on the bench; the gap drawn wider than life)
+const GAP_CM_PER_MM = 0.5, PLATE_T = 0.8, POST_H = 4, TOP_ABOVE = 5.5, HK = 1.6, H_MAX = 20 * HK;   // display geometry (cm on the bench; the gap a little wider than life, small next to the plates)
 let LAST = null, RUNS = 0;   // the last completed run (the graph's faint reference), completed runs (since: step)
 
 // THE physics, in SI, used by derive and both painters
@@ -5872,14 +5872,14 @@ Kit.sim({
 
       // insulating ceramic posts
       for (const cx of [xOL + PLATE_T / 2, xIR + PLATE_T / 2]) {
-        k2.mat.paint(g.ctx, 'painted', { x: X(cx - 1.7), y: Y(0.7), w: L(3.4), h: L(0.7) }, { shape: 'round', color: 'neutral' });
-        k2.mat.paint(g.ctx, 'ceramic', { x: X(cx - 0.7), y: Y(POST_H), w: L(1.4), h: L(POST_H - 0.7) }, { shape: 'rect', axis: 'h' });
+        k2.mat.paint(g.ctx, 'painted', { x: X(cx - 1.0), y: Y(0.7), w: L(2.0), h: L(0.7) }, { shape: 'round', color: 'neutral' });
+        k2.mat.paint(g.ctx, 'ceramic', { x: X(cx - 0.4), y: Y(POST_H), w: L(0.8), h: L(POST_H - 0.7) }, { shape: 'rect', axis: 'h' });
       }
 
       // battery wires to the plates' outer faces
       const yT = Y(T - 1.2), yN = Y(POST_H + 2.5), yTop = Y(T + TOP_ABOVE);
       const wNear = [near, [near[0], yN], [X(xOL), yN]];
-      const wFar = [far, [far[0], yTop], [X(xOR + 3), yTop], [X(xOR + 3), yT], [X(xOR), yT]];
+      const wFar = [far, [far[0], yTop], [X(xOR + 7), yTop], [X(xOR + 7), yT], [X(xOR), yT]];
       k2.part.wire(g, { style: 'real', points: wNear, width: 4 });
       const wf = k2.part.wire(g, { style: 'real', points: wFar, width: 4 });
       g.region('connecting wire', wf.bbox);
@@ -5895,7 +5895,7 @@ Kit.sim({
       k2.mat.paint(g.ctx, 'aluminium', rR, { shape: 'rect', axis: 'v' });
       g.region(leftPlus ? 'positive plate' : 'negative plate', { x: rL.x - 4, y: rL.y - 4, w: rL.w + 8, h: rL.h + 8 });
       g.region(leftPlus ? 'negative plate' : 'positive plate', { x: rR.x - 4, y: rR.y - 4, w: rR.w + 8, h: rR.h + 8 });
-      g.region('gap between the plates', { x: gx, y: gy, w: gw, h: gh });
+      g.region('gap between the plates', { x: gx + gw / 2 - Math.max(gw, 12) / 2, y: gy, w: Math.max(gw, 12), h: gh });
 
       // field arrows from + to −, their number per height of plate following σ (so their spacing tracks E = σ/ε0), with the charges on the plates
       const sigma = c.q / P.A;
@@ -5908,7 +5908,7 @@ Kit.sim({
       const cxP = pxP - dir * wPx / 2, cxN = pxN + dir * wPx / 2;
       for (let i = 0; i < nLines; i++) {
         const y = Y(yMid + sp * (i - (nLines - 1) / 2));
-        g.arrow(pxP + dir * 4, y, pxN - dir * 4, y, { color: g.rgba('secondary', fa), width: nLines > 24 ? 1.6 : nLines > 12 ? 2 : 2.6, head: nLines > 24 ? 6 : 8 });
+        g.arrow(pxP + dir * 1, y, pxN - dir * 1, y, { color: g.rgba('secondary', fa), width: Math.min(nLines > 24 ? 1.6 : nLines > 12 ? 2 : 2.6, Math.max(1.2, gw * 0.12)), head: Math.min(nLines > 24 ? 6 : 8, Math.max(3, gw * 0.4)) });
         g.line(cxP - gs, y, cxP + gs, y, { color: g.rgba('positive', fa), width: 2 });
         g.line(cxP, y - gs, cxP, y + gs, { color: g.rgba('positive', fa), width: 2 });
         g.line(cxN - gs, y, cxN + gs, y, { color: g.rgba('negative', fa), width: 2 });

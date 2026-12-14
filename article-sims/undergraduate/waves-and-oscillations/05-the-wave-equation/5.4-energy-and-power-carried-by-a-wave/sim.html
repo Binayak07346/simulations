@@ -5696,7 +5696,7 @@ const T_N = 10;          // tension (N)
 const XM = 10;           // the power meter's place (m)
 const L_SHOW = 15;       // the string shown on the stage (m); it runs on past it
 const AMAX = 0.05;       // the largest amplitude (m): fixes the drawn displacement scale
-const SLOW = 0.5;        // string seconds per sim second (slow motion)
+const SLOW = 1;          // string seconds per sim second at 1x: the speed pill alone slows the run, so 0.5x is the true factor
 const WIN = 2;           // the graph's rolling window (s of string time)
 const XA = 2;            // where the wave-speed arrow picks up a hump (m)
 const PAL = { card: { dark: '#f7f9fc', light: '#f7f9fc' } };   // the graph card's own light ground (a light card in every setting)
@@ -5724,12 +5724,6 @@ function ladder(x) {
   const b = Math.pow(10, Math.floor(Math.log10(x)));
   for (const m of [1, 2, 5, 10]) if (m * b >= x * (1 - 1e-9)) return m * b;
   return 10 * b;
-}
-// a coarse axis ladder (steps of ×10 from base·10^n): the axis holds still over a wide band of settings,
-// so a larger A, f or μ draws visibly taller humps and pulses, and it only steps on a tenfold jump
-function coarse(x, base) {
-  if (!(x > 0)) return base;
-  return base * Math.pow(10, Math.ceil(Math.log10(x / base) - 1e-9));
 }
 function tick(x) { return String(parseFloat(Number(x).toPrecision(3))); }
 function sig(x) {
@@ -5806,8 +5800,8 @@ Kit.sim({
       const Hs = avail * 0.24, yS = top0 + Hs, gapH = avail * 0.09, hU = avail * 0.43;
       const yU0 = top0 + avail, yUt = yU0 - hU;
       const G = 0.92 * Hs / AMAX;                       // px per metre of sideways displacement
-      // mJ/m at the strip's top: sized for the largest amplitude (A² growth shows on still axes), in 5·10^n steps for μ and f
-      const uScale = coarse(1.15 * ph.mu * ph.w * ph.w * AMAX * AMAX * 1000, 5);
+      // mJ/m at the strip's top: sized for this run's peak in 1-2-5 steps, so the humps always fill 35-87% of the strip
+      const uScale = ladder(1.15 * ph.uPeak * 1000);
       const uY = (uMJ) => yU0 - hU * uMJ / uScale;
 
       // ---- the energy strip (same x axis as the string)
@@ -5935,9 +5929,9 @@ Kit.sim({
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the card's light ground, so the canvas is never left transparent or dark
       const ph = phys(p);
       const kept = kit.kept && kit.kept.p ? phys(kit.kept.p) : null;
-      // sized for the largest amplitude (A² growth shows on still axes), in 5·10^n steps for μ and f; a kept run always fits
-      const peak = Math.max(ph.Z * ph.w * ph.w * AMAX * AMAX, kept ? kept.pPeak : 0) * 1000;
-      const L = coarse(1.15 * peak, 5);
+      // sized for this run's peak in 1-2-5 steps, so the trace always fills 35-87% of the height; a kept run always fits
+      const peak = Math.max(ph.pPeak, kept ? kept.pPeak : 0) * 1000;
+      const L = ladder(1.15 * peak);
       const x0 = Math.max(0, s.t - WIN), x1 = x0 + WIN;
       const r = g.inset(null, 14, 16, 46, 62);
       const v = g.view({ x0, x1, y0: -0.15 * L, y1: L }, r);

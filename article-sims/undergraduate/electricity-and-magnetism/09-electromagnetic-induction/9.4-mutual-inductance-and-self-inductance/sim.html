@@ -5957,7 +5957,15 @@ Kit.sim({
       const xl1 = cx - aPx - b1w / 2 - 40, xl0 = st.x + 118;
       const amS = Math.max(84, Math.min(0.22 * big, (xl1 - xl0 - 18) / 2));
       const amX = xl1 - amS / 2, psX = amX - amS - 16;
-      const ps = k2.part.powerSupply(g, { x: psX, y: benchY, size: amS });
+      const ps = k2.part.powerSupply(g, { x: psX, y: benchY, size: amS, volts: 12 * Math.max(0, Math.min(1, p.peakCurrent / 400)), max: 12 });
+      {   // the supply's display shows its setting, the peak current each ramp climbs to (the part's own display reads volts)
+        const a = amS, ih = a * 0.56, o = psX - a / 2, r = benchY - ih, f = o + a * 0.07, m = r + ih * 0.14, u = a * 0.5, sh = ih * 0.32;
+        ctx.save(); ctx.fillStyle = '#0c1410'; ctx.fillRect(f, m, u, sh);
+        ctx.fillStyle = '#ff5a3c'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.font = '600 ' + Math.round(sh * 0.62) + 'px ui-monospace, Menlo, monospace'; ctx.fillText(String(Math.round(p.peakCurrent)), f + u * 0.74, m + sh * 0.55);
+        ctx.font = Math.round(Math.max(7, sh * 0.38)) + 'px sans-serif'; ctx.fillText('A', f + u * 0.95, m + sh * 0.6);
+        ctx.restore();
+      }
       const psB = rectOf(ps) || { x: psX - amS / 2, y: benchY - amS * 0.6, w: amS, h: amS * 0.6 };
       const am = k2.part.meter(g, { style: 'real', x: amX, y: benchY, size: amS, value: q.I1, min: 0, max: 400, unit: 'A' });
       const amB = rectOf(am) || { x: amX - amS / 2, y: benchY - amS, w: amS, h: amS };

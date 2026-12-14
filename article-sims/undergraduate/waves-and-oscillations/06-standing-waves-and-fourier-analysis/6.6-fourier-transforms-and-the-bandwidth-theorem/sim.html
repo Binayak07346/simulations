@@ -5807,10 +5807,17 @@ Kit.sim({
         ctx.save(); ctx.translate(tipx, tipy); ctx.rotate(ang);
         k2.mat.paint(ctx, 'painted', { x: -fw / 2, y: -2, w: fw, h: fh }, { shape: 'rect', color: 'primary' });
         ctx.restore();
-        // the push on this reed, as a share of this run's peak push (the strip gives its size in mN)
+        // the push on this reed, on ONE fixed scale for every burst (the 1 s burst's 11 mN peak = 0.42 m),
+        // so a longer, weaker burst draws shorter arrows; beyond 0.11 m (above 2.9 mN, bursts under 3.8 s) it is capped with a break mark
         if (aNow !== 0) {
-          const ax = xb + dpx * shape(0.55), ay = yb - Lp * 0.55, len = v.len(0.085) * aNow * T / A;
-          g.arrow(ax, ay, ax + len, ay, { color: 'bad', width: 3, head: 10 });
+          const ax = xb + dpx * shape(0.55), ay = yb - Lp * 0.55, full = v.len(0.42) * aNow / A, cap = v.len(0.11);
+          const len = Math.sign(full) * Math.min(Math.abs(full), cap), hd = Math.min(10, Math.abs(len) * 0.6);
+          if (Math.abs(len) >= 2) g.arrow(ax, ay, ax + len, ay, { color: 'bad', width: 3, head: hd });
+          if (Math.abs(full) > cap) {
+            const bx = ax + len * 0.45;
+            g.line(bx - 5, ay + 7, bx - 1, ay - 7, { color: 'ink', width: 1.5 });
+            g.line(bx + 1, ay + 7, bx + 5, ay - 7, { color: 'ink', width: 1.5 });
+          }
         }
         g.region('reed at ' + fmtF(f) + ' Hz', rectW(v, (f - FB) * M_PER_HZ - 0.06, REED_BASE, (f - FB) * M_PER_HZ + 0.06, REED_BASE + REED_L * Math.sqrt(1.5 / f) + 0.02));
       });

@@ -5890,7 +5890,7 @@ Kit.sim({
             g.label('v = ' + kit.fmt(b.sp, 2, 'm/s'), b.bx, yTop + lh, { anchor: 'n', size: 13, color: 'ink', font: 'mono', backing: true });
             n = 2;
             if (showProd) {
-              g.label('m·v = ' + kit.fmt(b.mv, 0, 'kg·m/s'), b.bx, yTop + 2 * lh, { anchor: 'n', size: 13, color: 'primary', font: 'mono', backing: true });
+              g.label('m·v = ' + kit.fmt(Math.abs(b.mv), 0, 'kg·m/s') + (b.who === 'Ana' ? ' left' : ' right'), b.bx, yTop + 2 * lh, { anchor: 'n', size: 13, color: 'primary', font: 'mono', backing: true });
               n = 3;
             }
           }
@@ -5901,10 +5901,10 @@ Kit.sim({
       }
       // the two products marked equal once the hands have separated
       if (apart && showV && showVals && showProd) {
-        const y3 = yTop + 2 * lh + 9, xa = blocks[0].bx + 85, xb = blocks[1].bx - 85;
-        if (xb - xa > 30) {
+        const y3 = yTop + 2 * lh + 9, xa = blocks[0].bx + 112, xb = blocks[1].bx - 112;
+        if (xb - xa > 150) {
           g.line(xa, y3, xb, y3, { color: 'primary', width: 1.5, dash: [6, 5] });
-          g.label('=', v.x(0), y3, { anchor: 'c', size: 16, color: 'primary', backing: true });
+          g.label('equal and opposite', v.x(0), y3, { anchor: 'c', size: 13, color: 'primary', backing: true });
         }
       }
 
