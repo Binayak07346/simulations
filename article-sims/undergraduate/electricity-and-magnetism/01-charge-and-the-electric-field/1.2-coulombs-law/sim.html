@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>Two metal spheres on insulating stands over a centimetre ruler, each coloured by the sign of its charge (red positive, blue negative, grey uncharged) with its charge written above it. A thick teal arrow on each sphere is the electric force on it, F<sub>21</sub> on sphere 1 and F<sub>12</sub> on sphere 2, both drawn to one scale and each with its size in µN. An arrow too long for the bench is drawn with a break mark. A word between the spheres says repel or attract, and a dimension line joins the two centres. The graph card shows the force against the separation from 5 to 20 cm for the present charges.</dd>
-  <dt>Controls</dt><dd>Charge on sphere 1 and Charge on sphere 2 each set a charge from −10 to +10 nC. Separation sets where sphere 2 starts, 5 to 20 cm from the centre of sphere 1. Changing any control puts sphere 2 back at its start and pauses. ▶ Play slides sphere 2 slowly along the ruler out to 20 cm. The forces shown are always the static forces at the separation of that moment.</dd>
+  <dt>Controls</dt><dd>Charge on sphere 1 and Charge on sphere 2 each set a charge from −10 to +10 nC. Separation sets where sphere 2 starts, 5 to 20 cm from the centre of sphere 1. Changing any control puts sphere 2 back at its start and pauses. ▶ Play slides sphere 2 slowly along the ruler out to 20 cm by hand, whether the spheres attract or repel: the force does not move it. The forces shown are always the static forces at the separation of that moment.</dd>
   <dt>Measured</dt><dd>Forces from Coulomb's law with 1/(4πε<sub>0</sub>) = 8.99 × 10<sup>9</sup> N m²/C², taking each sphere as a point charge at its centre and the air as vacuum. The separation is measured between the sphere centres.</dd>
 </dl></div>
     </div>
@@ -1916,7 +1916,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td><b>Charge on sphere 2</b></td><td>The charge on the sliding sphere.</td><td>−10 to +10 nC<br><small>opens at +5.0 nC</small></td><td><button type="button" class="ps-loc" data-locate="#box-q2" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Separation between the sphere centres</b></td><td>Where sphere 2 starts, measured from sphere 1’s centre to sphere 2’s centre.</td><td>5 to 20 cm<br><small>opens at 10.0 cm</small></td><td><button type="button" class="ps-loc" data-locate="#box-sep" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Force on sphere 2 and Force on sphere 1 in µN, and the Separation in cm.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>▶ Play / ⏸ Pause</b></td><td>Slides sphere 2 slowly along the ruler out to 20 cm, or freezes it.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>▶ Play / ⏸ Pause</b></td><td>Slides sphere 2 slowly along the ruler out to 20 cm by hand (the force does not move it), or freezes it.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the slide plays on screen. The force at each separation stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>↻ Reset</b></td><td>Returns every control to its opening value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
@@ -5811,6 +5811,13 @@ Kit.sim({
       };
       g.region('fixed stand', stand(x1));
       g.region('sliding stand', stand(x2));
+      // Play moves sphere 2 by hand, not by the force: say so on screen while it is being moved (farm review 14 Dec: with unlike
+      // charges the sphere drifted away from an attracting partner with nothing saying why)
+      if (s.t > 0) {
+        const hy = yb - bh * 0.2, hx = x2 + bw / 2 + 6;
+        if (!s.ended) g.arrow(hx, hy, hx + Math.max(v.len(0.02), 28), hy, { color: 'warm', width: 3, head: 10 });
+        g.label(s.ended ? 'slid out by hand to 20 cm' : 'your hand slides it out slowly', hx, hy - 10, { anchor: 'sw', size: 13, color: 'warm', backing: true });
+      }
 
       // the spheres, coloured by the sign of their charge (grey when uncharged)
       const col = (qq) => {
