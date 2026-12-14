@@ -70,7 +70,7 @@ for i, r in enumerate(cat["sims"]):
 
 levels = []
 for top, lname in LEVELS:
-    if top not in groups:
+    if top not in groups and top not in ("high-school", "undergraduate"):
         continue
     cl = []
     for folder in sorted(groups[top]):
@@ -96,6 +96,20 @@ for top, lname in LEVELS:
                    "stage": f"https://stage.fermi.ai/study/{slug}" if info else "", "total": total if info else 0,
                    "done": done, "count": len(rows), "src": dict(Counter(SOURCES.get(r["set"], "other") for _, r in rows)),
                    "modules": mods})
+    # courses on stage with no sim yet: listed with every article still to build, so the totals cover the whole curriculum
+    pre = {"high-school": "hs-", "undergraduate": "ug-"}.get(top)
+    have = {c["stage"].rsplit("/", 1)[-1] for c in cl if c.get("stage")}
+    for slug in sorted(courses):
+        if not pre or not slug.startswith(pre) or slug in have:
+            continue
+        info = courses[slug]
+        mods = [{"no": m["no"], "name": m["name"], "sims": [], "missing": [{"n": a["no"], "t": a["title"]} for a in m["articles"]]}
+                for m in info["modules"] if m["articles"]]
+        tot = sum(len(m["missing"]) for m in mods)
+        if tot:
+            cl.append({"id": f"{top}/{slug.split('-', 1)[1]}", "name": info["name"], "full": info["full_name"],
+                       "stage": f"https://stage.fermi.ai/study/{slug}", "total": tot, "done": 0, "count": 0, "src": {},
+                       "modules": mods})
     levels.append({"key": top, "name": lname, "courses": cl})
 
 data = {"levels": levels, "labels": SOURCE_LABEL, "short": SHORT,
