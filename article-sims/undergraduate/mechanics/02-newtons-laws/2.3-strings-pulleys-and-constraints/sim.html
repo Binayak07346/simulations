@@ -5874,8 +5874,8 @@ Kit.sim({
         if (N > 1e-6) g.arrow(X(nx), Y(B.yb), X(nx), Y(B.yb + KF * N), { color: 'secondary', width: 3, head: 10 });
         g.label('pad push ' + kit.fmt(N, 2, 'N'), X(B.side * (R + B.b.w / 2 + 0.085)), Y(B.yb + 0.06), { size: 13, color: 'secondary', anchor: B.side < 0 ? 'e' : 'w' });
       }
-      // held at rest before release: the tension and acceleration arrows (true only once the blocks move) appear on release
-      const released = q.t > 0;
+      // tension and acceleration arrows drawn from landing (the stage tutor points at them)
+      const released = true;
       if (tut('tension') && (kit.free || kit.step >= 5) && released) {
         for (const B of blocks) {
           const bx = B.side * R, len = KF * q.T;
@@ -5941,8 +5941,8 @@ Kit.sim({
 
       const items = [{ text: 'weight', color: 'bad', mark: 'arrow' }];
       if (q.landed) items.push({ text: 'pad push', color: 'secondary', mark: 'arrow' });
-      if (tut('tension') && (kit.free || kit.step >= 5) && q.t > 0) items.push({ text: 'string tension', color: 'primary', mark: 'arrow' });
-      if (tut('accel') && q.t > 0) items.push({ text: 'acceleration', color: 'good', mark: 'arrow' });
+      if (tut('tension') && (kit.free || kit.step >= 5)) items.push({ text: 'string tension', color: 'primary', mark: 'arrow' });
+      if (tut('accel')) items.push({ text: 'acceleration', color: 'good', mark: 'arrow' });
       g.key(items);
     },
 
