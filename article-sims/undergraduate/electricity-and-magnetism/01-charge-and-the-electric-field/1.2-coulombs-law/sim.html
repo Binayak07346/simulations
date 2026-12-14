@@ -5814,7 +5814,23 @@ Kit.sim({
         g.line(X, Y - 2, X, Y + trH * 0.45, { color: 'inkMid', width: 1.5 });
         return { x: X - bw / 2, y: cy + R * 0.6, w: bw, h: Y + trH * 0.45 - (cy + R * 0.6) };
       };
-      g.region('fixed stand', stand(x1));
+      // sphere 1's stand is clamped to the rail (a steel hold-down clamp on its outer side): the force on sphere 1 is there, the clamp
+      // holds it (owner 14 Dec: a sphere that stayed put with nothing holding it looked oddly static). Sphere 2's stand slides free.
+      const clamp = (X) => {
+        const th = Math.max(5, bh * 0.3), hw = Math.max(10, bw * 0.15), xl = X - bw / 2;
+        const xi = X - rw / 2 - 3, xo = xl - bw * 0.36, xs = xl - bw * 0.16;
+        const sw = Math.max(3, rw * 0.45), up = Math.max(12, bh * 0.75), tw = Math.max(18, bw * 0.24), tt = Math.max(5, th * 0.9);
+        const nw = Math.max(9, sw * 3), nh = Math.max(4, th * 0.75);
+        k2.mat.paint(g.ctx, 'steel', { x: xo - hw, y: yb, w: hw, h: Y - yb }, { shape: 'rect', axis: 'h' });                   // heel block on the rail
+        k2.mat.paint(g.ctx, 'steel', { x: xs - sw / 2, y: yb - th - up, w: sw, h: Y - (yb - th - up) }, { shape: 'rect', axis: 'v' });   // screw down into the rail
+        k2.mat.paint(g.ctx, 'steel', { x: xo - hw, y: yb - th, w: xi - (xo - hw), h: th }, { shape: 'rect', axis: 'h' });        // strap pressing the base down
+        k2.mat.paint(g.ctx, 'iron', { x: xs - nw / 2, y: yb - th - nh, w: nw, h: nh }, { shape: 'rect', axis: 'h' });            // nut on the strap
+        k2.mat.paint(g.ctx, 'iron', { x: xs - tw / 2, y: yb - th - up - tt / 2, w: tw, h: tt }, { shape: 'round', axis: 'h' });  // T-handle
+        return { x: Math.min(xo - hw, xs - tw / 2) - 2, y: yb - th - up - tt / 2 - 2, w: X + bw / 2 - (Math.min(xo - hw, xs - tw / 2)) + 2, h: Y - (yb - th - up - tt / 2) + 2 };
+      };
+      const st1 = stand(x1), cl1 = clamp(x1);
+      const sx0 = Math.min(st1.x, cl1.x), sy0 = Math.min(st1.y, cl1.y);
+      g.region('fixed stand', { x: sx0, y: sy0, w: Math.max(st1.x + st1.w, cl1.x + cl1.w) - sx0, h: Math.max(st1.y + st1.h, cl1.y + cl1.h) - sy0 });
       g.region('sliding stand', stand(x2));
 
       // the spheres, coloured by the sign of their charge (grey when uncharged)
