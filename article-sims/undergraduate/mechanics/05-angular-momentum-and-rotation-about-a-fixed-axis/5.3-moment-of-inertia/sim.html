@@ -5688,6 +5688,8 @@ window.__SIM_MANIFEST = {"title":"Meter Stick Inertia","time":{"mode":"continuou
 // I = M l^2/12 + M d^2 (parallel-axis), alpha = tau / I, theta = 1/2 alpha t^2 from rest.
 const M = 0.10, TAU = 0.020, T_END = 3;          // kg, N·m, s (the run lasts 3 s)
 const PAL = { card: { dark: '#f4f2ec', light: '#f4f2ec' } };   // the graph card is a light card in every setting
+const R_DRUM = 0.02;   // m, the drum the string unwinds from (τ = mgr: a 0.10 kg weight); the weight falls r·θ
+const REACH_MAX = 0.5 + 1.5 / 2;   // m, the largest reach (axis 0.5 m on the 1.5 m stick): the view is fitted to it once
 let runsDone = 0;                                 // counts finished runs across runs (since: step)
 
 // len, axis in m; t in s -> every quantity in SI / display units
@@ -5731,14 +5733,14 @@ Kit.sim({
   paint: {
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx, tut = kit.tutor || {};
-      // the view first: fitted to THIS setting's reach (spindle to the far end, d + l/2); the margins hold the arc,
-      // the bench edge with its pulley and weight (below) and the values column (left), all sized from the swept radius
-      const Rm = Math.max(0, Math.min(p.axis, p.length / 2)) + p.length / 2;
-      const v = k2.fit(g, [{ x0: -2.2 * Rm, x1: 1.4 * Rm, y0: -1.65 * Rm, y1: 1.4 * Rm }], { fill: 0.9 });
+      // the view first: fitted ONCE to the largest reach of any setting, so a longer stick or a farther axis looks
+      // longer; the margins hold the arc, the bench edge with its pulley and the weight's drop (below), the values (left)
+      const Rm = REACH_MAX;
+      const v = k2.fit(g, [{ x0: -2.2 * Rm, x1: 1.4 * Rm, y0: -2.15 * Rm, y1: 1.2 * Rm }], { fill: 0.9 });
       k2.setting(g, 'studio', { floorY: g.h - 6 });
       const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
       const k = v.len(1), X0 = v.x(0), Y0 = v.y(0);
-      const edgeY = Y0 + 1.22 * (Rm * k + 4) + 26;
+      const edgeY = Y0 + Rm * k + 40;
 
       // the oak bench top, seen from above
       // the oak bench top fills the canvas down to its front edge; past the edge, the floor far below.
@@ -5786,8 +5788,10 @@ Kit.sim({
       if (s.t > 0) g.rect(X0 + uA * k, Y0 - w / 2, L * k, w, { fill: 'neutral', fillAlpha: 0.35, radius: 3 });
 
       // the hanging weight beyond the bench edge, the pulley clamped at the edge, the string to the drum
-      const xs = X0 + rd, rp = Math.min(26, Math.max(15, 0.12 * R)), rw = Math.min(20, Math.max(12, 0.09 * R));
-      const wy = edgeY + rp;
+      const xs = X0 + rd, rp = 18, rw = 15;
+      // past the edge the string hangs straight down to the weight, which falls r·θ as the string unwinds (to the floor at most)
+      const wy0 = edgeY + rp + rw + 8, wyMax = g.h - 6 - rw;
+      const wy = Math.min(wyMax, wy0 + R_DRUM * q.thetaRad * k);
       k2.mat.paint(ctx, 'brass', { x: xs - rw, y: wy - rw, w: 2 * rw, h: 2 * rw }, { shape: 'circle' });
       g.region('hanging weight', { x: xs - rw - 2, y: wy - rw - 2, w: 2 * rw + 4, h: 2 * rw + 4 });
       k2.mat.paint(ctx, 'steel', { x: xs - 22, y: edgeY - rp - 24, w: 44, h: 20 }, { shape: 'round' });
