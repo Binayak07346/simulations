@@ -5936,7 +5936,7 @@ Kit.sim({
       g.region('swimmer', { x: P.x - L * 0.65, y: P.y - L * 0.65, w: L * 1.3, h: L * 1.3 });
 
       // the velocity triangle riding with her: u along her heading, w from its tip, v closing it
-      const kA = v.len(Math.min(6.5, 8 / p.swimmer));   // bold arrows, on one scale, kept inside the view at the far bank
+      const kA = v.len(5);   // bold arrows, one fixed scale at every setting (5 m per m/s): the fastest swimmer's 1.6 m/s still ends inside the view at the far bank
       const U = [P.x + r.ux * kA, P.y - r.uy * kA], W = [U[0] + p.current * kA, U[1]], V = [P.x + r.vx * kA, P.y - r.vy * kA];
       g.arrow(P.x, P.y, V[0], V[1], { color: 'good', width: 3.5, head: 12 });
       g.arrow(P.x, P.y, U[0], U[1], { color: 'series1', width: 3.5, head: 12 });
@@ -5956,14 +5956,31 @@ Kit.sim({
       g.key(keyItems, { corner: 'tl' });
       const cu = k2.closeup(g, { x: P.x, y: P.y }, {
         title: 'Velocities', corner: 'br', w: 240, h: 230, ring: L * 0.62,
-        arrows: [
-          { x: 0.42 * r.ux, y: 0.42 * r.uy, color: 'series1', label: 'u ' + p.swimmer.toFixed(2) + ' m/s' },
-          { x: 0.42 * p.current, y: 0, color: 'series2', label: 'w ' + p.current.toFixed(2) + ' m/s' },
-          { x: 0.42 * r.vx, y: 0.42 * r.vy, color: 'good', label: 'v ' + r.speed.toFixed(2) + ' m/s' },
-        ],
-        body: { r: 8, color: 'primary' },
+        arrows: [],
+        body: { r: 0.01, color: 'primary' },   // the card's own arrows and body are drawn below, on a fixed scale
       });
       g.region('velocity card', cu.card);
+      // the card's three arrows on ONE fixed scale (the largest speed the controls allow, |v| = 1.89 m/s, fills the card),
+      // so a weaker current or a slower swimmer draws a shorter arrow here too
+      if (cu.card) {
+        // every arrow the controls allow points up, within 1.13 m/s left or 1.0 m/s right: the origin sits low in the card
+        const cc = cu.card, ox = cc.x + cc.w * 0.5, oy = cc.y + cc.h * 0.72;
+        const kc = Math.min((cc.h * 0.72 - 46) / 1.6, (cc.w * 0.5 - 34) / 1.13), d0 = 8;
+        for (const a of [
+          { x: r.ux, y: r.uy, color: 'series1', label: 'u ' + p.swimmer.toFixed(2) + ' m/s' },
+          { x: p.current, y: 0, color: 'series2', label: 'w ' + p.current.toFixed(2) + ' m/s' },
+          { x: r.vx, y: r.vy, color: 'good', label: 'v ' + r.speed.toFixed(2) + ' m/s' }]) {
+          const dx = a.x * kc, dy = -a.y * kc, B = Math.hypot(dx, dy);
+          if (B < 1) continue;
+          const sx = ox + dx / B * d0, sy = oy + dy / B * d0, ex = ox + dx, ey = oy + dy;
+          g.arrow(sx, sy, ex, ey, { color: '#ffffff', width: 6, alpha: 0.85 });
+          g.arrow(sx, sy, ex, ey, { color: a.color, width: 3 });
+          if (a.y === 0) { g.label(a.label, (sx + ex) / 2, ey + 8, { size: 12, color: a.color, anchor: 'n' }); continue; }   // w: under its arrow
+          const side = dx > 0.3 * B ? 'w' : dx < -0.3 * B ? 'e' : 's';
+          g.label(a.label, ex + (side === 'w' ? 6 : side === 'e' ? -6 : 0), ey - (side === 's' ? 6 : 0), { size: 12, color: a.color, anchor: side });
+        }
+        g.circle(ox, oy, 8, { fill: 'primary', color: 'primary' });
+      }
 
     },
 

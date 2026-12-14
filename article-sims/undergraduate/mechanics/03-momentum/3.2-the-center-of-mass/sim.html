@@ -5742,6 +5742,45 @@ function clubPath(ctx, hx, hy, phi, S, r) {
   ctx.restore();
 }
 
+// the catcher's hand at the end of the run: it grips the handle just above the knob and holds the club still at hand
+// height (weight balanced), its forearm reaching in from off the scene, from the right, about level
+const GRIP = 0.11;                   // m from the knob to the middle of the grip
+function catchingHand(ctx, v, P) {
+  const S = v.len(1), c = Math.cos(P.phi), s = Math.sin(P.phi);
+  const gx = v.x(P.hx + GRIP * c), gy = v.y(P.hy + GRIP * s);           // the grip, px
+  // the forearm: the perpendicular to the club nearer the right, bent at the wrist into [-30°, 0°] (y up)
+  const n1 = Math.atan2(-c, s), n2 = n1 + Math.PI, d = -Math.PI / 12;
+  const near = (a) => Math.abs(Math.atan2(Math.sin(a - d), Math.cos(a - d)));
+  const nA = near(n1) <= near(n2) ? n1 : n2;
+  const al = clamp(Math.atan2(Math.sin(nA), Math.cos(nA)), -30 * Math.PI / 180, 0);
+  const ax = Math.cos(al), ay = -Math.sin(al);                            // screen direction of the arm
+  const skin = '#e9b896', edge = '#9c6a4a', sleeve = '#5b6f8a', cuff = '#465870';
+  const band = (r0, r1, w, fill) => {
+    const px = -ay, py = ax, x0 = gx + ax * r0, y0 = gy + ay * r0, x1 = gx + ax * r1, y1 = gy + ay * r1;
+    ctx.beginPath(); ctx.moveTo(x0 + px * w, y0 + py * w); ctx.lineTo(x1 + px * w, y1 + py * w);
+    ctx.lineTo(x1 - px * w, y1 - py * w); ctx.lineTo(x0 - px * w, y0 - py * w); ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+  };
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); };
+  ctx.save(); ctx.lineJoin = 'round';
+  band(0.02 * S, 4 * S, 0.036 * S, skin);                                   // forearm, off the scene
+  ctx.strokeStyle = edge; ctx.lineWidth = 1.3; ctx.stroke();
+  band(0.27 * S, 4 * S, 0.046 * S, sleeve);                                 // sleeve
+  band(0.27 * S, 0.30 * S, 0.048 * S, cuff);                                // cuff
+  // the fist round the handle, in the club's frame: x along the club, y across it (arm side +)
+  ctx.translate(gx, gy); ctx.rotate(-P.phi);
+  const side = Math.sin(nA - P.phi) < 0 ? 1 : -1;                          // which side of the club the arm is on (screen)
+  ctx.scale(1, side);
+  const L2 = 0.06 * S, far = 0.03 * S, nearW = 0.06 * S;
+  rr(-L2, -far, 2 * L2, far + nearW, 0.026 * S); ctx.fillStyle = skin; ctx.fill(); ctx.strokeStyle = edge; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.lineWidth = 1; ctx.beginPath();                                       // finger creases over the handle
+  for (const fx of [-0.5, 0, 0.5]) { ctx.moveTo(fx * L2 * 0.9, -far + 1); ctx.lineTo(fx * L2 * 0.9, 0.012 * S); }
+  ctx.stroke();
+  rr(-L2 * 0.95, -far - 0.012 * S, L2 * 1.1, 0.024 * S, 0.012 * S);        // the thumb over the far side
+  ctx.fillStyle = skin; ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
 function clubBox(v, P) {
   const X = v.x(P.hx), Y = v.y(P.hy), ex = v.x(P.kx), ey = v.y(P.ky), Hh = headHalf(P.r) * v.len(1) + 3;
   return { x: Math.min(X, ex) - Hh, y: Math.min(Y, ey) - Hh, w: Math.abs(ex - X) + 2 * Hh, h: Math.abs(ey - Y) + 2 * Hh };
@@ -5925,6 +5964,7 @@ Kit.sim({
       // the club, its tape dot and its weight
       const box = drawClub(g, k2, v, P);
       g.region('club', box);
+      if (s.ended) catchingHand(ctx, v, P);   // caught: a hand holds it still at hand height
       const cx = v.x(P.x), cy = v.y(P.y);
       g.dot(cx, cy, 6, 'primary', true);
       g.region('tape dot', { x: cx - 10, y: cy - 10, w: 20, h: 20 });
@@ -5941,14 +5981,14 @@ Kit.sim({
 
       // the spin about the tape dot: the angle the club turns in the next 0.1 s (clockwise), so a faster spin sweeps further
       const Rs = Math.max(v.len(0.36), 36);
-      if (p.frequency > 0) {
+      if (p.frequency > 0 && !s.ended) {   // once caught it no longer turns
         const a0 = -P.phi + 0.35, a1 = a0 + 2 * Math.PI * p.frequency * SPIN_LOOK;
         g.arc(cx, cy, Rs, a0, a1, { color: 'inkMid', width: 3, cap: 'round' });
         const tx = Math.cos(a1), ty = Math.sin(a1), nx = -ty, ny = tx;   // tangent along the turn
         const px1 = cx + Rs * tx, py1 = cy + Rs * ty;
         g.polygon([[px1 + nx * 10, py1 + ny * 10], [px1 - nx * 2 + tx * 6, py1 - ny * 2 + ty * 6], [px1 - nx * 2 - tx * 6, py1 - ny * 2 - ty * 6]], { fill: 'inkMid' });
       }
-      g.region('spin arrow', { x: cx - Rs - 8, y: cy - Rs - 8, w: 2 * Rs + 16, h: 2 * Rs + 16 });
+      if (!s.ended) g.region('spin arrow', { x: cx - Rs - 8, y: cy - Rs - 8, w: 2 * Rs + 16, h: 2 * Rs + 16 });
 
       // still names beside the two trails, at fixed spots on them, once the run has drawn them there
       const law = !!tut.cmLaw && (kit.free || kit.step >= 3);
