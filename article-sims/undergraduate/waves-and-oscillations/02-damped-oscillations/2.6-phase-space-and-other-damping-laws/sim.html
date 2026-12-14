@@ -1975,7 +1975,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="board"><div class="tdl-eq">ẍ + γẋ + ω₀²x = 0,  γ = b/m</div><div class="cap">The slider sets γ/ω₀.</div></div>
 <p class="ps-p">Linear means scalable: release twice as far and the whole motion is exactly twice as big. So the fraction kept per half-swing cannot depend on the size of the swing, only on γ/ω₀:</p>
 <div class="board"><div class="tdl-eq">A<sub>j+1</sub> / A<sub>j</sub> = e<sup>−πγ / 2ω<sub>d</sub></sup>,  ω<sub>d</sub> = ω₀√(1 − γ²/4ω₀²)</div><div class="cap">Equal ratios: the amplitude falls exponentially.</div></div>
-<p class="ps-p">At γ/ω₀ = 0.20 each half-swing keeps 0.73: the ticks read 21, −15.3, +11.2, −8.1 cm, and the same-side ratio is 0.53. With no static friction nothing holds the block off-centre. The oil also slows the swing: a half-swing lasts π/ω<sub>d</sub>, 0.58 s at γ/ω₀ = 1.04.</p>
+<p class="ps-p">At γ/ω₀ = 0.20 each half-swing keeps 0.73: the ticks read 21, −15.3, +11.2, −8.1 cm, and one full swing keeps 0.53 (11.2 ÷ 21, the next turning point on the same side). With no static friction nothing holds the block off-centre. The oil also slows the swing: a half-swing lasts π/ω<sub>d</sub>, 0.58 s at γ/ω₀ = 1.04.</p>
 <p class="ps-p">At γ/ω₀ = 2 (critical damping) the swinging ends: past it the block creeps back to x = 0 from one side. The first slider value past it is 2.02.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The oil film at γ/ω₀ = 0.20, from 21 cm. <span class="ps-watch">Watch for: Fraction kept reading 0.73 after every half-swing.</span></div><button class="shell-btn seesim" data-show="oil" data-live="Fraction kept=#ro-kept|Last turning point=#ro-lastTurn">▶ Show me in the sim</button></div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The oil film past critical damping, γ/ω₀ = 2.30. <span class="ps-watch">Watch for: the block easing back to x = 0 without ever crossing it.</span></div><button class="shell-btn seesim" data-show="creep">▶ Show me in the sim</button></div>
@@ -5773,6 +5773,20 @@ function runAxis(L, x0, tp) {
   return T_END;
 }
 const sgnStr = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+// the strength slider's text under a law: μ_k, γ/ω0 or β per metre
+function strengthText(law, value) {
+  const L = lawP({ law, strength: value });
+  if (L.law === 'dry') return 'μₖ = ' + L.mu.toFixed(2);
+  if (L.law === 'viscous') return 'γ/ω₀ = ' + L.r.toFixed(2);
+  return 'β = ' + L.beta.toFixed(1) + ' /m';
+}
+// the slider's end labels follow the chosen law (the page writes them once, at load)
+function syncStrengthEnds(law) {
+  for (const [k, v] of [['min', 0.02], ['max', 0.3]]) {
+    const el = document.getElementById('p-strength-' + k), t = strengthText(law, v);
+    if (el && el.textContent !== t) el.textContent = t;
+  }
+}
 
 Kit.sim({
   state(p) {
@@ -5824,10 +5838,7 @@ Kit.sim({
   // the value in use under the chosen law: μ_k, γ/ω0 or β per metre (each rises with the slider)
   formatParam(id, value, kit) {
     if (id !== 'strength') return undefined;
-    const L = lawP({ law: kit.p.law, strength: value });
-    if (L.law === 'dry') return 'μₖ = ' + L.mu.toFixed(2);
-    if (L.law === 'viscous') return 'γ/ω₀ = ' + L.r.toFixed(2);
-    return 'β = ' + L.beta.toFixed(1) + ' /m';
+    return strengthText(kit.p.law, value);
   },
 
 
@@ -5859,6 +5870,7 @@ Kit.sim({
   paint: {
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx, L = lawP(p), x0 = p.release / 100;
+      syncStrengthEnds(p.law);
       // one fixed view for every setting: the wall, the full ±30 cm reach, the sail and the tick labels
       // the apparatus below, and above it the position trace the run writes, time running upward: the box matches the stage's shape
       // an equal-unit view sized to the free stage's width: the apparatus sits low (clear of the orb's corner), the trace fills the height above
@@ -5968,7 +5980,7 @@ Kit.sim({
         g.label(txt, bx, top - blockH - 12, { anchor: 's', color: 'ink', backing: true, size: 13, avoid: true });
       }
       if (L.law !== 'dry' && typeof q.sameSideRatio === 'number') {
-        g.label('same-side ratio ' + q.sameSideRatio.toFixed(2), v.x(0.24), flY, { anchor: 's', color: 'ink', size: 13, font: 'mono', avoid: true });
+        g.label('kept after one full swing ' + q.sameSideRatio.toFixed(2), v.x(0.24), flY, { anchor: 's', color: 'ink', size: 13, font: 'mono', avoid: true });
       }
 
       const surf = L.law === 'dry' ? 'rough table' : L.law === 'viscous' ? 'oil film' : 'smooth track';

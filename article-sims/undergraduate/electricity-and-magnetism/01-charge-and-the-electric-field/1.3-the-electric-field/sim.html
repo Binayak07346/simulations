@@ -5921,8 +5921,23 @@ Kit.sim({
       const sgn = Math.sign(p.testCharge);
       if (sgn !== 0 && f.E > 1e-9) {
         const dx = sgn * f.Ex / f.E, dy = -sgn * f.Ey / f.E, nx = -dy, ny = dx;
-        const a = [tx + nx * (rT + 5), ty + ny * (rT + 5)], len = q.forceNn * FRW * ppm, b = [a[0] + dx * len, a[1] + dy * len];
-        if (!hideF) g.arrow(a[0], a[1], b[0], b[1], { color: 'bad', width: 4, head: 12 });
+        // one fixed nN-to-length scale; an arrow that would reach a source charge (or run past 6 cm) is capped and carries a break mark
+        const full = q.forceNn * FRW * ppm, cap = Math.min(0.06, 0.8 * Math.min(f.r1, f.r2)) * ppm, capped = full > cap;
+        const a = [tx + nx * (rT + 5), ty + ny * (rT + 5)], len = capped ? cap : full, b = [a[0] + dx * len, a[1] + dy * len];
+        if (!hideF) {
+          g.arrow(a[0], a[1], b[0], b[1], { color: 'bad', width: 4, head: 12 });
+          if (capped && len > 34) {
+            const m = [a[0] + dx * len * 0.45, a[1] + dy * len * 0.45], sx = (nx + dx * 0.6) * 6.5, sy = (ny + dy * 0.6) * 6.5;
+            for (const o of [-3.5, 3.5]) {
+              const c = [m[0] + dx * o, m[1] + dy * o];
+              g.line(c[0] - sx * 0.7, c[1] - sy * 0.7, c[0] + sx * 0.7, c[1] + sy * 0.7, { color: 'bg', width: 3.5 });
+            }
+            for (const o of [-6, 6]) {
+              const c = [m[0] + dx * o, m[1] + dy * o];
+              g.line(c[0] - sx, c[1] - sy, c[0] + sx, c[1] + sy, { color: 'bad', width: 2 });
+            }
+          }
+        }
         g.region('force arrow', abox(a, b, 8));
         fMid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       } else {

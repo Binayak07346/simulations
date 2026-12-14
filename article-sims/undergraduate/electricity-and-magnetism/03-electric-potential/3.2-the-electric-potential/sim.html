@@ -6026,9 +6026,14 @@ Kit.sim({
         const v0 = q.vAtProbe;
         if (Math.abs(v0) <= VM) g.circle(v.x(q.r0Cm), v.y(v0), 5, { color: 'neutral', alpha: 0.6, width: 1.5 });
       }
+      // a value past the axis: its dot is pinned to the plot's edge as a triangle pointing off the scale
+      const offDot = (val, role, sz, inset) => {
+        const X = v.x(q.rCm), up = val > 0, d = up ? -1 : 1, Y = v.y(up ? y1 : y0) - d * (inset || 0);
+        g.polygon([[X, Y + d * sz * 1.6], [X - sz * 1.2, Y], [X + sz * 1.2, Y]], { fill: role });
+      };
       const Ec = q.ErVm * 0.1;
-      if (Math.abs(Ec) <= VM && p.q !== 0) g.dot(v.x(q.rCm), v.y(Ec), 4, 'secondary');
-      if (Math.abs(q.VVolt) <= VM) g.dot(v.x(q.rCm), v.y(q.VVolt), 5, 'primary', true);
+      if (p.q !== 0) { if (Math.abs(Ec) <= VM) g.dot(v.x(q.rCm), v.y(Ec), 4, 'secondary'); else offDot(Ec, 'secondary', 4.5, Math.abs(q.VVolt) > VM ? 11 : 0); }
+      if (Math.abs(q.VVolt) <= VM) g.dot(v.x(q.rCm), v.y(q.VVolt), 5, 'primary', true); else offDot(q.VVolt, 'primary', 5.5);
     },
   },
 });</script>

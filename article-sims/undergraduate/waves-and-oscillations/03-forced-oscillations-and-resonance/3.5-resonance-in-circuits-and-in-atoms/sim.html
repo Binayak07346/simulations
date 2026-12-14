@@ -5714,7 +5714,7 @@ window.__SIM_MANIFEST = {"title":"Series LRC Resonance","time":{"mode":"continuo
 const L_H = 240e-6;          // coil inductance (H), the article's lab coil
 const V0 = 1;                // source amplitude (V)
 const TWO_PI = 2 * Math.PI;
-const I_FULL = 50;           // mA at the scope's full current height (V0/R at the smallest R, 20 ohm)
+const V_DIV = 0.5, I_DIV = 10;   // the scope's channel settings: 0.5 V and 10 mA per division (the screen is 8 divisions high)
 const W_SCOPE = 3;           // us of circuit time across the scope screen
 const DT_S = 0.005;          // us between scope samples
 const TAU_EASE = 0.3;        // us: a control change while running settles in about a second on screen
@@ -5867,9 +5867,9 @@ Kit.sim({
       for (let j = 1; j < 8; j++) { const y = scr.y + scr.h * j / 8; g.line(scr.x, y, scr.x + scr.w, y, { color: 'inkMid', width: 1, alpha: j === 4 ? 0.3 : 0.12 }); }
       const cy = scr.y + scr.h / 2, hh = scr.h / 2;
       const sx = (tk) => scr.x + scr.w - (s.t - tk) / W_SCOPE * scr.w;
-      const ampI = Math.max(0.4 * hh, Math.min(0.92 * hh, hh - 42)), ampV = Math.min(0.55 * hh, ampI);   // the top strip stays clear for the lead/lag tag
-      const yV = (val) => cy - val / V0 * ampV;
-      const yI = (mA) => Math.max(scr.y + 2, Math.min(scr.y + scr.h - 2, cy - mA / I_FULL * ampI));
+      const dv = scr.h / 8;   // one division of the graticule
+      const yV = (val) => cy - val / V_DIV * dv;
+      const yI = (mA) => Math.max(scr.y + 2, Math.min(scr.y + scr.h - 2, cy - mA / I_DIV * dv));   // beyond the screen the trace clips, as on a real scope
       if (s.samples.length > 1) {
         const pv = [], pi = [];
         for (const smp of s.samples) {
@@ -5902,6 +5902,9 @@ Kit.sim({
           g.label(phaseWord(phE * 180 / Math.PI), (xv + xi) / 2, yb - 4, { size: 12, anchor: 's', backing: true, avoid: false });
         }
       }
+      // the channel settings, printed along the screen's foot as a scope does
+      g.label('CH1 ' + V_DIV + ' V/div', scr.x + 6, scr.y + scr.h - 5, { size: 11, font: 'mono', anchor: 'sw', color: 'series2', backing: true, avoid: false });
+      g.label('CH2 ' + I_DIV + ' mA/div', scr.x + scr.w - 6, scr.y + scr.h - 5, { size: 11, font: 'mono', anchor: 'se', color: 'primary', backing: true, avoid: false });
       for (const [x, y] of [[70.5, 55.5], [76, 55.5], [70.5, 49], [76, 49]]) disc('plastic', x, y, 1.5 * u, { color: 'inkMid' });
       const jack1 = [70.5, 37.4], jack2 = [76, 37.4];
       disc('steel', jack1[0], jack1[1], 1.2 * u);

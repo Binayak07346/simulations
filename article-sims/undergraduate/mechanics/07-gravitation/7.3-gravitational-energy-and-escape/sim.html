@@ -5910,7 +5910,10 @@ Kit.sim({
       const spX = cx - 0.32 * Rpx, spY = v.y(1) - 0.32 * Rpx, ldx = X - spX, ldy = Y - spY, ld = Math.hypot(ldx, ldy);
       if (ld > rb + 10) g.line(spX + 4, spY, X - ldx / ld * (rb + 2), Y - ldy / ld * (rb + 2), { color: 'neutral', width: 1, dash: [2, 4], alpha: 0.85 });
       g.label(q.speedKms.toFixed(1) + ' km/s', spX, spY, { size: 12, color: PAL.vel, anchor: 'e', backing: true });
-
+      // the flight's own clock (the motion on screen is much faster than real time)
+      const ts = Math.max(0, q.tSec || 0), tm = Math.floor(ts / 60);
+      const clock = ts < 120 ? Math.round(ts) + ' s' : tm < 60 ? tm + ' min' : Math.floor(tm / 60) + ' h ' + String(tm % 60).padStart(2, '0') + ' min';
+      g.label('flight time  ' + clock, 18, 18, { size: 14, color: 'ink', anchor: 'nw', backing: true });
 
       const key = [{ text: 'velocity', color: PAL.vel, mark: 'arrow' }, { text: 'pull of gravity', color: PAL.grav, mark: 'arrow' }];
       if (vertical) key.push({ text: 'constant-pull height', color: PAL.ref, mark: 'dash' });

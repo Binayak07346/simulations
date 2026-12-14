@@ -1962,7 +1962,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">Potential round the loop at the opening settings (2.5 Ω load, R<sub>int</sub> = 0.50 Ω): the same steps the labels beside the parts show.</div>
 </div>
 <div class="ps-key"><b>Key idea.</b> At the opening settings I = 1.50/3.0 = 0.50 A, so 0.25 V is lost inside the cell and the voltmeter reads 1.25 V, not 1.50 V.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Closes the switch with a 1 Ω load and sets the charges moving. <span class="ps-watch">Watch for: the voltmeter at 1.00 V, and the label beside the internal resistance reading “lost inside cell 0.50 V”.</span></div><button type="button" class="shell-btn seesim" data-show="sag" data-live="Current=#ro-current|Voltage across terminals=#ro-terminal">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Closes the switch with a 1 Ω load and sets the charges moving. <span class="ps-watch">Watch for: the voltmeter at 1.00 V, and the label beside the internal resistance reading “−0.50 V”.</span></div><button type="button" class="shell-btn seesim" data-show="sag" data-live="Current=#ro-current|Voltage across terminals=#ro-terminal">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · OPEN AND SHORT CIRCUIT ============ -->
@@ -5902,7 +5902,7 @@ Kit.sim({
       g.region('switch', box(sw, { x: v.x(0.10), y: v.y(YT) - size / 3, w: v.len(0.14), h: size / 1.5 }));
 
       k2.callout(g, '+1.50 V emf', 'ideal source', { side: 'w' });
-      k2.callout(g, `lost inside cell ${q.lostV.toFixed(2)} V`, 'internal resistance', { side: 'w' });
+      k2.callout(g, q.lostV > 0.0005 ? `−${q.lostV.toFixed(2)} V` : '0.00 V', 'internal resistance', { side: 'w' });
       k2.callout(g, q.loadV > 0.0005 ? `−${q.loadV.toFixed(2)} V` : '0.00 V', 'load resistor', { side: 'w' });
       k2.callout(g, `${q.currentA.toFixed(2)} A`, 'ammeter', { side: 'n' });
       k2.callout(g, `${q.terminalV.toFixed(2)} V`, 'voltmeter', { side: 'e' });

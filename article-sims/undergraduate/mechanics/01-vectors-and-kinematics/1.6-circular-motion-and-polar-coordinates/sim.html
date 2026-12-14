@@ -5900,29 +5900,35 @@ Kit.sim({
       else if (span > 1e-3) g.arc(cx, cy, rR, -s.thMax, -s.thMin, { color: 'neutral', width: 1.5, dash: [6, 5] });
       g.region('path', { x: cx - rR - 4, y: cy - rR - 4, w: 2 * rR + 8, h: 2 * rR + 8 });
 
-      // the rider, then the arrows on top of her (to fixed scales, from her centre)
-      const rx = v.x(V.pos[0]), ry = v.y(V.pos[1]), rr = Math.max(v.len(0.22), 12);
+      // the rider, then the arrows on top of her (to fixed scales, each starting at her edge so a short one still shows;
+      // the acceleration and its two parts share one tail, at her edge in the acceleration's direction, so they still add up)
+      const rx = v.x(V.pos[0]), ry = v.y(V.pos[1]), rr = Math.max(v.len(0.15), 11);   // small enough that the shortest arrows (0.5 m radius) clear her
       g.ball(rx, ry, rr, { color: 'series2', shadow: true });
       g.region('rider', { x: rx - rr - 3, y: ry - rr - 3, w: 2 * rr + 6, h: 2 * rr + 6 });
 
-      const vx = v.x(V.pos[0] + V.vel[0] * VS), vy = v.y(V.pos[1] + V.vel[1] * VS);
-      g.arrow(rx, ry, vx, vy, { color: 'good', width: 4 });
-      g.region('velocity arrow', box(rx, ry, vx, vy, 6, 28));
+      const dX = (m) => v.x(m) - v.x(0), dY = (m) => v.y(m) - v.y(0);   // view metres -> px offsets (y flips)
+      const edge = (vec) => { const L = Math.hypot(vec[0], vec[1]); return L > 1e-9 ? [rr * vec[0] / L, rr * Math.sign(dY(1)) * vec[1] / L] : [0, 0]; };
+      const [evx, evy] = edge(V.vel), v0x = rx + evx, v0y = ry + evy;
+      const vx = v0x + dX(V.vel[0] * VS), vy = v0y + dY(V.vel[1] * VS);
+      g.arrow(v0x, v0y, vx, vy, { color: 'good', width: 4 });
+      g.region('velocity arrow', box(v0x, v0y, vx, vy, 6, 28));
 
       const unsteady = ph.ae !== 0;
-      let ax = rx, ay = ry, inx = rx, iny = ry, tx = rx, ty = ry;
+      const [eax, eay] = edge(V.acc), a0x = rx + eax, a0y = ry + eay;
+      const tip = (vec) => [a0x + dX(vec[0] * AS), a0y + dY(vec[1] * AS)];
+      let ax = a0x, ay = a0y, inx = a0x, iny = a0y, tx = a0x, ty = a0y;
       if (showA) {
-        ax = v.x(V.pos[0] + V.acc[0] * AS); ay = v.y(V.pos[1] + V.acc[1] * AS);
+        [ax, ay] = tip(V.acc);
         if (unsteady) {
-          inx = v.x(V.pos[0] + V.accIn[0] * AS); iny = v.y(V.pos[1] + V.accIn[1] * AS);
-          tx = v.x(V.pos[0] + V.accT[0] * AS); ty = v.y(V.pos[1] + V.accT[1] * AS);
-          dashedArrow(g, rx, ry, inx, iny, 'series1');
-          dashedArrow(g, rx, ry, tx, ty, 'series1');
-          g.region('inward part', box(rx, ry, inx, iny, 6, 22));
-          g.region('tangential part', box(rx, ry, tx, ty, 6, 22));
+          [inx, iny] = tip(V.accIn);
+          [tx, ty] = tip(V.accT);
+          dashedArrow(g, a0x, a0y, inx, iny, 'series1');
+          dashedArrow(g, a0x, a0y, tx, ty, 'series1');
+          g.region('inward part', box(a0x, a0y, inx, iny, 6, 22));
+          g.region('tangential part', box(a0x, a0y, tx, ty, 6, 22));
         }
-        g.arrow(rx, ry, ax, ay, { color: 'series1', width: 4 });
-        g.region('acceleration arrow', box(rx, ry, ax, ay, 6, 28));
+        g.arrow(a0x, a0y, ax, ay, { color: 'series1', width: 4 });
+        g.region('acceleration arrow', box(a0x, a0y, ax, ay, 6, 28));
       }
 
       // the arrows' values are read in the sidebar readouts; the key names each arrow (no label rides the moving rider)

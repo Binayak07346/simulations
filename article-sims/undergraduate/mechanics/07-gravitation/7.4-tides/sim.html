@@ -5915,8 +5915,10 @@ Kit.sim({
         const vec = fullMode ? f : [f[0] - g0[0], f[1] - g0[1]];
         const mag = Math.hypot(vec[0], vec[1]), tail = P(r, a);
         if (!(mag > 0) || !isFinite(mag)) { if (name) g.region(name, pad([tail], 12)); return; }
-        const xr = mag / (fullMode ? REF.aC : REF.aNear), knee = fullMode ? 4 : 9;
-        const lenPx = v.len(fullMode ? LP0 * softP(xr) : LT0 * softT(xr));
+        // one scale for both views (an acceleration is an acceleration): LT0 Earth radii per real near-side tidal pull.
+        // The full pull is about 30 times that, so its arrows stop at 4 units with a break mark: longer than drawn.
+        const xr = mag / REF.aNear, knee = fullMode ? 4 : 9;
+        const lenPx = v.len(LT0 * (fullMode ? Math.min(xr, 4) : softT(xr)));
         const ux = vec[0] / mag, uy = -vec[1] / mag;
         const tip = [tail[0] + ux * lenPx, tail[1] + uy * lenPx];
         g.arrow(tail[0], tail[1], tip[0], tip[1], { color: g.rgba('ink', 0.22), width: 6.5, head: 13 });

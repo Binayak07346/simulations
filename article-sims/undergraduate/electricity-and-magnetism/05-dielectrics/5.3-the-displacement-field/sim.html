@@ -5786,21 +5786,21 @@ Kit.sim({
       // the plastic coat
       ctx.save();
       ctx.beginPath(); ctx.arc(cx, cy, bP, 0, 2 * PI); ctx.arc(cx, cy, aP, 0, 2 * PI, true);
-      ctx.fillStyle = g.rgba('blue', 0.1 + 0.3 * p.f); ctx.fill();   // a more polarizable plastic (higher f, higher ε_r) drawn denser
+      ctx.fillStyle = g.rgba('blue', 0.1 + 0.3 * f); ctx.fill();   // the coat deepens as it polarizes (live f, 0 before Play)
       let plas = null;
       try { plas = k2.mat.fill(ctx, 'plastic', { x: cx - bP, y: cy - bP, w: 2 * bP, h: 2 * bP }, { shape: 'circle', axis: 'radial', color: 'blue' }); } catch (e) { plas = null; }
       if (plas && typeof plas !== 'boolean') {
         ctx.beginPath(); ctx.arc(cx, cy, bP, 0, 2 * PI); ctx.arc(cx, cy, aP, 0, 2 * PI, true);
-        ctx.globalAlpha = 0.25 + 0.3 * p.f; ctx.fillStyle = plas; ctx.fill();
+        ctx.globalAlpha = 0.25 + 0.3 * f; ctx.fillStyle = plas; ctx.fill();
       }
       ctx.restore();
       g.circle(cx, cy, bP, { color: g.rgba('blue', 0.75), width: 2 });
       g.circle(cx, cy, aP + 1, { color: g.rgba('blue', 0.5), width: 1.2 });
-      // the plastic's setting, written beside the coat from the first frame
+      // the plastic's polarization now (0 before Play, ramping to the slider's value), written beside the coat
       // label outside the coat at every radius, on a radial gap between two D lines, joined by a dotted leader
       const [fx, fy] = pt(bP - 6, 1.1875 * PI), [fl, fly] = pt(bP + 26, 1.1875 * PI);
       g.line(fx, fy, fl, fly, { color: 'neutral', width: 1.2, dash: [2, 3] });
-      g.label('plastic, f = ' + p.f.toFixed(2), fl - 2, fly, { anchor: 'e', size: 12, color: 'ink', backing: true });
+      g.label('plastic, f = ' + f.toFixed(2), fl - 2, fly, { anchor: 'e', size: 12, color: 'ink', backing: true });
 
       // molecules: stretched along the radius in proportion to P = f D ∝ f/r²
       if (bP - aP >= 30) {

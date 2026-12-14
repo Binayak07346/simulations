@@ -5715,7 +5715,8 @@ window.__SIM_MANIFEST = {"title":"Atwood's Machine","time":{"mode":"continuous",
 const G = 9.8, H = 1.0, TS = 0.5;                 // TS: physics seconds per platform second (paces the fall)
 const PAD = 0.03, YB0 = PAD + H;                  // pad thickness; block bottoms start 1.0 m above the pad (m)
 const YA = 2.65, R = 0.24, RW = 0.1, RULE_TOP = 2.2, EYE = 0.018;   // axle height, pulley radius, rule width/top, hook eye (m)
-const KF = 0.035, KA = 0.04, T_EQUAL = 3.0;       // arrow scales: m per N, m per (m/s²); equal masses: the run stops at 3 s
+const KF = 0.035, KA = 0.08, A_CAP = 0.35, T_EQUAL = 3.0;   // arrow scales: m per N, m per (m/s²) (no floor; longer than A_CAP m is drawn A_CAP long with a break mark); equal masses: the run stops at 3 s
+const accLen = (up) => Math.min(KA * Math.abs(up), A_CAP);   // m: the acceleration arrow, one fixed scale
 const PAL = { card: { dark: '#f5f7fa', light: '#f7f9fc' } };   // the graph card is a light card in every setting
 
 // THE physics, one site: masses in kg -> SI quantities
@@ -5873,7 +5874,9 @@ Kit.sim({
         if (N > 1e-6) g.arrow(X(nx), Y(B.yb), X(nx), Y(B.yb + KF * N), { color: 'secondary', width: 3, head: 10 });
         g.label('pad push ' + kit.fmt(N, 2, 'N'), X(B.side * (R + B.b.w / 2 + 0.085)), Y(B.yb + 0.06), { size: 13, color: 'secondary', anchor: B.side < 0 ? 'e' : 'w' });
       }
-      if (tut('tension') && (kit.free || kit.step >= 5)) {
+      // held at rest before release: the tension and acceleration arrows (true only once the blocks move) appear on release
+      const released = q.t > 0;
+      if (tut('tension') && (kit.free || kit.step >= 5) && released) {
         for (const B of blocks) {
           const bx = B.side * R, len = KF * q.T;
           g.arrow(X(bx), Y(B.top), X(bx), Y(B.top + len), { color: 'primary', width: 3, head: 10 });
@@ -5886,12 +5889,16 @@ Kit.sim({
 
       // accelerations beside each block (equal size, opposite directions)
       let aMid = null;
-      if (tut('accel')) {
+      if (tut('accel') && released) {
         for (const B of blocks) {
           const ax = B.side * (R + B.b.w / 2 + 0.05), up = B.accUp;
-          const mag = Math.abs(up) > 1e-9 ? Math.max(KA * Math.abs(up), 40 / Math.max(L(1), 1)) : 0;   // at least 40 px when moving
+          const mag = Math.abs(up) > 1e-9 ? accLen(up) : 0;
           const ya0 = up > 0 ? B.yb : B.top, ya1 = ya0 + Math.sign(up) * mag;   // from the trailing edge, beside the block
-          if (mag > 0) g.arrow(X(ax), Y(ya0), X(ax), Y(ya1), { color: 'good', width: 3, head: 10 });
+          if (mag > 0) g.arrow(X(ax), Y(ya0), X(ax), Y(ya1), { color: 'good', width: 3, head: Math.min(10, 0.6 * L(mag)) });
+          if (mag > 0 && KA * Math.abs(up) > A_CAP + 1e-9) {   // a break mark: this arrow is longer than drawn
+            const ym = Y((ya0 + ya1) / 2) + (up > 0 ? 4 : -4);
+            for (const dy of [-3, 3]) g.line(X(ax) - 7, ym + dy + 3, X(ax) + 7, ym + dy - 3, { color: 'good', width: 2 });
+          }
           g.region(B.side < 0 ? 'left acceleration arrow' : 'right acceleration arrow',
                    { x: X(ax) - 8, y: Math.min(Y(ya0), Y(ya1)) - 4, w: 16, h: Math.abs(Y(ya1) - Y(ya0)) + 8 });
           if (B.side < 0) aMid = [X(ax), Y((ya0 + ya1) / 2)];
@@ -5908,7 +5915,7 @@ Kit.sim({
       // below the acceleration arrow's lowest point, so the short leader to the tip passes under it
       for (const B of blocks) {
         const bx = B.side * R, lenW = KF * B.W;
-        const magA = tut('accel') && Math.abs(B.accUp) > 1e-9 ? Math.max(KA * Math.abs(B.accUp), 40 / Math.max(L(1), 1)) : 0;
+        const magA = tut('accel') && Math.abs(B.accUp) > 1e-9 ? accLen(B.accUp) : 0;   // the label keeps one place before and after release
         const yc0 = YB0 + B.b.h / 2, tip0 = yc0 - lenW, aLow0 = B.accUp < 0 ? YB0 + B.b.h - magA : YB0;
         const ly = Math.min(tip0, aLow0 - 0.06);
         const lx = X(B.side * (R + B.b.w / 2 + 0.085));
@@ -5934,8 +5941,8 @@ Kit.sim({
 
       const items = [{ text: 'weight', color: 'bad', mark: 'arrow' }];
       if (q.landed) items.push({ text: 'pad push', color: 'secondary', mark: 'arrow' });
-      if (tut('tension') && (kit.free || kit.step >= 5)) items.push({ text: 'string tension', color: 'primary', mark: 'arrow' });
-      if (tut('accel')) items.push({ text: 'acceleration', color: 'good', mark: 'arrow' });
+      if (tut('tension') && (kit.free || kit.step >= 5) && q.t > 0) items.push({ text: 'string tension', color: 'primary', mark: 'arrow' });
+      if (tut('accel') && q.t > 0) items.push({ text: 'acceleration', color: 'good', mark: 'arrow' });
       g.key(items);
     },
 

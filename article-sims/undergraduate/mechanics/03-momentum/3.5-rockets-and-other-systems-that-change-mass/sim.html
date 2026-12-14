@@ -5780,7 +5780,8 @@ Kit.sim({
       const X = (x) => v.x(x), Y = (y) => v.y(y), L = (d) => v.len(d);
       const r = phys(p, s.t);
       const R0 = 0.15;
-      const lit = r.burning && (s.t > 0 || kit.playing);
+      const ignited = s.t > 0 || kit.playing;        // before Play the engine is off: no flame, so no thrust or acceleration arrows either
+      const lit = r.burning && ignited;
       const PXK = st.w * 0.003;                 // screen px per km of travel (stars) and of gas relative motion
       const f = Math.sqrt(p.burnRate / 200);
 
@@ -5876,14 +5877,14 @@ Kit.sim({
       // arrows: thrust (one scale for all settings) below, acceleration (grows as m falls) above
       const yTp = Y(-R0) + 8, yA = R0 + 0.08;   // thrust: along the hull's lower edge, from the engine end
       const Lt = 1.15 * q.thrustKN / 900;
-      if (Lt > 0) {
+      if (ignited && Lt > 0) {
         g.arrow(X(-0.5), yTp, X(-0.5 + Lt), yTp, { color: hexA(PAL.star, 0.5), width: 10, head: 19 });
         g.arrow(X(-0.5), yTp, X(-0.5 + Lt), yTp, { color: 'bad', width: 5.5, head: 15 });
       }
       const A_MAX = 60;                                   // m/s² at full arrow length: one scale for every setting
       const offScale = q.accel > A_MAX;
       const La = q.accel > 0 ? 0.72 * Math.min(q.accel, A_MAX) / A_MAX : 0;
-      if (La > 0) {
+      if (ignited && La > 0) {
         g.arrow(X(0), Y(yA), X(La), Y(yA), { color: hexA(PAL.star, 0.5), width: 9, head: 18 });
         g.arrow(X(0), Y(yA), X(La), Y(yA), { color: 'series2', width: 5, head: 14 });
         if (offScale) for (const bx of [La * 0.55 - 0.012, La * 0.55 + 0.012]) g.line(X(bx) - 4, Y(yA) + 9, X(bx) + 4, Y(yA) - 9, { color: 'ink', width: 2 });
@@ -5904,8 +5905,8 @@ Kit.sim({
 
       // still labels beside their parts
       const avoid = [gasBox];
-      callout(g, k2, null, `thrust ${kit.fmt(q.thrustKN, 0, 'kN')}`, { x: X(-0.5) - 3, y: yTp - 3, w: 6, h: 6 }, { side: 's', color: 'bad', avoid });
-      callout(g, k2, null, `acceleration ${kit.fmt(q.accel, q.accel < 100 ? 1 : 0, 'm/s²')}`, { x: X(0) - 3, y: Y(yA) - 3, w: 6, h: 6 }, { side: 'n', color: 'series2', avoid });
+      if (ignited) callout(g, k2, null, `thrust ${kit.fmt(q.thrustKN, 0, 'kN')}`, { x: X(-0.5) - 3, y: yTp - 3, w: 6, h: 6 }, { side: 's', color: 'bad', avoid });
+      if (ignited) callout(g, k2, null, `acceleration ${kit.fmt(q.accel, q.accel < 100 ? 1 : 0, 'm/s²')}`, { x: X(0) - 3, y: Y(yA) - 3, w: 6, h: 6 }, { side: 'n', color: 'series2', avoid });
       const spText = s.burnedOut ? `Δv = ${kit.fmt(r.vb, 2, 'km/s')}` : `speed ${kit.fmt(q.speed, 2, 'km/s')}`;
       callout(g, k2, 'speed label', spText, { x: X(0.52), y: Y(0) - 5, w: 4, h: 10 }, { side: 'e', color: s.passed ? 'good' : 'ink', avoid });
       callout(g, k2, 'mass label', `mass ${kit.fmt(q.massKg, 0, 'kg')} · m_0/m ${kit.fmt(q.ratioNow, 2)}`, { x: X(-0.42), y: Y(R0) - 2, w: L(0.2), h: 4 }, { side: 'n', color: 'ink', avoid });

@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A 4 m uniform ladder of mass 12 kg leans on a smooth wall, with its foot on a rough floor and a climber on it. The arrows show the wall's push N<sub>w</sub> at the top, the ladder's weight Mg at its middle, the climber's weight mg, the floor's push N<sub>f</sub> and the friction f at the foot. A tick on the floor marks the largest friction the floor can give, μ<sub>s</sub> N<sub>f</sub>. The wall's push, the friction and the tick share one scale, the same at every setting, so their lengths can be compared between angles and masses. An arrow too long for the room beside the foot is cut short and drawn dashed. The weights and N<sub>f</sub> share a smaller fixed scale, so that the friction stays readable. If the ladder slips, a faint copy stays where it stood, with the forces at the moment of slipping. The graph card shows the friction needed as a share of the most the floor can give, f / μ<sub>s</sub> N<sub>f</sub>, against the climber's distance up the ladder; the dashed line at 100% is the floor's limit.</dd>
+  <dt>On screen</dt><dd>A 4 m uniform ladder of mass 12 kg leans on a smooth wall, with its foot on a rough floor and a climber on it. The arrows show the wall's push N<sub>w</sub> at the top, the ladder's weight Mg at its middle, the climber's weight mg, the floor's push N<sub>f</sub> and the friction f at the foot. A tick on the floor marks the largest friction the floor can give, μ<sub>s</sub> N<sub>f</sub>. Every force arrow and the tick share one scale, the same at every setting, so their lengths can be compared with each other and between angles and masses. An arrow too long for its room is cut short and drawn dashed: the friction beside the foot, and a weight or N<sub>f</sub> longer than 0.75 m of drawing. If the ladder slips, a faint copy stays where it stood, with the forces at the moment of slipping. The graph card shows the friction needed as a share of the most the floor can give, f / μ<sub>s</sub> N<sub>f</sub>, against the climber's distance up the ladder; the dashed line at 100% is the floor's limit.</dd>
   <dt>Controls</dt><dd>The angle of the ladder to the floor (50° to 85°), the floor's coefficient of static friction (0 to 0.60) and the climber's mass (20 to 120 kg). Any change returns the climber to the bottom rung and waits for ▶ Play. On Play the climber walks up at 0.5 m per second of the run.</dd>
   <dt>Measured</dt><dd>All forces come from static equilibrium at each position: N<sub>f</sub> = (M + m)g, N<sub>w</sub> = f = (M/2 + mx/ℓ)g/tanθ, with g = 9.8 m/s². The ladder slips when f reaches μ<sub>s</sub> N<sub>f</sub>. The fall afterwards is drawn with both ends kept on the wall and floor and without friction. It shows that the ladder comes down and makes no claim about how.</dd>
 </dl></div>
@@ -5698,11 +5698,11 @@ const SH_TOP = 1.15;
 const shareAt = (p, x) => Math.min(SH_TOP, p.mu > 0 ? muNeedAt(p, x) / p.mu : 99);
 const PAL = { card: { dark: '#f5f7fa', light: '#f5f7fa' } };
 
-// force scales (m of drawing per N): horizontal forces share one, vertical forces a smaller fixed one
-const SH_FIX = 0.006;   // m of drawing per N, the same at every setting (sized on the default ladder)
+// force scale (m of drawing per N): one for every force; a vertical arrow longer than V_CAP is drawn V_CAP long, dashed
+const SH_FIX = 0.006, V_CAP = 0.75;   // m of drawing per N, the same at every setting (sized on the default ladder); m
 function scales(p) {
   const room = Math.max(0.22, L * Math.cos(rad(p.angle)) - 0.1);
-  return { SH: SH_FIX, SV: 1.1 / ((M + 120) * G), room, lenMax: room };
+  return { SH: SH_FIX, room, lenMax: room };
 }
 
 // the fall after slipping: one degree of freedom (angle), both ends on wall and floor, no friction
@@ -5805,7 +5805,10 @@ Kit.sim({
       k2.setting(g, 'lab', { floorY: v.y(0), variant: 'floor' });
       const X0 = v.x(0), Y0 = v.y(0), ppm = v.len(1);
       const sc = scales(p), r = phys(p.angle, p.mass, p.mu, s.x);
-      const hl = (F) => (F > 0.5 ? Math.max(22, v.len(F * sc.SH)) : 0);   // the horizontal forces' one scale, at least 22 px
+      const hl = (F) => (F > 0.5 ? v.len(F * sc.SH) : 0);   // every force's one scale, no floor
+      const vl = (F) => v.len(Math.min(F * sc.SH, V_CAP)), vCut = (F) => F * sc.SH > V_CAP + 1e-9;   // a vertical force, capped
+      const vSt = (F) => (vCut(F) ? { color: 'inkMid', width: 3, head: 10, dash: [6, 4] } : { color: 'inkMid', width: 3, head: 10 });
+      const hd = (len) => Math.min(10, 0.6 * len);   // a short arrow keeps a head no longer than itself
       const slipped = s.phase === 'fall' || s.phase === 'down';
       const who = p.mass < 40 ? 'kid' : (p.mass < 58 ? 'teen' : 'man');
 
@@ -5826,22 +5829,22 @@ Kit.sim({
       // forces at the standing configuration (at the slip, once it has slipped)
       const foot = lad0.foot, top = lad0.top;
       const nwRaw = hl(r.Nw), nwLen = Math.min(nwRaw, v.len(L)), nwCut = nwRaw > nwLen;
-      g.arrow(top[0], top[1], top[0] + nwLen, top[1], nwCut ? { color: 'series1', width: 3, head: 10, dash: [6, 4] } : { color: 'series1', width: 3, head: 10 });
-      const mid = [v.x(L / 2 * c0), v.y(L / 2 * s0)], MgLen = Math.max(26, v.len(M * G * sc.SV));
-      g.arrow(mid[0], mid[1], mid[0], mid[1] + MgLen, { color: 'inkMid', width: 3, head: 10 });
-      const NfLen = v.len(r.Nf * sc.SV);
-      g.arrow(foot[0], Y0 + NfLen, foot[0], Y0, { color: 'inkMid', width: 3, head: 10 });
+      g.arrow(top[0], top[1], top[0] + nwLen, top[1], nwCut ? { color: 'series1', width: 3, head: hd(nwLen), dash: [6, 4] } : { color: 'series1', width: 3, head: hd(nwLen) });
+      const mid = [v.x(L / 2 * c0), v.y(L / 2 * s0)], MgLen = vl(M * G);
+      g.arrow(mid[0], mid[1], mid[0], mid[1] + MgLen, vSt(M * G));
+      const NfLen = vl(r.Nf);
+      g.arrow(foot[0], Y0 + NfLen, foot[0], Y0, vSt(r.Nf));
       const fy = Y0 - Math.max(6, v.len(0.06)), fRaw = hl(r.f), fLen = Math.min(fRaw, v.len(sc.room)), fCut = fRaw > fLen;
-      const fSt = { color: slipped ? 'bad' : 'primary', width: 3.5, head: 10 };
+      const fSt = { color: slipped ? 'bad' : 'primary', width: 3.5, head: hd(fLen) };
       if (fCut) fSt.dash = [6, 4];
       g.arrow(foot[0], fy, foot[0] - fLen, fy, fSt);
       const roomPx = v.len(sc.room), tickRaw = hl(r.limit), clamped = tickRaw > roomPx;
       const tickX = foot[0] - Math.min(tickRaw, roomPx), tickTop = Y0 - v.len(0.24);
       g.line(tickX, Y0 + 26, tickX, tickTop, clamped ? { color: 'ink', width: 3, dash: [4, 3] } : { color: 'ink', width: 3 });
       const hipY = (per0 && per0.anchors && per0.anchors.hip) ? per0.anchors.hip[1] : feet[1] - v.len(0.92);
-      const mgLen = v.len(r.mg * sc.SV), mgX = feet[0] + v.len(0.4);   // beside the climber at hip height, tied to the figure
+      const mgLen = vl(r.mg), mgX = feet[0] + v.len(0.4);   // beside the climber at hip height, tied to the figure
       g.line(feet[0], hipY, mgX, hipY, { color: 'neutral', width: 1, dash: [2, 3] });
-      g.arrow(mgX, hipY, mgX, hipY + mgLen, { color: 'inkMid', width: 3, head: 10 });
+      g.arrow(mgX, hipY, mgX, hipY + mgLen, vSt(r.mg));
 
       // tutor-only: where it will slip
       const xsPred = phys(p.angle, p.mass, p.mu, 0).xSlip;

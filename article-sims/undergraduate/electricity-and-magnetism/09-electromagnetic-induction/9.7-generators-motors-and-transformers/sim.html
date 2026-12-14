@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>The generator seen end-on along its shaft: N and S pole blocks with the field lines across the gap, the copper coil seen edge-on as a bar, its two sides as circles carrying a dot (current out of the page) or a cross (into the page), the coil's normal arrow at the angle ωt to the field, slip rings and brushes at the shaft, and leads to a bulb. A red curved arrow shows the torque the current puts on the coil, against the turning. Graph card: flux per turn over BA (gray, dashed, right scale) and emf in volts (blue) over one turn.</dd>
-  <dt>Controls</dt><dd>Rotation frequency sets how many turns the coil makes each second. Magnetic field sets the field between the poles. Load resistance sets the resistance of bulb and coil together; its far right end unscrews the bulb (open circuit). Any change returns the coil to the start, facing the field.</dd>
+  <dt>Controls</dt><dd>Rotation frequency sets how many turns the coil makes each second. Magnetic field sets the field between the poles. Load resistance sets the resistance of bulb and coil together; Bulb unscrewed opens the circuit. Any change returns the coil to the start, facing the field.</dd>
   <dt>Measured</dt><dd>All readings are instantaneous values from the closed forms at the true angular speed ω = 2πf: ℰ = NBAω sin ωt, I = ℰ/R, torque NIAB sin ωt, bulb power ℰI and shaft power τω.</dd>
 </dl></div>
     </div>
@@ -1914,7 +1914,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Rotation frequency</b></td><td>Turns per second, f. The angular speed is ω = 2πf.</td><td>10–60 Hz<br><small>opens at 50 Hz</small></td><td><button type="button" class="ps-loc" data-locate="#box-frequency" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Magnetic field</b></td><td>The field B between the poles; more field lines when it is stronger.</td><td>0.02–0.20 T<br><small>opens at 0.10 T</small></td><td><button type="button" class="ps-loc" data-locate="#box-field" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Load resistance</b></td><td>The resistance R of bulb and coil together. The far right end unscrews the bulb: an open circuit.</td><td>2–49 Ω, then open<br><small>opens at 10 Ω</small></td><td><button type="button" class="ps-loc" data-locate="#box-load" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Load resistance</b></td><td>The resistance R of bulb and coil together. Bulb unscrewed opens the circuit.</td><td>2–49 Ω<br><small>opens at 10 Ω</small></td><td><button type="button" class="ps-loc" data-locate="#box-load" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Live values of the coil emf and the current as they swing through each turn.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Turns the coil, or freezes it at one angle. A slider change returns the coil to the start, facing the field, and pauses it.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the turning plays on screen. The readings always use the true ω.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -2167,8 +2167,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-load">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Load resistance</span><span class="slider-val" id="p-load-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-load" min="2" max="50" step="1" value="10" aria-label="Load resistance"></div>
-  <div class="control-range"><span id="p-load-min">2</span><span id="p-load-max">50</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-load" min="2" max="49" step="1" value="10" aria-label="Load resistance"></div>
+  <div class="control-range"><span id="p-load-min">2</span><span id="p-load-max">49</span></div>
+</div>
+<div class="ctrl-box" id="box-unscrewed">
+  <label class="kit-toggle"><span class="ctrl-box-label">Bulb unscrewed</span><input type="checkbox" id="p-unscrewed"></label>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
@@ -2183,6 +2186,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-body"><div class="ctrl-box">
 <div class="stat-row" id="row-emf"><span class="stat-label"><span>Coil emf</span></span><span class="stat-value highlight" id="ro-emf">—</span></div>
 <div class="stat-row" id="row-current"><span class="stat-label"><span>Current</span></span><span class="stat-value" id="ro-current">—</span></div>
+<div class="stat-row" id="row-time"><span class="stat-label"><span>Time</span></span><span class="stat-value" id="ro-time">—</span></div>
 <div class="stat-row" id="row-bulbPower"><span class="stat-label"><span>Electrical power</span></span><span class="stat-value" id="ro-bulbPower">—</span></div>
 <div class="stat-row" id="row-shaftPower"><span class="stat-label"><span>Shaft power</span></span><span class="stat-value" id="ro-shaftPower">—</span></div>
 </div></div>
@@ -5707,18 +5711,17 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Rotating Coil Generator","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"frequency","type":"slider","label":"Rotation frequency","quantity":"frequency","min":10,"max":60,"step":1,"default":50,"decimals":0,"unit":"Hz","group":"The coil","info":"Sets how many turns per second","help":"Sets how many turns the coil makes each second, 10 to 60 Hz.","domId":"p-frequency"},{"id":"field","type":"slider","label":"Magnetic field","quantity":"magnetic field","min":0.02,"max":0.2,"step":0.01,"default":0.1,"decimals":2,"unit":"T","group":"The magnet","info":"Sets how strong the field between poles is","help":"Sets the magnet's field across the gap, 0.02 to 0.20 T.","domId":"p-field"},{"id":"load","type":"slider","label":"Load resistance","quantity":"resistance","min":2,"max":50,"step":1,"default":10,"decimals":0,"unit":"Ω","group":"The circuit","info":"Sets circuit resistance; far right unscrews the bulb","help":"Sets bulb plus coil resistance from 2 Ω up; the far right end unscrews the bulb.","domId":"p-load"}],"readouts":[{"id":"emf","label":"Coil emf","key":"emf","decimals":2,"unit":"V","highlight":true,"domId":"ro-emf","rowId":"row-emf"},{"id":"current","label":"Current","key":"current","decimals":2,"unit":"A","domId":"ro-current","rowId":"row-current"},{"id":"bulbPower","label":"Electrical power","key":"elecPower","decimals":2,"unit":"W","from":2,"domId":"ro-bulbPower","rowId":"row-bulbPower"},{"id":"shaftPower","label":"Shaft power","key":"shaftPower","decimals":2,"unit":"W","from":4,"domId":"ro-shaftPower","rowId":"row-shaftPower"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"frequency":50,"field":0.1,"load":10},"restart":true,"pause":true},{"set":{"frequency":50,"field":0.1,"load":10},"restart":true,"pause":true},{"set":{"frequency":50,"field":0.1,"load":10},"pause":true,"try":["play"]},{"set":{"frequency":50,"field":0.1,"load":10}},{"set":{"frequency":50,"field":0.1,"load":10},"restart":true,"pause":true},{"set":{"frequency":50,"field":0.1,"load":10},"restart":true,"pause":true,"try":["play","load"]},{"set":{"frequency":50,"field":0.1,"load":10}},{"set":{"frequency":25,"field":0.1,"load":10},"restart":true,"pause":true,"try":["frequency"]}],"audit":null,"tutor":[{"id":"hideEmf","type":"toggle","default":false,"what":"hides the emf value at the coil and the emf curve on the graph"},{"id":"hideTorque","type":"toggle","default":false,"what":"hides the opposing torque arrow and the shaft readings"}],"keep":{"canvas":"graph","readouts":["emf"]},"parts":[{"name":"north pole","label":"north pole","what":"The magnet's N pole face on the left, where the field lines start across the gap."},{"name":"south pole","label":"south pole","what":"The magnet's S pole face on the right, where the field lines end across the gap."},{"name":"field lines","label":"field lines","what":"Horizontal lines across the gap showing the uniform magnetic field; denser lines mean a stronger field."},{"name":"turning direction","label":"turning direction","what":"An arrow showing the coil turns counterclockwise about the shaft."},{"name":"angle mark","label":"angle ωt","what":"An arc marking the angle ωt between the coil's normal arrow and the field direction."},{"name":"coil","label":"coil","what":"The copper coil of 10 turns, seen edge-on as a bar pivoting about the shaft."},{"name":"first coil side","label":"first coil side","what":"One side of the coil seen end-on; its dot or cross shows current out of or into the page."},{"name":"second coil side","label":"second coil side","what":"The opposite side of the coil seen end-on; its mark always shows current opposite to the first side."},{"name":"coil normal","label":"coil normal","what":"An arrow perpendicular to the coil's face; its angle to the field sets how much flux threads the coil."},{"name":"slip rings","label":"slip rings","what":"Rings on the shaft that turn with the coil and carry its current out to the circuit."},{"name":"brushes","label":"brushes","what":"Fixed contacts that rub on the slip rings and connect the turning coil to the wires."},{"name":"bulb","label":"bulb","what":"The load lamp below the magnet; its glow follows the instantaneous electrical power delivered."},{"name":"wires","label":"wires","what":"Leads running from the brushes to the bulb, closing the circuit through the load."},{"name":"torque arrow","label":"torque arrow","what":"A curved red arrow showing the magnetic torque on the coil, always pointing against its rotation."},{"name":"angle reading","label":"angle reading","what":"Text label giving the current rotation angle ωt of the coil in degrees."},{"name":"emf value","label":"emf reading","what":"Text at the coil giving the live emf induced in the coil, in volts."},{"name":"shaft readings","label":"shaft readings","what":"Text at the shaft giving the opposing torque and the mechanical power τω needed to turn the coil."},{"name":"bulb readings","label":"bulb readings","what":"Text at the bulb giving the current and the electrical power EI delivered to the load."},{"name":"flux and emf graph","label":"flux and emf graph","what":"Graph over one turn: flux per turn over BA as a gray dashed curve and emf as a blue curve."}],"state":[{"key":"emf","meaning":"instantaneous emf induced in the coil","unit":"V"},{"key":"current","meaning":"instantaneous current through the coil and bulb","unit":"A"},{"key":"elecPower","meaning":"instantaneous electrical power EI delivered to the load","unit":"W"},{"key":"shaftPower","meaning":"instantaneous mechanical shaft power τω","unit":"W"},{"key":"torque","meaning":"magnetic torque on the coil opposing its rotation","unit":"N·m"},{"key":"fluxPerTurnOverBA","meaning":"flux through one turn as a fraction of BA (cos ωt)","unit":""},{"key":"fluxPerTurn","meaning":"magnetic flux through one turn of the coil","unit":"Wb"},{"key":"angleDeg","meaning":"coil angle ωt within the current turn","unit":"°"},{"key":"angleTotalDeg","meaning":"total angle turned since start","unit":"°"},{"key":"omega","meaning":"angular speed of the coil","unit":"rad/s"},{"key":"peakEmf","meaning":"peak emf NBAω","unit":"V"},{"key":"peakCurrent","meaning":"peak current","unit":"A"},{"key":"peakPower","meaning":"peak electrical power","unit":"W"},{"key":"peakTorque","meaning":"peak opposing torque","unit":"N·m"},{"key":"avgPower","meaning":"average electrical power over a turn","unit":"W"},{"key":"avgTorque","meaning":"average opposing torque over a turn","unit":"N·m"},{"key":"loadOpen","meaning":"whether the bulb is unscrewed (open circuit)","unit":""},{"key":"bulbBrightness","meaning":"bulb glow as a fraction of full brightness","unit":""},{"key":"turns","meaning":"number of complete turns made","unit":""},{"key":"peaksPassed","meaning":"number of emf peaks passed","unit":""},{"key":"atEmfPeak","meaning":"whether the emf is at a peak now","unit":""},{"key":"atFaceOn","meaning":"whether the coil faces the field (maximum flux)","unit":""},{"key":"emfOverPeak","meaning":"emf as a fraction of its peak (sin ωt)","unit":""},{"key":"powersMatch","meaning":"whether shaft power equals electrical power","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Rotating Coil Generator","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"frequency","type":"slider","label":"Rotation frequency","quantity":"frequency","min":10,"max":60,"step":1,"default":50,"decimals":0,"unit":"Hz","group":"The coil","info":"Sets how many turns per second","help":"Sets how many turns the coil makes each second, 10 to 60 Hz.","domId":"p-frequency"},{"id":"field","type":"slider","label":"Magnetic field","quantity":"magnetic field","min":0.02,"max":0.2,"step":0.01,"default":0.1,"decimals":2,"unit":"T","group":"The magnet","info":"Sets how strong the field between poles is","help":"Sets the magnet's field across the gap, 0.02 to 0.20 T.","domId":"p-field"},{"id":"load","type":"slider","label":"Load resistance","quantity":"resistance","min":2,"max":49,"step":1,"default":10,"decimals":0,"unit":"Ω","group":"The circuit","info":"Sets circuit resistance","help":"Sets bulb plus coil resistance, 2 to 49 Ω.","domId":"p-load"},{"id":"unscrewed","type":"toggle","label":"Bulb unscrewed","default":false,"group":"The circuit","info":"Opens the circuit at the bulb","help":"Takes the bulb out of its holder: an open circuit, so no current flows.","domId":"p-unscrewed"}],"readouts":[{"id":"emf","label":"Coil emf","key":"emf","decimals":2,"unit":"V","highlight":true,"domId":"ro-emf","rowId":"row-emf"},{"id":"current","label":"Current","key":"current","decimals":2,"unit":"A","domId":"ro-current","rowId":"row-current"},{"id":"time","label":"Time","key":"timeMs","decimals":1,"unit":"ms","domId":"ro-time","rowId":"row-time"},{"id":"bulbPower","label":"Electrical power","key":"elecPower","decimals":2,"unit":"W","from":2,"domId":"ro-bulbPower","rowId":"row-bulbPower"},{"id":"shaftPower","label":"Shaft power","key":"shaftPower","decimals":2,"unit":"W","from":4,"domId":"ro-shaftPower","rowId":"row-shaftPower"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"frequency":50,"field":0.1,"load":10,"unscrewed":false},"restart":true,"pause":true},{"set":{"frequency":50,"field":0.1,"load":10,"unscrewed":false},"restart":true,"pause":true},{"set":{"frequency":50,"field":0.1,"load":10,"unscrewed":false},"pause":true,"try":["play"]},{"set":{"frequency":50,"field":0.1,"load":10,"unscrewed":false}},{"set":{"frequency":50,"field":0.1,"load":10,"unscrewed":false},"restart":true,"pause":true},{"set":{"frequency":50,"field":0.1,"load":10,"unscrewed":false},"restart":true,"pause":true,"try":["play","load"]},{"set":{"frequency":50,"field":0.1,"load":10,"unscrewed":false}},{"set":{"frequency":25,"field":0.1,"load":10,"unscrewed":false},"restart":true,"pause":true,"try":["frequency"]}],"audit":null,"tutor":[{"id":"hideEmf","type":"toggle","default":false,"what":"hides the emf value at the coil and the emf curve on the graph"},{"id":"hideTorque","type":"toggle","default":false,"what":"hides the opposing torque arrow and the shaft readings"}],"keep":{"canvas":"graph","readouts":["emf"]},"parts":[{"name":"north pole","label":"north pole","what":"The magnet's N pole face on the left, where the field lines start across the gap."},{"name":"south pole","label":"south pole","what":"The magnet's S pole face on the right, where the field lines end across the gap."},{"name":"field lines","label":"field lines","what":"Horizontal lines across the gap showing the uniform magnetic field; denser lines mean a stronger field."},{"name":"turning direction","label":"turning direction","what":"An arrow showing the coil turns counterclockwise about the shaft."},{"name":"angle mark","label":"angle ωt","what":"An arc marking the angle ωt between the coil's normal arrow and the field direction."},{"name":"coil","label":"coil","what":"The copper coil of 10 turns, seen edge-on as a bar pivoting about the shaft."},{"name":"first coil side","label":"first coil side","what":"One side of the coil seen end-on; its dot or cross shows current out of or into the page."},{"name":"second coil side","label":"second coil side","what":"The opposite side of the coil seen end-on; its mark always shows current opposite to the first side."},{"name":"coil normal","label":"coil normal","what":"An arrow perpendicular to the coil's face; its angle to the field sets how much flux threads the coil."},{"name":"slip rings","label":"slip rings","what":"Rings on the shaft that turn with the coil and carry its current out to the circuit."},{"name":"brushes","label":"brushes","what":"Fixed contacts that rub on the slip rings and connect the turning coil to the wires."},{"name":"bulb","label":"bulb","what":"The load lamp below the magnet; its glow follows the instantaneous electrical power delivered."},{"name":"wires","label":"wires","what":"Leads running from the brushes to the bulb, closing the circuit through the load."},{"name":"torque arrow","label":"torque arrow","what":"A curved red arrow showing the magnetic torque on the coil, always pointing against its rotation."},{"name":"angle reading","label":"angle reading","what":"Text label giving the current rotation angle ωt of the coil in degrees."},{"name":"emf value","label":"emf reading","what":"Text at the coil giving the live emf induced in the coil, in volts."},{"name":"shaft readings","label":"shaft readings","what":"Text at the shaft giving the opposing torque and the mechanical power τω needed to turn the coil."},{"name":"bulb readings","label":"bulb readings","what":"Text at the bulb giving the current and the electrical power EI delivered to the load."},{"name":"flux and emf graph","label":"flux and emf graph","what":"Graph over one turn: flux per turn over BA as a gray dashed curve and emf as a blue curve."}],"state":[{"key":"emf","meaning":"instantaneous emf induced in the coil","unit":"V"},{"key":"current","meaning":"instantaneous current through the coil and bulb","unit":"A"},{"key":"elecPower","meaning":"instantaneous electrical power EI delivered to the load","unit":"W"},{"key":"shaftPower","meaning":"instantaneous mechanical shaft power τω","unit":"W"},{"key":"torque","meaning":"magnetic torque on the coil opposing its rotation","unit":"N·m"},{"key":"fluxPerTurnOverBA","meaning":"flux through one turn as a fraction of BA (cos ωt)","unit":""},{"key":"fluxPerTurn","meaning":"magnetic flux through one turn of the coil","unit":"Wb"},{"key":"angleDeg","meaning":"coil angle ωt within the current turn","unit":"°"},{"key":"angleTotalDeg","meaning":"total angle turned since start","unit":"°"},{"key":"omega","meaning":"angular speed of the coil","unit":"rad/s"},{"key":"peakEmf","meaning":"peak emf NBAω","unit":"V"},{"key":"peakCurrent","meaning":"peak current","unit":"A"},{"key":"peakPower","meaning":"peak electrical power","unit":"W"},{"key":"peakTorque","meaning":"peak opposing torque","unit":"N·m"},{"key":"avgPower","meaning":"average electrical power over a turn","unit":"W"},{"key":"avgTorque","meaning":"average opposing torque over a turn","unit":"N·m"},{"key":"loadOpen","meaning":"whether the bulb is unscrewed (open circuit)","unit":""},{"key":"timeMs","meaning":"time since the start, in the coil's own time","unit":"ms"},{"key":"bulbBrightness","meaning":"bulb glow as a fraction of full brightness","unit":""},{"key":"turns","meaning":"number of complete turns made","unit":""},{"key":"peaksPassed","meaning":"number of emf peaks passed","unit":""},{"key":"atEmfPeak","meaning":"whether the emf is at a peak now","unit":""},{"key":"atFaceOn","meaning":"whether the coil faces the field (maximum flux)","unit":""},{"key":"emfOverPeak","meaning":"emf as a fraction of its peak (sin ωt)","unit":""},{"key":"powersMatch","meaning":"whether shaft power equals electrical power","unit":""}]};
 // Rotating-coil generator: N = 10 turns, r = 0.10 m, uniform B, constant ω, self-inductance neglected.
 const N_TURNS = 10, R_COIL = 0.10, AREA = Math.PI * R_COIL * R_COIL;
-const R_OPEN = 50;          // the load slider's far right end: bulb unscrewed (open circuit)
 const SLOW = 50;            // display clock: one turn at 50 Hz takes 1 s of run time (2 s at the page's 0.5×)
 const E_AXIS = 28;          // graph emf axis (V): 1.15 × the largest peak, 23.7 V at 60 Hz and 0.20 T
 const FLUX_SCALE = 25;      // flux/BA = ±1 drawn at ±25 on the emf axis, read on its own right scale
 const PAL = { card: { dark: '#f6f7f9', light: '#fbfbfc' } };   // the graph card is a light card in every theme
 
 // THE physics, in SI units: used by derive() and every painter.
-function phys(f, B, load, t) {
-  const open = load >= R_OPEN;
+function phys(f, B, load, t, open) {
+  open = !!open;               // the bulb unscrewed: open circuit
   const w = 2 * Math.PI * f, th = w * t;
   const sn = Math.sin(th), cs = Math.cos(th);
   const E0 = N_TURNS * B * AREA * w;                 // peak emf NBAω
@@ -5769,7 +5772,7 @@ Kit.sim({
   onTutor(id, value, s, p, kit) { return 'keep'; },
 
   derive(s, p, kit) {
-    const r = phys(p.frequency, p.field, p.load, s.t / SLOW);
+    const r = phys(p.frequency, p.field, p.load, s.t / SLOW, p.unscrewed);
     const twoPi = 2 * Math.PI;
     const angleDeg = ((r.th % twoPi) + twoPi) % twoPi * 180 / Math.PI;
     const bright = r.open ? 0 : 1 - Math.exp(-r.P / 6);
@@ -5789,7 +5792,7 @@ Kit.sim({
   },
 
   formatParam(id, v, kit) {
-    if (id === 'load') return v >= R_OPEN ? Math.round(v) + ' Ω · open' : Math.round(v) + ' Ω';
+    if (id === 'load') return Math.round(v) + ' Ω';
     if (id === 'frequency') return Math.round(v) + ' Hz';
     if (id === 'field') return v.toFixed(2) + ' T';
     return undefined;
@@ -6391,7 +6394,13 @@ const cgSteps = [
     sel: "#box-load",
     mode: "hide",
     title: "Load resistance",
-    text: "Sets bulb plus coil resistance from 2 Ω up; the far right end unscrews the bulb."
+    text: "Sets bulb plus coil resistance, 2 to 49 Ω."
+  },
+  {
+    sel: "#box-unscrewed",
+    mode: "hide",
+    title: "Bulb unscrewed",
+    text: "Takes the bulb out of its holder: an open circuit, so no current flows."
   },
   {
     sel: "#panel-readouts",
@@ -7752,7 +7761,7 @@ html[data-theme="light"] .ps-f-am, body.light-theme .ps-f-am{fill:#b45309;}
 <script>
 (function(){
   'use strict';
-  var N_TURNS = 10, AREA = Math.PI * 0.10 * 0.10, R_OPEN = 50;
+  var N_TURNS = 10, AREA = Math.PI * 0.10 * 0.10;
   function P(){ var K = window.__kit; return (K && K.p) || {}; }
   function cur(id, d){ var v = P()[id]; return (typeof v === 'number' && isFinite(v)) ? v : d; }
   function E0(f, B){ return N_TURNS * B * AREA * 2 * Math.PI * f; }
@@ -7763,7 +7772,7 @@ html[data-theme="light"] .ps-f-am, body.light-theme .ps-f-am{fill:#b45309;}
   }
   /* scenes keep the student's current values unless an entry fixes one on purpose */
   function sc(o){
-    var c = { frequency: cur('frequency', 50), field: cur('field', 0.1), load: cur('load', 10), launch: true };
+    var c = { frequency: cur('frequency', 50), field: cur('field', 0.1), load: cur('load', 10), unscrewed: P().unscrewed === true, launch: true };
     for (var k in o) c[k] = o[k];
     return c;
   }
@@ -7791,26 +7800,26 @@ html[data-theme="light"] .ps-f-am, body.light-theme .ps-f-am{fill:#b45309;}
     },
     "lowR": {
       msg: 'Load at <b>2 \u03a9</b>: five times the current of 10 \u03a9, at the same emf.',
-      get scene() { return sc({ load: 2 }); },
+      get scene() { return sc({ load: 2, unscrewed: false }); },
       run() { view('scene'); }
     },
     "open": {
-      msg: 'Load at the far right: the bulb is unscrewed, an <b>open circuit</b>.',
-      get scene() { return sc({ load: R_OPEN }); },
+      msg: 'The bulb unscrewed: an <b>open circuit</b>.',
+      get scene() { return sc({ unscrewed: true }); },
       run() { view('scene'); }
     },
     "power": {
       msg: 'The coil turning with the bulb lit. Compare <b>\u03c4\u03c9</b> at the shaft with <b>\u2130I</b> at the bulb.',
-      get scene() { var l = cur('load', 10); return sc({ load: l >= R_OPEN ? 10 : l }); },
+      get scene() { return sc({ unscrewed: false }); },
       run() { view('scene'); }
     }
   };
 
   /* the download's snapshot line */
   window.__psSnapshot = function(){
-    var f = cur('frequency', 50), B = cur('field', 0.1), R = cur('load', 10), e = E0(f, B);
-    var tail = R >= R_OPEN ? 'open circuit: no current' : 'peak current <b>' + fx(e / R, 2) + ' A</b>, peak power <b>' + fx(e * e / R, 2) + ' W</b>';
-    return 'Your snapshot when you saved this: <b>f = ' + Math.round(f) + ' Hz</b>, <b>B = ' + fx(B, 2) + ' T</b>, <b>R = ' + (R >= R_OPEN ? 'open' : Math.round(R) + ' \u03a9') + '</b> \u2192 peak emf <b>' + fx(e, 2) + ' V</b>, ' + tail + '.';
+    var f = cur('frequency', 50), B = cur('field', 0.1), R = cur('load', 10), e = E0(f, B), op = P().unscrewed === true;
+    var tail = op ? 'open circuit: no current' : 'peak current <b>' + fx(e / R, 2) + ' A</b>, peak power <b>' + fx(e * e / R, 2) + ' W</b>';
+    return 'Your snapshot when you saved this: <b>f = ' + Math.round(f) + ' Hz</b>, <b>B = ' + fx(B, 2) + ' T</b>, <b>R = ' + (op ? 'open' : Math.round(R) + ' \u03a9') + '</b> \u2192 peak emf <b>' + fx(e, 2) + ' V</b>, ' + tail + '.';
   };
 })();
 </script>
