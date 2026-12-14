@@ -5749,7 +5749,8 @@ function phys(kappa, conn, xcm) {
   const C = C0 * (1 + (kappa - 1) * x / LP);
   const V = conn === 'bat' ? V0 : Q0 / C;
   const Q = C * V, U = 0.5 * Q * V, E = V / DGAP;
-  const F = 0.5 * V * V * (kappa - 1) * EPS0 * WP / DGAP;
+  // the pull comes from the fringe field at the slab's front edge: once the slab fills the gap (x = L) there is no edge left, so no pull
+  const F = xc >= XEND - 1e-9 ? 0 : 0.5 * V * V * (kappa - 1) * EPS0 * WP / DGAP;
   // charge per cm of plate length: free over the slab, free over the empty part, bound on each slab face
   const lamS = kappa * EPS0 * E * WP / 100, lamE = EPS0 * E * WP / 100, lamB = (kappa - 1) * EPS0 * E * WP / 100;
   return { xc, C, V, Q, U, E, F, lamS, lamE, lamB };
