@@ -5698,7 +5698,8 @@ window.__SIM_MANIFEST = {"title":"Spring Oscillator Energy","time":{"mode":"cont
 // Ideal horizontal mass–spring oscillator, released from rest at x = +A:
 // x = A cos ωt, v = −Aω sin ωt, ω = √(k/m); U = ½kx², K = ½mv², E = ½kA².
 const RATE = 0.8;                                   // physics seconds per (screen second × speed): one cycle ≈ 2.5 s at 0.5×
-const LADDER = [0.05, 0.1, 0.25, 0.5, 1, 2.5];      // energy-axis tops (J); the extremes reach 2.25 J
+const E_TOP = 2.5;                                  // ONE energy axis (J) for every setting: the largest reachable energy is ½·50·0.30² = 2.25 J
+const E_TICKS = [0, 0.5, 1, 1.5, 2, 2.5];
 const TWO_PI = 2 * Math.PI;
 const PAL = { card: { dark: '#fbfcfe', light: '#fbfcfe' } };   // the graph card is light in every setting
 
@@ -5717,11 +5718,7 @@ function phys(A, k, m, t) {
 
 const blockSize = (m) => 0.09 * Math.cbrt(m / 0.5);          // m: a denser look for a heavier block
 const velScale = (vmax) => Math.min(0.12, 0.26 / vmax);       // drawn metres per m/s (fixed for a setting)
-function scaleFor(E, ref) {
-  const top = 1.1 * Math.max(E, ref ? ref.E : 0);
-  for (const L of LADDER) if (L >= top) return L;
-  return LADDER[LADDER.length - 1];
-}
+function scaleFor(E, ref) { return E_TOP; }     // fixed: a stiffer spring draws a steeper parabola, more energy a taller bar
 
 // the last run that actually played (sim level: a new setting keeps it as the reference)
 let lastPlayed = null, ghost = null;
@@ -5842,14 +5839,14 @@ Kit.sim({
       const bw2 = Math.max(v.len(0.05), 40), gap = Math.max(v.len(0.022), 22), wr = bw2 * 0.55;
       const groupW = 3 * bw2 + 2 * gap + 6 + wr;                       // centred over the track, off the shelf and the key
       const xK = v.x(-0.06) - groupW / 2 + 20, xU = xK + bw2 + gap, xE = xU + bw2 + gap, xR = xE + bw2 + 6;
-      const dec = scale < 0.2 ? 3 : 2;
+      const dec = 3;
       // the joule scale
       const ax = xK - 10;
       g.line(ax, base, ax, base - H, { color: 'axis', width: 1 });
-      for (const f of [0, 0.5, 1]) {
-        const yy = base - H * f;
+      for (const tv of E_TICKS) {
+        const yy = base - H * tv / scale;
         g.line(ax - 4, yy, ax, yy, { color: 'axis', width: 1 });
-        g.label(tickFmt(scale * f) + (f === 1 ? ' J' : ''), ax - 7, yy, { anchor: 'e', size: 12, font: 'mono', color: 'inkMid' });
+        g.label(tickFmt(tv) + (tv === scale ? ' J' : ''), ax - 7, yy, { anchor: 'e', size: 12, font: 'mono', color: 'inkMid' });
       }
       const bar = (x, val, role, name, letter) => {
         const h = H * Math.max(0, Math.min(val / scale, 1));
@@ -5884,7 +5881,7 @@ Kit.sim({
       const v = g.view({ x0: -0.33, x1: 0.33, y0: 0, y1: scale }, g.inset(null, 14, 18, 46, 62));
       g.axes(v, {
         x: { labels: [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3], title: 'position (m)', decimals: 1, grid: 0.1 },
-        y: { labels: [0, scale / 2, scale], format: tickFmt, title: 'energy (J)', grid: scale / 4 },
+        y: { labels: E_TICKS, format: tickFmt, title: 'energy (J)', grid: 0.5 },
         frame: 'box',
       });
       g.region('energy diagram', v.rect);

@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A top view of a museum floor, looking straight down the wire: a brass bob swinging over a ring of 48 upright pegs, a compass mark for north and east, and a clock showing elapsed hours. A dashed line marks the starting north-south swing and a solid line the swing now. An arc at the centre shows the angle turned so far. The bob leaves a faint track and knocks over each peg as the swing line reaches it. The graph card shows the time for one full turn against latitude, with a dot at the current latitude.</dd>
+  <dt>On screen</dt><dd>A top view of a museum floor, looking straight down the wire: a brass bob swinging over a ring of 48 upright pegs, a compass mark for north and east, and a clock showing elapsed hours. A dashed line marks the starting north-south swing and a solid line the swing now. An arc at the centre shows the angle turned so far. The bob leaves a faint track and knocks over each peg its turning swing carries it into. The graph card shows the time for one full turn against latitude, with a dot at the current latitude.</dd>
   <dt>Controls</dt><dd>Latitude, from 90° S (−90°) to 90° N (+90°). Changing it sets the clock back to 0 and waits for Play. Play runs the clock time-lapsed. The swing itself is drawn slowed, so each pass can be followed.</dd>
   <dt>Measured</dt><dd>The readouts give the angle the swing line turns in one hour (in degrees), the time it takes to turn once all the way round (in hours) and the angle turned so far by the clock's time. All come from the Earth's rotation, once per sidereal day of 23.934 h. The run stops after one full turn, or after 72 h.</dd>
 </dl></div>
@@ -5695,17 +5695,19 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Foucault's Pendulum","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"lat","type":"slider","label":"Latitude","quantity":"latitude","min":-90,"max":90,"step":1,"default":49,"decimals":0,"unit":"°","group":"The place","info":"Moves the pendulum north or south","help":"Sets where on Earth the pendulum hangs: north is positive, south negative.","domId":"p-lat"}],"readouts":[{"id":"angle","label":"Angle turned so far","key":"angleTurned","decimals":0,"unit":"°","from":0,"domId":"ro-angle","rowId":"row-angle"},{"id":"tfull","label":"Time for one full turn","key":"fullTurn","decimals":1,"unit":"h","highlight":true,"from":3,"domId":"ro-tfull","rowId":"row-tfull"},{"id":"rate","label":"Angle turned in one hour","key":"rateDegH","decimals":1,"unit":"°","from":3,"domId":"ro-rate","rowId":"row-rate"},{"id":"dir","label":"Turning direction","key":"direction","from":6,"domId":"ro-dir","rowId":"row-dir"}],"buttons":[],"keys":{},"canvases":[{"id":"floor","aspect":null},{"id":"turns","aspect":null}],"stage":[],"steps":[{"set":{"lat":49},"restart":true,"pause":true},{"set":{"lat":49},"restart":true,"pause":true},{"set":{"lat":49},"restart":true,"pause":true,"try":["play"]},{"set":{"lat":49}},{"set":{"lat":49},"restart":true,"pause":true},{"set":{"lat":-49},"restart":true,"pause":true,"try":["play","lat"]},{"set":{"lat":-49}},{"set":{"lat":90},"restart":true,"pause":true,"try":["lat"]}],"audit":null,"tutor":[{"id":"showTrack","type":"toggle","default":true,"what":"draws the faint star-shaped track the bob leaves on the floor"},{"id":"hideCurve","type":"toggle","default":false,"what":"hides the full-turn curve and its dot on the graph"}],"keep":{"canvas":"turns","readouts":["tfull"]},"parts":[{"name":"starting swing line","label":"starting swing line","what":"Dashed line on the floor marking the bob's original north–south swing direction at release."},{"name":"swing line now","label":"current swing line","what":"Solid line showing the direction the pendulum swings right now, relative to the floor."},{"name":"angle turned","label":"angle arc","what":"Arc at the ring's centre showing how far the swing direction has turned from the starting line."},{"name":"ring of pegs","label":"ring of pegs","what":"Circle of small upright pegs that the bob knocks over as the turning swing line reaches each one."},{"name":"pendulum bob","label":"pendulum bob","what":"Heavy brass bob seen from above, swinging through the centre and leaving a faint star-shaped track."},{"name":"compass","label":"compass","what":"Compass mark on the floor showing north and east, fixing directions on the turning Earth's surface."},{"name":"clock","label":"clock","what":"Clock beside the ring showing elapsed hours, running time-lapsed much faster than the slowed swing."},{"name":"full turn curve","label":"full turn curve","what":"Graph of hours for one full turn of the swing plane against latitude, shortest at the pole."},{"name":"current latitude dot","label":"latitude dot","what":"Dot on the full turn curve marking the currently chosen latitude, mirrored for southern latitudes."}],"state":[{"key":"t","meaning":"elapsed time on the clock","unit":"h"},{"key":"lat","meaning":"latitude where the pendulum hangs, north positive","unit":"°"},{"key":"rateDegH","meaning":"angle the swing plane turns per hour","unit":"°/h"},{"key":"rateSigned","meaning":"turning rate with sign, positive clockwise, negative counterclockwise","unit":"°/h"},{"key":"direction","meaning":"turning direction of the swing plane seen from above","unit":""},{"key":"turns","meaning":"whether the swing plane turns at all at this latitude","unit":""},{"key":"fullTurn","meaning":"time for the swing plane to make one full turn","unit":"h"},{"key":"fullTurnH","meaning":"time for one full turn of the swing plane","unit":"h"},{"key":"theta","meaning":"current angle of the swing plane from its starting direction","unit":"°"},{"key":"angleTurned","meaning":"angle the swing line has turned so far","unit":"°"},{"key":"bobX","meaning":"bob's east–west position from the centre","unit":""},{"key":"bobY","meaning":"bob's north–south position from the centre","unit":""},{"key":"passes","meaning":"number of swings through the centre so far","unit":""},{"key":"pegsDown","meaning":"number of pegs knocked over","unit":""},{"key":"pegsTotal","meaning":"total number of pegs in the ring","unit":""},{"key":"allPegsDown","meaning":"whether every peg has been knocked over","unit":""},{"key":"fullTurnDone","meaning":"whether the swing plane has completed a full turn","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Foucault's Pendulum","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"lat","type":"slider","label":"Latitude","quantity":"latitude","min":-90,"max":90,"step":1,"default":49,"decimals":0,"unit":"°","group":"The place","info":"Moves the pendulum north or south","help":"Sets where on Earth the pendulum hangs: north is positive, south negative.","domId":"p-lat"}],"readouts":[{"id":"angle","label":"Angle turned so far","key":"angleTurned","decimals":0,"unit":"°","from":0,"domId":"ro-angle","rowId":"row-angle"},{"id":"tfull","label":"Time for one full turn","key":"fullTurn","decimals":1,"unit":"h","highlight":true,"from":3,"domId":"ro-tfull","rowId":"row-tfull"},{"id":"rate","label":"Angle turned in one hour","key":"rateDegH","decimals":1,"unit":"°","from":3,"domId":"ro-rate","rowId":"row-rate"},{"id":"dir","label":"Turning direction","key":"direction","from":6,"domId":"ro-dir","rowId":"row-dir"}],"buttons":[],"keys":{},"canvases":[{"id":"floor","aspect":null},{"id":"turns","aspect":null}],"stage":[],"steps":[{"set":{"lat":49},"restart":true,"pause":true},{"set":{"lat":49},"restart":true,"pause":true},{"set":{"lat":49},"restart":true,"pause":true,"try":["play"]},{"set":{"lat":49}},{"set":{"lat":49},"restart":true,"pause":true},{"set":{"lat":-49},"restart":true,"pause":true,"try":["play","lat"]},{"set":{"lat":-49}},{"set":{"lat":90},"restart":true,"pause":true,"try":["lat"]}],"audit":null,"tutor":[{"id":"showTrack","type":"toggle","default":true,"what":"draws the faint star-shaped track the bob leaves on the floor"},{"id":"hideCurve","type":"toggle","default":false,"what":"hides the full-turn curve and its dot on the graph"}],"keep":{"canvas":"turns","readouts":["tfull"]},"parts":[{"name":"starting swing line","label":"starting swing line","what":"Dashed line on the floor marking the bob's original north–south swing direction at release."},{"name":"swing line now","label":"current swing line","what":"Solid line showing the direction the pendulum swings right now, relative to the floor."},{"name":"angle turned","label":"angle arc","what":"Arc at the ring's centre showing how far the swing direction has turned from the starting line."},{"name":"ring of pegs","label":"ring of pegs","what":"Circle of small upright pegs that the bob knocks over as its turning swing carries it into each one."},{"name":"pendulum bob","label":"pendulum bob","what":"Heavy brass bob seen from above, swinging through the centre and leaving a faint star-shaped track."},{"name":"compass","label":"compass","what":"Compass mark on the floor showing north and east, fixing directions on the turning Earth's surface."},{"name":"clock","label":"clock","what":"Clock beside the ring showing elapsed hours, running time-lapsed much faster than the slowed swing."},{"name":"full turn curve","label":"full turn curve","what":"Graph of hours for one full turn of the swing plane against latitude, shortest at the pole."},{"name":"current latitude dot","label":"latitude dot","what":"Dot on the full turn curve marking the currently chosen latitude, mirrored for southern latitudes."}],"state":[{"key":"t","meaning":"elapsed time on the clock","unit":"h"},{"key":"lat","meaning":"latitude where the pendulum hangs, north positive","unit":"°"},{"key":"rateDegH","meaning":"angle the swing plane turns per hour","unit":"°/h"},{"key":"rateSigned","meaning":"turning rate with sign, positive clockwise, negative counterclockwise","unit":"°/h"},{"key":"direction","meaning":"turning direction of the swing plane seen from above","unit":""},{"key":"turns","meaning":"whether the swing plane turns at all at this latitude","unit":""},{"key":"fullTurn","meaning":"time for the swing plane to make one full turn","unit":"h"},{"key":"fullTurnH","meaning":"time for one full turn of the swing plane","unit":"h"},{"key":"theta","meaning":"current angle of the swing plane from its starting direction","unit":"°"},{"key":"angleTurned","meaning":"angle the swing line has turned so far","unit":"°"},{"key":"bobX","meaning":"bob's east–west position from the centre","unit":""},{"key":"bobY","meaning":"bob's north–south position from the centre","unit":""},{"key":"passes","meaning":"number of swings through the centre so far","unit":""},{"key":"pegsDown","meaning":"number of pegs knocked over","unit":""},{"key":"pegsTotal","meaning":"total number of pegs in the ring","unit":""},{"key":"allPegsDown","meaning":"whether every peg has been knocked over","unit":""},{"key":"fullTurnDone","meaning":"whether the swing plane has completed a full turn","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""}]};
 // Foucault's pendulum in the floor's frame: zeta = e^{-i Omega_F t} eta(t), Omega_F = omega_E sin(lambda) (eq. 9.4.8-9.4.9).
-// Clock: 1 sim second = 1 hour. The swing is drawn at a display frequency (period 1.6 clock hours), so each pass bends visibly.
+// Clock: 1 sim second = 1 hour. The swing is drawn at a display frequency (period 0.4 clock hours): slow enough to follow,
+// fast enough that the bob's swing reaches every peg as the line turns past it, even at a pole.
 const SID_H = 23.934;                 // sidereal day (h)
 const RATE_POLE = 360 / SID_H;        // turning rate at a pole (deg/h) = 15.04
 const D2R = Math.PI / 180;
-const OMEGA0 = 2 * Math.PI / 1.6;     // displayed swing (rad per clock hour)
-const R_PIT = 3.45, R_FLOOR = 3.3, R_RING = 3.0, AMP = 2.88, LINE_R = 3.2;   // m
+const OMEGA0 = 2 * Math.PI / 0.4;     // displayed swing (rad per clock hour)
+const R_PIT = 3.45, R_FLOOR = 3.3, R_RING = 3.0, AMP = 2.92, LINE_R = 3.2;   // m
+const HIT_R = 0.2;    // m: the bob knocks a peg over when its centre passes within its own radius of the peg
 const N_PEGS = 48, PEG_STEP = 360 / N_PEGS;
 const PAL = { card: { light: '#f7f8fb', dark: '#1a2130' } };   // the graph card's own ground: never the hall's dark stone
-const T_CAP = 72, PUFF_H = 0.4, TRACK_H = 10;    // h
+const T_CAP = 72, PUFF_H = 0.4, TRACK_H = 3;     // h
 
 // The one physics site: latitude (deg), clock time (h) -> the turning and the bob's place (m; x east, y north)
 function phys(lat, tH) {
@@ -5720,12 +5722,24 @@ function phys(lat, tH) {
            fullTurnH: sinL === 0 ? Infinity : SID_H / Math.abs(sinL) };
 }
 function pegBearing(k) { return (k + 0.5) * PEG_STEP; }          // deg clockwise from north
-function pegFall(k, rate) {                                       // clock time (h) the swing line first reaches peg k
-  if (rate === 0) return Infinity;
-  const m = pegBearing(k) % 180;
-  return (rate > 0 ? m : 180 - m) / Math.abs(rate);
+// clock time (h) the BOB first passes over each peg (its centre within HIT_R of the peg), found by following the swing
+// through the whole run once per latitude; Infinity for a peg the bob never reaches (the equator: none)
+const FALLS = new Map();
+function pegFalls(lat) {
+  if (FALLS.has(lat)) return FALLS.get(lat);
+  const out = new Array(N_PEGS).fill(Infinity), tEnd = Math.min(phys(lat, 0).fullTurnH, T_CAP), DT = 0.002;
+  const pegX = [], pegY = [];
+  for (let k = 0; k < N_PEGS; k++) { const al = pegBearing(k) * D2R; pegX.push(R_RING * Math.sin(al)); pegY.push(R_RING * Math.cos(al)); }
+  for (let i = 0, n = Math.ceil(tEnd / DT); i <= n; i++) {
+    const t = Math.min(tEnd, i * DT), r = phys(lat, t);
+    if (Math.hypot(r.x, r.y) < R_RING - HIT_R) continue;          // only near the end of a swing can it reach the ring
+    for (let k = 0; k < N_PEGS; k++) if (out[k] === Infinity && Math.hypot(r.x - pegX[k], r.y - pegY[k]) < HIT_R) out[k] = t;
+  }
+  FALLS.set(lat, out);
+  return out;
 }
-function countDown(rate, t) { let n = 0; for (let k = 0; k < N_PEGS; k++) if (pegFall(k, rate) <= t) n++; return n; }
+function pegFall(k, lat) { return pegFalls(lat)[k]; }
+function countDown(lat, t) { const f = pegFalls(lat); let n = 0; for (let k = 0; k < N_PEGS; k++) if (f[k] <= t) n++; return n; }
 
 Kit.sim({
   state(p) {
@@ -5739,7 +5753,7 @@ Kit.sim({
     if (s.t >= s.tEnd) { s.t = s.tEnd; s.ended = true; }
     const r = phys(p.lat, s.t);
     s.passes = Math.floor(r.w * s.t / Math.PI + 0.5);   // passes through the centre
-    s.pegsDown = countDown(r.rate, s.t);
+    s.pegsDown = countDown(p.lat, s.t);
     if (s.ended) kit.pause();
   },
 
@@ -5794,7 +5808,7 @@ Kit.sim({
         const t0 = Math.max(0, s.t - TRACK_H), span = s.t - t0, nC = 10;
         for (let c = 0; c < nC; c++) {
           const ta = t0 + span * c / nC, tb = t0 + span * (c + 1) / nC;
-          const n = Math.max(3, Math.ceil((tb - ta) * 60)), pts = [];
+          const n = Math.max(3, Math.ceil((tb - ta) * 160)), pts = [];
           for (let i = 0; i <= n; i++) { const r = phys(p.lat, ta + (tb - ta) * i / n); pts.push([v.x(r.x), v.y(r.y)]); }
           g.path(pts, { color: 'primary', width: 1.3, alpha: 0.06 + 0.3 * (c + 1) / nC });
         }
@@ -5819,12 +5833,12 @@ Kit.sim({
       }
       g.region('angle turned', { x: cx - 2.6 * m, y: cy - 2.6 * m, w: 5.2 * m, h: 5.2 * m });
 
-      // the pegs: upright until the swing line reaches them, then lying outward, with a puff as they fall
+      // the pegs: upright until the bob swings into them, then lying outward, with a puff as they fall
       const pr = Math.max(v.len(0.075), 4.5), plen = Math.max(v.len(0.42), 16), pw = pr * 1.5;
       for (let k = 0; k < N_PEGS; k++) {
         const al = pegBearing(k) * D2R, sx = Math.sin(al), sy = Math.cos(al);
         const px = v.x(R_RING * sx), py = v.y(R_RING * sy);
-        const tk = pegFall(k, q.rateSigned);
+        const tk = pegFall(k, p.lat);
         if (s.t >= tk) {
           ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(-sy, sx));
           k2.mat.paint(ctx, 'painted', { x: -pw * 0.3, y: -pw / 2, w: plen, h: pw }, { shape: 'round', color: 'warm' });
@@ -5840,7 +5854,7 @@ Kit.sim({
       g.label(q.pegsDown + ' pegs down', cx - rp - 10, cy, { size: 13, anchor: 'e' });
 
       // the bob, seen down its wire
-      const br = Math.max(v.len(0.2), big * 0.028);
+      const br = Math.max(v.len(HIT_R), 8);              // drawn at the reach that knocks a peg: a peg falls when the bob covers its centre
       const bx = v.x(q.bobX), by = v.y(q.bobY);
       g.line(cx, cy, bx, by, { color: 'inkMid', width: 1.2 });
       g.shadow(bx + br * 0.25, by + br * 0.3, br * 1.05, br * 0.9);
