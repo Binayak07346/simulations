@@ -9537,7 +9537,7 @@ window.__SIM_MANIFEST = {"engine":"three","title":"Electromagnetic Plane Wave","
 // E_y = E0 cos(kx ∓ ωt), B_z = ±(E0/c) cos(kx ∓ ωt), k = 2π/λ, ω = 2πf, λ = c/f.
 // World frame (metres, z up): physics x -> world x, physics y (up) -> world z, physics z (toward viewer) -> world -y.
 const C = 2.998e8, E0 = 0.1;            // m/s, V/m
-const XMAX = 9, XP = 4.5, DX = 0.15, N = 61;   // the drawn stretch of axis (m), the probe point, the sample spacing
+const XMAX = 9, XP = 4.5, DX = 0.15, N = 80;   // the drawn stretch of axis (m), the probe point, the largest sample spacing, arrows built
 const A = 1.5;                          // display length of E0 (and of c·B0) in metres
 const NS_PER_S = 6;                     // ns of the wave's time per second of sim clock
 const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' } };   // the graph card is a light card in every setting
@@ -9569,24 +9569,30 @@ function barSpan(wv) {
   return [n * wv.lam, (n + 1) * wv.lam];
 }
 
-function setArrow(a, x, val, qPos, qNeg) {
+// Arrows sit a whole fraction of a wavelength apart (at least 8 per wavelength, never more than DX apart),
+// so every crest in view is sampled the same way and all crests are drawn the same height.
+function arrowStep(wv) { return wv.lam / Math.max(8, Math.ceil(wv.lam / DX - 1e-9)); }
+
+function setArrow(a, x, val, qPos, qNeg, hMax) {
   const L = Math.abs(val);
   if (L < 0.02) { a.grp.visible = false; return; }
   a.grp.visible = true;
   a.grp.position.set(x, 0, Z0);
   a.grp.quaternion.copy(val > 0 ? qPos : qNeg);
   const h = Math.min(HEAD_L, L * 0.55), ls = Math.max(L - h, 0.001);
-  const hr = Math.max(SHAFT_R * 1.5, HEAD_R * Math.min(1, (h / HEAD_L) * 1.4));
+  const hr = Math.min(hMax, Math.max(SHAFT_R * 1.5, HEAD_R * Math.min(1, (h / HEAD_L) * 1.4)));
   a.sh.scale.set(SHAFT_R, ls, SHAFT_R); a.sh.position.set(0, ls / 2, 0);
   a.hd.scale.set(hr, h, hr); a.hd.position.set(0, ls + h / 2, 0);
 }
 
 function update(o, p, t) {
   const wv = wave(p);
+  const dx = arrowStep(wv), n = Math.floor(XMAX / dx + 1e-9) + 1, hMax = Math.min(HEAD_R, dx / 2);
   for (let i = 0; i < N; i++) {
-    const x = i * DX, c = Math.cos(phase(wv, x, t));
-    setArrow(o.E[i], x, A * c, o.qUp, o.qDown);
-    setArrow(o.B[i], x, wv.sgn * A * c, o.qFront, o.qBack);   // +B_z points toward the viewer (world -y)
+    if (i >= n) { o.E[i].grp.position.set(0, 0, Z0); o.E[i].grp.visible = false; o.B[i].grp.position.set(0, 0, Z0); o.B[i].grp.visible = false; continue; }
+    const x = i * dx, c = Math.cos(phase(wv, x, t));
+    setArrow(o.E[i], x, A * c, o.qUp, o.qDown, hMax);
+    setArrow(o.B[i], x, wv.sgn * A * c, o.qFront, o.qBack, hMax);   // +B_z points toward the viewer (world -y)
   }
   const ePts = [], bPts = [];
   for (let j = 0; j <= 180; j++) {

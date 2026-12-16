@@ -6027,6 +6027,14 @@ Kit.sim({
           kit.keptStyle || { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 });
         if (g.drewKept) g.drewKept(v.rect);
       }
+      // the miss for this source and angle at every probe distance the controls allow (1.2 cm to 8 cm), always drawn;
+      // the dot sits on it and Play traces the probe's run along it
+      const CX = [], CY = [];
+      for (let i = 0; i <= 120; i++) {
+        const r = 1.2 * Math.pow(R_END / 1.2, i / 120);
+        CX.push(Math.log10(r)); CY.push(clampY(Math.log10(Math.max(phys(p.source, r, p.angle).missPct, 1e-9))));
+      }
+      g.series(v, CX, CY, { color: 'primary', width: 1.5, alpha: 0.45 });
       const H = s.hist;
       if (H.length > 1) {
         if (T.slopeGuide !== false && (kit.free || kit.step >= 3)) {

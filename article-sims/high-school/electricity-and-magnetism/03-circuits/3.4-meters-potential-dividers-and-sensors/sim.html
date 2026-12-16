@@ -5775,6 +5775,50 @@ const fmtI = (i) => (i >= 0.1 ? i.toFixed(2) : i >= 0.01 ? i.toFixed(3) : i.toFi
 const fmtLux = (e) => (e < 1 ? e.toFixed(2) : e < 10 ? e.toFixed(1) : String(Math.round(e))) + ' lx';
 const LUX_TICKS = ['0.01', '0.1', '1', '10', '100', '1000'];
 
+// The Illuminance slider moves on a logarithmic scale, like the graph's light axis: each equal stretch of travel multiplies the
+// light by the same factor (0.01 lx at the left end, 0.1, 1, 10, 100 lx at each fifth, 1000 lx at the right end). Only the knob's
+// travel changes: the control still holds and reports lux (its value, min, max and step read in lux, a typed number is kept as
+// typed, every value written to it lands at its logarithmic place), so the page, its steps and its tutor see the same control.
+(function logLuxSlider() {
+  const el = document.getElementById('p-illuminance');
+  const V = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  if (!el || !V || el.__logLux) return;
+  el.__logLux = true;
+  const LO = Math.log10(EMIN), HI = Math.log10(EMAX);
+  const nice = (e) => (e < 1 ? Math.round(e * 100) / 100 : e < 10 ? Math.round(e * 10) / 10 : Math.round(e));
+  el.setAttribute('min', String(LO)); el.setAttribute('max', String(HI)); el.setAttribute('step', '0.005');
+  let lastPos = null, lastLux = null;
+  Object.defineProperty(el, 'min', { configurable: true, get: () => String(EMIN), set: () => {} });
+  Object.defineProperty(el, 'max', { configurable: true, get: () => String(EMAX), set: () => {} });
+  Object.defineProperty(el, 'step', { configurable: true, get: () => '0.01', set: () => {} });
+  Object.defineProperty(el, 'value', {
+    configurable: true,
+    get() {
+      const pos = V.get.call(el);
+      if (pos === lastPos && lastLux !== null) return lastLux;
+      let e = clamp(nice(Math.pow(10, Number(pos))), EMIN, EMAX);
+      if (lastPos !== null && lastLux !== null && e === Number(lastLux) && pos !== lastPos) {   // a small key step: on to the next shown value
+        const up = Number(pos) > Number(lastPos), unit = e < 1 || (e === 1 && !up) ? 0.01 : e < 10 || (e === 10 && !up) ? 0.1 : 1;
+        e = clamp(nice(e + (up ? unit : -unit)), EMIN, EMAX);
+      }
+      return String(e);
+    },
+    set(v) {
+      const e = Number(v);
+      if (!Number.isFinite(e)) return;
+      const lux = clamp(e, EMIN, EMAX);
+      V.set.call(el, String(Math.log10(lux)));
+      lastPos = V.get.call(el); lastLux = String(lux);
+    }
+  });
+  Object.defineProperty(el, 'valueAsNumber', { configurable: true, get: () => Number(el.value), set: (v) => { el.value = String(v); } });
+  // the slider's lit part (the page's --gx-p, worked out from the value in lux) follows the knob's logarithmic place
+  const st = el.style, put = st.setProperty.bind(st);
+  st.setProperty = (name, val, pri) => put(name, name === '--gx-p' ? ((Number(V.get.call(el)) - LO) / (HI - LO) * 100).toFixed(2) + '%' : val, pri);
+  st.setProperty('--gx-p', '');
+  el.value = '300';
+})();
+
 // physical identity colours: the resistor's colour code and the CdS track of the LDR
 const PAL = {
   c0: { dark: '#1d1d1d', light: '#1d1d1d' }, c1: { dark: '#7a3e14', light: '#7a3e14' }, c2: { dark: '#c62828', light: '#c62828' },

@@ -5677,6 +5677,8 @@ const H = 0.002;        // fixed RK4 step (s)
 const EPS = 0.02;       // N: hysteresis band for "pushing"
 const HSTEP = 0.02;     // s between graph samples
 const WIN = 10;         // s shown on the strip chart
+const F_TOP = 250, F_BOT = -50;   // N: the graph's one force axis for every setting (a stretch past it is clipped and marked)
+const F_FULL = 120;    // N: the force drawn at the longest arrow; a bigger force keeps that length with a break mark
 
 // The equations of motion (the two coupled lines with the rod forces eliminated), solved for the angular accelerations.
 function accel(th1, th2, w1, w2, m1) {
@@ -5746,7 +5748,7 @@ const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' } };
 Kit.sim({
   state(p) {
     const th1 = p.theta1 * DEG, th2 = p.theta2 * DEG, y = [th1, th2, 0, 0];
-    const f = phys(y, p.m1), env = envelope(p.m1, th1, th2), ps = pos(y);
+    const f = phys(y, p.m1), ps = pos(y);
     const push1 = f.F1 < -EPS, push2 = f.F2 < -EPS;
     return {
       t: 0, y, acc: 0,
@@ -5757,7 +5759,7 @@ Kit.sim({
       time1: 0, time2: 0, firstPush: (push1 || push2) ? 0 : -1,
       min1: f.F1, max1: f.F1, min2: f.F2, max2: f.F2,
       tagA: (push1 || push2) ? 1 : 0,
-      yMin: env.yMin, yMax: env.yMax,
+      yMin: F_BOT, yMax: F_TOP,
       start2: [ps.x2, ps.y2],
     };
   },
@@ -5872,7 +5874,7 @@ Kit.sim({
       g.region('bottom bob trail', { x: tb.x0 - 4, y: tb.y0 - 4, w: tb.x1 - tb.x0 + 8, h: tb.y1 - tb.y0 + 8 });
 
       // rod-force arrows on the bobs, to one scale: a pull points along the rod (set just beside it), a push points away
-      const cap = m * 0.75, ppn = cap / Math.max(Math.abs(s.yMax), Math.abs(s.yMin), 1);   // px per N for this run: its largest force fills the cap
+      const cap = m * 0.75, ppn = cap / F_FULL;   // px per N, the same for every setting: F_FULL fills the cap
       const farrow = (B, O, F, r) => {
         const dx = O.x - B.x, dy = O.y - B.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
         const len = Math.min(cap, Math.abs(F) * ppn);
@@ -5882,6 +5884,13 @@ Kit.sim({
         if (F > 0) { sx += -uy * 9; sy += ux * 9; }
         const exx = sx + ex * len, eyy = sy + ey * len;
         g.arrow(sx, sy, exx, eyy, { color: F > 0 ? 'blue' : 'bad', width: 3, head: 10 });
+        if (Math.abs(F) * ppn > cap) {   // longer than the longest arrow: a double-bar break across the shaft
+          const mx = sx + ex * len * 0.45, my = sy + ey * len * 0.45, nx = -ey, ny = ex;
+          for (const o of [-3.5, 3.5]) {
+            const bx = mx + ex * o, by = my + ey * o;
+            g.line(bx - nx * 8 - ex * 3, by - ny * 8 - ey * 3, bx + nx * 8 + ex * 3, by + ny * 8 + ey * 3, { color: 'ink', width: 2.2 });
+          }
+        }
         return { x0: Math.min(sx, exx), y0: Math.min(sy, eyy), x1: Math.max(sx, exx), y1: Math.max(sy, eyy) };
       };
       const grow = (box, b) => (b ? { x0: Math.min(box.x0, b.x0), y0: Math.min(box.y0, b.y0), x1: Math.max(box.x1, b.x1), y1: Math.max(box.y1, b.y1) } : box);
@@ -5959,6 +5968,17 @@ Kit.sim({
             g.series(v, xs, a, { color: band[2], width: 2.5 });
             g.series(v, xs, b, { color: band[2], width: 2.5, dash: [7, 4] });
             c.restore();
+          }
+          // a stretch past the fixed axis is clipped at the edge and marked there with a zig-zag
+          for (const ys2 of [a, b]) for (const [lim, edge, sg, col] of [[s.yMax, r.y + 3, 1, 'blue'], [s.yMin, r.y + r.h - 3, -1, 'bad']]) {
+            for (let i = 0; i < ys2.length; i++) {
+              if ((ys2[i] - lim) * sg <= 0) continue;
+              let j = i; while (j + 1 < ys2.length && (ys2[j + 1] - lim) * sg > 0) j++;
+              const x0 = Math.max(r.x, v.x(xs[i]) - 3), x1 = Math.min(r.x + r.w, Math.max(v.x(xs[j]) + 3, x0 + 8)), zz = [];
+              for (let x = x0, k = 0; x <= x1 + 0.01; x += 3, k++) zz.push([Math.min(x, x1), edge + (k % 2 ? 2.5 : -2.5) * sg]);
+              g.path(zz, { color: col, width: 2 });
+              i = j;
+            }
           }
         }
         c.restore();

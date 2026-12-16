@@ -5988,8 +5988,15 @@ Kit.sim({
 
       // the work tally: one block per arrival, stacked from the running level (up = we push, down = the field pulls)
       const T = { x: v.x(TALLY.x0), y: v.y(TALLY.y1), w: v.x(TALLY.x1) - v.x(TALLY.x0), h: v.y(TALLY.y0) - v.y(TALLY.y1) };
-      const R = tallyRange(p.ell);
+      // ONE fixed scale for every side length (a 1/ℓ energy must be drawn 1/ℓ tall): the range at the default side, 5 cm;
+      // a block or level past it is cut at the frame with a break mark (its value is still written beside it)
+      const R = tallyRange(5);
       const tv = g.view({ x0: 0, x1: 4.6, y0: -R, y1: R }, T);
+      const yc = (u) => tv.y(Math.max(-R, Math.min(R, u)));
+      const brk = (xa, xb, u) => {   // a double zig-zag across a cut block, just inside the frame it is cut at
+        const y0 = tv.y(u > 0 ? R : -R) + (u > 0 ? 9 : -9), n = 4, dx = (xb - xa) / n;
+        for (const off of [-3, 3]) g.path(Array.from({ length: n + 1 }, (_, i) => [xa - 2 + i * (dx + 4 / n), y0 + off + (i % 2 ? -3 : 3)]), { color: 'ink', width: 1.8 });
+      };
       const COLS = [0.45, 1.25, 2.05], TOTX = 3.15, LASTX = 4.1, HW = 0.3;
       let mark = null;
       if (tut.lastRun !== false) {
@@ -6010,13 +6017,16 @@ Kit.sim({
       let cum = 0;
       for (let n = 0; n < 3; n++) {
         const w = r.work[n], x0 = tv.x(COLS[n] - HW), x1 = tv.x(COLS[n] + HW), xc = (x0 + x1) / 2;
-        const ya = tv.y(cum), ye = tv.y(cum + w);
+        const ya = yc(cum), ye = yc(cum + w);
         if (r.prog[n] > 0) {
           const top = Math.min(ya, ye), h = Math.abs(ye - ya);
           if (h >= 1) g.rect(x0, top, x1 - x0, h, { fill: 'series2', color: 'series2', radius: 2 });
           else g.line(x0, ya, x1, ya, { color: 'series2', width: 2.5 });
+          if (Math.abs(cum + w) > R + 1e-9) brk(x0, x1, cum + w);
+          else if (Math.abs(cum) > R + 1e-9) brk(x0, x1, cum);
           if (r.prog[n] >= 1) {
-            if (w < -0.005) g.label(uj(w), xc, top + h + 4, { anchor: 'n', size: 12, backing: true, avoid: true });
+            if (Math.abs(cum + w) > R + 1e-9) g.label(uj(w), xc, tv.y(w > 0 ? R : -R) + (w > 0 ? 18 : -18), { anchor: w > 0 ? 'n' : 's', size: 12, backing: true, avoid: true });
+            else if (w < -0.005) g.label(uj(w), xc, top + h + 4, { anchor: 'n', size: 12, backing: true, avoid: true });
             else g.label(uj(w), xc, top - 4, { anchor: 's', size: 12, backing: true, avoid: true });
             const nx = n < 2 ? tv.x(COLS[n + 1] - HW) : tv.x(TOTX - 0.35);
             g.line(x1, ye, nx, ye, { color: 'neutral', width: 1, dash: [6, 5] });
@@ -6027,9 +6037,11 @@ Kit.sim({
       }
 
       // the running total: the bold bar
-      const yT = tv.y(r.wSoFar), tx0 = tv.x(TOTX - 0.35), tx1 = tv.x(TOTX + 0.35);
+      const yT = yc(r.wSoFar), tx0 = tv.x(TOTX - 0.35), tx1 = tv.x(TOTX + 0.35);
       g.line(tx0, yT, tx1, yT, { color: 'primary', width: 4, cap: 'round' });
-      if (r.wSoFar < -0.005) g.label(uj(r.wSoFar), (tx0 + tx1) / 2, yT + 6, { anchor: 'n', size: 13, color: 'primary', backing: true, avoid: true });
+      if (Math.abs(r.wSoFar) > R + 1e-9) brk(tx0, tx1, r.wSoFar);
+      if (Math.abs(r.wSoFar) > R + 1e-9) g.label(uj(r.wSoFar), (tx0 + tx1) / 2, yT + (r.wSoFar > 0 ? 18 : -18), { anchor: r.wSoFar > 0 ? 'n' : 's', size: 13, color: 'primary', backing: true, avoid: true });
+      else if (r.wSoFar < -0.005) g.label(uj(r.wSoFar), (tx0 + tx1) / 2, yT + 6, { anchor: 'n', size: 13, color: 'primary', backing: true, avoid: true });
       else g.label(uj(r.wSoFar), (tx0 + tx1) / 2, yT - 6, { anchor: 's', size: 13, color: 'primary', backing: true, avoid: true });
       g.region('running total', { x: tv.x(TOTX - 0.45), y: yT - 22, w: tv.x(TOTX + 0.45) - tv.x(TOTX - 0.45), h: 44 });
 

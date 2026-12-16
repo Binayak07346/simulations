@@ -5697,10 +5697,9 @@ function run(p) {
   const clampT = (t) => Math.min(Math.max(t, 0), tEnd);
   const omega = (t) => { const u = clampT(t); return (stops && u >= tEnd) ? 0 : w0 + a * u; };
   const theta = (t) => { const u = clampT(t); return w0 * u + 0.5 * a * u * u; };
-  // arrow scale (in valve-radius px per m/s): 0.42 R at 4π rad/s, shrunk only when this setting's envelope needs it;
-  // the envelope ignores the sign of α, so the scale never hints at speeding up or slowing
-  const env = Math.max(Math.abs(w0) + T_MAX * Math.abs(a), 1);
-  const sR = Math.min(0.42 / (RV * 4 * Math.PI), 0.85 / (RV * env));
+  // arrow scale (in valve-radius px per m/s): ONE scale for every setting, 0.42 R at 4π rad/s; an arrow longer than
+  // 0.85 R (a speed above 0.85 / sR = 8.65 m/s) is drawn at that length with a break mark (see arrowAt)
+  const sR = 0.42 / (RV * 4 * Math.PI);
   return { w0, a, tEnd, stops, omega, theta, wEnd: omega(tEnd), sR };
 }
 
@@ -5884,9 +5883,18 @@ Kit.sim({
 
       // velocity arrows, tangent to each circle, length ∝ v = rω on one scale
       const arrowAt = (r) => {
-        const pt = P(r, phi), L = 1.3 * Math.abs(w) * r * R.sR * RV * m, sg = w >= 0 ? 1 : -1;
-        const e = [pt[0] - sg * Math.sin(phi) * L, pt[1] - sg * Math.cos(phi) * L];
+        const Lv = 1.3 * Math.abs(w) * r * R.sR * RV * m, Lcap = 1.3 * 0.85 * RV * m, L = Math.min(Lv, Lcap);
+        const pt = P(r, phi), sg = w >= 0 ? 1 : -1;
+        const ux = -sg * Math.sin(phi), uy = -sg * Math.cos(phi);
+        const e = [pt[0] + ux * L, pt[1] + uy * L];
         if (L > 1) g.arrow(pt[0], pt[1], e[0], e[1], { color: 'good', width: 4, head: 13 });
+        if (Lv > Lcap + 0.5) {   // longer than the picture holds: drawn at the cap with a break mark (two slashes across the shaft)
+          for (const d of [-4, 4]) {
+            const cx0 = pt[0] + ux * (L * 0.5 + d), cy0 = pt[1] + uy * (L * 0.5 + d);
+            const sx = 0.5 * ux - 0.87 * uy, sy = 0.5 * uy + 0.87 * ux;   // 60° to the shaft
+            g.line(cx0 - sx * 10, cy0 - sy * 10, cx0 + sx * 10, cy0 + sy * 10, { color: 'ink', width: 3, cap: 'round' });
+          }
+        }
         return boxOf([pt, e], 8, 18);
       };
       g.region('reflector velocity arrow', arrowAt(p.reflectorR));

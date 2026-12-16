@@ -5698,7 +5698,8 @@ const UMAX = 92;                                   // µJ: 1.15 × the largest p
 // scene geometry (m): plate inner faces at ±GAP, the pin at height CY above the bench
 const GAP = 0.064, PL_T = 0.005, PL_Y0 = 0.008, PL_Y1 = 0.112, CY = 0.058, BALL_R = 0.0055;
 const F_LEN = 0.036 / FMAX;                        // arrow metres per newton: 2 mN -> 3.6 cm
-const PAL = { sign: { dark: '#f8fafc', light: '#ffffff' }, card: { dark: '#f4f6fa', light: '#f4f6fa' } };
+const PAL = { sign: { dark: '#f8fafc', light: '#ffffff' }, card: { dark: '#f4f6fa', light: '#f4f6fa' },
+  pos: { dark: '#f87171', light: '#d9342b' }, neg: { dark: '#60a5fa', light: '#0b5a98' } };   // red +q, blue −q, as the text says
 
 // THE physics, in SI, used by advance, derive and the painters
 function phys(p) {
@@ -5801,7 +5802,7 @@ Kit.sim({
         const xc = v.x(side * (GAP + PL_T / 2)), w = v.len(PL_T);
         k2.mat.paint(ctx, 'plastic', { x: xc - v.len(0.009), y: v.y(PL_Y0), w: v.len(0.018), h: Y - v.y(PL_Y0) }, { shape: 'rect', color: 'inkMid' });
         k2.mat.paint(ctx, 'aluminium', { x: xc - w / 2, y: v.y(PL_Y1), w, h: v.len(PL_Y1 - PL_Y0) }, { shape: 'rect', axis: 'v' });
-        const role = side < 0 ? 'positive' : 'negative', a = Math.min(w * 0.32, 7);
+        const role = side < 0 ? PAL.pos : PAL.neg, a = Math.min(w * 0.32, 7);
         for (let i = 0; i < rows; i++) {
           const yy = v.y(rowY(i));
           g.line(xc - a, yy, xc + a, yy, { color: role, width: 2.2 });
@@ -5844,8 +5845,8 @@ Kit.sim({
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(-th);
       k2.mat.paint(ctx, 'plastic', { x: -v.len(D) / 2, y: -rw / 2, w: v.len(D), h: rw }, { shape: 'round', axis: 'h', color: 'neutral' });
       ctx.restore();
-      g.ball(P[0], P[1], R, { color: 'positive', shadow: true });
-      g.ball(M[0], M[1], R, { color: 'negative', shadow: true });
+      g.ball(P[0], P[1], R, { color: PAL.pos, shadow: true });
+      g.ball(M[0], M[1], R, { color: PAL.neg, shadow: true });
       const sg = R * 0.42;
       g.line(P[0] - sg, P[1], P[0] + sg, P[1], { color: PAL.sign, width: 2.5, cap: 'round' });
       g.line(P[0], P[1] - sg, P[0], P[1] + sg, { color: PAL.sign, width: 2.5, cap: 'round' });

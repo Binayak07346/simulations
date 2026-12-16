@@ -1890,7 +1890,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><span class="ps-chip" style="border-color:#047857"></span><b>Green arrow</b>: the block's velocity, to scale.</li>
 <li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed line</b>: equilibrium, x = 0, where the spring is unstretched.</li>
 <li><span class="ps-chip ps-box"></span><b>Ruler</b>: centimetres from the dashed line; ticks mark +A, and −A once the block gets there.</li>
-<li><span class="ps-chip" style="border-color:#be123c"></span><b>Graph card</b>: a red line and dot, the spring's force against the block's position, drawn as the run goes.</li>
+<li><span class="ps-chip" style="border-color:#be123c"></span><b>Graph card</b>: the spring's force against the block's position: a faint dashed line F = −kx for the set spring constant, and the red stretch and dot the block covers as the run goes.</li>
 <li><span class="ps-chip ps-box"></span><b>Readouts</b>: the block's displacement, the spring force and the acceleration, live.</li>
 </ul>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Puts back the opening spring and block, held at rest at +10 cm. <span class="ps-watch">Watch for: the spring stretched, the block at the +A tick, and the red arrow pointing left, toward the dashed line.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
@@ -5802,8 +5802,8 @@ Kit.sim({
       g.line(v.x(0), v.y(-11), v.x(0), v.y(11), { color: 'neutral', width: 1 });
       g.region('force against position plot', v.rect);
 
-      // tutor-only: the whole Hooke line F = -kx
-      if (kit.tutor && kit.tutor.hookeLine) g.plot(v, (x) => -p.k * x / 100, { color: 'bad', width: 1.5, dash: [6, 5], alpha: 0.5, x0: -22, x1: 22 });
+      // the whole Hooke line F = -kx for the current spring constant, always drawn (the dot rides on it)
+      g.plot(v, (x) => -p.k * x / 100, { color: 'bad', width: 1.5, dash: [6, 5], alpha: 0.5, x0: -22, x1: 22 });
 
       // the kept run: its whole swing, shifted a few px so an equal run stays visible
       if (kit.kept && kit.kept.p) {

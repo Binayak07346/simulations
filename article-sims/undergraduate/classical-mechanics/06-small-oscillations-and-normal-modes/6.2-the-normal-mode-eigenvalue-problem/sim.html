@@ -5707,7 +5707,7 @@ window.__SIM_MANIFEST = {"title":"Cart and Pendulum Modes","time":{"mode":"conti
 // M = [[mc+mb, mb],[mb, mb]], K = [[k, 0],[0, mb g/ℓ]];  det(K − ω²M) = 0  ->  mc ω⁴ − [k + (mc+mb) g/ℓ] ω² + k g/ℓ = 0
 const G = 9.81, ELL = 1, MC = 1;
 const AMP = 0.06;     // largest real excursion of x or y during the run (m): small angles
-const DISP = 4;       // displacements drawn enlarged on the bench (the track's scale still reads true cm)
+const DISP = 4;       // displacements drawn enlarged on the bench (the track carries only its rest tick, no cm scale that would contradict the 1 m rod)
 const TS = 2;         // physical seconds per screen second at 1x
 const TRAIL = { ratio: null, step: null, ks: [] };   // stiffness values visited, for the swept dots on the graph
 const PAL = { card: { dark: '#f3f5f8', light: '#f3f5f8' } };   // the graph card's light ground, in every setting
@@ -5820,9 +5820,9 @@ Kit.sim({
       k2.mat.paint(g.ctx, 'steel', { x: wx0, y: wTop, w: wx1 - wx0, h: floorY - wTop }, { shape: 'rect', axis: 'h' });
       g.region('wall', { x: wx0, y: wTop, w: wx1 - wx0, h: floorY - wTop });
 
-      // the track, its scale in true cm of cart displacement (drawn enlarged)
+      // the track: its strip carries only the rest tick (0), no cm numbers, since displacements are drawn enlarged and the rod is not
       const tr = k2.part.track(g, { x0: wx1, x1: v.x(0.74), y: Y0, height: trH, origin: v.x(0),
-                                    pxPerUnit: v.len(0.01) * DISP, unit: 'cm', step: 5 });
+                                    pxPerUnit: v.len(0.01) * DISP, unit: '', step: 1000 });
       g.region('track', tr.bbox);
       // rest mark on the track
       g.line(v.x(0), Y0 - 10, v.x(0), Y0 + trH + 6, { color: 'neutral', width: 2 });

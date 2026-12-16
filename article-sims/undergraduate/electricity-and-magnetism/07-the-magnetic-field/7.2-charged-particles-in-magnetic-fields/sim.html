@@ -5820,7 +5820,8 @@ Kit.sim({
       const showHalf = (kit.free || kit.step >= 4) && tut.companion !== false;
       const showAns = (kit.free || kit.step >= 5) && tut.answers !== false;
       const pale = g.mix('primary', 'grid', 0.5);
-      const r = Math.max(13, big * 0.022), rh = r * 0.72;
+      // the particles shrink with a small circle (radius at most 0.16 of the circle's), so the pair and both arrows stay readable
+      const r = Math.min(Math.max(13, big * 0.022), Math.max(7, aPx * 0.16)), rh = r * 0.72;
       const C = [Lx, v.y(-sg * a)], CH = [Lx, v.y(-sg * a / 2)];
 
       // where the paths will run (named from landing; nothing drawn before Play)
@@ -5876,17 +5877,21 @@ Kit.sim({
       const vd = [Math.cos(ph), sg * Math.sin(ph)], fd = [-Math.sin(ph), sg * Math.cos(ph)];
       const vLen = v.len(2.6) * p.speed / V_REF;
       const fLen = 1.2 * aPx * Math.pow(p.field / B_MAX, 2);    // ∝ |q|vB (a·B² ∝ vB): one scale for every setting
-      const vt = [P[0] + vd[0] * vLen, P[1] + vd[1] * vLen], ft = [P[0] + fd[0] * fLen, P[1] + fd[1] * fLen];
-      g.arrow(P[0], P[1], vt[0], vt[1], { color: 'good', width: 4, head: 13 });
-      g.arrow(P[0], P[1], ft[0], ft[1], { color: 'bad', width: 4.5, head: 14 });
+      // each arrow starts at the particle's edge, so its whole length is seen at every setting
+      const v0 = [P[0] + vd[0] * r, P[1] + vd[1] * r], f0 = [P[0] + fd[0] * r, P[1] + fd[1] * r];
+      const vt = [v0[0] + vd[0] * vLen, v0[1] + vd[1] * vLen], ft = [f0[0] + fd[0] * fLen, f0[1] + fd[1] * fLen];
+      g.arrow(v0[0], v0[1], vt[0], vt[1], { color: 'good', width: 4, head: 13 });
+      g.arrow(f0[0], f0[1], ft[0], ft[1], { color: 'bad', width: 4.5, head: 14 });
       const bb = (A, B) => ({ x: Math.min(A[0], B[0]) - 8, y: Math.min(A[1], B[1]) - 8, w: Math.abs(A[0] - B[0]) + 16, h: Math.abs(A[1] - B[1]) + 16 });
       g.region('velocity arrow', bb(P, vt));
       g.region('force arrow', bb(P, ft));
 
       // still labels
       if (q.started) {
-        g.label('a = ' + kit.fmt(a, 1, 'cm'), C[0], C[1] + sg * 12, { size: 13, color: 'ink', anchor: sg > 0 ? 'n' : 's', backing: true, font: 'mono' });
-        if (showHalf) g.label('v/2: a = ' + kit.fmt(a / 2, 1, 'cm'), CH[0], CH[1], { size: 12, color: 'inkMid', anchor: 'c', backing: true, font: 'mono' });
+        // a small circle: both labels go beside it, on the side away from the launch direction, so they cover no path
+        const out = aPx < 130, xo = C[0] - aPx - 14;
+        g.label('a = ' + kit.fmt(a, 1, 'cm'), out ? xo : C[0], out ? C[1] : C[1] + sg * 12, { size: 13, color: 'ink', anchor: out ? 'e' : (sg > 0 ? 'n' : 's'), backing: true, font: 'mono' });
+        if (showHalf) g.label('v/2: a = ' + kit.fmt(a / 2, 1, 'cm'), out ? xo : CH[0], CH[1], { size: 12, color: 'inkMid', anchor: out ? 'e' : 'c', backing: true, font: 'mono' });
       }
       // the turn counter sits on the launch mark itself, on the side away from the circles
       const yC = Ly - sg * 16;

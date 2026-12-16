@@ -5711,20 +5711,6 @@ function motion(b, x0) {
     v: (t) => x0 * l1 * l2 * (Math.exp(-l2 * t) - Math.exp(-l1 * t)) / d };
 }
 
-// the largest damping force (N) in a run from 10 cm at this b: sets the arrow's scale (never below 0.5 N)
-const fmaxCache = new Map();
-function fmax(b) {
-  if (b <= 0) return 0;
-  const key = b.toFixed(3);
-  if (fmaxCache.has(key)) return fmaxCache.get(key);
-  const m = motion(b, 10);
-  let mx = 0;
-  for (let t = 0; t <= 3; t += 0.002) mx = Math.max(mx, Math.abs(m.v(t)));
-  const f = b * mx / 100;
-  fmaxCache.set(key, f);
-  return f;
-}
-
 // the run before this one, kept faint on the graph
 let lastRun = null;
 function remember(old) {
@@ -5891,17 +5877,24 @@ Kit.sim({
       }
       g.region('peak marks', { x: rx0 - 110, y: yRest - 8, w: 110, h: s.amp * pxcm + 16 });
 
-      // the damping force F = -bv on the block, from the face it pushes on
-      const F = q.force, fm = Math.max(fmax(s.b), 0.5), Lmax = Math.max(bh * 1.2, v.len(0.06));
-      const dir = F > 0 ? 1 : -1, ax = cx + bw * 0.3, ay = dir > 0 ? yB + bh / 2 : bTop;
-      const room = dir > 0 ? (Y0 - base - 4) - ay : ay - (oil.y + 4);
-      const len = Math.min(Lmax * Math.abs(F) / fm, Math.max(0, room));
+      // the damping force F = -bv on the block, on ONE scale for every damping constant (0.5 N is Lmax long, so the default run's
+      // largest drag, 0.33 N, is about 50 px): the oil ahead of the block pushes back on its leading face, so the arrow ends on that
+      // face, pointing against the motion. Longer than 1.5 N's worth or than the oil leaves room for, it is drawn at that length
+      // with a double-bar break on its shaft.
+      const F = q.force, Lmax = Math.max(bh * 1.2, v.len(0.06)), pxPerN = Lmax / 0.5;
+      const dir = F > 0 ? 1 : -1, ax = cx + bw * 0.3, ay = dir > 0 ? bTop : yB + bh / 2;
+      const room = dir > 0 ? ay - (oil.y + 4) : (Y0 - base - 4) - ay;
+      const Lraw = pxPerN * Math.abs(F), len = Math.min(Lraw, 3 * Lmax, Math.max(0, room)), capped = Lraw > len + 0.5;
       const lx = jar.x + jar.w + 14, lyF = yRest - v.len(0.055);
       let arect = { x: ax - 12, y: bTop - 24, w: 24, h: 24 };
       if (len >= 3) {
-        g.arrow(ax, ay, ax, ay + dir * len, { color: 'bad', width: 3, head: 10 });
-        arect = { x: ax - 12, y: Math.min(ay, ay + dir * len), w: 24, h: Math.max(len, 12) };
-        g.line(lx - 3, lyF, ax + 6, ay + dir * len * 0.5, { color: 'neutral', width: 1, dash: [2, 3] });
+        const tail = ay - dir * len;
+        g.arrow(ax, tail, ax, ay, { color: 'bad', width: 3, head: 10 });
+        if (capped) for (const by of [tail + dir * len * 0.35 - 3, tail + dir * len * 0.35 + 3]) {
+          g.line(ax - 7, by + 3, ax + 7, by - 3, { color: 'bad', width: 2 });
+        }
+        arect = { x: ax - 12, y: Math.min(ay, tail), w: 24, h: Math.max(len, 12) };
+        g.line(lx - 3, lyF, ax + 6, (ay + tail) / 2, { color: 'neutral', width: 1, dash: [2, 3] });
         g.label('damping force', lx, lyF, { size: 13, anchor: 'w', color: 'bad' });
       }
       g.region('damping force arrow', arect);

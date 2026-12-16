@@ -1924,7 +1924,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td><b>Speed</b></td><td>How fast the slow-motion run plays on screen. The physics and the times in ms stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Fixed: an ideal 9.0 V battery; the coil has no resistance of its own and the meters are ideal. A run ends when the graph’s time axis is full, at least 12 time constants (10 ms at the defaults).</p>
+<p class="ps-note">Fixed: an ideal 9.0 V battery; the coil has no resistance of its own and the meters are ideal. A run ends when the graph’s time axis is full, at 10 ms for every setting.</p>
 </section>
 
 <!-- ============ 03 · THE LOOP RULE ============ -->
@@ -2071,7 +2071,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ps-key" id="ps-rl-live"><b>At the defaults</b>, R = 4.5 Ω and L = 3.16 mH: E/R = 2.00 A, E/L = 2.85 A/ms, L/R = 0.70 ms.</div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Switch on at 9.0 Ω with the 3.16 mH coil. <span class="ps-watch">Watch for: Time constant 0.35 ms, and the current settling at 1.00 A.</span></div><button type="button" class="shell-btn seesim" data-show="rhigh" data-live="Current=#ro-cur|Time constant=#ro-tau">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Switch on with a 10.0 mH coil at 4.5 Ω. <span class="ps-watch">Watch for: the needle climbing more slowly, to the same 2.00 A, with Time constant 2.22 ms.</span></div><button type="button" class="shell-btn seesim" data-show="lbig" data-live="Current=#ro-cur|Time constant=#ro-tau">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Switch on with a 10.0 mH coil at 4.5 Ω. <span class="ps-watch">Watch for: the needle climbing more slowly, towards the same 2.00 A, with Time constant 2.22 ms.</span></div><button type="button" class="shell-btn seesim" data-show="lbig" data-live="Current=#ro-cur|Time constant=#ro-tau">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · WHERE IT MATTERS ============ -->
@@ -2108,7 +2108,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>Throw the switch to 2 halfway through the growth and watch the decay start from that current.</li>
 <li>Raise the resistance to 9.0 Ω and compare the new trace with the last run’s faint one.</li>
-<li>Set the inductance to 10 mH and watch the needle climb more slowly to the same 2.00 A.</li>
+<li>Set the inductance to 10 mH and watch the needle climb more slowly towards the same 2.00 A.</li>
 </ul>
 </section>
 
@@ -5737,7 +5737,7 @@ const E = 9.0;                 // V, the ideal battery
 const RATE = 1.4;              // ms of circuit time per screen second (slow motion)
 const A_MAX = 6;               // ammeter range, A (E/R at the smallest resistance)
 const V_MAX = 10;              // centre-zero voltmeter range, ±V
-const T_LADDER = [1.5, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 40, 50, 60, 80, 100];   // graph time axes, ms
+const T_AXIS = 10;             // ms, the graph's one time axis for every R and L (a run ends when it is full), so a longer L/R is seen as a slower rise
 let LAST = null;               // the run before this one (its segments), for the faint trace
 let SWEEP = null;              // the drawn ammeter needle's half-sweep (rad), read off the part
 const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' } };   // the graph card's light paper, in every setting
@@ -5747,7 +5747,7 @@ function phys(R, Lm) {
   return { tau, Ifin: E / R, slope: E / Lm };       // ms, A, A/ms
 }
 const swPos = (v) => (String(v) === '2' ? 2 : 1);
-function axisT(tau) { for (const T of T_LADDER) if (T >= 12 * tau) return T; return 100; }
+function axisT(tau) { return T_AXIS; }
 function makeSeg(t0, I0, pos, R, Lm) {
   const ph = phys(R, Lm);
   return { t0, I0, pos, target: pos === 1 ? ph.Ifin : 0, tau: ph.tau, evDone: false, qc0: 0, qb0: [0, 0, 0] };
@@ -5859,7 +5859,10 @@ Kit.sim({
     if (reason === 'boot') LAST = null;
     const old = kit && kit.s;
     if (old && old.started && old.t > 0 && Array.isArray(old.segs)) saveLast(old);
-    return fresh(p);
+    const ns = fresh(p), c = old && !old.started && old.carry;
+    // ▶ after a run the full axis ended: the throw still starts from the current that run left (same R, L and switch)
+    if (c && reason === 'restart' && c.R === p.resistance && c.L === p.inductance && c.sw === swPos(p.sw)) { ns.segs[0].I0 = c.I; ns.carry = c; }
+    return ns;
   },
 
   advance(s, p, dt, kit) {
@@ -5880,8 +5883,10 @@ Kit.sim({
     if (id === 'sw') {
       const pos = swPos(value);
       if (!s.started || s.ended) {                                 // a new start: this throw happens on Play
+        const left = s.started ? cur(s).I : null;                  // a run the full axis ended: the current it left
         if (s.started) saveLast(s);
         Object.assign(s, fresh(p));
+        if (left !== null) { s.segs[0].I0 = left; s.carry = { I: left, R: p.resistance, L: p.inductance, sw: pos }; }   // the next throw starts from that current, never a jump
         return 'keep';
       }
       const sg = s.segs[s.segs.length - 1];
