@@ -5736,7 +5736,9 @@ const fs = (v) => v >= 100 ? String(Math.round(v)) : v.toFixed(1);
 
 Kit.sim({
   state(p) {
-    return { t: 0, ramped: false, lm: 0, aShow: p.r1 / R2_CM, lmLo: 0, lmHi: 0 };
+    // before Play the iron is drawn as set (its curve from μr = 1 to the setting on the graph); Play replays the ramp from 1
+    const lm0 = Math.log10(p.mu);
+    return { t: 0, ramped: false, lm: lm0, aShow: p.r1 / R2_CM, lmLo: 0, lmHi: lm0 };
   },
 
   advance(s, p, dt) {
@@ -5773,7 +5775,7 @@ Kit.sim({
       bInAtSetting: set.centre, shieldAtSetting: set.shield,
       bInText: fv(c.centre) + ' B₀',
       muSet: p.mu,
-      muNowText: s.ramped ? String(Math.round(c.mu)) : Math.round(c.mu) + ' → ' + Math.round(p.mu),
+      muNowText: (s.ramped || s.t <= 0) ? String(Math.round(c.mu)) : Math.round(c.mu) + ' → ' + Math.round(p.mu),
       shieldText: c.solid ? 'no cavity' : fs(c.shield),
       ironText: fv(c.wall) + ' B₀',
     };
