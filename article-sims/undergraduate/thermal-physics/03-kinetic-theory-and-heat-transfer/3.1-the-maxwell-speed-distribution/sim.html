@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: Maxwell's distribution of molecular speeds in an ideal gas, and how temperature and molecular mass reshape it</h2>
+        <h2>About: how the speeds of the molecules in an ideal gas spread, and how temperature and molecular mass reshape that spread</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Left: a sealed glass cell of 400 gas molecules, drawn larger than life. Molecules faster than the Speed line are orange, and their count is written above the cell. Right: the speed plot, molecular speed from 0 to 3000 m/s against fraction per unit speed from 0 to 0.0045 s/m. It shows Maxwell's curve D(v) in teal and the molecules' own speeds as blue bars in 100 m/s bins. Dashed lines mark v<sub>p</sub>, ⟨v⟩ and v<sub>rms</sub>. The orange Speed line has the area beyond it shaded and labelled. The graph card plots the share faster than the Speed line against temperature, from 100 to 1200 K, on a logarithmic axis, with a dot at the current temperature.</dd>
-  <dt>Controls</dt><dd>Temperature sets T from 100 to 1200 K. Gas picks helium (4 u), nitrogen (28 u) or argon (40 u). Changing either restarts the gas with the same molecules, their speeds rescaled, and pauses. Speed line sets the threshold speed v<sub>s</sub> from 200 to 3000 m/s without restarting the gas. ▶ Play sets the molecules moving, slowed far below their real speeds.</dd>
-  <dt>Measured</dt><dd>Maxwell's curve, the three typical speeds, the peak height and the share beyond the Speed line come from the exact formulas. The bars and the count of orange molecules are measured from the 400 simulated molecules, a sample that sits close to the curve but not exactly on it. Colliding molecules swap speeds and scatter in new directions, so energy is conserved and the speeds keep following the curve.</dd>
+  <dt>On screen</dt><dd>Left: a sealed glass box of 600 molecules moving by their x and y velocity components, blue when slower than the speed line and orange when faster. The motion in the box is slowed enormously for viewing, and collisions happen far less often than in a real gas; the dots' relative speeds and colours are true. Right: the speed graph, with speed from 0 to 3000 m/s across and the fraction per unit speed D(v) up. The bars are a histogram of the molecules' full 3D speeds in 50 m/s bins, each bar's height the fraction in its bin divided by 50 m/s. The teal curve is Maxwell's D(v). The dashed lines mark the most likely speed v<sub>p</sub>, the mean speed ⟨v⟩ and the root-mean-square speed v<sub>rms</sub>. The orange line is the speed line, and the orange area beyond it is the share of molecules faster than it.</dd>
+  <dt>Controls</dt><dd>Temperature (100 to 1200 K) and Gas (argon 40 u, nitrogen 28 u, helium 4 u) set the spread of speeds; a change takes effect at once. The Speed line (200 to 3000 m/s) sets the speed the fast share is counted from. ▶ Play lets the molecules fly, bounce off the walls and collide, and fills the bars with their speeds.</dd>
+  <dt>Measured</dt><dd>The share faster than the line is the exact area under Maxwell's curve beyond it, erfc(x) + (2x/√π)e<sup>−x²</sup> with x = v/v<sub>p</sub>. The molecule count is the number of the 600 molecules in the box whose 3D speed is above the line right now. v<sub>p</sub> = √(2k<sub>B</sub>T/m) and the peak height is 4/(e√π v<sub>p</sub>).</dd>
 </dl></div>
     </div>
   </div>
@@ -1850,58 +1850,56 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 01 · AT A GLANCE ============ -->
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">Maxwell's curve describes how the speeds of a gas's molecules are shared out. This sim sets 400 simulated molecules beside the curve and lets you heat the gas, change the gas and count the fast molecules.</p>
+<p class="lede">The molecules of a gas at one temperature do not share one speed. This sim sorts the speeds of 600 molecules into bars beside Maxwell's curve, and lets you change the temperature, the gas and a speed threshold.</p>
 <div class="ps-glance">
-  <div class="ps-card"><h4>What you’ll learn</h4><ul class="pts">
-    <li>How the most probable speed depends on temperature and molecular mass</li>
-    <li>How the curve's height depends on its width when its area is fixed</li>
-    <li>How the share of molecules beyond a fixed speed depends on temperature</li>
-    <li>How v<sub>p</sub>, ⟨v⟩ and v<sub>rms</sub> compare</li>
-  </ul></div>
-  <div class="fig f0">
-    <svg viewBox="0 0 300 160" role="img" aria-label="A sealed glass cell of blue and orange molecules beside a speed plot with Maxwell's curve, measured bars, a dashed typical-speed line and the orange Speed line with its shaded tail">
-      <rect x="44" y="6" width="10" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
-      <rect x="18" y="16" width="62" height="116" rx="3" fill="none" stroke="currentColor" stroke-width="2" opacity=".7"/>
-      <rect x="12" y="132" width="74" height="8" fill="currentColor" opacity=".25"/>
-      <g class="mx-f-bl" fill="#0b5a98">
-        <circle cx="28" cy="30" r="3"/><circle cx="45" cy="26" r="3"/><circle cx="66" cy="34" r="3"/><circle cx="36" cy="48" r="3"/>
-        <circle cx="58" cy="52" r="3"/><circle cx="72" cy="60" r="3"/><circle cx="26" cy="70" r="3"/><circle cx="48" cy="76" r="3"/>
-        <circle cx="64" cy="86" r="3"/><circle cx="32" cy="92" r="3"/><circle cx="54" cy="100" r="3"/><circle cx="73" cy="110" r="3"/>
-        <circle cx="40" cy="116" r="3"/><circle cx="62" cy="122" r="3"/><circle cx="25" cy="122" r="3"/><circle cx="50" cy="40" r="3"/>
-        <circle cx="70" cy="96" r="3"/><circle cx="42" cy="62" r="3"/>
-      </g>
-      <g class="mx-f-or" fill="#c97a00"><circle cx="58" cy="68" r="3.6"/><circle cx="30" cy="106" r="3.6"/></g>
-      <text x="49" y="153" text-anchor="middle" font-size="10" fill="currentColor" opacity=".8">gas cell</text>
-      <line x1="110" y1="135" x2="292" y2="135" stroke="currentColor" stroke-width="1.2"/>
-      <line x1="110" y1="135" x2="110" y2="20" stroke="currentColor" stroke-width="1.2"/>
-      <g class="mx-f-bl" fill="#0b5a98" opacity=".3">
-        <rect x="111" y="131" width="8" height="4"/><rect x="121" y="103" width="8" height="32"/><rect x="131" y="74" width="8" height="61"/>
-        <rect x="141" y="45" width="8" height="90"/><rect x="151" y="51" width="8" height="84"/><rect x="161" y="63" width="8" height="72"/>
-        <rect x="171" y="91" width="8" height="44"/><rect x="181" y="108" width="8" height="27"/><rect x="191" y="124" width="8" height="11"/>
-        <rect x="201" y="130" width="8" height="5"/>
-      </g>
-      <polygon class="mx-f-or" fill="#c97a00" opacity=".35" points="190,135 190,117.08 200,127.16 210,132.05 230,134.73 250,135"/>
-      <line x1="150" y1="135" x2="150" y2="38" class="mx-s-gr" stroke="#5b6b80" stroke-width="1.3" stroke-dasharray="4 3"/>
-      <polyline class="mx-s-te" fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linejoin="round" points="110,135 120,120.64 130,87.37 140,56.59 150,45 160,54.87 170,77 180,99.96 190,117.08 200,127.16 210,132.05 230,134.73 250,135 288,135"/>
-      <line x1="190" y1="24" x2="190" y2="135" class="mx-s-or" stroke="#c97a00" stroke-width="2"/>
-      <text x="112" y="30" font-size="9.5" class="mx-t-te" fill="#0e7490">Maxwell's curve</text>
-      <text x="194" y="30" font-size="9.5" class="mx-t-or" fill="#b45309">Speed line</text>
-      <text x="150" y="147" text-anchor="middle" font-size="9.5" fill="currentColor">v<tspan font-size="7.5" dy="2.5">p</tspan></text>
-      <text x="290" y="147" text-anchor="end" font-size="9.5" fill="currentColor" opacity=".8">speed v</text>
-    </svg>
-    <div class="cap">The cell of molecules beside the speed plot: Maxwell's curve, the measured bars, a dashed typical speed and the Speed line with its shaded tail.</div>
-  </div>
+<div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the spread of molecular speeds in a gas is described by a curve whose area is 1</li><li>How the peak and height of the curve depend on temperature and molecular mass</li><li>How the most likely, mean and rms speeds compare</li><li>How the share of molecules faster than a fixed speed depends on temperature</li></ul></div>
+<div class="fig f0">
+<svg viewBox="0 0 300 170" role="img" aria-label="A sealed gas box of moving molecules beside a speed graph with bars, Maxwell's curve and a vertical speed line">
+<rect x="16" y="21" width="108" height="7" rx="2" fill="currentColor" opacity=".35"/>
+<rect x="20" y="28" width="100" height="114" fill="none" stroke="#8aa1b8" class="mxs-glass" stroke-width="2"/>
+<rect x="12" y="142" width="116" height="8" rx="2" fill="currentColor" opacity=".35"/>
+<g fill="#0b5a98" class="mxf-blue">
+<circle cx="34" cy="48" r="2.6"/><circle cx="58" cy="40" r="2.6"/><circle cx="92" cy="52" r="2.6"/><circle cx="108" cy="38" r="2.6"/>
+<circle cx="44" cy="70" r="2.6"/><circle cx="76" cy="66" r="2.6"/><circle cx="102" cy="80" r="2.6"/><circle cx="30" cy="96" r="2.6"/>
+<circle cx="62" cy="92" r="2.6"/><circle cx="88" cy="106" r="2.6"/><circle cx="114" cy="114" r="2.6"/><circle cx="40" cy="124" r="2.6"/>
+<circle cx="70" cy="130" r="2.6"/><circle cx="96" cy="128" r="2.6"/><circle cx="52" cy="110" r="2.6"/><circle cx="82" cy="84" r="2.6"/>
+<circle cx="28" cy="136" r="2.6"/><circle cx="110" cy="60" r="2.6"/>
+</g>
+<g fill="#c97a00" class="mxf-or">
+<circle cx="66" cy="54" r="3.1"/><circle cx="46" cy="88" r="3.1"/><circle cx="104" cy="98" r="3.1"/>
+</g>
+<text x="70" y="164" font-size="10" text-anchor="middle" fill="currentColor">gas box</text>
+<g fill="#0b5a98" class="mxf-blue" opacity=".5">
+<rect x="160.5" y="135" width="9" height="5"/><rect x="170.5" y="113" width="9" height="27"/><rect x="180.5" y="71" width="9" height="69"/><rect x="190.5" y="56" width="9" height="84"/>
+<rect x="200.5" y="50" width="9" height="90"/><rect x="210.5" y="74" width="9" height="66"/><rect x="220.5" y="91" width="9" height="49"/><rect x="230.5" y="116" width="9" height="24"/>
+</g>
+<g fill="#c97a00" class="mxf-or" opacity=".5">
+<rect x="240.5" y="127" width="9" height="13"/><rect x="250.5" y="136" width="9" height="4"/><rect x="260.5" y="138" width="9" height="2"/>
+</g>
+<path d="M240,140 L240,122.1 L250,132.2 L260,137 L270,139 L280,139.7 L285,140 Z" fill="#c97a00" class="mxf-or" opacity=".25"/>
+<line x1="160" y1="140" x2="292" y2="140" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<line x1="160" y1="140" x2="160" y2="30" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<path d="M160,140 L170,125.6 L180,92.4 L190,61.6 L200,50 L210,59.9 L220,82 L230,104.9 L240,122.1 L250,132.2 L260,137 L270,139 L280,139.7" fill="none" stroke="#0e7490" class="mxs-teal" stroke-width="2"/>
+<line x1="240" y1="140" x2="240" y2="50" stroke="#c97a00" class="mxs-or" stroke-width="2"/>
+<polygon points="235,46 245,46 240,53" fill="#c97a00" class="mxf-or"/>
+<text x="163" y="36" font-size="10" fill="#0e7490" class="mxf-teal">Maxwell's curve</text>
+<text x="244" y="90" font-size="9.5" fill="#c97a00" class="mxf-or">speed line</text>
+<text x="155" y="48" font-size="10" text-anchor="end" font-style="italic" fill="currentColor">D(v)</text>
+<text x="160" y="152" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".8">0</text>
+<text x="292" y="154" font-size="10" text-anchor="end" fill="currentColor">speed v</text>
+</svg>
+<div class="cap">The sealed box of molecules, and the speed graph of the same gas.</div>
 </div>
-<h4 class="ps-sub">What's on screen</h4>
+</div>
+<h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-  <li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal curve</b> Maxwell's curve D(v), the fraction of molecules per unit speed</li>
-  <li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue bars and dots</b> the simulated molecules, and the fraction of them in each 100 m/s bin divided by the bin width</li>
-  <li><span class="ps-chip" style="border-color:#c97a00"></span><b>Orange line, shading and dots</b> the Speed line, the area under the curve beyond it, and the molecules faster than it</li>
-  <li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Grey dashed lines</b> the most probable, mean and rms speeds</li>
-  <li><span class="ps-chip ps-box"></span><b>Count above the cell</b> how many of the 400 molecules are faster than the Speed line</li>
-  <li><span class="ps-chip ps-box"></span><b>Fast share graph</b> the share faster than the Speed line against temperature, 100 to 1200 K, on a logarithmic axis, with a dot at the current temperature</li>
+<li><span class="ps-chip mx-c-teal"></span><b>Teal curve</b>: Maxwell's speed distribution D(v) for the chosen gas and temperature.</li>
+<li><span class="ps-chip mx-c-blue"></span><b>Blue dots and bars</b>: molecules slower than the speed line, in the box and in the graph's bars.</li>
+<li><span class="ps-chip mx-c-or"></span><b>Orange line, area, dots and bars</b>: the speed line, and the molecules faster than it.</li>
+<li><span class="ps-chip ps-dash mx-c-gr"></span><b>Dashed lines</b>: the most likely speed v<sub>p</sub>, the mean speed ⟨v⟩ and the rms speed v<sub>rms</sub>, each with its value.</li>
+<li><span class="ps-chip ps-box"></span><b>Label by the speed line</b>: the share faster than it, as a percentage and as about how many of the 600.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Nitrogen at 300 K, with the Speed line at 850 m/s. <span class="ps-watch">Watch for: the molecules flying about the cell, a few of them orange because they are faster than the line.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Nitrogen at 300 K, with the molecules running. <span class="ps-watch">Watch for: blue dots flying about the box, with a few orange ones (faster than the speed line) flickering in and out.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 02 · THE CONTROLS ============ -->
@@ -1909,181 +1907,158 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Temperature</b></td><td>Sets how hot the gas is. A change restarts the gas with the same molecules, every speed rescaled, and pauses.</td><td>100 K to 1200 K<br><small>opens at 300 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-temperature" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Gas</b></td><td>Chooses the molecule: helium (4 u), nitrogen (28 u) or argon (40 u). Like Temperature, it restarts the gas and pauses.</td><td>Helium / Nitrogen / Argon<br><small>opens on Nitrogen</small></td><td><button type="button" class="ps-loc" data-locate="#box-gas" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Speed line</b></td><td>Moves the threshold speed v<sub>s</sub>. Molecules faster than it turn orange and the area beyond it is shaded; the gas keeps running.</td><td>200 m/s to 3000 m/s<br><small>opens at 850 m/s</small></td><td><button type="button" class="ps-loc" data-locate="#box-speedLine" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Most probable speed, Top of the curve (the peak height) and Share faster than line.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Play / Pause</b></td><td>Sets the molecules moving, slowed far below their real speeds, or freezes them.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Speed</b></td><td>Plays the motion faster or slower on screen. The curve and every reading stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Temperature</b></td><td>How hot the gas is. Every molecule's speed rescales at once, and Maxwell's curve with it.</td><td>100 K to 1200 K<br><small>opens at 300 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-temperature" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Gas</b></td><td>Each molecule's mass: argon 40 u, nitrogen 28 u or helium 4 u.</td><td>Argon / Nitrogen / Helium<br><small>opens on Nitrogen</small></td><td><button type="button" class="ps-loc" data-locate="#box-gas" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Speed line</b></td><td>Moves the orange vertical line. Molecules faster than it are counted and turn orange.</td><td>200 m/s to 3000 m/s<br><small>opens at 840 m/s</small></td><td><button type="button" class="ps-loc" data-locate="#box-speedLine" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values, such as Share faster than line and Most likely speed.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Play / Pause</b></td><td>Lets the molecules fly, bounce off the walls and collide, and fills the bars with their speeds; or freezes them.</td><td>button<br><small>opens paused</small></td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Speed</b></td><td>How fast the simulation runs on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Fixed: 400 molecules of a classical ideal gas, with no forces between them; plot axes 0–3000 m/s and 0–0.0045 s/m.</p>
+<p class="ps-note">Fixed: 600 molecules of an ideal gas, with no forces between them. The motion in the box is slowed enormously for viewing and drawn in the box's plane; each dot's colour and its bar use the molecule's full 3D speed.</p>
 </section>
 
-<!-- ============ 03 · MAXWELL'S CURVE ============ -->
-<section class="ps-sec" data-short="Maxwell's curve">
-<div class="ps-h"><span class="ps-no">03</span><h3>Maxwell's curve shares out the speeds</h3></div>
-<p class="ps-p">A gas at one temperature has no single speed. Its molecules have speeds from near zero to well beyond the peak, and Maxwell's curve D(v) says how they are shared out.</p>
-<div class="board"><div class="mx-eq"><i>D</i>(<i>v</i>) = 4π <span class="mx-par">(</span><span class="mx-fr"><span><i>m</i></span><span>2π<i>k</i><sub>B</sub><i>T</i></span></span><span class="mx-par">)</span><sup>3/2</sup> <i>v</i><sup>2</sup> e<sup>−<i>mv</i>²/2<i>k</i><sub>B</sub><i>T</i></sup></div><div class="cap">Molecules of mass m at temperature T; k<sub>B</sub> is Boltzmann's constant.</div></div>
-<ul class="pts">
-  <li>D(v) is a fraction <b>per unit speed</b>, in s/m. The fraction of molecules between two speeds is the <b>area</b> under the curve between them.</li>
-  <li>The whole area is 1: every molecule has some speed.</li>
-  <li>The v² factor makes slow molecules rare; the exponential makes fast ones rare.</li>
-</ul>
+<!-- ============ 03 · A SPREAD OF SPEEDS ============ -->
+<section class="ps-sec" data-short="A spread of speeds">
+<div class="ps-h"><span class="ps-no">03</span><h3>A spread of speeds, not one speed</h3></div>
+<p class="ps-p">Each molecule's velocity has three components, each drawn at random from the same bell curve, of variance k<sub>B</sub>T/m. Its speed is the length of that 3D velocity. So the speeds spread out: a few molecules are nearly still, most move at a few hundred m/s, and a few are much faster.</p>
+<div class="board"><div class="ps-eq" data-tex="D(v)=4\pi\left(\frac{m}{2\pi k_B T}\right)^{3/2} v^2\, e^{-mv^2/2k_B T}" data-display></div><div class="cap">Maxwell's speed distribution: a fraction per unit speed, with area 1.</div></div>
+<p class="ps-p">Because D(v) is a fraction <b>per unit speed</b>, the share of molecules between two speeds is the area under the curve between them. The bars use the same units: each is the share of the 600 molecules in its 50 m/s bin, divided by 50 m/s. With only 600 molecules, the bars jitter around the curve rather than sitting on it.</p>
 <div class="fig f1">
-  <svg viewBox="0 0 300 165" role="img" aria-label="Maxwell's curve with its whole area lightly shaded and one narrow strip shaded orange; the strip's area is the fraction of molecules in that speed range">
-    <polygon class="mx-f-te" fill="#0e7490" opacity=".12" points="30,140 47.5,122.44 65,81.79 82.5,44.17 100,30 117.5,42.07 135,69.09 152.5,97.18 170,118.1 205,136.39 240,139.67 275,140"/>
-    <polygon class="mx-f-or" fill="#c97a00" opacity=".5" points="128,140 128,57.45 138.5,74.99 138.5,140"/>
-    <line x1="30" y1="140" x2="292" y2="140" stroke="currentColor" stroke-width="1.2"/>
-    <line x1="30" y1="140" x2="30" y2="14" stroke="currentColor" stroke-width="1.2"/>
-    <polyline class="mx-s-te" fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linejoin="round" points="30,140 47.5,122.44 65,81.79 82.5,44.17 100,30 117.5,42.07 135,69.09 152.5,97.18 170,118.1 205,136.39 240,139.67 275,140 290,140"/>
-    <line x1="100" y1="139" x2="100" y2="32" class="mx-s-gr" stroke="#5b6b80" stroke-width="1.2" stroke-dasharray="1.5 3"/>
-    <text x="104" y="22" font-size="9.5" fill="currentColor">height: fraction per unit speed</text>
-    <text x="58" y="130" font-size="10" class="mx-t-te" fill="#0e7490">whole area = 1</text>
-    <line x1="166" y1="72" x2="139" y2="98" stroke="currentColor" stroke-width="1" opacity=".6"/>
-    <text x="168" y="60" font-size="9.5" class="mx-t-or" fill="#b45309">strip's area = the fraction</text>
-    <text x="168" y="72" font-size="9.5" class="mx-t-or" fill="#b45309">of molecules with speeds</text>
-    <text x="168" y="84" font-size="9.5" class="mx-t-or" fill="#b45309">in that range</text>
-    <text x="36" y="20" font-size="9.5" fill="currentColor" opacity=".8">D(v)</text>
-    <text x="290" y="154" text-anchor="end" font-size="9.5" fill="currentColor" opacity=".8">speed v</text>
-  </svg>
-  <div class="cap">An area under the curve is a fraction of the molecules; a height on its own is not.</div>
+<svg viewBox="0 0 300 172" role="img" aria-label="The shape of Maxwell's curve: rising from zero, peaking at the most likely speed, then a long tail; the area under it is 1">
+<path d="M40,150 L55,132.4 L70,91.8 L85,54.2 L100,40 L115,52.1 L130,79.1 L145,107.1 L160,128.1 L175,140.4 L190,146.4 L205,148.8 L220,149.7 L250,150 Z" fill="#0e7490" class="mxf-teal" opacity=".15"/>
+<line x1="40" y1="150" x2="285" y2="150" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<line x1="40" y1="150" x2="40" y2="22" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<line x1="100" y1="150" x2="100" y2="42" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".55"/>
+<path d="M40,150 L55,132.4 L70,91.8 L85,54.2 L100,40 L115,52.1 L130,79.1 L145,107.1 L160,128.1 L175,140.4 L190,146.4 L205,148.8 L220,149.7 L250,150" fill="none" stroke="#0e7490" class="mxs-teal" stroke-width="2.2"/>
+<text x="44" y="26" font-size="10" font-style="italic" fill="currentColor">D(v)</text>
+<text x="47" y="68" font-size="10" fill="currentColor">∝ v²</text>
+<text x="106" y="36" font-size="10" fill="currentColor">peak at v<tspan font-size="7" dy="2">p</tspan></text>
+<text x="120" y="132" font-size="10" text-anchor="middle" fill="#0e7490" class="mxf-teal">area = 1</text>
+<text x="165" y="100" font-size="9.5" fill="currentColor">long fast tail,</text>
+<text x="165" y="112" font-size="9.5" fill="currentColor">falls off exponentially</text>
+<text x="100" y="163" font-size="10" text-anchor="middle" font-style="italic" fill="currentColor">v<tspan font-size="7" dy="2">p</tspan></text>
+<text x="285" y="168" font-size="10" text-anchor="end" fill="currentColor">speed v</text>
+</svg>
+<div class="cap">The shape of D(v): it rises as v², peaks, then falls off exponentially.</div>
 </div>
-<p class="ps-note">The blue bars are the 400 simulated molecules. In the sim a colliding pair swaps speeds and flies off in new directions, so energy is conserved and the set of 400 speeds never changes: the bars hold still while the dots move. Real collisions share energy out in many ways; the swap is the sim's shortcut.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the nitrogen at 300 K. <span class="ps-watch">Watch for: orange dots trading places as molecules collide and swap speeds, while the bars and the count above the cell stay the same.</span></div><button type="button" class="shell-btn seesim" data-show="curve">▶ Show me in the sim</button></div>
+<div class="ps-key"><b>Key idea.</b> The curve rises as v² because faster speeds can point in more directions: the velocities of speed v fill a sphere of area 4πv². The factor e<sup>−mv²/2k<sub>B</sub>T</sup> then cuts it off.</div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Nitrogen at 300 K, filling the bars. <span class="ps-watch">Watch for: the blue bars, and a few orange ones, building up and jittering around the teal curve.</span></div><button type="button" class="shell-btn seesim" data-show="bars">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · THREE TYPICAL SPEEDS ============ -->
 <section class="ps-sec" data-short="Three typical speeds">
 <div class="ps-h"><span class="ps-no">04</span><h3>Three typical speeds in a fixed ratio</h3></div>
-<p class="ps-p">Three speeds sum up the curve. The sim marks each with a grey dashed line.</p>
-<div class="board"><div class="mx-eq"><i>v</i><sub>p</sub> = √(2<i>k</i><sub>B</sub><i>T</i>/<i>m</i>) &nbsp;·&nbsp; ⟨<i>v</i>⟩ = √(8<i>k</i><sub>B</sub><i>T</i>/π<i>m</i>) &nbsp;·&nbsp; <i>v</i><sub>rms</sub> = √(3<i>k</i><sub>B</sub><i>T</i>/<i>m</i>)</div><div class="cap">All three grow as √(T/m).</div></div>
+<p class="ps-p">Three speeds summarise the curve. The sim marks each with a dashed line and its value.</p>
 <ul class="pts">
-  <li><b>v<sub>p</sub></b>, the most probable speed, is where the curve peaks.</li>
-  <li><b>⟨v⟩</b>, the mean speed, sits above v<sub>p</sub>: the long fast tail pulls the average up.</li>
-  <li><b>v<sub>rms</sub></b> is the square root of the mean of v². It fixes the mean kinetic energy: ½m v<sub>rms</sub>² = (3/2)k<sub>B</sub>T.</li>
+<li><b>Most likely speed v<sub>p</sub></b>, where the curve peaks.</li>
+<li><b>Mean speed ⟨v⟩</b>, the average over all the molecules.</li>
+<li><b>rms speed v<sub>rms</sub> = √⟨v²⟩</b>, the one tied to energy: ½m v<sub>rms</sub>² = (3/2)k<sub>B</sub>T, the average kinetic energy.</li>
 </ul>
-<div class="ps-key"><b>Key idea.</b> The three are fixed multiples of each other for every gas and temperature: v<sub>p</sub> : ⟨v⟩ : v<sub>rms</sub> = 1 : 1.13 : 1.22.</div>
-<table class="ps-num"><thead><tr><th>at 300 K</th><th>v<sub>p</sub></th><th>⟨v⟩</th><th>v<sub>rms</sub></th></tr></thead><tbody>
-<tr><td>nitrogen</td><td>422 m/s</td><td>476 m/s</td><td>517 m/s</td></tr>
-<tr><td>helium</td><td>1116 m/s</td><td>1260 m/s</td><td>1367 m/s</td></tr>
-</tbody></table>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Nitrogen at 300 K, the three dashed lines labelled. <span class="ps-watch">Watch for: the lines at 422, 476 and 517 m/s, close together, with the bars spread far either side of them.</span></div><button type="button" class="shell-btn seesim" data-show="speeds" data-live="Most probable speed=#ro-vp">▶ Show me in the sim</button></div>
+<div class="board"><div class="ps-eq" data-tex="v_p=\sqrt{\frac{2k_BT}{m}},\quad \langle v\rangle=\sqrt{\frac{8k_BT}{\pi m}},\quad v_{\text{rms}}=\sqrt{\frac{3k_BT}{m}}" data-display></div><div class="cap">The three typical speeds, all proportional to √(T/m).</div></div>
+<p class="ps-p">The long fast tail pulls both averages above the peak, and squaring before averaging weights the fast molecules even more, so v<sub>p</sub> &lt; ⟨v⟩ &lt; v<sub>rms</sub>. Their ratio, 1 : 2/√π : √(3/2) ≈ 1 : 1.13 : 1.22, is the same for every gas at every temperature. For nitrogen at 300 K they are 422, 476 and 517 m/s.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Helium at 300 K. <span class="ps-watch">Watch for: the dashed lines labelled v<sub>p</sub> = 1117, ⟨v⟩ = 1260 and v<sub>rms</sub> = 1368 m/s, in the same 1 : 1.13 : 1.22 ratio.</span></div><button type="button" class="shell-btn seesim" data-show="typical" data-live="Most likely speed=#ro-vp">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 05 · THE PEAK MOVES ============ -->
-<section class="ps-sec" data-short="The peak moves as √(T/m)">
-<div class="ps-h"><span class="ps-no">05</span><h3>The peak moves as √(T/m)</h3></div>
-<p class="ps-p">Put x = v/v<sub>p</sub> into Maxwell's curve and it becomes:</p>
-<div class="board"><div class="mx-eq"><i>D</i>(<i>v</i>) = <span class="mx-fr"><span>4</span><span>√π</span></span> <i>x</i><sup>2</sup> e<sup>−<i>x</i>²</sup> · <span class="mx-fr"><span>1</span><span><i>v</i><sub>p</sub></span></span></div><div class="cap">The form the sim computes. T and m appear only through v<sub>p</sub>.</div></div>
-<p class="ps-p">So every gas at every temperature has the same shape, stretched along the speed axis by v<sub>p</sub>.</p>
-<ul class="pts">
-  <li><b>Temperature.</b> Four times hotter stretches the curve √4 = 2 times: for nitrogen, v<sub>p</sub> goes from 422 m/s at 300 K to 844 m/s at 1200 K.</li>
-  <li><b>Area fixed.</b> Twice as wide means half as tall. The peak height, 4/(e√π v<sub>p</sub>), falls from 0.0020 to 0.0010 s/m.</li>
-  <li><b>Mass.</b> Helium (4 u) is about 7 times lighter than nitrogen (28 u), so at the same temperature its curve is √7 ≈ 2.65 times wider: v<sub>p</sub> = 1116 m/s at 300 K. Argon (40 u) gives a narrower, taller curve, v<sub>p</sub> = 353 m/s.</li>
-</ul>
+<!-- ============ 05 · SPEEDS STRETCH ============ -->
+<section class="ps-sec" data-short="Speeds stretch">
+<div class="ps-h"><span class="ps-no">05</span><h3>Speeds stretch as the square root of T over m</h3></div>
+<p class="ps-p">Temperature fixes the average kinetic energy, so every speed on the curve scales as √(k<sub>B</sub>T/m). Temperature and mass enter only through v<sub>p</sub> = √(2k<sub>B</sub>T/m): measured in units of v<sub>p</sub>, every ideal gas at every temperature follows the same curve.</p>
 <div class="fig f2">
-  <svg viewBox="0 0 300 172" role="img" aria-label="The same curve shape at temperature T and at 4T: at 4T the peak sits twice as far out and half as high">
-    <defs><marker id="mx2-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
-    <line x1="30" y1="145" x2="292" y2="145" stroke="currentColor" stroke-width="1.2"/>
-    <line x1="30" y1="145" x2="30" y2="20" stroke="currentColor" stroke-width="1.2"/>
-    <line x1="82.75" y1="145" x2="82.75" y2="38" class="mx-s-gr" stroke="#5b6b80" stroke-width="1.2" stroke-dasharray="4 3"/>
-    <line x1="135.5" y1="145" x2="135.5" y2="92" class="mx-s-gr" stroke="#5b6b80" stroke-width="1.2" stroke-dasharray="4 3"/>
-    <polyline class="mx-s-te" fill="none" stroke="#0e7490" stroke-width="2" opacity=".5" stroke-linejoin="round" points="30,145 36.59,140.48 43.19,127.73 49.78,109.07 56.38,87.74 62.97,67.26 69.56,50.74 76.16,40.28 82.75,36.8 89.34,40 95.94,48.67 102.53,61.05 109.13,75.25 115.72,89.62 122.31,102.88 128.91,114.25 135.5,123.46 148.69,135.58 161.88,141.45 188.25,144.67 214.63,145"/>
-    <polyline class="mx-s-te" fill="none" stroke="#0e7490" stroke-width="2.6" stroke-linejoin="round" points="30,145 43.19,142.74 56.38,136.37 69.56,127.03 82.75,116.37 95.94,106.13 109.13,97.87 122.31,92.64 135.5,90.9 148.69,92.5 161.88,96.83 175.06,103.02 188.25,110.13 201.44,117.31 214.63,123.94 227.81,129.62 241,134.23 267.38,140.29 283.2,142.33"/>
-    <path d="M90,40 Q118,52 129,84" fill="none" stroke="currentColor" stroke-width="1.1" marker-end="url(#mx2-arr)"/>
-    <text x="70" y="31" font-size="10.5" font-style="italic" class="mx-t-te" fill="#0e7490">T</text>
-    <text x="141" y="84" font-size="10.5" font-style="italic" class="mx-t-te" fill="#0e7490">4T</text>
-    <text x="175" y="50" font-size="9.5" fill="currentColor">4 × the temperature:</text>
-    <text x="175" y="62" font-size="9.5" fill="currentColor">peak 2 × further out,</text>
-    <text x="175" y="74" font-size="9.5" fill="currentColor">and half as high</text>
-    <text x="82.75" y="158" text-anchor="middle" font-size="9.5" fill="currentColor">v<tspan font-size="7.5" dy="2.5">p</tspan></text>
-    <text x="135.5" y="158" text-anchor="middle" font-size="9.5" fill="currentColor">2v<tspan font-size="7.5" dy="2.5">p</tspan></text>
-    <text x="290" y="158" text-anchor="end" font-size="9.5" fill="currentColor" opacity=".8">speed v</text>
-  </svg>
-  <div class="cap">One shape at T (faint) and 4T (bold), drawn to scale.</div>
+<svg viewBox="0 0 300 180" role="img" aria-label="Nitrogen's speed curve at 300 K and at 1200 K, drawn to scale: the hotter curve peaks at twice the speed and half the height">
+<line x1="40" y1="150" x2="288" y2="150" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<line x1="40" y1="150" x2="40" y2="26" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<g stroke="currentColor" stroke-width="1" opacity=".6"><line x1="95" y1="150" x2="95" y2="154"/><line x1="150" y1="150" x2="150" y2="154"/><line x1="205" y1="150" x2="205" y2="154"/><line x1="260" y1="150" x2="260" y2="154"/></g>
+<g font-size="9" text-anchor="middle" fill="currentColor" opacity=".8"><text x="40" y="164">0</text><text x="95" y="164">500</text><text x="150" y="164">1000</text><text x="205" y="164">1500</text><text x="260" y="164">2000</text></g>
+<text x="288" y="177" font-size="9.5" text-anchor="end" fill="currentColor">speed (m/s)</text>
+<text x="44" y="30" font-size="10" font-style="italic" fill="currentColor">D(v)</text>
+<line x1="86.4" y1="150" x2="86.4" y2="44" stroke="#64748b" class="mxs-gr" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="132.9" y1="150" x2="132.9" y2="98" stroke="#0e7490" class="mxs-teal" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M40,150 L51.6,132.7 L63.2,92.8 L74.8,55.8 L86.4,41.8 L98,53.7 L109.6,80.2 L121.3,107.8 L132.9,128.5 L144.5,140.6 L156.1,146.5 L167.7,148.8 L179.3,149.7 L225.7,150" fill="none" stroke="#64748b" class="mxs-gr" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M40,150 L63.2,141.3 L86.4,121.4 L109.6,102.9 L132.9,95.9 L156.1,101.9 L179.3,115.1 L202.5,128.9 L225.7,139.2 L248.9,145.3 L272.2,148.2 L285,149" fill="none" stroke="#0e7490" class="mxs-teal" stroke-width="2.2"/>
+<text x="92" y="38" font-size="9.5" fill="#64748b" class="mxf-gr">422 m/s</text>
+<text x="138" y="90" font-size="9.5" fill="#0e7490" class="mxf-teal">844 m/s</text>
+<line x1="200" y1="44" x2="216" y2="44" stroke="#64748b" class="mxs-gr" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="220" y="47" font-size="9.5" fill="currentColor">300 K</text>
+<line x1="200" y1="60" x2="216" y2="60" stroke="#0e7490" class="mxs-teal" stroke-width="2.2"/>
+<text x="220" y="63" font-size="9.5" fill="currentColor">1200 K</text>
+</svg>
+<div class="cap">Nitrogen at 300 K and 1200 K, drawn to scale: the same area, twice as wide, half as tall.</div>
 </div>
-<p class="ps-note">The sim stores each molecule's speed as a multiple of v<sub>p</sub>, so a new temperature or gas rescales every speed by the same factor: the bars stretch with the curve.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat the nitrogen to 1200 K. <span class="ps-watch">Watch for: Most probable speed reading 844 m/s, twice its 422 m/s at 300 K, and Top of the curve 0.0010 s/m, half of 0.0020.</span></div><button type="button" class="shell-btn seesim" data-show="heat" data-live="Most probable speed=#ro-vp|Top of the curve=#ro-peak">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Switch to helium at 300 K. <span class="ps-watch">Watch for: the curve stretched far along the speed axis and much lower, with v<sub>p</sub> at 1116 m/s and most molecules now orange.</span></div><button type="button" class="shell-btn seesim" data-show="helium" data-live="Most probable speed=#ro-vp">▶ Show me in the sim</button></div>
+<p class="ps-p">Warming nitrogen from 300 K to 1200 K, four times hotter, moves the peak from 422 m/s to 844 m/s: twice as far, not four times. The area stays 1, so the curve twice as wide is half as tall. Its peak value, 4/(e√π v<sub>p</sub>), falls from 0.00197 to 0.00098 s/m.</p>
+<p class="ps-p">Mass works the other way. Helium (4 u) is seven times lighter than nitrogen (28 u), so at the same temperature every helium speed is √7 ≈ 2.65 times larger. Argon (40 u) peaks at only 353 m/s at 300 K, on a narrower, taller curve.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Warms the nitrogen to 1200 K and lets the molecules run. <span class="ps-watch">Watch for: Most likely speed at 844 m/s, twice its 300 K value, and Curve's peak value at 0.00098 s/m, half its 300 K value.</span></div><button type="button" class="shell-btn seesim" data-show="stretch" data-live="Most likely speed=#ro-vp|Curve's peak value=#ro-peak">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 06 · THE FAST TAIL ============ -->
 <section class="ps-sec" data-short="The fast tail">
-<div class="ps-h"><span class="ps-no">06</span><h3>The fast tail climbs steeply with temperature</h3></div>
-<p class="ps-p">The share of molecules faster than a speed v<sub>s</sub> is the area of the tail beyond it:</p>
-<div class="board"><div class="mx-eq"><i>F</i> = erfc(<i>x</i>) + <span class="mx-fr"><span>2</span><span>√π</span></span> <i>x</i> e<sup>−<i>x</i>²</sup>, &nbsp; <i>x</i> = <i>v</i><sub>s</sub>/<i>v</i><sub>p</sub></div><div class="cap">erfc is the complementary error function, a standard function the sim evaluates. F is the Share readout.</div></div>
-<p class="ps-p">Beyond the peak, F is ruled by the factor e<sup>−x²</sup> = e<sup>−mv<sub>s</sub>²/2k<sub>B</sub>T</sup>. Doubling T halves the exponent, and that multiplies the share many times over.</p>
-<table class="ps-num"><thead><tr><th>nitrogen, v<sub>s</sub> = 850 m/s</th><th>v<sub>s</sub>/v<sub>p</sub></th><th>share faster</th></tr></thead><tbody>
-<tr><td>100 K</td><td>3.49</td><td>0.0021%</td></tr>
-<tr><td>300 K</td><td>2.01</td><td>4.4%</td></tr>
-<tr><td>600 K</td><td>1.42</td><td>25.5%</td></tr>
-<tr><td>1200 K</td><td>1.01</td><td>56.6%</td></tr>
+<div class="ps-h"><span class="ps-no">06</span><h3>The fast tail grows steeply with temperature</h3></div>
+<p class="ps-p">The orange area beyond the speed line is the share of molecules faster than it. For a line at speed u, the sim computes that area exactly:</p>
+<div class="board"><div class="ps-eq" data-tex="\text{share}(u)=\mathrm{erfc}(x)+\frac{2x}{\sqrt{\pi}}\,e^{-x^2},\qquad x=\frac{u}{v_p}" data-display></div><div class="cap">The area under D(v) beyond the speed line; erfc is a standard function the sim evaluates for you.</div></div>
+<p class="ps-p">Far out in the tail the factor e<sup>−x²</sup> dominates. Warming raises v<sub>p</sub>, which shrinks x², and the exponential multiplies the share. For nitrogen with the line at 840 m/s, doubling the temperature from 300 K to 600 K raises the typical speeds by only √2 ≈ 1.41, but the share faster than the line by more than five times. Move the line further out and the share collapses just as steeply.</p>
+<table class="ps-num"><thead><tr><th>nitrogen at</th><th>v<sub>p</sub></th><th>share faster than 840 m/s</th></tr></thead><tbody>
+<tr><td>300 K</td><td>422 m/s</td><td>4.8% (about 29 of 600)</td></tr>
+<tr><td>600 K</td><td>597 m/s</td><td>26.6%</td></tr>
+<tr><td>1200 K</td><td>844 m/s</td><td>57.7%</td></tr>
 </tbody></table>
-<ul class="pts">
-  <li>From 300 K to 600 K the share grows <b>5.8 times</b>, not 2: the expected number of fast molecules rises from about 17 to about 102 of the 400.</li>
-  <li>From 100 K to 1200 K it grows about <b>27,000 times</b>. That is why the Fast share graph uses a logarithmic axis.</li>
-</ul>
 <div class="fig f3">
-  <svg viewBox="0 0 300 150" role="img" aria-label="Nitrogen's curve at 300 K and at 600 K with the Speed line at 850 m/s; the shaded tail beyond the line is much larger at 600 K">
-    <line x1="20" y1="130" x2="145" y2="130" stroke="currentColor" stroke-width="1.2"/>
-    <line x1="20" y1="130" x2="20" y2="35" stroke="currentColor" stroke-width="1.2"/>
-    <line x1="165" y1="130" x2="290" y2="130" stroke="currentColor" stroke-width="1.2"/>
-    <line x1="165" y1="130" x2="165" y2="35" stroke="currentColor" stroke-width="1.2"/>
-    <polygon class="mx-f-or" fill="#c97a00" opacity=".45" points="79.03,130 79.03,114.98 85.95,123.14 93.28,127.42 107.93,129.76 122.6,130"/>
-    <polygon class="mx-f-or" fill="#c97a00" opacity=".45" points="224.03,130 224.03,89.64 227.16,94.13 232.34,101.52 237.52,108.34 242.7,114.18 247.88,118.92 258.24,125.15 268.6,128.17 289.32,129.83 290,130"/>
-    <polyline class="mx-s-te" fill="none" stroke="#0e7490" stroke-width="2.2" stroke-linejoin="round" points="20,130 23.66,126.71 27.33,117.44 30.99,103.86 34.66,88.35 38.32,73.45 41.98,61.44 45.65,53.83 49.31,51.3 52.97,53.63 56.64,59.93 60.3,68.94 63.97,79.27 67.63,89.72 71.29,99.36 74.96,107.63 78.62,114.33 85.95,123.14 93.28,127.42 107.93,129.76 122.6,130 145,130"/>
-    <polyline class="mx-s-te" fill="none" stroke="#0e7490" stroke-width="2.2" stroke-linejoin="round" points="165,130 170.18,127.67 175.36,121.12 180.54,111.52 185.72,100.55 190.9,90.02 196.08,81.52 201.26,76.14 206.44,74.35 211.62,76 216.8,80.46 221.98,86.82 227.16,94.13 232.34,101.52 237.52,108.34 242.7,114.18 247.88,118.92 258.24,125.15 268.6,128.17 289.32,129.83 290,130"/>
-    <line x1="79.03" y1="130" x2="79.03" y2="32" class="mx-s-or" stroke="#c97a00" stroke-width="2"/>
-    <line x1="224.03" y1="130" x2="224.03" y2="32" class="mx-s-or" stroke="#c97a00" stroke-width="2"/>
-    <text x="82" y="22" text-anchor="middle" font-size="10.5" fill="currentColor">300 K</text>
-    <text x="227" y="22" text-anchor="middle" font-size="10.5" fill="currentColor">600 K</text>
-    <text x="92" y="110" font-size="10.5" font-weight="bold" class="mx-t-or" fill="#b45309">4.4%</text>
-    <text x="244" y="98" font-size="10.5" font-weight="bold" class="mx-t-or" fill="#b45309">25.5%</text>
-    <text x="79" y="143" text-anchor="middle" font-size="9" fill="currentColor" opacity=".8">850 m/s</text>
-    <text x="224" y="143" text-anchor="middle" font-size="9" fill="currentColor" opacity=".8">850 m/s</text>
-  </svg>
-  <div class="cap">Nitrogen, Speed line at 850 m/s, drawn to scale. Doubling T widens the curve a little but moves much more area past the line.</div>
+<svg viewBox="0 0 300 180" role="img" aria-label="Nitrogen's speed curve at 300 K and 600 K with a fixed speed line; the area beyond the line is much larger at 600 K">
+<path d="M132.4,150 L132.4,93.1 L138.5,100.7 L154.9,120.2 L171.3,134.8 L187.7,143.3 L204.2,147.5 L220.6,149.2 L237,149.8 L269.8,150 Z" fill="#c97a00" class="mxf-or" opacity=".22"/>
+<path d="M132.4,150 L132.4,127.8 L144.5,140.6 L156.1,146.5 L167.7,148.8 L179.3,149.7 L225.7,150 Z" fill="#c97a00" class="mxf-or" opacity=".55"/>
+<line x1="40" y1="150" x2="288" y2="150" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<line x1="40" y1="150" x2="40" y2="26" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<g stroke="currentColor" stroke-width="1" opacity=".6"><line x1="95" y1="150" x2="95" y2="154"/><line x1="150" y1="150" x2="150" y2="154"/><line x1="205" y1="150" x2="205" y2="154"/><line x1="260" y1="150" x2="260" y2="154"/></g>
+<g font-size="9" text-anchor="middle" fill="currentColor" opacity=".8"><text x="40" y="164">0</text><text x="95" y="164">500</text><text x="150" y="164">1000</text><text x="205" y="164">1500</text><text x="260" y="164">2000</text></g>
+<text x="288" y="177" font-size="9.5" text-anchor="end" fill="currentColor">speed (m/s)</text>
+<text x="44" y="30" font-size="10" font-style="italic" fill="currentColor">D(v)</text>
+<path d="M40,150 L51.6,132.7 L63.2,92.8 L74.8,55.8 L86.4,41.8 L98,53.7 L109.6,80.2 L121.3,107.8 L132.9,128.5 L144.5,140.6 L156.1,146.5 L167.7,148.8 L179.3,149.7 L225.7,150" fill="none" stroke="#64748b" class="mxs-gr" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M40,150 L56.4,137.8 L72.8,109.5 L89.2,83.4 L105.7,73.5 L122.1,81.9 L138.5,100.7 L154.9,120.2 L171.3,134.8 L187.7,143.3 L204.2,147.5 L220.6,149.2 L237,149.8 L269.8,150" fill="none" stroke="#0e7490" class="mxs-teal" stroke-width="2.2"/>
+<line x1="132.4" y1="150" x2="132.4" y2="40" stroke="#c97a00" class="mxs-or" stroke-width="2"/>
+<text x="136" y="36" font-size="9.5" fill="#c97a00" class="mxf-or">speed line, 840 m/s</text>
+<line x1="180" y1="52" x2="196" y2="52" stroke="#64748b" class="mxs-gr" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="200" y="55" font-size="9.5" fill="currentColor">300 K: 4.8% faster</text>
+<line x1="180" y1="68" x2="196" y2="68" stroke="#0e7490" class="mxs-teal" stroke-width="2.2"/>
+<text x="200" y="71" font-size="9.5" fill="currentColor">600 K: 26.6% faster</text>
+</svg>
+<div class="cap">Nitrogen, line fixed at 840 m/s: twice as hot, and the tail beyond the line grows more than fivefold.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Warm the nitrogen to 600 K, Speed line at 850 m/s. <span class="ps-watch">Watch for: Share faster than line reading 25.5%, up from 4.4% at 300 K, and many more orange molecules in the cell.</span></div><button type="button" class="shell-btn seesim" data-show="warm" data-live="Share faster than line=#ro-share">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Open the Fast share graph, then drag Temperature. <span class="ps-watch">Watch for: the orange curve climbing steeply on its logarithmic axis, and the dot riding along it.</span></div><button type="button" class="shell-btn seesim" data-show="trend">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Warms the nitrogen to 600 K, line at 840 m/s. <span class="ps-watch">Watch for: Share faster than line at 26.6%, against 4.8% at 300 K, and many more orange dots in the box.</span></div><button type="button" class="shell-btn seesim" data-show="tail" data-live="Share faster than line=#ro-share|Most likely speed=#ro-vp">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · WHERE IT MATTERS ============ -->
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">07</span><h3>Where it matters</h3></div>
 <ul class="pts">
-  <li><b>Evaporation.</b> Water evaporates well below its boiling point because molecules in the fast tail can escape the surface. They carry away more than their share of energy, so the liquid left behind cools: this is how sweating cools you.</li>
-  <li><b>Reaction rates.</b> Many reactions need molecules to collide with more than a threshold energy. As with the tail here, the share above it climbs steeply with temperature, which is why a modest warming can make a reaction run several times faster.</li>
-  <li><b>Losing light gases.</b> A light molecule's curve reaches much further out. In the thin upper atmosphere a few hydrogen atoms in the tail exceed Earth's escape speed and leak away into space.</li>
+<li><b>Light gases leak from planets.</b> At one temperature helium moves √7 times faster than nitrogen, so far more of its tail reaches Earth's escape speed, about 11 km/s, at the top of the atmosphere. This is one reason air keeps its nitrogen but holds very little helium.</li>
+<li><b>Chemical reactions.</b> Many reactions need a collision above a threshold energy. The molecules that have it sit in the tail, so a modest warming can speed a reaction up sharply.</li>
+<li><b>Evaporation.</b> Only unusually energetic molecules escape a liquid's surface, a tail of the same kind. A small warming speeds evaporation a lot, and losing its fastest molecules cools the liquid.</li>
 </ul>
-<details class="ps-deep"><summary>Go deeper: where the curve's shape comes from</summary>
-  <p class="ps-p">Each velocity component, v<sub>x</sub>, v<sub>y</sub> and v<sub>z</sub>, is spread as a bell curve with variance k<sub>B</sub>T/m. One speed v can point in any direction, and the number of directions grows as the area 4πv² of a sphere of radius v. That factor gives the v² rise; the bell curves give the exponential fall. The sim draws each molecule's speed this way, from three bell-curve components.</p>
+<details class="ps-deep"><summary>Go deeper: where v² e<sup>−mv²/2k<sub>B</sub>T</sup> comes from</summary>
+<p class="ps-p">Each velocity component has probability proportional to e<sup>−mv<sub>x</sub>²/2k<sub>B</sub>T</sup>. Multiply the three and the result depends only on the speed: e<sup>−mv²/2k<sub>B</sub>T</sup>. All velocities with speeds between v and v + dv lie in a thin shell of area 4πv², so D(v) ∝ 4πv² e<sup>−mv²/2k<sub>B</sub>T</sup>. The constant in front makes the area 1.</p>
 </details>
 </section>
 
 <!-- ============ 08 · SUMMARY ============ -->
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">08</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Molecular speeds spread over one curve, stretched by √(T/m) with its area fixed at 1, so the share beyond a fixed fast speed climbs steeply as the gas warms.</div>
+<div class="ps-key"><b>In one line.</b> In a gas at one temperature, molecular speeds spread along Maxwell's curve, whose area is 1; temperature and mass only stretch that curve along the speed axis.</div>
 <h4 class="ps-sub">Key points</h4>
 <ul class="pts">
-  <li>D(v) is a fraction per unit speed; areas under it are fractions.</li>
-  <li>v<sub>p</sub> = √(2k<sub>B</sub>T/m), and v<sub>p</sub> : ⟨v⟩ : v<sub>rms</sub> = 1 : 1.13 : 1.22.</li>
-  <li>Four times hotter, or four times lighter, doubles every speed and halves the peak height.</li>
-  <li>The share beyond a fixed speed depends on T through e<sup>−mv<sub>s</sub>²/2k<sub>B</sub>T</sup>.</li>
+<li>D(v) is a fraction per unit speed; the area under it is 1.</li>
+<li>Every speed scales as √(T/m): four times hotter doubles v<sub>p</sub> and halves the peak.</li>
+<li>v<sub>p</sub> : ⟨v⟩ : v<sub>rms</sub> = 1 : 1.13 : 1.22 for every gas.</li>
+<li>The share beyond a fixed speed grows far faster than the temperature.</li>
 </ul>
 <h4 class="ps-sub">Common mix-ups</h4>
 <ul class="ps-myth">
-  <li><span>“Four times hotter means four times faster.”</span> Speeds grow as √T: four times hotter is twice as fast.</li>
-  <li><span>“Twice as hot means twice as many fast molecules.”</span> Beyond 850 m/s, nitrogen's share grows 5.8 times from 300 K to 600 K.</li>
-  <li><span>“The height of the curve is the fraction at that speed.”</span> Only an area is a fraction; the height is a fraction per unit speed.</li>
+<li><span>"All the molecules move at about the same speed."</span> They spread from nearly zero out into a long fast tail.</li>
+<li><span>"Twice as hot means twice as fast."</span> Speeds grow as √T: twice as hot is about 1.41 times as fast.</li>
+<li><span>"Warming piles more molecules onto the same speeds."</span> The whole curve slides out and sinks; its area stays 1.</li>
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-  <li>Read v<sub>p</sub> for argon at 300 K, then for nitrogen at 210 K: the curves nearly coincide, because T/m is nearly the same.</li>
-  <li>At 300 K, drag the Speed line from 400 to 1500 m/s and watch the Share readout collapse.</li>
-  <li>Switch between helium and argon at the same temperature and compare the curves and the orange molecules.</li>
+<li>At 300 K, read the Most likely speed for argon and helium, and compare each with nitrogen's 422 m/s times √(28/40) and √7.</li>
+<li>Set the speed line to 800 m/s and find the nitrogen temperature at which about half the molecules are faster.</li>
 </ul>
 </section>
 
@@ -2126,14 +2101,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-main">
-  <div class="plot-title">Gas cell and speed plot<span class="plot-inline">D(v) against v</span></div>
-  <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
+<div class="kit-split"><div class="plot-box" id="panel-box" style="flex:1.3 1 0">
+  <div class="plot-title">Gas box<span class="plot-inline">600 molecules</span></div>
+  <div class="kit-stage" id="stage-box"><canvas id="box"></canvas></div>
 </div>
-<div class="plot-box" id="panel-trend" data-place="float">
-  <div class="plot-title">Fast share vs temperature<span class="plot-inline">share with v &gt; v<sub>s</sub> against T, log scale</span></div>
-  <div class="kit-stage" id="stage-trend"><canvas id="trend"></canvas></div>
-</div>
+<div class="plot-box" id="panel-graph" style="flex:1.9 1 0">
+  <div class="plot-title">Speeds of the molecules<span class="plot-inline">D(v) against v</span></div>
+  <div class="kit-stage" id="stage-graph"><canvas id="graph"></canvas></div>
+</div></div>
 
 
 </div></main>
@@ -2151,16 +2126,16 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box" id="box-gas">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Gas</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Gas" data-kit-seg="gas"><button type="button" class="kit-seg-btn" id="p-gas--helium" aria-label="Gas: Helium" data-value="helium" role="radio" aria-checked="false">Helium</button><button type="button" class="kit-seg-btn active" id="p-gas--nitrogen" aria-label="Gas: Nitrogen" data-value="nitrogen" role="radio" aria-checked="true">Nitrogen</button><button type="button" class="kit-seg-btn" id="p-gas--argon" aria-label="Gas: Argon" data-value="argon" role="radio" aria-checked="false">Argon</button></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Gas" data-kit-seg="gas"><button type="button" class="kit-seg-btn" id="p-gas--ar" aria-label="Gas: Argon" data-value="ar" role="radio" aria-checked="false">Argon</button><button type="button" class="kit-seg-btn active" id="p-gas--n2" aria-label="Gas: Nitrogen" data-value="n2" role="radio" aria-checked="true">Nitrogen</button><button type="button" class="kit-seg-btn" id="p-gas--he" aria-label="Gas: Helium" data-value="he" role="radio" aria-checked="false">Helium</button></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-speedLine">
+<div class="ctrl-box ctrl-box--slider" id="box-speedLine" data-no-reset>
   <div class="ctrl-box-head"><span class="ctrl-box-label">Speed line</span><span class="slider-val" id="p-speedLine-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-speedLine" min="200" max="3000" step="10" value="850" aria-label="Speed line"></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-speedLine" min="200" max="3000" step="10" value="840" aria-label="Speed line"></div>
   <div class="control-range"><span id="p-speedLine-min">200</span><span id="p-speedLine-max">3000</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-main">Gas cell and speed plot</option><option value="panel-trend">Fast share vs temperature</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-box">Gas box</option><option value="panel-graph">Speeds of the molecules</option></select>
 </div>
 
 
@@ -2169,9 +2144,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-vp"><span class="stat-label"><span>Most probable speed</span></span><span class="stat-value" id="ro-vp">—</span></div>
-<div class="stat-row" id="row-peak"><span class="stat-label"><span>Top of the curve</span></span><span class="stat-value" id="ro-peak">—</span></div>
 <div class="stat-row" id="row-share"><span class="stat-label"><span>Share faster than line</span></span><span class="stat-value highlight" id="ro-share">—</span></div>
+<div class="stat-row" id="row-vp"><span class="stat-label"><span>Most likely speed</span></span><span class="stat-value" id="ro-vp">—</span></div>
+<div class="stat-row" id="row-peak"><span class="stat-label"><span>Curve's peak value</span></span><span class="stat-value" id="ro-peak">—</span></div>
+<div class="stat-row" id="row-fast"><span class="stat-label"><span>Molecules faster than line</span></span><span class="stat-value" id="ro-fast">—</span></div>
 </div></div>
 </div></div>
 
@@ -5678,7 +5654,7 @@ window.Kit = (function () {
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/settings.js:',e);}
 /* kit2d/place.js */try{
-(function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,V=new WeakMap;function Z(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function U(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=Z(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},z=T*2+f*.05;if(i&&o){var D=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));z+=D*10}for(var m=0;m<v.length;m++)z+=U(k,v[m])*1;for(m=0;m<u.length;m++)z+=U(k,u[m])*1;for(m=0;m<S.length;m++)z+=U(k,S[m])*.25;l.w!=null&&(z+=U(k,l)*1),(!s||z<s.score)&&(s={score:z,box:k,side:P[f],a:_})}var p=s.box;if(h){var E=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},O=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),K=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(O-s.a.x,K-s.a.y)>3&&sa(h,s.a.x,s.a.y,O,K,E),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=$(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],Z(a)),u=Q(a);function S(d){var I={x:v[d].x,y:v[d].y,w:y,h:l},R=0,B;for(B=0;B<x.length;B++)R+=U(I,x[B]);for(var G in u)R+=U(I,u[G])*.5;var H=28;return R+=U(I,{x:n.x-H,y:n.y-H,w:2*H,h:2*H})*4,R+.001*Math.hypot(I.x+y/2-n.x,I.y+l/2-n.y)}var P=a&&a.canvas&&V.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(d,I){return S(d)-S(I)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,V.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};Z(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(d){r.moveTo(d[0],d[1]),r.lineTo(d[2],d[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,z=f.y+l*.52,D=t.body||{},m=D.r||Math.min(y,l)*.09,p=t.arrows||[],E=0;p.forEach(function(d){E=Math.max(E,Math.hypot(d.x||0,d.y||0))}),t.ref>0&&(E=Math.max(E,t.ref));var F=Math.max(10,Math.min(y,l)*.38-m),O=E>0?F/E:0;if(W.scale=O,p.forEach(function(d){var I=(d.x||0)*O,R=-(d.y||0)*O,B=Math.hypot(I,R);if(!(B<1)){var G=k+I/B*m,H=z+R/B*m,g=G+I,aa=H+R;a&&typeof a.arrow=="function"&&(a.arrow(G,H,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow(G,H,g,aa,{color:d.color||"primary",width:3})),d.label&&N(a,d.label,g+I/B*14,aa+R/B*12,{size:12,color:d.color||"primary"})}}),D.material?C.mat.paint(r,D.material,{x:k-m,y:z-m,w:2*m,h:2*m},{shape:D.shape||"circle",color:D.color}):(r.save(),r.fillStyle=L.color(D.color||"primary"),r.beginPath(),r.arc(k,z,m,0,Math.PI*2),r.fill(),r.restore()),O>0&&t.unit){var K=ia(E);K*O>F*.9&&(K/=2);var A=K*O,q=f.x+14,J=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(q,J-4),r.lineTo(q,J+4),r.moveTo(q,J),r.lineTo(q+A,J),r.moveTo(q+A,J-4),r.lineTo(q+A,J+4),r.stroke(),r.restore(),N(a,j(K)+" "+t.unit,q+A+8,J,{size:12,anchor:"w",font:"mono"})}return W};function $(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=$,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=$(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&V.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,V.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=$(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return Z(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+(function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,G=new WeakMap;function V(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function D(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=V(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},I=T*2+f*.05;if(i&&o){var R=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));I+=R*10}for(var d=0;d<v.length;d++)I+=D(k,v[d])*1;for(d=0;d<u.length;d++)I+=D(k,u[d])*1;for(d=0;d<S.length;d++)I+=D(k,S[d])*.25;l.w!=null&&(I+=D(k,l)*1),(!s||I<s.score)&&(s={score:I,box:k,side:P[f],a:_})}var p=s.box;if(h){var H=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},E=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),U=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(E-s.a.x,U-s.a.y)>3&&sa(h,s.a.x,s.a.y,E,U,H),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=Z(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],V(a)),u=Q(a);function S(m){var z={x:v[m].x,y:v[m].y,w:y,h:l},O=0,B;for(B=0;B<x.length;B++)O+=D(z,x[B]);for(var $ in u)O+=D(z,u[$])*.5;var J=28;return O+=D(z,{x:n.x-J,y:n.y-J,w:2*J,h:2*J})*4,O+.001*Math.hypot(z.x+y/2-n.x,z.y+l/2-n.y)}var P=a&&a.canvas&&G.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(m,z){return S(m)-S(z)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,G.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};V(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(m){r.moveTo(m[0],m[1]),r.lineTo(m[2],m[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,I=f.y+l*.52,R=t.body||{},d=R.r||Math.min(y,l)*.09,p=t.arrows||[],H=0;p.forEach(function(m){H=Math.max(H,Math.hypot(m.x||0,m.y||0))});var F=Math.min(y,l)*.38,E=H>0?F/H:0;if(W.scale=E,p.forEach(function(m){var z=(m.x||0)*E,O=-(m.y||0)*E,B=Math.hypot(z,O);if(!(B<1)){var $=k+z/B*d,J=I+O/B*d,g=k+z,aa=I+O;a&&typeof a.arrow=="function"&&(a.arrow($,J,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow($,J,g,aa,{color:m.color||"primary",width:3})),m.label&&N(a,m.label,g+z/B*14,aa+O/B*12,{size:12,color:m.color||"primary"})}}),R.material?C.mat.paint(r,R.material,{x:k-d,y:I-d,w:2*d,h:2*d},{shape:R.shape||"circle",color:R.color}):(r.save(),r.fillStyle=L.color(R.color||"primary"),r.beginPath(),r.arc(k,I,d,0,Math.PI*2),r.fill(),r.restore()),E>0&&t.unit){var U=ia(H);U*E>F*.9&&(U/=2);var A=U*E,K=f.x+14,q=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(K,q-4),r.lineTo(K,q+4),r.moveTo(K,q),r.lineTo(K+A,q),r.moveTo(K+A,q-4),r.lineTo(K+A,q+4),r.stroke(),r.restore(),N(a,j(U)+" "+t.unit,K+A+8,q,{size:12,anchor:"w",font:"mono"})}return W};function Z(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=Z,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=Z(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&G.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,G.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=Z(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return V(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/place.js:',e);}
 
@@ -5686,312 +5662,290 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Maxwell Speed Distribution","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"temperature","type":"slider","label":"Temperature","quantity":"temperature","min":100,"max":1200,"step":10,"default":300,"decimals":0,"unit":"K","help":"Sets the gas temperature, 100 to 1200 K; the gas restarts and pauses.","group":"The gas","info":"Sets how hot the gas in the cell is","domId":"p-temperature"},{"id":"gas","type":"segmented","label":"Gas","default":"nitrogen","options":[{"value":"helium","label":"Helium"},{"value":"nitrogen","label":"Nitrogen"},{"value":"argon","label":"Argon"}],"help":"Chooses helium (4 u), nitrogen (28 u) or argon (40 u) for the cell.","group":"The gas","info":"Chooses the molecule mass: 4, 28 or 40 u","domId":"p-gas"},{"id":"speedLine","type":"slider","label":"Speed line","quantity":"speed","min":200,"max":3000,"step":10,"default":850,"decimals":0,"unit":"m/s","help":"Moves the threshold speed; molecules faster than it are shaded and counted.","group":"Fast molecules","info":"Moves the speed the fast share counts from","domId":"p-speedLine"}],"readouts":[{"id":"vp","label":"Most probable speed","key":"vp","decimals":0,"unit":"m/s","domId":"ro-vp","rowId":"row-vp"},{"id":"peak","label":"Top of the curve","key":"peakD","decimals":4,"unit":"s/m","from":2,"domId":"ro-peak","rowId":"row-peak"},{"id":"share","label":"Share faster than line","key":"shareText","highlight":true,"from":4,"domId":"ro-share","rowId":"row-share"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"trend","aspect":null}],"stage":[],"steps":[{"set":{"temperature":300,"gas":"nitrogen","speedLine":3000},"restart":true,"play":true},{"set":{"temperature":300,"gas":"nitrogen","speedLine":3000},"restart":true,"pause":true},{"set":{"temperature":300,"gas":"nitrogen","speedLine":3000},"pause":true,"try":["temperature"]},{"set":{"temperature":1200,"gas":"nitrogen","speedLine":3000},"play":true},{"set":{"temperature":300,"gas":"nitrogen","speedLine":850},"restart":true,"pause":true},{"set":{"temperature":300,"gas":"nitrogen","speedLine":850},"pause":true,"try":["temperature"]},{"set":{"temperature":600,"gas":"nitrogen","speedLine":850},"play":true},{"set":{"temperature":300,"gas":"nitrogen","speedLine":850},"restart":true,"play":true,"try":["gas"]}],"audit":null,"tutor":[{"id":"trend","type":"toggle","default":true,"what":"draws the share-against-temperature curve on the graph card"},{"id":"speedValues","type":"toggle","default":true,"what":"shows the numbers on the three typical-speed lines"}],"keep":{"canvas":"scene","readouts":["share"]},"parts":[{"name":"gas cell","label":"gas cell","what":"The sealed glass box holding the gas molecules, shown as dots flying and bouncing off walls and each other."},{"name":"fast molecule count","label":"fast molecule count","what":"A still label counting how many molecules are currently faster than the speed line, out of the total."},{"name":"speed plot","label":"speed plot","what":"The large graph of how molecular speeds are spread, with both axes fixed so the curve visibly moves."},{"name":"histogram bars","label":"histogram bars","what":"Bars showing the fixed sample of 400 molecular speeds: the fraction in each speed range per unit speed, close to Maxwell's curve but not exactly on it."},{"name":"fast tail","label":"fast tail","what":"The shaded area under the curve beyond the speed line: the share of molecules faster than that speed."},{"name":"most probable speed line","label":"most probable speed","what":"A dashed vertical line at the curve's peak, the single most common molecular speed, labelled with its value."},{"name":"mean speed line","label":"mean speed","what":"A dashed vertical line marking the average speed of the molecules, slightly above the most probable speed."},{"name":"rms speed line","label":"rms speed","what":"A dashed vertical line at the root mean square speed, tied to the molecules' average kinetic energy."},{"name":"Maxwell curve","label":"Maxwell curve","what":"The smooth theoretical speed distribution D(v), area always one, rising from zero, peaking, then trailing into a long tail."},{"name":"speed line","label":"speed line","what":"A draggable vertical threshold speed; molecules faster than it glow orange and the area beyond it is shaded."},{"name":"fast share graph","label":"fast share graph","what":"Inset graph of the share of molecules faster than the speed line against temperature, on a logarithmic axis."},{"name":"temperature dot","label":"temperature dot","what":"A dot on the inset curve marking the share of fast molecules at the current temperature."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"vp","meaning":"most probable speed","unit":"m/s"},{"key":"vMean","meaning":"mean speed","unit":"m/s"},{"key":"vRms","meaning":"root mean square speed","unit":"m/s"},{"key":"peakD","meaning":"height of the Maxwell curve at its peak","unit":"s/m"},{"key":"fastShare","meaning":"fraction of molecules faster than the speed line","unit":""},{"key":"fastSharePct","meaning":"percentage of molecules faster than the speed line","unit":"%"},{"key":"shareText","meaning":"displayed share faster than the speed line","unit":""},{"key":"fastCount","meaning":"number of molecules currently faster than the speed line","unit":""},{"key":"expectedFast","meaning":"expected number of fast molecules from the curve","unit":""},{"key":"molecules","meaning":"total number of molecules in the cell","unit":""},{"key":"collisions","meaning":"number of molecule collisions so far","unit":""},{"key":"histFilled","meaning":"whether the histogram has filled in","unit":""},{"key":"gas","meaning":"chosen gas","unit":""},{"key":"massU","meaning":"molecular mass","unit":"u"},{"key":"speedLine","meaning":"threshold speed of the speed line","unit":"m/s"},{"key":"lineOverVp","meaning":"speed line divided by most probable speed","unit":""},{"key":"vpRatio300","meaning":"most probable speed relative to its value at 300 K","unit":""},{"key":"shareRatio300","meaning":"fast share relative to its value at 300 K","unit":""}]};
-// Maxwell speed distribution. The exact closed forms live in ONE place (gasPhys, D, share, log10Share, phys),
-// used by derive() and by both painters, so what is drawn and what is read out are the same numbers.
-const KB = 1.380649e-23, AMU = 1.66053907e-27, SQPI = Math.sqrt(Math.PI);
-const GAS = { helium: { M: 4.0026, word: 'helium' }, nitrogen: { M: 28.014, word: 'nitrogen' }, argon: { M: 39.948, word: 'argon' } };
-const N = 400;                                         // molecules in the cell
-const CELL_W = 1, CELL_H = 1.75, R_MOL = 0.013, D_COLL = 2 * R_MOL;   // cell in its own units (cu); molecules larger than life
-const SLOW = 0.0024;                                   // cu moved per (m/s x sim second): the display pace
-const V_MAX = 3000, D_MAX = 0.0045, BIN = 100, NBIN = 30, TAU = 0.5;  // plot axes (m/s, s/m), histogram bins, bar smoothing (sim s)
-const GCELL = 0.03, GX = Math.ceil(CELL_W / GCELL), GY = Math.ceil(CELL_H / GCELL);
-const HEAD = new Int32Array(GX * GY), NEXT = new Int32Array(N);
-const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' }, plotBack: { dark: '#f1eee8', light: '#f1eee8' } };   // the graph card is light in every theme
+window.__SIM_MANIFEST = {"title":"Maxwell Speed Distribution","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"temperature","type":"slider","label":"Temperature","quantity":"temperature","min":100,"max":1200,"step":10,"default":300,"decimals":0,"unit":"K","help":"Sets the gas temperature, 100 to 1200 K; every molecule's speed rescales at once.","group":"The gas","info":"Sets how hot the gas is","domId":"p-temperature"},{"id":"gas","type":"segmented","label":"Gas","default":"n2","options":[{"value":"ar","label":"Argon"},{"value":"n2","label":"Nitrogen"},{"value":"he","label":"Helium"}],"help":"Chooses the gas: argon 40 u, nitrogen 28 u or helium 4 u.","group":"The gas","info":"Sets each molecule's mass: 40, 28 or 4 u","domId":"p-gas"},{"id":"speedLine","type":"slider","label":"Speed line","quantity":"speed","min":200,"max":3000,"step":10,"default":840,"decimals":0,"unit":"m/s","view":true,"help":"Moves the vertical line the share of faster molecules is counted from.","group":"Measuring","info":"Moves the line the fast share starts at","domId":"p-speedLine"}],"readouts":[{"id":"share","label":"Share faster than line","key":"tailSharePct","decimals":1,"unit":"%","highlight":true,"from":4,"domId":"ro-share","rowId":"row-share"},{"id":"vp","label":"Most likely speed","key":"vp","decimals":0,"unit":"m/s","from":0,"domId":"ro-vp","rowId":"row-vp"},{"id":"peak","label":"Curve's peak value","key":"peakHeight","decimals":5,"unit":"s/m","from":2,"domId":"ro-peak","rowId":"row-peak"},{"id":"fast","label":"Molecules faster than line","key":"fastCount","decimals":0,"unit":"","from":4,"domId":"ro-fast","rowId":"row-fast"}],"buttons":[],"keys":{},"canvases":[{"id":"box","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"gas":"n2","temperature":300,"speedLine":840},"restart":true,"pause":true,"try":["play"]},{"set":{"gas":"n2","temperature":300,"speedLine":840},"pause":true},{"set":{"gas":"n2","temperature":300,"speedLine":840},"play":true,"focus":"graph","try":["temperature"]},{"set":{"gas":"n2","temperature":1200,"speedLine":840}},{"set":{"gas":"n2","temperature":300,"speedLine":840},"pause":true},{"set":{"gas":"n2","temperature":300,"speedLine":840},"play":true,"try":["temperature"]},{"set":{"gas":"n2","temperature":600,"speedLine":840}},{"set":{"gas":"he","temperature":300,"speedLine":840},"play":true}],"audit":null,"tutor":[{"id":"hideCurve","type":"toggle","default":false,"what":"Hides Maxwell's curve, its peak dot and the three dashed typical speeds"},{"id":"hideTail","type":"toggle","default":false,"what":"Hides the orange tail area beyond the speed line and its share label"}],"keep":{"canvas":"graph","readouts":["share","vp"]},"parts":[{"name":"gas box","label":"gas box","what":"The sealed glass box holding about 600 gas molecules that fly around and bounce off its walls."},{"name":"molecules","label":"molecules","what":"Small dots for the gas molecules, blue normally and orange while faster than the speed line."},{"name":"speed graph","label":"speed graph","what":"Graph of the gas's speed distribution D(v) against speed, with fixed axes for every setting."},{"name":"histogram bars","label":"histogram bars","what":"Bars showing the fraction of the sampled molecules in each 50 m/s speed bin, per unit speed."},{"name":"Maxwell curve","label":"Maxwell curve","what":"Smooth theoretical Maxwell speed distribution for this gas and temperature; its total area is always 1."},{"name":"peak of the curve","label":"peak of the curve","what":"Highest point of the Maxwell curve, sitting at the most likely speed."},{"name":"speed line","label":"speed line","what":"Draggable vertical line marking a chosen speed; molecules faster than it are counted and shown orange."},{"name":"most likely speed line","label":"most likely speed","what":"Dashed line labelled v_p at the most probable speed, where the curve peaks."},{"name":"mean speed line","label":"mean speed","what":"Dashed line labelled at the average speed of the molecules."},{"name":"rms speed line","label":"rms speed","what":"Dashed line labelled v_rms at the root mean square speed, linked to the molecules' average kinetic energy."},{"name":"fast tail","label":"fast tail","what":"Orange shaded area under the curve beyond the speed line: the share of molecules faster than it."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"started","meaning":"whether the simulation has been started","unit":""},{"key":"collisions","meaning":"number of collisions (velocity re-randomisations) so far","unit":""},{"key":"temperatureK","meaning":"gas temperature","unit":"K"},{"key":"massU","meaning":"molecular mass of the chosen gas","unit":"u"},{"key":"gasName","meaning":"which gas is selected","unit":""},{"key":"vp","meaning":"most likely speed","unit":"m/s"},{"key":"vMean","meaning":"mean speed","unit":"m/s"},{"key":"vRms","meaning":"root mean square speed","unit":"m/s"},{"key":"peakHeight","meaning":"height of the curve's peak","unit":"s/m"},{"key":"peakHeightMilli","meaning":"height of the curve's peak in thousandths","unit":"ms/m"},{"key":"speedLine","meaning":"speed marked by the speed line","unit":"m/s"},{"key":"xLine","meaning":"speed line as a multiple of the most likely speed","unit":""},{"key":"tailShare","meaning":"predicted fraction of molecules faster than the line","unit":""},{"key":"tailSharePct","meaning":"predicted percentage of molecules faster than the line","unit":"%"},{"key":"tailCountExpected","meaning":"expected number of the 600 molecules faster than the line","unit":""},{"key":"fastCount","meaning":"number of molecules currently faster than the line","unit":""},{"key":"fastSharePct","meaning":"percentage of sampled molecules currently faster than the line","unit":"%"},{"key":"sampleMeanSpeed","meaning":"average speed of the sampled molecules","unit":"m/s"},{"key":"sampleRmsSpeed","meaning":"root mean square speed of the sampled molecules","unit":"m/s"},{"key":"vpRatioToNitrogen300","meaning":"most likely speed relative to nitrogen at 300 K","unit":""},{"key":"peakRatioToNitrogen300","meaning":"peak height relative to nitrogen at 300 K","unit":""}]};
+// Maxwell speed distribution: 600 molecules with Gaussian velocity components (variance k_B T / m), the exact curve,
+// its three typical speeds and the exact tail share, from ONE physics function used by derive() and both painters.
+const KB = 1.380649e-23, AMU = 1.66053906660e-27, SQPI = Math.sqrt(Math.PI);
+const N = 600;                 // molecules in the box
+const BOXW = 1, BOXH = 1.6;    // the box in world units (width 1)
+const RW = 0.009;              // a molecule's radius in world units (for the wall bounces)
+const VREF = 600;              // display clock: 600 m/s of in-plane speed crosses one box width per simulated second
+const NU = 0.8;                // collisions: each molecule gets a fresh velocity at this mean rate (per simulated second)
+const VMAX = 3000, DMAX = 0.0045, BIN = 50, NB = Math.round(VMAX / BIN);   // the graph's fixed axes and the histogram bins
+const SEED = 20261216;
+const GAS = {
+  ar: { name: 'argon', u: 40, r: 1.12 },
+  n2: { name: 'nitrogen', u: 28, r: 1.0 },
+  he: { name: 'helium', u: 4, r: 0.8 },
+};
 
-function gasOf(name) { return GAS[name] || GAS.nitrogen; }
-// gas name, T in K -> m (kg), the three typical speeds (m/s), peak height (s/m)
-function gasPhys(gas, T) {
-  const m = gasOf(gas).M * AMU, vp = Math.sqrt(2 * KB * T / m);
-  return { m, vp, vMean: vp * 2 / SQPI, vRms: vp * Math.sqrt(1.5), peakD: 4 / (Math.E * SQPI * vp) };
+// T in K, gas key -> speeds in m/s, the curve's peak height in s/m
+function phys(T, gas) {
+  const G = GAS[gas] || GAS.n2, m = G.u * AMU;
+  const vp = Math.sqrt(2 * KB * T / m);
+  return { m, u: G.u, name: G.name, r: G.r, vp, sigma: vp / Math.SQRT2,
+    vMean: 2 * vp / SQPI, vRms: vp * Math.sqrt(1.5), peak: 4 / (Math.E * SQPI * vp) };
 }
-// Maxwell's curve, D(v) in s/m, written through x = v / v_p (area 1)
-function D(v, vp) { const x = v / vp; return 4 / SQPI * x * x * Math.exp(-x * x) / vp; }
-// complementary error function, fractional error < 1.2e-7 (z >= 0)
-function erfc(z) {
-  const t = 1 / (1 + 0.5 * z);
-  return t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 +
+// Maxwell's D(v) = 4/√π · v²/v_p³ · exp(−v²/v_p²), in s/m
+function D(v, vp) { const x = v / vp; return 4 / SQPI * x * x / vp * Math.exp(-x * x); }
+// complementary error function (Numerical Recipes erfcc, fractional error < 1.2e-7)
+function erfc(x) {
+  const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+  const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 +
     t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  return x >= 0 ? r : 2 - r;
 }
-// share of molecules faster than vs: erfc(x) + (2/sqrt(pi)) x e^(-x^2), x = vs / vp
-function share(vs, vp) { const x = vs / vp; return erfc(x) + 2 / SQPI * x * Math.exp(-x * x); }
-function log10Share(vs, vp) {
-  const x = vs / vp;
-  if (x < 5) return Math.log10(Math.max(1e-300, share(vs, vp)));
-  return (Math.log((2 * x + 1 / x) / SQPI) - x * x) / Math.LN10;      // the asymptotic form, no underflow
-}
-function phys(p) {
-  const g = gasPhys(p.gas, p.temperature), g300 = gasPhys(p.gas, 300);
-  const F = share(p.speedLine, g.vp), lgF = log10Share(p.speedLine, g.vp);
-  return Object.assign(g, { F, lgF, vpRatio300: g.vp / g300.vp, shareRatio300: Math.pow(10, lgF - log10Share(p.speedLine, g300.vp)) });
-}
-function pctText(F) {
-  const pc = 100 * F;
-  if (pc >= 1) return pc.toFixed(1) + '%';
-  if (pc >= 0.001) return String(Number(pc.toPrecision(2))) + '%';
-  return 'under 0.001%';
-}
+// the exact share of molecules faster than u: erfc(x) + (2x/√π) e^{−x²}, x = u / v_p
+function tailShare(u, vp) { const x = u / vp; return Math.min(1, Math.max(0, erfc(x) + 2 * x / SQPI * Math.exp(-x * x))); }
 
-// seeded generator kept in the run state as a number (Reset replays the same run)
+// seeded generator kept in the run state, so Reset replays the same run
 function rnd(s) {
-  s.seed = (s.seed + 0x6D2B79F5) >>> 0; let t = s.seed;
-  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  s.seed = (s.seed + 0x6D2B79F5) | 0;
+  let t = s.seed;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
-function gauss(s) { const u = Math.max(1e-12, rnd(s)); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd(s)); }
-// the molecules' speeds now: fraction in each 100 m/s bin divided by the bin width (s/m)
-function histOf(s, vp) {
-  const h = new Float64Array(NBIN);
-  for (let i = 0; i < N; i++) { const b = Math.floor(s.xs[i] * vp / BIN); if (b < NBIN) h[b] += 1 / (N * BIN); }
-  return h;
-}
-// after a collision: a new direction, away from the partner; the two speeds are exchanged in collide(),
-// so the set of speeds (and with it D(v)) is kept exactly and energy is conserved for equal masses.
-function scatter(s, i, nx, ny) {
-  const a = 2 * Math.PI * rnd(s); let ux = Math.cos(a), uy = Math.sin(a);
-  const d = ux * nx + uy * ny; if (d < 0) { ux -= 2 * d * nx; uy -= 2 * d * ny; }   // leave the partner, never into it
-  s.dx[i] = ux; s.dy[i] = uy;
-}
-function collide(s) {
-  HEAD.fill(-1);
-  for (let i = 0; i < N; i++) {
-    const cx = Math.min(GX - 1, Math.max(0, Math.floor(s.px[i] / GCELL))), cy = Math.min(GY - 1, Math.max(0, Math.floor(s.py[i] / GCELL)));
-    const c = cy * GX + cx; NEXT[i] = HEAD[c]; HEAD[c] = i;
-  }
-  const D2 = D_COLL * D_COLL;
-  for (let i = 0; i < N; i++) {
-    const cx = Math.min(GX - 1, Math.max(0, Math.floor(s.px[i] / GCELL))), cy = Math.min(GY - 1, Math.max(0, Math.floor(s.py[i] / GCELL)));
-    for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
-      const X = cx + ox, Y = cy + oy; if (X < 0 || Y < 0 || X >= GX || Y >= GY) continue;
-      for (let j = HEAD[Y * GX + X]; j !== -1; j = NEXT[j]) {
-        if (j <= i) continue;
-        const rx = s.px[i] - s.px[j], ry = s.py[i] - s.py[j], r2 = rx * rx + ry * ry;
-        if (r2 >= D2 || r2 < 1e-14) continue;
-        const wx = s.dx[i] * s.xs[i] - s.dx[j] * s.xs[j], wy = s.dy[i] * s.xs[i] - s.dy[j] * s.xs[j];
-        if (rx * wx + ry * wy >= 0) continue;                        // already moving apart
-        const r = Math.sqrt(r2), nx = rx / r, ny = ry / r;
-        const xi = s.xs[i]; s.xs[i] = s.xs[j]; s.xs[j] = xi;          // swap speeds
-        scatter(s, i, nx, ny); scatter(s, j, -nx, -ny); s.collisions++;
-      }
-    }
-  }
+function gauss(s) { const u1 = Math.max(1e-12, rnd(s)), u2 = rnd(s); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); }
+
+function moveAxis(pos, z, k, lo, hi, s, i, key) {
+  const L = hi - lo;
+  let u = pos + z * k - lo;
+  const n = Math.floor(u / L);
+  u -= n * L;
+  if (n & 1) { u = L - u; s[key][i] = -s[key][i]; }   // an odd number of wall hits: reflected, velocity component reversed
+  return lo + u;
 }
 
 Kit.sim({
-  // A fresh run: the same seeded molecules every time; speeds are stored in units of v_p,
-  // so a new temperature or gas rescales every molecule's speed exactly.
-  state(p) {
-    const s = { t: 0, seed: 20261214, px: new Float64Array(N), py: new Float64Array(N), dx: new Float64Array(N), dy: new Float64Array(N),
-      xs: new Float64Array(N), hist: new Float64Array(NBIN), collisions: 0 };
+  // A fresh run: positions uniform in the box, velocity components z (in units of σ = √(k_BT/m)) standard normal.
+  state(p, kit) {
+    const s = { t: 0, seed: SEED, started: false, collisions: 0, acc: 0, x: [], y: [], zx: [], zy: [], zz: [] };
     for (let i = 0; i < N; i++) {
-      s.px[i] = R_MOL + rnd(s) * (CELL_W - 2 * R_MOL);
-      s.py[i] = R_MOL + rnd(s) * (CELL_H - 2 * R_MOL);
-      const a = 2 * Math.PI * rnd(s); s.dx[i] = Math.cos(a); s.dy[i] = Math.sin(a);
-      const g1 = gauss(s), g2 = gauss(s), g3 = gauss(s);
-      s.xs[i] = Math.sqrt((g1 * g1 + g2 * g2 + g3 * g3) / 2);       // speed / v_p drawn from D(v): x² ~ Gamma(3/2)
+      s.x.push(RW + (BOXW - 2 * RW) * rnd(s));
+      s.y.push(RW + (BOXH - 2 * RW) * rnd(s));
+      s.zx.push(gauss(s)); s.zy.push(gauss(s)); s.zz.push(gauss(s));
     }
     return s;
   },
 
   advance(s, p, dt) {
     if (!(dt > 0)) return;
-    dt = Math.min(dt, 0.1);
-    const vp = gasPhys(p.gas, p.temperature).vp, k = vp * SLOW;
-    let xmax = 0; for (let i = 0; i < N; i++) if (s.xs[i] > xmax) xmax = s.xs[i];
-    const n = Math.min(40, Math.max(1, Math.ceil(xmax * k * dt / (0.5 * D_COLL)))), h = dt / n;
-    const lo = R_MOL, hx = CELL_W - R_MOL, hy = CELL_H - R_MOL;
-    for (let sub = 0; sub < n; sub++) {
-      for (let i = 0; i < N; i++) {
-        const d = s.xs[i] * k * h;
-        let x = s.px[i] + s.dx[i] * d, y = s.py[i] + s.dy[i] * d;
-        if (x < lo) { x = 2 * lo - x; s.dx[i] = Math.abs(s.dx[i]); } else if (x > hx) { x = 2 * hx - x; s.dx[i] = -Math.abs(s.dx[i]); }
-        if (y < lo) { y = 2 * lo - y; s.dy[i] = Math.abs(s.dy[i]); } else if (y > hy) { y = 2 * hy - y; s.dy[i] = -Math.abs(s.dy[i]); }
-        s.px[i] = Math.min(hx, Math.max(lo, x)); s.py[i] = Math.min(hy, Math.max(lo, y));
-      }
-      collide(s);
-    }
+    s.started = true;
     s.t += dt;
+    const P = phys(p.temperature, p.gas), k = P.sigma / VREF * dt;
+    for (let i = 0; i < N; i++) {
+      s.x[i] = moveAxis(s.x[i], s.zx[i], k, RW, BOXW - RW, s, i, 'zx');
+      s.y[i] = moveAxis(s.y[i], s.zy[i], k, RW, BOXH - RW, s, i, 'zy');
+    }
+    // collisions: molecules picked at random get a fresh velocity from the same distribution
+    s.acc += N * NU * dt;
+    const c = Math.min(N, Math.floor(s.acc));
+    s.acc -= Math.floor(s.acc);
+    for (let j = 0; j < c; j++) {
+      const i = Math.min(N - 1, Math.floor(rnd(s) * N));
+      s.zx[i] = gauss(s); s.zy[i] = gauss(s); s.zz[i] = gauss(s);
+      s.collisions++;
+    }
   },
 
-  onParam(id) {
-    if (id === 'speedLine') return 'keep';                 // a threshold to count from: the gas runs on
-    return 'restart';
-  },
-
-  formatParam(id, v) {
-    if (id === 'temperature') return Math.round(v) + ' K';
-    if (id === 'speedLine') return Math.round(v) + ' m/s';
-    return undefined;
-  },
+  // Temperature or gas: the sample re-thermalises at once (every speed rescales by σ); the line only moves the count.
+  onParam() { return 'keep'; },
 
   derive(s, p) {
-    const ph = phys(p), cut = p.speedLine / ph.vp;
-    let fast = 0; for (let i = 0; i < N; i++) if (s.xs[i] > cut) fast++;
+    const P = phys(p.temperature, p.gas), line = p.speedLine;
+    const thr2 = (line / P.sigma) * (line / P.sigma);
+    let fast = 0, sum = 0, sum2 = 0;
+    for (let i = 0; i < N; i++) {
+      const z2 = s.zx[i] * s.zx[i] + s.zy[i] * s.zy[i] + s.zz[i] * s.zz[i];
+      if (z2 > thr2) fast++;
+      const sp = P.sigma * Math.sqrt(z2);
+      sum += sp; sum2 += sp * sp;
+    }
+    const share = tailShare(line, P.vp), ref = phys(300, 'n2');
     return {
-      t: s.t, vp: ph.vp, vMean: ph.vMean, vRms: ph.vRms, peakD: ph.peakD,
-      fastShare: ph.F, fastSharePct: 100 * ph.F, shareText: pctText(ph.F),
-      fastCount: fast, expectedFast: N * ph.F, molecules: N, collisions: s.collisions, histFilled: true,
-      gas: p.gas, massU: gasOf(p.gas).M, speedLine: p.speedLine, lineOverVp: cut,
-      vpRatio300: ph.vpRatio300, shareRatio300: ph.shareRatio300
+      t: s.t, started: s.started, collisions: s.collisions,
+      temperatureK: p.temperature, massU: P.u, gasName: P.name,
+      vp: P.vp, vMean: P.vMean, vRms: P.vRms,
+      peakHeight: P.peak, peakHeightMilli: P.peak * 1000,
+      speedLine: line, xLine: line / P.vp,
+      tailShare: share, tailSharePct: 100 * share, tailCountExpected: Math.round(N * share),
+      fastCount: fast, fastSharePct: 100 * fast / N,
+      sampleMeanSpeed: sum / N, sampleRmsSpeed: Math.sqrt(sum2 / N),
+      vpRatioToNitrogen300: P.vp / ref.vp, peakRatioToNitrogen300: P.peak / ref.peak,
     };
   },
 
   paint: {
-    scene(g, s, p, q, kit) {
-      const k2 = kit.k2, ctx = g.ctx, tut = kit.tutor || {};
-      let st = null;
-      try { const fv = k2.fit(g, [{ x0: 0, x1: 3.2, y0: 0, y1: 1.75 }], { fill: 0.96 }); st = fv && fv.stage; } catch (e) { st = null; }
-      if (!st || !(st.w > 160) || !(st.h > 160)) st = { x: 0, y: 0, w: g.w, h: g.h };
-      const area = g.inset(st, 12, 24, 24, 24);
-      const gap = 36, wl = Math.max(150, (area.w - gap) * 0.34);
-      const colL = { x: area.x, y: area.y, w: wl, h: area.h };
-      const colR = { x: area.x + wl + gap, y: area.y, w: Math.max(160, area.w - wl - gap), h: area.h };
+    // The sealed glass box on a lab bench, its molecules moving by their x and y components.
+    box(g, s, p, q, kit) {
+      const k2 = kit.k2, ctx = g.ctx;
+      const geo = k2.setting(g, 'lab', { floorY: g.h - 112 });
+      const Y = geo && Number.isFinite(geo.floorY) ? geo.floorY : g.h - 112;
+      const P = phys(p.temperature, p.gas);
+      const topPad = 52, side = 18;
+      const sc = Math.max(40, Math.min((g.w - 2 * side) / (BOXW * 1.06), (Y - topPad) / (BOXH * 1.06 + 0.06)));
+      const t = Math.max(5, Math.min(10, sc * 0.022)), baseH = Math.max(10, t * 1.7), lidH = Math.max(8, t * 1.3);
+      const bw = BOXW * sc, bh = BOXH * sc, bx = (g.w - bw) / 2, by = Y - baseH - bh;
 
-      // the cell: fixed shape, standing clear of the tutor's bottom-left corner
-      const availH = Math.max(140, colL.h - 44 - 128);
-      const cw = Math.max(70, Math.min(colL.w - 20, availH / CELL_H)), ch = cw * CELL_H;
-      const cellBottom = colL.y + 44 + availH;
-      const inner = { x: colL.x + (colL.w - cw) / 2, y: cellBottom - ch, w: cw, h: ch };
-      const wall = 6, glass = { x: inner.x - wall, y: inner.y - wall, w: inner.w + 2 * wall, h: inner.h + 2 * wall };
-      const base = { x: glass.x - 10, y: glass.y + glass.h, w: glass.w + 20, h: 12 };
-      if (!g.side) k2.setting(g, 'lab', { floorY: base.y + base.h });
+      // the base plate on the bench, the back pane of the glass
+      k2.mat.paint(ctx, 'steel', { x: bx - t - 10, y: by + bh, w: bw + 2 * t + 20, h: baseH }, { shape: 'round' });
+      g.glass(bx, by, bw, bh);
 
-      k2.mat.paint(ctx, 'glass', { x: inner.x + inner.w / 2 - 6, y: glass.y - 16, w: 12, h: 20 }, { shape: 'round' });  // the sealed tip
-      k2.mat.paint(ctx, 'glass', glass, { shape: 'rect' });
-      k2.mat.paint(ctx, 'aluminium', base, { shape: 'rect' });
-
-      // the molecules: blue, orange when faster than the Speed line
-      const sc = inner.w / CELL_W, rp = Math.max(2.6, R_MOL * sc), cut = p.speedLine / q.vp;
-      ctx.save();
-      ctx.beginPath(); ctx.rect(inner.x - 1, inner.y - 1, inner.w + 2, inner.h + 2); ctx.clip();
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) if (s.xs[i] <= cut) {
-        const X = inner.x + s.px[i] * sc, Y = inner.y + s.py[i] * sc;
-        ctx.moveTo(X + rp, Y); ctx.arc(X, Y, rp, 0, 2 * Math.PI);
-      }
-      ctx.fillStyle = g.rgba('series1', 0.95); ctx.fill();
-      ctx.lineWidth = 0.8; ctx.strokeStyle = g.rgba('ink', 0.35); ctx.stroke();
-      ctx.beginPath();
-      const rf = rp * 1.2;
-      for (let i = 0; i < N; i++) if (s.xs[i] > cut) {
-        const X = inner.x + s.px[i] * sc, Y = inner.y + s.py[i] * sc;
-        ctx.moveTo(X + rf, Y); ctx.arc(X, Y, rf, 0, 2 * Math.PI);
-      }
-      ctx.fillStyle = g.rgba('series2', 1); ctx.fill();
-      ctx.lineWidth = 0.9; ctx.strokeStyle = g.rgba('ink', 0.45); ctx.stroke();
-      ctx.restore();
-      g.region('gas cell', { x: base.x, y: glass.y - 16, w: base.w, h: base.y + base.h - glass.y + 16 });
-
-      // the count of fast molecules, still, above the cell
-      g.label(q.fastCount + ' of ' + N + ' faster than ' + Math.round(p.speedLine) + ' m/s', inner.x + inner.w / 2, glass.y - 24,
-        { anchor: 's', color: 'series2', size: 13, backing: true });
-      g.region('fast molecule count', { x: inner.x + inner.w / 2 - 115, y: glass.y - 48, w: 230, h: 26 });
-
-      // the speed plot: fixed axes, on a calm wall-coloured backing so no bench or floor seam runs through it
-      if (!g.side) g.rect(colR.x - 6, colR.y, colR.w + 12, colR.h + 6, { fill: PAL.plotBack, radius: 10 });
-      const pr = g.inset(colR, 44, 10, 52, 70);
-      const v = g.view({ x0: 0, x1: V_MAX, y0: 0, y1: D_MAX }, pr);
-      g.axes(v, { x: { step: 500, labels: 500, title: 'molecular speed (m/s)', decimals: 0 },
-                  y: { labels: [0, 0.001, 0.002, 0.003, 0.004], decimals: 3, title: 'fraction per unit speed (s/m)' }, grid: false });
-      g.region('speed plot', pr);
-      const Y0 = v.y(0), vp = q.vp, f = (x) => D(x, vp);
-
-      // histogram bars: the molecules' speeds at this moment
-      const H = histOf(s, vp);
-      for (let b = 0; b < NBIN; b++) {
-        const hgt = H[b]; if (!(hgt > 2e-6)) continue;
-        const x0 = v.x(b * BIN) + 1, x1 = v.x((b + 1) * BIN) - 1, y = v.y(Math.min(hgt, D_MAX));
-        g.rect(x0, y, Math.max(1, x1 - x0), Y0 - y, { fill: g.rgba('series1', 0.26), color: g.rgba('series1', 0.6) });
-      }
-      const curveX1 = Math.min(V_MAX, 3 * vp), peakY = v.y(q.peakD);
-      g.region('histogram bars', { x: v.x(0), y: v.y(q.peakD * 0.85), w: Math.max(30, v.x(Math.min(V_MAX, 2.4 * vp)) - v.x(0)), h: Y0 - v.y(q.peakD * 0.85) });
-
-      // the tail beyond the Speed line
-      const vs = p.speedLine, XS = v.x(vs);
-      g.area(v, f, { x0: vs, x1: V_MAX, fill: 'series2', alpha: 0.3 });
-      const tailTop = Math.min(v.y(D(vs, vp)), Y0 - 26);
-      g.region('fast tail', { x: XS, y: tailTop, w: Math.max(18, pr.x + pr.w - XS), h: Y0 - tailTop });
-
-      // the run kept for comparison: its curve, faint and dashed, shifted when it would sit on the live one
-      if (kit.kept && kit.kept.p && kit.kept.p.temperature) {
-        const kvp = gasPhys(kit.kept.p.gas, kit.kept.p.temperature).vp, off = Math.abs(kvp - vp) < 0.5 ? -4 : 0, pts = [];
-        for (let i = 0; i <= 300; i++) { const vv = V_MAX * i / 300; pts.push([v.x(vv), v.y(Math.min(D_MAX, D(vv, kvp))) + off]); }
-        g.path(pts, Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}));
-        if (typeof g.drewKept === 'function') g.drewKept(pr);
+      // molecules: blue slower than the speed line, orange faster (full 3D speed)
+      const R = Math.max(2, Math.min(4.4, sc * 0.0085)) * P.r;
+      const tailOn = kit.free || !Number.isFinite(kit.step) || kit.step >= 4;
+      const thr2 = tailOn ? (p.speedLine / P.sigma) * (p.speedLine / P.sigma) : Infinity;
+      for (const pass of [0, 1]) {
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const z2 = s.zx[i] * s.zx[i] + s.zy[i] * s.zy[i] + s.zz[i] * s.zz[i];
+          if ((z2 > thr2) !== (pass === 1)) continue;
+          const px = bx + s.x[i] * sc, py = by + s.y[i] * sc, rr = pass ? R + 0.6 : R;
+          ctx.moveTo(px + rr, py);
+          ctx.arc(px, py, rr, 0, 2 * Math.PI);
+        }
+        ctx.fillStyle = g.rgba(pass ? 'series2' : 'series1', pass ? 1 : 0.85);
+        ctx.fill();
       }
 
-      // the three typical speeds: dashed, labels stacked so none crosses another line
-      const showVals = tut.speedValues !== false;
-      const typ = [[q.vp, 'v_p', 'most probable speed line', 50], [q.vMean, 'v_{mean}', 'mean speed line', 31], [q.vRms, 'v_rms', 'rms speed line', 12]];
-      for (const [val, sym, name, off] of typ) {
-        const X = v.x(val), top = peakY - off;
-        g.line(X, Y0, X, top, { color: 'neutral', width: 1.5, dash: [6, 5] });
-        const txt = showVals ? sym + ' ' + Math.round(val) + ' m/s' : sym;
-        g.label(txt, X + 4, top, { anchor: 'w', size: 12, color: 'inkMid', backing: true });
-        g.region(name, { x: X - 6, y: top - 10, w: 12 + (showVals ? 92 : 34), h: Y0 - top + 10 });
-      }
+      // the glass side walls and the steel lid: the box is sealed
+      k2.mat.paint(ctx, 'glass', { x: bx - t, y: by, w: t, h: bh }, { shape: 'rect', axis: 'v' });
+      k2.mat.paint(ctx, 'glass', { x: bx + bw, y: by, w: t, h: bh }, { shape: 'rect', axis: 'v' });
+      k2.mat.paint(ctx, 'steel', { x: bx - t - 6, y: by - lidH, w: bw + 2 * t + 12, h: lidH }, { shape: 'round' });
 
-      // Maxwell's curve, the strongest ink
-      g.plot(v, f, { x0: 0, x1: V_MAX, color: 'primary', width: 3, samplesPerPx: 2 });
-      g.region('Maxwell curve', { x: v.x(0), y: peakY - 6, w: Math.max(40, v.x(curveX1) - v.x(0)), h: Y0 - peakY + 6 });
+      g.label(P.name + ' at ' + Math.round(p.temperature) + ' K', g.w / 2, by - lidH - 8, { anchor: 's', size: 13, color: 'ink' });
 
-      // the Speed line and its share
-      g.line(XS, pr.y - 6, XS, Y0, { color: 'series2', width: 2.5 });
-      g.region('speed line', { x: XS - 7, y: pr.y - 6, w: 14, h: Y0 - pr.y + 6 });
-      const shareTxt = 'faster than ' + Math.round(vs) + ' m/s: ' + q.shareText;
-      if (XS > pr.x + pr.w - 220) g.label(shareTxt, XS - 8, pr.y + 12, { anchor: 'ne', size: 13, color: 'series2', backing: true });
-      else g.label(shareTxt, XS + 8, pr.y + 12, { anchor: 'nw', size: 13, color: 'series2', backing: true });
-
-      g.key([
-        { text: "Maxwell's curve", color: 'primary', mark: 'line' },
-        { text: 'measured speeds', color: 'series1', mark: 'swatch' },
-        { text: 'faster than the line', color: 'series2', mark: 'dot' },
-        { text: 'typical speeds', color: 'neutral', mark: 'dash' }
-      ]);
+      g.region('gas box', { x: bx - t - 10, y: by - lidH - 30, w: bw + 2 * t + 20, h: bh + lidH + baseH + 30 });
+      g.region('molecules', { x: bx, y: by, w: bw, h: bh });
     },
 
-    trend(g, s, p, q, kit) {
-      const tut = kit.tutor || {};
-      g.rect(0, 0, g.w, g.h, { fill: PAL.card });                 // a light card ground, never a transparent (dark) one
-      const r = g.inset(null, 18, 22, 50, 66);
-      const v = g.view({ x0: 100, x1: 1200, y0: -6, y1: 0 }, r);
-      const LBL = { '0': '1', '-2': '0.01', '-4': '10^{-4}', '-6': '10^{-6}' };
-      g.axes(v, { x: { labels: [300, 600, 900, 1200], title: 'temperature (K)', decimals: 0, grid: 300 },
-                  y: { labels: [-6, -4, -2, 0], format: (y) => LBL[String(Math.round(y))] || '', title: 'share above ' + Math.round(p.speedLine) + ' m/s', grid: 1 } });
-      g.region('fast share graph', r);
+    // The speed graph: the live histogram, Maxwell's curve, the typical speeds, the speed line and the fast tail.
+    graph(g, s, p, q, kit) {
+      // the speed line, its tail and the fast/slow colouring appear from the fast-tail prediction (card 5) on
+      const tailOn = kit.free || !Number.isFinite(kit.step) || kit.step >= 4;
+      const tut = Object.assign({}, kit.tutor || {});
+      if (!tailOn) tut.hideTail = true;
+      const rect = g.inset(null, 22, 72, 64, 76);
+      const v = g.view({ x0: 0, x1: VMAX, y0: 0, y1: DMAX }, rect);
+      g.axes(v, {
+        x: { step: 500, labels: 500, title: 'speed (m/s)', decimals: 0, grid: 500 },
+        y: { step: 0.0005, labels: [0, 0.001, 0.002, 0.003, 0.004], format: (y) => String(Math.round(y * 1000)),
+             title: 'fraction per unit speed (10^{-3} s/m)', grid: 0.001 },
+        frame: 'box',
+      });
+      g.region('speed graph', v.rect);
 
-      const curveFor = (gas, vs) => {
-        const m = gasOf(gas).M * AMU, pts = []; let prev = null;
-        for (let i = 0; i <= 220; i++) {
-          const T = 100 + 1100 * i / 220, L = log10Share(vs, Math.sqrt(2 * KB * T / m));
-          if (L >= -6) {
-            if (prev && prev[1] < -6) { const T0 = prev[0] + (T - prev[0]) * (-6 - prev[1]) / (L - prev[1]); pts.push([v.x(T0), v.y(-6)]); }
-            pts.push([v.x(T), v.y(Math.min(0, L))]);
-          }
-          prev = [T, L];
+      const P = phys(p.temperature, p.gas), vp = P.vp, f = (x) => D(x, vp), line = p.speedLine;
+      const X0 = v.x(0), Y0 = v.y(0), LX = v.x(line), pkY = v.y(Math.min(DMAX, P.peak));
+
+      // the fast tail: the area under the curve beyond the speed line
+      if (!tut.hideTail && line < VMAX) g.area(v, f, { x0: line, x1: VMAX, fill: 'series2', alpha: 0.24 });
+
+      // the histogram of this run's 600 speeds (shown once the run has started)
+      if (s.started) {
+        const cnt = new Array(NB).fill(0);
+        for (let i = 0; i < N; i++) {
+          const sp = P.sigma * Math.sqrt(s.zx[i] * s.zx[i] + s.zy[i] * s.zy[i] + s.zz[i] * s.zz[i]);
+          const b = Math.floor(sp / BIN);
+          if (b < NB) cnt[b]++;
         }
-        return pts;
-      };
-      // the kept run's curve, faint
-      if (kit.kept && kit.kept.p && kit.kept.p.speedLine) {
-        const same = kit.kept.p.gas === p.gas && Math.abs(kit.kept.p.speedLine - p.speedLine) < 1;
-        const pts = curveFor(kit.kept.p.gas, kit.kept.p.speedLine).map(([x, y]) => [x, y + (same ? -3 : 0)]);
-        if (pts.length > 1) { g.path(pts, Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {})); if (typeof g.drewKept === 'function') g.drewKept(r); }
+        const ctx = g.ctx;
+        for (let b = 0; b < NB; b++) {
+          if (!cnt[b]) continue;
+          const h = Math.min(DMAX, cnt[b] / (N * BIN));
+          const xl = v.x(b * BIN) + 0.6, xr = v.x((b + 1) * BIN) - 0.6, yt = v.y(h);
+          ctx.fillStyle = g.rgba(tailOn && (b + 0.5) * BIN > line ? 'series2' : 'series1', 0.5);
+          ctx.fillRect(xl, yt, Math.max(1, xr - xl), Y0 - yt);
+        }
       }
-      // the whole climb: shown once the inquiry reaches it, and while the lesson leaves it on
-      const staged = kit.free || typeof kit.step !== 'number' || kit.step >= 5;
-      if (staged && tut.trend !== false) {
-        const pts = curveFor(p.gas, p.speedLine);
-        if (pts.length > 1) g.path(pts, { color: 'series2', width: 2.5 });
+      const barTop = v.y(Math.min(DMAX, P.peak * 1.25));
+      g.region('histogram bars', { x: X0, y: barTop, w: v.x(Math.min(VMAX, vp * 3)) - X0, h: Y0 - barTop });
+
+      // a kept run: its curve, faint and offset a few px so an equal run stays visible
+      if (kit.kept && kit.kept.p) {
+        const kp = kit.kept.p, kvp = phys(kp.temperature, kp.gas).vp, pts = [];
+        for (let px = 0; px <= rect.w; px += 2) pts.push([rect.x + px + 3, v.y(Math.min(DMAX, D(VMAX * px / rect.w, kvp))) - 3]);
+        g.path(pts, Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}));
+        if (g.drewKept) g.drewKept(v.rect);
       }
-      // the current temperature
-      const L = q.fastShare > 0 ? Math.log10(q.fastShare) : log10Share(p.speedLine, q.vp);
-      const X = v.x(p.temperature), Y = v.y(Math.max(-6, Math.min(0, L)));
-      if (L >= -6) g.dot(X, Y, 5, 'series2', true);
-      else g.circle(X, Y, 5, { color: 'series2', width: 2 });
-      g.region('temperature dot', { x: X - 10, y: Y - 10, w: 20, h: 20 });
-    }
-  }
+
+      // Maxwell's curve and its peak
+      if (!tut.hideCurve) {
+        g.plot(v, f, { x0: 0, x1: VMAX, color: 'primary', width: 3, samplesPerPx: 2 });
+        g.dot(v.x(vp), pkY, 4.5, 'primary', true);
+      }
+      g.region('Maxwell curve', { x: X0, y: pkY - 8, w: v.x(Math.min(VMAX, vp * 3.3)) - X0, h: Y0 - pkY + 8 });
+      g.region('peak of the curve', { x: v.x(vp) - 12, y: pkY - 12, w: 24, h: 24 });
+
+      // the speed line (drawn under the typical-speed labels so their backing keeps them readable where it crosses)
+      if (tailOn) {
+        g.line(LX, Y0, LX, rect.y, { color: 'series2', width: 2.5 });
+        g.polygon([[LX - 6, rect.y], [LX + 6, rect.y], [LX, rect.y + 9]], { fill: 'series2' });
+      }
+      g.region('speed line', { x: LX - 8, y: rect.y, w: 16, h: Y0 - rect.y });
+
+      // the three typical speeds, dashed, each labelled with its value; labels stacked above the peak
+      const base = Math.max(rect.y + 16 + 2 * 19, v.y(Math.min(DMAX, P.peak * 1.3)) - 6);
+      const typical = [[vp, 'v_p', 'most likely speed line'], [P.vMean, '⟨v⟩', 'mean speed line'], [P.vRms, 'v_{rms}', 'rms speed line']];
+      // every dashed line first, then every label, so a label's backing covers a line that runs up behind it
+      typical.forEach(([sp], i) => {
+        if (!tut.hideCurve && sp <= VMAX) g.line(v.x(sp), Y0, v.x(sp), base - i * 19, { color: 'neutral', width: 1.3, dash: [6, 5] });
+      });
+      // each label sits right of its dashed line, or left of it when the right side would run over the speed line or the plot's edge
+      const hitsLine = (a, b) => tailOn && LX >= a - 5 && LX <= b + 5;
+      typical.forEach(([sp, sym, name], i) => {
+        const X = v.x(Math.min(VMAX, sp)), yTop = base - i * 19;
+        if (!tut.hideCurve && sp <= VMAX) {
+          const txtT = sym + ' = ' + Math.round(sp) + ' m/s', tw2 = txtT.replace(/[_{}]/g, '').length * 6.8 + 10;
+          let lx = X + 3, anc = 'sw';
+          const rOk = !hitsLine(X, X + 3 + tw2) && X + 3 + tw2 <= rect.x + rect.w;
+          const lOk = !hitsLine(X - 3 - tw2, X) && X - 3 - tw2 >= rect.x + 2;
+          if (!rOk && lOk) { lx = X - 3; anc = 'se'; }
+          else if (!rOk) { lx = LX + 6; anc = 'sw'; }
+          g.label(txtT, lx, yTop, { anchor: anc, size: 12, color: 'inkMid', backing: true });
+        }
+        g.region(name, { x: X - 6, y: yTop - 18, w: 12, h: Y0 - yTop + 18 });
+      });
+
+      // the share beyond the line, as a percentage and about how many of the 600
+      // its label sits in free space: above the curve and the bars under its own width, and clear of the typical-speed labels
+      const share = tailShare(line, vp), pct = 100 * share;
+      const txt = (pct >= 1 ? pct.toFixed(1) : pct >= 0.01 ? pct.toFixed(2) : '< 0.01') + '% faster · about ' + Math.round(N * share) + ' of 600';
+      const right = line < VMAX * 0.6, tw = txt.length * 7.4 + 14;
+      const lx0 = right ? LX + 9 : LX - 9 - tw, lx1 = lx0 + tw;
+      const sa = Math.max(0, (lx0 - X0) / rect.w * VMAX), sb = Math.min(VMAX, Math.max(0, (lx1 - X0) / rect.w * VMAX));
+      let hmax = 0;
+      for (let k = 0; k <= 48; k++) hmax = Math.max(hmax, f(sa + (sb - sa) * k / 48));
+      if (vp >= sa && vp <= sb) hmax = Math.max(hmax, P.peak);
+      if (s.started) {
+        const cnt = new Array(NB).fill(0);
+        for (let i = 0; i < N; i++) {
+          const b = Math.floor(P.sigma * Math.sqrt(s.zx[i] * s.zx[i] + s.zy[i] * s.zy[i] + s.zz[i] * s.zz[i]) / BIN);
+          if (b < NB) cnt[b]++;
+        }
+        for (let b = Math.max(0, Math.floor(sa / BIN)); b < Math.min(NB, Math.ceil(sb / BIN)); b++) hmax = Math.max(hmax, cnt[b] / (N * BIN));
+      }
+      let yL = v.y(Math.min(DMAX, hmax + 0.1 * DMAX)) - 10;
+      const b1 = Math.max(rect.y + 54, v.y(Math.min(DMAX, P.peak * 1.3)) - 6), b2 = Math.max(rect.y + 54, pkY - 14);
+      const sTop = Math.min(b1, b2) - 58, sBot = Math.max(b1, b2) + 4;
+      if (!tut.hideCurve && lx1 >= v.x(vp) - 4 && lx0 <= v.x(Math.min(VMAX, P.vRms)) + 120 && yL + 10 > sTop && yL - 10 < sBot) yL = sTop - 12;
+      yL = Math.max(rect.y + 24, yL);
+      if (!tut.hideTail) g.label(txt, right ? lx0 : LX - 9, yL, { anchor: right ? 'w' : 'e', size: 13, color: 'ink', backing: true, avoid: true });
+      const xEnd = v.x(Math.min(VMAX, Math.max(line + 300, vp * 3.2)));
+      const tRight = rect.x + rect.w, tx0 = Math.min(LX, tRight - 30);
+      g.region('fast tail', { x: tx0, y: yL - 12, w: Math.max(30, Math.min(tRight, xEnd) - tx0), h: Y0 - (yL - 12) });
+
+      g.key(tailOn ? [
+        { text: "Maxwell's curve", color: 'primary', mark: 'line' },
+        { text: 'slower than line', color: 'series1', mark: 'swatch' },
+        { text: 'faster than line', color: 'series2', mark: 'swatch' },
+      ] : [
+        { text: "Maxwell's curve", color: 'primary', mark: 'line' },
+        { text: 'molecule speeds', color: 'series1', mark: 'swatch' },
+      ]);
+    },
+  },
 });</script>
 
 <script id="fermi-clipaudio">
@@ -6103,6 +6057,7 @@ Kit.sim({
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
 .replace(/½/g,' one half ')
 .replace(/√/g,'root ')
+.replace(/π/g,'pi')
 .replace(/²/g,' squared')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
@@ -6364,25 +6319,25 @@ const cgSteps = [
     sel: "#box-temperature",
     mode: "hide",
     title: "Temperature",
-    text: "Sets the gas temperature, 100 to 1200 K; the gas restarts and pauses."
+    text: "Sets the gas temperature, 100 to 1200 K; every molecule's speed rescales at once."
   },
   {
     sel: "#box-gas",
     mode: "hide",
     title: "Gas",
-    text: "Chooses helium (4 u), nitrogen (28 u) or argon (40 u) for the cell."
+    text: "Chooses the gas: argon 40 u, nitrogen 28 u or helium 4 u."
   },
   {
     sel: "#box-speedLine",
     mode: "hide",
     title: "Speed line",
-    text: "Moves the threshold speed; molecules faster than it are shaded and counted."
+    text: "Moves the vertical line the share of faster molecules is counted from."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Most probable speed."
+    text: "Live values: Most likely speed."
   },
   {
     sel: null,
@@ -6583,9 +6538,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Heats the nitrogen from 300 K to 1200 K.", scene: {"gas":"nitrogen","temperature":1200,"speedLine":850,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Warms the nitrogen to 1200 K and lets the molecules run.", scene: {"gas":"n2","temperature":1200,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-graph"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"scene","region":"Maxwell curve","label":"Maxwell's curve"},null,{"target":"scene","region":"most probable speed line","label":"watch this line"},{"target":"scene","region":"Maxwell curve","label":"twice as wide, half as tall"},null,{"target":"scene","region":"fast tail","label":"share beyond the line"},{"target":"trend","region":"fast share graph","label":"a steep climb"},{"target":"scene","region":"Maxwell curve","label":"compare the curves"}];</script>
+window.__giSpots = [{"target":"box","region":"gas box","label":"600 nitrogen molecules"},null,{"target":"graph","region":"most likely speed line","label":"most likely speed"},{"target":"graph","region":"peak of the curve","label":"peak moved out, sank"},null,{"target":"graph","region":"fast tail","label":"molecules faster than line"},{"target":"graph","region":"fast tail","label":"the fast tail"},{"target":"graph","region":"Maxwell curve","label":"same shape, stretched"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -7144,8 +7099,8 @@ window.__giSpots = [{"target":"scene","region":"Maxwell curve","label":"Maxwell'
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to Maxwell\'s Speed Curve.',
-'Four hundred nitrogen molecules fly about a sealed glass cell. How are their speeds shared out, and what does heating the gas do to them?',    'Choose how you would like to begin.',
+'Welcome to speeds in a gas.',
+'Here is a sealed box of gas at one temperature. How are its molecules\' speeds spread out, and what happens to that spread when you warm the gas?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7710,56 +7665,63 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>
-/* Maxwell speed distribution · figure colours (the sim's teal, blue, orange, grey), dark first, then light */
-.mx-s-te{stroke:#22d3ee;} .mx-f-te{fill:#22d3ee;} .mx-t-te{fill:#22d3ee;}
-.mx-s-or{stroke:#f59e0b;} .mx-f-or{fill:#f59e0b;} .mx-t-or{fill:#fbbf24;}
-.mx-f-bl{fill:#60a5fa;}
-.mx-s-gr{stroke:#94a3b8;}
-html[data-theme="light"] .mx-s-te, body.light-theme .mx-s-te{stroke:#0e7490;}
-html[data-theme="light"] .mx-f-te, body.light-theme .mx-f-te{fill:#0e7490;}
-html[data-theme="light"] .mx-t-te, body.light-theme .mx-t-te{fill:#0e7490;}
-html[data-theme="light"] .mx-s-or, body.light-theme .mx-s-or{stroke:#c97a00;}
-html[data-theme="light"] .mx-f-or, body.light-theme .mx-f-or{fill:#c97a00;}
-html[data-theme="light"] .mx-t-or, body.light-theme .mx-t-or{fill:#b45309;}
-html[data-theme="light"] .mx-f-bl, body.light-theme .mx-f-bl{fill:#0b5a98;}
-html[data-theme="light"] .mx-s-gr, body.light-theme .mx-s-gr{stroke:#5b6b80;}
-/* equations set in text */
-.mx-eq{font-family:"STIX Two Text",Georgia,"Times New Roman",serif;font-size:1.2em;text-align:center;line-height:1.7;padding:.25em 0;}
-.mx-eq sup{font-size:.72em;}
-.mx-eq sub{font-size:.72em;}
-.mx-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;margin:0 .12em;}
-.mx-fr>span{padding:0 .2em;line-height:1.25;}
-.mx-fr>span:first-child{border-bottom:1px solid currentColor;}
-.mx-par{font-size:1.7em;font-weight:300;vertical-align:middle;line-height:1;}
+/* Maxwell speed distribution · figure colours (sim's teal curve, blue slow, orange fast, grey dashed) in both themes */
+.mxs-teal{stroke:#2cc5d2;} .mxf-teal{fill:#2cc5d2;}
+.mxs-blue{stroke:#5ea8f0;} .mxf-blue{fill:#5ea8f0;}
+.mxs-or{stroke:#f5a524;}   .mxf-or{fill:#f5a524;}
+.mxs-gr{stroke:#94a3b8;}   .mxf-gr{fill:#94a3b8;}
+.mxs-glass{stroke:#8aa1b8;}
+.ps-chip.mx-c-teal{border-color:#2cc5d2;}
+.ps-chip.mx-c-blue{border-color:#5ea8f0;}
+.ps-chip.mx-c-or{border-color:#f5a524;}
+.ps-chip.mx-c-gr{border-color:#94a3b8;}
+html[data-theme="light"] .mxs-teal, body.light-theme .mxs-teal{stroke:#0e7490;}
+html[data-theme="light"] .mxf-teal, body.light-theme .mxf-teal{fill:#0e7490;}
+html[data-theme="light"] .mxs-blue, body.light-theme .mxs-blue{stroke:#0b5a98;}
+html[data-theme="light"] .mxf-blue, body.light-theme .mxf-blue{fill:#0b5a98;}
+html[data-theme="light"] .mxs-or, body.light-theme .mxs-or{stroke:#c97a00;}
+html[data-theme="light"] .mxf-or, body.light-theme .mxf-or{fill:#b45309;}
+html[data-theme="light"] .mxs-gr, body.light-theme .mxs-gr{stroke:#5b6b80;}
+html[data-theme="light"] .mxf-gr, body.light-theme .mxf-gr{fill:#5b6b80;}
+html[data-theme="light"] .mxs-glass, body.light-theme .mxs-glass{stroke:#7b8fa3;}
+html[data-theme="light"] .ps-chip.mx-c-teal, body.light-theme .ps-chip.mx-c-teal{border-color:#0e7490;}
+html[data-theme="light"] .ps-chip.mx-c-blue, body.light-theme .ps-chip.mx-c-blue{border-color:#0b5a98;}
+html[data-theme="light"] .ps-chip.mx-c-or, body.light-theme .ps-chip.mx-c-or{border-color:#c97a00;}
+html[data-theme="light"] .ps-chip.mx-c-gr, body.light-theme .ps-chip.mx-c-gr{border-color:#5b6b80;}
 </style>
 <script>
 (function(){
   'use strict';
-  /* the hero view: "panel-main", "panel-trend" or "all"; falls back to "all" if the option is missing */
-  function view(v){
-    var sel=document.getElementById('kit-view'); if(!sel) return;
-    if(sel.options){
-      var ok=false;
-      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===v){ ok=true; break; } }
-      if(!ok) v='all';
-    }
-    sel.value=v; sel.dispatchEvent(new Event('change'));
+  function view(id){
+    var sel = document.getElementById('kit-view');
+    if (sel) { sel.value = id; sel.dispatchEvent(new Event('change')); }
   }
   window.__psShow = {
-    setup:  { msg:'Nitrogen at <b>300 K</b>, Speed line at <b>850 m/s</b>: blue molecules, and orange ones faster than the line.',
-              scene:{gas:'nitrogen', temperature:300, speedLine:850, launch:true}, run(){ view('all'); } },
-    curve:  { msg:'Nitrogen at <b>300 K</b>, running. The blue bars are the 400 molecules\u2019 own speeds.',
-              scene:{gas:'nitrogen', temperature:300, speedLine:850, launch:true}, run(){ view('panel-main'); } },
-    speeds: { msg:'Nitrogen at <b>300 K</b>: the dashed lines mark v<sub>p</sub>, \u27e8v\u27e9 and v<sub>rms</sub>.',
-              scene:{gas:'nitrogen', temperature:300, speedLine:850, launch:true}, run(){ view('panel-main'); } },
-    heat:   { msg:'Nitrogen at <b>1200 K</b>. At 300 K, v<sub>p</sub> was 422 m/s and the top of the curve 0.0020 s/m.',
-              scene:{gas:'nitrogen', temperature:1200, speedLine:850, launch:true}, run(){ view('panel-main'); } },
-    helium: { msg:'Helium at <b>300 K</b>: nitrogen\u2019s curve shape, stretched about 2.65 times.',
-              scene:{gas:'helium', temperature:300, speedLine:850, launch:true}, run(){ view('panel-main'); } },
-    warm:   { msg:'Nitrogen at <b>600 K</b>, Speed line at 850 m/s. At 300 K the share was 4.4%.',
-              scene:{gas:'nitrogen', temperature:600, speedLine:850, launch:true}, run(){ view('all'); } },
-    trend:  { msg:'The Fast share graph for nitrogen beyond 850 m/s. Now drag <b>Temperature</b> in the sidebar.',
-              scene:{gas:'nitrogen', temperature:300, speedLine:850, launch:true}, run(){ view('panel-trend'); } }
+    "setup": {
+      msg: "Nitrogen at <b>300 K</b>, speed line at <b>840 m/s</b>: the molecules are running.",
+      scene: {"gas":"n2","temperature":300,"speedLine":840,"launch":true},
+      run() { view("panel-box"); }
+    },
+    "bars": {
+      msg: "Nitrogen at <b>300 K</b>: the molecules' speeds fill the bars beside Maxwell's curve.",
+      scene: {"gas":"n2","temperature":300,"speedLine":840,"launch":true},
+      run() { view("panel-graph"); }
+    },
+    "typical": {
+      msg: "<b>Helium</b> at <b>300 K</b>, with its three typical speeds marked by dashed lines.",
+      scene: {"gas":"he","temperature":300,"speedLine":840,"launch":true},
+      run() { view("panel-graph"); }
+    },
+    "stretch": {
+      msg: "Nitrogen warmed to <b>1200 K</b>, four times its opening 300 K.",
+      scene: {"gas":"n2","temperature":1200,"speedLine":840,"launch":true},
+      run() { view("panel-graph"); }
+    },
+    "tail": {
+      msg: "Nitrogen warmed to <b>600 K</b>, with the speed line held at <b>840 m/s</b>.",
+      scene: {"gas":"n2","temperature":600,"speedLine":840,"launch":true},
+      run() { view("panel-graph"); }
+    }
   };
 })();
 </script>

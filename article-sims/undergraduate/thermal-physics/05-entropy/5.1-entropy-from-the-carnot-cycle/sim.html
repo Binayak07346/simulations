@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: heat, and heat divided by temperature, summed round a reversible Carnot cycle of an ideal gas</h2>
+        <h2>About: heat and heat over temperature summed round a reversible Carnot cycle of an ideal gas</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A glass cylinder holds 0.4 mol of a monatomic ideal gas under a steel piston. It visits three stations on the bench: the red hot reservoir at T<sub>h</sub>, an insulating pad and the blue cold reservoir at T<sub>c</sub>. A dashed starting mark on the cylinder shows where each lap closes. A ruler on the left gives the volume in litres, and a digital thermometer gives the gas temperature. The gas colour runs from blue (T<sub>c</sub>) to red (T<sub>h</sub>). Amber arrows through the copper base show heat crossing, and their width is proportional to that stroke's heat on one scale. Under each station are the Q and Q/T of its stroke. Two bar meters keep running totals: the net heat taken in, ΣQ, and Σ Q/T. The graph card plots pressure against volume on log axes, with the two reservoir isotherms dashed.</dd>
-  <dt>Controls</dt><dd>The hot and cold reservoir temperatures and the expanded volume, which is the volume at the end of the hot stroke (the gas always starts at 2 L). Changing any of them returns the gas to the start and pauses. ▶ Play runs three laps and stops.</dd>
-  <dt>Measured</dt><dd>Each stroke's heat into the gas comes from the closed forms for a reversible ideal gas: Q = nRT ln(V<sub>end</sub>/V<sub>start</sub>) on an isotherm and 0 on an adiabat. The adiabats follow TV<sup>2/3</sup> = constant. The bars are running sums over the run, and the piston moves at a steady rate within each stroke.</dd>
+  <dt>On screen</dt><dd>A cut-away steel cylinder with a copper base and a frictionless piston. The piston's height follows the logarithm of the gas volume, which you read on the scale beside it. A sliding row of blocks sits under the base: the hot reservoir, an insulating pad and the cold reservoir. The gas shades from red when hot to blue when cold. Amber arrows show heat crossing the base on each isotherm. Two wall gauges add up the net heat taken in, ΣQ, and the heat over temperature, Σ Q/T. A label gives the current stage, and a counter counts the laps. The graph card shows the cycle on logarithmic pressure and volume axes, traced as the gas goes round.</dd>
+  <dt>Controls</dt><dd>Hot reservoir temperature, 600 to 1200 K. Cold reservoir temperature, 200 to 500 K. Volume at the end of the hot expansion, 15 to 40 L (the gas starts it at 10 L). Changing any of them sets the gas back to its start and pauses. ▶ Play runs three laps.</dd>
+  <dt>Measured</dt><dd>0.40 mol of a monatomic ideal gas (nR = 3.333 J/K, γ = 5/3), run as a reversible cycle. Each isotherm's heat is Q = nRT ln(volume ratio). Each adiabat keeps TV<sup>2/3</sup> constant and takes in no heat. The gauges add up dQ and dQ/T along the path.</dd>
 </dl></div>
     </div>
   </div>
@@ -1850,225 +1850,227 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 01 · AT A GLANCE ============ -->
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">A gas is walked slowly round a Carnot cycle between a hot and a cold block. Two meters keep running totals: the heat taken in, and each heat divided by the temperature at which it crosses. When the gas is back at its start, the two totals tell different stories, and that difference is what entropy means.</p>
+<p class="lede">A gas in a cylinder is taken round a reversible Carnot cycle between a hot and a cold reservoir, and back to exactly where it began. Two gauges add up the heat it takes in, and that heat divided by the temperature at which it crosses, so you can see which total belongs to the gas itself.</p>
 <div class="ps-glance">
-<div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the heat taken in on the hot block depends on its temperature</li><li>How heat over temperature on the hot stroke compares with the cold stroke</li><li>What each running total reads when the gas is back at its starting state</li><li>How the expanded volume sets the heat on each stroke</li></ul></div>
+<div class="ps-card"><h4>What you’ll learn</h4><ul class="pts">
+<li>How each isotherm's heat depends on the reservoir temperature and the volume ratio.</li>
+<li>Why the adiabats tie the two isotherms' volume ratios together.</li>
+<li>How the heat left after a lap depends on the two temperatures.</li>
+<li>How the summed heat over temperature relates to the gas's state.</li>
+</ul></div>
 <div class="fig f0">
-<svg viewBox="0 0 300 170" role="img" aria-label="A gas cylinder with a piston standing on the hot block, next to an insulating pad and a cold block, with two empty bar meters on the right">
-<defs><marker id="f0-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
-<line x1="6" y1="140" x2="294" y2="140" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
-<rect x="18" y="112" width="62" height="28" class="cc-hot" fill="#be123c"/>
-<rect x="84" y="112" width="62" height="28" fill="currentColor" opacity=".18"/>
-<rect x="150" y="112" width="62" height="28" class="cc-cold" fill="#1d4ed8"/>
-<text x="49" y="130" text-anchor="middle" font-size="10" font-style="italic" fill="#ffffff">T<tspan font-size="7.5" dy="2">h</tspan></text>
-<text x="181" y="130" text-anchor="middle" font-size="10" font-style="italic" fill="#ffffff">T<tspan font-size="7.5" dy="2">c</tspan></text>
-<text x="49" y="155" text-anchor="middle" font-size="9.5" fill="currentColor">hot block</text>
-<text x="115" y="155" text-anchor="middle" font-size="9.5" fill="currentColor">pad</text>
-<text x="181" y="155" text-anchor="middle" font-size="9.5" fill="currentColor">cold block</text>
-<rect x="26" y="104" width="46" height="8" fill="#b87333"/>
-<rect x="31" y="66" width="36" height="38" class="cc-hot" fill="#be123c" opacity=".35"/>
-<rect x="29" y="34" width="40" height="70" fill="none" stroke="currentColor" stroke-width="1.3"/>
-<rect x="31" y="60" width="36" height="6" fill="currentColor" opacity=".75"/>
-<rect x="48" y="38" width="2" height="22" fill="currentColor" opacity=".75"/>
-<line x1="25" y1="88" x2="73" y2="88" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"/>
-<text x="78" y="91" font-size="9" fill="currentColor" opacity=".85">starting mark</text>
-<path d="M76,32 Q128,18 180,32" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#f0-ar)"/>
-<text x="128" y="14" text-anchor="middle" font-size="9" fill="currentColor" opacity=".85">hot → pad → cold → pad → start</text>
-<rect x="226" y="40" width="18" height="100" fill="none" stroke="currentColor" opacity=".6"/>
-<rect x="262" y="40" width="18" height="100" fill="none" stroke="currentColor" opacity=".6"/>
-<text x="235" y="33" text-anchor="middle" font-size="10" class="cc-heat" fill="#c2410c">ΣQ</text>
-<text x="271" y="33" text-anchor="middle" font-size="10" class="cc-qt" fill="#0e7490">ΣQ/T</text>
-<text x="235" y="155" text-anchor="middle" font-size="9" fill="currentColor">J</text>
-<text x="271" y="155" text-anchor="middle" font-size="9" fill="currentColor">J/K</text>
+<svg viewBox="0 0 320 190" role="img" aria-label="A cylinder with a piston stands on a copper base above a sliding row of blocks: hot reservoir, insulating pad, cold reservoir. Two empty gauges stand beside it.">
+  <line x1="100" y1="172" x2="318" y2="172" stroke="currentColor" stroke-width="1.6"/>
+  <rect x="118" y="150" width="74" height="22" class="ck-hf" fill="#be123c"/>
+  <text x="155" y="165" font-size="10" text-anchor="middle" fill="#ffffff">hot</text>
+  <rect x="196" y="152" width="56" height="20" class="ck-gf" fill="#94a3b8"/>
+  <text x="224" y="166" font-size="10" text-anchor="middle" fill="#1e293b">pad</text>
+  <rect x="256" y="150" width="60" height="22" class="ck-cf" fill="#2563eb"/>
+  <text x="286" y="165" font-size="10" text-anchor="middle" fill="#ffffff">cold</text>
+  <rect x="120" y="142" width="70" height="8" class="ck-cu" fill="#c2773a"/>
+  <rect x="120" y="36" width="5" height="106" fill="currentColor" opacity=".55"/>
+  <rect x="185" y="36" width="5" height="106" fill="currentColor" opacity=".55"/>
+  <rect x="125" y="90" width="60" height="52" class="ck-hf" fill="#be123c" opacity=".55"/>
+  <text x="155" y="121" font-size="10" text-anchor="middle" fill="currentColor">gas</text>
+  <rect x="125" y="82" width="60" height="8" fill="currentColor" opacity=".75"/>
+  <rect x="153" y="42" width="4" height="40" fill="currentColor" opacity=".75"/>
+  <circle cx="155" cy="40" r="4" fill="currentColor" opacity=".75"/>
+  <g stroke="currentColor" stroke-width="1" opacity=".7">
+    <line x1="192" y1="60" x2="197" y2="60"/><line x1="192" y1="75" x2="197" y2="75"/><line x1="192" y1="90" x2="197" y2="90"/>
+    <line x1="192" y1="105" x2="197" y2="105"/><line x1="192" y1="120" x2="197" y2="120"/><line x1="192" y1="135" x2="197" y2="135"/>
+  </g>
+  <text x="200" y="88" font-size="10" fill="currentColor">piston</text>
+  <text x="201" y="114" font-size="9" fill="currentColor" opacity=".8">volume</text>
+  <text x="201" y="125" font-size="9" fill="currentColor" opacity=".8">scale</text>
+  <rect x="22" y="40" width="22" height="110" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="62" y="40" width="22" height="110" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="16" y1="150" x2="22" y2="150" stroke="currentColor"/><line x1="56" y1="150" x2="62" y2="150" stroke="currentColor"/>
+  <text x="15" y="153" font-size="8" text-anchor="end" fill="currentColor">0</text>
+  <text x="55" y="153" font-size="8" text-anchor="end" fill="currentColor">0</text>
+  <text x="33" y="164" font-size="10" text-anchor="middle" class="ck-af" fill="#c97a00">ΣQ</text>
+  <text x="33" y="176" font-size="8" text-anchor="middle" fill="currentColor" opacity=".8">J</text>
+  <text x="73" y="164" font-size="10" text-anchor="middle" class="ck-tf" fill="#0e7490">Σ Q/T</text>
+  <text x="73" y="176" font-size="8" text-anchor="middle" fill="currentColor" opacity=".8">J/K</text>
 </svg>
-<div class="cap">The bench: the cylinder stands on the hot block, then visits the pad and the cold block in turn.</div>
+<div class="cap">The cylinder stands on a sliding row of blocks; two gauges stand beside it, both at zero before Play.</div>
 </div>
 </div>
-<h4 class="ps-sub">What’s on screen</h4>
+<h4 class="ps-sub">What's on screen</h4>
 <ul class="ps-keys">
-<li><span class="ps-chip" style="border-color:#be123c"></span><b>Red block</b>: the hot reservoir at T<sub>h</sub>.</li>
-<li><span class="ps-chip" style="border-color:#1d4ed8"></span><b>Blue block</b>: the cold reservoir at T<sub>c</sub>. The gas runs from blue near T<sub>c</sub> to red near T<sub>h</sub>; the thermometer reads it in K.</li>
-<li><span class="ps-chip" style="border-color:#c2410c"></span><b>Orange arrows and bar</b>: heat crossing the copper base (width in proportion to that stroke’s heat) and the net heat meter ΣQ.</li>
-<li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal bar</b>: Σ Q/T, each heat divided by the temperature it crosses at.</li>
-<li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed lines</b>: the starting mark, the last run’s Q/T peak, and the reservoir isotherms on the graph.</li>
-<li><span class="ps-chip ps-box"></span><b>Graph card</b>: pressure against volume on log axes; the dot is the gas now.</li>
+<li><i class="ps-chip" style="border-color:#be123c"></i><b>Red block, grey pad, blue block</b>: the hot reservoir at T<sub>h</sub>, the insulating pad and the cold reservoir at T<sub>c</sub>. The row slides so one sits under the copper base.</li>
+<li><i class="ps-chip ps-box"></i><b>Gas and piston</b>: the gas shades from red (hot) to blue (cold); read its volume on the scale beside the piston.</li>
+<li><i class="ps-chip" style="border-color:#c97a00"></i><b>Amber arrows and gauge</b>: heat crossing the base, and its running total ΣQ.</li>
+<li><i class="ps-chip" style="border-color:#0e7490"></i><b>Teal gauge</b>: the running total of heat over temperature, Σ Q/T.</li>
+<li><i class="ps-chip ps-box"></i><b>Stage label and lap counter</b>: which of the four stages is running, and how many laps are done.</li>
+<li><i class="ps-chip" style="border-color:#334155"></i><b>Graph card</b>: pressure against volume on log axes, traced as the gas goes round.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the cycle at the opening settings. <span class="ps-watch">Watch for: the cylinder moving hot block → pad → cold block → pad, and its piston coming back to the dashed starting mark.</span></div><button type="button" class="shell-btn seesim" data-show="glance">▶ Show me in the sim</button></div>
+<div class="ps-try">
+<div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the cycle at the opening settings. <span class="ps-watch">Watch for: the piston rising over the red block, then over the grey pad, and coming down over the blue block.</span></div>
+<button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button>
+</div>
 </section>
 
 <!-- ============ 02 · THE CONTROLS ============ -->
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
-<p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
+<p class="ps-p">Changing any slider puts the gas back at its start and pauses. Press ⌖ to find a control in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Hot reservoir temperature</b></td><td>The red block’s temperature T<sub>h</sub>. The gas goes back to its start and pauses.</td><td>600 K to 1200 K<br><small>opens at 1200 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-hotT" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Cold reservoir temperature</b></td><td>The blue block’s temperature T<sub>c</sub>. The gas goes back to its start and pauses.</td><td>200 K to 500 K<br><small>opens at 300 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-coldT" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Expanded volume</b></td><td>The volume V<sub>2</sub> at the end of the hot stroke; the gas always starts at 2 L.</td><td>3.0 L to 8.0 L<br><small>opens at 4.0 L</small></td><td><button type="button" class="ps-loc" data-locate="#box-vMax" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values of the two running totals: Net heat taken in and Sum of heat over temperature.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Play / Pause</b></td><td>Runs the gas round three laps, then stops; or freezes it.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Speed</b></td><td>How fast the run plays on screen. The heats and totals stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Hot reservoir temperature</b></td><td>The red block's temperature T<sub>h</sub>; the gas starts the cycle at it.</td><td>600 K to 1200 K<br><small>opens at 1200 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-Th" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Cold reservoir temperature</b></td><td>The blue block's temperature T<sub>c</sub>, where the gas gives out heat.</td><td>200 K to 500 K<br><small>opens at 300 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-Tc" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Volume at the end of the hot expansion</b></td><td>How far the gas expands on the red block, starting from 10 L.</td><td>15 L to 40 L<br><small>opens at 20 L</small></td><td><button type="button" class="ps-loc" data-locate="#box-V2" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: net heat taken in, heat over temperature summed, laps completed, gas temperature.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Play / Pause</b></td><td>Runs the gas round three laps, then stops; press again to start over.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Speed</b></td><td>How fast the cycle plays on screen. The heats and temperatures stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Fixed: 0.4 mol of a monatomic ideal gas, starting volume 2 L, R = 8.314 J/(mol·K). Every stroke is slow and reversible, and the pad lets no heat through.</p>
+<p class="ps-note">Fixed: 0.40 mol of a monatomic ideal gas (nR = 3.333 J/K, γ = 5/3), a frictionless piston, every stage reversible.</p>
 </section>
 
-<!-- ============ 03 · ONE LAP, FOUR STROKES ============ -->
-<section class="ps-sec" data-short="One lap is four strokes">
-<div class="ps-h"><span class="ps-no">03</span><h3>One lap is four strokes</h3></div>
-<p class="ps-p">On the hot block the gas expands at T<sub>h</sub>. On the pad it keeps expanding with no heat crossing, and cools to T<sub>c</sub>. On the cold block it is squeezed at T<sub>c</sub>. On the pad again it is squeezed back to 2 L and warms to T<sub>h</sub>.</p>
-<p class="ps-p">On a pad stroke (an adiabat) the work comes out of the gas’s own internal energy. For a monatomic ideal gas that keeps</p>
-<div class="board"><div class="cc-eq">T V<sup>2/3</sup> = constant</div><div class="cap">Along each pad stroke (γ = 5/3).</div></div>
-<p class="ps-p">So the cold stroke runs from V<sub>3</sub> = V<sub>2</sub>(T<sub>h</sub>/T<sub>c</sub>)<sup>3/2</sup> to V<sub>4</sub> = V<sub>1</sub>(T<sub>h</sub>/T<sub>c</sub>)<sup>3/2</sup>, with V<sub>1</sub> = 2 L. At the opening settings the factor is (1200/300)<sup>3/2</sup> = 8, and the gas goes 2 → 4 → 32 → 16 → 2 L.</p>
+<!-- ============ 03 · ISOTHERMS ============ -->
+<section class="ps-sec" data-short="On an isotherm">
+<div class="ps-h"><span class="ps-no">03</span><h3>On an isotherm the heat equals the work done</h3></div>
+<p class="ps-p">An ideal gas stores energy only as the motion of its atoms, so its internal energy depends only on its temperature. On an isotherm the temperature holds, so every joule of heat taken in leaves again as work on the piston:</p>
+<div class="board"><div class="ps-eq">Q = nRT ln(V<sub>f</sub> / V<sub>i</sub>)</div><div class="cap">Heat into the gas at temperature T, from volume V<sub>i</sub> to V<sub>f</sub> (natural log).</div></div>
+<p class="ps-p">On the red block the gas expands from 10 L to 20 L at 1200 K and takes in <b>Q<sub>h</sub> = +2772 J</b>. On the blue block it is squeezed by the same ratio, 2, at 300 K and gives out 693 J, so <b>Q<sub>c</sub> = −693 J</b>. Section 04 shows why the ratios match. At a fixed volume ratio the heat is proportional to the temperature: with the hot reservoir at 600 K, the hot stage takes in +1386 J.</p>
+<div class="ps-key"><b>Key idea.</b> The heat depends on the temperature at which it crosses, so the two isotherms' heats differ.</div>
+<div class="ps-try">
+<div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the cycle with the hot reservoir at 600 K. <span class="ps-watch">Watch for: the amber gauge filling to about 1386 J on stage 1 and holding there while the grey pad is under the cylinder.</span></div>
+<button type="button" class="shell-btn seesim" data-show="isohot" data-live="Net heat=#ro-sumq">▶ Show me in the sim</button>
+</div>
+</section>
+
+<!-- ============ 04 · ADIABATS ============ -->
+<section class="ps-sec" data-short="The adiabats">
+<div class="ps-h"><span class="ps-no">04</span><h3>The adiabats tie the two volume ratios together</h3></div>
+<p class="ps-p">On the grey pad no heat crosses. The gas still moves the piston: expanding, it pays for the work from its own energy and cools from T<sub>h</sub> to T<sub>c</sub>; compressed, it warms back up. For this monatomic gas (γ = 5/3) a reversible adiabat keeps T V<sup>2/3</sup> constant, so both adiabats change the volume by the same factor:</p>
+<div class="board"><div class="ps-eq">V<sub>3</sub> = V<sub>2</sub> (T<sub>h</sub>/T<sub>c</sub>)<sup>3/2</sup>,&nbsp;&nbsp; V<sub>4</sub> = V<sub>1</sub> (T<sub>h</sub>/T<sub>c</sub>)<sup>3/2</sup> &nbsp;⇒&nbsp; V<sub>3</sub>/V<sub>4</sub> = V<sub>2</sub>/V<sub>1</sub></div><div class="cap">The cold isotherm runs from V<sub>3</sub> to V<sub>4</sub>; its volume ratio equals the hot one's.</div></div>
+<p class="ps-p">At the opening settings the factor is (1200/300)<sup>3/2</sup> = 8: 20 L becomes 160 L, the cold isotherm squeezes that to 80 L, and the last adiabat returns it to 10 L. The volume spans a factor of 16, which is why the piston height and the graph's axes follow the logarithm of the volume.</p>
 <div class="fig f1">
-<svg viewBox="0 0 300 170" role="img" aria-label="The Carnot loop on log pressure against log volume axes: four straight edges through 2, 4, 32 and 16 litres">
-<defs><marker id="f1-ar" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
-<line x1="40" y1="150" x2="288" y2="150" stroke="currentColor" stroke-width="1" opacity=".6"/>
-<line x1="40" y1="8" x2="40" y2="150" stroke="currentColor" stroke-width="1" opacity=".6"/>
-<text x="164" y="165" text-anchor="middle" font-size="9.5" fill="currentColor">volume (log scale)</text>
-<text x="14" y="80" text-anchor="middle" font-size="9.5" fill="currentColor" transform="rotate(-90 14 80)">pressure (log scale)</text>
-<path d="M59.7,26 L107.1,44.7" fill="none" class="cc-hotS" stroke="#be123c" stroke-width="2.2"/>
-<path d="M107.1,44.7 L249.5,138" fill="none" class="cc-mutS" stroke="#5b6b80" stroke-width="2.2"/>
-<path d="M249.5,138 L202,119.4" fill="none" class="cc-coldS" stroke="#1d4ed8" stroke-width="2.2"/>
-<path d="M202,119.4 L59.7,26" fill="none" class="cc-mutS" stroke="#5b6b80" stroke-width="2.2"/>
-<path d="M76.5,32.6 L84.4,35.7" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#f1-ar)"/>
-<path d="M174.2,88.6 L180.8,93" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#f1-ar)"/>
-<path d="M229.8,130.3 L222.4,127.4" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#f1-ar)"/>
-<path d="M135,75.4 L128.4,71.1" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#f1-ar)"/>
-<circle cx="59.7" cy="26" r="3" fill="currentColor"/>
-<circle cx="107.1" cy="44.7" r="3" fill="currentColor"/>
-<circle cx="249.5" cy="138" r="3" fill="currentColor"/>
-<circle cx="202" cy="119.4" r="3" fill="currentColor"/>
-<text x="55" y="24" text-anchor="end" font-size="9" fill="currentColor">2 L</text>
-<text x="112" y="56" font-size="9" fill="currentColor">4 L</text>
-<text x="255" y="141" font-size="9" fill="currentColor">32 L</text>
-<text x="198" y="132" text-anchor="end" font-size="9" fill="currentColor">16 L</text>
-<text x="90" y="26" font-size="9" class="cc-hot" fill="#be123c">hot · 1200 K</text>
-<text x="186" y="146" font-size="9" class="cc-cold" fill="#1d4ed8">cold · 300 K</text>
-<text x="192" y="88" font-size="9" class="cc-mut" fill="#5b6b80">pad</text>
-<text x="110" y="86" font-size="9" class="cc-mut" fill="#5b6b80">pad</text>
+<svg viewBox="0 0 290 206" role="img" aria-label="The Carnot loop on log pressure against log volume: two parallel isotherms, each doubling the volume, joined by two steeper adiabats that change the volume by a factor of 8">
+  <defs><marker id="ck1-arr" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+  <line x1="40" y1="20" x2="40" y2="175" stroke="currentColor" stroke-width="1"/>
+  <line x1="40" y1="175" x2="282" y2="175" stroke="currentColor" stroke-width="1"/>
+  <g stroke="currentColor" stroke-width="1">
+    <line x1="55.6" y1="175" x2="55.6" y2="179"/><line x1="103.9" y1="175" x2="103.9" y2="179"/>
+    <line x1="200.5" y1="175" x2="200.5" y2="179"/><line x1="248.8" y1="175" x2="248.8" y2="179"/>
+  </g>
+  <g font-size="9" text-anchor="middle" fill="currentColor">
+    <text x="55.6" y="189">10</text><text x="103.9" y="189">20</text><text x="200.5" y="189">80</text><text x="248.8" y="189">160</text>
+  </g>
+  <text x="162" y="202" font-size="9" text-anchor="middle" fill="currentColor" opacity=".8">volume (L), log scale</text>
+  <text transform="translate(28,100) rotate(-90)" font-size="9" text-anchor="middle" fill="currentColor" opacity=".8">pressure, log scale</text>
+  <line x1="55.6" y1="32.2" x2="79.8" y2="42.6" class="ck-hs" stroke="#be123c" stroke-width="2.4" marker-end="url(#ck1-arr)"/>
+  <line x1="79.8" y1="42.6" x2="103.9" y2="52.9" class="ck-hs" stroke="#be123c" stroke-width="2.4"/>
+  <line x1="103.9" y1="52.9" x2="176.4" y2="104.8" class="ck-gs" stroke="#64748b" stroke-width="2" marker-end="url(#ck1-arr)"/>
+  <line x1="176.4" y1="104.8" x2="248.8" y2="156.6" class="ck-gs" stroke="#64748b" stroke-width="2"/>
+  <line x1="248.8" y1="156.6" x2="224.7" y2="146.3" class="ck-cs" stroke="#2563eb" stroke-width="2.4" marker-end="url(#ck1-arr)"/>
+  <line x1="224.7" y1="146.3" x2="200.5" y2="135.9" class="ck-cs" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="200.5" y1="135.9" x2="128.1" y2="84.1" class="ck-gs" stroke="#64748b" stroke-width="2" marker-end="url(#ck1-arr)"/>
+  <line x1="128.1" y1="84.1" x2="55.6" y2="32.2" class="ck-gs" stroke="#64748b" stroke-width="2"/>
+  <g fill="currentColor"><circle cx="55.6" cy="32.2" r="3"/><circle cx="103.9" cy="52.9" r="3"/><circle cx="248.8" cy="156.6" r="3"/><circle cx="200.5" cy="135.9" r="3"/></g>
+  <g font-size="10" fill="currentColor">
+    <text x="50" y="27" text-anchor="end">1</text><text x="110" y="48">2</text><text x="254" y="150">3</text><text x="194" y="150" text-anchor="end">4</text>
+  </g>
+  <text x="84" y="34" font-size="10" class="ck-hf" fill="#be123c">hot ×2</text>
+  <text x="200" y="168" font-size="10" class="ck-cf" fill="#2563eb">cold ×2</text>
+  <text x="182" y="100" font-size="10" class="ck-gf" fill="#64748b">×8</text>
+  <text x="100" y="96" font-size="10" class="ck-gf" fill="#64748b">÷8</text>
 </svg>
-<div class="cap">The opening loop on log axes, as on the graph card: red hot stroke, grey pad strokes, blue cold stroke.</div>
+<div class="cap">The cycle at the opening settings on log axes, as on the graph card. Each isotherm changes the volume by a factor of 2; the adiabats by 8 out and 8 back.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the opening cycle with the pressure–volume graph in view. <span class="ps-watch">Watch for: the dot tracing a red edge, a grey edge, a blue edge and a grey edge, and closing the loop where it began.</span></div><button type="button" class="shell-btn seesim" data-show="loop">▶ Show me in the sim</button></div>
-</section>
-
-<!-- ============ 04 · NET HEAT IS THE WORK ============ -->
-<section class="ps-sec" data-short="Net heat is the work">
-<div class="ps-h"><span class="ps-no">04</span><h3>Net heat is the work, and it piles up</h3></div>
-<p class="ps-p">On an isotherm the temperature of an ideal gas, and so its internal energy, stays fixed. The heat that crosses equals the work the gas does:</p>
-<div class="board"><div class="cc-eq">Q<sub>h</sub> = nRT<sub>h</sub> ln(V<sub>2</sub>/V<sub>1</sub>)  ·  Q<sub>c</sub> = nRT<sub>c</sub> ln(V<sub>3</sub>/V<sub>4</sub>)</div><div class="cap">Heat in on the hot stroke, heat out on the cold stroke; n = 0.4 mol.</div></div>
-<p class="ps-p">The adiabats make V<sub>3</sub>/V<sub>4</sub> = V<sub>2</sub>/V<sub>1</sub>, so the two heats differ only by the factor T<sub>h</sub>/T<sub>c</sub>. At the opening settings the gas takes in 2766 J and gives out 692 J, a quarter as much.</p>
-<div class="fig f2">
-<svg viewBox="0 0 300 160" role="img" aria-label="A wide heat arrow up from the hot block into the gas and an arrow a quarter as wide from the gas down into the cold block">
-<text x="80" y="22" text-anchor="middle" font-size="9.5" fill="currentColor">into the gas</text>
-<text x="220" y="22" text-anchor="middle" font-size="9.5" fill="currentColor">out of the gas</text>
-<polygon points="60,110 100,110 100,62 115,62 80,32 45,62 60,62" class="cc-heat" fill="#c2410c"/>
-<polygon points="215,32 225,32 225,84 235,84 220,106 205,84 215,84" class="cc-heat" fill="#c2410c"/>
-<rect x="30" y="110" width="100" height="26" class="cc-hot" fill="#be123c"/>
-<rect x="170" y="110" width="100" height="26" class="cc-cold" fill="#1d4ed8"/>
-<text x="80" y="127" text-anchor="middle" font-size="10" fill="#ffffff">1200 K</text>
-<text x="220" y="127" text-anchor="middle" font-size="10" fill="#ffffff">300 K</text>
-<text x="80" y="152" text-anchor="middle" font-size="10" fill="currentColor">+2766 J</text>
-<text x="220" y="152" text-anchor="middle" font-size="10" fill="currentColor">−692 J</text>
-<text x="152" y="66" text-anchor="middle" font-size="9" fill="currentColor">net 2075 J</text>
-<text x="152" y="78" text-anchor="middle" font-size="9" fill="currentColor">leaves as work</text>
-</svg>
-<div class="cap">One lap at the opening settings, arrow widths in the sim’s 4 : 1 proportion.</div>
+<div class="ps-try">
+<div class="ps-try-txt"><span class="ps-try-tag">See it</span>Open the graph card and run a lap. <span class="ps-watch">Watch for: the dot sliding steeply down a grey adiabat out past 100 L, then back along the blue line.</span></div>
+<button type="button" class="shell-btn seesim" data-show="loop">▶ Show me in the sim</button>
 </div>
-<ul class="pts">
-<li>Over a lap the internal energy comes back, so ΣQ = Q<sub>h</sub> − Q<sub>c</sub> = 2075 J is exactly the work the gas did on the piston.</li>
-<li>ΣQ counts what crossed the base, like a trip meter. It grows by 2075 J every lap, to 6224 J after the three laps of a run.</li>
-</ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the opening cycle and follow the orange bar. <span class="ps-watch">Watch for: the orange bar dipping on the cold block but stopping at 2075 J, then climbing again on the next lap.</span></div><button type="button" class="shell-btn seesim" data-show="heat" data-live="Net heat taken in=#ro-sumQ|Sum of heat over temperature=#ro-sumQT">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · Q/T CANCELS ============ -->
 <section class="ps-sec" data-short="Heat over temperature cancels">
-<div class="ps-h"><span class="ps-no">05</span><h3>Heat over temperature cancels every lap</h3></div>
-<p class="ps-p">Divide each isotherm’s heat by the temperature at which it crosses. The temperature cancels, and the two volume ratios are equal:</p>
-<div class="board"><div class="cc-eq">Q<sub>h</sub>/T<sub>h</sub> = nR ln(V<sub>2</sub>/V<sub>1</sub>) = Q<sub>c</sub>/T<sub>c</sub></div><div class="cap">Both are 2.31 J/K at the opening settings.</div></div>
-<p class="ps-p">So the teal bar rises by 2.31 J/K on the hot block, stays flat on the pad, where no heat crosses, and falls by the same 2.31 J/K on the cold block. Each time the piston is back at its starting mark, Σ Q/T reads zero.</p>
-<div class="fig f3">
-<svg viewBox="0 0 300 172" role="img" aria-label="Two laps of the running totals: the net heat climbs in steps, while the sum of heat over temperature rises and returns to zero each lap">
-<rect x="40" y="12" width="25" height="140" class="cc-hot" fill="#be123c" opacity=".12"/>
-<rect x="160" y="12" width="25" height="140" class="cc-hot" fill="#be123c" opacity=".12"/>
-<rect x="100" y="12" width="25" height="140" class="cc-cold" fill="#1d4ed8" opacity=".12"/>
-<rect x="220" y="12" width="25" height="140" class="cc-cold" fill="#1d4ed8" opacity=".12"/>
-<line x1="40" y1="70" x2="282" y2="70" stroke="currentColor" stroke-width="1" opacity=".5"/>
-<line x1="40" y1="150" x2="282" y2="150" stroke="currentColor" stroke-width="1" opacity=".5"/>
-<line x1="160" y1="12" x2="160" y2="152" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".4"/>
-<path d="M40,70 L46.25,60.2 L52.5,52.2 L58.75,45.4 L65,39.6 L100,39.6 L106.25,41 L112.5,42.7 L118.75,44.7 L125,47.2 L160,47.2 L166.25,37.4 L172.5,29.4 L178.75,22.6 L185,16.8 L220,16.8 L226.25,18.2 L232.5,19.9 L238.75,21.9 L245,24.4 L280,24.4" fill="none" class="cc-heatS" stroke="#c2410c" stroke-width="2"/>
-<path d="M40,150 L46.25,133.7 L52.5,120.3 L58.75,109.1 L65,99.3 L100,99.3 L106.25,109.1 L112.5,120.3 L118.75,133.7 L125,150 L160,150 L166.25,133.7 L172.5,120.3 L178.75,109.1 L185,99.3 L220,99.3 L226.25,109.1 L232.5,120.3 L238.75,133.7 L245,150 L280,150" fill="none" class="cc-qtS" stroke="#0e7490" stroke-width="2"/>
-<text x="6" y="44" font-size="10" class="cc-heat" fill="#c2410c">ΣQ</text>
-<text x="4" y="126" font-size="10" class="cc-qt" fill="#0e7490">ΣQ/T</text>
-<text x="36" y="73" text-anchor="end" font-size="8" fill="currentColor">0</text>
-<text x="36" y="153" text-anchor="end" font-size="8" fill="currentColor">0</text>
-<text x="128" y="60" font-size="8.5" fill="currentColor">2075 J</text>
-<text x="248" y="38" font-size="8.5" fill="currentColor">4149 J</text>
-<text x="68" y="97" font-size="8.5" fill="currentColor">2.31 J/K</text>
-<text x="128" y="145" font-size="8.5" fill="currentColor">back to 0</text>
-<text x="248" y="145" font-size="8.5" fill="currentColor">back to 0</text>
-<text x="52.5" y="86" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".75">hot</text>
-<text x="112.5" y="86" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".75">cold</text>
-<text x="172.5" y="86" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".75">hot</text>
-<text x="232.5" y="86" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".75">cold</text>
-<text x="100" y="166" text-anchor="middle" font-size="9" fill="currentColor">lap 1</text>
-<text x="220" y="166" text-anchor="middle" font-size="9" fill="currentColor">lap 2</text>
+<div class="ps-h"><span class="ps-no">05</span><h3>Heat over temperature cancels each lap</h3></div>
+<p class="ps-p">Divide each isotherm's heat by the temperature at which it crosses. The temperature drops out of each term, and the equal volume ratios do the rest:</p>
+<div class="board"><div class="ps-eq">Q<sub>h</sub>/T<sub>h</sub> = +nR ln(V<sub>2</sub>/V<sub>1</sub>),&nbsp;&nbsp; Q<sub>c</sub>/T<sub>c</sub> = −nR ln(V<sub>2</sub>/V<sub>1</sub>)</div><div class="cap">Equal and opposite at any reservoir temperatures, so their sum is zero.</div></div>
+<p class="ps-p">At the opening settings each term is 2.31 J/K. Σ Q/T climbs to +2.31 J/K on the hot stage, holds on the adiabats, where no heat crosses, and falls back to 0.00 J/K on the cold stage. The heats themselves keep the ratio T<sub>h</sub> : T<sub>c</sub> = 4 : 1, so they do not cancel. Each lap leaves</p>
+<div class="board"><div class="ps-eq">Q<sub>h</sub> + Q<sub>c</sub> = nR (T<sub>h</sub> − T<sub>c</sub>) ln(V<sub>2</sub>/V<sub>1</sub>) = +2079 J</div><div class="cap">Net heat taken in per lap at the opening settings. It leaves the gas as work on the piston.</div></div>
+<div class="fig f2">
+<svg viewBox="0 0 300 190" role="img" aria-label="Bar chart for one lap: the hot heat bar is four times the cold heat bar, while the two heat-over-temperature bars are equal and opposite">
+  <line x1="28" y1="95" x2="122" y2="95" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="168" y1="95" x2="262" y2="95" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="40" y="25" width="30" height="70" class="ck-hf" fill="#be123c"/>
+  <rect x="80" y="95" width="30" height="17.5" class="ck-cf" fill="#2563eb"/>
+  <rect x="180" y="45" width="30" height="50" class="ck-hf" fill="#be123c"/>
+  <rect x="220" y="95" width="30" height="50" class="ck-cf" fill="#2563eb"/>
+  <g font-size="10" text-anchor="middle" fill="currentColor">
+    <text x="55" y="20">+2772</text><text x="95" y="126">−693</text>
+    <text x="195" y="40">+2.31</text><text x="235" y="158">−2.31</text>
+  </g>
+  <g font-size="9" text-anchor="middle" fill="currentColor" opacity=".8">
+    <text x="55" y="108">hot</text><text x="95" y="90">cold</text>
+    <text x="195" y="108">hot</text><text x="235" y="90">cold</text>
+  </g>
+  <text x="75" y="172" font-size="10" text-anchor="middle" fill="currentColor">heat Q (J)</text>
+  <text x="215" y="172" font-size="10" text-anchor="middle" fill="currentColor">Q/T (J/K)</text>
+  <text x="75" y="185" font-size="10" text-anchor="middle" class="ck-af" fill="#c97a00">sum +2079</text>
+  <text x="215" y="185" font-size="10" text-anchor="middle" class="ck-tf" fill="#0e7490">sum 0.00</text>
 </svg>
-<div class="cap">Two laps at the opening settings: ΣQ climbs in steps, Σ Q/T returns to zero.</div>
+<div class="cap">One lap at the opening settings, bars to scale within each panel.</div>
 </div>
-<div class="ps-key"><b>Key idea.</b> ΣQ depends on the path the gas has travelled. Σ Q/T along a reversible path depends only on where the gas is. That property of the state is entropy: ΔS = Σ Q/T.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the opening cycle and follow the teal bar. <span class="ps-watch">Watch for: Sum of heat over temperature reaching 2.31 J/K on the hot block and 0.00 J/K back at the starting mark.</span></div><button type="button" class="shell-btn seesim" data-show="cancel" data-live="Net heat taken in=#ro-sumQ|Sum of heat over temperature=#ro-sumQT">▶ Show me in the sim</button></div>
+<div class="ps-try">
+<div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the cycle at the opening settings. <span class="ps-watch">Watch for: the teal gauge rising to 2.31 and falling back to 0.00, while the amber gauge stays up near 2079 J.</span></div>
+<button type="button" class="shell-btn seesim" data-show="cancel" data-live="Net heat=#ro-sumq|Sum of Q/T=#ro-sumqt">▶ Show me in the sim</button>
+</div>
 </section>
 
-<!-- ============ 06 · ONLY THE VOLUME RATIO ============ -->
-<section class="ps-sec" data-short="Only the volume ratio">
-<div class="ps-h"><span class="ps-no">06</span><h3>Only the volume ratio sets Q/T</h3></div>
-<p class="ps-p">Q/T = nR ln(V<sub>2</sub>/V<sub>1</sub>) has no temperature in it. The reservoirs change the heats, never the Q/T of a stroke.</p>
-<ul class="pts">
-<li><b>Hot block at 600 K</b> instead of 1200 K: half the heat comes in, 1383 J, divided by half the temperature, so still 2.31 J/K. The net heat per lap falls to 692 J.</li>
-<li><b>Warmer cold block</b>: more heat goes out and less net heat is left, but the cold stroke still gives back the same Q/T.</li>
-<li><b>Expanded volume</b>: 8 L makes the ratio 4 and Q/T = 4.61 J/K; 3 L gives 1.35 J/K. Either way the cold stroke gives back exactly as much.</li>
-</ul>
-<div class="ps-key" id="cc-live"><b>At the opening settings</b> (1200 K, 300 K, 4.0 L): Q<sub>h</sub> = 2766 J, Q<sub>c</sub> = 692 J, net heat 2075 J per lap, and Q/T = 2.31 J/K on each isotherm.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Lower the hot block to 600 K and run. <span class="ps-watch">Watch for: a heat-in arrow half as wide as at 1200 K, and Sum of heat over temperature still reaching 2.31 J/K.</span></div><button type="button" class="shell-btn seesim" data-show="cooler" data-live="Net heat taken in=#ro-sumQ|Sum of heat over temperature=#ro-sumQT">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Expand the gas to 8 L and run. <span class="ps-watch">Watch for: the piston reaching 8 L on the litre scale at the end of the hot stroke (the scale stretches to fit), and Sum of heat over temperature reaching 4.61 J/K before falling back to zero.</span></div><button type="button" class="shell-btn seesim" data-show="wider" data-live="Net heat taken in=#ro-sumQ|Sum of heat over temperature=#ro-sumQT">▶ Show me in the sim</button></div>
+<!-- ============ 06 · STATE ============ -->
+<section class="ps-sec" data-short="Entropy belongs to the state">
+<div class="ps-h"><span class="ps-no">06</span><h3>Entropy belongs to the state, heat does not</h3></div>
+<p class="ps-p">Back at its start the gas has the same volume, temperature and pressure as before: 10 L, 1200 K and about 400 kPa. Any quantity fixed by the state must return to its old value too. Σ Q/T does, every lap. Along this reversible path it is the gas's entropy change, ΔS = ∫ dQ/T, and the label under the teal gauge says so: same state, ΔS = 0.</p>
+<p class="ps-p">ΣQ does not return. Like a trip meter it counts what has passed through, rising by +2079 J each lap; after the sim's three laps it reads +6238 J. Heat is energy on the move, not an amount the gas holds.</p>
+<p class="ps-p">The cancellation does not depend on the settings. With the cold reservoir at 500 K the cold stage gives out 1155 J and the net heat falls to +1617 J per lap, yet that stage's Q/T is still −2.31 J/K.</p>
+<div class="ps-key"><b>Key idea.</b> Entropy is a property of the state; heat depends on the path taken between states.</div>
+<div class="ps-try">
+<div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run with the cold reservoir at 500 K. <span class="ps-watch">Watch for: the teal gauge still landing on 0.00 when the lap closes, while the amber gauge keeps about 1617 J.</span></div>
+<button type="button" class="shell-btn seesim" data-show="cold500" data-live="Net heat=#ro-sumq|Sum of Q/T=#ro-sumqt">▶ Show me in the sim</button>
+</div>
 </section>
 
 <!-- ============ 07 · WHERE IT MATTERS ============ -->
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">07</span><h3>Where it matters</h3></div>
 <ul class="pts">
-<li><b>The engine limit.</b> Here the work per lap is the fraction 1 − T<sub>c</sub>/T<sub>h</sub> of the heat taken in: 2075 of 2766 J, 75%, at the opening settings. Carnot showed that no engine working between the same two temperatures can do better.</li>
-<li><b>Defining entropy.</b> Clausius built on this result. Because Σ Q/T is zero round every reversible cycle, Q/T summed from one state to another is the same along every reversible path, so it measures the change of a property of the state: entropy, S.</li>
-<li><b>Real engines.</b> Friction, and heat crossing a finite temperature gap, make a real cycle irreversible. The gas still returns to its state, but the sum of each heat divided by its reservoir’s temperature comes out below zero (the Clausius inequality). This sim runs only the reversible case.</li>
+<li><b>Heat engines.</b> Each lap the gas turns 2079 J of the 2772 J it takes in into work, a fraction 1 − T<sub>c</sub>/T<sub>h</sub> = 75%. No engine working between the same two temperatures can do better, and the balance Q<sub>h</sub>/T<sub>h</sub> = −Q<sub>c</sub>/T<sub>c</sub> gives that limit's value.</li>
+<li><b>Refrigerators and heat pumps</b> run the cycle backwards. The same balance sets the least work needed to move heat from cold to hot, which is why a heat pump does best when the two temperatures are close.</li>
+<li><b>Steam tables</b> list entropy beside pressure and temperature as a property of the steam's state; engineers use them to find the ideal work of a turbine.</li>
 </ul>
-<details class="ps-deep"><summary>Go deeper: why the two volume ratios match</summary>
-<p class="ps-p">On a pad stroke no heat crosses, so (3/2)nR dT = −P dV = −nRT dV/V. That gives (3/2) dT/T = −dV/V, so T V<sup>2/3</sup> stays constant. Both adiabats join T<sub>h</sub> to T<sub>c</sub>, so V<sub>3</sub>/V<sub>2</sub> = V<sub>4</sub>/V<sub>1</sub> = (T<sub>h</sub>/T<sub>c</sub>)<sup>3/2</sup>. Dividing one by the other gives V<sub>3</sub>/V<sub>4</sub> = V<sub>2</sub>/V<sub>1</sub>.</p>
+<details class="ps-deep"><summary>Go deeper: real cycles, and the adiabats' work</summary>
+<ul class="pts">
+<li>In a real cycle, with friction or heat crossing a temperature gap, ∮ dQ/T is less than zero. The gas still returns to its state; the extra entropy ends up in the surroundings. The sim's cycle is reversible, so its sum is zero.</li>
+<li>Each adiabat moves (3/2) nR (T<sub>h</sub> − T<sub>c</sub>) ≈ 4500 J of work at the opening settings: out of the gas on the expansion, into it on the compression. They cancel, so the net work equals the net heat.</li>
+</ul>
 </details>
 </section>
 
 <!-- ============ 08 · SUMMARY ============ -->
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">08</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Round a reversible Carnot cycle the net heat taken in equals the work done and grows every lap, while Σ Q/T returns to zero whenever the gas returns to its start: entropy is a property of the state, heat is not.</div>
+<div class="ps-key"><b>In one line.</b> Round a reversible cycle the net heat taken in grows every lap, but the sum of Q/T comes back to zero: entropy belongs to the state, heat does not.</div>
 <h4 class="ps-sub">Key points</h4>
 <ul class="pts">
-<li>Heat crosses only on the two blocks: Q = nRT ln(V<sub>end</sub>/V<sub>start</sub>) on an isotherm, zero on the pad.</li>
-<li>The adiabats make both isotherms share the volume ratio V<sub>2</sub>/V<sub>1</sub>.</li>
-<li>The heats differ by T<sub>h</sub>/T<sub>c</sub>; their difference is the work per lap.</li>
-<li>Q/T = nR ln(V<sub>2</sub>/V<sub>1</sub>) on each isotherm, so Σ Q/T closes every lap.</li>
+<li>Q = nRT ln(V<sub>f</sub>/V<sub>i</sub>) on each isotherm; no heat crosses on the adiabats.</li>
+<li>The adiabats force the same volume ratio on both isotherms.</li>
+<li>So Q<sub>h</sub>/T<sub>h</sub> and Q<sub>c</sub>/T<sub>c</sub> are equal and opposite, and Σ Q/T returns to zero each lap.</li>
+<li>The heats differ by the factor T<sub>h</sub>/T<sub>c</sub>; the difference leaves as work.</li>
 </ul>
 <h4 class="ps-sub">Common mix-ups</h4>
 <ul class="ps-myth">
-<li><span>“Back at the start, everything that went in has come out.”</span> The state returns; the 2075 J per lap left as work.</li>
-<li><span>“Q/T cancels because the two heats are equal.”</span> The heats differ by T<sub>h</sub>/T<sub>c</sub>; only Q/T matches.</li>
-<li><span>“A hotter hot block gives more Q/T.”</span> Q/T on a stroke depends only on its volume ratio.</li>
+<li><span>“A gas back in its starting state has handed back all its heat.”</span> It took in more at T<sub>h</sub> than it gave out at T<sub>c</sub>; the difference left as work.</li>
+<li><span>“The adiabats give heat back to balance the isotherms.”</span> No heat crosses the pad. The gas's temperature changes because it does work or has work done on it.</li>
+<li><span>“Dividing by T only shrinks the heat, so Σ Q/T grows too.”</span> The hot heat is divided by the larger temperature, exactly enough to match the cold term.</li>
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Set the cold block to 500 K and the hot block to 600 K, and compare the net heat per lap with the opening run.</li>
-<li>Set the expanded volume to 3 L and read the Q and Q/T written under each block.</li>
+<li>Set the cold reservoir to 500 K and compare the amber gauge's step per lap with the opening settings.</li>
+<li>Push the end volume to 40 L and watch the teal gauge peak at 4.62 J/K before it returns to 0.00.</li>
+<li>Lower the hot reservoir to 600 K and read the hot-stage heat beside the amber arrows.</li>
 </ul>
 </section>
 
@@ -2112,11 +2114,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-scene">
-  <div class="plot-title">Cylinder, reservoirs and heat meters<span class="plot-inline">ΣQ and Σ Q/T round the cycle</span></div>
+  <div class="plot-title">Cylinder on the bench<span class="plot-inline">piston height ∝ ln V</span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 <div class="plot-box" id="panel-pv" data-place="float">
-  <div class="plot-title">Pressure vs volume<span class="plot-inline">log P against log V</span></div>
+  <div class="plot-title">Gas pressure vs volume<span class="plot-inline">one lap, on log scales</span></div>
   <div class="kit-stage" id="stage-pv"><canvas id="pv"></canvas></div>
 </div>
 
@@ -2129,24 +2131,24 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div id="aside-controls" class="aside-zone"><div class="shell-panel" id="panel-controls">
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
-<div class="ctrl-box ctrl-box--slider" id="box-hotT">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Hot reservoir temperature</span><span class="slider-val" id="p-hotT-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-hotT" min="600" max="1200" step="10" value="1200" aria-label="Hot reservoir temperature"></div>
-  <div class="control-range"><span id="p-hotT-min">600</span><span id="p-hotT-max">1200</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-Th">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Hot reservoir temperature</span><span class="slider-val" id="p-Th-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-Th" min="600" max="1200" step="10" value="1200" aria-label="Hot reservoir temperature"></div>
+  <div class="control-range"><span id="p-Th-min">600</span><span id="p-Th-max">1200</span></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-coldT">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Cold reservoir temperature</span><span class="slider-val" id="p-coldT-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-coldT" min="200" max="500" step="10" value="300" aria-label="Cold reservoir temperature"></div>
-  <div class="control-range"><span id="p-coldT-min">200</span><span id="p-coldT-max">500</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-Tc">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Cold reservoir temperature</span><span class="slider-val" id="p-Tc-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-Tc" min="200" max="500" step="10" value="300" aria-label="Cold reservoir temperature"></div>
+  <div class="control-range"><span id="p-Tc-min">200</span><span id="p-Tc-max">500</span></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-vMax">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Expanded volume</span><span class="slider-val" id="p-vMax-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-vMax" min="3" max="8" step="0.1" value="4" aria-label="Expanded volume"></div>
-  <div class="control-range"><span id="p-vMax-min">3</span><span id="p-vMax-max">8</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-V2">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Volume at the end of the hot expansion</span><span class="slider-val" id="p-V2-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-V2" min="15" max="40" step="1" value="20" aria-label="Volume at the end of the hot expansion"></div>
+  <div class="control-range"><span id="p-V2-min">15</span><span id="p-V2-max">40</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Cylinder, reservoirs and heat meters</option><option value="panel-pv">Pressure vs volume</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Cylinder on the bench</option><option value="panel-pv">Gas pressure vs volume</option></select>
 </div>
 
 
@@ -2155,8 +2157,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-sumQ"><span class="stat-label"><span>Net heat taken in</span></span><span class="stat-value" id="ro-sumQ">—</span></div>
-<div class="stat-row" id="row-sumQT"><span class="stat-label"><span>Sum of heat over temperature</span></span><span class="stat-value highlight" id="ro-sumQT">—</span></div>
+<div class="stat-row" id="row-sumq"><span class="stat-label"><span>Net heat taken in</span></span><span class="stat-value" id="ro-sumq">—</span></div>
+<div class="stat-row" id="row-sumqt"><span class="stat-label"><span>Heat over temperature, summed</span></span><span class="stat-value highlight" id="ro-sumqt">—</span></div>
 <div class="stat-row" id="row-laps"><span class="stat-label"><span>Laps completed</span></span><span class="stat-value" id="ro-laps">—</span></div>
 </div></div>
 </div></div>
@@ -5664,7 +5666,7 @@ window.Kit = (function () {
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/settings.js:',e);}
 /* kit2d/place.js */try{
-(function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,V=new WeakMap;function Z(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function U(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=Z(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},z=T*2+f*.05;if(i&&o){var D=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));z+=D*10}for(var m=0;m<v.length;m++)z+=U(k,v[m])*1;for(m=0;m<u.length;m++)z+=U(k,u[m])*1;for(m=0;m<S.length;m++)z+=U(k,S[m])*.25;l.w!=null&&(z+=U(k,l)*1),(!s||z<s.score)&&(s={score:z,box:k,side:P[f],a:_})}var p=s.box;if(h){var E=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},O=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),K=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(O-s.a.x,K-s.a.y)>3&&sa(h,s.a.x,s.a.y,O,K,E),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=$(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],Z(a)),u=Q(a);function S(d){var I={x:v[d].x,y:v[d].y,w:y,h:l},R=0,B;for(B=0;B<x.length;B++)R+=U(I,x[B]);for(var G in u)R+=U(I,u[G])*.5;var H=28;return R+=U(I,{x:n.x-H,y:n.y-H,w:2*H,h:2*H})*4,R+.001*Math.hypot(I.x+y/2-n.x,I.y+l/2-n.y)}var P=a&&a.canvas&&V.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(d,I){return S(d)-S(I)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,V.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};Z(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(d){r.moveTo(d[0],d[1]),r.lineTo(d[2],d[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,z=f.y+l*.52,D=t.body||{},m=D.r||Math.min(y,l)*.09,p=t.arrows||[],E=0;p.forEach(function(d){E=Math.max(E,Math.hypot(d.x||0,d.y||0))}),t.ref>0&&(E=Math.max(E,t.ref));var F=Math.max(10,Math.min(y,l)*.38-m),O=E>0?F/E:0;if(W.scale=O,p.forEach(function(d){var I=(d.x||0)*O,R=-(d.y||0)*O,B=Math.hypot(I,R);if(!(B<1)){var G=k+I/B*m,H=z+R/B*m,g=G+I,aa=H+R;a&&typeof a.arrow=="function"&&(a.arrow(G,H,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow(G,H,g,aa,{color:d.color||"primary",width:3})),d.label&&N(a,d.label,g+I/B*14,aa+R/B*12,{size:12,color:d.color||"primary"})}}),D.material?C.mat.paint(r,D.material,{x:k-m,y:z-m,w:2*m,h:2*m},{shape:D.shape||"circle",color:D.color}):(r.save(),r.fillStyle=L.color(D.color||"primary"),r.beginPath(),r.arc(k,z,m,0,Math.PI*2),r.fill(),r.restore()),O>0&&t.unit){var K=ia(E);K*O>F*.9&&(K/=2);var A=K*O,q=f.x+14,J=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(q,J-4),r.lineTo(q,J+4),r.moveTo(q,J),r.lineTo(q+A,J),r.moveTo(q+A,J-4),r.lineTo(q+A,J+4),r.stroke(),r.restore(),N(a,j(K)+" "+t.unit,q+A+8,J,{size:12,anchor:"w",font:"mono"})}return W};function $(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=$,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=$(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&V.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,V.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=$(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return Z(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+(function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,G=new WeakMap;function V(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function D(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=V(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},I=T*2+f*.05;if(i&&o){var R=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));I+=R*10}for(var d=0;d<v.length;d++)I+=D(k,v[d])*1;for(d=0;d<u.length;d++)I+=D(k,u[d])*1;for(d=0;d<S.length;d++)I+=D(k,S[d])*.25;l.w!=null&&(I+=D(k,l)*1),(!s||I<s.score)&&(s={score:I,box:k,side:P[f],a:_})}var p=s.box;if(h){var H=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},E=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),U=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(E-s.a.x,U-s.a.y)>3&&sa(h,s.a.x,s.a.y,E,U,H),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=Z(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],V(a)),u=Q(a);function S(m){var z={x:v[m].x,y:v[m].y,w:y,h:l},O=0,B;for(B=0;B<x.length;B++)O+=D(z,x[B]);for(var $ in u)O+=D(z,u[$])*.5;var J=28;return O+=D(z,{x:n.x-J,y:n.y-J,w:2*J,h:2*J})*4,O+.001*Math.hypot(z.x+y/2-n.x,z.y+l/2-n.y)}var P=a&&a.canvas&&G.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(m,z){return S(m)-S(z)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,G.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};V(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(m){r.moveTo(m[0],m[1]),r.lineTo(m[2],m[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,I=f.y+l*.52,R=t.body||{},d=R.r||Math.min(y,l)*.09,p=t.arrows||[],H=0;p.forEach(function(m){H=Math.max(H,Math.hypot(m.x||0,m.y||0))});var F=Math.min(y,l)*.38,E=H>0?F/H:0;if(W.scale=E,p.forEach(function(m){var z=(m.x||0)*E,O=-(m.y||0)*E,B=Math.hypot(z,O);if(!(B<1)){var $=k+z/B*d,J=I+O/B*d,g=k+z,aa=I+O;a&&typeof a.arrow=="function"&&(a.arrow($,J,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow($,J,g,aa,{color:m.color||"primary",width:3})),m.label&&N(a,m.label,g+z/B*14,aa+O/B*12,{size:12,color:m.color||"primary"})}}),R.material?C.mat.paint(r,R.material,{x:k-d,y:I-d,w:2*d,h:2*d},{shape:R.shape||"circle",color:R.color}):(r.save(),r.fillStyle=L.color(R.color||"primary"),r.beginPath(),r.arc(k,I,d,0,Math.PI*2),r.fill(),r.restore()),E>0&&t.unit){var U=ia(H);U*E>F*.9&&(U/=2);var A=U*E,K=f.x+14,q=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(K,q-4),r.lineTo(K,q+4),r.moveTo(K,q),r.lineTo(K+A,q),r.moveTo(K+A,q-4),r.lineTo(K+A,q+4),r.stroke(),r.restore(),N(a,j(U)+" "+t.unit,K+A+8,q,{size:12,anchor:"w",font:"mono"})}return W};function Z(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=Z,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=Z(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&G.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,G.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=Z(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return V(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/place.js:',e);}
 
@@ -5672,329 +5674,254 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Carnot Cycle Entropy","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"hotT","type":"slider","label":"Hot reservoir temperature","quantity":"temperature","min":600,"max":1200,"step":10,"default":1200,"decimals":0,"unit":"K","help":"Sets the hot block's temperature, 600 to 1200 K; the run restarts.","group":"The reservoirs","info":"Sets the temperature of the red block","domId":"p-hotT"},{"id":"coldT","type":"slider","label":"Cold reservoir temperature","quantity":"temperature","min":200,"max":500,"step":10,"default":300,"decimals":0,"unit":"K","help":"Sets the cold block's temperature, 200 to 500 K; the run restarts.","group":"The reservoirs","info":"Sets the temperature of the blue block","domId":"p-coldT"},{"id":"vMax","type":"slider","label":"Expanded volume","quantity":"volume","min":3,"max":8,"step":0.1,"default":4,"decimals":1,"unit":"L","help":"Sets the volume at the end of the hot stroke; the gas starts at 2 L.","group":"The gas","info":"Sets how far the hot stroke expands","domId":"p-vMax"}],"readouts":[{"id":"sumQ","label":"Net heat taken in","key":"sumQ","decimals":0,"unit":"J","domId":"ro-sumQ","rowId":"row-sumQ"},{"id":"sumQT","label":"Sum of heat over temperature","key":"sumQT","decimals":2,"unit":"J/K","highlight":true,"domId":"ro-sumQT","rowId":"row-sumQT"},{"id":"laps","label":"Laps completed","key":"laps","decimals":0,"from":2,"domId":"ro-laps","rowId":"row-laps"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"pv","aspect":null}],"stage":[],"steps":[{"set":{"hotT":1200,"coldT":300,"vMax":4},"restart":true,"pause":true},{"set":{"hotT":1200,"coldT":300,"vMax":4},"restart":true,"pause":true},{"set":{"hotT":1200,"coldT":300,"vMax":4},"restart":true,"pause":true,"try":["play"]},{"set":{}},{"set":{"hotT":1200,"coldT":300,"vMax":4},"restart":true,"pause":true},{"set":{"hotT":1200,"coldT":300,"vMax":4},"pause":true,"try":["hotT","play"]},{"set":{}},{"set":{"hotT":1200,"coldT":300,"vMax":4},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"hideEntropy","type":"toggle","default":false,"what":"hides the Σ Q/T bar, its value and the Q/T lines under the stations"},{"id":"hideStageValues","type":"toggle","default":false,"what":"hides each stroke's Q and Q/T written under the stations"}],"keep":{"canvas":"scene","readouts":["sumQ","sumQT"]},"parts":[{"name":"volume scale","label":"volume scale","what":"A litre scale beside the cylinder that reads the gas volume; it rescales to fit each lap's largest volume."},{"name":"hot reservoir","label":"hot reservoir","what":"The red block at fixed temperature T_h that supplies heat when the cylinder base touches it on stage 1."},{"name":"insulating pad","label":"insulating pad","what":"A perfectly insulating pad the cylinder sits on during stages 2 and 4, so no heat crosses."},{"name":"cold reservoir","label":"cold reservoir","what":"The blue block at fixed temperature T_c that absorbs heat from the gas on stage 3."},{"name":"hot stroke result","label":"hot stroke row","what":"Stage strip row recording the heat taken in and its Q/T on the hot isotherm."},{"name":"pad stroke result","label":"pad stroke row","what":"Stage strip row recording the heat and Q/T on an insulated adiabatic stroke, both zero."},{"name":"cold stroke result","label":"cold stroke row","what":"Stage strip row recording the heat given out and its negative Q/T on the cold isotherm."},{"name":"gas","label":"gas","what":"The ideal monatomic gas inside the cylinder; its colour shows temperature, red when hot, blue when cold."},{"name":"piston","label":"piston","what":"The steel piston closing the cylinder; its height shows the gas volume as it expands and compresses."},{"name":"starting mark","label":"starting mark","what":"A line on the cylinder wall marking the starting volume, where the piston returns when a lap closes."},{"name":"cylinder","label":"cylinder","what":"The upright container holding the gas, whose base touches the hot block, pad or cold block in turn."},{"name":"heat in arrow","label":"heat in arrow","what":"A thick arrow showing heat flowing from the hot reservoir into the gas during stage 1."},{"name":"heat out arrow","label":"heat out arrow","what":"A thick arrow showing heat flowing from the gas into the cold reservoir during stage 3."},{"name":"gas thermometer","label":"gas thermometer","what":"A thermometer reading the gas's current temperature in kelvin, updating continuously around the cycle."},{"name":"net heat meter","label":"net heat meter","what":"A tall bar showing the running total of heat taken in by the gas, ΣQ, in joules."},{"name":"heat over temperature meter","label":"Q over T meter","what":"A tall bar showing the running sum of heat divided by crossing temperature, the gas's entropy change."},{"name":"pressure volume graph","label":"pressure volume graph","what":"A log-log pressure against volume inset showing the hot isotherm, cold isotherm and two adiabats forming the loop."},{"name":"gas state dot","label":"state dot","what":"A dot on the pressure volume graph marking the gas's current pressure and volume, moving with the piston."}],"state":[{"key":"t","meaning":"time elapsed in the current lap","unit":"s"},{"key":"sumQ","meaning":"running net heat taken in by the gas","unit":"J"},{"key":"sumQT","meaning":"running sum of heat over temperature (entropy change)","unit":"J/K"},{"key":"gasT","meaning":"gas temperature","unit":"K"},{"key":"VL","meaning":"gas volume","unit":"L"},{"key":"PkPa","meaning":"gas pressure","unit":"kPa"},{"key":"stage","meaning":"current stage number of the cycle (1 to 4)","unit":""},{"key":"stageName","meaning":"name of the current stage","unit":""},{"key":"stageF","meaning":"fraction of the current stage completed","unit":""},{"key":"inStage","meaning":"whether the cycle is partway through a stage","unit":""},{"key":"moving","meaning":"whether the simulation is playing","unit":""},{"key":"contact","meaning":"what the cylinder base touches: hot, pad or cold","unit":""},{"key":"heatIn","meaning":"whether heat is flowing into the gas now","unit":""},{"key":"heatOut","meaning":"whether heat is flowing out of the gas now","unit":""},{"key":"laps","meaning":"number of complete laps finished","unit":""},{"key":"stagesDone","meaning":"number of stages finished in this lap","unit":""},{"key":"lapClosed","meaning":"whether the gas has returned to its starting state","unit":""},{"key":"ended","meaning":"whether the run has ended","unit":""},{"key":"s1Done","meaning":"whether stage 1 (hot isotherm) is finished","unit":""},{"key":"s2Done","meaning":"whether stage 2 (expansion adiabat) is finished","unit":""},{"key":"s3Done","meaning":"whether stage 3 (cold isotherm) is finished","unit":""},{"key":"s4Done","meaning":"whether stage 4 (compression adiabat) is finished","unit":""},{"key":"Qh","meaning":"heat taken in from the hot reservoir per lap","unit":"J"},{"key":"Qc","meaning":"heat given to the cold reservoir per lap","unit":"J"},{"key":"QhOverTh","meaning":"heat taken in divided by hot temperature","unit":"J/K"},{"key":"QcOverTc","meaning":"heat given out divided by cold temperature","unit":"J/K"},{"key":"workPerLap","meaning":"net work done by the gas per lap","unit":"J"},{"key":"netAtLapEnd","meaning":"net heat total at the end of the last lap","unit":"J"},{"key":"sumQTAtLapEnd","meaning":"sum of Q/T at the end of the last lap","unit":"J/K"},{"key":"peakQ","meaning":"highest net heat total reached so far","unit":"J"},{"key":"peakQT","meaning":"highest sum of Q/T reached so far","unit":"J/K"},{"key":"V2","meaning":"volume at end of the hot stroke","unit":"L"},{"key":"V3","meaning":"volume at end of the expansion adiabat","unit":"L"},{"key":"V4","meaning":"volume at end of the cold stroke","unit":"L"},{"key":"Vtop","meaning":"top value of the volume scale","unit":"L"},{"key":"hasLastRun","meaning":"whether a previous run's result is stored","unit":""},{"key":"lastRunPeakQT","meaning":"peak sum of Q/T in the previous run","unit":"J/K"}]};
-// A reversible Carnot cycle of 0.4 mol of a monatomic ideal gas (γ = 5/3), V1 = 2 L fixed.
-// Every number drawn or read out comes from cycle() / legAt() / evalAt() below.
-const R = 8.314, NMOL = 0.4, NR = NMOL * R;            // J/K
-const V1 = 2;                                           // L, start of the hot stroke
-const ST = 1.25, MV = 0.25;                             // display time per stroke, per move between stations
-const LAP = 4 * (ST + MV), LAPS = 3, T_END = LAPS * LAP;
-const STAGE_START = [0, ST + MV, 2 * (ST + MV), 3 * (ST + MV)];
-const STAGE_END = STAGE_START.map((a) => a + ST);
-const STATION_POS = [-1, 0, 1, 0];                      // hot block, pad, cold block, pad
-const STAGE_NAME = ['hot isotherm', 'expansion adiabat', 'cold isotherm', 'compression adiabat'];
-const VLADDER = [4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150];
-const QMAX = 8000, QTMAX = 5, J_PER_PX = 90;            // meter ranges (from the control extremes); heat-arrow width scale
-// scene geometry, world units (about 10 cm each)
-const STATION = 2.9, BLOCK_TOP = 1.4, YB = 1.75, H = 7.0, PT = 0.35;
-// P–V graph (log axes) fixed from the control extremes
-const LX0 = Math.log10(1.5), LX1 = Math.log10(150), LY0 = Math.log10(4), LY1 = Math.log10(3000);
-
-const PAL = { card: { dark: '#f6f7f9', light: '#f6f7f9' } };   // the graph card is light in every setting
+window.__SIM_MANIFEST = {"title":"Carnot Cycle Entropy","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"Th","type":"slider","label":"Hot reservoir temperature","quantity":"temperature","min":600,"max":1200,"step":10,"default":1200,"decimals":0,"unit":"K","help":"Sets the hot block's temperature; the gas starts the cycle at it.","group":"The reservoirs","info":"Sets how hot the hot block is","domId":"p-Th"},{"id":"Tc","type":"slider","label":"Cold reservoir temperature","quantity":"temperature","min":200,"max":500,"step":10,"default":300,"decimals":0,"unit":"K","help":"Sets the cold block's temperature, where the gas gives out heat.","group":"The reservoirs","info":"Sets how cold the cold block is","domId":"p-Tc"},{"id":"V2","type":"slider","label":"Volume at the end of the hot expansion","quantity":"volume","min":15,"max":40,"step":1,"default":20,"decimals":0,"unit":"L","help":"Sets how far the gas expands on the hot block, from 10 L.","group":"The gas","info":"Sets how far the hot expansion goes","domId":"p-V2"}],"readouts":[{"id":"sumq","label":"Net heat taken in","key":"sumQ","decimals":0,"unit":"J","from":0,"domId":"ro-sumq","rowId":"row-sumq"},{"id":"sumqt","label":"Heat over temperature, summed","key":"sumQT","decimals":2,"unit":"J/K","highlight":true,"from":4,"domId":"ro-sumqt","rowId":"row-sumqt"},{"id":"laps","label":"Laps completed","key":"laps","decimals":0,"unit":"","from":2,"domId":"ro-laps","rowId":"row-laps"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"pv","aspect":null}],"stage":[],"steps":[{"set":{"Th":1200,"Tc":300,"V2":20},"restart":true,"pause":true},{"set":{"Th":1200,"Tc":300,"V2":20},"restart":true,"pause":true},{"set":{"Th":1200,"Tc":300,"V2":20},"restart":true,"pause":true,"try":["play"]},{"set":{"Th":1200,"Tc":300,"V2":20}},{"set":{"Th":1200,"Tc":300,"V2":20},"restart":true,"pause":true},{"set":{"Th":1200,"Tc":300,"V2":20},"restart":true,"pause":true,"try":["play","Tc"]},{"set":{"Th":1200,"Tc":300,"V2":20}},{"set":{"V2":40},"restart":true,"play":true,"try":["Th","Tc","V2"]}],"audit":null,"tutor":[{"id":"hideEntropy","type":"toggle","default":false,"what":"Hides the heat over temperature gauge and its return label"},{"id":"returnTags","type":"toggle","default":true,"what":"Shows the labels under the gauges when the gas is back at its start"}],"keep":{"canvas":"pv","readouts":["sumq"]},"parts":[{"name":"net heat gauge","label":"net heat gauge","what":"Tall gauge showing the total heat the gas has taken in so far, added up over every lap."},{"name":"heat over temperature gauge","label":"Q over T gauge","what":"Tall gauge showing the running sum of each heat divided by the temperature at which it crossed, which is the entropy change."},{"name":"hot reservoir","label":"hot reservoir","what":"Red block labelled T_h that slides under the cylinder and feeds heat into the gas at the hot temperature."},{"name":"insulating pad","label":"insulating pad","what":"Grey pad slid under the cylinder during the adiabatic stages so that no heat crosses."},{"name":"cold reservoir","label":"cold reservoir","what":"Blue block labelled T_c that slides under the cylinder and takes heat out of the gas at the cold temperature."},{"name":"gas","label":"gas","what":"Fixed amount of ideal monatomic gas in the cylinder, shaded red when hot and blue when cold."},{"name":"piston","label":"piston","what":"Frictionless piston whose height shows the gas volume, drawn in proportion to the logarithm of volume."},{"name":"cylinder","label":"cylinder","what":"Upright steel cylinder holding the gas, which runs through the four Carnot stages inside it."},{"name":"volume scale","label":"volume scale","what":"Scale beside the cylinder for reading the gas volume from the piston height, marked on a logarithmic spacing."},{"name":"heat arrows","label":"heat arrows","what":"Thick arrows showing heat flowing into the gas from the hot block or out to the cold block."},{"name":"lap counter","label":"lap counter","what":"Counter showing how many full Carnot cycles the gas has completed."},{"name":"pressure volume graph","label":"pressure volume graph","what":"Small log-log plot of pressure against volume, tracing the Carnot loop of two isotherms and two adiabats."},{"name":"hot isotherm line","label":"hot isotherm","what":"Curve on the pressure volume graph marking states at the hot reservoir temperature, labelled T_h."},{"name":"cold isotherm line","label":"cold isotherm","what":"Curve on the pressure volume graph marking states at the cold reservoir temperature, labelled T_c."},{"name":"state dot","label":"state dot","what":"Dot on the pressure volume graph marking the gas's current pressure and volume as it travels the loop."}],"state":[{"key":"V","meaning":"current gas volume","unit":"L"},{"key":"P","meaning":"current gas pressure","unit":"kPa"},{"key":"gasT","meaning":"current gas temperature","unit":"K"},{"key":"sumQ","meaning":"net heat taken in so far, summed over laps","unit":"J"},{"key":"sumQT","meaning":"running sum of heat divided by temperature (entropy change)","unit":"J/K"},{"key":"laps","meaning":"number of completed cycles","unit":""},{"key":"stage","meaning":"name of the current cycle stage","unit":""},{"key":"stageIndex","meaning":"number of the current stage, 1 to 4","unit":""},{"key":"stageQ","meaning":"heat crossing in the current stage","unit":"J"},{"key":"stageT","meaning":"temperature at which the current stage's heat crosses","unit":"K"},{"key":"stageQT","meaning":"current stage's heat divided by its temperature","unit":"J/K"},{"key":"heatDir","meaning":"direction of heat flow now: into gas, out, or none","unit":""},{"key":"backAtStart","meaning":"whether the gas is back at its starting state","unit":""},{"key":"ended","meaning":"whether the run has stopped","unit":""},{"key":"Qh","meaning":"heat taken in on the hot isotherm per lap","unit":"J"},{"key":"Qc","meaning":"heat given out on the cold isotherm per lap","unit":"J"},{"key":"QhOverTh","meaning":"hot-stage heat divided by hot temperature","unit":"J/K"},{"key":"QcOverTc","meaning":"cold-stage heat divided by cold temperature","unit":"J/K"},{"key":"netPerLap","meaning":"net heat taken in each lap, equal to work done","unit":"J"},{"key":"V3","meaning":"volume at the end of the adiabatic expansion","unit":"L"},{"key":"V4","meaning":"volume at the end of the cold compression","unit":"L"},{"key":"entropyBackToZero","meaning":"whether the summed Q/T has returned to zero after a lap","unit":""}]};
+// Reversible Carnot cycle of a monatomic ideal gas (nR = 3.333 J/K, about 0.40 mol; γ = 5/3).
+// ONE physics site: cycle() + point() give V (L), T (K), the heat taken in so far this lap (J) and Σ Q/T (J/K),
+// all in closed form at the absolute run time; derive() and both painters read only these.
+const NR = 3.333;                 // J/K
+const V1 = 10;                    // L, start of the hot expansion
+const G1 = 1.5;                   // 1/(γ − 1)
+const VB = 4, VMAX = 640;         // L: the piston's log-height scale, fixed over every setting
+const LNVB = Math.log(VB), LNVMAX = Math.log(VMAX);
+const QMAX = 5545;                // J: the largest hot-stage heat the controls reach (1200 K, 40 L)
+const DW = 0.8, PR = 1.4, SW = 0.3;            // display s: rest at the start state, each stage, each block swap
+const LAP = DW + 4 * PR + 3 * SW, LAPS = 3, TEND = LAPS * LAP - DW;
+const BLOCK = [0, 1, 2, 1];       // which block is under the cylinder: hot, pad, cold, pad
+const NAMES = ['hot isotherm', 'adiabatic expansion', 'cold isotherm', 'adiabatic compression'];
+const LADDER = [1000, 2000, 4000, 6000, 8000, 12000, 16000, 20000, 24000];
+const PAL = { card: { dark: '#f3f5f8', light: '#f3f5f8' } };   // the graph card is a light card in every setting
+const ease = (u) => u * u * (3 - 2 * u);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const clean = (x) => (Math.abs(x) < 1e-9 ? 0 : x);
-const fmtTick = (x) => (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(1));
-const fmtLog = (x) => { const val = Math.pow(10, x); return val >= 10 ? String(Math.round(val)) : String(Math.round(val * 10) / 10); };
-function vStep(Vtop) { for (const s of [0.5, 1, 2, 5, 10, 20, 25, 50]) if (Vtop / s <= 8) return s; return 50; }
 
-// The cycle at these settings: corner volumes (L), heats (J), entropy step (J/K)
 function cycle(p) {
-  const Th = p.hotT, Tc = p.coldT, V2 = p.vMax, r = Math.pow(Th / Tc, 1.5);
-  const V3 = V2 * r, V4 = V1 * r, lnr = Math.log(V2 / V1);
-  const Qh = NR * Th * lnr, Qc = NR * Tc * lnr, dS = NR * lnr;
-  let Vtop = VLADDER[VLADDER.length - 1];
-  for (const x of VLADDER) if (x >= 1.08 * V3) { Vtop = x; break; }
-  return { Th, Tc, V2, V3, V4, Qh, Qc, W: Qh - Qc, dS, Vtop };
+  const Th = p.Th, Tc = p.Tc, V2 = p.V2;
+  const k = Math.pow(Th / Tc, G1), lnr = Math.log(V2 / V1);
+  const Qh = NR * Th * lnr, Qc = -NR * Tc * lnr, Sh = NR * lnr;
+  const peak = (LAPS - 1) * (Qh + Qc) + Qh;
+  let F = LADDER[LADDER.length - 1];
+  for (const f of LADDER) if (f >= 1.06 * peak) { F = f; break; }
+  return { Th, Tc, V2, V3: V2 * k, V4: V1 * k, k, lnr, Qh, Qc, Sh, net: Qh + Qc, F };
 }
-
-// One stroke n (1..4) at fraction f: volume (L), temperature (K), lap running totals Q (J) and Q/T (J/K)
-function legAt(c, n, f) {
-  f = clamp(f, 0, 1);
-  if (n === 1) { const V = V1 + (c.V2 - V1) * f; return { V, T: c.Th, Q: NR * c.Th * Math.log(V / V1), QT: NR * Math.log(V / V1) }; }
-  if (n === 2) { const V = c.V2 + (c.V3 - c.V2) * f; return { V, T: c.Th * Math.pow(c.V2 / V, 2 / 3), Q: c.Qh, QT: c.dS }; }
-  if (n === 3) {
-    if (f >= 1) return { V: c.V4, T: c.Tc, Q: c.W, QT: 0 };
-    const V = c.V3 + (c.V4 - c.V3) * f, l = Math.log(c.V3 / V);
-    return { V, T: c.Tc, Q: c.Qh - NR * c.Tc * l, QT: c.dS - NR * l };
-  }
-  if (f >= 1) return { V: V1, T: c.Th, Q: c.W, QT: 0 };
-  const V = c.V4 + (V1 - c.V4) * f;
-  return { V, T: c.Tc * Math.pow(c.V4 / V, 2 / 3), Q: c.W, QT: 0 };
+// the state a fraction u along stage seg; Q and S are the totals taken in since the lap began
+function point(c, seg, u) {
+  if (seg === 0) return { V: V1 * Math.exp(c.lnr * u), T: c.Th, Q: c.Qh * u, S: c.Sh * u };
+  if (seg === 1) return { V: c.V2 * Math.pow(c.k, u), T: c.Th * Math.pow(c.Tc / c.Th, u), Q: c.Qh, S: c.Sh };
+  if (seg === 2) return { V: c.V3 * Math.exp(-c.lnr * u), T: c.Tc, Q: c.Qh + c.Qc * u, S: c.Sh * (1 - u) };
+  return { V: c.V4 * Math.pow(c.k, -u), T: c.Tc * Math.pow(c.Th / c.Tc, u), Q: c.Qh + c.Qc, S: 0 };
 }
-
-// The whole run at display time t
-function evalAt(c, t) {
-  const lap = Math.min(LAPS, Math.floor(t / LAP + 1e-9));
-  const ph = lap >= LAPS ? 0 : Math.max(0, t - lap * LAP);
-  if (lap >= LAPS) {   // the run has ended: the gas is closed at its start (V1, T_h) on the hot block, every stroke done
-    return { lap, ph, n: 4, f: 1, inStage: false, moving: false, pos: -1, V: V1, T: c.Th, sumQ: LAPS * c.W, sumQT: 0,
-             laps: LAPS, stagesDone: LAPS * 4, peakQ: (LAPS - 1) * c.W + c.Qh, peakQT: c.dS };
+function at(c, t) {
+  const ended = t >= TEND - 1e-9;
+  const tp = clamp(t, 0, TEND) + DW;
+  let lap = Math.floor(tp / LAP + 1e-9);
+  const laps = Math.min(lap, LAPS);
+  if (lap >= LAPS) lap = LAPS - 1;
+  const tau = tp - lap * LAP;
+  let seg = 0, u = 0, pos = 0, inProc = false, dwell = false;
+  if (tau < DW) { dwell = true; pos = lap === 0 ? 0 : 1 - ease(Math.min(1, tau / SW)); }
+  else {
+    const rel = tau - DW;
+    seg = Math.min(3, Math.floor(rel / (PR + SW)));
+    const loc = rel - seg * (PR + SW);
+    if (loc <= PR) { u = loc / PR; inProc = true; pos = BLOCK[seg]; }
+    else { u = 1; const nx = seg < 3 ? BLOCK[seg + 1] : BLOCK[seg]; pos = BLOCK[seg] + (nx - BLOCK[seg]) * ease(clamp((loc - PR) / SW, 0, 1)); }
   }
-  let n = 1, f = 0, pos = -1, inStage = true, moving = false;
-  for (let k = 3; k >= 0; k--) {
-    if (ph >= STAGE_START[k]) {
-      n = k + 1;
-      if (ph < STAGE_END[k]) { f = (ph - STAGE_START[k]) / ST; pos = STATION_POS[k]; }
-      else {
-        f = 1; inStage = false; moving = true;
-        const m = clamp((ph - STAGE_END[k]) / MV, 0, 1), e = m * m * (3 - 2 * m);
-        const a = STATION_POS[k], b = STATION_POS[(k + 1) % 4];
-        pos = a + (b - a) * e;
-      }
-      break;
-    }
-  }
-  const st = legAt(c, n, f);
-  let ends = 0; if (lap < LAPS) for (let k = 0; k < 4; k++) if (ph >= STAGE_END[k] - 1e-9) ends++;
-  const sumQ = lap * c.W + st.Q, sumQT = clean(st.QT);
-  const cur = ph >= STAGE_END[0] ? lap * c.W + c.Qh : sumQ;
-  const peakQ = Math.max(cur, lap > 0 ? (lap - 1) * c.W + c.Qh : 0);
-  const peakQT = t >= STAGE_END[0] - 1e-9 ? c.dS : sumQT;
-  return { lap, ph, n, f, inStage, moving, pos, V: st.V, T: st.T, sumQ, sumQT,
-           laps: lap + (ends >= 4 ? 1 : 0), stagesDone: lap * 4 + ends, peakQ, peakQT };
-}
-
-// The run before this one (a reference for the Q/T meter): its hot-stroke Q/T
-let PREV = null, CUR = null;
-
-function fatArrow(g, x, yTail, yHead, w, role, alpha) {
-  const dir = Math.sign(yHead - yTail) || 1, L = Math.abs(yHead - yTail);
-  const hw = w / 2, headHW = hw + Math.max(6, w * 0.3), headL = Math.min(L * 0.55, Math.max(12, w * 0.55));
-  const yNeck = yHead - dir * headL;
-  const pts = [[x - hw, yTail], [x + hw, yTail], [x + hw, yNeck], [x + headHW, yNeck], [x, yHead], [x - headHW, yNeck], [x - hw, yNeck]];
-  const ctx = g.ctx; ctx.save(); ctx.globalAlpha = alpha; ctx.lineJoin = 'round';
-  ctx.beginPath(); pts.forEach((pt, i) => (i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]))); ctx.closePath();
-  ctx.lineWidth = 5; ctx.strokeStyle = g.rgba('grid', 1); ctx.stroke();      // light halo off the blocks and the gas
-  ctx.fillStyle = g.rgba(role, 1); ctx.fill();                                 // solid, opaque body: its width reads
-  ctx.lineWidth = 1; ctx.strokeStyle = g.rgba('ink', 0.75); ctx.stroke();
-  ctx.restore();
+  const pt = point(c, seg, u);
+  let sumQT = pt.S; if (Math.abs(sumQT) < 1e-9) sumQT = 0;
+  const heatDir = inProc && u > 0 && u < 1 ? (seg === 0 ? 1 : seg === 2 ? -1 : 0) : 0;
+  return { lap, laps, seg, u, pos, dwell, ended, V: pt.V, T: pt.T, sumQ: lap * c.net + pt.Q, sumQT,
+           heatDir, back: laps >= 1 && (dwell || ended) };
 }
 
 Kit.sim({
-  state(p, kit, reason) {
-    if (CUR && CUR.s1) PREV = { dS: CUR.dS };
-    const c = cycle(p);
-    CUR = { s1: false, dS: c.dS };
-    return { t: 0, ended: false };
-  },
+  state(p, kit) { return { t: 0, ended: false }; },
 
   advance(s, p, dt, kit) {
-    s.t = Math.min(T_END, s.t + dt);
-    if (CUR && s.t >= STAGE_END[0]) CUR.s1 = true;
-    if (s.t >= T_END) { s.ended = true; kit.pause(); }
+    if (s.ended) return;
+    s.t += dt;
+    if (s.t >= TEND) { s.t = TEND; s.ended = true; kit.pause(); }   // three laps run: ▶ starts again
   },
 
-  onParam(id, value, s, p, kit) { return 'restart'; },
+  onParam(id, v, s, p, kit) { return 'restart'; },
 
   derive(s, p, kit) {
-    const c = cycle(p), e = evalAt(c, s.t);
-    const contact = e.moving ? 'moving' : (e.pos < -0.5 ? 'hot' : e.pos > 0.5 ? 'cold' : 'pad');
+    const c = cycle(p), a = at(c, s.t);
+    const stageQ = a.seg === 0 ? c.Qh : a.seg === 2 ? c.Qc : 0;
+    const stageT = a.seg === 0 ? c.Th : a.seg === 2 ? c.Tc : 0;
     return {
-      t: s.t, sumQ: e.sumQ, sumQT: e.sumQT, gasT: e.T, VL: e.V, PkPa: NR * e.T / e.V,
-      stage: e.n, stageName: STAGE_NAME[e.n - 1], stageF: e.f, inStage: e.inStage, moving: e.moving, pos: e.pos, contact,
-      heatIn: e.inStage && e.n === 1 && e.f > 0, heatOut: e.inStage && e.n === 3 && e.f > 0,
-      laps: e.laps, stagesDone: e.stagesDone, lapClosed: e.laps >= 1, ended: !!s.ended,
-      s1Done: s.t >= STAGE_END[0] - 1e-9, s2Done: s.t >= STAGE_END[1] - 1e-9, s3Done: s.t >= STAGE_END[2] - 1e-9, s4Done: s.t >= STAGE_END[3] - 1e-9,
-      Qh: c.Qh, Qc: c.Qc, QhOverTh: c.dS, QcOverTc: c.dS, workPerLap: c.W,
-      netAtLapEnd: e.laps * c.W, sumQTAtLapEnd: 0,
-      peakQ: e.peakQ, peakQT: e.peakQT,
-      V2: c.V2, V3: c.V3, V4: c.V4, Vtop: c.Vtop,
-      hasLastRun: !!PREV, lastRunPeakQT: PREV ? PREV.dS : 0,
+      t: s.t, V: a.V, P: NR * a.T / a.V, gasT: a.T,
+      sumQ: a.sumQ, sumQT: a.sumQT, laps: a.laps,
+      stage: NAMES[a.seg], stageIndex: a.seg + 1, stageQ, stageT, stageQT: stageT ? stageQ / stageT : 0,
+      heatDir: a.heatDir, carriage: a.pos, backAtStart: a.back, ended: s.ended,
+      Qh: c.Qh, Qc: c.Qc, QhOverTh: c.Sh, QcOverTc: -c.Sh, netPerLap: c.net,
+      V3: c.V3, V4: c.V4, gaugeFull: c.F,
+      entropyBackToZero: a.back && Math.abs(a.sumQT) < 0.005
     };
   },
 
   paint: {
     scene(g, s, p, q, kit) {
-      const k2 = kit.k2, ctx = g.ctx, tu = kit.tutor || {}, c = cycle(p);
-      const v = k2.fit(g, [{ x0: -6.5, x1: 12.4, y0: -2.1, y1: 10.1 }], { fill: 0.94 });
+      const k2 = kit.k2, ctx = g.ctx, c = cycle(p);
+      const v = k2.fit(g, [{ x0: -5.6, x1: 4.9, y0: -0.5, y1: 8.1 }], { fill: 0.94 });
       k2.setting(g, 'lab', { floorY: v.y(0) });
-      const X = (x) => v.x(x), Y = (y) => v.y(y), U = (d) => v.len(d);
-      const box = (x0, y0, x1, y1) => ({ x: X(Math.min(x0, x1)), y: Y(Math.max(y0, y1)), w: U(Math.abs(x1 - x0)), h: U(Math.abs(y1 - y0)) });
-      const paint = (mat, b, o) => k2.mat.paint(ctx, mat, b, Object.assign({ shape: 'rect' }, o || {}));
-      const cx = STATION * q.pos, hg = q.VL / c.Vtop * H, yP = YB + hg;
+      const box = (x0, y0, x1, y1) => ({ x: v.x(x0), y: v.y(y1), w: v.len(x1 - x0), h: v.len(y1 - y0) });
+      const tut = kit.tutor || {};
+      const hideS = !!tut.hideEntropy || (!kit.free && kit.step >= 1 && kit.step <= 3);
+      const showTags = tut.returnTags !== false;
+      const fmt = (x, d, u, o) => kit.fmt(x, d, u, o);
 
-      // ── the volume scale: a ruler on a post, reading the piston level in litres
-      const RX0 = -5.5, RX1 = -5.0;
-      paint('steel', box(-5.3, 0.1, -5.2, YB - 0.1));
-      paint('steel', box(-5.65, 0, -4.85, 0.12));
-      paint('pine', box(RX0, YB - 0.1, RX1, YB + H + 0.1));
-      const vs = vStep(c.Vtop), half = vs / 2;
-      for (let i = 0; i * half <= c.Vtop + 1e-9; i++) {
-        const Vv = i * half, y = Y(YB + Vv / c.Vtop * H), major = i % 2 === 0;
-        g.line(X(RX1), y, X(RX1) - U(major ? 0.24 : 0.13), y, { color: 'ink', width: major ? 1.4 : 1 });
-        if (major) g.label(fmtTick(Vv), X(RX0) - 4, y, { size: 12, font: 'mono', color: 'ink', anchor: 'e', avoid: false });
+      // ---- the two wall gauges (behind the bench action)
+      const gauge = (gx, frac, F, ticks, tickFmt, role, title, shown, name) => {
+        const o = 0.4;
+        const pb = box(gx - 0.65, 1.2 + o, gx + 0.65, 7.0 + o);
+        k2.mat.paint(ctx, 'aluminium', pb, { shape: 'rect' });
+        const z0 = 1.55 + o, z1 = 6.05 + o;
+        k2.mat.paint(ctx, 'glass', box(gx + 0.08, 1.45 + o, gx + 0.42, 6.15 + o), { shape: 'rect' });
+        const lev = z0 + (z1 - z0) * clamp(frac, 0, 1);
+        if (lev > z0 + 1e-4) g.rect(v.x(gx + 0.12), v.y(lev), v.len(0.26), v.y(z0) - v.y(lev), { fill: role });
+        for (const tk of ticks) {
+          const y = v.y(z0 + (z1 - z0) * tk / F);
+          g.line(v.x(gx - 0.02), y, v.x(gx + 0.08), y, { color: 'inkMid', width: 1 });
+          g.label(tickFmt(tk), v.x(gx - 0.06), y, { anchor: 'e', size: 12, font: 'mono', avoid: false });
+        }
+        const db = box(gx - 0.56, 6.3 + o, gx + 0.56, 6.86 + o);
+        g.rect(db.x, db.y, db.w, db.h, { fill: g.rgba('ink', 0.06), color: 'inkMid', radius: 3 });
+        g.label(shown, db.x + db.w / 2, db.y + db.h / 2, { anchor: 'c', size: 13, font: 'mono', color: role, avoid: false });
+        g.label(title, v.x(gx), v.y(7.12 + o), { anchor: 's', size: 13 });
+        g.region(name, box(gx - 0.8, 1.15, gx + 0.8, 8.0));
+      };
+      const F = c.F, qTicks = [0, F / 4, F / 2, 3 * F / 4, F];
+      gauge(-4.6, q.sumQ / F, F, qTicks, (x) => String(Math.round(x)), 'series2', 'net heat ΣQ (J)', fmt(q.sumQ, 0, 'J'), 'net heat gauge');
+      if (!hideS) gauge(-2.6, q.sumQT / 5, 5, [0, 1, 2, 3, 4, 5], (x) => String(x), 'primary', 'Σ Q/T (J/K)', fmt(q.sumQT, 2, 'J/K'), 'heat over temperature gauge');
+
+      // ---- the sliding row of blocks: hot reservoir, insulating pad, cold reservoir
+      const BW = 1.85, BH = 1.0;
+      k2.mat.paint(ctx, 'aluminium', box(-4.75, 0, 4.75, 0.1), { shape: 'rect' });
+      const blockNames = ['hot reservoir', 'insulating pad', 'cold reservoir'];
+      for (let i = 0; i < 3; i++) {
+        const cx = (i - q.carriage) * BW, b = box(cx - BW / 2 + 0.03, 0.1, cx + BW / 2 - 0.03, BH);
+        if (i === 0) k2.mat.paint(ctx, 'painted', b, { shape: 'rect', color: 'bad' });
+        else if (i === 1) k2.mat.paint(ctx, 'painted', b, { shape: 'rect', color: 'neutral' });
+        else k2.mat.paint(ctx, 'painted', b, { shape: 'rect', color: 'blue' });
+        g.region(blockNames[i], b);
       }
-      g.label('litres', X((RX0 + RX1) / 2), Y(YB + H + 0.4), { size: 12, color: 'inkMid', anchor: 'c', avoid: false });
-      const yi = Y(yP);
-      g.polygon([[X(RX1) + 1, yi], [X(RX1) + 9, yi - 5], [X(RX1) + 9, yi + 5]], { fill: 'ink' });
-      g.line(X(RX1) + 10, yi, X(cx - 1.32), yi, { color: 'neutral', width: 1, dash: [2, 4] });
-      g.region('volume scale', box(RX0 - 0.75, YB - 0.15, RX1 + 0.2, YB + H + 0.65));
 
-      // ── the thermometer lead (behind the blocks)
-      const p0 = [X(cx + 1.48), Y(1.58)], p1 = [X(4.72), Y(0.75)];
-      ctx.save(); ctx.strokeStyle = g.rgba('inkMid', 1); ctx.lineWidth = 2.5; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.quadraticCurveTo((p0[0] + p1[0]) / 2, Y(0.1), p1[0], p1[1]); ctx.stroke(); ctx.restore();
+      // ---- the cylinder: copper base, gas column (height ∝ ln V), steel walls, piston and rod
+      const GB = 1.14, HC = 4.7, PT = 0.3, CT = GB + HC + PT + 0.12;
+      k2.mat.paint(ctx, 'copper', box(-1.0, BH, 1.0, GB), { shape: 'rect' });
+      const gasTop = GB + HC * (Math.log(q.V) - LNVB) / (LNVMAX - LNVB);
+      const f = clamp((Math.log(1200) - Math.log(q.gasT)) / (Math.log(1200) - Math.log(200)), 0, 1);
+      let gasCol; try { gasCol = g.mix('bad', 'blue', f); } catch (e) { gasCol = f < 0.5 ? 'bad' : 'blue'; }
+      ctx.save(); ctx.globalAlpha = 0.82;
+      g.rect(v.x(-0.77), v.y(gasTop), v.len(1.54), v.y(GB) - v.y(gasTop), { fill: gasCol });
+      ctx.restore();
+      g.region('gas', box(-0.77, GB, 0.77, gasTop));
+      k2.mat.paint(ctx, 'steel', box(-0.92, GB, -0.77, CT), { shape: 'rect', axis: 'v' });
+      k2.mat.paint(ctx, 'steel', box(0.77, GB, 0.92, CT), { shape: 'rect', axis: 'v' });
+      k2.mat.paint(ctx, 'steel', box(-1.0, CT - 0.1, -0.77, CT), { shape: 'rect' });
+      k2.mat.paint(ctx, 'steel', box(0.77, CT - 0.1, 1.0, CT), { shape: 'rect' });
+      k2.mat.paint(ctx, 'steel', box(-0.77, gasTop, 0.77, gasTop + PT), { shape: 'rect' });
+      for (const dy of [0.1, 0.2]) g.line(v.x(-0.77), v.y(gasTop + dy), v.x(0.77), v.y(gasTop + dy), { color: 'inkMid', width: 1 });
+      const rodTop = gasTop + PT + 1.25;
+      k2.mat.paint(ctx, 'steel', box(-0.09, gasTop + PT, 0.09, rodTop), { shape: 'rect', axis: 'v' });
+      k2.mat.paint(ctx, 'steel', box(-0.2, rodTop, 0.2, rodTop + 0.18), { shape: 'round' });
+      g.region('piston', box(-0.77, gasTop, 0.77, rodTop + 0.18));
+      g.region('cylinder', box(-1.0, BH, 1.0, CT));
 
-      // ── the three stations: hot reservoir, insulating pad, cold reservoir
-      const hotB = box(-4.33, 0, -1.48, BLOCK_TOP), padB = box(-1.42, 0, 1.42, BLOCK_TOP), coldB = box(1.48, 0, 4.33, BLOCK_TOP);
-      paint('painted', hotB, { color: 'bad' });
-      paint('ceramic', padB);
-      paint('painted', coldB, { color: 'blue' });
-      g.label('T_h = ' + kit.fmt(c.Th, 0, 'K'), X(-STATION), Y(0.32), { size: 13, color: 'ink', anchor: 'c', backing: true, avoid: false });
-      g.label('insulator', X(0), Y(0.32), { size: 13, color: 'ink', anchor: 'c', backing: true, avoid: false });
-      g.label('T_c = ' + kit.fmt(c.Tc, 0, 'K'), X(STATION), Y(0.32), { size: 13, color: 'ink', anchor: 'c', backing: true, avoid: false });
-      g.region('hot reservoir', hotB);
-      g.region('insulating pad', padB);
-      g.region('cold reservoir', coldB);
+      // ---- the volume scale on the cylinder (log, as the piston moves)
+      const yV = (V) => GB + HC * (Math.log(V) - LNVB) / (LNVMAX - LNVB);
+      k2.mat.paint(ctx, 'ceramic', box(0.94, GB, 1.18, GB + HC), { shape: 'rect' });
+      for (const V of [30, 40, 60, 70, 80, 90, 300, 400]) g.line(v.x(0.94), v.y(yV(V)), v.x(1.04), v.y(yV(V)), { color: 'inkMid', width: 1 });
+      for (const V of [10, 20, 50, 100, 200, 500]) {
+        g.line(v.x(0.94), v.y(yV(V)), v.x(1.12), v.y(yV(V)), { color: 'ink', width: 1.2 });
+        g.label(V === 500 ? '500 L' : String(V), v.x(1.24), v.y(yV(V)), { anchor: 'w', size: 12, font: 'mono', avoid: false });
+      }
+      g.region('volume scale', box(0.94, GB, 1.9, GB + HC));
 
-      // ── each stroke's Q and Q/T, written under its station once that stroke is done
-      const sg = (val, d, u) => { const x = Math.abs(val) < 0.5 * Math.pow(10, -d) ? 0 : val; return (x > 0 ? '+' : '') + kit.fmt(x, d, u); };
-      // a still callout below its own station (one line per station); hidden while that station's stroke is running again
-      const tag = (xc, n, name, station, side, shown, Qv, QTv) => {
-        g.region(name, box(xc - 1.45, -1.35, xc + 1.45, 0));
-        if (tu.hideStageValues || !shown || (q.inStage && q.stage === n)) return;
-        const txt = 'Q ' + sg(Qv, 0, 'J') + (tu.hideEntropy ? '' : ', Q/T ' + sg(QTv, 2, 'J/K'));
-        k2.callout(g, txt, station, { side });
-      };
-      tag(-STATION, 1, 'hot stroke result', 'hot reservoir', 'sw', q.s1Done, c.Qh, c.dS);
-      tag(0, 2, 'pad stroke result', 'insulating pad', 's', q.s2Done, 0, 0);
-      tag(STATION, 3, 'cold stroke result', 'cold reservoir', 'se', q.s3Done, -c.Qc, -c.dS);
-
-      // ── the cylinder: glass tube, gas, copper base, steel piston
-      paint('glass', box(cx - 1.3, YB, cx + 1.3, YB + H));
-      const frac = clamp((q.gasT - c.Tc) / Math.max(1, c.Th - c.Tc), 0, 1);
-      const gb = box(cx - 1.18, YB, cx + 1.18, yP);
-      ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = g.mix('blue', 'bad', frac); ctx.fillRect(gb.x, gb.y, gb.w, gb.h); ctx.restore();
-      paint('copper', box(cx - 1.36, BLOCK_TOP, cx + 1.36, YB));
-      paint('brass', box(cx + 1.36, 1.5, cx + 1.52, 1.66));
-      const pistonB = box(cx - 1.18, yP, cx + 1.18, yP + PT);
-      paint('steel', pistonB);
-      paint('steel', box(cx - 0.09, yP + PT, cx + 0.09, yP + PT + 0.95));
-      paint('rubber', box(cx - 0.36, yP + PT + 0.95, cx + 0.36, yP + PT + 1.15), { shape: 'round' });
-      paint('glass', box(cx - 1.3, YB, cx - 1.18, YB + H));
-      paint('glass', box(cx + 1.18, YB, cx + 1.3, YB + H));
-      paint('steel', box(cx - 1.38, YB + H, cx + 1.38, YB + H + 0.1));
-      const ym = Y(YB + V1 / c.Vtop * H);
-      g.line(X(cx - 1.5), ym, X(cx + 1.5), ym, { color: 'ink', width: 1.5, dash: [5, 4] });
-      g.region('gas', { x: gb.x, y: Math.min(gb.y, gb.y + gb.h - 10), w: gb.w, h: Math.max(10, gb.h) });
-      g.region('piston', box(cx - 1.18, yP, cx + 1.18, yP + PT + 1.15));
-      g.region('starting mark', { x: X(cx - 1.5), y: ym - 5, w: U(3.0), h: 10 });
-      g.region('cylinder', box(cx - 1.4, BLOCK_TOP, cx + 1.4, YB + H + 0.1));
-
-      // ── heat crossing the base: width proportional to this stroke's heat, one scale for every setting
-      const into = YB + Math.min(0.3, 0.8 * hg);
-      const heatInR = box(-STATION - 1.1, 0.7, -STATION + 1.1, 2.15);
-      const heatOutR = box(STATION - 1.1, 0.7, STATION + 1.1, 2.15);
-      g.region('heat in arrow', heatInR);
-      g.region('heat out arrow', heatOutR);
-      const fade = clamp(q.stageF / 0.06, 0, 1);
-      const yTail = Math.min(Y(0.75), Y(0.32) - 14);   // above the station labels, never through them
-      if (q.heatIn) fatArrow(g, X(cx), yTail, Y(into), c.Qh / J_PER_PX, 'warning', fade);
-      if (q.heatOut) fatArrow(g, X(cx), Y(into), yTail, c.Qc / J_PER_PX, 'warning', fade);
-      g.key([{ text: 'heat crossing the base', color: 'warning', mark: 'arrow' }]);
-
-      // ── the gas thermometer on the bench
-      const thB = box(4.62, 0, 6.15, 1.15);
-      paint('plastic', thB, { shape: 'round', color: 'neutral' });
-      const scr = box(4.76, 0.33, 6.01, 0.98);
-      g.rect(scr.x, scr.y, scr.w, scr.h, { fill: 'grid', color: 'inkMid', radius: 3 });
-      g.label(kit.fmt(q.gasT, 0, 'K'), scr.x + scr.w / 2, scr.y + scr.h / 2, { size: 14, font: 'mono', color: 'ink', anchor: 'c', backing: true, avoid: false });
-      g.region('gas thermometer', thB);
-
-      // ── the two bar meters
-      const meter = (x0, title, name, key, val, max, minor, major, unit, dec, role, hide, lapEnd) => {
-        paint('aluminium', box(x0, 0, x0 + 1.9, 9.0));
-        const tx0 = x0 + 0.95, tx1 = x0 + 1.6, TY0 = 1.45, TY1 = 8.35;
-        const yOf = (w) => TY0 + clamp(w / max, 0, 1) * (TY1 - TY0);
-        const tb = box(tx0, TY0, tx1, TY1);
-        g.rect(tb.x, tb.y, tb.w, tb.h, { fill: g.rgba('ink', 0.06), color: 'inkMid' });
-        for (let i = 0; i * minor <= max + 1e-9; i++) {
-          const w = i * minor, y = Y(yOf(w)), isMaj = Math.abs(w / major - Math.round(w / major)) < 1e-6;
-          g.line(X(tx0) - U(isMaj ? 0.2 : 0.11), y, X(tx0), y, { color: 'ink', width: isMaj ? 1.4 : 1 });
-          if (isMaj) g.label(fmtTick(w), X(tx0) - U(0.25), y, { size: 12, font: 'mono', color: 'ink', anchor: 'e', avoid: false });
-        }
-        g.label(title, X(x0 + 0.95), Y(9.38), { size: 13, color: 'ink', anchor: 'c', backing: true, avoid: false });
-        if (!hide) {
-          const vv = clean(val);
-          if (vv > 0) { const bb = box(tx0 + 0.06, TY0, tx1 - 0.06, yOf(vv)); g.rect(bb.x, bb.y, bb.w, bb.h, { fill: role }); }
-          if (vv > max) {   // off the scale: a break across the bar; the number below keeps counting
-            const y1 = Y(7.7), y2 = Y(7.92);
-            g.rect(X(tx0 + 0.06), y2, U(tx1 - tx0 - 0.12), y1 - y2, { fill: 'grid' });
-            g.line(X(tx0) - 3, y1 + 3, X(tx1) + 3, y1 - 3, { color: 'ink', width: 1.6 });
-            g.line(X(tx0) - 3, y2 + 3, X(tx1) + 3, y2 - 3, { color: 'ink', width: 1.6 });
-          }
-          g.label(kit.fmt(vv, dec, unit), X(x0 + 0.95), Y(0.95), { size: 14, font: 'mono', color: 'ink', anchor: 'c', backing: true, avoid: false });
-          if (lapEnd != null) g.label('lap end ' + kit.fmt(clean(lapEnd), dec, unit), X(x0 + 0.95), Y(0.45), { size: 12, color: 'inkMid', anchor: 'c', backing: true, avoid: false });
-          if (kit.kept && kit.kept.q && typeof kit.kept.q[key] === 'number') {
-            const ks = kit.keptStyle || {}, kv = Math.max(0, kit.kept.q[key]);
-            const kb = box(tx1 + 0.05, TY0, tx1 + 0.22, yOf(kv));
-            g.rect(kb.x, kb.y, kb.w, Math.max(1, kb.h), { fill: ks.color || 'neutral', alpha: ks.alpha != null ? ks.alpha : 0.5 });
-            g.line(kb.x - 1, kb.y, kb.x + kb.w + 1, kb.y, { color: ks.color || 'neutral', width: 2 });
-            g.drewKept({ x: kb.x - 2, y: Math.min(kb.y, Y(TY1)), w: kb.w + 4, h: Y(TY0) - Math.min(kb.y, Y(TY1)) });
-          }
-        }
-        g.region(name, box(x0, 0, x0 + 1.9, 9.7));
-        return { tx0, tx1, yOf };
-      };
-      const lapEnd = q.laps >= 1;
-      meter(6.5, 'net heat in (J)', 'net heat meter', 'sumQ', q.sumQ, QMAX, 1000, 2000, 'J', 0, 'warning', false, lapEnd ? q.netAtLapEnd : null);
-      const hideQT = !!tu.hideEntropy;
-      const mB = meter(9.2, 'Σ Q/T (J/K)', 'heat over temperature meter', 'sumQT', q.sumQT, QTMAX, 0.5, 1, 'J/K', 2, 'primary', hideQT, lapEnd ? 0 : null);
-      if (!hideQT) {
-        if (q.s1Done) {   // this run's hot-stroke peak, kept faint after the bar falls
-          const y = Y(mB.yOf(c.dS));
-          g.line(X(mB.tx0) - 2, y, X(mB.tx1) + 2, y, { color: 'primary', width: 2, alpha: 0.35 });
-        }
-        if (PREV) {       // the run before this one
-          const y = Y(mB.yOf(PREV.dS));
-          g.line(X(mB.tx0) - U(0.15), y, X(9.2 + 1.9) + 2, y, { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.8 });
-          g.label('last run', X(9.2 + 1.9) + 5, y, { size: 12, color: 'muted', anchor: 'w', backing: true });
+      // ---- heat crossing the copper base on each isotherm (amber = heat, as on its gauge)
+      // the arrows cross the copper base and stop below the piston; their thickness grows with the stage's heat
+      const yTop = Math.max(GB + 0.35, gasTop - 0.12);
+      if (q.heatDir) {
+        const fq = Math.abs(q.stageQ) / QMAX, ya = 0.4, yb = Math.min(0.95 + 2.4 * fq, yTop);
+        const aw = 2.5 + 5 * fq, hd = 9 + 7 * fq;
+        for (const xo of [-0.42, 0, 0.42]) {
+          const y0 = q.heatDir > 0 ? ya : yb, y1 = q.heatDir > 0 ? yb : ya;
+          g.arrow(v.x(xo), v.y(y0), v.x(xo), v.y(y1), { color: g.rgba('ink', 0.35), width: aw + 3, head: hd + 2 });
+          g.arrow(v.x(xo), v.y(y0), v.x(xo), v.y(y1), { color: 'series2', width: aw, head: hd });
         }
       }
+      g.region('heat arrows', box(-0.7, 0.3, 0.7, Math.max(yTop, 1.6)));
+
+      // ---- the stage name beside the cylinder, the stage's heat beside the arrows, and the lap counter
+      g.label(`${q.stageIndex} ${q.stage}`, v.x(2.0), v.y(3.7), { anchor: 'w', size: 14, backing: true });
+      if (q.heatDir) g.label(`Q = ${fmt(q.stageQ, 0, 'J', { signed: true })} at ${Math.round(q.stageT)} K`, v.x(1.3), v.y(1.6), { anchor: 'w', size: 13, color: 'series2', backing: true });
+      const lc = box(1.95, 2.45, 3.75, 3.15);
+      k2.mat.paint(ctx, 'aluminium', lc, { shape: 'round' });
+      const lw = box(2.05, 2.55, 3.65, 3.05);
+      g.rect(lw.x, lw.y, lw.w, lw.h, { fill: g.rgba('ink', 0.07), color: 'inkMid', radius: 3 });
+      g.label(`${q.laps} ${q.laps === 1 ? 'lap' : 'laps'}`, lw.x + lw.w / 2, lw.y + lw.h / 2, { anchor: 'c', size: 14, font: 'mono', avoid: false });
+      g.region('lap counter', lc);
+
+      // ---- back at the start state: what each gauge says
+      if (showTags && q.backAtStart) {
+        g.label('net heat in = work out', v.x(-4.6), v.y(1.32), { anchor: 'c', size: 13, color: 'series2', backing: true });
+        if (!hideS) g.label('same state: ΔS = 0', v.x(-2.6), v.y(1.32), { anchor: 'c', size: 13, color: 'primary', backing: true });
+      }
+
+      g.key([
+        { text: `hot reservoir ${Math.round(p.Th)} K`, color: 'bad', mark: 'swatch' },
+        { text: 'insulating pad', color: 'neutral', mark: 'swatch' },
+        { text: `cold reservoir ${Math.round(p.Tc)} K`, color: 'blue', mark: 'swatch' },
+        { text: 'heat flow', color: 'series2', mark: 'arrow' }
+      ]);
     },
 
     pv(g, s, p, q, kit) {
       const c = cycle(p);
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const v = g.view({ x0: LX0, x1: LX1, y0: LY0, y1: LY1 }, g.inset(null, 16, 20, 46, 62));
+      const r = g.inset(null, 12, 14, 46, 62);
+      const L10 = Math.log10;
+      const v = g.view({ x0: L10(8), x1: L10(700), y0: L10(0.9), y1: L10(520) }, r);
       g.axes(v, {
-        x: { labels: [2, 5, 10, 20, 50, 100].map(Math.log10), format: fmtLog, title: 'volume (L, log scale)' },
-        y: { labels: [10, 100, 1000].map(Math.log10), format: fmtLog, title: 'pressure (kPa, log scale)' },
-        frame: 'box',
+        x: { labels: [10, 30, 100, 300].map(L10), format: (x) => String(Math.round(Math.pow(10, x))), title: 'volume (L)' },
+        y: { labels: [1, 3, 10, 30, 100, 300].map(L10), format: (y) => String(Math.round(Math.pow(10, y))), title: 'pressure (kPa)' }
       });
       g.region('pressure volume graph', v.rect);
-      const pctx = g.ctx; pctx.save(); pctx.beginPath(); pctx.rect(v.rect.x, v.rect.y, v.rect.w, v.rect.h); pctx.clip();
-      // the two reservoir isotherms (straight lines on log axes)
-      g.plot(v, (x) => Math.log10(NR * c.Th) - x, { x0: LX0, x1: LX1, color: 'bad', width: 1.2, dash: [4, 4], alpha: 0.55 });
-      g.plot(v, (x) => Math.log10(NR * c.Tc) - x, { x0: LX0, x1: LX1, color: 'blue', width: 1.2, dash: [4, 4], alpha: 0.55 });
-      g.label('T_h', v.x(2.0), v.y(Math.log10(NR * c.Th) - 2.0) - 4, { size: 12, color: 'bad', anchor: 's' });
-      g.label('T_c', v.x(2.0), v.y(Math.log10(NR * c.Tc) - 2.0) - 4, { size: 12, color: 'blue', anchor: 's' });
-      const ptsOf = (cc, n, fEnd, dx, dy) => {
+      // the two reservoir isotherms: P = nRT/V, straight lines of slope −1 on log axes
+      const iso = (T, role, name, reg, Vl, anchor) => {
+        const A = L10(NR * T), xa = Math.max(v.x0 !== undefined ? v.x0 : L10(8), A - L10(520)), xb = Math.min(L10(700), A - L10(0.9));
+        g.plot(v, (x) => A - x, { x0: Math.max(L10(8), xa), x1: xb, color: role, width: 1.5, dash: [6, 5], alpha: 0.6 });
+        const px = v.x(L10(Vl)), py = v.y(A - L10(Vl));
+        g.label(`${name} ${Math.round(T)} K`, px, py, { anchor, size: 12, color: role });
+        g.region(reg, { x: px - 14, y: py - 14, w: 28, h: 28 });
+      };
+      iso(c.Th, 'bad', 'hot', 'hot isotherm line', 250, 'sw');
+      iso(c.Tc, 'blue', 'cold', 'cold isotherm line', 14, 'n');
+      const segPts = (cc, k, umax) => {
         const pts = [];
-        for (let i = 0; i <= 24; i++) { const st = legAt(cc, n, fEnd * i / 24); pts.push([v.x(Math.log10(st.V)) + dx, v.y(Math.log10(NR * st.T / st.V)) + dy]); }
+        for (let i = 0; i <= 48; i++) { const pt = point(cc, k, umax * i / 48); pts.push([v.x(L10(pt.V)), v.y(L10(NR * pt.T / pt.V))]); }
         return pts;
       };
-      // a kept run: its whole loop, shifted a few px so an equal loop stays in view
+      // the kept run: its whole loop, faint
       if (kit.kept && kit.kept.p) {
-        const kc = cycle(kit.kept.p), ks = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
-        for (let n = 1; n <= 4; n++) g.path(ptsOf(kc, n, 1, 3, -3), ks);
-        g.drewKept(v.rect);
+        const kc = cycle(kit.kept.p); let all = [];
+        for (let k = 0; k < 4; k++) all = all.concat(segPts(kc, k, 1));
+        g.path(all, Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}));
+        if (g.drewKept) g.drewKept(v.rect);
       }
-      // the path this run has made so far
-      const legRole = ['bad', 'neutral', 'blue', 'neutral'];
-      const full = s.t >= STAGE_END[3] - 1e-9;
-      for (let n = 1; n <= 4; n++) {
-        const a = STAGE_START[n - 1];
-        const fEnd = full ? 1 : clamp((s.t - a) / ST, 0, 1);
-        if (fEnd <= 0) continue;
-        g.path(ptsOf(c, n, fEnd, 0, 0), { color: legRole[n - 1], width: 2.5 });
+      // this run's loop, traced as the gas goes round
+      const a = at(c, s.t), roles = ['bad', 'inkMid', 'blue', 'inkMid'];
+      for (let k = 0; k < 4; k++) {
+        let um = 0;
+        if (a.laps >= 1) um = 1; else if (!a.dwell) um = k < a.seg ? 1 : k === a.seg ? a.u : 0;
+        if (um > 0) g.path(segPts(c, k, um), { color: roles[k], width: 2.5 });
       }
-      pctx.restore();
-      const dx = v.x(Math.log10(q.VL)), dy = v.y(Math.log10(q.PkPa));
+      const sx = v.x(L10(V1)), sy = v.y(L10(NR * c.Th / V1));
+      if (a.laps >= 1) { g.dot(sx, sy, 5, 'inkMid', true); g.label('lap closes', sx, sy, { anchor: 'nw', size: 12, color: 'inkMid' }); }
+      const dx = v.x(L10(q.V)), dy = v.y(L10(q.P));
       g.dot(dx, dy, 5, 'ink', true);
-      g.region('gas state dot', { x: dx - 8, y: dy - 8, w: 16, h: 16 });
-    },
-  },
+      g.region('state dot', { x: dx - 9, y: dy - 9, w: 18, h: 18 });
+    }
+  }
 });</script>
 
 <script id="fermi-clipaudio">
@@ -6104,6 +6031,7 @@ Kit.sim({
   // normalised text, so the recorder and the player must agree on it.
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
+.replace(/±/g,' plus or minus ')
 .replace(/Σ/g,'sigma')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
@@ -6362,28 +6290,28 @@ const cgSteps = [
     text: "Returns every control to its starting value."
   },
   {
-    sel: "#box-hotT",
+    sel: "#box-Th",
     mode: "hide",
     title: "Hot reservoir temperature",
-    text: "Sets the hot block's temperature, 600 to 1200 K; the run restarts."
+    text: "Sets the hot block's temperature; the gas starts the cycle at it."
   },
   {
-    sel: "#box-coldT",
+    sel: "#box-Tc",
     mode: "hide",
     title: "Cold reservoir temperature",
-    text: "Sets the cold block's temperature, 200 to 500 K; the run restarts."
+    text: "Sets the cold block's temperature, where the gas gives out heat."
   },
   {
-    sel: "#box-vMax",
+    sel: "#box-V2",
     mode: "hide",
-    title: "Expanded volume",
-    text: "Sets the volume at the end of the hot stroke; the gas starts at 2 L."
+    title: "Volume at the end of the hot expansion",
+    text: "Sets how far the gas expands on the hot block, from 10 L."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Net heat taken in, Sum of heat over temperature."
+    text: "Live values: Net heat taken in."
   },
   {
     sel: null,
@@ -6584,9 +6512,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Runs the cycle at the default settings.", scene: {"hotT":1200,"coldT":300,"vMax":4,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-scene"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Runs the cycle at the starting settings.", scene: {"Th":1200,"Tc":300,"V2":20,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-scene"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"scene","region":"starting mark","label":"where each lap closes"},null,{"target":"scene","region":"net heat meter","label":"net heat taken in"},{"target":"scene","region":"heat over temperature meter","label":"back where it began"},null,{"target":"scene","region":"heat over temperature meter","label":"compare with last run"},{"target":"scene","region":"hot stroke result","label":"Q and Q/T of the hot stroke"},{"target":"scene","region":"heat over temperature meter","label":"a property of the state"}];</script>
+window.__giSpots = [{"target":"scene","region":"cylinder","label":"the gas in its cylinder"},null,{"target":"scene","region":"net heat gauge","label":"net heat taken in"},{"target":"scene","region":"net heat gauge","label":"climbs every lap"},null,{"target":"scene","region":"heat over temperature gauge","label":"heat over temperature"},{"target":"scene","region":"heat over temperature gauge","label":"back to zero each lap"},{"target":"scene","region":"heat over temperature gauge","label":"still returns to zero"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -7146,7 +7074,7 @@ window.__giSpots = [{"target":"scene","region":"starting mark","label":"where ea
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
 'Welcome to carnot cycle entropy.',
-'A gas is walked round a Carnot cycle and brought back to where it began. Which of the running totals come back to zero with it?',    'Choose how you would like to begin.',
+'A gas is taken round a Carnot cycle and back to where it began. Which total comes back to zero: the heat it took in, or that heat divided by temperature?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7711,76 +7639,51 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>
-/* Carnot Cycle Entropy · figure colours from the sim's own roles (hot, cold, heat, Q/T, neutral), dark and light */
-.phys-art .cc-hot{fill:#fb7185;} .phys-art .cc-hotS{stroke:#fb7185;}
-.phys-art .cc-cold{fill:#60a5fa;} .phys-art .cc-coldS{stroke:#60a5fa;}
-.phys-art .cc-heat{fill:#fb923c;} .phys-art .cc-heatS{stroke:#fb923c;}
-.phys-art .cc-qt{fill:#22d3ee;} .phys-art .cc-qtS{stroke:#22d3ee;}
-.phys-art .cc-mut{fill:#94a3b8;} .phys-art .cc-mutS{stroke:#94a3b8;}
-html[data-theme="light"] .phys-art .cc-hot, body.light-theme .phys-art .cc-hot{fill:#be123c;}
-html[data-theme="light"] .phys-art .cc-hotS, body.light-theme .phys-art .cc-hotS{stroke:#be123c;}
-html[data-theme="light"] .phys-art .cc-cold, body.light-theme .phys-art .cc-cold{fill:#1d4ed8;}
-html[data-theme="light"] .phys-art .cc-coldS, body.light-theme .phys-art .cc-coldS{stroke:#1d4ed8;}
-html[data-theme="light"] .phys-art .cc-heat, body.light-theme .phys-art .cc-heat{fill:#c2410c;}
-html[data-theme="light"] .phys-art .cc-heatS, body.light-theme .phys-art .cc-heatS{stroke:#c2410c;}
-html[data-theme="light"] .phys-art .cc-qt, body.light-theme .phys-art .cc-qt{fill:#0e7490;}
-html[data-theme="light"] .phys-art .cc-qtS, body.light-theme .phys-art .cc-qtS{stroke:#0e7490;}
-html[data-theme="light"] .phys-art .cc-mut, body.light-theme .phys-art .cc-mut{fill:#5b6b80;}
-html[data-theme="light"] .phys-art .cc-mutS, body.light-theme .phys-art .cc-mutS{stroke:#5b6b80;}
-.phys-art .cc-eq{font-family:"STIX Two Text",Georgia,"Times New Roman",serif;font-size:1.18em;text-align:center;padding:.35em .2em;line-height:1.5;}
-.phys-art .cc-eq sub,.phys-art .cc-eq sup{font-size:.7em;}
-.phys-art .fig.f1 svg,.phys-art .fig.f2 svg,.phys-art .fig.f3 svg{max-width:460px;width:100%;height:auto;display:block;margin:0 auto;}
+/* Carnot Cycle Entropy · the sheet's figure colours, matching the sim's objects, in both themes */
+.ck-hf{fill:#f43f5e;} .ck-hs{stroke:#f43f5e;}
+.ck-cf{fill:#60a5fa;} .ck-cs{stroke:#60a5fa;}
+.ck-af{fill:#f5a524;} .ck-as{stroke:#f5a524;}
+.ck-tf{fill:#2dd4bf;} .ck-ts{stroke:#2dd4bf;}
+.ck-gf{fill:#94a3b8;} .ck-gs{stroke:#94a3b8;}
+.ck-cu{fill:#c2773a;}
+html[data-theme="light"] .ck-hf, body.light-theme .ck-hf{fill:#be123c;}
+html[data-theme="light"] .ck-hs, body.light-theme .ck-hs{stroke:#be123c;}
+html[data-theme="light"] .ck-cf, body.light-theme .ck-cf{fill:#2563eb;}
+html[data-theme="light"] .ck-cs, body.light-theme .ck-cs{stroke:#2563eb;}
+html[data-theme="light"] .ck-af, body.light-theme .ck-af{fill:#b45309;}
+html[data-theme="light"] .ck-as, body.light-theme .ck-as{stroke:#b45309;}
+html[data-theme="light"] .ck-tf, body.light-theme .ck-tf{fill:#0e7490;}
+html[data-theme="light"] .ck-ts, body.light-theme .ck-ts{stroke:#0e7490;}
+html[data-theme="light"] .ck-gf, body.light-theme .ck-gf{fill:#64748b;}
+html[data-theme="light"] .ck-gs, body.light-theme .ck-gs{stroke:#64748b;}
+html[data-theme="light"] .ck-cu, body.light-theme .ck-cu{fill:#b45309;}
+.phys-art .ps-eq{font-size:1.08em;text-align:center;line-height:1.7;}
 </style>
 <script>
 (function(){
   'use strict';
-  var NR = 0.4 * 8.314, V1 = 2;
   function view(id){
     var sel = document.getElementById('kit-view');
     if (sel) { sel.value = 'panel-' + id; sel.dispatchEvent(new Event('change')); }
   }
-
-  /* See-it map: param ids from the manifest; the hero view via #kit-view */
+  /* Each See-it fixes the settings it describes on purpose (the sheet quotes numbers for exactly these). */
   window.__psShow = {
-    glance: { msg: 'Opening cycle: hot block 1200 K, cold block 300 K, expanded volume 4.0 L.',
-              scene: { hotT: 1200, coldT: 300, vMax: 4 }, run() { view('scene'); } },
-    loop:   { msg: 'Opening cycle, with the pressure–volume graph in view.',
-              scene: { hotT: 1200, coldT: 300, vMax: 4 }, run() { view('pv'); } },
-    heat:   { msg: 'Opening cycle: 2766 J in on the hot block, 692 J out on the cold block.',
-              scene: { hotT: 1200, coldT: 300, vMax: 4 }, run() { view('scene'); } },
-    cancel: { msg: 'Opening cycle: follow the teal Σ Q/T bar.',
-              scene: { hotT: 1200, coldT: 300, vMax: 4 }, run() { view('scene'); } },
-    cooler: { msg: 'Hot block at 600 K; cold block 300 K and expanded volume 4.0 L as before.',
-              scene: { hotT: 600, coldT: 300, vMax: 4 }, run() { view('scene'); } },
-    wider:  { msg: 'Expanded volume 8.0 L; reservoirs at 1200 K and 300 K.',
-              scene: { hotT: 1200, coldT: 300, vMax: 8 }, run() { view('scene'); } }
+    setup:   { msg: 'The cycle at the opening settings: reservoirs at <b>1200 K</b> and <b>300 K</b>, hot expansion from 10 L to <b>20 L</b>.',
+               scene: { Th: 1200, Tc: 300, V2: 20, launch: true },
+               run() { view('scene'); } },
+    isohot:  { msg: 'The hot reservoir at <b>600 K</b>; cold reservoir 300 K, end volume 20 L.',
+               scene: { Th: 600, Tc: 300, V2: 20, launch: true },
+               run() { view('scene'); } },
+    loop:    { msg: 'The graph card at the opening settings: log pressure against log volume.',
+               scene: { Th: 1200, Tc: 300, V2: 20, launch: true },
+               run() { view('pv'); } },
+    cancel:  { msg: 'The opening settings: <b>1200 K</b>, <b>300 K</b>, <b>20 L</b>. Both gauges are mirrored on this card.',
+               scene: { Th: 1200, Tc: 300, V2: 20, launch: true },
+               run() { view('scene'); } },
+    cold500: { msg: 'The cold reservoir at <b>500 K</b>; hot reservoir 1200 K, end volume 20 L.',
+               scene: { Th: 1200, Tc: 500, V2: 20, launch: true },
+               run() { view('scene'); } }
   };
-
-  /* Live line in section 06: the sim's own cycle() formulas at the current settings */
-  function readParams(){
-    var k = window.__kit, p = k && k.p;
-    if (p && typeof p.hotT === 'number' && typeof p.coldT === 'number' && typeof p.vMax === 'number') return p;
-    function g(id){
-      var el = document.querySelector('#box-' + id + ' input[type="range"]') || document.getElementById('p-' + id);
-      return el ? parseFloat(el.value) : NaN;
-    }
-    var q = { hotT: g('hotT'), coldT: g('coldT'), vMax: g('vMax') };
-    return (isFinite(q.hotT) && isFinite(q.coldT) && isFinite(q.vMax)) ? q : null;
-  }
-  function refresh(){
-    try {
-      var el = document.getElementById('cc-live'); if (!el) return;
-      var p = readParams(); if (!p) return;
-      var lnr = Math.log(p.vMax / V1), Qh = NR * p.hotT * lnr, Qc = NR * p.coldT * lnr, dS = NR * lnr;
-      el.innerHTML = '<b>At your settings</b> (' + p.hotT.toFixed(0) + ' K, ' + p.coldT.toFixed(0) + ' K, ' + p.vMax.toFixed(1) + ' L): ' +
-        'Q<sub>h</sub> = ' + Qh.toFixed(0) + ' J, Q<sub>c</sub> = ' + Qc.toFixed(0) + ' J, net heat ' + (Qh - Qc).toFixed(0) +
-        ' J per lap, and Q/T = ' + dS.toFixed(2) + ' J/K on each isotherm.';
-    } catch (e) {}
-  }
-  window.__psRefresh = refresh;
-  document.addEventListener('input', function(){ setTimeout(refresh, 0); }, true);
-  var bd = document.getElementById('phys-backdrop');
-  if (bd) new MutationObserver(function(){ if (bd.classList.contains('open')) refresh(); }).observe(bd, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 <style id="sb-sheet-head">
