@@ -1917,7 +1917,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td><b>Speed</b></td><td>Plays the turns faster or slower on screen. The final orientation is the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show me this control">⌖</button></td></tr>
 <tr><td><b>↻ Reset</b></td><td>Returns every control to its starting value.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show me this control">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">The page opens with the sliders set and the plate still level. ▶ Play makes the three turns, each taking 1.5 s at 1× speed. After that, moving a slider re-orients the plate at once.</p>
+<p class="ps-note">The page opens with the plate already turned to the angles the sliders show. ▶ Play replays the three turns from a level plate, each taking 1.5 s at 1× speed. After that, moving a slider re-orients the plate at once.</p>
 </section>
 
 <!-- ============ 03 · CARRIED AXES ============ -->
@@ -9601,7 +9601,8 @@ function arcPts(O, u, w, angDeg, r) {
 }
 
 Kit.sim({
-  state(p, kit, reason) { return { t: 0, done: false, turnsDone: 0 }; },
+  // the page lands on the orientation the sliders set (the three turns made); ▶ replays them from the level plate
+  state(p, kit, reason) { return { t: T_END, done: true, turnsDone: 3 }; },
 
   advance(s, p, dt, kit) {
     if (s.done) { s.t = 0; s.done = false; s.turnsDone = 0; }     // ▶ after a slider re-orientation replays the turns from level
@@ -9656,7 +9657,7 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const T = kit.tutor || {};
       const showArcs = T.angleArcs !== false, showSum = T.sumArc !== false;
-      const v = g.three(kit.camera('scene', { yaw: -30, pitch: 22 }), {
+      const v = g.three(kit.camera('scene', { yaw: -60, pitch: 22 }), {
         fit: ['plate', 'room-axes'], fov: 42, drift: { t: s.t, deg: 3 },
         build(THREE, k3) {
           const place = k3.look.scene({ backdrop: 'studio', dressing: [] });

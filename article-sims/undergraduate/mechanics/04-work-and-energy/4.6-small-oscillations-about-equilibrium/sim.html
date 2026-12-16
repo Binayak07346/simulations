@@ -5682,6 +5682,7 @@ window.Kit = (function () {
 window.__SIM_MANIFEST = {"title":"Simple Pendulum Period","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"angle","type":"slider","label":"Release angle","quantity":"angle","min":5,"max":90,"step":1,"default":10,"decimals":0,"unit":"°","help":"Sets the angle from the vertical where both bobs are released from rest.","group":"The release","info":"Sets how far the bob is pulled back","domId":"p-angle"},{"id":"length","type":"slider","label":"Rod length","quantity":"length","min":0.25,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"m","help":"Sets the rod length from pivot to bob, 0.25 to 2.00 m.","group":"The pendulum","info":"Lengthens or shortens the rod ℓ","domId":"p-length"}],"readouts":[{"id":"period","label":"Measured period","key":"periodMeas","decimals":2,"unit":"s","highlight":true,"from":0,"domId":"ro-period","rowId":"row-period"},{"id":"t0","label":"Small-swing period","key":"T0","decimals":2,"unit":"s","from":0,"domId":"ro-t0","rowId":"row-t0"},{"id":"lag","label":"Longer than small-swing","key":"lagPct","decimals":1,"unit":"%","from":2,"domId":"ro-lag","rowId":"row-lag"},{"id":"swings","label":"Swings completed","key":"swings","decimals":0,"from":2,"domId":"ro-swings","rowId":"row-swings"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"well","aspect":null}],"stage":[],"steps":[{"set":{"angle":10,"length":1},"restart":true,"pause":true},{"set":{"angle":10,"length":1},"restart":true,"pause":true},{"set":{"angle":60,"length":1},"restart":true,"play":true,"try":["angle"]},{"set":{"angle":60,"length":1}},{"set":{"angle":60,"length":1},"restart":true,"pause":true},{"set":{"angle":60,"length":0.25},"restart":true,"play":true,"try":["length"]},{"set":{"angle":60,"length":0.25}},{"set":{"angle":20,"length":1},"restart":true,"pause":true,"try":["angle"]}],"audit":null,"tutor":[{"id":"ghost","type":"toggle","default":true,"what":"Shows the pure-cosine ghost bob and its key"},{"id":"periodTag","type":"toggle","default":true,"what":"Shows the measured period and percent under the pendulum"},{"id":"parabola","type":"toggle","default":true,"what":"Shows the dashed parabola on the energy graph"}],"keep":{"canvas":"scene","readouts":["period"]},"parts":[{"name":"protractor","label":"protractor","what":"An angle scale around the pivot for reading how far the bob swings from vertical."},{"name":"resting line","label":"resting line","what":"Dashed vertical line through the pivot marking where the bob hangs at rest; angles are measured from it."},{"name":"release angle","label":"angle theta","what":"The angle θ marked at the pivot between the resting line and the rod."},{"name":"rod","label":"rod","what":"The light rigid rod joining pivot to bob; its length sets the pendulum's natural period."},{"name":"pivot","label":"pivot","what":"The frictionless point at the top centre from which both the real and ghost pendulums hang."},{"name":"pendulum bob","label":"pendulum bob","what":"The solid bob swinging with the true pendulum motion, driven by gravity's full sine restoring force."},{"name":"ghost bob","label":"ghost bob","what":"A faint outlined bob swinging as a pure cosine, the motion a perfectly parabolic well would give."},{"name":"period reading","label":"period reading","what":"Label showing the measured period T, the small-swing period T0, and their percent difference."},{"name":"energy well graph","label":"energy well graph","what":"Inset plotting potential energy against arc distance: true well solid, fitted parabola dashed."},{"name":"total energy line","label":"total energy line","what":"Horizontal line on the inset at the swing's total energy, spanning between the two turning points."},{"name":"bob on the energy graph","label":"bob on graph","what":"A dot riding the true well curve at the bob's current arc position, showing its potential energy."}],"state":[{"key":"t","meaning":"elapsed time since release","unit":"s"},{"key":"theta","meaning":"real bob's angle from vertical","unit":"rad"},{"key":"ghost","meaning":"ghost bob's angle from vertical","unit":"rad"},{"key":"thetaDeg","meaning":"real bob's angle from vertical","unit":"°"},{"key":"ghostDeg","meaning":"ghost bob's angle from vertical","unit":"°"},{"key":"releaseDeg","meaning":"release angle (amplitude)","unit":"°"},{"key":"T0","meaning":"small-swing period 2π√(ℓ/g)","unit":"s"},{"key":"Texact","meaning":"exact period at this amplitude","unit":"s"},{"key":"lagExactPct","meaning":"exact period's excess over T0","unit":"%"},{"key":"periodMeas","meaning":"measured period as displayed (blank until first full swing)","unit":"s"},{"key":"lagPct","meaning":"measured period's excess over T0 as displayed","unit":"%"},{"key":"measured","meaning":"whether a full swing has been timed yet","unit":""},{"key":"periodValue","meaning":"measured period as a number","unit":"s"},{"key":"lagValue","meaning":"measured excess over T0 as a number","unit":"%"},{"key":"swings","meaning":"number of full swings completed","unit":""},{"key":"gapDeg","meaning":"current angle gap between real and ghost bobs","unit":"°"},{"key":"gapMaxDeg","meaning":"largest angle gap between the bobs so far","unit":"°"},{"key":"inStep","meaning":"whether real and ghost bobs still look in step","unit":""},{"key":"arcM","meaning":"bob's arc distance from the bottom","unit":"m"},{"key":"energyPerKg","meaning":"total energy per unit mass","unit":"J/kg"},{"key":"potentialPerKg","meaning":"true potential energy per unit mass","unit":"J/kg"},{"key":"parabolaPerKg","meaning":"parabolic-well potential energy per unit mass","unit":"J/kg"}]};
 // Simple pendulum: the real bob θ'' = −(g/ℓ) sin θ (RK4), the ghost θ0 cos(ω0 t), the well U/m = gℓ(1 − cos(s/ℓ)).
 const G = 9.81, DEG = Math.PI / 180, TS = 1.6, H = 1 / 800;
+const LMAX = 2;                                                  // the rod control's top end: the scene and the graph are fitted to it once
 const PAL = { paper: { dark: '#141b26', light: '#f7f9fc' } };   // the graph card's own opaque ground
 
 function agm(a, b) {
@@ -5773,15 +5774,15 @@ Kit.sim({
       const k2 = kit.k2, tu = kit.tutor || {};
       const showGhost = tu.ghost !== false, showTag = tu.periodTag !== false;
       const th0 = p.angle * DEG, L = p.length;
-      // the view fitted to this pendulum and this swing: the rod, the protractor, the arc and the reading under the bob
-      // the period reading now sits beside the pivot, so the box is only the bracket, the protractor and the swing
-      const W = L * (Math.max(Math.sin(Math.min(th0, Math.PI / 2)), 0.6) + 0.12), YB = 1.1 * L;
-      const v = k2.fit(g, [{ x0: -W, x1: W, y0: -YB, y1: 0.2 * L }], { fill: 0.97 });
+      // ONE fixed view for every rod and every release: fitted to the longest rod (2 m) swinging out to 90°,
+      // so a longer rod is drawn longer; the period reading sits beside the pivot, so the box is the bracket and the swing
+      const W = LMAX * (1 + 0.12), YB = 1.1 * LMAX;
+      const v = k2.fit(g, [{ x0: -W, x1: W, y0: -YB, y1: 0.2 * LMAX }], { fill: 0.97 });
       k2.setting(g, 'lab', { floorY: v.y(-YB) + 8, variant: 'floor' });
       const st = v.stage || { w: g.w, h: g.h };
       const big = Math.min(st.w, st.h);
       const px = v.x(0), py = v.y(0), sc = v.len(1), Lpx = L * sc;
-      const r = Math.max(14, big * 0.032);
+      const r = Math.max(8, Math.min(big * 0.032, 0.3 * Lpx));   // a short rod's bob stays clear of the bracket
 
       // the wall bracket and its pivot
       const plateW = 58, plateH = 68;
@@ -5862,10 +5863,13 @@ Kit.sim({
       const tu = kit.tutor || {}, showPara = tu.parabola !== false;
       const L = p.length, th0 = p.angle * DEG;
       g.rect(0, 0, g.w, g.h, { fill: PAL.paper });
-      const xm = 1.15 * L * Math.PI / 2, ym = 1.25 * G * L;      // axes from this rod's widest swing (90°)
+      const xm = 1.15 * L * Math.PI / 2, ym = 1.25 * G * L;      // this rod's curves, out to its widest swing (90°)
+      const XM = 1.15 * LMAX * Math.PI / 2, YM = 1.25 * G * LMAX;  // ONE set of axes for every rod: the longest rod's
       const rect = g.inset(null, 14, 16, 46, 62);
-      const v = g.view({ x0: -xm, x1: xm, y0: 0, y1: ym }, rect);
-      const sx = niceStep(2 * xm, 4), sy = niceStep(ym, 4);
+      const v = g.view({ x0: -XM, x1: XM, y0: 0, y1: YM }, rect);
+      const sx = niceStep(2 * XM, 4), sy = niceStep(YM, 4);
+      const LL = Math.max(L, 1);                                  // a short rod's curve labels stay where the 1 m rod's are, on a leader
+      const lead = { color: 'neutral', width: 1, dash: [2, 3] };
       g.axes(v, {
         x: { step: sx, labels: sx, title: 'arc distance from bottom (m)', decimals: decs(sx) },
         y: { step: sy, labels: sy, title: 'energy per kg (J/kg)', decimals: decs(sy) },
@@ -5875,19 +5879,30 @@ Kit.sim({
       if (showPara) {
         const sp = Math.min(xm, Math.sqrt(2 * ym * L / G));
         g.plot(v, (x) => paraU(L, x), { x0: -sp, x1: sp, color: 'neutral', width: 1.5, dash: [6, 5], samplesPerPx: 2 });
-        const yl = 0.9 * ym, xl = -Math.sqrt(2 * yl * L / G);   // inside the bowl, just right of the dashed curve
+        const yl = 0.9 * 1.25 * G * LL, xl = -Math.sqrt(2 * yl * LL / G);   // inside the bowl, just right of the dashed curve
+        if (L < 1) g.line(v.x(xl) + 8, v.y(yl), v.x(-sp), v.y(paraU(L, sp)), lead);
         g.label('parabola', v.x(xl) + 8, v.y(yl), { anchor: 'w', color: 'muted', size: 12, backing: true });
       }
       g.plot(v, (x) => wellU(L, x), { x0: -xm, x1: xm, color: 'primary', width: 2.5, samplesPerPx: 2 });
-      const xt = 0.5 * xm;                                        // outside the bowl, right of the rising curve
-      g.label('true well', v.x(xt) + 10, v.y(wellU(L, xt)), { anchor: 'w', color: 'primary', size: 12, backing: true });
+      const xt = 0.5 * 1.15 * LL * Math.PI / 2;                   // outside the bowl, right of the rising curve
+      if (L < 1) g.line(v.x(xt) + 10, v.y(wellU(LL, xt)), v.x(xm), v.y(wellU(L, xm)), lead);
+      g.label('true well', v.x(xt) + 10, v.y(wellU(LL, xt)), { anchor: 'w', color: 'primary', size: 12, backing: true });
 
       // total energy between the turning points
-      const E = q.energyPerKg, sT = L * th0;
-      g.line(v.x(-sT), v.y(E), v.x(sT), v.y(E), { color: 'series2', width: 2 });
+      // the line sits just above the axis at the smallest swings, so it never hides in the axis line
+      const E = q.energyPerKg, sT = L * th0, yE = Math.min(v.y(E), v.y(0) - 3);
+      g.line(v.x(-sT), yE, v.x(sT), yE, { color: 'series2', width: 2.5 });
       const pxm = v.x(1) - v.x(0), sMin = 48 / pxm;              // where the bowl is wide enough to hold the label
-      if (sT > 0.55 * xm) g.label('total energy', v.x(0), v.y(E) + 5, { anchor: 'n', color: 'series2', size: 12, backing: true, avoid: true });
-      else g.label('total energy', v.x(0), Math.min(v.y(E) - 4, v.y(paraU(L, sMin))), { anchor: 's', color: 'series2', size: 12, backing: true, avoid: true });
+      // under the line when the bowl is wide enough there to hold it, otherwise above it on a leader
+      if (v.y(paraU(L, sMin)) >= yE + 20) g.label('total energy', v.x(0), yE + 5, { anchor: 'n', color: 'series2', size: 12, backing: true, avoid: true });
+      else {
+        // higher in the bowl where it is wide enough, joined to its line by a short leader
+        let yLab = Math.max(v.y(YM) + 16, Math.min(yE - 4, v.y(paraU(LL, sMin)))), xLead = v.x(0);
+        const ylP = 0.9 * 1.25 * G * LL, yP = v.y(ylP), xP = v.x(-Math.sqrt(2 * ylP * LL / G)) + 8;   // the parabola label
+        if (showPara && xP + 58 > v.x(0) - 44 && yLab > yP - 6 && yLab < yP + 16) { yLab = yP - 10; xLead = v.x(0) + Math.min(30, 0.8 * (v.x(sT) - v.x(0))); }
+        if (yE - yLab > 8) g.line(xLead, yLab, xLead, yE - 2, { color: 'series2', width: 1, dash: [2, 3] });
+        g.label('total energy', v.x(0), yLab, { anchor: 's', color: 'series2', size: 12, backing: true, avoid: true });
+      }
       g.region('total energy line', { x: v.x(-sT) - 4, y: v.y(E) - 6, w: v.x(sT) - v.x(-sT) + 8, h: 12 });
 
       // the bob on the true well

@@ -1828,8 +1828,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Mercury's orbital plane seen from above against dark space, about ±0.5 AU across at the defaults. The Sun sits at the focus and Mercury is drawn larger than life with its fading path. A dot marks each closest approach (perihelion), and a dashed line runs along the starting perihelion direction. The arrow A from the Sun is the Laplace–Runge–Lenz vector. A shaded wedge runs from the dashed line to A, labelled with its angle and the lap count. The graph card plots the turn per lap against the area of the extra pull.</dd>
-  <dt>Controls</dt><dd>Area sets the extra pull's strength α = (Area/100) AU², from 0 to 0.1% of 1 AU². Eccentricity sets ε from 0.1 to 0.6, with a = 0.387 AU fixed. Changing either one puts Mercury back at its starting perihelion and pauses. ▶ Play runs the orbit at about one lap every three seconds at the opening speed.</dd>
+  <dt>On screen</dt><dd>Mercury's orbital plane seen from above against dark space, about ±0.5 AU across at the defaults. The Sun sits at the focus and Mercury is drawn larger than life with its fading path. A dot marks each closest approach (perihelion), and a dashed line runs along the starting perihelion direction. The arrow A from the Sun is the Laplace–Runge–Lenz vector. A shaded wedge runs from the dashed line to A, labelled with its angle and the lap count. The graph card plots the turn per lap against the strength α of the extra pull.</dd>
+  <dt>Controls</dt><dd>Extra pull strength α sets α, from 0 to 0.001 AU². Eccentricity sets ε from 0.1 to 0.6, with a = 0.387 AU fixed. Changing either one puts Mercury back at its starting perihelion and pauses. ▶ Play runs the orbit at about one lap every three seconds at the opening speed.</dd>
   <dt>Measured</dt><dd>A perihelion is caught when the radial velocity turns from inward to outward. The direction of A at that step is the perihelion angle. Turn per lap is the total turn divided by the number of laps. Formula's turn per lap is 2πα/p², with p = a(1 − ε²). The motion is integrated by velocity Verlet with a fixed 2 × 10⁻⁵ yr step, in AU and years, with GM = 4π² AU³/yr².</dd>
 </dl></div>
     </div>
@@ -1885,7 +1885,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip psm-c2" style="border-color:#c97a00"></i><b>Amber dots</b>: where Mercury was at each closest approach (perihelion); the newest is ringed.</li>
 <li><i class="ps-chip ps-dash psm-c3" style="border-color:#5b6b80"></i><b>Dashed line</b>: the perihelion direction at the start of the run.</li>
 <li><i class="ps-chip psm-c4" style="border-color:#0e7490"></i><b>Teal arrow A and wedge</b>: the arrow from the Sun to the perihelion, and the angle it has turned, labelled with the laps.</li>
-<li><i class="ps-chip psm-c5" style="border-color:#00825a"></i><b>Graph card</b>: turn per lap against Area. Green line: the formula; amber dot: the measured turn.</li>
+<li><i class="ps-chip psm-c5" style="border-color:#00825a"></i><b>Graph card</b>: turn per lap against α. Green line: the formula; amber dot: the measured turn.</li>
 </ul>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release Mercury at full extra pull. <span class="ps-watch">Watch for: Mercury tracing its blue path and dropping an amber dot each time it passes closest to the Sun.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
@@ -1895,7 +1895,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Press ⌖ on a row to see where that control sits in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Area</b></td><td>The strength α of the extra 1/r⁴ pull: α = (Area/100) AU². Moving it puts Mercury back at its starting perihelion, paused.</td><td>0–0.100% of 1 AU²<br><small>opens at 0.100%</small></td><td><button type="button" class="ps-loc" data-locate="#box-area" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Extra pull strength α</b></td><td>The strength α of the extra 1/r⁴ pull. Moving it puts Mercury back at its starting perihelion, paused.</td><td>0–0.001 AU²<br><small>opens at 0.001 AU²</small></td><td><button type="button" class="ps-loc" data-locate="#box-area" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Eccentricity</b></td><td>How stretched the ellipse is, with a = 0.387 AU fixed; 0.206 is Mercury's real value. Moving it also restarts, paused.</td><td>0.100–0.600<br><small>opens at 0.206</small></td><td><button type="button" class="ps-loc" data-locate="#box-ecc" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Turn per lap, Laps completed, Total turn, and Formula's turn per lap (2πα/p²).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Runs or freezes Mercury.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
@@ -1908,7 +1908,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 03 · THE CLOSED ELLIPSE ============ -->
 <section class="ps-sec" data-short="Without the extra pull">
 <div class="ps-h"><span class="ps-no">03</span><h3>Without the extra pull, the ellipse closes</h3></div>
-<p class="ps-p">With Area at 0, the only force is the Sun's inverse-square pull. The sim works in AU and years, where GM = 4π² AU³/yr², so Kepler's third law gives one lap in a<sup>3/2</sup> years: 0.241 yr, about 88 days, for a = 0.387 AU.</p>
+<p class="ps-p">With α at 0, the only force is the Sun's inverse-square pull. The sim works in AU and years, where GM = 4π² AU³/yr², so Kepler's third law gives one lap in a<sup>3/2</sup> years: 0.241 yr, about 88 days, for a = 0.387 AU.</p>
 <p class="ps-p">Mercury starts at its closest point, r = a(1 − ε) = 0.307 AU at ε = 0.206. The arrow on screen is the Laplace–Runge–Lenz vector, per unit mass:</p>
 <div class="board"><p class="ps-eqn"><b>A</b> = <b>v</b> × <b>L</b> − GM <b>r̂</b>, &nbsp;&nbsp; <b>L</b> = <b>r</b> × <b>v</b></p><div class="cap">v: Mercury's velocity; L: its angular momentum per unit mass; r̂: the unit vector from the Sun to Mercury.</div></div>
 <ul class="pts">
@@ -1916,7 +1916,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li>The sim reads A's direction each time Mercury passes perihelion. The wedge and the Total turn readout show that angle, measured from the dashed line.</li>
 </ul>
 <div class="ps-key"><b>Key idea.</b> A fixed A means a closed orbit: every lap retraces the same ellipse, and every perihelion lands in the same place.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run Mercury with Area at 0. <span class="ps-watch">Watch for: every amber dot landing on the same point on the dashed line, and Turn per lap reading 0.00°.</span></div><button type="button" class="shell-btn seesim" data-show="zero" data-live="Turn per lap=#ro-turn|Laps completed=#ro-laps">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run Mercury with α at 0. <span class="ps-watch">Watch for: every amber dot landing on the same point on the dashed line, and Turn per lap reading 0.00°.</span></div><button type="button" class="shell-btn seesim" data-show="zero" data-live="Turn per lap=#ro-turn|Laps completed=#ro-laps">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · THE EXTRA PULL ============ -->
@@ -1926,8 +1926,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="board"><p class="ps-eqn"><b>a</b> = −(GM / r³) (1 + α / r²) <b>r</b></p><div class="cap">Inverse-square gravity, plus an extra pull towards the Sun that falls off as 1/r⁴.</div></div>
 <ul class="pts">
 <li>The extra pull is α/r² times Newton's. It falls off two powers faster than gravity, so it matters most where Mercury comes closest.</li>
-<li>α is an area. The Area slider gives it in percent of 1 AU²: α = (Area/100) AU², so the full 0.100% means α = 0.001 AU².</li>
-<li>At full Area and ε = 0.206, the extra pull is 1.1% of gravity at perihelion (0.307 AU) and 0.46% at aphelion (0.467 AU).</li>
+<li>α is an area, set by the Extra pull strength α slider from 0 to 0.001 AU².</li>
+<li>At full α and ε = 0.206, the extra pull is 1.1% of gravity at perihelion (0.307 AU) and 0.46% at aphelion (0.467 AU).</li>
 <li>It points at the Sun and depends only on distance. Like gravity, it keeps Mercury's energy and angular momentum fixed: it is not a drag.</li>
 </ul>
 <div class="fig f1">
@@ -1948,7 +1948,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <text x="58" y="31" font-size="10" fill="currentColor">perihelion: 1.1%</text>
 <text x="262" y="118" font-size="10" text-anchor="end" fill="currentColor">aphelion: 0.46%</text>
 </svg>
-<div class="cap">The extra pull as a fraction of Newton's, α/r², round the orbit at full Area and ε = 0.206.</div>
+<div class="cap">The extra pull as a fraction of Newton's, α/r², round the orbit at full α and ε = 0.206.</div>
 </div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run Mercury at full extra pull. <span class="ps-watch">Watch for: the teal arrow A stepping forward each time Mercury passes closest to the Sun.</span></div><button type="button" class="shell-btn seesim" data-show="full">▶ Show me in the sim</button></div>
 </section>
@@ -1992,22 +1992,22 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="board"><p class="ps-eqn">Δφ = 2πα / p², &nbsp;&nbsp; p = a(1 − ε²)</p><div class="cap">p, the semi-latus rectum, is the distance from the Sun to the orbit measured square to the long axis: 0.371 AU at ε = 0.206.</div></div>
 <ul class="pts">
 <li>First order means valid while α ≪ p². Over the sim's ranges α/p² is at most 0.016.</li>
-<li>So the turn is proportional to the strength: half the Area, half the turn.</li>
+<li>So the turn is proportional to the strength: half the strength, half the turn.</li>
 <li>Turn per lap is the total turn of A divided by the laps. It sits a little above the formula, within a few percent. After 10 laps at the defaults the wedge reads a little over 26°.</li>
 </ul>
-<table class="ps-num"><thead><tr><th>Area (ε = 0.206)</th><th>α</th><th>formula's turn per lap</th></tr></thead><tbody>
-<tr><td>0.100%</td><td>0.001 AU²</td><td>2.62°</td></tr>
-<tr><td>0.050%</td><td>0.0005 AU²</td><td>1.31°</td></tr>
-<tr><td>0.025%</td><td>0.00025 AU²</td><td>0.66°</td></tr>
+<table class="ps-num"><thead><tr><th>α (ε = 0.206)</th><th>formula's turn per lap</th></tr></thead><tbody>
+<tr><td>0.001 AU²</td><td>2.62°</td></tr>
+<tr><td>0.0005 AU²</td><td>1.31°</td></tr>
+<tr><td>0.00025 AU²</td><td>0.66°</td></tr>
 </tbody></table>
-<p class="ps-p">On the graph card the green line is the formula and the amber dot is the measured turn at your Area.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run at half the Area, with the graph card in view. <span class="ps-watch">Watch for: after a lap or two the amber dot sitting next to the green line, near 1.3°.</span></div><button type="button" class="shell-btn seesim" data-show="half" data-live="Turn per lap=#ro-turn|Laps completed=#ro-laps">▶ Show me in the sim</button></div>
+<p class="ps-p">On the graph card the green line is the formula and the amber dot is the measured turn at your α.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run at half the α (0.0005 AU²), with the graph card in view. <span class="ps-watch">Watch for: after a lap or two the amber dot sitting next to the green line, near 1.3°.</span></div><button type="button" class="shell-btn seesim" data-show="half" data-live="Turn per lap=#ro-turn|Laps completed=#ro-laps">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · ECCENTRICITY ============ -->
 <section class="ps-sec" data-short="A longer ellipse turns faster">
 <div class="ps-h"><span class="ps-no">07</span><h3>A longer ellipse turns faster, as 1/p²</h3></div>
-<p class="ps-p">The semi-major axis stays at 0.387 AU, so raising ε shrinks p = a(1 − ε²) and brings the closest point in to a(1 − ε), where the extra pull is relatively stronger. At full Area:</p>
+<p class="ps-p">The semi-major axis stays at 0.387 AU, so raising ε shrinks p = a(1 − ε²) and brings the closest point in to a(1 − ε), where the extra pull is relatively stronger. At full α:</p>
 <table class="ps-num"><thead><tr><th>ε</th><th>p</th><th>closest distance</th><th>formula's turn per lap</th></tr></thead><tbody>
 <tr><td>0.100</td><td>0.383 AU</td><td>0.348 AU</td><td>2.45°</td></tr>
 <tr><td>0.206</td><td>0.371 AU</td><td>0.307 AU</td><td>2.62°</td></tr>
@@ -2031,7 +2031,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">Same a = 0.387 AU. The longer ellipse has the smaller p and comes closer to the Sun.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run full Area at ε = 0.6. <span class="ps-watch">Watch for: Mercury whipping close to the Sun, and Turn per lap close to 6°, more than twice the 2.62° at ε = 0.206.</span></div><button type="button" class="shell-btn seesim" data-show="ecc" data-live="Turn per lap=#ro-turn|Laps completed=#ro-laps">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run full α at ε = 0.6. <span class="ps-watch">Watch for: Mercury whipping close to the Sun, and Turn per lap close to 6°, more than twice the 2.62° at ε = 0.206.</span></div><button type="button" class="shell-btn seesim" data-show="ecc" data-live="Turn per lap=#ro-turn|Laps completed=#ro-laps">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 08 · WHERE IT MATTERS ============ -->
@@ -2064,9 +2064,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Set the Area to 0 and watch the amber dots stack on one point.</li>
-<li>Run 0.100% and then 0.050%, and compare the two Turn per lap readings.</li>
-<li>Raise the eccentricity to 0.600 at full Area and watch the wedge open faster.</li>
+<li>Set α to 0 and watch the amber dots stack on one point.</li>
+<li>Run α = 0.001 AU² and then 0.0005 AU², and compare the two Turn per lap readings.</li>
+<li>Raise the eccentricity to 0.600 at full α and watch the wedge open faster.</li>
 </ul>
 </section>
 
@@ -2114,7 +2114,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 <div class="plot-box" id="panel-graph" data-place="float">
-  <div class="plot-title">Turn per lap vs area<span class="plot-inline">Δφ against α</span></div>
+  <div class="plot-title">Turn per lap vs α<span class="plot-inline">Δφ against α</span></div>
   <div class="kit-stage" id="stage-graph"><canvas id="graph"></canvas></div>
 </div>
 
@@ -2128,8 +2128,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-area">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Area</span><span class="slider-val" id="p-area-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-area" min="0" max="0.1" step="0.005" value="0.1" aria-label="Area"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Extra pull strength α</span><span class="slider-val" id="p-area-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-area" min="0" max="0.1" step="0.005" value="0.1" aria-label="Extra pull strength α"></div>
   <div class="control-range"><span id="p-area-min">0</span><span id="p-area-max">0.1</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-ecc">
@@ -2139,7 +2139,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Mercury's orbit from above</option><option value="panel-graph">Turn per lap vs area</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Mercury's orbit from above</option><option value="panel-graph">Turn per lap vs α</option></select>
 </div>
 
 
@@ -5678,7 +5678,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Mercury Perihelion Precession","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"area","type":"slider","label":"Area","quantity":"area","min":0,"max":0.1,"step":0.005,"default":0.1,"decimals":3,"unit":"%","help":"Sets the extra 1/r⁴ pull's strength α, from 0 to 0.1% of 1 AU².","group":"The extra pull","info":"Sets the strength α of the 1/r⁴ pull","domId":"p-area"},{"id":"ecc","type":"slider","label":"Eccentricity","quantity":"eccentricity","min":0.1,"max":0.6,"step":0.002,"default":0.206,"decimals":3,"unit":"","help":"Stretches the ellipse from 0.1 to 0.6; Mercury's real value is 0.206.","group":"The orbit","info":"Stretches the ellipse; perihelion moves Sunward","domId":"p-ecc"}],"readouts":[{"id":"turn","label":"Turn per lap","key":"turnShown","decimals":2,"unit":"°","highlight":true,"from":0,"domId":"ro-turn","rowId":"row-turn"},{"id":"laps","label":"Laps completed","key":"laps","decimals":0,"from":0,"domId":"ro-laps","rowId":"row-laps"},{"id":"total","label":"Total turn","key":"totalDeg","decimals":1,"unit":"°","from":2,"domId":"ro-total","rowId":"row-total"},{"id":"pred","label":"Formula's turn per lap","key":"predDeg","decimals":2,"unit":"°","from":6,"domId":"ro-pred","rowId":"row-pred"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"area":0.1,"ecc":0.206},"restart":true,"pause":true},{"set":{"area":0.1,"ecc":0.206},"restart":true,"pause":true},{"set":{"area":0.1,"ecc":0.206},"restart":true,"pause":true,"try":["play"]},{"set":{"area":0.1,"ecc":0.206}},{"set":{"area":0.1,"ecc":0.206},"pause":true},{"set":{"area":0.05,"ecc":0.206},"restart":true,"play":true},{"set":{"area":0.05,"ecc":0.206}},{"set":{"area":0.1,"ecc":0.206},"restart":true,"pause":true,"try":["ecc"]}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":true,"what":"Shows the formula 2πα/p² as a line on the graph"}],"keep":{"canvas":"graph","readouts":["turn"]},"parts":[{"name":"starting direction","label":"starting direction","what":"A faint dashed line along +x from the Sun, marking where Mercury's first perihelion pointed."},{"name":"Mercury's path","label":"Mercury's path","what":"The fading trail Mercury leaves; it retraces one ellipse without extra pull, or builds a rosette with it."},{"name":"perihelion dots","label":"perihelion dots","what":"Dots dropped at each closest approach to the Sun; they stack on one point or fan forward round the Sun."},{"name":"newest perihelion dot","label":"newest perihelion dot","what":"The most recent closest-approach point, labelled with the measured turn per lap beside the formula's prediction."},{"name":"vector A","label":"vector A","what":"A thick arrow from the Sun, the Laplace–Runge–Lenz vector, pointing at Mercury's current perihelion."},{"name":"Sun","label":"Sun","what":"The Sun, fixed at the focus of the orbit, supplying inverse-square gravity plus the small extra pull."},{"name":"Mercury","label":"Mercury","what":"Mercury as a solid disc drawn larger than life, orbiting the Sun in its orbital plane."},{"name":"turn wedge","label":"turn wedge","what":"A shaded wedge at the Sun between the starting direction and vector A, showing total perihelion advance and laps."},{"name":"turn per lap graph","label":"turn per lap graph","what":"Inset graph of how far the orbit turns each lap against the strength of the extra pull."},{"name":"formula line","label":"formula line","what":"The straight line 2πα/p² on the graph: predicted turn per lap for the current eccentricity."},{"name":"measured point","label":"measured point","what":"A dot on the graph at the current pull strength, placed at the turn per lap measured from completed laps."}],"state":[{"key":"tYears","meaning":"simulated time elapsed","unit":"yr"},{"key":"laps","meaning":"number of completed laps","unit":""},{"key":"hasTurn","meaning":"whether a turn per lap has been measured yet","unit":""},{"key":"turnPerLapDeg","meaning":"measured turn of the perihelion per lap","unit":"°"},{"key":"turnShown","meaning":"measured turn per lap as displayed (dash until measured)","unit":"°"},{"key":"predDeg","meaning":"formula's predicted turn per lap, 2πα/p²","unit":"°"},{"key":"totalDeg","meaning":"total perihelion advance so far","unit":"°"},{"key":"perihelionDirDeg","meaning":"current perihelion direction measured from the starting direction","unit":"°"},{"key":"measuredOverPredicted","meaning":"ratio of measured to predicted turn per lap","unit":""},{"key":"closestAU","meaning":"latest closest-approach distance to the Sun","unit":"AU"},{"key":"startClosestAU","meaning":"starting perihelion distance","unit":"AU"},{"key":"closestChangePct","meaning":"change in closest-approach distance since the start","unit":"%"},{"key":"distanceAU","meaning":"Mercury's current distance from the Sun","unit":"AU"},{"key":"alphaAU2","meaning":"strength α of the extra 1/r⁴ pull","unit":"AU²"},{"key":"semiLatusAU","meaning":"semi-latus rectum p = a(1 − ε²)","unit":"AU"},{"key":"orbitClosed","meaning":"whether the orbit closes on itself (no extra pull)","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Mercury Perihelion Precession","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"area","type":"slider","label":"Extra pull strength α","quantity":"area","min":0,"max":0.1,"step":0.005,"default":0.1,"decimals":3,"unit":"AU²","help":"Sets the extra 1/r⁴ pull's strength α, from 0 to 0.001 AU².","group":"The extra pull","info":"Sets the strength α of the 1/r⁴ pull","domId":"p-area"},{"id":"ecc","type":"slider","label":"Eccentricity","quantity":"eccentricity","min":0.1,"max":0.6,"step":0.002,"default":0.206,"decimals":3,"unit":"","help":"Stretches the ellipse from 0.1 to 0.6; Mercury's real value is 0.206.","group":"The orbit","info":"Stretches the ellipse; perihelion moves Sunward","domId":"p-ecc"}],"readouts":[{"id":"turn","label":"Turn per lap","key":"turnShown","decimals":2,"unit":"°","highlight":true,"from":0,"domId":"ro-turn","rowId":"row-turn"},{"id":"laps","label":"Laps completed","key":"laps","decimals":0,"from":0,"domId":"ro-laps","rowId":"row-laps"},{"id":"total","label":"Total turn","key":"totalDeg","decimals":1,"unit":"°","from":2,"domId":"ro-total","rowId":"row-total"},{"id":"pred","label":"Formula's turn per lap","key":"predDeg","decimals":2,"unit":"°","from":6,"domId":"ro-pred","rowId":"row-pred"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"area":0.1,"ecc":0.206},"restart":true,"pause":true},{"set":{"area":0.1,"ecc":0.206},"restart":true,"pause":true},{"set":{"area":0.1,"ecc":0.206},"restart":true,"pause":true,"try":["play"]},{"set":{"area":0.1,"ecc":0.206}},{"set":{"area":0.1,"ecc":0.206},"pause":true},{"set":{"area":0.05,"ecc":0.206},"restart":true,"play":true},{"set":{"area":0.05,"ecc":0.206}},{"set":{"area":0.1,"ecc":0.206},"restart":true,"pause":true,"try":["ecc"]}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":true,"what":"Shows the formula 2πα/p² as a line on the graph"}],"keep":{"canvas":"graph","readouts":["turn"]},"parts":[{"name":"starting direction","label":"starting direction","what":"A faint dashed line along +x from the Sun, marking where Mercury's first perihelion pointed."},{"name":"Mercury's path","label":"Mercury's path","what":"The fading trail Mercury leaves; it retraces one ellipse without extra pull, or builds a rosette with it."},{"name":"perihelion dots","label":"perihelion dots","what":"Dots dropped at each closest approach to the Sun; they stack on one point or fan forward round the Sun."},{"name":"newest perihelion dot","label":"newest perihelion dot","what":"The most recent closest-approach point, labelled with the measured turn per lap beside the formula's prediction."},{"name":"vector A","label":"vector A","what":"A thick arrow from the Sun, the Laplace–Runge–Lenz vector, pointing at Mercury's current perihelion."},{"name":"Sun","label":"Sun","what":"The Sun, fixed at the focus of the orbit, supplying inverse-square gravity plus the small extra pull."},{"name":"Mercury","label":"Mercury","what":"Mercury as a solid disc drawn larger than life, orbiting the Sun in its orbital plane."},{"name":"turn wedge","label":"turn wedge","what":"A shaded wedge at the Sun between the starting direction and vector A, showing total perihelion advance and laps."},{"name":"turn per lap graph","label":"turn per lap graph","what":"Inset graph of how far the orbit turns each lap against the strength of the extra pull."},{"name":"formula line","label":"formula line","what":"The straight line 2πα/p² on the graph: predicted turn per lap for the current eccentricity."},{"name":"measured point","label":"measured point","what":"A dot on the graph at the current pull strength, placed at the turn per lap measured from completed laps."}],"state":[{"key":"tYears","meaning":"simulated time elapsed","unit":"yr"},{"key":"laps","meaning":"number of completed laps","unit":""},{"key":"hasTurn","meaning":"whether a turn per lap has been measured yet","unit":""},{"key":"turnPerLapDeg","meaning":"measured turn of the perihelion per lap","unit":"°"},{"key":"turnShown","meaning":"measured turn per lap as displayed (dash until measured)","unit":"°"},{"key":"predDeg","meaning":"formula's predicted turn per lap, 2πα/p²","unit":"°"},{"key":"totalDeg","meaning":"total perihelion advance so far","unit":"°"},{"key":"perihelionDirDeg","meaning":"current perihelion direction measured from the starting direction","unit":"°"},{"key":"measuredOverPredicted","meaning":"ratio of measured to predicted turn per lap","unit":""},{"key":"closestAU","meaning":"latest closest-approach distance to the Sun","unit":"AU"},{"key":"startClosestAU","meaning":"starting perihelion distance","unit":"AU"},{"key":"closestChangePct","meaning":"change in closest-approach distance since the start","unit":"%"},{"key":"distanceAU","meaning":"Mercury's current distance from the Sun","unit":"AU"},{"key":"alphaAU2","meaning":"strength α of the extra 1/r⁴ pull","unit":"AU²"},{"key":"semiLatusAU","meaning":"semi-latus rectum p = a(1 − ε²)","unit":"AU"},{"key":"orbitClosed","meaning":"whether the orbit closes on itself (no extra pull)","unit":""}]};
 // Mercury under f(r) = -(GM/r^2)(1 + alpha/r^2): AU, years, GM = 4 pi^2 AU^3/yr^2.
 // Velocity Verlet with a fixed small step (symplectic, time-reversible: a closed orbit stays closed at alpha = 0).
 const GM = 4 * Math.PI * Math.PI;      // AU^3/yr^2
@@ -5760,7 +5760,7 @@ Kit.sim({
   onParam() { return 'restart'; },
 
   formatParam(id, v) {
-    if (id === 'area') return `${v.toFixed(3)}% of 1 AU²`;
+    if (id === 'area') return v === 0 ? '0 AU²' : `${(v / 100).toFixed(5)} AU²`;   // the slider holds α in % of 1 AU²; shown as α in AU²
     if (id === 'ecc') return v.toFixed(3);
     return undefined;
   },
@@ -5863,8 +5863,7 @@ Kit.sim({
       g.region('Mercury', (pl && pl.bbox) || { x: mx - merR, y: my - merR, w: 2 * merR, h: 2 * merR });
 
       // still labels
-      const yTop = v.y(o.semi);
-      k2.callout(g, 'Mercury', { x: sx - 2, y: yTop - 2, w: 4, h: 4 }, { side: 'n' });
+      k2.callout(g, 'Mercury', { x: mx - merR, y: my - merR, w: 2 * merR, h: 2 * merR }, { side: my <= sy ? 'n' : 's' });
       const lapWord = s.laps === 1 ? 'lap' : 'laps';
       g.label(`${kit.fmt(q.totalDeg, 1, '°')} in ${s.laps} ${lapWord}`, sx - sunR - 10, sy - 4, { anchor: 'e', color: 'primary', backing: true, size: 13 });
       g.region('turn wedge', { x: sx - sunR - 150, y: sy - wR - 4, w: sunR + 150 + wR + 4, h: wR + 18 });
@@ -5881,9 +5880,10 @@ Kit.sim({
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // a light card, whatever the scene's setting
       const r = g.inset(null, 14, 16, 46, 62);
       const Y1 = 7;
-      const v = g.view({ x0: 0, x1: 0.11, y0: 0, y1: Y1 }, r);
+      const U = 10;                                   // the slider's % of 1 AU² -> α in 10⁻³ AU²
+      const v = g.view({ x0: 0, x1: 1.1, y0: 0, y1: Y1 }, r);
       g.axes(v, {
-        x: { labels: [0, 0.025, 0.05, 0.075, 0.1], decimals: 3, title: 'area of extra pull (% of 1 AU²)', grid: 0.025 },
+        x: { labels: [0, 0.25, 0.5, 0.75, 1], decimals: 2, title: 'extra pull strength α (10⁻³ AU²)', grid: 0.25 },
         y: { labels: [0, 2, 4, 6], step: 1, decimals: 0, title: 'turn per lap (°)', grid: 2 },
       });
       g.region('turn per lap graph', v.rect);
@@ -5894,24 +5894,24 @@ Kit.sim({
       const K = kit.kept;
       if (K && K.p && K.q) {
         const ks = kit.keptStyle || { color: 'neutral', alpha: 0.6, width: 1.5, dash: [6, 5] };
-        if (showFormula && Math.abs(K.p.ecc - p.ecc) > 1e-6) g.plot(v, (x) => predDegAt(x, K.p.ecc), Object.assign({}, ks, { x0: 0, x1: 0.1 }));
-        if (K.q.hasTurn) g.circle(v.x(K.p.area), v.y(Math.min(Math.max(K.q.turnPerLapDeg, 0), Y1)), 8.5, { color: ks.color || 'neutral', width: 1.5, dash: [3, 3] });
+        if (showFormula && Math.abs(K.p.ecc - p.ecc) > 1e-6) g.plot(v, (x) => predDegAt(x / U, K.p.ecc), Object.assign({}, ks, { x0: 0, x1: 1 }));
+        if (K.q.hasTurn) g.circle(v.x(U * K.p.area), v.y(Math.min(Math.max(K.q.turnPerLapDeg, 0), Y1)), 8.5, { color: ks.color || 'neutral', width: 1.5, dash: [3, 3] });
         if (g.drewKept) g.drewKept(v.rect);
       }
 
       if (showFormula) {
         const yEnd = predDegAt(0.1, p.ecc);
-        g.plot(v, (x) => predDegAt(x, p.ecc), { x0: 0, x1: 0.1, color: 'series3', width: 2.2 });
-        g.region('formula line', { x: v.x(0), y: v.y(yEnd) - 8, w: v.x(0.1) - v.x(0), h: v.y(0) - v.y(yEnd) + 16 });
+        g.plot(v, (x) => predDegAt(x / U, p.ecc), { x0: 0, x1: 1, color: 'series3', width: 2.2 });
+        g.region('formula line', { x: v.x(0), y: v.y(yEnd) - 8, w: v.x(1) - v.x(0), h: v.y(0) - v.y(yEnd) + 16 });
       }
       // the current area
-      g.line(v.x(p.area), v.y(0), v.x(p.area), v.y(Y1), { color: 'neutral', width: 1, dash: [6, 5] });
+      g.line(v.x(U * p.area), v.y(0), v.x(U * p.area), v.y(Y1), { color: 'neutral', width: 1, dash: [6, 5] });
       if (q.hasTurn) {
         const Y = v.y(Math.min(Math.max(q.turnPerLapDeg, 0), Y1));
-        g.dot(v.x(p.area), Y, 5, 'series2', true);
-        g.region('measured point', { x: v.x(p.area) - 10, y: Y - 10, w: 20, h: 20 });
+        g.dot(v.x(U * p.area), Y, 5, 'series2', true);
+        g.region('measured point', { x: v.x(U * p.area) - 10, y: Y - 10, w: 20, h: 20 });
       } else {
-        g.region('measured point', { x: v.x(p.area) - 8, y: v.rect.y, w: 16, h: v.rect.h });
+        g.region('measured point', { x: v.x(U * p.area) - 8, y: v.rect.y, w: 16, h: v.rect.h });
       }
     },
   },
@@ -6286,8 +6286,8 @@ const cgSteps = [
   {
     sel: "#box-area",
     mode: "hide",
-    title: "Area",
-    text: "Sets the extra 1/r⁴ pull's strength α, from 0 to 0.1% of 1 AU²."
+    title: "Extra pull strength α",
+    text: "Sets the extra 1/r⁴ pull's strength α, from 0 to 0.001 AU²."
   },
   {
     sel: "#box-ecc",
@@ -7663,15 +7663,15 @@ html[data-theme="light"] .ps-chip.psm-c5, body.light-theme .ps-chip.psm-c5{borde
   }
   /* Every entry fixes both params on purpose (the scene resets all controls first). */
   window.__psShow = {
-    setup:   { msg: 'Full extra pull (Area 0.100%) at Mercury\u2019s eccentricity 0.206, from the starting perihelion.',
+    setup:   { msg: 'Full extra pull (\u03b1 = 0.001 AU\u00b2) at Mercury\u2019s eccentricity 0.206, from the starting perihelion.',
                scene: { area: 0.1, ecc: 0.206, launch: true }, run: function(){ view('scene'); } },
-    zero:    { msg: 'Area 0: only the Sun\u2019s inverse-square gravity acts on Mercury.',
+    zero:    { msg: '\u03b1 = 0: only the Sun\u2019s inverse-square gravity acts on Mercury.',
                scene: { area: 0, ecc: 0.206, launch: true }, run: function(){ view('scene'); } },
     full:    { msg: 'Full extra pull: \u03b1 = 0.001 AU\u00b2 at \u03b5 = 0.206.',
                scene: { area: 0.1, ecc: 0.206, launch: true }, run: function(){ view('scene'); } },
     rosette: { msg: 'Full extra pull at \u03b5 = 0.206. Let it run for several laps.',
                scene: { area: 0.1, ecc: 0.206, launch: true }, run: function(){ view('scene'); } },
-    half:    { msg: 'Area halved to 0.050% (\u03b1 = 0.0005 AU\u00b2), with the graph card in view.',
+    half:    { msg: '\u03b1 halved to 0.0005 AU\u00b2, with the graph card in view.',
                scene: { area: 0.05, ecc: 0.206, launch: true }, run: function(){ view('graph'); } },
     ecc:     { msg: 'Full extra pull with the eccentricity raised to 0.600.',
                scene: { area: 0.1, ecc: 0.6, launch: true }, run: function(){ view('scene'); } }

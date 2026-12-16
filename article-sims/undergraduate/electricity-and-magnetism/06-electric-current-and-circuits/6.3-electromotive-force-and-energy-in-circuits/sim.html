@@ -5749,7 +5749,7 @@ window.Kit = (function () {
 window.__SIM_MANIFEST = {"title":"Cell With Internal Resistance","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"sw","type":"segmented","label":"Switch","default":"closed","options":[{"value":"open","label":"Open"},{"value":"closed","label":"Closed"}],"group":"The circuit","info":"Opens or closes the loop","help":"Opens or closes the switch in the top wire; open, no current flows.","domId":"p-sw"},{"id":"loadR","type":"slider","label":"Load resistance","quantity":"resistance","min":0,"max":10,"step":0.1,"default":2.5,"decimals":1,"unit":"Ω","group":"The circuit","info":"Slides the rheostat's contact","help":"Sets the load's resistance from 0 Ω (a short circuit) to 10 Ω.","domId":"p-loadR"},{"id":"rInt","type":"slider","label":"Internal resistance","quantity":"resistance","min":0.1,"max":2,"step":0.05,"default":0.5,"decimals":2,"unit":"Ω","group":"The cell","info":"Sets the resistance inside the cell","help":"Sets the cell's own resistance, 0.10 to 2.00 Ω.","domId":"p-rInt"}],"readouts":[{"id":"current","label":"Current","key":"currentA","decimals":2,"unit":"A","domId":"ro-current","rowId":"row-current"},{"id":"terminal","label":"Voltage across terminals","key":"terminalV","decimals":2,"unit":"V","highlight":true,"domId":"ro-terminal","rowId":"row-terminal"},{"id":"loadP","label":"Power to the load","key":"loadPowerW","decimals":3,"unit":"W","from":5,"domId":"ro-loadP","rowId":"row-loadP"},{"id":"cellP","label":"Power heating the cell","key":"cellPowerW","decimals":3,"unit":"W","from":5,"domId":"ro-cellP","rowId":"row-cellP"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"power","aspect":null}],"stage":[],"steps":[{"set":{"sw":"open","loadR":2.5,"rInt":0.5},"restart":true,"pause":true},{"set":{"sw":"open","loadR":2.5,"rInt":0.5},"pause":true},{"set":{"sw":"open","loadR":2.5,"rInt":0.5},"pause":true,"try":["sw","play"]},{"set":{"sw":"closed","loadR":2.5,"rInt":0.5},"pause":true},{"set":{"sw":"closed","loadR":2.5,"rInt":0.5},"restart":true,"pause":true},{"set":{"sw":"closed","loadR":2.5,"rInt":0.5},"play":true,"try":["loadR"]},{"set":{"sw":"closed","loadR":0.5,"rInt":0.5},"pause":true},{"set":{"sw":"closed","loadR":2,"rInt":2},"restart":true,"pause":true,"try":["rInt"]}],"audit":null,"tutor":[{"id":"curve","type":"toggle","default":true,"what":"the whole load-power curve on the graph (the present point stays)"},{"id":"peakMark","type":"toggle","default":true,"what":"the dashed marker and value at the power peak, R = R_int"}],"keep":{"canvas":"power","readouts":["loadP"]},"parts":[{"name":"circuit board","label":"circuit board","what":"The lab bench showing one series loop: the cut-open cell, rheostat load, ammeter, switch and voltmeter."},{"name":"cell cut open","label":"the cell","what":"A real 1.50 V cell drawn open, an ideal emf source plus internal resistance inside a dashed outline."},{"name":"plus terminal","label":"plus terminal","what":"The cell's positive terminal, where charge leaves the cell into the outside wire."},{"name":"minus terminal","label":"minus terminal","what":"The cell's negative terminal, where charge returns to the cell from the outside wire."},{"name":"charges in the wire","label":"moving charges","what":"Dots drifting around the loop at a speed proportional to the current, the same everywhere."},{"name":"ideal source","label":"ideal source","what":"The perfect part of the cell, giving a fixed potential rise equal to the emf of 1.50 V."},{"name":"internal resistance","label":"internal resistance","what":"The cell's own resistance; the current loses voltage and heats it here, shown by its orange glow."},{"name":"load resistor","label":"load resistor","what":"A variable rheostat load whose glow shows the power delivered to it as heat."},{"name":"ammeter","label":"ammeter","what":"A meter in the top wire reading the current flowing around the loop."},{"name":"voltmeter","label":"voltmeter","what":"A meter across the cell's terminals reading the terminal voltage, with the voltage lost inside labelled."},{"name":"switch","label":"switch","what":"The switch in the top wire; open means no current, closed lets current flow round the loop."},{"name":"power bar","label":"power bar","what":"A bar showing the source's total power, emf times current, split into a load part and a cell part."},{"name":"power graph","label":"power graph","what":"Inset graph of power delivered to the load against load resistance, for the present internal resistance."},{"name":"peak marker","label":"peak marker","what":"Dashed line at load equal to internal resistance, marking the curve's maximum load power."},{"name":"load power dot","label":"load power dot","what":"The dot on the power curve showing the present load resistance and the power it receives."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"chargeC","meaning":"total charge passed around the loop","unit":"C"},{"key":"currentA","meaning":"current in the loop","unit":"A"},{"key":"terminalV","meaning":"voltage across the cell's terminals","unit":"V"},{"key":"lostV","meaning":"voltage lost inside the cell, I times R_int","unit":"V"},{"key":"loadV","meaning":"voltage across the load resistor","unit":"V"},{"key":"loadPowerW","meaning":"power delivered to the load","unit":"W"},{"key":"cellPowerW","meaning":"power heating the cell's internal resistance","unit":"W"},{"key":"sourcePowerW","meaning":"total power from the source, emf times current","unit":"W"},{"key":"peakPowerW","meaning":"maximum possible load power, emf squared over 4 R_int","unit":"W"},{"key":"matchedLoadOhm","meaning":"load resistance giving maximum load power, equal to R_int","unit":"Ω"},{"key":"loadShare","meaning":"fraction of source power delivered to the load","unit":""},{"key":"nearPeak","meaning":"whether load power is close to its peak","unit":""},{"key":"matched","meaning":"whether load resistance equals internal resistance","unit":""},{"key":"shortCircuit","meaning":"whether the load is a short circuit, 0 Ω","unit":""},{"key":"switchClosed","meaning":"whether the switch is closed","unit":""},{"key":"meterMaxA","meaning":"full-scale reading of the ammeter","unit":"A"}]};
 // A real cell (ideal emf + constant internal resistance) driving a load, steady DC, ideal meters, resistance-free wires.
 const EMF = 1.5, RMAX = 10;                    // V, Ω (the load slider's top)
-const GLOW_FULL_W = 1.5;                       // W at which a heat glow saturates (brightness ∝ power below it)
+const GLOW_FULL_W = 4.5;                       // W at which a heat glow saturates (brightness ∝ power below it), the same for every setting
 const DOT_SPEED = 0.15;                        // board metres per second per ampere for the charge dots
 // board layout, world metres (front view of an upright board on the bench)
 const XL = -0.34, XR = 0.36, XO = 0.50, XV = 0.0, YT = 0.56, YB = 0.13;
@@ -5772,6 +5772,19 @@ function yScale(P) {
   const L = [[0.35, 0.1, 1], [0.7, 0.2, 1], [1.4, 0.4, 1], [2.8, 0.5, 1], [6.5, 1, 0]];
   for (const e of L) if (1.15 * P <= e[0] + 1e-9) return { top: e[0], step: e[1], dec: e[2] };
   return { top: 6.5, step: 1, dec: 0 };
+}
+// the two load resistances where the load-power curve crosses the power P (null when its peak stays below P)
+function crossAt(Rint, P) {
+  const b = EMF * EMF - 2 * Rint * P, d = b * b - 4 * P * P * Rint * Rint;
+  return d > 0 ? [(b - Math.sqrt(d)) / (2 * P), (b + Math.sqrt(d)) / (2 * P)] : null;
+}
+// a small zig-zag on the graph's top edge over the stretch where a curve runs above the axis
+function offTop(g, v, Rint, P, color, alpha) {
+  const xs = crossAt(Rint, P); if (!xs) return;
+  const xa = v.x(Math.max(0, xs[0])), xb = v.x(Math.min(RMAX, xs[1])), y = v.rect.y, pts = [];
+  for (let x = xa, i = 0; x < xb; x += 4, i++) pts.push([x, y + (i % 2 ? 4 : 0)]);
+  pts.push([xb, y]);
+  g.path(pts, { color, width: 1.5, alpha });
 }
 // heat glow: an elliptical warm halo whose opacity is proportional to the power dissipated
 function heat(g, x, y, rx, ry, a) {
@@ -5841,7 +5854,7 @@ Kit.sim({
       const wyEst = RH_A + pos * (RH_B - RH_A);
 
       // heat halos behind the two resistances (brightness ∝ I²R_int and I²R)
-      const glowFull = EMF * EMF / p.rInt;   // the most any part of this circuit can dissipate (the cell at a short): no clipping
+      const glowFull = GLOW_FULL_W;   // one full-glow power for every setting, so more heat always glows brighter
       const aCell = 0.95 * Math.min(1, q.cellPowerW / glowFull), aLoad = 0.95 * Math.min(1, q.loadPowerW / glowFull);
       const rc = P(XL, 0.405);
       heat(g, rc[0], rc[1], size * 0.8, size * 0.8, aCell);
@@ -5933,7 +5946,7 @@ Kit.sim({
       const tutor = kit.tutor || {};
       const kept = kit.kept && kit.kept.p ? kit.kept : null;
       const keptRint = kept ? kept.p.rInt : null;
-      const ys = yScale(Math.max(q.peakPowerW, keptRint ? EMF * EMF / (4 * keptRint) : 0));
+      const ys = { top: 1.4, step: 0.4, dec: 1 };   // one power axis for every internal resistance: a smaller power is drawn lower
       const v = g.view({ x0: 0, x1: RMAX, y0: 0, y1: ys.top }, g.inset(null, 12, 14, 46, 62));
       g.axes(v, { x: { step: 1, labels: 2, title: 'load resistance (Ω)', decimals: 0 },
                   y: { step: ys.step, labels: ys.step, title: 'power to the load (W)', decimals: ys.dec } });
@@ -5949,21 +5962,24 @@ Kit.sim({
         const same = Math.abs(keptRint - p.rInt) < 1e-9;
         const c = g.ctx; c.save(); if (same) c.translate(0, -3);
         if (showCurve) g.plot(v, (R) => loadPower(R, keptRint), Object.assign({}, ks, { x0: 0, x1: RMAX, samplesPerPx: 2 }));
+        if (showCurve) offTop(g, v, keptRint, ys.top, ks.color, ks.alpha);
         if (kept.q && typeof kept.q.loadPowerW === 'number') g.circle(v.x(kept.p.loadR), v.y(kept.q.loadPowerW), 4.5, { color: ks.color, fill: ks.color, fillAlpha: 0.35 });
         c.restore();
         g.drewKept(v.rect);
       }
 
       if (showPeak) {
-        const xm = v.x(p.rInt), yTop = v.y(q.peakPowerW);
+        const off = q.peakPowerW > ys.top, xm = v.x(p.rInt), yTop = off ? v.rect.y : v.y(q.peakPowerW);
         g.line(xm, v.y(0), xm, yTop, { color: 'neutral', width: 1, dash: [6, 5] });
-        g.label(`peak ${q.peakPowerW.toFixed(3)} W`, xm + 6, yTop - 4, { anchor: 'sw', size: 12, color: 'inkMid', font: 'mono' });
+        if (off) g.label(`peak ${q.peakPowerW.toFixed(3)} W`, v.x(crossAt(p.rInt, ys.top)[1]) + 10, yTop + 4, { anchor: 'nw', size: 12, color: 'inkMid', font: 'mono' });
+        else g.label(`peak ${q.peakPowerW.toFixed(3)} W`, xm + 6, yTop - 4, { anchor: 'sw', size: 12, color: 'inkMid', font: 'mono' });
         g.region('peak marker', { x: xm - 8, y: yTop - 20, w: 90, h: v.y(0) - yTop + 20 });
       }
       if (showCurve) g.plot(v, (R) => loadPower(R, p.rInt), { x0: 0, x1: RMAX, color: 'primary', width: 2.5, samplesPerPx: 2, alpha: q.switchClosed ? 1 : 0.4 });
+      if (showCurve) offTop(g, v, p.rInt, ys.top, 'primary', q.switchClosed ? 1 : 0.4);
 
       // the present load: a marker bound to the slider (power is 0 with the switch open)
-      const X = v.x(p.loadR), Y = v.y(q.loadPowerW);
+      const X = v.x(p.loadR), Y = v.y(Math.min(q.loadPowerW, ys.top));
       g.dot(X, Y, 5, 'primary', true);
       g.region('load power dot', { x: X - 8, y: Y - 8, w: 16, h: 16 });
 

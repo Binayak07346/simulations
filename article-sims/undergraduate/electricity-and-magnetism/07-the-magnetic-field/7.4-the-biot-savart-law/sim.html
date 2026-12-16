@@ -9735,7 +9735,7 @@ Kit.sim({
           return {
             zw, board, wire, sl, sr, probe, el, chunks,
             total: safeMark(() => k3.arrow('primary')), rLine: safeMark(() => k3.line('neutral')), arc: safeMark(() => k3.arc('warning')),
-            tick: safeMark(() => k3.line('neutral', { dashed: true })), circle: safeMark(() => k3.line('secondary')), circArrow: safeMark(() => k3.arrow('secondary')),
+            tick: safeMark(() => k3.line('neutral', { dashed: true })), tickGuide: safeMark(() => k3.line('neutral')), circle: safeMark(() => k3.line('secondary')), circArrow: safeMark(() => k3.arrow('secondary')),
             cur: safeMark(() => k3.arrow('good')),
           };
           } catch (e) { return { zw: 1.05, chunks: [], failed: true }; }
@@ -9777,8 +9777,8 @@ Kit.sim({
           }
           // the long-wire value as a dashed tick on P's vertical line
           const lz = zw + ph.longW * M_PER_UT;
-          if (showTick && Math.abs(p.current) > 0.005) o.tick.set([[-0.014, S, lz], [0.014, S, lz]], 1);
-          else o.tick.set([[0, S, zw], [0, S, zw + 1e-4]], 0);
+          if (showTick && Math.abs(p.current) > 0.005) { o.tick.set([[-0.014, S, lz], [0.014, S, lz]], 1); o.tickGuide.set([[0, S, zw], [0, S, lz]], 0.45); }
+          else { o.tick.set([[0, S, zw], [0, S, zw + 1e-4]], 0); o.tickGuide.set([[0, S, zw], [0, S, zw + 1e-4]], 0); }
           // the current, just under the wire
           const cl = 0.02 * Math.abs(p.current);
           if (Math.abs(p.current) > 0.02) o.cur.set([-sg * cl / 2, -0.004, zw - 0.013], [sg * cl, 0, 0], 1);
@@ -9819,8 +9819,10 @@ Kit.sim({
       if (!P2.behind) g.label('B ' + kit.fmt(Math.abs(q.fieldUT), 2, 'μT') + dirWord(q.fieldUT), P2.x - 16, P2.y - 26, { color: 'primary', anchor: 'e', avoid: true });
       // the long-wire mark's name, once staged
       if (showTick && Math.abs(p.current) > 0.005) {
-        const T = pr(0.014, S, lz);
-        if (!T.behind) g.label('long wire', T.x + 8, T.y, { color: 'muted', anchor: 'w', avoid: true });
+        // beside its tick, clear of the arrow stack: on the right above the wire, on the left below it (the probe's post is on the right)
+        const up = q.longUT >= 0, T = pr(up ? 0.014 : -0.014, S, lz);
+        const tx = up ? Math.max(T.x + 8, fa ? fa.x + fa.w + 2 : -Infinity) : Math.min(T.x - 8, fa ? fa.x - 2 : Infinity);
+        if (!T.behind) g.label('long-wire B ' + kit.fmt(Math.abs(q.longUT), 1, 'μT') + dirWord(q.longUT), tx, T.y, { color: 'muted', anchor: up ? 'w' : 'e', avoid: true });
       }
       // still labels for the moving element, on dotted leaders
       const A = pr(-0.13, 0, zw + 0.09);
@@ -9840,8 +9842,7 @@ Kit.sim({
     contrib(g, s, p, q, kit) {
       const tut = kit.tutor || {};
       const kept = kit.kept && kit.kept.p ? kit.kept.p : null;
-      const sMin = kept ? Math.min(p.distance, kept.distance) : p.distance;
-      const ymax = 23 / (sMin * sMin);                  // 1.15 × the peak at 2 A for this distance (μT per cm)
+      const ymax = 23 / 4;                              // one scale for every setting: 1.15 × the peak at 2 A and 2 cm (μT per cm)
       const y0 = 0, y1 = ymax;                          // the size of each contribution; its direction is shown at P
       const v = g.view({ x0: -20, x1: 20, y0, y1 }, g.inset(null, 12, 14, 46, 62));
       const dec = ymax < 1 ? 2 : ymax < 10 ? 1 : 0;
@@ -9862,6 +9863,15 @@ Kit.sim({
       if (xEnd > -Lc + 1e-6) {
         g.area(v, f, { x0: -Lc, x1: xEnd, fill: 'secondary', alpha: 0.18, base: 0 });
         g.plot(v, f, { x0: -Lc, x1: xEnd, color: 'secondary', width: 2.5, samplesPerPx: 3 });
+        // where the curve runs above the axis: a small zig-zag on the top edge over that stretch
+        let run = null;
+        const zig = (xa, xb) => { const pts = []; for (let x = xa, i = 0; x < xb; x += 4, i++) pts.push([x, v.rect.y + (i % 2 ? 4 : 0)]); pts.push([xb, v.rect.y]); g.path(pts, { color: 'secondary', width: 1.5 }); };
+        for (let px = v.x(-Lc); px <= v.x(xEnd) + 0.5; px += 1) {
+          const over = Math.abs(ph.dBdx((-20 + 40 * (px - v.x(-20)) / (v.x(20) - v.x(-20))) / 100)) > y1;
+          if (over && run === null) run = px;
+          if (!over && run !== null) { zig(run, px); run = null; }
+        }
+        if (run !== null) zig(run, v.x(xEnd));
       }
       if (!s.done) g.dot(v.x(Xc), v.y(f(Xc)), 5, 'series2', true);
     },

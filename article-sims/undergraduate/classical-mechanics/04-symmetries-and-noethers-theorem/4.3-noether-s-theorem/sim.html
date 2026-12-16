@@ -9532,6 +9532,7 @@ const M = 1, KS = 10, H = 0.004, T_END = 20, NEND = Math.round(T_END / H);
 const WIN = 0.9, ZDEAD = 0.45, NSEG = 360, K_ARW = 1.0, K_F = 0.45;
 const PAL = { card: { dark: '#f4f6f9', light: '#f4f6f9' } };   // the graph card is light in every setting
 const LADDER = [0.1, 0.2, 0.4, 0.5, 1, 2, 4, 5, 10, 20, 40, 50];
+let ZC = 1.6;   // the workspace's centre height (m), set when the scene is built
 
 // the force on the puck (N) at (x, y, z) m
 function force(x, y, z, p) {
@@ -9662,11 +9663,13 @@ Kit.sim({
 
   paint: {
     scene(g, s, p, q, kit) {
-      const v = g.three(kit.camera('scene', { yaw: -30, pitch: 18 }), {
-        fit: ['workspace'], fov: 42, drift: { t: s.t, deg: 3 },
+      // the camera looks at the middle of the workspace (the rail's window, centred at Z0) from above enough to see the L_z arc as a curve
+      const v = g.three(kit.camera('scene', { yaw: -30, pitch: 35 }), {
+        target: [0, 0, ZC], dist: 6, fov: 42, drift: { t: s.t, deg: 3 },
         build(THREE, k3) {
           const place = k3.look.scene({ backdrop: 'studio', surface: 'none', dressing: [] });
           const Z0 = ((place && place.top) || 0) + 1.6;
+          ZC = Z0;
           const segGeo = new THREE.CylinderGeometry(0.026, 0.026, 1, 14);
           const rail = new THREE.InstancedMesh(segGeo, k3.mat('polished brass'), NSEG);
           rail.frustumCulled = false;

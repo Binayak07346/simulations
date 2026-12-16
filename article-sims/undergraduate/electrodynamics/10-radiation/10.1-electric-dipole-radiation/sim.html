@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A slice through the axis of a short vertical dipole antenna radiating 30 kW, about 13 km tall. The purple curves are electric field lines: contours of sin²θ[p/r + ṗ/c] at the retarded time. The crowded lines right next to the dipole are left out. Small purple chevrons show which way the field points along the lines. The spheres are tinted by the sign of their charge. A dashed circle marks r = λ/2π. At the probe, a purple arrow shows the electric field and a thick teal arrow shows the outward energy flow. An arrow pointing into the probe from outside means the energy is flowing back toward the dipole. The graph card shows the outward flow at the probe over the last two cycles, divided by the average flow at the equator at the same distance.</dd>
+  <dt>On screen</dt><dd>A slice about 13 km tall through the axis of a short vertical dipole antenna radiating 30 kW. The purple curves are electric field lines: contours of sin²θ[p/r + ṗ/c] at the retarded time. The crowded lines right next to the dipole are left out. Small purple chevrons show which way the field points along the lines. The spheres are tinted by the sign of their charge. A dashed circle marks r = λ/2π. At the probe, a purple arrow shows the electric field and a thick teal arrow shows the outward energy flow. An arrow pointing into the probe from outside means the energy is flowing back toward the dipole. The graph card shows the outward flow at the probe over the last two cycles, divided by the average flow at the equator at the same distance.</dd>
   <dt>Controls</dt><dd>Frequency (40 to 150 kHz) sets the wavelength, and changing it switches the dipole on again from t = 0. Probe distance (0.3 to 6 km) and probe angle from the upward axis (0 to 180°) move the probe without restarting the run. ▶ Play switches the dipole on, with p = p₀ sin ωt.</dd>
   <dt>Measured</dt><dd>Everything comes from the exact fields of a point dipole with p = p₀ sin ωt, where p₀ is set so the radiated power is 30 kW. The readouts are kr (the probe's distance over λ/2π), the sizes of the three E<sub>θ</sub> terms 1 : kr : (kr)², the outward flow S<sub>r</sub> = E<sub>θB</sub><sub>φ</sub>/μ₀ at the probe now and its cycle average 3P sin²θ/(8πr²), in mW/m².</dd>
 </dl></div>
@@ -5942,7 +5942,9 @@ Kit.sim({
       g.region('dashed circle', { x: cx - R, y: cy - R, w: 2 * R, h: 2 * R });
 
       // the antenna: two metal spheres on a wire, tinted by the sign of their charge q(t) = p(t)/d
-      const hs = Math.max(10, Math.min(13, big * 0.013)), sr = Math.max(4.5, hs * 0.42);
+      // drawn well inside the nearest probe distance (0.3 km), so the probe never sits on a sphere at any angle
+      const sr = Math.max(3.5, Math.min(4.5, 0.3 * ppk * 0.22));
+      const hs = Math.max(sr + 1.5, Math.min(13, big * 0.013, 0.3 * ppk - sr - 9));
       const qTop = s.t > 0 ? Math.sin(w * s.t) : 0;
       g.line(cx, cy - hs + sr, cx, cy + hs - sr, { color: 'inkMid', width: 2 });
       for (const [yy, qq] of [[cy - hs, qTop], [cy + hs, -qTop]]) {

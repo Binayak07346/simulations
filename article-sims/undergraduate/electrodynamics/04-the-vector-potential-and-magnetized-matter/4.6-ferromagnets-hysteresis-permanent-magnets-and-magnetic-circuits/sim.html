@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>An iron Rowland ring (mean path 0.628 m) standing on the bench, drawn darker for a harder iron, with a 200-turn copper winding on its left side, fed by a supply through a centre-zero ammeter. Teal arrows in the iron show its magnetization, violet flux lines run round the core and thicken with B, and green arrows on the winding show the current. A slot can be opened opposite the winding, with a Hall probe in it read by a teslameter. The graph card plots the iron's B against its H: the trail of the present state, the last full loop's area shaded, and the circuit's line B = (μ<sub>0</sub>/g)(NI − Hl) through the state (vertical at H = NI/l for the closed ring).</dd>
-  <dt>Controls</dt><dd>Peak winding current: the supply sweeps I = I<sub>peak</sub> sin ωt between plus and minus this value. Gap length: the width of a slot sawn through the ring opposite the winding (0 = closed ring). Coercive magnetic field: μ<sub>0</sub>H<sub>c</sub> of the iron, from soft (0.025 mT, H<sub>c</sub> ≈ 20 A/m) to harder (0.25 mT, H<sub>c</sub> ≈ 200 A/m); 0.1 mT is H<sub>c</sub> ≈ 80 A/m on the graph's H axis. Changing any control starts the run again from demagnetized iron.</dd>
+  <dt>Controls</dt><dd>Peak winding current: the supply sweeps I = I<sub>peak</sub> sin ωt between plus and minus this value. Gap length: the width of a slot sawn through the ring opposite the winding (0 = closed ring). Coercive magnetic field: H<sub>c</sub> of the iron, from soft (20 A/m) to harder (200 A/m), read on the graph's H axis; it opens at 80 A/m. Changing any control starts the run again from demagnetized iron.</dd>
   <dt>Measured</dt><dd>B and H are where the iron's hysteresis branch (tanh branches, B<sub>s</sub> = 1.5 T) meets the circuit's line from Ampère's law. Heat per cycle is ∮H dB summed over the last full loop, from one positive peak of the current to the next.</dd>
 </dl></div>
     </div>
@@ -1916,7 +1916,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Peak winding current</b></td><td>The largest current the supply sweeps to, each way: I = I<sub>peak</sub> sin ωt.</td><td>0.10–2.00 A<br><small>opens at 1.00 A</small></td><td><button type="button" class="ps-loc" data-locate="#box-peakCurrent" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Gap length</b></td><td>Saws a slot through the ring opposite the winding; 0 mm is the closed ring.</td><td>0.00–2.00 mm<br><small>opens at 0.00 mm</small></td><td><button type="button" class="ps-loc" data-locate="#box-gap" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Coercive magnetic field</b></td><td>The iron's coercive field, given as μ<sub>0</sub>H<sub>c</sub>: softer iron to the left, harder to the right.</td><td>0.025–0.250 mT<br><small>opens at 0.100 mT</small></td><td><button type="button" class="ps-loc" data-locate="#box-coercive" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Coercive magnetic field</b></td><td>The iron's coercive field H<sub>c</sub>: softer iron to the left, harder to the right.</td><td>20–200 A/m<br><small>opens at 80 A/m</small></td><td><button type="button" class="ps-loc" data-locate="#box-coercive" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Field in the core (T), Magnetizing field in iron (A/m), and Heat per cycle (J/m³) once a full sweep is done.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs the sweep or freezes it, so you can read the labels at one instant.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the sweep runs on screen. The loop and the numbers stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -1982,11 +1982,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">From B<sub>r</sub>, the field does not reverse when the current does. B reaches zero only once H has been pushed back to −H<sub>c</sub>, the coercive field:</p>
 <div class="board"><div class="hy-eq"><i>B</i> = 0 at <i>H</i> = −<i>H</i><sub>c</sub>, that is at <i>I</i> = −<i>H</i><sub>c</sub><i>l</i> / <i>N</i></div><div class="cap">For a loop driven near saturation, as at the opening settings.</div></div>
 <ul class="pts">
-<li>The control gives μ<sub>0</sub>H<sub>c</sub>. At the opening 0.100 mT, H<sub>c</sub> = 0.1 × 10⁻³ T / μ<sub>0</sub> ≈ <b>80 A/m</b>, so B flips when the current reaches about <b>−0.25 A</b>, a quarter of the way to the −1 A peak.</li>
-<li>The slider spans H<sub>c</sub> ≈ 20 to 199 A/m. A larger H<sub>c</sub> pushes the two branches apart: the loop widens at about the same height, as long as the peak H stays well above H<sub>c</sub>.</li>
+<li>The control sets H<sub>c</sub>. At the opening H<sub>c</sub> = <b>80 A/m</b>, B flips when the current reaches about <b>−0.25 A</b>, a quarter of the way to the −1 A peak.</li>
+<li>The slider spans H<sub>c</sub> = 20 to 200 A/m. A larger H<sub>c</sub> pushes the two branches apart: the loop widens at about the same height, as long as the peak H stays well above H<sub>c</sub>.</li>
 <li>With a small peak current the iron never nears saturation, and the state traces a thin, small loop instead.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Hardest iron (0.250 mT) swept to a 2 A peak. <span class="ps-watch">Watch for: a much wider loop, with B crossing zero near the short H<sub>c</sub> marks at about ±199 A/m.</span></div><button class="shell-btn seesim" data-show="coercive" data-live="Field in the core=#ro-bfield|Magnetizing field in iron=#ro-hfield">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Hardest iron (200 A/m) swept to a 2 A peak. <span class="ps-watch">Watch for: a much wider loop, with B crossing zero near the short H<sub>c</sub> marks at about ±200 A/m.</span></div><button class="shell-btn seesim" data-show="coercive" data-live="Field in the core=#ro-bfield|Magnetizing field in iron=#ro-hfield">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 06 · THE LOOP'S AREA IS HEAT ============ -->
@@ -2070,7 +2070,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Set the coercive field to 0.025 mT and compare the heat per cycle with the opening 0.100 mT.</li>
+<li>Set the coercive field to 20 A/m and compare the heat per cycle with the opening 80 A/m.</li>
 <li>Lower the peak current to 0.10 A and watch the loop shrink to a thin lens.</li>
 <li>Open the gap step by step from 0 to 2 mm and note the teslameter's highest reading each time.</li>
 </ul>
@@ -2145,8 +2145,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-coercive">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Coercive magnetic field</span><span class="slider-val" id="p-coercive-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-coercive" min="0.025" max="0.25" step="0.005" value="0.1" aria-label="Coercive magnetic field"></div>
-  <div class="control-range"><span id="p-coercive-min">0.025</span><span id="p-coercive-max">0.25</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-coercive" min="20" max="200" step="5" value="80" aria-label="Coercive magnetic field"></div>
+  <div class="control-range"><span id="p-coercive-min">20</span><span id="p-coercive-max">200</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
@@ -5696,20 +5696,21 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Hysteresis Loop","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"peakCurrent","type":"slider","label":"Peak winding current","quantity":"current","min":0.1,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"A","group":"The winding","info":"Sets how far the supply sweeps the current","help":"Sets the largest current the supply sweeps to, each way, 0.10 to 2.00 A.","domId":"p-peakCurrent"},{"id":"gap","type":"slider","label":"Gap length","quantity":"length","min":0,"max":2,"step":0.05,"default":0,"decimals":2,"unit":"mm","group":"The ring","info":"Saws a slot opposite the winding","help":"Opens a slot in the ring opposite the winding; 0 mm is the closed ring.","domId":"p-gap"},{"id":"coercive","type":"slider","label":"Coercive magnetic field","quantity":"magnetic field","min":0.025,"max":0.25,"step":0.005,"default":0.1,"decimals":3,"unit":"mT","group":"The iron","info":"Sets how hard the iron is to reverse","help":"Sets the iron's coercive field μ0Hc; 0.1 mT is Hc ≈ 80 A/m.","domId":"p-coercive"}],"readouts":[{"id":"bfield","label":"Field in the core","key":"B","decimals":2,"unit":"T","highlight":true,"domId":"ro-bfield","rowId":"row-bfield"},{"id":"hfield","label":"Magnetizing field in iron","key":"H","decimals":0,"unit":"A/m","domId":"ro-hfield","rowId":"row-hfield"},{"id":"heat","label":"Heat per cycle","key":"heatPerCycle","decimals":0,"unit":"J/m³","from":3,"domId":"ro-heat","rowId":"row-heat"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"loop","aspect":null}],"stage":[],"steps":[{"set":{"peakCurrent":1,"gap":0,"coercive":0.1},"restart":true,"pause":true},{"set":{"peakCurrent":1,"gap":0,"coercive":0.1},"restart":true,"pause":true},{"set":{"peakCurrent":1,"gap":0,"coercive":0.1},"restart":true,"pause":true,"try":["play"]},{"set":{"peakCurrent":1,"gap":0,"coercive":0.1}},{"set":{"peakCurrent":1,"gap":0,"coercive":0.1},"restart":true,"pause":true},{"set":{"peakCurrent":1,"gap":0,"coercive":0.1},"restart":true,"pause":true,"try":["gap","play"]},{"set":{"peakCurrent":1,"gap":1,"coercive":0.1},"play":true,"focus":"loop"},{"set":{"peakCurrent":1,"gap":0,"coercive":0.1},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"circuitLine","type":"toggle","default":true,"what":"draws the circuit's line through the state on the B–H graph"},{"id":"heatLabel","type":"toggle","default":true,"what":"shows the heat-per-cycle value inside the ring"}],"keep":{"canvas":"loop","readouts":["heat","bfield"]},"parts":[{"name":"ring stand","label":"ring stand","what":"The bench stand that holds the iron ring in place; it is just support, not part of the magnetic circuit."},{"name":"iron ring","label":"iron ring","what":"The large Rowland ring of iron whose magnetization is studied; its tint warms as hysteresis heat builds up."},{"name":"flux lines","label":"flux lines","what":"Lines running round the core and across any slot; their thickness and direction show the magnetic field B."},{"name":"magnetization arrows","label":"magnetization arrows","what":"Short arrows inside the iron showing which way it is magnetized; they lag behind the current."},{"name":"winding","label":"winding","what":"The 200-turn copper coil wrapped on one side of the ring; its current produces the magnetizing field."},{"name":"current arrows","label":"current arrows","what":"Arrows on the winding showing which way the current flows; they reverse when the current reverses."},{"name":"power supply","label":"power supply","what":"The supply that slowly sweeps the winding current back and forth between plus and minus the peak value."},{"name":"ammeter","label":"ammeter","what":"The meter in series with the winding; its swinging needle shows the present current and its direction."},{"name":"teslameter","label":"teslameter","what":"The meter connected to the Hall probe that reads the magnetic field in the gap."},{"name":"Hall probe","label":"Hall probe","what":"A thin sensor placed in the slot that measures the magnetic field crossing the air gap."},{"name":"slot","label":"air gap","what":"The slot sawn in the ring opposite the winding; an air gap that adds to the magnetic circuit."},{"name":"core field reading","label":"core field","what":"Label at the core giving the present magnetic field B in the iron, in tesla."},{"name":"magnetizing field reading","label":"magnetizing field","what":"Label beside the winding giving the present magnetizing field H, equal to NI over l, in A/m."},{"name":"heat per cycle","label":"heat per cycle","what":"Label giving the loop area: heat delivered to each cubic metre of iron per full cycle, in J/m³."},{"name":"loop graph","label":"B H graph","what":"Inset plotting the iron's field B against magnetizing field H; the traced loop and its shaded area appear here."},{"name":"circuit's line","label":"circuit line","what":"The line set by Ampère's law around the ring; vertical for a closed ring, tipped over when a gap opens."},{"name":"present state","label":"present state","what":"The dot marking the iron's current H and B; it leaves the hysteresis loop as its trail."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"current","meaning":"present winding current","unit":"A"},{"key":"H","meaning":"magnetizing field in the iron","unit":"A/m"},{"key":"B","meaning":"magnetic field in the core","unit":"T"},{"key":"NI","meaning":"ampere-turns of the winding (turns times current)","unit":"A"},{"key":"lineFoot","meaning":"H where the circuit's line meets B = 0, equal to NI/l","unit":"A/m"},{"key":"gapMM","meaning":"air gap length","unit":"mm"},{"key":"coerciveHc","meaning":"iron's coercive field H_c","unit":"A/m"},{"key":"sweepPeakH","meaning":"peak magnetizing field of the sweep","unit":"A/m"},{"key":"heatPerCycle","meaning":"displayed heat per cycle per unit volume (loop area)","unit":"J/m^3"},{"key":"heatPerCycleValue","meaning":"heat per cycle per unit volume (loop area)","unit":"J/m^3"},{"key":"loopsCompleted","meaning":"number of full current cycles completed","unit":""},{"key":"heatTotal","meaning":"total heat deposited per unit volume so far","unit":"J/m^3"},{"key":"fieldAtZeroCurrent","meaning":"core field when current last passed zero (remanence)","unit":"T"},{"key":"zeroCurrentPassed","meaning":"whether the current has passed through zero yet","unit":""},{"key":"flips","meaning":"number of magnetization reversals","unit":""},{"key":"hAtFlip","meaning":"magnetizing field at the last magnetization reversal","unit":"A/m"},{"key":"currentAtFlip","meaning":"winding current at the last magnetization reversal","unit":"A"},{"key":"peakField","meaning":"largest core field reached","unit":"T"},{"key":"probeField","meaning":"field read by the Hall probe in the gap","unit":"T"},{"key":"tint","meaning":"core warming tint level (shows accumulated heat, not a temperature)","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Hysteresis Loop","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"peakCurrent","type":"slider","label":"Peak winding current","quantity":"current","min":0.1,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"A","group":"The winding","info":"Sets how far the supply sweeps the current","help":"Sets the largest current the supply sweeps to, each way, 0.10 to 2.00 A.","domId":"p-peakCurrent"},{"id":"gap","type":"slider","label":"Gap length","quantity":"length","min":0,"max":2,"step":0.05,"default":0,"decimals":2,"unit":"mm","group":"The ring","info":"Saws a slot opposite the winding","help":"Opens a slot in the ring opposite the winding; 0 mm is the closed ring.","domId":"p-gap"},{"id":"coercive","type":"slider","label":"Coercive magnetic field","quantity":"magnetic field","min":20,"max":200,"step":5,"default":80,"decimals":0,"unit":"A/m","group":"The iron","info":"Sets how hard the iron is to reverse","help":"Sets the iron's coercive field Hc, where the loop crosses B = 0 on the graph's H axis.","domId":"p-coercive"}],"readouts":[{"id":"bfield","label":"Field in the core","key":"B","decimals":2,"unit":"T","highlight":true,"domId":"ro-bfield","rowId":"row-bfield"},{"id":"hfield","label":"Magnetizing field in iron","key":"H","decimals":0,"unit":"A/m","domId":"ro-hfield","rowId":"row-hfield"},{"id":"heat","label":"Heat per cycle","key":"heatPerCycle","decimals":0,"unit":"J/m³","from":3,"domId":"ro-heat","rowId":"row-heat"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"loop","aspect":null}],"stage":[],"steps":[{"set":{"peakCurrent":1,"gap":0,"coercive":80},"restart":true,"pause":true},{"set":{"peakCurrent":1,"gap":0,"coercive":80},"restart":true,"pause":true},{"set":{"peakCurrent":1,"gap":0,"coercive":80},"restart":true,"pause":true,"try":["play"]},{"set":{"peakCurrent":1,"gap":0,"coercive":80}},{"set":{"peakCurrent":1,"gap":0,"coercive":80},"restart":true,"pause":true},{"set":{"peakCurrent":1,"gap":0,"coercive":80},"restart":true,"pause":true,"try":["gap","play"]},{"set":{"peakCurrent":1,"gap":1,"coercive":80},"play":true,"focus":"loop"},{"set":{"peakCurrent":1,"gap":0,"coercive":80},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"circuitLine","type":"toggle","default":true,"what":"draws the circuit's line through the state on the B–H graph"},{"id":"heatLabel","type":"toggle","default":true,"what":"shows the heat-per-cycle value inside the ring"}],"keep":{"canvas":"loop","readouts":["heat","bfield"]},"parts":[{"name":"ring stand","label":"ring stand","what":"The bench stand that holds the iron ring in place; it is just support, not part of the magnetic circuit."},{"name":"iron ring","label":"iron ring","what":"The large Rowland ring of iron whose magnetization is studied; its tint warms as hysteresis heat builds up."},{"name":"flux lines","label":"flux lines","what":"Lines running round the core and across any slot; their thickness and direction show the magnetic field B."},{"name":"magnetization arrows","label":"magnetization arrows","what":"Short arrows inside the iron showing which way it is magnetized; they lag behind the current."},{"name":"winding","label":"winding","what":"The 200-turn copper coil wrapped on one side of the ring; its current produces the magnetizing field."},{"name":"current arrows","label":"current arrows","what":"Arrows on the winding showing which way the current flows; they reverse when the current reverses."},{"name":"power supply","label":"power supply","what":"The supply that slowly sweeps the winding current back and forth between plus and minus the peak value."},{"name":"ammeter","label":"ammeter","what":"The meter in series with the winding; its swinging needle shows the present current and its direction."},{"name":"teslameter","label":"teslameter","what":"The meter connected to the Hall probe that reads the magnetic field in the gap."},{"name":"Hall probe","label":"Hall probe","what":"A thin sensor placed in the slot that measures the magnetic field crossing the air gap."},{"name":"slot","label":"air gap","what":"The slot sawn in the ring opposite the winding; an air gap that adds to the magnetic circuit."},{"name":"core field reading","label":"core field","what":"Label at the core giving the present magnetic field B in the iron, in tesla."},{"name":"magnetizing field reading","label":"magnetizing field","what":"Label beside the winding giving the present magnetizing field H, equal to NI over l, in A/m."},{"name":"heat per cycle","label":"heat per cycle","what":"Label giving the loop area: heat delivered to each cubic metre of iron per full cycle, in J/m³."},{"name":"loop graph","label":"B H graph","what":"Inset plotting the iron's field B against magnetizing field H; the traced loop and its shaded area appear here."},{"name":"circuit's line","label":"circuit line","what":"The line set by Ampère's law around the ring; vertical for a closed ring, tipped over when a gap opens."},{"name":"present state","label":"present state","what":"The dot marking the iron's current H and B; it leaves the hysteresis loop as its trail."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"current","meaning":"present winding current","unit":"A"},{"key":"H","meaning":"magnetizing field in the iron","unit":"A/m"},{"key":"B","meaning":"magnetic field in the core","unit":"T"},{"key":"NI","meaning":"ampere-turns of the winding (turns times current)","unit":"A"},{"key":"lineFoot","meaning":"H where the circuit's line meets B = 0, equal to NI/l","unit":"A/m"},{"key":"gapMM","meaning":"air gap length","unit":"mm"},{"key":"coerciveHc","meaning":"iron's coercive field H_c","unit":"A/m"},{"key":"sweepPeakH","meaning":"peak magnetizing field of the sweep","unit":"A/m"},{"key":"heatPerCycle","meaning":"displayed heat per cycle per unit volume (loop area)","unit":"J/m^3"},{"key":"heatPerCycleValue","meaning":"heat per cycle per unit volume (loop area)","unit":"J/m^3"},{"key":"loopsCompleted","meaning":"number of full current cycles completed","unit":""},{"key":"heatTotal","meaning":"total heat deposited per unit volume so far","unit":"J/m^3"},{"key":"fieldAtZeroCurrent","meaning":"core field when current last passed zero (remanence)","unit":"T"},{"key":"zeroCurrentPassed","meaning":"whether the current has passed through zero yet","unit":""},{"key":"flips","meaning":"number of magnetization reversals","unit":""},{"key":"hAtFlip","meaning":"magnetizing field at the last magnetization reversal","unit":"A/m"},{"key":"currentAtFlip","meaning":"winding current at the last magnetization reversal","unit":"A"},{"key":"peakField","meaning":"largest core field reached","unit":"T"},{"key":"probeField","meaning":"field read by the Hall probe in the gap","unit":"T"},{"key":"tint","meaning":"core warming tint level (shows accumulated heat, not a temperature)","unit":""}]};
 // Rowland ring: N turns on an iron core of mean path l, with an optional gap g.
 // Ampère: NI = H l + B g / μ0  ->  the state lies on B = (μ0/g)(NI − H l) (vertical H = NI/l when g = 0).
 // Iron: rate-independent scaled-branch hysteresis on tanh branches B = Bs tanh((H ∓ Hc)/H0);
 // after each turning point (Hr, Br) the new branch passes through it and merges into the major branch at saturation.
 const MU0 = 4e-7 * Math.PI;
 const N_TURNS = 200, PATH = 0.628, BS = 1.5, H0 = 60;          // turns, m, T, A/m
+const WINDING_R = 6;                                            // Ω: the supply's display follows the sweep, V = I R (±6.0 V at a 1 A peak)
 const PERIOD = 2, Q = PERIOD / 4, H_STEP = 0.004;               // one sweep cycle (display s), quarter, sub-step
 const H_AX = 750, B_AX = 1.75;                                  // graph axes from the extremes (637 A/m, 1.5 T)
 const R_MEAN = PATH / (2 * Math.PI), CORE_W = 0.03, RING_Y = 0.141;   // m (drawn core width)
 const D = Math.PI / 180;
 const PAL = { card: { dark: '#f5f7fa', light: '#f5f7fa' } };   // the graph card is a light card in every setting
 
-const coerciveH = (p) => p.coercive * 1e-3 / MU0;               // mT -> A/m
+const coerciveH = (p) => p.coercive;                            // A/m, as the control sets it
 const gapM = (p) => p.gap * 1e-3;                               // mm -> m
 // a kit part that fails must never stop the frame (the graph card and the readouts are drawn after the scene)
 const safe = (f, fb) => { try { const r = f(); return r == null ? fb : r; } catch (e) { return fb; } };
@@ -5854,7 +5855,7 @@ Kit.sim({
       ctx.fillStyle = fi || g.rgba('inkMid', 0.5);
       ctx.fill();
       // a harder iron (larger coercive field) is drawn as a darker, steelier metal
-      const hard = Math.max(0, Math.min(1, (p.coercive - 0.025) / 0.225));
+      const hard = Math.max(0, Math.min(1, (p.coercive - 20) / 180));
       ctx.fillStyle = g.rgba('ink', 0.06 + 0.34 * hard); ctx.fill();
       if (q.tint > 0) { ctx.fillStyle = g.rgba('warm', 0.42 * q.tint); ctx.fill(); }
       ctx.lineWidth = 1.5; ctx.strokeStyle = safe(() => k2.mat.stroke('iron'), null) || g.rgba('ink', 0.6); ctx.stroke();
@@ -5913,7 +5914,7 @@ Kit.sim({
       g.region('current arrows', { x: cx - R - Lc / 2 - 8, y: cy - R * Math.sin(17 * D) - 14, w: Lc + 16, h: 2 * R * Math.sin(17 * D) + 28 });
 
       // the supply and the centre-zero ammeter on the bench
-      const ps = safe(() => k2.part.powerSupply(g, { x: v.x(-0.28), y: Y, size: Math.max(70, v.len(0.085)) }), {});
+      const ps = safe(() => k2.part.powerSupply(g, { x: v.x(-0.28), y: Y, size: Math.max(70, v.len(0.085)), volts: Math.round(WINDING_R * q.current * 10) / 10, max: 12 }), {});
       const pb = ps.bbox || { x: v.x(-0.32), y: Y - v.len(0.08), w: v.len(0.08), h: v.len(0.08) };
       g.label('peak ±' + kit.fmt(p.peakCurrent, 2, 'A'), pb.x + pb.w / 2, pb.y - 6, { size: 12, color: 'inkMid', anchor: 's', backing: true });
       g.region('power supply', { x: pb.x, y: pb.y - 24, w: pb.w, h: pb.h + 24 });
@@ -6422,7 +6423,7 @@ const cgSteps = [
     sel: "#box-coercive",
     mode: "hide",
     title: "Coercive magnetic field",
-    text: "Sets the iron's coercive field μ0Hc; 0.1 mT is Hc ≈ 80 A/m."
+    text: "Sets the iron's coercive field Hc, where the loop crosses B = 0 on the graph's H axis."
   },
   {
     sel: "#panel-readouts",
@@ -6629,7 +6630,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sweeps the closed ring with a 1 A peak current.", scene: {"peakCurrent":1,"gap":0,"coercive":0.1,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sweeps the closed ring with a 1 A peak current.", scene: {"peakCurrent":1,"gap":0,"coercive":80,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"iron ring","label":"Iron ring and winding"},null,{"target":"scene","region":"core field reading","label":"Read this at zero current"},{"target":"loop","region":"loop graph","label":"The loop's area is heat"},null,{"target":"scene","region":"teslameter","label":"Hall probe reading"},{"target":"loop","region":"circuit's line","label":"The circuit's line"},{"target":"scene","region":"heat per cycle","label":"Heat per cycle"}];</script>
 <script>
@@ -7804,33 +7805,33 @@ html[data-theme="light"] .ps-chip.hy-c-bl, body.light-theme .ps-chip.hy-c-bl{bor
   }
   window.__psShow = {
     setup: {
-      msg: 'The closed ring at the opening settings: <b>1 A peak</b>, no gap, <b>0.100 mT</b> iron.',
-      scene: { peakCurrent: 1, gap: 0, coercive: 0.1, launch: true },
+      msg: 'The closed ring at the opening settings: <b>1 A peak</b>, no gap, <b>80 A/m</b> iron.',
+      scene: { peakCurrent: 1, gap: 0, coercive: 80, launch: true },
       run() { view('all'); }
     },
     hset: {
       msg: 'Closed ring, <b>1 A peak</b>: the winding sets H = NI/l, up to about <b>318 A/m</b>.',
-      scene: { peakCurrent: 1, gap: 0, coercive: 0.1, launch: true },
+      scene: { peakCurrent: 1, gap: 0, coercive: 80, launch: true },
       run() { view('all'); }
     },
     remanence: {
       msg: 'Closed ring, <b>1 A peak</b>: read B as the ammeter needle passes zero. Pause there if it helps.',
-      scene: { peakCurrent: 1, gap: 0, coercive: 0.1, launch: true },
+      scene: { peakCurrent: 1, gap: 0, coercive: 80, launch: true },
       run() { view('all'); }
     },
     coercive: {
-      msg: 'Hardest iron, <b>0.250 mT</b> (H<sub>c</sub> ≈ 199 A/m), swept to a <b>2 A</b> peak.',
-      scene: { peakCurrent: 2, gap: 0, coercive: 0.25, launch: true },
+      msg: 'Hardest iron, <b>200 A/m</b>, swept to a <b>2 A</b> peak.',
+      scene: { peakCurrent: 2, gap: 0, coercive: 200, launch: true },
       run() { view('panel-loop'); }
     },
     heat: {
       msg: 'Closed ring at the opening settings: the heat label appears after the first full sweep.',
-      scene: { peakCurrent: 1, gap: 0, coercive: 0.1, launch: true },
+      scene: { peakCurrent: 1, gap: 0, coercive: 80, launch: true },
       run() { view('all'); }
     },
     gap: {
       msg: 'A <b>1 mm</b> slot, with the Hall probe in it, and the same <b>1 A peak</b>.',
-      scene: { peakCurrent: 1, gap: 1, coercive: 0.1, launch: true },
+      scene: { peakCurrent: 1, gap: 1, coercive: 80, launch: true },
       run() { view('all'); }
     }
   };

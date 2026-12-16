@@ -5869,7 +5869,8 @@ Kit.sim({
       const tall = R.h > R.w * 1.05;
       const dialR = Math.max(34, Math.min(70, Math.min(R.w, R.h) * 0.13));
       // the chain's own box (fixed for this run), padded, framed as large as the panel allows in equal units
-      const cw = (B.bx1 - B.bx0) * 1.18 + 0.02, ch = (B.by1 - B.by0) * 1.18 + 0.02;
+      const FX0 = -0.56, FX1 = 1.34, FY0 = -0.42, FY1 = 1.40;   // one fixed frame for every setting, holding the widest chain
+      const cw = FX1 - FX0, ch = FY1 - FY0;
       const availW = Math.max(80, tall ? R.w - axL - 6 : R.w - axL - 6 - 2 * dialR - 40);
       const availH = Math.max(80, tall ? R.h - axB - 2 * dialR - 60 : R.h - axB - 6);
       const sc = Math.min(availW / cw, availH / ch);
@@ -5885,13 +5886,14 @@ Kit.sim({
         dc = { x: R.x + dialR + 8, y: R.y + dialR + 8 };
       }
       const xs = cwp / sc, ys = chp / sc;
-      const v = g.view({ x0: B.mx - xs / 2, x1: B.mx + xs / 2, y0: B.my - ys / 2, y1: B.my + ys / 2 }, chainRect, { equal: true });
+      const fmx = 0.5 * (FX0 + FX1), fmy = 0.5 * (FY0 + FY1);
+      const v = g.view({ x0: fmx - xs / 2, x1: fmx + xs / 2, y0: fmy - ys / 2, y1: fmy + ys / 2 }, chainRect, { equal: true });
       const raw = Math.max(xs, ys) / 5, pw = Math.pow(10, Math.floor(Math.log10(raw))), mm = raw / pw;
       const tick = (mm < 1.5 ? 1 : mm < 3.5 ? 2 : mm < 7.5 ? 5 : 10) * pw;
       const dec = Math.max(1, Math.ceil(-Math.log10(tick * 2) - 1e-9));
       g.axes(v, { frame: 'box', grid: false,
-        x: { step: tick, labels: tick * 2, title: 'real part (m)', decimals: dec },
-        y: { step: tick, labels: tick * 2, title: 'imaginary part (m)', decimals: dec } });
+        x: { step: tick, labels: tick, title: 'real part (m)', decimals: dec },
+        y: { step: tick, labels: tick, title: 'imaginary part (m)', decimals: dec } });
 
       // the chain, built as the sweep adds arrows: teal inside the band, muted outside
       let i = 0;
@@ -5947,6 +5949,10 @@ Kit.sim({
       // the curve, generated as the sweep adds each path (clipped where it runs off the top)
       const c = g.ctx; c.save(); c.beginPath(); c.rect(v.rect.x, v.rect.y, v.rect.w, v.rect.h); c.clip();
       const dec = Math.max(1, Math.ceil(B.N / 800));
+      const all = [];
+      for (let j = 0; j < B.N; j += dec) all.push([v.x(B.alpha[j]), v.y(B.phi[j] / (2 * PI))]);
+      all.push([v.x(B.alpha[B.N - 1]), v.y(B.phi[B.N - 1] / (2 * PI))]);
+      g.path(all, { color: 'neutral', width: 1.6, alpha: 0.45, cap: 'round' });
       let i = 0;
       while (i < k) {
         const inb = Math.abs(B.alpha[i]) < ac;
@@ -5961,6 +5967,13 @@ Kit.sim({
         i = j;
       }
       c.restore();
+      for (let j = 1; j < B.N; j++) {
+        const t0 = B.phi[j - 1] / (2 * PI), t1 = B.phi[j] / (2 * PI);
+        if ((t0 - 4) * (t1 - 4) < 0) {
+          const xa = v.x(B.alpha[j - 1] + (B.alpha[j] - B.alpha[j - 1]) * (4 - t0) / (t1 - t0)), ya = v.rect.y;
+          g.polygon([[xa, ya - 7], [xa - 5, ya + 1], [xa + 5, ya + 1]], { fill: g.rgba('neutral', 0.7) });
+        }
+      }
 
       // the path being added
       const iC = Math.min(k, B.N - 1), x = v.x(B.alpha[iC]), tr = B.phi[iC] / (2 * PI);

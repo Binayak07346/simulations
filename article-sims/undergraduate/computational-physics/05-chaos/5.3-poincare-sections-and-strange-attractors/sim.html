@@ -5919,9 +5919,9 @@ Kit.sim({
       const v = g.view({ x0: 0.9, x1: 1.2, y0: C.y0, y1: C.y1 }, rect);
       const yl = []; for (let y = Math.ceil(C.y0); y <= Math.floor(C.y1); y++) yl.push(y);
       g.axes(v, { x: { labels: [0.9, 1.0, 1.1, 1.2], decimals: 1, title: 'drive strength', grid: 0.05 },
-                  y: { labels: yl, decimals: 0, title: 'settled speed at each flash', grid: 1 } });
+                  y: { labels: yl, decimals: 0, title: 'angular velocity at each flash (scaled)', grid: 1 } });
       g.region('cascade plot', v.rect);
-      if (tut.cascade === true || (!kit.free && kit.step >= 6)) {
+      {                                                  // the settled dots at every drive strength, always
         ctx.save(); ctx.fillStyle = g.rgba('primary', 0.75);
         for (let c = 0; c < C.Fs.length; c++) {
           const X = v.x(C.Fs[c]);

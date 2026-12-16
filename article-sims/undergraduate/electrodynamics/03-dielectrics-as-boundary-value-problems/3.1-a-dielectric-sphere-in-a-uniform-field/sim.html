@@ -5813,6 +5813,7 @@ Kit.sim({
       const showTick = staged && tu.slabTick !== false;
       const ctx = g.ctx;
 
+      const tmaxIn = 0.14 * R;   // the bound-charge band's full thickness (as tmax below)
       // the plastic ball, seen as a slice
       ctx.save(); ctx.globalAlpha = 0.5;
       k2.mat.paint(ctx, 'plastic', { x: cx - R, y: cy - R, w: 2 * R, h: 2 * R }, { shape: 'circle', color: 'neutral' });
@@ -5835,7 +5836,8 @@ Kit.sim({
           for (const sg of [-1, 1]) g.line(v.x(sg * x), v.y(-hh), v.x(sg * x), v.y(hh), LS);
         }
       } else {
-        g.line(cx, v.y(-1), cx, v.y(1), Object.assign({}, LS, { dash: [6, 5] }));
+        const rg = Math.max(8, R - Math.max(tmaxIn * b, 2) / 2 - 18);   // clear of the pole marks (10 px in from the band, 4 px arms)
+        g.line(cx, cy + rg, cx, cy - rg, Object.assign({}, LS, { dash: [6, 5] }));
       }
       ctx.restore();
 
@@ -5944,7 +5946,7 @@ Kit.sim({
       g.region('field inside graph', v.rect);
 
       const k = q.kappa, kMax = L(80);
-      const shapes = tu.shapeCurves === true || (!kit.free && kit.step >= 3);
+      const shapes = tu.shapeCurves === true || kit.free || kit.step >= 3;   // free play draws all three shapes, as the card's title says
       // the sphere's own curve, traced from κ = 1 up to the current κ
       g.plot(v, (x) => L(3 / (Math.pow(10, x) + 2)), { x0: 0, x1: Math.max(1e-3, L(k)), color: 'series2', width: 2.5 });
       g.dot(v.x(L(k)), v.y(L(3 / (k + 2))), 5, 'series2', true);

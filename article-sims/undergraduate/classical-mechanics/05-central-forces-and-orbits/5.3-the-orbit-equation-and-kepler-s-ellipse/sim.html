@@ -5761,9 +5761,12 @@ Kit.sim({
       const ell = { x0: -rPi0, x1: 1, y0: -b0, y1: b0 };
       const box = Object.assign({}, ell);
       if (ph.k > 0) { const R = ph.rMax; box.x0 = Math.min(box.x0, -R); box.x1 = Math.max(box.x1, R); box.y0 = Math.min(box.y0, -R); box.y1 = Math.max(box.y1, R); }
-      const pad = 0.1 * Math.max(box.x1 - box.x0, box.y1 - box.y0);
-      const ruleW = box.y0 - pad;
-      const v = k2.fit(g, [{ x0: box.x0, x1: box.x1, y0: ruleW - 0.7 * pad, y1: box.y1 }], { fill: 0.86 });
+      // one fixed view for every launch speed and pull: a circle of 3.6 AU round the Sun holds the largest orbit the sliders
+      // allow (farthest point 3.55 AU at 37.2 km/s; a rosette 3.39 AU), so a slower launch is drawn as a smaller orbit
+      const VIEW = { x0: -3.6, x1: 3.45, y0: -3.45, y1: 3.45 };
+      const pad = 0.1 * (VIEW.y1 - VIEW.y0);
+      const ruleW = VIEW.y0 - pad;
+      const v = k2.fit(g, [{ x0: VIEW.x0, x1: VIEW.x1, y0: ruleW - 0.7 * pad, y1: VIEW.y1 }], { fill: 0.86 });
       const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
       const big = Math.min(st.w, st.h);
       const sx = v.x(0), sy = v.y(0);
@@ -5816,7 +5819,7 @@ Kit.sim({
 
       // nearest points, the long axis to the newest, and the step between the last two
       const pr = peris(ph, s.th, started);
-      const sunR = big * 0.035;
+      const sunR = big * 0.018;
       const thFirst = ph.circ ? 0 : ph.phi0;
       const thNew = pr.count ? pr.list[pr.list.length - 1] : thFirst;
       const rNew = ph.circ ? 1 : ph.rMin;
@@ -5849,7 +5852,7 @@ Kit.sim({
       g.region('Sun', sun && sun.bbox ? sun.bbox : { x: sx - sunR, y: sy - sunR, w: 2 * sunR, h: 2 * sunR });
       const [px, py] = P(s.th, q.r);
       g.line(sx, sy, px, py, { color: PAL.ref, width: 1, alpha: 0.55 });
-      const pR = big * 0.022;
+      const pR = big * 0.013;
       const pl = k2.part.planet(g, { x: px, y: py, r: pR, light: Math.atan2(sy - py, sx - px), color: 'blue' });
       g.region('planet', pl && pl.bbox ? pl.bbox : { x: px - pR, y: py - pR, w: 2 * pR, h: 2 * pR });
 
@@ -5888,9 +5891,8 @@ Kit.sim({
       const rect = g.inset(null, 12, 14, 46, 62);
       const thd = q.thetaDeg, W = 1080;
       const x0 = Math.max(0, thd - 900), x1 = x0 + W;          // rolling window of the last few cycles
-      const uTop = Math.max(ph.uMax, ph.u0Max);
-      const yStep = uTop * 1.4 > 2.2 ? 1 : 0.5;
-      const yTop = Math.ceil(uTop * 1.4 / yStep) * yStep;
+      // one fixed axis for every setting: the largest inverse distance the sliders allow is 2.91 per AU (23.8 km/s, pull 0.20)
+      const yStep = 0.5, yTop = 3;
       const v = g.view({ x0, x1, y0: 0, y1: yTop }, rect);
       const xl = []; for (let x = Math.ceil(x0 / 360) * 360; x <= x1 + 1e-6; x += 360) xl.push(x);
       const yl = []; for (let y = 0; y <= yTop + 1e-9; y += yStep) yl.push(+y.toFixed(2));
@@ -5906,6 +5908,9 @@ Kit.sim({
           if (g.drewKept) g.drewKept(v.rect);
         }
       }
+      // the whole orbit for these settings, faint ahead of the planet; Play colours it in
+      g.plot(v, (x) => clip(uAt(ph, x * D)), { x0, x1, color: 'primary', width: 2, alpha: 0.3, samplesPerPx: 2 });
+      if (ph.k > 0) g.plot(v, (x) => clip(u0At(ph, x * D)), { x0, x1, color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.45, samplesPerPx: 2 });
       if (thd > x0 + 0.5) {
         g.plot(v, (x) => clip(uAt(ph, x * D)), { x0, x1: thd, color: 'primary', width: 2.5, samplesPerPx: 2 });
         // gravity alone: only when it differs, drawn over the solid curve so it is never hidden
@@ -5913,8 +5918,10 @@ Kit.sim({
       }
       g.dot(v.x(thd), v.y(clip(q.u)), 5, 'primary', true);
       // two series only when they differ: with gravity alone the two curves coincide and no key is drawn
-      if (ph.k > 0 && thd > x0 + 0.5) {
-      const xr = v.rect.x + v.rect.w - 6, y1 = v.rect.y + 10, y2 = v.rect.y + 27;
+      if (ph.k > 0) {
+      // the key sits where the curves are not: at the top for a wide orbit, at the bottom when they ride above 1 per AU
+      const low = Math.max(ph.uMax, ph.u0Max) > 1.9;
+      const xr = v.rect.x + v.rect.w - 6, y1 = low ? v.rect.y + v.rect.h - 40 : v.rect.y + 10, y2 = y1 + 17;
       g.line(xr - 22, y1, xr - 4, y1, { color: 'primary', width: 2.5 });
       g.label('this orbit', xr - 28, y1, { anchor: 'e', size: 12, color: 'inkMid' });
       g.line(xr - 22, y2, xr - 4, y2, { color: 'neutral', width: 2, dash: [6, 5] });

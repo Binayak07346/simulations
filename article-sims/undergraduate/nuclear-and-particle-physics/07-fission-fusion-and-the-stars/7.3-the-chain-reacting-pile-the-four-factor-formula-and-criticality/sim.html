@@ -5802,10 +5802,8 @@ function ledgerOf(N, ph) {
   v[2] = v[1] * ph.eps; v[3] = v[2] * ph.pr; v[4] = v[3] * ph.fth; v[5] = v[4] * ph.pnl;
   return { exact: v, r: v.map((x) => Math.round(x)) };
 }
-function viewExtent(R, ph) {
-  const rc = isFinite(ph.rc) ? Math.min(ph.rc, 1.6 * R) * 1.06 : 0;
-  return Math.max(1.5 * R, rc);
-}
+const VIEW_E = 5;                                     // m: one fixed scale for every setting; holds the 4.00 m pile and its marks
+function viewExtent(R, ph) { return VIEW_E; }
 // generations shown on the chain graph: the whole run (a dying chain ends when the count rounds to 0)
 function chainSpan(ph) {
   if (ph.keff >= 1) return GMAX;
@@ -6229,7 +6227,7 @@ Kit.sim({
           if (lostLen > 0.5) g.rect(pad + len, by, lostLen, bh, { fill: g.rgba(d.lost, 0.55 * a), radius: 2 });
           else lostLen = 0;
         }
-        g.label(String(Math.round(vals[i])), pad + len + lostLen + 5, by + bh / 2, { anchor: 'w', size: 12, font: 'mono', color: faded ? 'muted' : 'ink', avoid: false });
+        g.label(vals[i] < 9.95 ? vals[i].toFixed(1) : String(Math.round(vals[i])), pad + len + lostLen + 5, by + bh / 2, { anchor: 'w', size: 12, font: 'mono', color: faded ? 'muted' : 'ink', avoid: false });
       });
     },
   },

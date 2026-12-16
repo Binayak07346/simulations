@@ -5776,8 +5776,9 @@ Kit.sim({
   paint: {
     scene(g, s, p, q, kit) {
       const k2 = kit.k2;
-      // fitted to the pair at THIS release distance (room for the largest spheres), refit on a control change only
-      const half = p.r / 2 + 0.25;
+      // ONE fixed view for every setting: fitted to the pair at the largest release distance (2 m, room for the
+      // largest spheres), so a pull arrow's length means the same force at every distance
+      const half = 2 / 2 + 0.25;
       const v = k2.fit(g, [{ x0: -half, x1: half, y0: -0.5, y1: 0.42 }], { fill: 0.94 });
       k2.setting(g, 'space', { variant: 'night', center: { x: v.x(0), y: v.y(0) } });
       const cy = v.y(0);
@@ -5870,9 +5871,10 @@ Kit.sim({
       const rect = g.inset(null, 12, 14, 46, 62);
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });          // the card's own light ground
       const Gm = G * p.m1 * p.m2;
-      // value axis in nN from these masses: room for the pull at 0.4 m, the control's least distance
+      // ONE value axis for every mass: room for the pull at 0.4 m at the default masses (100 kg and 20 kg), so a
+      // heavier pair draws a higher curve; a curve above the axis leaves the card at its top edge, marked there
       const U = 1e-9;
-      const yU = niceUp(1.15 * Gm / (0.4 * 0.4) / U);
+      const yU = niceUp(1.15 * G * 100 * 20 / (0.4 * 0.4) / U);
       const s10 = Math.pow(10, Math.floor(Math.log10(yU / 6)));
       let step = 10 * s10;
       for (const c of [1, 2, 5, 10]) { if (yU / (c * s10) <= 7.01) { step = c * s10; break; } }
@@ -5906,7 +5908,14 @@ Kit.sim({
         g.plot(v, (r) => Fr0 * p.r / r, { x0: Math.max(0.05, Fr0 * p.r / yU), x1: 2.1, color: 'reference', width: 1.5, dash: [6, 5] });
       }
       const staged = !kit.free && typeof kit.step === 'number' && kit.step >= 1 && kit.step <= 4;
-      if (!tutor.hideCurve && !staged && rTop < 2.1) g.plot(v, f, { x0: rTop, x1: 2.1, color: 'bad', width: 2, samplesPerPx: 2 });
+      if (!tutor.hideCurve && !staged && rTop < 2.1) {
+        g.plot(v, f, { x0: rTop, x1: 2.1, color: 'bad', width: 2, samplesPerPx: 2 });
+        if (rTop > 0.4) {                                  // the curve runs off the top of the axis: a break mark where it leaves
+          const xb = v.x(rTop), yb = v.y(yU) + 7;
+          g.line(xb - 6, yb + 4, xb - 2, yb - 6, { color: 'bad', width: 2 });
+          g.line(xb + 1, yb + 4, xb + 5, yb - 6, { color: 'bad', width: 2 });
+        }
+      }
       // this run's climb, generated as the spheres close in
       if (q.released && rTop < p.r) g.plot(v, f, { x0: Math.max(q.r, rTop), x1: p.r, color: 'bad', width: 3.5, samplesPerPx: 2 });
 

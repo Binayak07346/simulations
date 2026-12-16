@@ -5680,6 +5680,7 @@ window.__SIM_MANIFEST = {"title":"Projectile Motion","time":{"mode":"continuous"
 // x = v0 cos(th) t, y = H + v0 sin(th) t - g t^2 / 2, g = 9.8 m/s^2 (SI units throughout).
 const G = 9.8, DEG = Math.PI / 180;
 const VMAX = 25;                                      // the speed control's top end (arrow scale)
+const HMAX = 20;                                      // the height control's top end (the fixed view)
 const PAL = { tape: { dark: '#d9d2b4', light: '#fbf6e2' }, card: { dark: '#f5f7fa', light: '#f5f7fa' } };
 
 function phys(angleDeg, v0, H) {
@@ -5759,13 +5760,12 @@ Kit.sim({
       const k2 = kit.k2, ctx = g.ctx, H = p.height;
       const P = phys(p.angle, p.speed, H);
       const showEarlier = !kit.tutor || kit.tutor.earlier !== false;
-      // the view: THIS shot's path at THESE settings (refit on a control change, never during a run), with a
-      // floor size from the level-ground range S = v0^2/g so the launcher and tape fit at 0° and 90°; earlier shots stay in view
-      const D = p.speed * p.speed / G;
-      let W = Math.max(P.R, 0.3 * D), YT = Math.max(P.hTop, H, 0.15 * D);
-      if (showEarlier) for (const sh of SHOTS) { W = Math.max(W, sh.R); YT = Math.max(YT, sh.h); }
+      // the view: ONE fixed view for every setting, fitted to the farthest and highest flight the controls allow
+      // (25 m/s from 20 m), so a slower or lower launch draws a visibly smaller path; every shot stays in view
+      const D = VMAX * VMAX / G, EV = envelope(VMAX, HMAX);
+      const W = EV.W, YT = EV.Y;
       // the box's headroom follows the stage's shape, so the ground sits low in the frame and the flight spans the width
-      const fb0 = { x0: -(H > 0 ? 0.24 : 0.18) * D, x1: W + 0.08 * D, y0: -0.12 * D, y1: YT + 0.08 * D };
+      const fb0 = { x0: -0.24 * D, x1: W + 0.08 * D, y0: -0.12 * D, y1: YT + 0.08 * D };
       const stW = Math.max(g.w * 0.5, g.w - 370), aspect = g.h / Math.max(1, stW);
       fb0.y1 = Math.max(fb0.y1, fb0.y0 + (fb0.x1 - fb0.x0) * aspect * 0.92);
       const v = k2.fit(g, [fb0], { fill: 0.94 });
@@ -5963,8 +5963,8 @@ Kit.sim({
       g.axes(v, { x: { labels: [0, 15, 30, 45, 60, 75, 90], title: 'launch angle (°)', grid: 15 },
                   y: { labels: [0, 20, 40, 60, 80], title: 'landing distance (m)', grid: 20 } });
       g.region('range graph', v.rect);
-      // the full curve only when the tutor asks for it, or on the resolve card that explains it; otherwise the student's own shots
-      const showCurve = !!(kit.tutor && kit.tutor.rangeCurve === true) || (!kit.free && kit.step === 6);
+      // the landing distance at every angle for the current speed and height, always, with the student's own shots on it
+      const showCurve = true;
       const f = (a) => phys(a, p.speed, p.height).R;
 
       // a kept run: its curve, a few px below the live one, and its landed dot

@@ -5701,6 +5701,21 @@ function layout(P) {
   const H = Math.max(Lb.y1 - Lb.y0, Cb.y1 - Cb.y0, 0.3);
   return { x0, x1, H, cyL: (Lb.y0 + Lb.y1) / 2, cyC: (Cb.y0 + Cb.y1) / 2, off: H / 2 + GAP / 2, Y: H + GAP / 2 };
 }
+// one fixed scale for every mass ratio and impact parameter: the widest x-range and the tallest band of any setting,
+// worked out once (each setting's action is still centred in its band), so the pucks and the 1.00 m/s arrow stay the
+// same size when only the aim changes
+let FIXED = null;
+function fixedLayout(P) {
+  if (!FIXED) {
+    FIXED = { x0: Infinity, x1: -Infinity, H: 0 };
+    for (let m = 1; m <= 40; m++) for (let b = 0; b <= 100; b++) {
+      const L = layout(phys(m / 10, b / 10));
+      FIXED.x0 = Math.min(FIXED.x0, L.x0); FIXED.x1 = Math.max(FIXED.x1, L.x1); FIXED.H = Math.max(FIXED.H, L.H);
+    }
+  }
+  const own = layout(P), H = FIXED.H;
+  return { x0: FIXED.x0, x1: FIXED.x1, H, cyL: own.cyL, cyC: own.cyC, off: H / 2 + GAP / 2, Y: H + GAP / 2 };
+}
 function airTable(g, k2, r) {
   const ok = isFinite(r.x) && isFinite(r.y) && isFinite(r.w) && isFinite(r.h) && r.w > 30 && r.h > 30;
   if (!ok) return { x: r.x || 0, y: r.y || 0, w: Math.max(1, r.w || 1), h: Math.max(1, r.h || 1) };
@@ -5768,7 +5783,7 @@ Kit.sim({
   paint: {
     tables(g, s, p, q, kit) {
       if (!(g.w > 80 && g.h > 80)) return;
-      const k2 = kit.k2, P = phys(p.massRatio, p.impactParam), lay = layout(P);
+      const k2 = kit.k2, P = phys(p.massRatio, p.impactParam), lay = fixedLayout(P);
       const v = k2.fit(g, [{ x0: lay.x0, x1: lay.x1, y0: -lay.Y, y1: lay.Y }], { fill: 0.94 });
       k2.setting(g, 'studio', { floorY: g.h + 80 });   // seen from above: the sweep's floor seam lies below the frame
       const st0 = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
@@ -5839,7 +5854,7 @@ Kit.sim({
           g.circle(pt[0], pt[1], r, { color: 'neutral', fill: 'neutral', fillAlpha: 0.12, dash: [4, 3] });
         g.line(la[0], la[1], la[0] + 0.16 * S, la[1], { color: 'neutral', width: 1, dash: [6, 5] });
         if (P.thLab > 0.5) g.angle(la[0], la[1], r1 + 20, 0, -Math.min(P.thLab, 179.5) / DEG, { label: 'Θ_{lab} ' + Math.round(P.thLab) + '°', color: 'primary' });
-        if (P.recoil > 0.5) g.angle(lo[0], lo[1], r2 + 18, 0, Math.min(P.recoil, 89.9) / DEG, { label: Math.round(P.recoil) + '°', color: 'inkMid' });
+        if (P.recoil > 0.5 && P.s2 > 0.004) g.angle(lo[0], lo[1], r2 + 18, 0, Math.min(P.recoil, 89.9) / DEG, { label: Math.round(P.recoil) + '°', color: 'inkMid' });
         g.line(ca[0], ca[1], ca[0] + 0.16 * S, ca[1], { color: 'neutral', width: 1, dash: [6, 5] });
         if (P.thetaDeg > 0.5) g.angle(ca[0], ca[1], r1 + 20, 0, -Math.min(P.thetaDeg, 179.5) / DEG, { label: 'Θ ' + Math.round(P.thetaDeg) + '°', color: 'primary' });
       }
