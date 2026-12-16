@@ -5937,7 +5937,7 @@ Kit.sim({
       const vm = k2.part.meter(g, { style: 'real', x: X(0), y: Yw(0.36), size: L(0.17), value: p.voltage, min: -6, max: 6, unit: 'V' });
       g.region('voltmeter', vm.bbox);
       // the supply and the ammeter on the bench
-      const ps = k2.part.powerSupply(g, { x: X(-0.38), y: Y, size: L(0.24), value: p.voltage, unit: 'V' });
+      const ps = k2.part.powerSupply(g, { x: X(-0.38), y: Y, size: L(0.24), volts: p.voltage, max: p.voltage < 0 ? -6 : 6 });   // display = the set voltage; knob turned by its size
       g.region('power supply', ps.bbox);
       const am = k2.part.meter(g, { style: 'real', x: X(0.39), y: Y, size: L(0.17), value: clamp(ph.I, -1.05, 1.05), min: -1, max: 1, unit: 'A' });
       g.region('ammeter', am.bbox);

@@ -5816,7 +5816,7 @@ Kit.sim({
       g.region('right count', { x: cr - 55, y: ly - 24, w: 110, h: 26 });
       k2.callout(g, 'imaginary midline', { x: mx - 1, y: by0 - wt, w: 2, h: wt }, { side: 'n' });
       // the tally of looks under the box
-      const showExp = !!tut.expected || kit.step >= 6;
+      const showExp = true;   // the expected all-left rate, 1 in 2^N, always beside the tally
       let tally = 'all on the left: ' + s.allLeft + ' of ' + s.looks + ' looks';
       if (showExp) tally += '   ·   expected 1 in 2' + sup(N) + (N <= 20 ? ' = ' : ' ≈ ') + oneIn(N);
       const ty = by1 + wt + 10;
@@ -5832,8 +5832,11 @@ Kit.sim({
     hist(g, s, p, q, kit) {
       const N = s.N, tut = kit.tutor || {};
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // a light card ground, never the transparent (dark-read) default
-      const showPred = !!tut.forecast || kit.step >= 3;
-      const ymax = Math.min(1, peakP(N) * 1.6);
+      const showPred = true;   // the binomial prediction and its typical band, always drawn under the measured bars
+      // the top of the axis: 1.6 times the predicted peak, raised (in round steps) to hold the tallest measured bar
+      let ymax = Math.min(1, peakP(N) * 1.6), fmax = 0;
+      if (s.looks > 0) for (let k = 0; k <= N; k++) fmax = Math.max(fmax, s.hist[k] / s.looks);
+      if (fmax > ymax) { const st = niceStep(fmax / 5); ymax = Math.min(1, Math.ceil(fmax * 1.04 / st) * st); }
       const v = g.view({ x0: -0.5, x1: N + 0.5, y0: 0, y1: ymax }, g.inset(null, 14, 16, 46, 62));
       const sq = Math.sqrt(N);
       if (showPred) {

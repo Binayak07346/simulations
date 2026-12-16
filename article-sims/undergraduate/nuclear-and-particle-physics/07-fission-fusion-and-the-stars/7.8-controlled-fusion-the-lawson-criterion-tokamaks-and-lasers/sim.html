@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A cross-section of a tokamak: the copper central solenoid and field coil, the steel vacuum vessel and the glowing D–T plasma, whose colour and brightness follow its temperature (labelled in keV and million K, with the plasma's clock). The amber arrow and bar are the alpha heating P<sub>α</sub>, the blue ones the heat loss P<sub>loss</sub>, in MW/m³ on one scale. The graph card shows alpha heating and heat loss, each divided by 3n (the rate they change kT, in keV/s), against temperature on logarithmic axes, with the plasma's temperature as a dot on the temperature axis.</dd>
-  <dt>Controls</dt><dd>Confinement product, 1.0 to 5.0 × 10<sup>20</sup> s/m³ with τ<sub>E</sub> fixed at 1 s, sets the density n. Starting temperature, 58 to 464 million K (5 to 40 keV), sets where the plasma is released. Changing either starts a new run, paused at t = 0. ▶ Play releases the plasma.</dd>
+  <dt>Controls</dt><dd>Confinement product, 1.0 to 5.0 × 10<sup>20</sup> s/m³ with τ<sub>E</sub> fixed at 1 s, sets the density n. Starting temperature, 5 to 40 keV (58 to 464 million K), sets where the plasma is released. Changing either starts a new run, paused at t = 0. ▶ Play releases the plasma.</dd>
   <dt>Measured</dt><dd>P<sub>α</sub> = (n²/4)⟨σv⟩K<sub>α</sub> with K<sub>α</sub> = 3.5 MeV and the Bosch–Hale D–T reactivity (fitted for 0.2 to 100 keV; above 100 keV, reached only near the top of the confinement range, it is continued by an approximate gentle fall). P<sub>loss</sub> = 3nkT/τ<sub>E</sub>. kT is stepped by d(3nkT)/dt = P<sub>α</sub> − P<sub>loss</sub> with fourth-order Runge–Kutta. The needed confinement product is 12kT/(⟨σv⟩K<sub>α</sub>) at the current temperature. A run ends when the plasma settles at the burn point or cools below 4 keV.</dd>
 </dl></div>
     </div>
@@ -1914,7 +1914,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
             <thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead>
             <tbody>
               <tr><td><b>Confinement product</b></td><td>n τ<sub>E</sub>, density times confinement time. τ<sub>E</sub> stays 1 s, so this sets the density n. Moving it starts a new run, paused at t = 0.</td><td>1.0–5.0 × 10²⁰ s/m³<br><small>opens at 2.0 × 10²⁰</small></td><td><button type="button" class="ps-loc" data-locate="#box-confinement" title="Show me this control">⌖</button></td></tr>
-              <tr><td><b>Starting temperature</b></td><td>The temperature the plasma is released at. Moving it starts a new run, paused at t = 0.</td><td>58–464 million K (5–40 keV)<br><small>opens at 174 million K (15 keV)</small></td><td><button type="button" class="ps-loc" data-locate="#box-startTemp" title="Show me this control">⌖</button></td></tr>
+              <tr><td><b>Starting temperature</b></td><td>The temperature the plasma is released at. Moving it starts a new run, paused at t = 0.</td><td>5–40 keV (58–464 million K)<br><small>opens at 15 keV (174 million K)</small></td><td><button type="button" class="ps-loc" data-locate="#box-startTemp" title="Show me this control">⌖</button></td></tr>
               <tr><td><b>Readouts</b></td><td>Plasma temperature (million K), the Needed confinement product at that temperature, and the Plasma's confinement product (× 10²⁰ s/m³).</td><td>panel</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show me this panel">⌖</button></td></tr>
               <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Releases the plasma, or freezes it. A run stops by itself when the plasma settles at the burn point, cools below 4 keV, or reaches 90 s.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show me this control">⌖</button></td></tr>
               <tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The physics is the same.</td><td>drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show me this control">⌖</button></td></tr>
@@ -2174,8 +2174,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-startTemp">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Starting temperature</span><span class="slider-val" id="p-startTemp-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-startTemp" min="58000000" max="464000000" step="1000000" value="174000000" aria-label="Starting temperature"></div>
-  <div class="control-range"><span id="p-startTemp-min">58000000</span><span id="p-startTemp-max">464000000</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-startTemp" min="5" max="40" step="0.1" value="15" aria-label="Starting temperature"></div>
+  <div class="control-range"><span id="p-startTemp-min">5.0</span><span id="p-startTemp-max">40.0</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
@@ -5705,7 +5705,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Tokamak Ignition Run","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"confinement","type":"slider","label":"Confinement product","quantity":"confinement product","min":100000000000000000000,"max":500000000000000000000,"step":10000000000000000000,"default":200000000000000000000,"decimals":1,"unit":"s/m³","help":"Sets density times confinement time; the confinement time stays 1 s.","group":"The machine","info":"Sets plasma density; confinement time stays fixed","domId":"p-confinement"},{"id":"startTemp","type":"slider","label":"Starting temperature","quantity":"temperature","min":58000000,"max":464000000,"step":1000000,"default":174000000,"decimals":0,"unit":"K","help":"Sets the temperature the plasma is released at, 5 to 40 keV.","group":"The release","info":"Sets where the plasma is released","domId":"p-startTemp"}],"readouts":[{"id":"temp","label":"Plasma temperature","key":"tMK","decimals":0,"unit":"MK","domId":"ro-temp","rowId":"row-temp"},{"id":"needed","label":"Needed confinement product","key":"needed","decimals":2,"unit":"× 10²⁰ s/m³","highlight":true,"from":3,"domId":"ro-needed","rowId":"row-needed"},{"id":"own","label":"Plasma's confinement product","key":"own","decimals":2,"unit":"× 10²⁰ s/m³","from":3,"domId":"ro-own","rowId":"row-own"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"balance","aspect":null}],"stage":[],"steps":[{"set":{"confinement":200000000000000000000,"startTemp":174000000},"restart":true,"pause":true},{"set":{"confinement":200000000000000000000,"startTemp":174000000},"restart":true,"pause":true},{"set":{"confinement":200000000000000000000,"startTemp":151000000},"restart":true,"pause":true,"try":["play","startTemp"]},{"set":{"confinement":200000000000000000000,"startTemp":174000000}},{"set":{"confinement":200000000000000000000,"startTemp":174000000},"restart":true,"pause":true},{"set":{"confinement":200000000000000000000,"startTemp":174000000},"restart":true,"pause":true,"try":["confinement","play"]},{"set":{"confinement":400000000000000000000,"startTemp":174000000},"play":true},{"set":{"confinement":200000000000000000000,"startTemp":174000000},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"verdict","type":"toggle","default":true,"what":"shows the heats/cools verdict above the bars during a run"},{"id":"crossings","type":"toggle","default":true,"what":"marks the ignition and burn-point crossings on the graph"},{"id":"curves","type":"toggle","default":true,"what":"draws the heating and loss curves on the graph"}],"parts":[{"name":"central solenoid","label":"central solenoid","what":"The tall coil column at the tokamak's centre, drawn for context; it does not change in this simulation."},{"name":"field coil","label":"field coil","what":"The magnet coil around the vessel that confines the plasma, drawn for context; it stays fixed here."},{"name":"vacuum vessel","label":"vacuum vessel","what":"The D-shaped steel wall around the plasma; the heat-loss arrow carries energy out to it."},{"name":"plasma","label":"plasma","what":"The glowing deuterium–tritium fuel; it brightens and whitens as it heats, dims and reddens as it cools."},{"name":"heating arrow","label":"heating arrow","what":"Thick arrow inside the plasma whose size shows the alpha-particle heating power from fusion reactions."},{"name":"loss arrow","label":"loss arrow","what":"Thick arrow from the plasma edge to the wall whose size shows the heat-loss power escaping confinement."},{"name":"plasma temperature","label":"plasma temperature","what":"Central label giving the plasma's current temperature in million kelvin and in kiloelectronvolts."},{"name":"clock","label":"clock","what":"Shows the elapsed simulated time since the plasma was released."},{"name":"bar scale","label":"bar scale","what":"The vertical scale in megawatts per cubic metre against which the heating and loss bars are read."},{"name":"heating bar","label":"heating bar","what":"Vertical bar whose height is the alpha heating power per cubic metre of plasma."},{"name":"loss bar","label":"loss bar","what":"Vertical bar whose height is the heat-loss power per cubic metre leaving the plasma."},{"name":"verdict","label":"verdict","what":"Text saying whether the plasma heats itself, cools, or has settled into a stable burn."},{"name":"heating and loss graph","label":"heating and loss graph","what":"Inset graph of alpha heating and heat loss per particle plotted against plasma temperature."},{"name":"loss line","label":"loss line","what":"Straight line through the origin on the inset showing heat loss rising in proportion to temperature."},{"name":"heating curve","label":"heating curve","what":"Curve on the inset showing alpha heating versus temperature, following the fusion reactivity."},{"name":"ignition crossing","label":"ignition temperature","what":"The lower crossing of heating curve and loss line: the unstable threshold between cooling and self-heating."},{"name":"burn point","label":"burn point","what":"The upper crossing of heating curve and loss line: the stable temperature where a self-heating plasma settles."},{"name":"temperature dot","label":"temperature dot","what":"Dot on the inset's temperature axis marking the plasma's current temperature as it evolves."}],"state":[{"key":"time","meaning":"elapsed simulated time since release","unit":"s"},{"key":"tKeV","meaning":"plasma temperature in energy units","unit":"keV"},{"key":"tMK","meaning":"plasma temperature","unit":"MK"},{"key":"startKeV","meaning":"starting temperature of the run","unit":"keV"},{"key":"pAlpha","meaning":"alpha heating power density","unit":"MW/m³"},{"key":"pLoss","meaning":"heat loss power density","unit":"MW/m³"},{"key":"heatRate","meaning":"alpha heating per particle, Pα/3n","unit":"keV/s"},{"key":"lossRate","meaning":"heat loss per particle, Ploss/3n","unit":"keV/s"},{"key":"needed","meaning":"confinement product needed to self-heat at current temperature","unit":"10^20 s/m³"},{"key":"own","meaning":"plasma's own confinement product","unit":"10^20 s/m³"},{"key":"heatsItself","meaning":"whether alpha heating exceeds heat loss now","unit":""},{"key":"verdict","meaning":"current verdict text: heats itself, cools, or stable burn","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"settled","meaning":"whether the plasma settled at the stable burn","unit":""},{"key":"cooledAway","meaning":"whether the plasma cooled below 5 keV","unit":""},{"key":"ignitionKeV","meaning":"ignition temperature at current confinement product","unit":"keV"},{"key":"burnKeV","meaning":"stable burn temperature at current confinement product","unit":"keV"},{"key":"hasIgnition","meaning":"whether heating ever exceeds loss at this confinement product","unit":""},{"key":"peakKeV","meaning":"highest temperature reached this run","unit":"keV"},{"key":"lowKeV","meaning":"lowest temperature reached this run","unit":"keV"},{"key":"finalKeV","meaning":"temperature at which the run ended","unit":"keV"},{"key":"runsEnded","meaning":"number of completed runs","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Tokamak Ignition Run","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"confinement","type":"slider","label":"Confinement product","quantity":"confinement product","min":100000000000000000000,"max":500000000000000000000,"step":10000000000000000000,"default":200000000000000000000,"decimals":1,"unit":"s/m³","help":"Sets density times confinement time; the confinement time stays 1 s.","group":"The machine","info":"Sets plasma density; confinement time stays fixed","domId":"p-confinement"},{"id":"startTemp","type":"slider","label":"Starting temperature","quantity":"temperature","min":5,"max":40,"step":0.1,"default":15,"decimals":1,"unit":"keV","help":"Sets the temperature the plasma is released at, 5 to 40 keV.","group":"The release","info":"Sets where the plasma is released","domId":"p-startTemp"}],"readouts":[{"id":"temp","label":"Plasma temperature","key":"tMK","decimals":0,"unit":"MK","domId":"ro-temp","rowId":"row-temp"},{"id":"needed","label":"Needed confinement product","key":"needed","decimals":2,"unit":"× 10²⁰ s/m³","highlight":true,"from":3,"domId":"ro-needed","rowId":"row-needed"},{"id":"own","label":"Plasma's confinement product","key":"own","decimals":2,"unit":"× 10²⁰ s/m³","from":3,"domId":"ro-own","rowId":"row-own"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"balance","aspect":null}],"stage":[],"steps":[{"set":{"confinement":200000000000000000000,"startTemp":15},"restart":true,"pause":true},{"set":{"confinement":200000000000000000000,"startTemp":15},"restart":true,"pause":true},{"set":{"confinement":200000000000000000000,"startTemp":13},"restart":true,"pause":true,"try":["play","startTemp"]},{"set":{"confinement":200000000000000000000,"startTemp":15}},{"set":{"confinement":200000000000000000000,"startTemp":15},"restart":true,"pause":true},{"set":{"confinement":200000000000000000000,"startTemp":15},"restart":true,"pause":true,"try":["confinement","play"]},{"set":{"confinement":400000000000000000000,"startTemp":15},"play":true},{"set":{"confinement":200000000000000000000,"startTemp":15},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"verdict","type":"toggle","default":true,"what":"shows the heats/cools verdict above the bars during a run"},{"id":"crossings","type":"toggle","default":true,"what":"marks the ignition and burn-point crossings on the graph"},{"id":"curves","type":"toggle","default":true,"what":"draws the heating and loss curves on the graph"}],"parts":[{"name":"central solenoid","label":"central solenoid","what":"The tall coil column at the tokamak's centre, drawn for context; it does not change in this simulation."},{"name":"field coil","label":"field coil","what":"The magnet coil around the vessel that confines the plasma, drawn for context; it stays fixed here."},{"name":"vacuum vessel","label":"vacuum vessel","what":"The D-shaped steel wall around the plasma; the heat-loss arrow carries energy out to it."},{"name":"plasma","label":"plasma","what":"The glowing deuterium–tritium fuel; it brightens and whitens as it heats, dims and reddens as it cools."},{"name":"heating arrow","label":"heating arrow","what":"Thick arrow inside the plasma whose size shows the alpha-particle heating power from fusion reactions."},{"name":"loss arrow","label":"loss arrow","what":"Thick arrow from the plasma edge to the wall whose size shows the heat-loss power escaping confinement."},{"name":"plasma temperature","label":"plasma temperature","what":"Central label giving the plasma's current temperature in million kelvin and in kiloelectronvolts."},{"name":"clock","label":"clock","what":"Shows the elapsed simulated time since the plasma was released."},{"name":"bar scale","label":"bar scale","what":"The vertical scale in megawatts per cubic metre against which the heating and loss bars are read."},{"name":"heating bar","label":"heating bar","what":"Vertical bar whose height is the alpha heating power per cubic metre of plasma."},{"name":"loss bar","label":"loss bar","what":"Vertical bar whose height is the heat-loss power per cubic metre leaving the plasma."},{"name":"verdict","label":"verdict","what":"Text saying whether the plasma heats itself, cools, or has settled into a stable burn."},{"name":"heating and loss graph","label":"heating and loss graph","what":"Inset graph of alpha heating and heat loss per particle plotted against plasma temperature."},{"name":"loss line","label":"loss line","what":"Straight line through the origin on the inset showing heat loss rising in proportion to temperature."},{"name":"heating curve","label":"heating curve","what":"Curve on the inset showing alpha heating versus temperature, following the fusion reactivity."},{"name":"ignition crossing","label":"ignition temperature","what":"The lower crossing of heating curve and loss line: the unstable threshold between cooling and self-heating."},{"name":"burn point","label":"burn point","what":"The upper crossing of heating curve and loss line: the stable temperature where a self-heating plasma settles."},{"name":"temperature dot","label":"temperature dot","what":"Dot on the inset's temperature axis marking the plasma's current temperature as it evolves."}],"state":[{"key":"time","meaning":"elapsed simulated time since release","unit":"s"},{"key":"tKeV","meaning":"plasma temperature in energy units","unit":"keV"},{"key":"tMK","meaning":"plasma temperature","unit":"MK"},{"key":"startKeV","meaning":"starting temperature of the run","unit":"keV"},{"key":"pAlpha","meaning":"alpha heating power density","unit":"MW/m³"},{"key":"pLoss","meaning":"heat loss power density","unit":"MW/m³"},{"key":"heatRate","meaning":"alpha heating per particle, Pα/3n","unit":"keV/s"},{"key":"lossRate","meaning":"heat loss per particle, Ploss/3n","unit":"keV/s"},{"key":"needed","meaning":"confinement product needed to self-heat at current temperature","unit":"10^20 s/m³"},{"key":"own","meaning":"plasma's own confinement product","unit":"10^20 s/m³"},{"key":"heatsItself","meaning":"whether alpha heating exceeds heat loss now","unit":""},{"key":"verdict","meaning":"current verdict text: heats itself, cools, or stable burn","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"settled","meaning":"whether the plasma settled at the stable burn","unit":""},{"key":"cooledAway","meaning":"whether the plasma cooled below 5 keV","unit":""},{"key":"ignitionKeV","meaning":"ignition temperature at current confinement product","unit":"keV"},{"key":"burnKeV","meaning":"stable burn temperature at current confinement product","unit":"keV"},{"key":"hasIgnition","meaning":"whether heating ever exceeds loss at this confinement product","unit":""},{"key":"peakKeV","meaning":"highest temperature reached this run","unit":"keV"},{"key":"lowKeV","meaning":"lowest temperature reached this run","unit":"keV"},{"key":"finalKeV","meaning":"temperature at which the run ended","unit":"keV"},{"key":"runsEnded","meaning":"number of completed runs","unit":""}]};
 // Zero-dimensional power balance of a 50:50 D–T plasma (n electrons = n ions, one temperature):
 //   d(3n kT)/dt = P_alpha − P_loss,  P_alpha = (n²/4)<σv>(T) K_alpha,  P_loss = 3n kT / tau_E,  tau_E = 1 s.
 // <σv>(T): Bosch–Hale (1992) D–T fit, valid 0.2–100 keV; above 100 keV a gentle (100/T)^0.25 fall continues it.
@@ -5724,7 +5724,17 @@ const PAL = {
 };
 // light the plasma emits, by temperature (keV): physical identity colour, same in both themes
 const GLOW = [[4, [120, 22, 28]], [8, [186, 42, 32]], [14, [232, 92, 40]], [25, [252, 160, 66]], [40, [255, 210, 135]], [70, [255, 243, 215]], [150, [236, 244, 255]]];
-const LADDER = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60];
+const P_SCALE = 6;                 // MW/m³ at full bar / full arrow, the same for every setting; more is drawn full with a break mark
+// a break mark across a bar or an arrow shaft at (x, y): a pale gap between two slanted strokes ('v': a vertical shaft, 'h': horizontal)
+function breakMark(g, x, y, half, dir) {
+  const ctx = g.ctx, d = dir === 'v' ? [[-half, 3], [half, -3]] : [[-3, half], [3, -half]], o = dir === 'v' ? [0, 5] : [5, 0];
+  ctx.save(); ctx.beginPath();
+  ctx.moveTo(x + d[0][0], y + d[0][1]); ctx.lineTo(x + d[1][0], y + d[1][1]);
+  ctx.lineTo(x + d[1][0] + o[0], y + d[1][1] + o[1]); ctx.lineTo(x + d[0][0] + o[0], y + d[0][1] + o[1]); ctx.closePath();
+  ctx.fillStyle = '#eef2f6'; ctx.fill(); ctx.restore();
+  g.line(x + d[0][0], y + d[0][1], x + d[1][0], y + d[1][1], { color: 'ink', width: 1.5 });
+  g.line(x + d[0][0] + o[0], y + d[0][1] + o[1], x + d[1][0] + o[0], y + d[1][1] + o[1], { color: 'ink', width: 1.5 });
+}
 let RUNS_ENDED = 0;                // runs that reached their end (since: step)
 
 function sigvBH(T) {               // m³/s, T in keV
@@ -5764,12 +5774,7 @@ function roots(nt) {               // ignition (unstable) and burn (stable) cros
     else if (ign !== null && burn === null && prev > 0 && cur <= 0) burn = bisect(f, T - 0.25, T);
     prev = cur;
   }
-  const tTop = Math.max(40, burn || 0);
-  let pmax = 0;
-  for (let i = 0; i <= 80; i++) { const ph = phys(4 + (tTop - 4) * i / 80, nt); pmax = Math.max(pmax, ph.pAlpha, ph.pLoss); }
-  let sc = LADDER[LADDER.length - 1];
-  for (const v of LADDER) if (v >= 1.15 * pmax) { sc = v; break; }
-  return (ROOTS[key] = { ign, burn, pScale: sc });
+  return (ROOTS[key] = { ign, burn, pScale: P_SCALE });   // one fixed power scale for every confinement product
 }
 function glowRGB(T) {
   const lt = Math.log(Math.max(GLOW[0][0], Math.min(GLOW[GLOW.length - 1][0], T)));
@@ -5789,7 +5794,7 @@ function shown(kit, name, from) {
 
 Kit.sim({
   state(p) {
-    const T0 = p.startTemp / KEV_K;
+    const T0 = p.startTemp;                 // keV
     return { t: 0, T: T0, T0, Tmin: T0, Tmax: T0, ended: false, outcome: '' };
   },
 
@@ -5833,6 +5838,7 @@ Kit.sim({
 
   formatParam(id, v) {
     if (id === 'confinement') return `${(v / 1e20).toFixed(1)}×10²⁰ s/m³`;
+    if (id === 'startTemp') return `${v.toFixed(1)} keV`;
     return undefined;
   },
 
@@ -5907,12 +5913,14 @@ Kit.sim({
       const hx = 2.3, hy0 = ZC - 1.3;
       if (L(hl) > 2) g.arrow(X(hx), Y(hy0), X(hx), Y(hy0 + hl), { color: PAL.card, width: 10, head: 22 });
       g.arrow(X(hx), Y(hy0), X(hx), Y(hy0 + hl), { color: 'series2', width: 6, head: 18 });
+      if (q.pAlpha > sc) breakMark(g, X(hx), Y(hy0 + 0.5 * hl) - 2, 9, 'v');
       const hr = Math.max(hl, 0.25);
       g.label('alpha heating', X(hx) + 10, Y(hy0 + 0.12), { size: 12, color: 'series2', anchor: 'w', backing: true });
       g.region('heating arrow', { x: X(hx) - 12, y: Y(hy0 + hr) - 6, w: 124, h: L(hr) + 12 });
       const lx1 = 4.42, ly = ZC - 0.45, lr = Math.max(ll, 0.25);
       if (L(ll) > 2) g.arrow(X(lx1 - ll), Y(ly), X(lx1), Y(ly), { color: PAL.card, width: 10, head: 22 });
       g.arrow(X(lx1 - ll), Y(ly), X(lx1), Y(ly), { color: 'series1', width: 6, head: 18 });
+      if (q.pLoss > sc) breakMark(g, X(lx1 - 0.55 * ll) - 2, Y(ly), 9, 'h');
       g.label('heat loss', X(lx1 - 0.85), Y(ly) + 12, { size: 12, color: 'series1', anchor: 'n', backing: true });
       g.region('loss arrow', { x: Math.min(X(lx1 - lr), X(lx1 - 0.85) - 40) - 6, y: Y(ly) - 12, w: Math.max(L(lr), L(0.85) + 40) + 12, h: 46 });
 
@@ -5944,6 +5952,7 @@ Kit.sim({
         k2.mat.paint(ctx, 'glass', col, { shape: 'rect' });
         const h = BH * Math.min(1, P / sc);
         if (L(h) > 1) k2.mat.paint(ctx, 'painted', { x: col.x + 3, y: Y(B0 + h), w: col.w - 6, h: L(h) }, { shape: 'rect', color: role });
+        if (P > sc) breakMark(g, col.x + col.w / 2, Y(B0 + 0.86 * BH), col.w / 2 - 1, 'v');
         const cx = X(0.5 * (bx[0] + bx[1]));
         g.label(`${sym} ${kit.fmt(P, 2)}`, cx, Y(B0) + 7, { size: 13, color: role, anchor: 'n', backing: true });
         g.region(name, { x: col.x - 20, y: col.y - 4, w: col.w + 40, h: col.h + 30 });
@@ -6616,7 +6625,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Releases the default plasma at 151 million K, just below the threshold.", scene: {"confinement":200000000000000000000,"startTemp":151000000,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Releases the default plasma at 151 million K, just below the threshold.", scene: {"confinement":200000000000000000000,"startTemp":13,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"plasma","label":"the D–T plasma"},null,{"target":"scene","region":"loss bar","label":"loss bar against heating bar"},{"target":"balance","region":"ignition crossing","label":"ignition temperature"},null,{"target":"balance","region":"temperature dot","label":"the plasma's temperature"},{"target":"balance","region":"burn point","label":"the burn point"},{"target":"scene","region":"plasma","label":"the D–T plasma"}];</script>
 <script>
@@ -7768,19 +7777,19 @@ html[data-theme="light"] .tk-bl-f, body.light-theme .tk-bl-f{fill:#0b5a98;}
   }
   window.__psShow = {
     setup: { msg: 'The default plasma, n\u03c4<sub>E</sub> = 2.0 \u00d7 10\u00b2\u2070 s/m\u00b3, released at <b>174 million K (15.0 keV)</b>.',
-             scene: {confinement:2e20, startTemp:174000000, launch:true}, run: function(){ view('main'); } },
+             scene: {confinement:2e20, startTemp:15, launch:true}, run: function(){ view('main'); } },
     bars:  { msg: 'Released at <b>232 million K (20.0 keV)</b> with the default confinement.',
-             scene: {confinement:2e20, startTemp:232000000, launch:true}, run: function(){ view('main'); } },
+             scene: {confinement:2e20, startTemp:20, launch:true}, run: function(){ view('main'); } },
     below: { msg: 'Released at <b>151 million K (13.0 keV)</b>, just below the ignition temperature.',
-             scene: {confinement:2e20, startTemp:151000000, launch:true}, run: function(){ view('main'); } },
+             scene: {confinement:2e20, startTemp:13, launch:true}, run: function(){ view('main'); } },
     above: { msg: 'Released at <b>174 million K (15.0 keV)</b>, just above the ignition temperature.',
-             scene: {confinement:2e20, startTemp:174000000, launch:true}, run: function(){ view('main'); } },
+             scene: {confinement:2e20, startTemp:15, launch:true}, run: function(){ view('main'); } },
     double:{ msg: 'Confinement doubled to <b>4.0 \u00d7 10\u00b2\u2070 s/m\u00b3</b>, released at 174 million K. The graph card is in view.',
-             scene: {confinement:4e20, startTemp:174000000, launch:true}, run: function(){ view('graph'); } },
+             scene: {confinement:4e20, startTemp:15, launch:true}, run: function(){ view('graph'); } },
     weak:  { msg: 'Confinement lowered to <b>1.5 \u00d7 10\u00b2\u2070 s/m\u00b3</b>, released at 174 million K. The graph card is in view.',
-             scene: {confinement:1.5e20, startTemp:174000000, launch:true}, run: function(){ view('graph'); } },
+             scene: {confinement:1.5e20, startTemp:15, launch:true}, run: function(){ view('graph'); } },
     lawson:{ msg: 'The default plasma released at 174 million K: compare <b>Needed</b> with the plasma\u2019s own <b>2.00</b>.',
-             scene: {confinement:2e20, startTemp:174000000, launch:true}, run: function(){ view('main'); } }
+             scene: {confinement:2e20, startTemp:15, launch:true}, run: function(){ view('main'); } }
   };
 })();
 </script>

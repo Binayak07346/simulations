@@ -5668,6 +5668,7 @@ window.__SIM_MANIFEST = {"title":"Multi-Stage Rocket","time":{"mode":"continuous
 // Firings are instantaneous; the clock and the distances on screen are compressed (display units: c x display seconds).
 
 const T0 = 0.6, TF = 0.8, TAIL = 1.4, FADE = 0.3;   // first firing, spacing between firings, coast after the last (run seconds)
+const PHI_MAX = 5;                                  // the one rapidity scale (bar and graph), 0 to 5, fixed for every setting; beyond it: a break mark and an arrow
 
 // Theme roles for every quantity: one role per quantity in every panel, correct in light and dark.
 const PAL = {
@@ -5845,7 +5846,8 @@ Kit.sim({
       const bh = clamp(0.06 * H, 22, 46), bx0 = Math.max(left + 4, st.x + 122), bW = right - bx0 - 4;   // the bars start clear of the tutor's corner
       const yPhi = top + 0.57 * H, ySp = top + 0.82 * H;
       const kSp = 0.8 * bW;                                                  // speed scale: c at 80% of the width, room to 1.25
-      const kPhi = Math.min(0.8 * bW, bW / (1.1 * N * r.dphi));             // rapidity scale: evenly ruled, fitted to N stages
+      const kPhi = (bW - 30) / PHI_MAX;                                     // rapidity scale: evenly ruled, 0 to PHI_MAX, the same for every setting
+      const xPhiCap = bx0 + PHI_MAX * kPhi;                                 // a total beyond PHI_MAX is cut here, with a break mark and an arrow
       const track = (y, w) => g.rect(bx0, y, w, bh, { fill: g.rgba('neutral', 0.12), color: g.rgba(PAL.line, 0.35), radius: 3 });
 
       // rapidity φ: revealed from the rapidity cards on (card index 4, which starts at t = 0), always in free play
@@ -5854,17 +5856,23 @@ Kit.sim({
       L('rapidity φ', bx0, yPhi - 8, { anchor: 'sw' });
       track(yPhi, bW);
       for (let k = 1; k <= n; k++) {
-        const xa = bx0 + (k - 1) * r.dphi * kPhi, xb = bx0 + k * r.dphi * kPhi;
+        const xa = bx0 + (k - 1) * r.dphi * kPhi, xb = Math.min(xPhiCap, bx0 + k * r.dphi * kPhi);
+        if (xa >= xPhiCap) break;
         g.rect(xa + 0.75, yPhi + 1, Math.max(1, xb - xa - 1.5), bh - 2, { fill: g.rgba(PAL.phi, 0.85 * fade(k)) });
         if (showVals && xb - xa >= 44) L('+' + r.dphi.toFixed(2), (xa + xb) / 2, yPhi + bh / 2, { font: 'mono', size: 12 });
       }
-      const span = bW / kPhi, ps = niceStep(span / 6), pd = decOf(ps);
+      if (r.phi > PHI_MAX + 1e-9) {                                        // past the scale: a break across the bar, then an arrow on
+        const zx = xPhiCap - 12;
+        for (const dx of [-3, 3]) g.path([[zx + dx - 4, yPhi - 4], [zx + dx + 4, yPhi + bh + 4]], { color: 'ink', width: 2 });
+        g.arrow(xPhiCap - 2, yPhi + bh / 2, bx0 + bW + 4, yPhi + bh / 2, { color: PAL.phi, width: 3, head: 9 });
+      }
+      const span = PHI_MAX, ps = 1, pd = 0;
       for (let v = 0; v <= span + 1e-9; v += ps) {
         const x = bx0 + v * kPhi;
         g.line(x, yPhi + bh, x, yPhi + bh + 6, { color: PAL.line, width: 1, alpha: 0.7 });
         L(v.toFixed(pd), x, yPhi + bh + 8, { anchor: 'n', font: 'mono', size: 12 });
       }
-      if (showVals && n > 0) L('φ = ' + r.phi.toFixed(2), bx0 + r.phi * kPhi, yPhi - 6, { anchor: 's', font: 'mono', size: 12 });
+      if (showVals && n > 0) L('φ = ' + r.phi.toFixed(2), bx0 + Math.min(r.phi, PHI_MAX) * kPhi, yPhi - 6, { anchor: 's', font: 'mono', size: 12 });
       }
       g.region('rapidity bar', { x: bx0, y: yPhi - 2, w: bW, h: bh + 4 });
 
@@ -5909,7 +5917,7 @@ Kit.sim({
 
     graph(g, s, p, q, kit) {
       const N = p.stages, dphi = kickRapidity(p.kick), n = q.stagesFired, phi = q.phi;
-      const xMax = Math.max(0.3, 1.15 * N * dphi), yMax = Math.min(1.15, Math.max(0.3, 1.15 * N * dphi));
+      const xMax = 3, yMax = 1.15;                                           // fixed axes for every setting (past rapidity 3 the curve is flat at c)
       const rect = g.inset(null, 18, 20, 46, 62);
       const v = g.view({ x0: 0, x1: xMax, y0: 0, y1: yMax }, rect);
       const sx = niceStep(xMax / 5), sy = yMax >= 1 ? 0.25 : niceStep(yMax / 4);
@@ -5925,13 +5933,16 @@ Kit.sim({
       const Lr = Math.min(xMax, yMax);
       g.region('low speed line', { x: v.x(0), y: v.y(Lr), w: v.x(Lr) - v.x(0), h: v.y(0) - v.y(Lr) });
       g.region('speed curve', { x: v.x(0), y: v.y(Math.tanh(xMax)), w: v.x(xMax) - v.x(0), h: v.y(0) - v.y(Math.tanh(xMax)) });
-      if (show && phi > 0) {                                                       // drawn as the run makes it
-        const xl = Math.min(phi, yMax);
-        g.plot(v, (x) => x, { x0: 0, x1: xl, color: 'reference', width: 1.5, dash: [6, 5] });
-        g.plot(v, (x) => Math.tanh(x), { x0: 0, x1: phi, color: 'good', width: 2.5, samplesPerPx: 2 });
-        for (let k = 1; k <= n; k++) g.dot(v.x(k * dphi), v.y(Math.tanh(k * dphi)), k === n ? 5 : 3.5, 'good', k === n);
-        g.label('low speed rule', v.x(xl) - 4, v.y(xl) - 4, { anchor: 'se', size: 12, color: 'reference' });
-        g.label('probe speed', v.x(phi), v.y(Math.tanh(phi)) + 10, { anchor: 'n', size: 12, color: 'good' });
+      if (show) {                                                                  // the whole relation, at every setting
+        g.plot(v, (x) => x, { x0: 0, x1: yMax, color: 'reference', width: 1.5, dash: [6, 5] });
+        g.plot(v, (x) => Math.tanh(x), { x0: 0, x1: xMax, color: 'good', width: 2.5, samplesPerPx: 2 });
+        g.label('low speed rule', v.x(1.1) + 6, v.y(1.1), { anchor: 'w', size: 12, color: 'reference' });   // beside the line's top end, above the c line
+      }
+      if (show && phi > 0) {                                                       // the stages fired so far, on the curve
+        for (let k = 1; k <= n; k++) if (k * dphi <= xMax) g.dot(v.x(k * dphi), v.y(Math.tanh(k * dphi)), k === n ? 5 : 3.5, 'good', k === n);
+        if (phi > xMax) g.arrow(v.x(xMax) - 16, v.y(Math.tanh(phi)), v.x(xMax) + 2, v.y(Math.tanh(phi)), { color: 'good', width: 2.5, head: 8 });
+        const pr = phi > 1.5;                                                       // below the dot, on the side the curve leaves empty
+        g.label('probe speed', v.x(Math.min(phi, xMax)) + (pr ? -6 : 8), v.y(Math.tanh(phi)) + 8, { anchor: pr ? 'ne' : 'nw', size: 12, color: 'good' });
       }
     },
   },

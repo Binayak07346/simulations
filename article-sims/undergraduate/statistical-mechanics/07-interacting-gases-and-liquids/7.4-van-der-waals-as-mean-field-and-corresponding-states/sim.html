@@ -5744,11 +5744,7 @@ function trial(s, P, wellOn) {
   s.x[i] = nx; s.y[i] = ny; s.pairs += dn; s.accepted++;
 }
 
-function yTop(phi) {
-  let y = phi >= 0.25 ? 3 : phi >= 0.15 ? 3.5 : phi >= 0.1 ? 4.5 : 6;
-  for (const d of VISITS) if (Math.abs(d.phi - phi) < 1e-6) y = Math.max(y, 1.15 * d.ratio);
-  return Math.ceil(y * 2) / 2;
-}
+function yTop(phi) { return 5; }   // one vertical range, 0.5 to 5, at every packing; a dot above it sits on the top edge under a caret
 
 function recordVisit(s, p, P) {
   const well = !!p.wellOn, ratio = (2 * s.avgPairs / N) / P.nEven, x = well ? P.betaEps : 0;
@@ -5801,7 +5797,7 @@ Kit.sim({
     return {
       temperatureK: p.temperature, kTeps: P.kTeps, betaEps: P.betaEps, packing: P.phi, wellOn: !!p.wellOn,
       uMF: P.uMF, nEven: P.nEven, wellDepthK: p.wellOn ? EPS_K : 0,
-      uPerN: has ? u : '—', ratio: has ? ratio : '—', nWell: has ? nWell : '—',
+      uPerN: has ? (p.wellOn ? u : 'if on ' + (u < 0 ? '−' : '') + Math.abs(u).toFixed(2)) : '—', ratio: has ? ratio : '—', nWell: has ? nWell : '—',
       measured: has, ratioValue: ratio, energyValue: u, nWellValue: nWell,
       pairsNow: s.pairs, nWellNow: 2 * s.pairs / N, sweeps: s.sweeps, settled: s.nSamp >= SETTLE,
       acceptance: s.trials ? s.accepted / s.trials : 0, dotsLeft: VISITS.length, boxSide: P.L
@@ -5931,12 +5927,14 @@ Kit.sim({
         const X = v.x(d.x), Y = clampY(d.ratio);
         if (d.well) g.dot(X, Y, 4, 'primary');
         else g.circle(X, Y, 4, { color: 'primary' });
+        if (d.ratio > ymax) g.polygon([[X, Y - 13], [X - 4, Y - 7], [X + 4, Y - 7]], { fill: 'primary' });
       }
       const cx = v.x(p.wellOn ? P.betaEps : 0), Yax = v.y(0.5);
       g.polygon([[cx, Yax - 1], [cx - 6, Yax - 11], [cx + 6, Yax - 11]], p.wellOn ? { fill: 'primary' } : { fill: 'neutral' });
       if (q.measured) {
         const Y = clampY(q.ratioValue);
         g.dot(cx, Y, 5.5, 'primary', true);
+        if (q.ratioValue > ymax) g.polygon([[cx, Y - 14], [cx - 5, Y - 8], [cx + 5, Y - 8]], { fill: 'primary' });
         g.label('now', cx + 9, Y, { anchor: 'w', size: 12, color: 'primary', backing: true, avoid: true });
         g.region('current point', { x: cx - 9, y: Y - 9, w: 18, h: 18 });
       } else {

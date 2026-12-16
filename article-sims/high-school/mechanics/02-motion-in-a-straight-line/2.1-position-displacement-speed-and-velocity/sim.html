@@ -5849,17 +5849,27 @@ Kit.sim({
       const keptT = kept ? phys(kept.p.eastDist, kept.p.westDist, kept.p.speed, 0).T : 0;
       // the graph card is a light card in every setting: paint its own light ground so it never reads dark
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const tEnd = Math.max(q.totalTime, keptT, 4) * 1.15;
-      const step = niceStep(tEnd / 5), tMax = Math.ceil(tEnd / step) * step;
+      // one fixed time scale at every setting (200 s across the card), so a faster walk is drawn steeper; a walk longer than
+      // that slides the window along with Maya's dot, and the clipped start is marked on the time axis
+      const T_SPAN = 200, step = 50, t0 = Math.max(0, s.t - 0.92 * T_SPAN), tMax = t0 + T_SPAN;
       const r = g.inset(null, 14, 16, 46, 62);
-      const v = g.view({ x0: 0, x1: tMax, y0: -165, y1: 165 }, r);
+      const v = g.view({ x0: t0, x1: tMax, y0: -165, y1: 165 }, r);
       g.axes(v, {
         x: { step, labels: step, title: 'time (s)', decimals: 0 },
         y: { step: 50, labels: [-150, -100, -50, 0, 50, 100, 150], title: 'position (m)',
              format: (y) => (y === 0 ? '0' : (y > 0 ? '+' : '−') + Math.abs(y)) },
       });
-      g.line(v.x(0), v.y(0), v.x(tMax), v.y(0), { color: 'axis', width: 1, alpha: 0.5 });
+      g.line(v.x(t0), v.y(0), v.x(tMax), v.y(0), { color: 'axis', width: 1, alpha: 0.5 });
+      if (t0 > 0) {   // the time axis does not start at 0 here: a break mark at its left end
+        const bx = v.rect.x + 7, by = v.rect.y + v.rect.h;
+        g.rect(bx - 4, by - 5, 8, 10, { fill: PAL.card });
+        g.line(bx - 5, by + 4, bx - 1, by - 4, { color: 'axis', width: 1.4 });
+        g.line(bx + 1, by + 4, bx + 5, by - 4, { color: 'axis', width: 1.4 });
+      }
       g.region('position graph', v.rect);
+      const inPlot = (X) => X >= v.rect.x - 0.5 && X <= v.rect.x + v.rect.w + 0.5;
+      const clipOn = () => { const c = g.ctx; if (c) { c.save(); c.beginPath(); c.rect(v.rect.x, v.rect.y - 8, v.rect.w + 8, v.rect.h + 16); c.clip(); } };
+      const clipOff = () => { if (g.ctx) g.ctx.restore(); };
       g.pickArea('moment', v.rect, { view: v, axis: 'x', snap: 1, accept: [0, Math.max(0, q.totalTime)] });
 
       // the kept run: faint, as it ended
@@ -5870,7 +5880,9 @@ Kit.sim({
           const pts = [[v.x(0), v.y(0)]];
           if (kt > k1 && kp.westDist > 0) pts.push([v.x(k1), v.y(kp.eastDist)]);
           pts.push([v.x(kt), v.y(kr.x)]);
+          clipOn();
           g.path(pts, Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}));
+          clipOff();
           if (g.drewKept) g.drewKept(v.rect);
         }
       }
@@ -5883,17 +5895,21 @@ Kit.sim({
         const tut = kit.tutor || {};
         const chordOn = tut.chord !== false;
         // the chord first, so the solid position curve reads on top of it
+        clipOn();
         if (chordOn) g.line(v.x(0), v.y(0), v.x(s.t), v.y(q.x), { color: 'series2', width: 2, dash: [6, 5] });
         g.path(pts, { color: 'primary', width: 2.5 });
+        clipOff();
         // its tag only once the chord has parted from the curve: beside its middle, on the side away from the curve (below it)
         if (chordOn && s.turned && L2 > 0 && s.t - q.turnTime > 0.15 * q.turnTime) {
           const ax = v.x(0), ay = v.y(0), bx = v.x(s.t), by = v.y(q.x);
           const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
           let nx = -dy / len, ny = dx / len; if (ny < 0) { nx = -nx; ny = -ny; }
-          const mx = (ax + bx) / 2 + nx * 14, my = (ay + by) / 2 + ny * 14;
-          g.label('average velocity', mx, my, { anchor: 'n', color: 'series2', size: 12, backing: true, avoid: true });
+          const cx = (Math.max(ax, v.rect.x) + bx) / 2;   // the middle of the chord's visible stretch
+          const mx = cx + nx * 14, my = ay + (by - ay) * (cx - ax) / (dx || 1) + ny * 14;
+          // a short chord (a fast walk on the fixed time scale) keeps its tag to the right of its middle, off the curve's start
+          g.label('average velocity', mx, my, { anchor: bx - Math.max(ax, v.rect.x) < 110 ? 'nw' : 'n', color: 'series2', size: 12, backing: true, avoid: true });
         }
-        if (s.turned && L1 > 0) {
+        if (s.turned && L1 > 0 && inPlot(v.x(q.turnTime))) {
           g.dot(v.x(q.turnTime), v.y(L1), 5, 'primary');
           g.label('turns back', v.x(q.turnTime), v.y(L1) - 9, { anchor: 's', color: 'primary', size: 12, avoid: true });
         }

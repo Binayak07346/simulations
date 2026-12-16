@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The free energy F − F<sub>0</sub> of a uniform sample against its order parameter φ (F<sub>0</sub> is the free energy of the disordered state φ = 0), at the temperature written above the curve. The teal ball is the sample's state; a still label with a dotted leader gives its φ. Dashed ticks mark each valley floor, and the lowest is tagged when there are several. Faint balls with short labels mark where a run's events happened. The graph card traces φ against temperature as the run proceeds.</dd>
+  <dt>On screen</dt><dd>The free energy F − F<sub>0</sub> of a uniform sample against its order parameter φ (F<sub>0</sub> is the free energy of the disordered state φ = 0), at the temperature written above the curve. The teal ball is the sample's state; a still label with a dotted leader gives its φ. Dashed ticks mark each valley floor, and the lowest is tagged when there are several. The graph card traces φ against temperature as the run proceeds and marks each jump.</dd>
   <dt>Controls</dt><dd>Sign of fourth-power term: positive gives F = a(T − T<sub>c</sub>)φ² + bφ⁴ − hφ; negative gives F = a(T − T*)φ² − bφ⁴ + cφ⁶ − hφ. Magnetic field, −1 to +1 T, tilts the curve through h = μ<sub>B</sub> B. Temperature, 290 to 310 K: dragging it carries the sample through every temperature in between, so its history counts. ▶ Play cools to 290 K and warms back to 310 K. Changing the sign or the field starts again at the set temperature, reached by cooling from 310 K.</dd>
   <dt>Measured</dt><dd>φ is in units of φ<sub>0</sub> and F − F<sub>0</sub> in the landscape's energy unit ε ≈ 9.3 × 10⁻²³ J per spin, so 1 T (one Bohr magneton per spin) adds −0.1 ε per φ<sub>0</sub>. The ball follows dφ/dt = −Γ ∂F/∂φ, fast compared with the sweep. Continuous case: a = 0.05 ε/K, b = 0.25 ε, T<sub>c</sub> = 300 K. First-order case: b = 1.98 ε, c = 1 ε, a = b²/15c, T* = 300 K.</dd>
 </dl></div>
@@ -1883,7 +1883,6 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><span class="ps-chip lf-c-curve" style="border-color:#334155"></span><b>Grey curve</b>: the free energy F − F₀ against φ at the temperature written above it.</li>
 <li><span class="ps-chip lf-c-teal" style="border-color:#0e7490"></span><b>Teal ball</b>: the sample’s state; it rolls only downhill. The label on its dotted leader gives its φ.</li>
 <li><span class="ps-chip ps-dash lf-c-floor" style="border-color:#5b6b80"></span><b>Dashed ticks</b>: valley floors; the lowest is tagged when there are several.</li>
-<li><span class="ps-chip lf-c-ghost" style="border-color:#94a3b8"></span><b>Faint balls</b>: where this run’s events happened, each with a short label.</li>
 <li><span class="ps-chip lf-c-teal" style="border-color:#0e7490"></span><b>Teal trace</b>: φ against temperature in the graph card, drawn as the run proceeds.</li>
 </ul>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The sample at 310 K, paused. <span class="ps-watch">Watch for: the teal ball on the floor of the only valley, with 310.00 K written above the curve.</span></div><button type="button" class="shell-btn seesim" data-show="glance" data-live="Order parameter=#ro-phi|Sample sits in=#ro-where">▶ Show me in the sim</button></div>
@@ -1949,7 +1948,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">Sketches at zero field: the valley flattens, then splits.</div>
 </div>
 <p class="ps-p">The ball’s own valley never vanishes; it only moves. So φ grows from zero without a jump, there is no latent heat, and warming retraces the same path.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Positive fourth power, +0.05 T, cooled from 310 K and warmed back. <span class="ps-watch">Watch for: the ball sliding off the centre past 300 K with no jump, and a faint ball labelled no jump, no latent heat.</span></div><button type="button" class="shell-btn seesim" data-show="cont" data-live="Order parameter=#ro-phi|Sample sits in=#ro-where">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Positive fourth power, +0.05 T, cooled from 310 K and warmed back. <span class="ps-watch">Watch for: the ball sliding off the centre past 300 K with no jump.</span></div><button type="button" class="shell-btn seesim" data-show="cont" data-live="Order parameter=#ro-phi|Sample sits in=#ro-where">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · FIRST-ORDER LANDSCAPE ============ -->
@@ -5696,7 +5695,7 @@ const B1 = 1.98;
 const MODEL = { pos: { a: 0.05, B: 0.25, C: 0 }, neg: { a: B1 * B1 / 15, B: -B1, C: 1 } };
 const YR = {
   pos: { y0: -0.42, y1: 0.62, labels: [-0.2, 0, 0.2, 0.4, 0.6], step: 0.2 },
-  neg: { y0: -1.6, y1: 0.9, labels: [-1.5, -1, -0.5, 0, 0.5], step: 0.5 },
+  neg: { y0: -5.6, y1: 0.9, labels: [-5, -4, -3, -2, -1, 0], step: 1 },   // one range for the whole sweep: the valley floor reaches −5.3 ε at 290 K
 };
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 // the graph card is a light card in every setting: its own pale ground, never transparent or dark
@@ -5913,14 +5912,7 @@ Kit.sim({
       }
 
       const r = Math.max(12, Math.min(24, 0.03 * Math.min(R.w, R.h)));
-      const ghost = (phi, F, text, anchorUp) => {
-        const gx = clamp(v.x(phi), R.x + r, R.x + R.w - r), gy = clamp(v.y(F) - r, R.y + r, R.y + R.h - r);
-        g.circle(gx, gy, r, { fill: 'neutral', fillAlpha: 0.35, color: g.rgba('neutral', 0.5) });
-        g.label(text, gx, anchorUp ? gy - r - 6 : gy + r + 6, { anchor: anchorUp ? 's' : 'n', size: 13, color: 'ink', backing: true, avoid: true });
-      };
-      // events of this run: a faint ball where each happened, with its label
-      for (const e of s.ev) ghost(e.phi, e.F, e.kind === 'cool' ? 'jump: latent heat released' : 'jump: latent heat absorbed', true);
-      if (s.smooth) ghost(s.smooth.phi, s.smooth.F, 'no jump, no latent heat', true);
+      // the run's events are marked on the graph card's trace, not here: only the sample's own ball sits on this curve
 
       // the ball: resting on the curve, offset along the curve's normal
       const x = s.phi, px = v.x(x), py = v.y(f(x));

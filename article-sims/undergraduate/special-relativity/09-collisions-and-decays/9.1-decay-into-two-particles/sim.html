@@ -5699,6 +5699,20 @@ function kin(p) {
   };
 }
 
+// how long (ct, m) the daughters fly: RUN, or less, so that when the run stops each daughter, with its momentum arrow ahead of it
+// (half the half-width for the largest lab momentum, as the scene draws it) and its ball, is still on the detector line
+function flyEnd(k) {
+  if (!k.allowed) return RUN;
+  const pMax = k.gam * (1 + k.b) * k.M / 2;
+  let tf = RUN;
+  for (const [u, pp] of [[k.u1, k.p1], [k.u2, k.p2]]) {
+    if (Math.abs(u) < 1e-6) continue;
+    const lead = Math.max(0.5 * Math.abs(pp) / pMax, 0.13) + 0.04;
+    tf = Math.min(tf, (XH - lead) / Math.abs(u));
+  }
+  return Math.max(0.2, tf);
+}
+
 function niceMax(e) {
   for (const c of [100, 150, 200, 250, 300, 400, 500, 600]) if (c >= e) return c;
   return 600;
@@ -5714,9 +5728,10 @@ Kit.sim({
   advance(s, p, dt, kit) {
     const k = kin(p);
     const before = s.t;
-    s.t = Math.min(T_END, s.t + dt * CLOCK);
+    const tEnd = TD + flyEnd(k);
+    s.t = Math.min(tEnd, s.t + dt * CLOCK);
     if (k.allowed && before < TD && s.t >= TD) { s.decays += 1; DECAYS_TOTAL += 1; }
-    if (s.t >= T_END) { s.ended = true; kit.pause(); }
+    if (s.t >= tEnd) { s.ended = true; kit.pause(); }
   },
 
   onParam(id, value, s, p, kit) { return 'restart'; },
@@ -5880,11 +5895,15 @@ Kit.sim({
       const lead = (lx, ly, tx, ty) => g.line(lx, ly, tx, ty, { color: 'neutral', width: 1, dash: [2, 3] });
       if (decayed) {
         const lx1 = v.x(q.u1 < -0.005 ? -0.55 : 0.45), ly1 = T - U - 56;
-        g.label(vals ? 'pc ' + kit.fmt(q.pc1, 1, 'MeV') : 'pc', lx1, ly1, { size: 13, color: 'ink', anchor: 's', backing: true });
-        if (a1) lead(lx1, ly1, (a1[0] + a1[1]) / 2, a1y - 3);
+        if (a1) {
+          g.label(vals ? 'pc ' + kit.fmt(q.pc1, 1, 'MeV') : 'pc', lx1, ly1, { size: 13, color: 'ink', anchor: 's', backing: true });
+          lead(lx1, ly1, (a1[0] + a1[1]) / 2, a1y - 3);
+        }
         const lx2 = v.x(0.55), ly2 = T + U + 36;
-        g.label(vals ? 'pc ' + kit.fmt(q.pc2, 1, 'MeV') : 'pc', lx2, ly2, { size: 13, color: 'ink', anchor: 'n', backing: true });
-        if (a2) lead(lx2, ly2, (a2[0] + a2[1]) / 2, a2y + 3);
+        if (a2) {
+          g.label(vals ? 'pc ' + kit.fmt(q.pc2, 1, 'MeV') : 'pc', lx2, ly2, { size: 13, color: 'ink', anchor: 'n', backing: true });
+          lead(lx2, ly2, (a2[0] + a2[1]) / 2, a2y + 3);
+        }
       } else if (k.b > 0 && inView(q.xPion)) {
         const xp = v.x(q.xPion), lx = v.x(-0.5), ly = T + U + 36;
         g.label(vals ? 'pc ' + kit.fmt(k.pPion, 1, 'MeV') : 'pc', lx, ly, { size: 13, color: 'ink', anchor: 'n', backing: true });
@@ -5904,7 +5923,7 @@ Kit.sim({
       g.region('daughter 1', dBox(q.x1, r1));
       g.region('daughter 2', dBox(q.x2, Math.max(r2, 8)));
       const trackBox = (u) => {
-        const xe = k.allowed ? X(u * RUN) : X0;
+        const xe = k.allowed ? X(u * flyEnd(k)) : X0;
         const a = Math.min(X0, xe), b = Math.max(X0, xe);
         const w = Math.max(16, b - a);
         return { x: Math.min(a, xr - w), y: T - 8, w, h: 16 };
@@ -5925,8 +5944,7 @@ Kit.sim({
       const k = kin(p);
       const vals = showValues(kit);
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const Emax = niceMax(k.Etot * 1.12);
-      const step = Emax <= 250 ? 50 : 100;
+      const Emax = 500, step = 100;   // one axis for every setting: the largest total, the pion at 95% of c, is 447 MeV
       const rect = g.inset(null, 14, 16, 46, 18);
       const v = g.view({ x0: 0, x1: Emax, y0: 0, y1: 1 }, rect);
       g.axes(v, { x: { step, labels: step, title: 'energy (MeV)', grid: step, decimals: 0 }, y: { labels: false }, frame: 'box' });

@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>Above, the phase plane: position x across (−0.55 to 0.55 m, the same scale as the dish) and momentum p up (−0.35 to 0.35 kg m/s). Two thin ellipses are the energy surfaces E and E + δE, and 600 dots, one per copy, lie in the shell between them. The red dot is one copy followed through the run. A still card on a dotted leader gives the density around it. An amber outline marks a fixed counting window over 30° of the shell, with the share of copies inside it. Below, a flat frictionless track where the red puck is tied to a wall by a spring, with 40 faint pucks for other copies, each directly under its dot. The graph card plots the window's share against time.</dd>
-  <dt>Controls</dt><dd>Angle sets the arc of the shell the copies start in, 10° to 360° (360° is an even spread). Energy sets E, 0.02 to 0.20 J. Shell energy sets the shell width δE as 1% to 30% of E. Each change returns t to 0 and pauses. ▶ Play runs the copies forward; one turn takes 2.0 s.</dd>
+  <dt>Controls</dt><dd>Starting spread of copies sets the arc of the shell the copies start in, 10° to 360° (360° is an even spread). Energy sets E, 0.02 to 0.20 J. Shell width δE sets the width of the shell, 1% to 30% of E. Each change returns t to 0 and pauses. ▶ Play runs the copies forward; one turn takes 2.0 s.</dd>
   <dt>Measured</dt><dd>Every copy follows the exact motion x = A cos(ωt + φ), p = −mωA sin(ωt + φ), with m = 0.20 kg, spring stiffness k = mω² = 1.97 N/m and ω = π rad/s. The window share counts the copies whose phase lies inside the fixed 30° sector. The density is 1/(shell area × spread fraction), and Γ(E) = E·T is the area inside the surface H = E.</dd>
 </dl></div>
     </div>
@@ -1912,9 +1912,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Press ⌖ on a row to see where that control sits in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Angle</b></td><td>The arc of the shell the copies start in, measured from its right-hand end. 360° fills the shell evenly.</td><td>10°–360°<br><small>opens at 360°</small></td><td><button type="button" class="ps-loc" data-locate="#box-angle" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Starting spread of copies</b></td><td>The arc of the shell the copies start in, measured from its right-hand end. 360° fills the shell evenly.</td><td>10°–360°<br><small>opens at 360°</small></td><td><button type="button" class="ps-loc" data-locate="#box-angle" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Energy</b></td><td>The energy E of the inner ellipse; both ellipses grow or shrink with it.</td><td>0.02–0.20 J<br><small>opens at 0.10 J</small></td><td><button type="button" class="ps-loc" data-locate="#box-energy" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Shell energy</b></td><td>The shell's width δE, as a share of E.</td><td>1%–30%<br><small>opens at 10%</small></td><td><button type="button" class="ps-loc" data-locate="#box-shell" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Shell width δE</b></td><td>The shell's width δE, as a share of E.</td><td>1%–30%<br><small>opens at 10%</small></td><td><button type="button" class="ps-loc" data-locate="#box-shell" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Share of copies in window, and Crowding around red copy (the density ρ, per J s).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Runs the copies forward, or freezes them.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>Plays the motion faster or slower on screen; at 1× one turn takes 2.0 s. The physics does not change.</td><td>drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -1957,10 +1957,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 04 · THE DENSITY ============ -->
 <section class="ps-sec" data-short="The density">
 <div class="ps-h"><span class="ps-no">04</span><h3>The density is one over the area the copies fill</h3></div>
-<p class="ps-p">The copies sit between H = E and H = E + δE, where δE is the Shell energy slider's share of E. The shell's area is the difference of the areas inside the two surfaces:</p>
+<p class="ps-p">The copies sit between H = E and H = E + δE, where δE is set by the Shell width δE slider as a share of E. The shell's area is the difference of the areas inside the two surfaces:</p>
 <div class="board"><div class="mc-eq">Γ(<i>E</i> + δ<i>E</i>) − Γ(<i>E</i>) = δ<i>E</i>·<i>T</i></div><div class="cap">0.010 J × 2.0 s = 0.020 J s at the defaults.</div></div>
-<p class="ps-p">The copies start in an arc of the shell set by the Angle slider and fill it evenly: equal areas hold equal numbers of copies. The density ρ is the share of copies per unit area of phase space, so it is one over the area they fill:</p>
-<div class="board"><div class="mc-eq"><i>ρ</i> = 1 / (δ<i>E</i>·<i>T</i> × Angle/360°)</div><div class="cap">The density around every copy, in per J s.</div></div>
+<p class="ps-p">The copies start in an arc of the shell set by the Starting spread of copies slider and fill it evenly: equal areas hold equal numbers of copies. The density ρ is the share of copies per unit area of phase space, so it is one over the area they fill:</p>
+<div class="board"><div class="mc-eq"><i>ρ</i> = 1 / (δ<i>E</i>·<i>T</i> × spread/360°)</div><div class="cap">The density around every copy, in per J s.</div></div>
 <p class="ps-p">At the defaults that is 50 per J s; a 1% shell gives 500 per J s and a 30% shell about 17. Because δE is a share of E, raising E widens the shell too: at 0.20 J and 10%, ρ = 25 per J s.</p>
 <div class="fig f2">
 <svg viewBox="0 0 300 172" role="img" aria-label="An energy shell with a shaded patch whose width is set by delta E and whose length is set by the angle">
@@ -1976,11 +1976,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <line x1="47" y1="85" x2="69" y2="85" stroke="currentColor" stroke-width="1.2" marker-start="url(#mc2-arr)" marker-end="url(#mc2-arr)"/>
 <text x="51" y="100" font-size="10.5" font-style="italic" fill="currentColor">δE</text>
 <path d="M264,85 A114,72 0 0,0 150,13" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".7" marker-end="url(#mc2-arr)"/>
-<text x="220" y="22" font-size="10" fill="currentColor">spread (Angle)</text>
-<text x="150" y="88" font-size="9.5" text-anchor="middle" fill="currentColor">area = δE·T × Angle/360°</text>
+<text x="220" y="22" font-size="10" fill="currentColor">starting spread</text>
+<text x="150" y="88" font-size="9.5" text-anchor="middle" fill="currentColor">area = δE·T × spread/360°</text>
 <text x="150" y="104" font-size="9.5" text-anchor="middle" fill="currentColor">ρ = 1 ÷ area</text>
 </svg>
-<div class="cap">The copies fill a patch of the shell: its width is set by δE, its length by the Angle.</div>
+<div class="cap">The copies fill a patch of the shell: its width is set by δE, its length by the starting spread.</div>
 </div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Thin the shell to 1% of the energy, at 0.10 J. <span class="ps-watch">Watch for: the band narrowing and the density card reading 500 per J s.</span></div><button type="button" class="shell-btn seesim" data-show="thin" data-live="Density=#ro-rho">▶ Show me in the sim</button></div>
 </section>
@@ -1988,7 +1988,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 05 · EVEN SPREAD ============ -->
 <section class="ps-sec" data-short="An even spread stands still">
 <div class="ps-h"><span class="ps-no">05</span><h3>An even spread stands still while every copy moves</h3></div>
-<p class="ps-p">Run the even spread (Angle 360°): every dot moves, yet the ring looks the same at every moment. At a fixed patch of the shell, copies leave ahead and others arrive behind. With an even spread the arrivals match the departures, so the density at every fixed place stands still. The 30° window holds 50 of the 600 copies, a steady 30/360 = 8.3%, and the share graph is a flat line.</p>
+<p class="ps-p">Run the even spread (starting spread 360°): every dot moves, yet the ring looks the same at every moment. At a fixed patch of the shell, copies leave ahead and others arrive behind. With an even spread the arrivals match the departures, so the density at every fixed place stands still. The 30° window holds 50 of the 600 copies, a steady 30/360 = 8.3%, and the share graph is a flat line.</p>
 <p class="ps-p">Liouville's equation says this in general. At a fixed place the density changes at the rate</p>
 <div class="board"><div class="mc-eq">∂<i>ρ</i>/∂<i>t</i> = −{<i>ρ</i>, <i>H</i>}</div><div class="cap">Liouville's equation: how the density changes at a fixed place.</div></div>
 <p class="ps-p">The Poisson bracket {ρ, H} is zero for any density that depends only on the energy. The microcanonical density is constant in the shell and zero outside it, so it is such a density.</p>
@@ -2026,7 +2026,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 06 · A BUNCH ============ -->
 <section class="ps-sec" data-short="A bunch is carried round">
 <div class="ps-h"><span class="ps-no">06</span><h3>A bunch is carried round whole</h3></div>
-<p class="ps-p">At Angle 60° the copies start bunched in an arc a sixth of the way round the shell, so ρ = 300 per J s. On Play the arc goes round as one piece. Its length and width never change, and the density card stays at 300 per J s. This is Liouville's theorem: riding along with any copy, the density around it is constant.</p>
+<p class="ps-p">At a starting spread of 60° the copies start bunched in an arc a sixth of the way round the shell, so ρ = 300 per J s. On Play the arc goes round as one piece. Its length and width never change, and the density card stays at 300 per J s. This is Liouville's theorem: riding along with any copy, the density around it is constant.</p>
 <div class="board"><div class="mc-eq">d<i>ρ</i>/d<i>t</i> = ∂<i>ρ</i>/∂<i>t</i> + {<i>ρ</i>, <i>H</i>} = 0</div><div class="cap">The rate of change seen while riding with a copy.</div></div>
 <p class="ps-p">At a fixed place it is different. The window share jumps from 0 up to 50% and back once every 2.0 s, and sits at 0 for 1.5 s of each turn: there ∂ρ/∂t ≠ 0. Averaged over a whole turn the share is still 8.3%, because each copy spends a twelfth of every turn inside the 30° window.</p>
 <p class="ps-p">The bunch keeps its shape because this oscillator has one period for every energy. When the period changes with energy, a bunch shears into long thin filaments that keep its area; this sim does not show that.</p>
@@ -2053,7 +2053,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">Key points</h4>
 <ul class="pts">
 <li>Each copy circles its own ellipse clockwise, once every 2.0 s at every energy.</li>
-<li>Γ(E) = E·T for this oscillator; the shell's area is δE·T, and ρ = 1/(δE·T × Angle/360°).</li>
+<li>Γ(E) = E·T for this oscillator; the shell's area is δE·T, and ρ = 1/(δE·T × spread/360°).</li>
 <li>An even shell looks still because every copy that leaves a place is replaced: ∂ρ/∂t = 0 at each fixed place.</li>
 <li>Riding with any copy, the density around it never changes, so a bunch goes round whole.</li>
 </ul>
@@ -2065,9 +2065,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Set the Angle to 10° and watch the share graph spike to 100% once every 2.0 s.</li>
-<li>Set the Angle to 355° and find the small dip in the share, to about 7%, once per turn.</li>
-<li>At 0.10 J, compare the density card at a Shell energy of 1% and of 30%.</li>
+<li>Set the starting spread to 10° and watch the share graph spike to 100% once every 2.0 s.</li>
+<li>Set the starting spread to 355° and find the small dip in the share, to about 7%, once per turn.</li>
+<li>At 0.10 J, compare the density card at a shell width of 1% and of 30% of E.</li>
 </ul>
 </section>
 
@@ -2129,8 +2129,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-angle">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Angle</span><span class="slider-val" id="p-angle-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-angle" min="10" max="360" step="5" value="360" aria-label="Angle"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Starting spread of copies</span><span class="slider-val" id="p-angle-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-angle" min="10" max="360" step="5" value="360" aria-label="Starting spread of copies"></div>
   <div class="control-range"><span id="p-angle-min">10</span><span id="p-angle-max">360</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-energy">
@@ -2139,8 +2139,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="control-range"><span id="p-energy-min">0.02</span><span id="p-energy-max">0.2</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-shell">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Shell energy</span><span class="slider-val" id="p-shell-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-shell" min="1" max="30" step="1" value="10" aria-label="Shell energy"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Shell width δE</span><span class="slider-val" id="p-shell-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-shell" min="1" max="30" step="1" value="10" aria-label="Shell width δE"></div>
   <div class="control-range"><span id="p-shell-min">1</span><span id="p-shell-max">30</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
@@ -5679,7 +5679,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Microcanonical Ensemble","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"angle","type":"slider","label":"Angle","quantity":"angle","min":10,"max":360,"step":5,"default":360,"decimals":0,"unit":"°","help":"Sets the arc of the shell the copies start in; 360° fills it evenly.","group":"The copies","info":"Sets arc, measured from shell's right end","domId":"p-angle"},{"id":"energy","type":"slider","label":"Energy","quantity":"energy","min":0.02,"max":0.2,"step":0.01,"default":0.1,"decimals":2,"unit":"J","help":"Sets the energy E of the inner energy surface, 0.02 to 0.20 J.","group":"The energy shell","info":"Grows or shrinks both energy ellipses","domId":"p-energy"},{"id":"shell","type":"slider","label":"Shell energy","quantity":"energy","min":1,"max":30,"step":1,"default":10,"decimals":0,"unit":"%","help":"Sets the shell width δE as a share of the energy, 1% to 30%.","group":"The energy shell","info":"Thickens or thins the band of copies","domId":"p-shell"}],"readouts":[{"id":"share","label":"Share of copies in window","key":"windowShare","decimals":1,"unit":"%","highlight":true,"domId":"ro-share","rowId":"row-share"},{"id":"rho","label":"Crowding around red copy","key":"rhoCopy","decimals":0,"unit":"per J s","domId":"ro-rho","rowId":"row-rho"},{"id":"shell","label":"Action in shell","key":"shellArea","decimals":4,"unit":"J s","from":7,"domId":"ro-shell","rowId":"row-shell"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"share","aspect":null}],"stage":[],"steps":[{"set":{"angle":360,"energy":0.1,"shell":10},"restart":true,"pause":true},{"set":{"angle":360,"energy":0.1,"shell":10},"restart":true,"pause":true},{"set":{"angle":360,"energy":0.1,"shell":10},"restart":true,"pause":true,"try":["play"]},{"set":{"angle":360,"energy":0.1,"shell":10}},{"set":{"angle":60,"energy":0.1,"shell":10},"restart":true,"pause":true},{"set":{"angle":60,"energy":0.1,"shell":10},"restart":true,"pause":true,"try":["play"]},{"set":{"angle":60,"energy":0.1,"shell":10}},{"set":{"angle":60,"energy":0.1,"shell":10},"try":["angle"]}],"audit":null,"keep":{"canvas":"share","readouts":["share"]},"parts":[{"name":"phase plane","label":"phase plane","what":"The big graph of momentum against position, where each dot marks one copy's exact state of motion."},{"name":"enclosed area","label":"enclosed area","what":"The region inside the inner ellipse; its phase-space area Γ(E) counts every state with energy below E."},{"name":"energy shell","label":"energy shell","what":"The thin band between two ellipses at energies E and E plus δE, where every copy lives."},{"name":"counting window","label":"counting window","what":"A fixed outlined 30 degree slice of the shell that counts what share of copies sits there."},{"name":"cloud of copies","label":"cloud of copies","what":"About 600 dots, one per copy of the oscillator, together showing the probability density in phase space."},{"name":"density card","label":"density card","what":"A label linked to the red dot giving the density of copies around that one moving copy."},{"name":"red copy","label":"red copy","what":"One highlighted dot to follow, travelling clockwise round the shell once each period."},{"name":"track","label":"track","what":"The straight frictionless track along the bottom where the pucks slide back and forth."},{"name":"wall","label":"wall","what":"The fixed wall the spring is attached to, anchoring the oscillator."},{"name":"puck copies","label":"puck copies","what":"Faint pucks on the track, each the real-space position of one copy, moving in step with dots above."},{"name":"spring","label":"spring","what":"The spring joining wall and puck, supplying the restoring force that makes each copy a harmonic oscillator."},{"name":"red puck","label":"red puck","what":"The puck for the red copy, sliding directly below the red dot at the same position."},{"name":"share graph","label":"share graph","what":"Inset graph of the counting window's share of copies against time, showing whether density at a fixed place changes."}],"state":[{"key":"t","meaning":"elapsed time","unit":"s"},{"key":"windowShare","meaning":"percentage of copies inside the counting window","unit":"%"},{"key":"windowCount","meaning":"number of copies inside the counting window","unit":""},{"key":"copies","meaning":"total number of copies in the ensemble","unit":""},{"key":"rhoCopy","meaning":"probability density around the red copy","unit":"per J s"},{"key":"gammaE","meaning":"phase-space area inside the inner energy surface, Γ(E)","unit":"J s"},{"key":"shellArea","meaning":"phase-space area of the energy shell","unit":"J s"},{"key":"shellWidthJ","meaning":"energy width of the shell, δE","unit":"J"},{"key":"energyJ","meaning":"energy E of the inner energy surface","unit":"J"},{"key":"spreadDeg","meaning":"starting angular spread of copies round the shell","unit":"°"},{"key":"periodS","meaning":"oscillation period of every copy","unit":"s"},{"key":"redX","meaning":"position of the red copy","unit":"m"},{"key":"redP","meaning":"momentum of the red copy","unit":"kg m/s"},{"key":"redAngleDeg","meaning":"angle of the red copy round the shell","unit":"°"},{"key":"turnsCompleted","meaning":"number of full turns completed round the shell","unit":""},{"key":"pulses","meaning":"number of pulses seen in the window share","unit":""},{"key":"shareMax","meaning":"highest window share recorded","unit":"%"},{"key":"shareMin","meaning":"lowest window share recorded","unit":"%"},{"key":"shareRange","meaning":"spread between highest and lowest window share","unit":"%"},{"key":"shareSteady","meaning":"whether the window share has stayed constant","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Microcanonical Ensemble","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"angle","type":"slider","label":"Starting spread of copies","quantity":"angle","min":10,"max":360,"step":5,"default":360,"decimals":0,"unit":"°","help":"Sets the arc of the shell the copies start in; 360° fills it evenly.","group":"The copies","info":"Sets arc, measured from shell's right end","domId":"p-angle"},{"id":"energy","type":"slider","label":"Energy","quantity":"energy","min":0.02,"max":0.2,"step":0.01,"default":0.1,"decimals":2,"unit":"J","help":"Sets the energy E of the inner energy surface, 0.02 to 0.20 J.","group":"The energy shell","info":"Grows or shrinks both energy ellipses","domId":"p-energy"},{"id":"shell","type":"slider","label":"Shell width δE","quantity":"energy","min":1,"max":30,"step":1,"default":10,"decimals":0,"unit":"%","help":"Sets the shell width δE as a share of the energy E, 1% to 30%.","group":"The energy shell","info":"Thickens or thins the band of copies","domId":"p-shell"}],"readouts":[{"id":"share","label":"Share of copies in window","key":"windowShare","decimals":1,"unit":"%","highlight":true,"domId":"ro-share","rowId":"row-share"},{"id":"rho","label":"Crowding around red copy","key":"rhoCopy","decimals":0,"unit":"per J s","domId":"ro-rho","rowId":"row-rho"},{"id":"shell","label":"Action in shell","key":"shellArea","decimals":4,"unit":"J s","from":7,"domId":"ro-shell","rowId":"row-shell"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"share","aspect":null}],"stage":[],"steps":[{"set":{"angle":360,"energy":0.1,"shell":10},"restart":true,"pause":true},{"set":{"angle":360,"energy":0.1,"shell":10},"restart":true,"pause":true},{"set":{"angle":360,"energy":0.1,"shell":10},"restart":true,"pause":true,"try":["play"]},{"set":{"angle":360,"energy":0.1,"shell":10}},{"set":{"angle":60,"energy":0.1,"shell":10},"restart":true,"pause":true},{"set":{"angle":60,"energy":0.1,"shell":10},"restart":true,"pause":true,"try":["play"]},{"set":{"angle":60,"energy":0.1,"shell":10}},{"set":{"angle":60,"energy":0.1,"shell":10},"try":["angle"]}],"audit":null,"keep":{"canvas":"share","readouts":["share"]},"parts":[{"name":"phase plane","label":"phase plane","what":"The big graph of momentum against position, where each dot marks one copy's exact state of motion."},{"name":"enclosed area","label":"enclosed area","what":"The region inside the inner ellipse; its phase-space area Γ(E) counts every state with energy below E."},{"name":"energy shell","label":"energy shell","what":"The thin band between two ellipses at energies E and E plus δE, where every copy lives."},{"name":"counting window","label":"counting window","what":"A fixed outlined 30 degree slice of the shell that counts what share of copies sits there."},{"name":"cloud of copies","label":"cloud of copies","what":"About 600 dots, one per copy of the oscillator, together showing the probability density in phase space."},{"name":"density card","label":"density card","what":"A label linked to the red dot giving the density of copies around that one moving copy."},{"name":"red copy","label":"red copy","what":"One highlighted dot to follow, travelling clockwise round the shell once each period."},{"name":"track","label":"track","what":"The straight frictionless track along the bottom where the pucks slide back and forth."},{"name":"wall","label":"wall","what":"The fixed wall the spring is attached to, anchoring the oscillator."},{"name":"puck copies","label":"puck copies","what":"Faint pucks on the track, each the real-space position of one copy, moving in step with dots above."},{"name":"spring","label":"spring","what":"The spring joining wall and puck, supplying the restoring force that makes each copy a harmonic oscillator."},{"name":"red puck","label":"red puck","what":"The puck for the red copy, sliding directly below the red dot at the same position."},{"name":"share graph","label":"share graph","what":"Inset graph of the counting window's share of copies against time, showing whether density at a fixed place changes."}],"state":[{"key":"t","meaning":"elapsed time","unit":"s"},{"key":"windowShare","meaning":"percentage of copies inside the counting window","unit":"%"},{"key":"windowCount","meaning":"number of copies inside the counting window","unit":""},{"key":"copies","meaning":"total number of copies in the ensemble","unit":""},{"key":"rhoCopy","meaning":"probability density around the red copy","unit":"per J s"},{"key":"gammaE","meaning":"phase-space area inside the inner energy surface, Γ(E)","unit":"J s"},{"key":"shellArea","meaning":"phase-space area of the energy shell","unit":"J s"},{"key":"shellWidthJ","meaning":"energy width of the shell, δE","unit":"J"},{"key":"energyJ","meaning":"energy E of the inner energy surface","unit":"J"},{"key":"spreadDeg","meaning":"starting angular spread of copies round the shell","unit":"°"},{"key":"periodS","meaning":"oscillation period of every copy","unit":"s"},{"key":"redX","meaning":"position of the red copy","unit":"m"},{"key":"redP","meaning":"momentum of the red copy","unit":"kg m/s"},{"key":"redAngleDeg","meaning":"angle of the red copy round the shell","unit":"°"},{"key":"turnsCompleted","meaning":"number of full turns completed round the shell","unit":""},{"key":"pulses","meaning":"number of pulses seen in the window share","unit":""},{"key":"shareMax","meaning":"highest window share recorded","unit":"%"},{"key":"shareMin","meaning":"lowest window share recorded","unit":"%"},{"key":"shareRange","meaning":"spread between highest and lowest window share","unit":"%"},{"key":"shareSteady","meaning":"whether the window share has stayed constant","unit":""}]};
 // One harmonic oscillator (m = 0.20 kg, T = 2.0 s), many non-interacting copies spread over the shell E < H < E + δE.
 // Exact motion: x = A cos(θ), p = −mωA sin(θ), θ = φ + ωt (θ measured clockwise from the right-hand end, x max, p = 0).
 const M = 0.20, T = 2.0, W = 2 * Math.PI / T, K = M * W * W, G = 9.81;
@@ -5755,7 +5755,7 @@ Kit.sim({
   formatParam(id, v) {
     if (id === 'angle') return Math.round(v) + '°';
     if (id === 'energy') return v.toFixed(2) + ' J';
-    if (id === 'shell') return Math.round(v) + '% of energy';
+    if (id === 'shell') return Math.round(v) + '% of E';
     return undefined;
   },
 
@@ -6306,7 +6306,7 @@ const cgSteps = [
   {
     sel: "#box-angle",
     mode: "hide",
-    title: "Angle",
+    title: "Starting spread of copies",
     text: "Sets the arc of the shell the copies start in; 360° fills it evenly."
   },
   {
@@ -6318,8 +6318,8 @@ const cgSteps = [
   {
     sel: "#box-shell",
     mode: "hide",
-    title: "Shell energy",
-    text: "Sets the shell width δE as a share of the energy, 1% to 30%."
+    title: "Shell width δE",
+    text: "Sets the shell width δE as a share of the energy E, 1% to 30%."
   },
   {
     sel: "#panel-readouts",
@@ -7710,7 +7710,7 @@ html[data-theme="light"] .ps-chip.mc-c-am, body.light-theme .ps-chip.mc-c-am{bor
   window.__psShow = {
     setup: {
       scene: function(){ return sc({}); },
-      msg: function(){ return 'Your copies running: Angle <b>' + Math.round(cur('angle')) + '°</b>, E = <b>' + cur('energy').toFixed(2) + ' J</b>, shell <b>' + Math.round(cur('shell')) + '%</b> of E.'; },
+      msg: function(){ return 'Your copies running: starting spread <b>' + Math.round(cur('angle')) + '°</b>, E = <b>' + cur('energy').toFixed(2) + ' J</b>, shell <b>' + Math.round(cur('shell')) + '%</b> of E.'; },
       run: function(){ view('panel-main'); }
     },
     energy: {
@@ -7725,12 +7725,12 @@ html[data-theme="light"] .ps-chip.mc-c-am, body.light-theme .ps-chip.mc-c-am{bor
     },
     even: {
       scene: function(){ return sc({ angle: 360, energy: 0.1, shell: 10 }); },
-      msg: 'An even spread (Angle <b>360°</b>) round the default shell, running.',
+      msg: 'An even spread (starting spread <b>360°</b>) round the default shell, running.',
       run: function(){ view('all'); }
     },
     bunch: {
       scene: function(){ return sc({ angle: 60, energy: 0.1, shell: 10 }); },
-      msg: 'A bunch: Angle <b>60°</b> round the default shell, running, with ρ = <b>300 per J s</b>.',
+      msg: 'A bunch: starting spread <b>60°</b> round the default shell, running, with ρ = <b>300 per J s</b>.',
       run: function(){ view('all'); }
     }
   };
@@ -7739,7 +7739,7 @@ html[data-theme="light"] .ps-chip.mc-c-am, body.light-theme .ps-chip.mc-c-am{bor
     var a = cur('angle'), E = cur('energy'), sh = cur('shell'), f = phys(a, E, sh);
     var sa = f.shellArea.toFixed(f.shellArea < 0.01 ? 4 : 3);
     var r = f.rho.toFixed(f.rho < 10 ? 1 : 0);
-    return 'Your snapshot when you saved this: <b>Angle ' + Math.round(a) + '°</b>, <b>E = ' + E.toFixed(2) + ' J</b>, <b>δE = ' + Math.round(sh) + '% of E</b> → <b>Γ(E) = ' + f.gamma.toFixed(2) + ' J s</b>, shell area <b>' + sa + ' J s</b>, <b>ρ = ' + r + ' per J s</b>.';
+    return 'Your snapshot when you saved this: <b>starting spread ' + Math.round(a) + '°</b>, <b>E = ' + E.toFixed(2) + ' J</b>, <b>δE = ' + Math.round(sh) + '% of E</b> → <b>Γ(E) = ' + f.gamma.toFixed(2) + ' J s</b>, shell area <b>' + sa + ' J s</b>, <b>ρ = ' + r + ' per J s</b>.';
   };
 })();
 </script>
