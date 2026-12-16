@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: effusion of hydrogen and oxygen from a 1 L flask through a pinhole into vacuum</h2>
+        <h2>About: effusion: a gas leaking molecule by molecule through a pinhole into vacuum</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A side-on cut through a 1 L glass flask (a 10 cm cube) on a lab bench. Small blue dots are hydrogen molecules, larger red dots oxygen molecules, about 120 in all, flying in straight lines between the walls. A pinhole in the thin right wall opens into an evacuated glass receiver that ends in a cold copper plate, where escaped molecules stick. A label above the flask gives how much of each gas present is left. The graph card shows the fraction of each gas left against time.</dd>
-  <dt>Controls</dt><dd>Gas in the flask: hydrogen, oxygen, or half and half. Temperature: 100 to 900 K, held fixed by the flask walls. Hole area: 0.05 to 0.5 mm². Changing any of them refills the flask, closes the hole and waits for ▶ Play, which opens the hole.</dd>
-  <dt>Measured</dt><dd>Each time constant is τ = 4V/(A⟨v⟩) with ⟨v⟩ = √(8k<sub>B</sub>T/πm), V = 1.0 L, m = 2 u for hydrogen and 32 u for oxygen. The fractions left and the graph curves are e<sup>−t/τ</sup>. The drawn molecules have Maxwell speeds, are shown slowed down, and leave only when their path meets the enlarged hole, so their counts follow the same law on average with a little scatter. The plate's make-up is counted from the molecules stuck on it.</dd>
+  <dt>On screen</dt><dd>A one-litre glass flask, walls held at the set temperature, with a pinhole in its thin steel right wall. Hydrogen molecules are small blue dots and oxygen molecules larger red dots. They fly straight between wall hits and never hit each other. Any molecule whose path reaches the hole flies across the evacuated chamber and sticks to the cold copper collector, with a small puff. The counts inside and escaped are written above the flask and the chamber. The graph card shows the fraction of each gas still inside against time, with a dashed line at 1/e.</dd>
+  <dt>Controls</dt><dd>Gas in the flask: hydrogen, oxygen or half and half. Hole area: 0.05 to 0.4 mm². Temperature of the walls: 150 to 600 K. Changing any control starts the run again from t = 0, paused. ▶ Play opens the hole.</dd>
+  <dt>Measured</dt><dd>The counts are the drawn molecules inside and escaped. The fractions are of the starting number. 'Hydrogen leaks faster by' is ln(fraction of H₂ left) ÷ ln(fraction of O₂ left), shown once both gases have lost some molecules. The time constants by the pinhole are τ = 4V/(A⟨v⟩) with V = 1 litre.</dd>
 </dl></div>
     </div>
   </div>
@@ -1849,231 +1849,229 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
 <!-- ============ 01 · AT A GLANCE ============ -->
 <section class="ps-sec" data-short="At a glance">
-<div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">One glass flask holds hydrogen and oxygen at one temperature, and a pinhole in its wall opens into vacuum. The sim lets both gases leak through the same hole and compares how fast each one gets out.</p>
+<header class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></header>
+<p class="lede">A flask holds hydrogen and oxygen at one temperature, and a pinhole in its thin wall opens onto a vacuum. This sim lets the molecules leak out one by one, so you can see which gas empties first, how the count falls with time, and what the escaped gas is made of.</p>
 <div class="ps-glance">
-<div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the leak rate depends on how often molecules reach the hole</li><li>How the time constant depends on the hole area and the temperature</li><li>How the leak depends on the molecular mass</li><li>How the make-up of the escaped gas compares with the gas inside</li></ul></div>
+<div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the leak rate depends on how fast the molecules move</li><li>How the number left inside depends on time</li><li>How the emptying time depends on the hole area and the temperature</li><li>How the escaped gas compares with the gas left behind</li></ul></div>
 <div class="fig f0">
-<svg viewBox="0 0 300 172" role="img" aria-label="Side-on cut of a flask holding small blue and larger red molecules, with a pinhole in its right wall, an evacuated receiver and a copper cold plate">
-<defs><marker id="f0-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
-<line x1="4" y1="152" x2="296" y2="152" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
-<rect x="26" y="142" width="16" height="10" fill="currentColor" opacity=".25"/>
-<rect x="110" y="142" width="16" height="10" fill="currentColor" opacity=".25"/>
-<rect x="18" y="20" width="120" height="120" fill="currentColor" opacity=".05"/>
-<path d="M138,71 V20 H18 V140 H138 V89" fill="none" stroke="currentColor" stroke-width="3" opacity=".6"/>
-<path d="M140,32 H216 M140,128 H216" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/>
-<rect x="216" y="27" width="7" height="106" fill="#b87333" class="fx-cu"/>
-<rect x="218" y="12" width="3" height="15" fill="#b87333" class="fx-cu"/>
-<g fill="#2f8fd8" class="fx-h">
-<circle cx="40" cy="40" r="2.6"/><circle cx="70" cy="62" r="2.6"/><circle cx="100" cy="35" r="2.6"/><circle cx="120" cy="110" r="2.6"/>
-<circle cx="55" cy="118" r="2.6"/><circle cx="88" cy="95" r="2.6"/><circle cx="30" cy="85" r="2.6"/><circle cx="112" cy="70" r="2.6"/>
+<svg viewBox="0 0 300 172" role="img" aria-label="A one-litre flask of blue hydrogen and red oxygen molecules, a pinhole in its thin steel right wall, an evacuated chamber and a curved copper collector">
+<path d="M179,9 A76,76 0 0,1 179,161 Z" fill="currentColor" opacity=".05"/>
+<path d="M179,9 A76,76 0 0,1 179,161" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/>
+<path class="ef-cus" d="M179,15 A70,70 0 0,1 179,155" fill="none" stroke="#b45309" stroke-width="5"/>
+<rect x="20" y="30" width="153" height="110" fill="currentColor" opacity=".04"/>
+<path d="M173,30 L20,30 L20,140 L173,140" fill="none" stroke="currentColor" stroke-width="2" opacity=".7"/>
+<rect x="173" y="8" width="6" height="71" fill="currentColor" opacity=".55"/>
+<rect x="173" y="91" width="6" height="71" fill="currentColor" opacity=".55"/>
+<line x1="122" y1="52" x2="173" y2="85" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>
+<line x1="179" y1="85" x2="245.6" y2="63.4" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>
+<g class="ef-hd" fill="#0284c7">
+<circle cx="45" cy="60" r="2.6"/><circle cx="80" cy="112" r="2.6"/><circle cx="122" cy="52" r="2.6"/><circle cx="150" cy="122" r="2.6"/>
+<circle cx="100" cy="84" r="2.6"/><circle cx="58" cy="126" r="2.6"/><circle cx="142" cy="96" r="2.6"/><circle cx="36" cy="92" r="2.6"/>
+<circle cx="212" cy="74" r="2.6"/><circle cx="242" cy="96" r="2.6"/><circle cx="234.4" cy="117" r="2.6"/><circle cx="242.8" cy="79.4" r="2.6"/>
 </g>
-<g fill="#d23a3a" class="fx-o">
-<circle cx="50" cy="70" r="4.2"/><circle cx="85" cy="50" r="4.2"/><circle cx="115" cy="128" r="4.2"/>
-<circle cx="65" cy="100" r="4.2"/><circle cx="125" cy="42" r="4.2"/><circle cx="35" cy="128" r="4.2"/>
+<g class="ef-od" fill="#dc2626">
+<circle cx="55" cy="98" r="4"/><circle cx="95" cy="44" r="4"/><circle cx="130" cy="124" r="4"/><circle cx="70" cy="68" r="4"/>
+<circle cx="156" cy="62" r="4"/><circle cx="115" cy="102" r="4"/><circle cx="160" cy="108" r="4"/><circle cx="229.8" cy="49.4" r="4"/>
 </g>
-<path d="M156,18 Q150,50 141,76" fill="none" stroke="currentColor" stroke-width="1.1" marker-end="url(#f0-arr)"/>
-<text x="150" y="14" font-size="10" fill="currentColor">pinhole</text>
-<text x="178" y="84" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">vacuum</text>
-<text x="228" y="82" font-size="10" fill="currentColor">cold plate</text>
-<text x="78" y="166" font-size="10" text-anchor="middle" fill="currentColor">1 L flask (a 10 cm cube)</text>
+<line x1="184" y1="99" x2="180" y2="88" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="184" y="108" font-size="10" fill="currentColor">pinhole</text>
+<text x="192" y="138" font-size="10" fill="currentColor" opacity=".75">vacuum</text>
+<text x="222" y="20" font-size="10" class="ef-cut" fill="#b45309">cold copper</text>
+<text x="222" y="31" font-size="10" class="ef-cut" fill="#b45309">collector</text>
+<text x="22" y="22" font-size="10" fill="currentColor">flask, V = 1 litre</text>
+<text x="22" y="156" font-size="10" fill="currentColor" opacity=".8">walls at temperature T</text>
 </svg>
-<div class="cap">The flask, the pinhole in its thin right wall, the evacuated receiver and the cold copper plate.</div>
+<div class="cap">The pinhole in the thin steel wall opens onto an empty chamber. Escaped molecules stick to the cold copper collector.</div>
 </div>
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><span class="ps-chip" style="border-color:#2f8fd8"></span><b>Small blue dots</b>: hydrogen molecules, mass 2 u.</li>
-<li><span class="ps-chip" style="border-color:#d23a3a"></span><b>Larger red dots</b>: oxygen molecules, mass 32 u.</li>
-<li><span class="ps-chip" style="border-color:#b87333"></span><b>Copper plate</b>: the cold plate where escaped molecules stick; its label gives the make-up of the gas collected so far.</li>
-<li><span class="ps-chip ps-box"></span><b>Label above the flask</b>: how much of each gas is left, in percent.</li>
-<li><span class="ps-chip ps-box"></span><b>Graph card</b>: the fraction of each gas left against time, blue for hydrogen, red for oxygen.</li>
-<li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed line on the graph</b>: the level 1/e ≈ 0.37 of the starting amount.</li>
+<li><span class="ps-chip" style="border-color:#0284c7"></span><b>Small blue dots</b>: hydrogen (H₂) molecules, inside, in flight or stuck on the collector.</li>
+<li><span class="ps-chip" style="border-color:#dc2626"></span><b>Larger red dots</b>: oxygen (O₂) molecules.</li>
+<li><span class="ps-chip" style="border-color:#b45309"></span><b>Copper arc</b>: the cold collector; each molecule that reaches it sticks with a small puff.</li>
+<li><span class="ps-chip ps-box"></span><b>Labels above the flask and chamber</b>: how many of each gas are inside and escaped, the clock t and the wall temperature.</li>
+<li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Graph card</b>: the fraction of each gas left, N/N₀, against time; the dashed line marks 1/e ≈ 0.37.</li>
+<li><span class="ps-chip ps-box"></span><b>Readouts</b>: the percentage of each gas left, the time, and “Hydrogen leaks faster by”.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Fill the flask half and half and open the hole. <span class="ps-watch">Watch for: dots flying in straight lines between the walls, and the first ones crossing the vacuum to the copper plate.</span></div><button type="button" class="shell-btn seesim" data-show="setup" data-live="Hydrogen left=#ro-leftH|Oxygen left=#ro-leftO">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Opens the hole on the half-and-half mix. <span class="ps-watch">Watch for: molecules that reach the pinhole crossing the chamber and sticking to the copper arc with a small puff.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 02 · THE CONTROLS ============ -->
 <section class="ps-sec" data-short="The controls">
-<div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
-<p class="ps-p">Press ⌖ on a row to find that control in the sim.</p>
+<header class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></header>
+<p class="ps-p">Every control, what it changes and where it starts. Changing any setting starts the run again from t = 0, paused. Press ⌖ to find a control in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Gas in the flask</b></td><td>Fills the flask with hydrogen, oxygen, or an equal mix of the two.</td><td>hydrogen / oxygen / half and half<br><small>opens on half and half</small></td><td><button type="button" class="ps-loc" data-locate="#box-gas" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Temperature</b></td><td>The temperature the flask walls hold the gas at. It sets how fast the molecules move.</td><td>100 K to 900 K<br><small>opens at 300 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-temperature" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Hole area</b></td><td>The pinhole’s area; the gap in the right wall is drawn wider or narrower.</td><td>0.05 mm² to 0.50 mm²<br><small>opens at 0.20 mm²</small></td><td><button type="button" class="ps-loc" data-locate="#box-area" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Hydrogen left and Oxygen left, in percent of the starting amount, and each gas’s time constant.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>▶ Play / ⏸ Pause</b></td><td>Play opens the hole and starts the leak; Pause freezes it.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Speed</b></td><td>Plays the leak faster or slower on screen. The time constants stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>↻ Reset</b></td><td>Starts the run again from a full flask with the hole closed.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Gas in the flask</b></td><td>Fills the flask with hydrogen, oxygen, or an equal mix of both.</td><td>hydrogen / oxygen / half and half<br><small>opens on half and half</small></td><td><button type="button" class="ps-loc" data-locate="#box-gas" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Hole area</b></td><td>The pinhole’s area A. A wider hole lets both gases out sooner.</td><td>0.05 mm² to 0.40 mm²<br><small>opens at 0.10 mm²</small></td><td><button type="button" class="ps-loc" data-locate="#box-area" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Temperature</b></td><td>The temperature T the walls hold the gas at, which sets how fast the molecules move.</td><td>150 K to 600 K<br><small>opens at 300 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-temp" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Hydrogen left in flask and Oxygen left in flask (% of the starting number), Time since opening, and Hydrogen leaks faster by (ln of hydrogen’s fraction left ÷ ln of oxygen’s, once both have lost some).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>▶ Play / ⏸ Pause</b></td><td>Opens the hole and runs the leak, or freezes it so you can read the counts.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The time constants stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>↻ Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Changing any control refills the flask, closes the hole and waits for ▶ Play. Fixed: flask volume V = 1.0 L, masses 2 u and 32 u, vacuum beyond the hole. A run stops when the slower gas present is down to 10%, or at 120 s.</p>
+<p class="ps-note">Fixed: flask volume V = 1 litre; 400 molecules drawn (200 of each in the mix); masses 2 u (H₂) and 32 u (O₂); a perfect vacuum outside. At 1× the clock runs 5 s per real second, and each run stops at 1.2 times the slower gas’s τ.</p>
 </section>
 
-<!-- ============ 03 · ARRIVALS ============ -->
-<section class="ps-sec" data-short="The leak counts arrivals">
-<div class="ps-h"><span class="ps-no">03</span><h3>The leak counts arrivals at the hole</h3></div>
-<p class="ps-p">Beyond the hole is vacuum: nothing pushes the gas out and nothing comes back. A molecule leaves only when its own straight path happens to meet the hole; otherwise it bounces off the wall. So the leak rate is the rate at which molecules strike that patch of wall:</p>
-<div class="board"><p class="ps-eqn">Φ = ¼ · (N/V) · ⟨v⟩</p><div class="cap">Molecules striking unit area of wall per second. N/V is the number density, ⟨v⟩ the mean speed.</div></div>
-<p class="ps-p">The ¼ is an average over directions: only half the molecules move towards the wall, and on average their speed towards it is half their speed. This needs a hole smaller than the mean free path, so molecules pass one at a time without colliding near it. That is <b>effusion</b>, and the sim assumes it.</p>
+<!-- ============ 03 · ONE AT A TIME ============ -->
+<section class="ps-sec" data-short="Each molecule leaves on its own">
+<header class="ps-h"><span class="ps-no">03</span><h3>Each molecule leaves on its own, at random</h3></header>
+<p class="ps-p">The gas is so thin that its molecules never hit each other, only the walls. Each flies straight from wall to wall and leaves the wall in a fresh random direction. It gets out only when its own path happens to reach the hole: nothing pushes the gas out as a stream.</p>
+<p class="ps-p">Averaged over speeds and directions, molecules arrive at each square metre of wall at the rate ¼n⟨v⟩, where n = N/V is the number per cubic metre and ⟨v⟩ the mean speed. A hole of area A passes ¼n⟨v⟩A molecules per second, so every molecule inside has the same chance, A⟨v⟩/(4V), of leaving in each second.</p>
 <div class="fig f1">
-<svg viewBox="0 0 300 160" role="img" aria-label="Close-up of the wall: a molecule whose path meets the hole leaves into vacuum, others bounce off the wall">
-<defs><marker id="f1-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
-<rect x="10" y="10" width="168" height="140" fill="currentColor" opacity=".05"/>
-<path d="M180,10 V66 M180,94 V150" stroke="currentColor" stroke-width="4" opacity=".6"/>
-<text x="188" y="62" font-size="10" fill="currentColor">hole, area A</text>
-<text x="244" y="24" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">vacuum</text>
-<circle cx="108" cy="70" r="3" fill="#2f8fd8" class="fx-h"/>
-<line x1="112" y1="71" x2="176" y2="79" stroke="#2f8fd8" class="sx-h" stroke-width="1.6"/>
-<line x1="176" y1="79" x2="252" y2="88" stroke="#2f8fd8" class="sx-h" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#f1-ah)"/>
-<text x="216" y="108" font-size="10" fill="currentColor">leaves</text>
-<circle cx="96" cy="30" r="4.5" fill="#d23a3a" class="fx-o"/>
-<line x1="101" y1="32" x2="176" y2="42" stroke="#d23a3a" class="sx-o" stroke-width="1.6"/>
-<line x1="176" y1="42" x2="136" y2="60" stroke="#d23a3a" class="sx-o" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#f1-ah)"/>
-<circle cx="132" cy="124" r="4.5" fill="#d23a3a" class="fx-o"/>
-<line x1="137" y1="123" x2="176" y2="116" stroke="#d23a3a" class="sx-o" stroke-width="1.6"/>
-<line x1="176" y1="116" x2="146" y2="100" stroke="#d23a3a" class="sx-o" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#f1-ah)"/>
-<text x="60" y="146" font-size="10" fill="currentColor">bounces back</text>
-<circle cx="58" cy="100" r="3" fill="#2f8fd8" class="fx-h"/>
-<line x1="54" y1="102" x2="26" y2="118" stroke="#2f8fd8" class="sx-h" stroke-width="1.6" marker-end="url(#f1-ah)"/>
+<svg viewBox="0 0 300 150" role="img" aria-label="A wall with a hole; a slanted shaded band in front of the hole holds the molecules that will pass through it in a short time">
+<defs><marker id="ef1-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<polygon points="106,35 196,65 196,105 106,75" fill="currentColor" opacity=".08"/>
+<polygon points="106,35 196,65 196,105 106,75" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+<rect x="196" y="8" width="7" height="57" fill="currentColor" opacity=".55"/>
+<rect x="196" y="105" width="7" height="37" fill="currentColor" opacity=".55"/>
+<g stroke="currentColor" stroke-width="1.2" fill="none">
+<line x1="125" y1="55" x2="143" y2="61" marker-end="url(#ef1-arr)"/>
+<line x1="160" y1="70" x2="178" y2="76" marker-end="url(#ef1-arr)"/>
+<line x1="182" y1="88" x2="193" y2="91.7" marker-end="url(#ef1-arr)"/>
+<line x1="60" y1="45" x2="78" y2="51" marker-end="url(#ef1-arr)"/>
+<line x1="110" y1="100" x2="95" y2="90" marker-end="url(#ef1-arr)"/>
+<line x1="60" y1="110" x2="48" y2="96" marker-end="url(#ef1-arr)"/>
+<line x1="240" y1="100" x2="258" y2="106" marker-end="url(#ef1-arr)"/>
+</g>
+<g class="ef-hd" fill="#0284c7"><circle cx="125" cy="55" r="3"/><circle cx="182" cy="88" r="3"/><circle cx="60" cy="110" r="3"/><circle cx="240" cy="100" r="3"/></g>
+<g class="ef-od" fill="#dc2626"><circle cx="160" cy="70" r="4.2"/><circle cx="60" cy="45" r="4.2"/><circle cx="110" cy="100" r="4.2"/></g>
+<text x="140" y="40" font-size="10" font-style="italic" fill="currentColor" transform="rotate(18.43 140 40)">v·dt</text>
+<text x="208" y="84" font-size="10" fill="currentColor">hole, area A</text>
+<text x="236" y="30" font-size="10" fill="currentColor" opacity=".75">vacuum</text>
+<text x="14" y="140" font-size="10" fill="currentColor" opacity=".75">inside the flask</text>
 </svg>
-<div class="cap">Only a path that meets the hole leaves; every other molecule bounces back into the flask.</div>
+<div class="cap">In a short time dt, a molecule moving at speed v gets out only if it is within v·dt of the hole and headed into it (shaded).</div>
 </div>
-<p class="ps-note">The drawn hole is enlarged and the dots slowed so you can follow them. Their chance of passing is set so that, on average, they leave at the formula’s rate; the readouts and curves use the formula itself.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Half and half at 300 K with a 0.20 mm² hole, opened. <span class="ps-watch">Watch for: dots leaving only where they reach the pinhole, and the blue ones streaming to the plate while the red linger.</span></div><button type="button" class="shell-btn seesim" data-show="arrivals" data-live="Hydrogen left=#ro-leftH|Oxygen left=#ro-leftO">▶ Show me in the sim</button></div>
+<div class="board"><p class="ef-eq">dN/dt = −(A⟨v⟩/4V)·N &nbsp;⟹&nbsp; N = N<sub>0</sub> e<sup>−t/τ</sup>, &nbsp; τ = 4V/(A⟨v⟩)</p><div class="cap">A fixed chance per second makes the loss proportional to the number left.</div></div>
+<p class="ps-p">After one τ, 1/e ≈ 37% of the starting number N₀ is left; after 2τ, 13.5%. The count never falls by a fixed number per second.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Hydrogen alone, with the graph in view. <span class="ps-watch">Watch for: the blue curve crossing the dashed 1/e line near t = 22 s, where a τ mark appears.</span></div><button type="button" class="shell-btn seesim" data-show="single" data-live="Time=#ro-time|Hydrogen=#ro-hpct">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 04 · EXPONENTIAL ============ -->
-<section class="ps-sec" data-short="Each gas empties exponentially">
-<div class="ps-h"><span class="ps-no">04</span><h3>Each gas empties exponentially</h3></div>
-<p class="ps-p">Φ is proportional to N, so every second the hole lets out the same fraction of the molecules still inside. Losing a fixed fraction per second is exponential decay:</p>
-<div class="board"><p class="ps-eqn">dN/dt = −ΦA = −N·A⟨v⟩/(4V) &nbsp;⇒&nbsp; N(t) = N₀ e<sup>−t/τ</sup>, &nbsp; τ = 4V/(A⟨v⟩)</p><div class="cap">Each gas in the flask empties on its own, with its own time constant τ.</div></div>
-<ul class="pts">
-<li>After one τ, 37% (1/e) is left; after two, 14%; after three, 5%.</li>
-<li>N₀ is not in τ: a fuller flask, at higher pressure, loses more molecules per second but empties in the same time.</li>
-<li>Hydrogen alone at 300 K with a 0.20 mm² hole: τ = 11.2 s.</li>
-</ul>
+<!-- ============ 04 · GRAHAM'S LAW ============ -->
+<section class="ps-sec" data-short="Lighter molecules move faster">
+<header class="ps-h"><span class="ps-no">04</span><h3>Lighter molecules move faster: Graham’s law</h3></header>
+<p class="ps-p">In a gas at temperature T, the mean speed is set by T and the molecule’s mass m (k<sub>B</sub> is Boltzmann’s constant):</p>
+<div class="board"><p class="ef-eq">⟨v⟩ = √(8k<sub>B</sub>T/(πm))</p><div class="cap">At the same temperature, lighter molecules move faster.</div></div>
+<p class="ps-p">Hydrogen (2 u) and oxygen (32 u) at one temperature differ in speed by √(32/2) = 4; at 300 K the sim’s values are 1782 m/s and 446 m/s. Since τ = 4V/(A⟨v⟩), oxygen’s τ is 4 times hydrogen’s: Graham’s law of effusion.</p>
+<div class="board"><p class="ef-eq">τ(O₂)/τ(H₂) = ⟨v⟩(H₂)/⟨v⟩(O₂) = √(m(O₂)/m(H₂)) = 4</p><div class="cap">The ratio depends only on the masses.</div></div>
 <div class="fig f2">
-<svg viewBox="0 0 300 170" role="img" aria-label="An exponential decay of the fraction left against time, crossing the dashed 1/e line at t equals tau">
-<path d="M40,14 V140 H286" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
-<line x1="40" y1="95.85" x2="282" y2="95.85" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity=".6"/>
-<line x1="100" y1="95.85" x2="100" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3" opacity=".6"/>
-<polyline points="40,20 55,46.54 70,67.22 85,83.32 100,95.85 115,105.62 130,113.22 145,119.15 160,123.76 190,130.15 220,134.03 250,136.38 280,137.8" fill="none" stroke="#2f8fd8" class="sx-h" stroke-width="2.2"/>
-<circle cx="100" cy="95.85" r="4.5" fill="none" stroke="#2f8fd8" class="sx-h" stroke-width="1.8"/>
-<text x="34" y="23" font-size="10" text-anchor="end" fill="currentColor">1</text>
-<text x="34" y="99" font-size="10" text-anchor="end" fill="currentColor">0.37</text>
-<text x="34" y="143" font-size="10" text-anchor="end" fill="currentColor">0</text>
-<text x="100" y="154" font-size="10" text-anchor="middle" fill="currentColor">τ</text>
-<text x="160" y="154" font-size="10" text-anchor="middle" fill="currentColor">2τ</text>
-<text x="220" y="154" font-size="10" text-anchor="middle" fill="currentColor">3τ</text>
-<text x="280" y="154" font-size="10" text-anchor="middle" fill="currentColor">4τ</text>
-<text x="46" y="12" font-size="10" fill="currentColor">N/N₀</text>
-<text x="286" y="167" font-size="10" text-anchor="end" fill="currentColor">time t</text>
-<text x="200" y="90" font-size="10" fill="currentColor" opacity=".8">1/e line</text>
+<svg viewBox="0 0 300 165" role="img" aria-label="Fraction left against time for hydrogen and oxygen at the opening settings, each crossing the 1/e line at its time constant">
+<line x1="40" y1="140" x2="280" y2="140" stroke="currentColor" stroke-width="1.2"/>
+<line x1="40" y1="20" x2="40" y2="140" stroke="currentColor" stroke-width="1.2"/>
+<line x1="40" y1="95.85" x2="280" y2="95.85" stroke="currentColor" stroke-width="1" stroke-dasharray="6 5" opacity=".6"/>
+<polyline class="ef-hl" fill="none" stroke="#0284c7" stroke-width="2.2" points="40,20 45.56,32.65 51.11,43.96 56.67,54.09 62.22,63.14 73.33,78.49 84.44,90.77 95.56,100.6 106.67,108.47 128.89,119.81 151.11,127.07 173.33,131.72 195.56,134.69 217.78,136.6 240,137.82 280,139.02"/>
+<polyline class="ef-ol" fill="none" stroke="#dc2626" stroke-width="2.2" points="40,20 62.22,32.65 84.44,43.96 106.67,54.09 128.89,63.14 151.11,71.24 173.33,78.49 195.56,84.97 217.78,90.77 240,95.96 262.22,100.6 280,103.96"/>
+<line class="ef-hl" x1="89.88" y1="95.85" x2="89.88" y2="140" stroke="#0284c7" stroke-width="1" stroke-dasharray="2 3"/>
+<line class="ef-ol" x1="239.51" y1="95.85" x2="239.51" y2="140" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 3"/>
+<circle class="ef-hd" cx="89.88" cy="95.85" r="3.2" fill="#0284c7"/>
+<circle class="ef-od" cx="239.51" cy="95.85" r="3.2" fill="#dc2626"/>
+<text x="86" y="130" font-size="10" text-anchor="end" class="ef-h" fill="#0284c7">τ ≈ 22 s</text>
+<text x="243" y="122" font-size="10" class="ef-o" fill="#dc2626">τ ≈ 90 s</text>
+<text x="132" y="108" font-size="10" class="ef-h" fill="#0284c7">hydrogen</text>
+<text x="150" y="64" font-size="10" class="ef-o" fill="#dc2626">oxygen</text>
+<text x="34" y="23" font-size="9.5" text-anchor="end" fill="currentColor">1</text>
+<text x="34" y="99" font-size="9.5" text-anchor="end" fill="currentColor">1/e</text>
+<text x="34" y="143" font-size="9.5" text-anchor="end" fill="currentColor">0</text>
+<text x="40" y="153" font-size="9.5" text-anchor="middle" fill="currentColor">0</text>
+<text x="151.11" y="153" font-size="9.5" text-anchor="middle" fill="currentColor">50</text>
+<text x="262.22" y="153" font-size="9.5" text-anchor="middle" fill="currentColor">100 s</text>
+<text x="4" y="12" font-size="10" font-style="italic" fill="currentColor">N/N₀</text>
 </svg>
-<div class="cap">The fraction left against time. The curve crosses the dashed 1/e line at t = τ, where the sim’s graph draws a ring.</div>
+<div class="cap">The formula’s curves at the opening settings, up to the end of the run at 108 s. The sim’s curves scatter around them.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Hydrogen alone at 300 K, 0.20 mm² hole, on the graph. <span class="ps-watch">Watch for: the blue curve crossing the dashed 1/e line at about 11 s on the time axis, where a ring appears.</span></div><button type="button" class="shell-btn seesim" data-show="expo">▶ Show me in the sim</button></div>
+<p class="ps-p">For two such curves, ln(fraction of H₂ left) ÷ ln(fraction of O₂ left) equals τ(O₂)/τ(H₂). That is the readout “Hydrogen leaks faster by”, so it hovers near 4, wobbling with the random escapes of 200 molecules of each.</p>
+<p class="ps-note">The sim uses 2 u and 32 u; with the true masses, 2.016 u and 32.00 u, the factor is 3.98.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The half-and-half mix at the opening settings, with the graph in view. <span class="ps-watch">Watch for: the blue curve reaching 1/e near 22 s while the red is still near 0.8, and “faster by” hovering near 4.</span></div><button type="button" class="shell-btn seesim" data-show="race" data-live="Hydrogen=#ro-hpct|Oxygen=#ro-opct|Faster by=#ro-leak">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 05 · GRAHAM ============ -->
-<section class="ps-sec" data-short="Graham's law">
-<div class="ps-h"><span class="ps-no">05</span><h3>Graham's law: a light gas leaks faster</h3></div>
-<p class="ps-p">At one temperature the molecules of every gas share the same average kinetic energy, so a lighter molecule moves faster:</p>
-<div class="board"><p class="ps-eqn">⟨v⟩ = √(8k<sub>B</sub>T / πm)</p><div class="cap">Mean speed of the Maxwell distribution; m is the mass of one molecule.</div></div>
+<!-- ============ 05 · HOLE AND TEMPERATURE ============ -->
+<section class="ps-sec" data-short="Hole and temperature">
+<header class="ps-h"><span class="ps-no">05</span><h3>Hole and temperature change both gases alike</h3></header>
+<p class="ps-p">Both controls act only through τ = 4V/(A⟨v⟩), and neither depends on the mass.</p>
 <ul class="pts">
-<li>At 300 K: ⟨v⟩ ≈ 1782 m/s for hydrogen (2 u) and ≈ 446 m/s for oxygen (32 u).</li>
-<li>The masses differ 16-fold, the speeds only √16 = 4-fold. Hydrogen reaches the hole 4 times as often, so τ(O₂)/τ(H₂) = √(m<sub>O₂</sub>/m<sub>H₂</sub>) = 4: <b>Graham’s law</b> of effusion.</li>
-<li>At the defaults that is 11.2 s for hydrogen against 44.9 s for oxygen.</li>
+<li><b>Hole area.</b> τ ∝ 1/A: a hole four times larger, 0.10 → 0.40 mm², empties each gas four times sooner.</li>
+<li><b>Temperature.</b> ⟨v⟩ ∝ √T, so τ ∝ 1/√T: four times the temperature, 150 → 600 K, only halves each τ.</li>
+<li><b>The ratio.</b> Both changes rescale the two time constants by the same factor, so oxygen’s τ stays 4 times hydrogen’s at every setting the sim allows.</li>
 </ul>
-<div class="fig f3">
-<svg viewBox="0 0 300 130" role="img" aria-label="Arrows to scale: hydrogen's mean speed is four times oxygen's at 300 K">
-<defs>
-<marker id="f3-ah-h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f8fd8" class="fx-h"/></marker>
-<marker id="f3-ah-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d23a3a" class="fx-o"/></marker>
-</defs>
-<text x="22" y="24" font-size="10" fill="currentColor">hydrogen, 2 u</text>
-<circle cx="30" cy="40" r="5" fill="#2f8fd8" class="fx-h"/>
-<line x1="40" y1="40" x2="240" y2="40" stroke="#2f8fd8" class="sx-h" stroke-width="3" marker-end="url(#f3-ah-h)"/>
-<text x="250" y="44" font-size="10" fill="currentColor">1782 m/s</text>
-<text x="22" y="72" font-size="10" fill="currentColor">oxygen, 32 u</text>
-<circle cx="30" cy="92" r="8" fill="#d23a3a" class="fx-o"/>
-<line x1="42" y1="92" x2="92" y2="92" stroke="#d23a3a" class="sx-o" stroke-width="3" marker-end="url(#f3-ah-o)"/>
-<text x="102" y="96" font-size="10" fill="currentColor">446 m/s</text>
-<text x="150" y="124" font-size="10" text-anchor="middle" fill="currentColor">mass × 16 → mean speed ÷ 4</text>
-</svg>
-<div class="cap">Mean speeds at 300 K, arrows to scale.</div>
-</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Half and half at 300 K, 0.20 mm² hole, on the graph. <span class="ps-watch">Watch for: the blue curve dropping through the 1/e line while the red one has barely fallen.</span></div><button type="button" class="shell-btn seesim" data-show="graham">▶ Show me in the sim</button></div>
-</section>
-
-<!-- ============ 06 · HOLE AND TEMPERATURE ============ -->
-<section class="ps-sec" data-short="Hole size and temperature">
-<div class="ps-h"><span class="ps-no">06</span><h3>Hole size and temperature change both gases alike</h3></div>
-<p class="ps-p">In τ = 4V/(A⟨v⟩) the area stands on its own, and ⟨v⟩ grows as √(T/m). So for both gases τ ∝ 1/A and τ ∝ 1/√T. A hole 2.5 times larger divides both time constants by 2.5; heating from 300 K to 900 K divides both by √3 ≈ 1.73. Only the masses set their ratio, which stays 4.</p>
-<table class="ps-num"><thead><tr><th>setting (half and half)</th><th>τ(H₂)</th><th>τ(O₂)</th></tr></thead><tbody>
-<tr><td>300 K, 0.20 mm²</td><td>11.2 s</td><td>44.9 s</td></tr>
-<tr><td>300 K, 0.50 mm²</td><td>4.5 s</td><td>18.0 s</td></tr>
-<tr><td>900 K, 0.20 mm²</td><td>6.5 s</td><td>25.9 s</td></tr>
-<tr><td>100 K, 0.20 mm²</td><td>19.4 s</td><td>77.8 s</td></tr>
+<table class="ps-num">
+<thead><tr><th>hole</th><th>temperature</th><th>τ hydrogen</th><th>τ oxygen</th></tr></thead>
+<tbody>
+<tr><td>0.10 mm²</td><td>300 K</td><td>22 s</td><td>90 s</td></tr>
+<tr><td>0.40 mm²</td><td>300 K</td><td>5.6 s</td><td>22 s</td></tr>
+<tr><td>0.10 mm²</td><td>600 K</td><td>16 s</td><td>63 s</td></tr>
+<tr><td>0.10 mm²</td><td>150 K</td><td>32 s</td><td>127 s</td></tr>
 </tbody></table>
-<p class="ps-note">The readouts round to 0.1 s, so dividing them gives 4 to within about 1%.</p>
-<div class="ps-key" id="phys-live"></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat the gas to 900 K, keeping your hole. <span class="ps-watch">Watch for: both curves dropping through the 1/e line sooner, while the two time constants in this card keep a ratio of 4.</span></div><button type="button" class="shell-btn seesim" data-show="hot">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Widen the hole to 0.50 mm², keeping your temperature. <span class="ps-watch">Watch for: the gap in the flask’s right wall drawn wider, and the blue dots thinning within seconds.</span></div><button type="button" class="shell-btn seesim" data-show="wide" data-live="Hydrogen left=#ro-leftH|Oxygen left=#ro-leftO">▶ Show me in the sim</button></div>
+<div class="ps-key" id="ps-tau"><b>At the opening settings</b> (hole 0.10 mm², 300 K): τ = <b>22 s</b> for hydrogen, <b>90 s</b> for oxygen.</div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The mix through a 0.40 mm² hole. <span class="ps-watch">Watch for: the whole run ending at t ≈ 27 s, about 5 s on screen at 1×, while “faster by” stays close to 4.</span></div><button type="button" class="shell-btn seesim" data-show="wide" data-live="Faster by=#ro-leak|Time=#ro-time">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The mix at 600 K, with the graph in view. <span class="ps-watch">Watch for: the blue τ mark arriving near t = 16 s instead of 22 s.</span></div><button type="button" class="shell-btn seesim" data-show="hot" data-live="Time=#ro-time|Faster by=#ro-leak">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 07 · THE ESCAPED GAS ============ -->
+<!-- ============ 06 · THE ESCAPED GAS ============ -->
 <section class="ps-sec" data-short="The escaped gas">
-<div class="ps-h"><span class="ps-no">07</span><h3>The escaped gas is richer in hydrogen</h3></div>
-<p class="ps-p">From a half-and-half flask, hydrogen molecules reach the hole 4 times as often as oxygen, so the first gas out is 4 parts hydrogen to 1 part oxygen: 80% hydrogen, against 50% inside. The flask, in turn, becomes richer in oxygen.</p>
-<p class="ps-p">As the hydrogen runs out, the mix collected on the plate shifts back: at the defaults it is about 74% hydrogen overall by t = τ(H₂) = 11.2 s, and about 53% when the run stops with oxygen at 10%. Collecting only the first gas out and letting it leak again enriches the light gas further, stage after stage.</p>
-<div class="fig f4">
-<svg viewBox="0 0 300 120" role="img" aria-label="Two bars: the flask starts at 50 percent hydrogen, the first gas on the plate is 80 percent hydrogen">
-<text x="20" y="28" font-size="10" fill="currentColor">in the flask at the start: 50% hydrogen</text>
-<rect x="20" y="34" width="130" height="20" fill="#2f8fd8" class="fx-h"/>
-<rect x="150" y="34" width="130" height="20" fill="#d23a3a" class="fx-o"/>
-<text x="20" y="84" font-size="10" fill="currentColor">first gas on the plate: 80% hydrogen</text>
-<rect x="20" y="90" width="208" height="20" fill="#2f8fd8" class="fx-h"/>
-<rect x="228" y="90" width="52" height="20" fill="#d23a3a" class="fx-o"/>
+<header class="ps-h"><span class="ps-no">06</span><h3>The escaped gas is richer in hydrogen</h3></header>
+<p class="ps-p">At the start the flask holds equal numbers of each gas, and hydrogen molecules reach the hole 4 times as often. So the first gas on the collector is about 4 parts hydrogen to 1 part oxygen, and the gas left behind grows richer in oxygen.</p>
+<p class="ps-p">The enrichment fades. As hydrogen runs out it supplies fewer of the new arrivals, and the collected mix drifts back toward the original one:</p>
+<div class="board"><p class="ef-eq">escaped H₂ ÷ escaped O₂ = (1 − e<sup>−t/τ(H₂)</sup>) ÷ (1 − e<sup>−t/τ(O₂)</sup>)</p><div class="cap">For equal starting numbers: it starts at 4 and falls with time.</div></div>
+<div class="fig f3">
+<svg viewBox="0 0 300 152" role="img" aria-label="Hydrogen per oxygen in the escaped gas falling from 4 toward 1.4, and in the gas inside falling from 1 toward 0, over one run at the opening settings">
+<line x1="40" y1="125" x2="280" y2="125" stroke="currentColor" stroke-width="1.2"/>
+<line x1="40" y1="20" x2="40" y2="125" stroke="currentColor" stroke-width="1.2"/>
+<line x1="40" y1="98.75" x2="280" y2="98.75" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 4" opacity=".6"/>
+<polyline class="ef-cus" fill="none" stroke="#b45309" stroke-width="2.4" points="40,20 65,37.1 90,49.99 115,59.79 140,67.31 165,73.15 190,77.73 215,81.34 240,84.23 280,87.75"/>
+<polyline fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75" points="40,98.75 65,106.96 90,112.6 115,116.48 140,119.14 190,122.23 240,123.69 280,124.28"/>
+<line x1="90" y1="125" x2="90" y2="129" stroke="currentColor"/><line x1="240" y1="125" x2="240" y2="129" stroke="currentColor"/>
+<text x="100" y="42" font-size="10" class="ef-cut" fill="#b45309">escaped gas</text>
+<text x="150" y="113" font-size="10" fill="currentColor" opacity=".85">gas still inside</text>
+<text x="34" y="23" font-size="9.5" text-anchor="end" fill="currentColor">4</text>
+<text x="34" y="102" font-size="9.5" text-anchor="end" fill="currentColor">1</text>
+<text x="34" y="128" font-size="9.5" text-anchor="end" fill="currentColor">0</text>
+<text x="90" y="140" font-size="9.5" text-anchor="middle" fill="currentColor">τ(H₂) ≈ 22 s</text>
+<text x="240" y="140" font-size="9.5" text-anchor="middle" fill="currentColor">τ(O₂) ≈ 90 s</text>
+<text x="4" y="12" font-size="10" fill="currentColor">H₂ per O₂</text>
 </svg>
-<div class="cap">Blue: hydrogen. Red: oxygen. Bar lengths to scale.</div>
+<div class="cap">Hydrogen per oxygen in the escaped gas (solid) and in the gas still inside (dashed), at the opening settings. The dotted line marks the original 1 : 1 mix.</div>
 </div>
-<p class="ps-note">The plate label counts the drawn molecules that have landed, so it scatters around these values.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Half and half at 300 K, 0.20 mm² hole, watching the plate. <span class="ps-watch">Watch for: the cold plate’s label reading mostly hydrogen in the first seconds, then drifting down as the hydrogen runs out.</span></div><button type="button" class="shell-btn seesim" data-show="plate">▶ Show me in the sim</button></div>
+<p class="ps-p">At the opening settings the escaped mix is about 2.9 hydrogen per oxygen at t = 22 s, and about 1.4 when the run stops at 108 s. To separate gases well, you collect the first, enriched gas and send it through another leak, stage after stage.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Opens the hole on the mix and watches the collector. <span class="ps-watch">Watch for: the escaped counts above the chamber, several hydrogen for every oxygen at first, the gap closing as the run goes on.</span></div><button type="button" class="shell-btn seesim" data-show="escaped" data-live="Hydrogen=#ro-hpct|Oxygen=#ro-opct">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 08 · WHERE IT MATTERS ============ -->
+<!-- ============ 07 · WHERE IT MATTERS ============ -->
 <section class="ps-sec" data-short="Where it matters">
-<div class="ps-h"><span class="ps-no">08</span><h3>Where it matters</h3></div>
+<header class="ps-h"><span class="ps-no">07</span><h3>Where it matters</h3></header>
 <ul class="pts">
-<li><b>Uranium enrichment.</b> Gaseous-diffusion plants separated uranium-235 by effusing uranium hexafluoride (349 u against 352 u) through porous barriers. One stage gains only a factor √(352/349) ≈ 1.004, so plants chained more than a thousand stages.</li>
-<li><b>Molecular beams.</b> Ovens make beams of atoms by effusion through a small hole into vacuum, keeping the hole smaller than the mean free path.</li>
-<li><b>Leak testing.</b> Helium (4 u) is sprayed on a vacuum system: it effuses through tiny leaks √7 ≈ 2.6 times faster than nitrogen (28 u) under the same conditions, and it is rare in air, so a detector picks it up easily.</li>
+<li><b>Uranium enrichment.</b> Gaseous diffusion plants passed uranium hexafluoride through porous barriers by effusion. Molecules with uranium-235 (349 u) and uranium-238 (352 u) differ in speed by only √(352/349) ≈ 1.004, so the gas went through a long cascade of stages.</li>
+<li><b>Molecular beams.</b> A heated oven with a small hole, an effusion or Knudsen cell, sends out atoms or molecules at the rate ¼n⟨v⟩A. Such cells grow thin crystal layers and measure vapour pressures.</li>
 </ul>
+<details class="ps-deep"><summary>Go deeper: when the leak law holds, and what the sim draws</summary>
+<ul class="pts">
+<li>The law needs a hole much smaller than the mean free path, the distance a molecule flies between collisions. In a denser gas the molecules near the hole push each other out as a jet, and a mixture leaves with little separation.</li>
+<li>The sim draws a flat box with 400 molecules and an enlarged hole, and scales the drawn speeds so each molecule’s chance of escaping per clock second equals A⟨v⟩/(4V) for the real 1 litre flask. The counts follow the true τ with random scatter: about ±3 percentage points at 1/e for 200 molecules.</li>
+</ul>
+</details>
 </section>
 
-<!-- ============ 09 · SUMMARY ============ -->
+<!-- ============ 08 · SUMMARY ============ -->
 <section class="ps-sec" data-short="Summary">
-<div class="ps-h"><span class="ps-no">09</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> A pinhole into vacuum lets molecules out at the rate they reach it, so each gas empties exponentially, and a light gas empties faster by √(m<sub>heavy</sub>/m<sub>light</sub>).</div>
+<header class="ps-h"><span class="ps-no">08</span><h3>Summary</h3></header>
+<div class="ps-key"><b>In one line.</b> A thin gas leaks molecule by molecule, so the number inside falls exponentially, and a light gas, whose molecules move faster, empties sooner.</div>
 <h4 class="ps-sub">Key points</h4>
 <ul class="pts">
-<li>Flux through a small hole: Φ = ¼(N/V)⟨v⟩ per unit area.</li>
-<li>τ = 4V/(A⟨v⟩): set by volume, hole area and mean speed, not by the starting amount.</li>
-<li>At one temperature τ(O₂)/τ(H₂) = √(32/2) = 4, whatever the hole or the temperature.</li>
-<li>The first escaped gas from a 50:50 flask is 80% hydrogen.</li>
+<li>Each molecule has the same chance A⟨v⟩/(4V) of leaving per second, so N = N₀e<sup>−t/τ</sup> with τ = 4V/(A⟨v⟩).</li>
+<li>⟨v⟩ ∝ √(T/m): hydrogen moves 4 times faster than oxygen and empties 4 times sooner (Graham’s law).</li>
+<li>Hole area and temperature rescale both τ alike; the ratio stays 4.</li>
+<li>The first gas out is about 4 : 1 hydrogen; the flask is left richer in oxygen.</li>
 </ul>
 <h4 class="ps-sub">Common mix-ups</h4>
 <ul class="ps-myth">
-<li><span>“Same flask, same hole, same temperature means the same leak.”</span>Light molecules move faster, so they reach the hole more often.</li>
-<li><span>“Heavier molecules push through harder.”</span>Nothing pushes: each molecule leaves when its own path meets the hole.</li>
-<li><span>“A mass ratio of 16 makes the leak 16 times faster.”</span>The rate follows the mean speed, which goes as 1/√m: a factor of 4.</li>
+<li><span>“Same pressure, same leak.”</span> Pressure counts momentum: slow, heavy molecules hit less often but harder, so equal numbers at one temperature press equally. A leak counts arrivals, which go as ⟨v⟩.</li>
+<li><span>“The gas streams out at a steady rate.”</span> Fewer molecules inside means fewer arrivals at the hole, so the rate falls as N falls.</li>
+<li><span>“Small molecules slip through more easily.”</span> Size never enters: every molecule that reaches the hole gets out.</li>
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Run hydrogen alone, then oxygen alone, and compare the two time constants.</li>
-<li>Set the hole to 0.5 mm², then the temperature to 900 K, and divide the time constants each time.</li>
-<li>In a half-and-half run, read the plate label early on and again when the run stops.</li>
+<li>Run hydrogen alone, then oxygen alone, and read each τ mark off the graph.</li>
+<li>Run the mix at 150 K, then at 600 K, and compare each gas’s τ mark.</li>
+<li>Pause the mix near t = 22 s and divide the two escaped counts.</li>
 </ul>
 </section>
 
@@ -2117,11 +2115,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-scene">
-  <div class="plot-title">Flask, pinhole and cold plate</div>
+  <div class="plot-title">Flask, pinhole and collector<span class="plot-inline">molecules of H<sub>2</sub> and O<sub>2</sub></span></div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 <div class="plot-box" id="panel-graph" data-place="float">
-  <div class="plot-title">Gas left in the flask<span class="plot-inline">N/N<sub>0</sub> against t</span></div>
+  <div class="plot-title">Fraction of each gas left<span class="plot-inline">N/N<sub>0</sub> against t</span></div>
   <div class="kit-stage" id="stage-graph"><canvas id="graph"></canvas></div>
 </div>
 
@@ -2138,19 +2136,19 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="ctrl-box-head"><span class="ctrl-box-label">Gas in the flask</span></div>
   <div class="kit-seg" role="radiogroup" aria-label="Gas in the flask" data-kit-seg="gas"><button type="button" class="kit-seg-btn" id="p-gas--h2" aria-label="Gas in the flask: hydrogen" data-value="h2" role="radio" aria-checked="false">hydrogen</button><button type="button" class="kit-seg-btn" id="p-gas--o2" aria-label="Gas in the flask: oxygen" data-value="o2" role="radio" aria-checked="false">oxygen</button><button type="button" class="kit-seg-btn active" id="p-gas--mix" aria-label="Gas in the flask: half and half" data-value="mix" role="radio" aria-checked="true">half and half</button></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-temperature">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Temperature</span><span class="slider-val" id="p-temperature-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-temperature" min="100" max="900" step="10" value="300" aria-label="Temperature"></div>
-  <div class="control-range"><span id="p-temperature-min">100</span><span id="p-temperature-max">900</span></div>
-</div>
 <div class="ctrl-box ctrl-box--slider" id="box-area">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Hole area</span><span class="slider-val" id="p-area-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-area" min="0.05" max="0.5" step="0.01" value="0.2" aria-label="Hole area"></div>
-  <div class="control-range"><span id="p-area-min">0.05</span><span id="p-area-max">0.5</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-area" min="0.05" max="0.4" step="0.01" value="0.1" aria-label="Hole area"></div>
+  <div class="control-range"><span id="p-area-min">0.05</span><span id="p-area-max">0.4</span></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-temp">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Temperature</span><span class="slider-val" id="p-temp-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-temp" min="150" max="600" step="10" value="300" aria-label="Temperature"></div>
+  <div class="control-range"><span id="p-temp-min">150</span><span id="p-temp-max">600</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Flask, pinhole and cold plate</option><option value="panel-graph">Gas left in the flask</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Flask, pinhole and collector</option><option value="panel-graph">Fraction of each gas left</option></select>
 </div>
 
 
@@ -2159,10 +2157,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-leftH"><span class="stat-label"><span>Hydrogen left</span></span><span class="stat-value" id="ro-leftH">—</span></div>
-<div class="stat-row" id="row-leftO"><span class="stat-label"><span>Oxygen left</span></span><span class="stat-value" id="ro-leftO">—</span></div>
-<div class="stat-row" id="row-tauH"><span class="stat-label"><span>Hydrogen time constant</span></span><span class="stat-value highlight" id="ro-tauH">—</span></div>
-<div class="stat-row" id="row-tauO"><span class="stat-label"><span>Oxygen time constant</span></span><span class="stat-value" id="ro-tauO">—</span></div>
+<div class="stat-row" id="row-hpct"><span class="stat-label"><span>Hydrogen left in flask</span></span><span class="stat-value" id="ro-hpct">—</span></div>
+<div class="stat-row" id="row-opct"><span class="stat-label"><span>Oxygen left in flask</span></span><span class="stat-value" id="ro-opct">—</span></div>
+<div class="stat-row" id="row-time"><span class="stat-label"><span>Time since opening</span></span><span class="stat-value" id="ro-time">—</span></div>
+<div class="stat-row" id="row-leak"><span class="stat-label"><span>Hydrogen leaks faster by</span></span><span class="stat-value highlight" id="ro-leak">—</span></div>
 </div></div>
 </div></div>
 
@@ -5669,49 +5667,54 @@ window.Kit = (function () {
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/settings.js:',e);}
 /* kit2d/place.js */try{
-(function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,V=new WeakMap;function Z(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function U(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=Z(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},z=T*2+f*.05;if(i&&o){var D=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));z+=D*10}for(var m=0;m<v.length;m++)z+=U(k,v[m])*1;for(m=0;m<u.length;m++)z+=U(k,u[m])*1;for(m=0;m<S.length;m++)z+=U(k,S[m])*.25;l.w!=null&&(z+=U(k,l)*1),(!s||z<s.score)&&(s={score:z,box:k,side:P[f],a:_})}var p=s.box;if(h){var E=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},O=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),K=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(O-s.a.x,K-s.a.y)>3&&sa(h,s.a.x,s.a.y,O,K,E),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=$(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],Z(a)),u=Q(a);function S(d){var I={x:v[d].x,y:v[d].y,w:y,h:l},R=0,B;for(B=0;B<x.length;B++)R+=U(I,x[B]);for(var G in u)R+=U(I,u[G])*.5;var H=28;return R+=U(I,{x:n.x-H,y:n.y-H,w:2*H,h:2*H})*4,R+.001*Math.hypot(I.x+y/2-n.x,I.y+l/2-n.y)}var P=a&&a.canvas&&V.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(d,I){return S(d)-S(I)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,V.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};Z(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(d){r.moveTo(d[0],d[1]),r.lineTo(d[2],d[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,z=f.y+l*.52,D=t.body||{},m=D.r||Math.min(y,l)*.09,p=t.arrows||[],E=0;p.forEach(function(d){E=Math.max(E,Math.hypot(d.x||0,d.y||0))}),t.ref>0&&(E=Math.max(E,t.ref));var F=Math.max(10,Math.min(y,l)*.38-m),O=E>0?F/E:0;if(W.scale=O,p.forEach(function(d){var I=(d.x||0)*O,R=-(d.y||0)*O,B=Math.hypot(I,R);if(!(B<1)){var G=k+I/B*m,H=z+R/B*m,g=G+I,aa=H+R;a&&typeof a.arrow=="function"&&(a.arrow(G,H,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow(G,H,g,aa,{color:d.color||"primary",width:3})),d.label&&N(a,d.label,g+I/B*14,aa+R/B*12,{size:12,color:d.color||"primary"})}}),D.material?C.mat.paint(r,D.material,{x:k-m,y:z-m,w:2*m,h:2*m},{shape:D.shape||"circle",color:D.color}):(r.save(),r.fillStyle=L.color(D.color||"primary"),r.beginPath(),r.arc(k,z,m,0,Math.PI*2),r.fill(),r.restore()),O>0&&t.unit){var K=ia(E);K*O>F*.9&&(K/=2);var A=K*O,q=f.x+14,J=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(q,J-4),r.lineTo(q,J+4),r.moveTo(q,J),r.lineTo(q+A,J),r.moveTo(q+A,J-4),r.lineTo(q+A,J+4),r.stroke(),r.restore(),N(a,j(K)+" "+t.unit,q+A+8,J,{size:12,anchor:"w",font:"mono"})}return W};function $(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=$,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=$(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&V.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,V.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=$(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return Z(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+(function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,G=new WeakMap;function V(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function D(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=V(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},I=T*2+f*.05;if(i&&o){var R=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));I+=R*10}for(var d=0;d<v.length;d++)I+=D(k,v[d])*1;for(d=0;d<u.length;d++)I+=D(k,u[d])*1;for(d=0;d<S.length;d++)I+=D(k,S[d])*.25;l.w!=null&&(I+=D(k,l)*1),(!s||I<s.score)&&(s={score:I,box:k,side:P[f],a:_})}var p=s.box;if(h){var H=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},E=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),U=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(E-s.a.x,U-s.a.y)>3&&sa(h,s.a.x,s.a.y,E,U,H),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=Z(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],V(a)),u=Q(a);function S(m){var z={x:v[m].x,y:v[m].y,w:y,h:l},O=0,B;for(B=0;B<x.length;B++)O+=D(z,x[B]);for(var $ in u)O+=D(z,u[$])*.5;var J=28;return O+=D(z,{x:n.x-J,y:n.y-J,w:2*J,h:2*J})*4,O+.001*Math.hypot(z.x+y/2-n.x,z.y+l/2-n.y)}var P=a&&a.canvas&&G.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(m,z){return S(m)-S(z)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,G.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};V(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(m){r.moveTo(m[0],m[1]),r.lineTo(m[2],m[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,I=f.y+l*.52,R=t.body||{},d=R.r||Math.min(y,l)*.09,p=t.arrows||[],H=0;p.forEach(function(m){H=Math.max(H,Math.hypot(m.x||0,m.y||0))});var F=Math.min(y,l)*.38,E=H>0?F/H:0;if(W.scale=E,p.forEach(function(m){var z=(m.x||0)*E,O=-(m.y||0)*E,B=Math.hypot(z,O);if(!(B<1)){var $=k+z/B*d,J=I+O/B*d,g=k+z,aa=I+O;a&&typeof a.arrow=="function"&&(a.arrow($,J,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow($,J,g,aa,{color:m.color||"primary",width:3})),m.label&&N(a,m.label,g+z/B*14,aa+O/B*12,{size:12,color:m.color||"primary"})}}),R.material?C.mat.paint(r,R.material,{x:k-d,y:I-d,w:2*d,h:2*d},{shape:R.shape||"circle",color:R.color}):(r.save(),r.fillStyle=L.color(R.color||"primary"),r.beginPath(),r.arc(k,I,d,0,Math.PI*2),r.fill(),r.restore()),E>0&&t.unit){var U=ia(H);U*E>F*.9&&(U/=2);var A=U*E,K=f.x+14,q=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(K,q-4),r.lineTo(K,q+4),r.moveTo(K,q),r.lineTo(K+A,q),r.moveTo(K+A,q-4),r.lineTo(K+A,q+4),r.stroke(),r.restore(),N(a,j(U)+" "+t.unit,K+A+8,q,{size:12,anchor:"w",font:"mono"})}return W};function Z(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=Z,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=Z(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&G.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,G.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=Z(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return V(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/place.js:',e);}
+/* kit2d/parts/_common.js */try{
+(function(c){"use strict";if(!c||c._parts)return;const $=new Set,y={"polished steel":["#6c7580","#e9ecef","#b9c1c9","#5f6873"],"brushed steel":["#7c8590","#e6e9ed","#b3bbc4","#6c7580"],"brushed aluminium":["#9aa4ae","#f3f5f7","#c9d0d7","#8d97a2"],"black anodised aluminium":["#22272d","#5a626b","#383f47","#1a1e23"],"polished brass":["#8a6418","#fbe7a6","#dcb14e","#7a5714"],copper:["#7a3d1c","#f2b48a","#c8703f","#6e3517"],"cast iron":["#22272e","#7d8590","#4a525d","#1c2026"],"painted steel":["#2f4f7a","#7fa3cf","#3f6696","#26425f"],oak:["#9c6d3d","#e2bb85","#c3925a","#8d602f"],beech:["#b48a5c","#f0d4ab","#d8b384","#a57b4e"],"painted wood":["#5f7f5c","#a9c6a2","#7fa078","#506b4d"],"white laminate":["#d6d9dc","#ffffff","#eef0f2","#cfd3d7"],"black epoxy":["#15181c","#4a5058","#2a2f35","#111417"],"clear glass":["rgba(150,185,210,0.30)","rgba(245,250,255,0.55)","rgba(190,215,232,0.22)","rgba(130,165,190,0.38)"],"frosted glass":["rgba(220,228,236,0.75)","rgba(250,252,255,0.85)","rgba(232,238,244,0.78)","rgba(205,214,224,0.8)"],plastic:["#2b3138","#6b7580","#434b54","#23292f"],rubber:["#1d2024","#4b5056","#2c3035","#17191c"],"white ceramic":["#cfd2d4","#ffffff","#f1f2f3","#c4c8cb"],paper:["#ebe6da","#fffdf6","#f7f2e6","#e3ddcf"],card:["#d9cdb4","#f5ecd8","#e8dcc2","#cdbfa4"],liquid:["rgba(60,120,200,0.55)","rgba(140,190,240,0.55)","rgba(80,140,215,0.55)","rgba(40,90,170,0.65)"],water:["rgba(70,140,210,0.40)","rgba(170,210,245,0.45)","rgba(100,160,225,0.42)","rgba(50,110,185,0.50)"],glow:["#ffd98a","#fffbe8","#ffe7a8","#ffcc66"],"magnet red":["#8e1b1b","#f08a7a","#d23b31","#7a1515"],"magnet blue":["#1f3f7a","#8fb0e8","#3d66b8","#1a3466"],"enamelled copper":["#5e2a10","#e8a070","#b45a28","#562610"]},E={"clear glass":"rgba(90,120,145,0.75)","frosted glass":"rgba(120,135,150,0.8)",water:"rgba(40,100,170,0.7)",liquid:"rgba(30,80,150,0.7)"},I={"polished steel":["steel"],"brushed steel":["steel"],"brushed aluminium":["aluminium"],"black anodised aluminium":["painted",{color:"#2b3036"}],"polished brass":["brass"],copper:["copper"],"cast iron":["iron"],"painted steel":["painted",{color:"#2f5f9a"}],oak:["oak"],beech:["pine"],card:["pine"],"painted wood":["painted",{color:"#5f8a5a"}],"white laminate":["ceramic"],"black epoxy":["plastic",{color:"#2a2f36"}],"clear glass":["glass"],"frosted glass":["glass"],"refractive glass":["refractive-glass"],plastic:["plastic",{color:"#3a4149"}],rubber:["rubber"],"white ceramic":["ceramic"],paper:["ceramic"],"enamelled copper":["enamel-wire"],glow:["glowing-gas",{color:"#ffcf70"}],"magnet red":["painted",{color:"#c8322b"}],"magnet blue":["painted",{color:"#2f5fb0"}],liquid:["liquid"],water:["liquid",{tint:"water"}]},z={y:"h",x:"v",r:"radial"};function P(t,e,a,n="y",o){const r=I[e]||[e];if(c.mat&&c.mat.fill)try{const u=c.mat.fill(t,r[0],a,Object.assign({axis:z[n]||"h"},r[1]||{},o||{}));if(u)return u}catch{}const s=y[e]||y[j[e]]||y.plastic;$.add(e);const{x:i,y:l,w:d,h}=a;let f;if(n==="r"){const u=Math.max(d,h)/2;return f=t.createRadialGradient(i+d*.35,l+h*.32,u*.05,i+d/2,l+h/2,Math.max(.01,u*1.02)),f.addColorStop(0,s[1]),f.addColorStop(.45,s[2]),f.addColorStop(.85,s[0]),f.addColorStop(1,s[3]),f}return f=n==="x"?t.createLinearGradient(i,0,i+d,0):t.createLinearGradient(0,l,0,l+h),f.addColorStop(0,s[0]),f.addColorStop(.3,s[1]),f.addColorStop(.62,s[2]),f.addColorStop(1,s[3]),f}function N(t){const e=I[t]||[t];if(c.mat&&c.mat.stroke)try{const n=c.mat.stroke(e[0],e[1]||{});if(n)return n}catch{}if(E[t])return E[t];const a=y[t]||y[j[t]];return a?G(a[3],-.35):"rgba(0,0,0,0.5)"}const j={brass:"polished brass",steel:"polished steel",wood:"oak",glass:"clear glass",aluminium:"brushed aluminium"},J=Object.keys(I);function G(t,e){const a=/^#([0-9a-f]{6})$/i.exec(t);if(!a)return t;const n=parseInt(a[1],16);return"#"+[n>>16,n>>8&255,n&255].map(r=>Math.round(e<0?r*(1+e):r+(255-r)*e)).map(r=>Math.max(0,Math.min(255,r)).toString(16).padStart(2,"0")).join("")}function F(t,e,a,n,o,r){const s=t.createLinearGradient(e,a,n,o);for(const[i,l]of r)s.addColorStop(i,l);return s}function K(t,e,a,n,o,r){t.beginPath();const s=Math.max(0,Math.min(n/2,o/2));r=Array.isArray(r)?r.map(i=>Math.max(0,Math.min(+i||0,s))):Math.max(0,Math.min(+r||0,s)),t.roundRect?t.roundRect(e,a,n,o,r):t.rect(e,a,n,o)}function X(t,e,a,n,o,r,s=2,i="y",l=1,d){K(t,a,n,o,r,s),t.fillStyle=P(t,e,{x:a,y:n,w:o,h:r},i,d),t.fill(),l&&(t.lineWidth=l,t.strokeStyle=N(e),t.stroke())}function U(t,e,a,n,o,r=.26){if(!(n>0))return;t.save();const s=t.createRadialGradient(e,a,0,e,a,n);s.addColorStop(0,`rgba(40,30,20,${r})`),s.addColorStop(.6,`rgba(40,30,20,${r*.45})`),s.addColorStop(1,"rgba(40,30,20,0)"),t.fillStyle=s,t.translate(e,a),t.scale(1,Math.max(.001,o/n)),t.beginPath(),t.arc(0,0,n,0,Math.PI*2),t.fill(),t.restore()}const w="#1f2933",H="#52606d",O=(t,e=500)=>`${e} ${t}px 'JetBrainsMonoNums','JetBrains Mono',ui-monospace,monospace`,Q=(t,e=600)=>`${e} ${t}px 'DMSansUser','DM Sans',system-ui,sans-serif`;function R(){let t=1/0,e=1/0,a=-1/0,n=-1/0;const o={pt(r,s,i=0){return t=Math.min(t,r-i),e=Math.min(e,s-i),a=Math.max(a,r+i),n=Math.max(n,s+i),o},rect(r,s,i,l,d=0){return o.pt(r,s,d),o.pt(r+i,s+l,d),o},out(){return{x:t,y:e,w:a-t,h:n-e}}};return o}function x(t,e){return Number.isFinite(+t)?+t:e}function _(t,e,a){return Math.max(e,Math.min(a,t))}function q(t,e,a){const n=Array.isArray(t.a)?t.a:e,o=Array.isArray(t.b)?t.b:a,r=o[0]-n[0],s=o[1]-n[1],i=Math.hypot(r,s)||1;return{a:n,b:o,L:i,ux:r/i,uy:s/i,nx:-s/i,ny:r/i,ang:Math.atan2(s,r)}}function V(t){return{p(e,a){return[t.a[0]+t.ux*e+t.nx*a,t.a[1]+t.uy*e+t.ny*a]},enter(e){e.save(),e.translate(t.a[0],t.a[1]),e.rotate(t.ang)}}}function A(t,e=2){t.strokeStyle=w,t.fillStyle=w,t.lineWidth=e,t.lineCap="round",t.lineJoin="round"}function C(t,e,a,n=2){if(e.length<2)return;const o=()=>{t.beginPath(),t.moveTo(e[0][0],e[0][1]);for(let r=1;r<e.length;r++)t.lineTo(e[r][0],e[r][1])};t.save(),t.lineCap="round",t.lineJoin="round",a?(o(),t.strokeStyle="#6e3517",t.lineWidth=n+1,t.stroke(),o(),t.strokeStyle="#d0824e",t.lineWidth=n*.7,t.stroke(),o(),t.strokeStyle="rgba(255,225,190,0.8)",t.lineWidth=Math.max(.6,n*.22),t.stroke()):(A(t,n),o(),t.stroke()),t.restore()}function Y(t,e,a,n,o,r){t.save(),o?(t.beginPath(),t.arc(e,a,n,0,Math.PI*2),t.fillStyle=P(t,"polished brass",{x:e-n,y:a-n,w:2*n,h:2*n},"r"),t.fill(),t.lineWidth=1,t.strokeStyle="#6e4f14",t.stroke(),r&&(t.beginPath(),t.arc(e,a,n*.45,0,Math.PI*2),t.fillStyle=r,t.fill())):(t.beginPath(),t.arc(e,a,n,0,Math.PI*2),t.fillStyle="#ffffff",t.fill(),A(t,1.5),t.stroke()),t.restore()}function Z(t,e,a,n,o,r=w,s="center",i="middle",l=O){t.save(),t.font=l(o),t.fillStyle=r,t.textAlign=s,t.textBaseline=i,t.fillText(String(e),a,n),t.restore()}function tt(t,e){const a=t/Math.max(1,e),n=Math.pow(10,Math.floor(Math.log10(a))),o=a/n;return(o<1.5?1:o<3.5?2:o<7.5?5:10)*n}function et(t,e){const a=Math.max(0,-Math.floor(Math.log10(e)+1e-9));return Math.abs(t)<e*1e-6?"0":(Number.isInteger(Math.round(t*1e9)/1e9)?String(Math.round(t)):t.toFixed(a)).replace("-","\u2212")}function at(t,e,a,n){const o=e.style!=="schematic",r=q(e,[0,0],[a.L,0]),s=[(r.a[0]+r.b[0])/2,(r.a[1]+r.b[1])/2],i=Math.max(4,Math.min(x(e.size,o?a.real:a.sch),r.L*.92)),l=(b,m)=>[s[0]+r.ux*b+r.nx*m,s[1]+r.uy*b+r.ny*m],d=o?Math.max(1.6,x(e.wire,2.2)):x(e.line,2),h=a.leadAt?a.leadAt(i,o):i/2;C(t,[r.a,l(-h,0)],o,d),C(t,[l(h,0),r.b],o,d),t.save(),t.translate(s[0],s[1]),t.rotate(r.ang);const f=n(t,i,o)||{};t.restore();const u=f.v||[-i*.2,i*.2],p=R().pt(r.a[0],r.a[1],d).pt(r.b[0],r.b[1],d);for(const b of[-i/2,i/2,...f.u||[]])for(const m of u){const M=l(b,m);p.pt(M[0],M[1])}const g={a:r.a,b:r.b,centre:s};for(const[b,m]of Object.entries(f.anchors||{}))g[b]=l(m[0],m[1]);return{bbox:p.out(),anchors:g,...f.extra||{}}}function nt(t,e,a,n=6){t.beginPath(),t.moveTo(-e/2,0);for(let o=0;o<n;o++)t.lineTo(-e/2+e*(o+.5)/n,o%2?a:-a);t.lineTo(e/2,0),t.stroke()}function rt(t){const e=_(x(t,532),380,780);let a=0,n=0,o=0;e<440?(a=(440-e)/60,o=1):e<490?(n=(e-440)/50,o=1):e<510?(n=1,o=(510-e)/20):e<580?(a=(e-510)/70,n=1):e<645?(a=1,n=(645-e)/65):a=1;const r=e<420?.3+.7*(e-380)/40:e>700?.3+.7*(780-e)/80:1;return[a,n,o].map(s=>Math.round(255*Math.pow(s*r,.8)))}const D={},B=[];function ot(t){const e=D[t]||(D[t]={state:0});return e.state===0&&typeof Image<"u"&&typeof document<"u"&&document.createElement&&(e.state=1,B.push(new Promise(a=>{const n=new Image;n.onload=()=>{try{const o=document.createElement("canvas");o.width=n.width,o.height=n.height;const r=o.getContext("2d");r.drawImage(n,0,0),e.pix=r.getImageData(0,0,o.width,o.height).data,e.w=o.width,e.h=o.height,e.state=2}catch{e.state=3}try{typeof Kit<"u"&&Kit&&Kit.render&&Kit.render()}catch{}a()},n.onerror=()=>{e.state=3,a()},n.src=t}))),e.state===2?e:null}function it(){return Promise.all(B.slice())}function st(t,e,a,n,o){const r=c.util&&c.util.scale?c.util.scale(t):1,s=Math.round((o%(2*Math.PI)+2*Math.PI)%(2*Math.PI)/(Math.PI/180)),i=Math.max(4,Math.round(2*n*r)),l=s*Math.PI/180,d=h=>{const f=h.createImageData(i,i),u=f.data,p=e.pix;for(let g=0;g<i;g++)for(let b=0;b<i;b++){const m=(b+.5)/i*2-1,M=(g+.5)/i*2-1,L=m*m+M*M;if(L>1)continue;const k=Math.sqrt(1-L),ut=Math.asin(-M),ht=Math.atan2(m,k)+l,bt=Math.floor(((ht/(2*Math.PI)+.5)%1+1)%1*e.w)%e.w,T=(Math.min(e.h-1,Math.max(0,Math.floor((.5-ut/Math.PI)*e.h)))*e.w+bt)*4,S=(g*i+b)*4,v=.86+.34*k,mt=Math.min(1,(1-Math.sqrt(L))*i*.5);u[S]=Math.min(255,p[T]*v),u[S+1]=Math.min(255,p[T+1]*v),u[S+2]=Math.min(255,p[T+2]*v),u[S+3]=255*mt}h.setTransform(1,0,0,1,0,0),h.putImageData(f,0,0)};return c.util&&c.util.cache?c.util.cache("k2p-globe|"+a+"|"+i+"|"+s,i/r,i/r,r,d):null}const W=()=>{},lt=new Proxy({},{get:(t,e)=>e in t?t[e]:e==="createLinearGradient"||e==="createRadialGradient"?()=>({addColorStop:W}):e==="measureText"?()=>({width:0}):W,set:(t,e,a)=>(t[e]=a,!0)});function ft(t,e,a){return{name:t,fn:ct(e),meta:a}}function ct(t){return function(e,a){const n=c.util&&c.util.ctx(e)||lt;n.save();try{return t(n,a||{},e)}finally{n.restore()}}}function dt(t){for(const e of t){const a=e.meta,n=/^(x|y|a|b|pivot|x0|x1)$/,o=Object.entries(a.options).map(([s,i])=>`${s}${n.test(s)?" ("+(i.unit?i.unit+": ":"")+i.what+")":i.unit?" ("+i.unit+")":""}`).join(", "),r=/\breturns (.*)$/.exec(a.for||"");c.register("part",e.name,e.fn,{doc:a.what+"; anchors "+a.anchors.join(", ")+(r?"; also returns "+r[1]:""),args:"g, { "+o+" }",returns:"{ bbox, anchors: { "+a.anchors.join(", ")+" } }",family:a.family,variants:a.options.style?["real","schematic"]:["real"],anchors:a.anchors,options:a.options,for:a.for||"",demo:a.demo})}}c._parts={two:at,zigzag:nt,nmRGB:rt,texture:ot,ready:it,globe:st,FALLBACKS:$,MATERIALS:J,fill:P,edge:N,shade:G,lgrad:F,rr:K,slab:X,contact:U,INK:w,INK_MID:H,MONO:O,SANS:Q,Box:R,num:x,clamp:_,seg:q,frame:V,ink:A,lead:C,post:Y,print:Z,nice:tt,fmtTick:et,part:ft,install:dt}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+
+}catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/_common.js:',e);}
+/* kit2d/parts/block.js */try{
+(function(f){"use strict";if(!f||!f._parts)return;const{part:y,Box:w,fill:P,edge:T,slab:M,rr:v,contact:_,print:I,num:c,clamp:B,lgrad:F,seg:K,nice:N,fmtTick:O,SANS:W,MONO:z}=f._parts;function S(t,e){const l=c(e.x,200),h=c(e.y,300),o=c(e.width,60),a=c(e.height,40),p=c(e.angle,0),b=e.material||"oak",u=Math.cos(p),k=Math.sin(p),s=(n,i)=>[l+n*u-i*k,h+n*k+i*u];if(Math.abs(p)<.001&&_(t,l,h,o*.6,Math.max(2,a*.08)),t.save(),t.translate(l,h),t.rotate(p),M(t,b,-o/2,-a,o,a,Math.min(3,o*.06),"y",1.2,e.color?{color:e.color}:void 0),b==="oak"||b==="beech"){t.strokeStyle="rgba(90,55,25,0.18)",t.lineWidth=1;for(let n=1;n<4;n++){const i=-a+a*n/4;t.beginPath(),t.moveTo(-o/2+3,i),t.bezierCurveTo(-o/6,i-1.5,o/6,i+1.5,o/2-3,i),t.stroke()}}e.hook&&(t.strokeStyle="#5f6a76",t.lineWidth=2,t.beginPath(),t.arc(e.hook==="left"?-o/2-4:o/2+4,-a/2,4,0,Math.PI*2),t.stroke()),t.restore();const d=w();for(const[n,i]of[[-o/2,0],[o/2,0],[-o/2,-a],[o/2,-a]]){const x=s(n,i);d.pt(x[0],x[1],1)}if(Math.abs(p)<.001&&d.pt(l-o*.6,h+Math.max(2,a*.08)).pt(l+o*.6,h+Math.max(2,a*.08)),e.hook){const n=s(e.hook==="left"?-o/2-4:o/2+4,-a/2);d.pt(n[0],n[1],6)}return{bbox:d.out(),anchors:{bottom:[l,h],centre:s(0,-a/2),top:s(0,-a),left:s(-o/2,-a/2),right:s(o/2,-a/2)}}}const r=(t,e,l)=>({default:e,unit:t,what:l}),m=y("block",S,{family:"mechanics",what:"a block of oak (or a painted one) standing on its bottom centre, turned by angle to sit on a slope; an optional hook on one side",options:{x:r("px",200,"bottom centre"),y:r("px",300,"bottom centre"),width:r("px",60,"width"),height:r("px",40,"height"),angle:r("rad",0,"turn about the bottom centre (incline .slope)"),material:r("","oak","material"),color:r("",null,"paint colour (material painted steel)"),hook:r("",null,"'left' or 'right'")},anchors:["bottom","centre","top","left","right"],for:"friction, inclines, pulleys, collisions"}),g=246;m.meta.demo=(t,e)=>{e.part.block(t,{x:140,y:g,width:90,height:56,hook:"right"}),e.part.block(t,{x:320,y:g,width:70,height:70,material:"painted steel",color:"#c0562d"})},f._parts.install([m])})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+
+}catch(e){if(typeof console!=='undefined')console.error('kit2d/parts/block.js:',e);}
 
 ;(function(){var k=(typeof window!=='undefined'?window:globalThis).__SIM_K2;if(k&&typeof Kit!=='undefined'&&Kit&&!Kit.k2)Kit.k2=k;})();
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Effusion Through a Pinhole","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"gas","type":"segmented","label":"Gas in the flask","default":"mix","options":[{"value":"h2","label":"hydrogen"},{"value":"o2","label":"oxygen"},{"value":"mix","label":"half and half"}],"group":"The gas","info":"Chooses which molecules fill the flask","help":"Fills the flask with hydrogen, oxygen, or an equal mix of the two.","domId":"p-gas"},{"id":"temperature","type":"slider","label":"Temperature","quantity":"temperature","min":100,"max":900,"step":10,"default":300,"decimals":0,"unit":"K","group":"The gas","info":"Sets the temperature the walls hold","help":"Sets the gas temperature, 100 to 900 K; the flask refills and waits for Play.","domId":"p-temperature"},{"id":"area","type":"slider","label":"Hole area","quantity":"area","min":0.05,"max":0.5,"step":0.01,"default":0.2,"decimals":2,"unit":"mm²","group":"The pinhole","info":"Sets the size of the gap in the wall","help":"Sets the pinhole's area, 0.05 to 0.5 mm²; the flask refills and waits for Play.","domId":"p-area"}],"readouts":[{"id":"leftH","label":"Hydrogen left","key":"leftH","decimals":0,"unit":"%","from":0,"domId":"ro-leftH","rowId":"row-leftH"},{"id":"leftO","label":"Oxygen left","key":"leftO","decimals":0,"unit":"%","from":0,"domId":"ro-leftO","rowId":"row-leftO"},{"id":"tauH","label":"Hydrogen time constant","key":"tauH","decimals":1,"unit":"s","highlight":true,"from":3,"domId":"ro-tauH","rowId":"row-tauH"},{"id":"tauO","label":"Oxygen time constant","key":"tauO","decimals":1,"unit":"s","from":3,"domId":"ro-tauO","rowId":"row-tauO"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"gas":"mix","temperature":300,"area":0.2},"restart":true,"pause":true},{"set":{"gas":"mix","temperature":300,"area":0.2},"restart":true,"pause":true},{"set":{"gas":"mix","temperature":300,"area":0.2},"pause":true,"try":["play"]},{"set":{"gas":"mix","temperature":300,"area":0.2}},{"set":{"gas":"mix","temperature":300,"area":0.2},"restart":true,"pause":true},{"set":{"gas":"mix","temperature":300,"area":0.2},"pause":true,"try":["temperature","play"]},{"set":{"gas":"mix"}},{"set":{"gas":"mix","temperature":300,"area":0.2},"restart":true,"pause":true,"try":["area"]}],"audit":null,"keep":{"canvas":"graph","readouts":["tauH"]},"parts":[{"name":"flask","label":"flask","what":"The one-litre glass flask, cut open side-on, holding the gas molecules that bounce around and slowly leak out."},{"name":"receiver","label":"receiver","what":"The evacuated chamber beyond the pinhole, an empty vacuum that escaped molecules fly across without returning."},{"name":"pinhole","label":"pinhole","what":"The tiny hole in the flask's thin right wall; molecules escape only when their straight path happens to hit it."},{"name":"cold plate","label":"cold plate","what":"The cold collector plate at the far end of the receiver, where escaped molecules land and stick."},{"name":"escaped molecules","label":"escaped molecules","what":"Molecules that have left through the pinhole, crossing the vacuum and piling up by colour on the plate."},{"name":"a hydrogen molecule","label":"hydrogen molecule","what":"A small light-blue dot standing for one light hydrogen molecule, moving about four times faster than oxygen."},{"name":"an oxygen molecule","label":"oxygen molecule","what":"A larger red dot standing for one heavy oxygen molecule, moving more slowly than hydrogen at the same temperature."},{"name":"leak graph","label":"leak graph","what":"Graph of the fraction of each gas left in the flask against time, blue for hydrogen, red for oxygen."},{"name":"1/e line","label":"one over e line","what":"Dashed line at about 37% left; where each curve crosses it marks that gas's time constant."}],"state":[{"key":"t","meaning":"time since the hole opened","unit":"s"},{"key":"tEnd","meaning":"length of the run before it stops","unit":"s"},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"holeOpen","meaning":"whether the pinhole is open","unit":""},{"key":"tauH","meaning":"hydrogen emptying time constant","unit":"s"},{"key":"tauO","meaning":"oxygen emptying time constant","unit":"s"},{"key":"tauRatio","meaning":"oxygen time constant divided by hydrogen's","unit":""},{"key":"meanSpeedH","meaning":"mean speed of hydrogen molecules","unit":"m/s"},{"key":"meanSpeedO","meaning":"mean speed of oxygen molecules","unit":"m/s"},{"key":"leftH","meaning":"percent of hydrogen still in the flask","unit":"%"},{"key":"leftO","meaning":"percent of oxygen still in the flask","unit":"%"},{"key":"fracH","meaning":"fraction of hydrogen left, N/N0","unit":""},{"key":"fracO","meaning":"fraction of oxygen left, N/N0","unit":""},{"key":"inFlaskH","meaning":"drawn hydrogen molecules still in the flask","unit":""},{"key":"inFlaskO","meaning":"drawn oxygen molecules still in the flask","unit":""},{"key":"escapedH","meaning":"drawn hydrogen molecules that have escaped","unit":""},{"key":"escapedO","meaning":"drawn oxygen molecules that have escaped","unit":""},{"key":"landedH","meaning":"hydrogen molecules stuck on the plate","unit":""},{"key":"landedO","meaning":"oxygen molecules stuck on the plate","unit":""},{"key":"plateCount","meaning":"total molecules collected on the plate","unit":""},{"key":"plateH2Pct","meaning":"percent hydrogen among molecules on the plate","unit":"%"},{"key":"escapedH2PctLaw","meaning":"percent hydrogen in escaped gas from the effusion law","unit":"%"},{"key":"hydrogenHalfGone","meaning":"whether half the hydrogen has escaped","unit":""},{"key":"oxygenHalfGone","meaning":"whether half the oxygen has escaped","unit":""}]};
-// Effusion of hydrogen and oxygen from a 1 L flask through a pinhole into vacuum.
-// Physics in ONE place: tau = 4V/(A<v>), <v> = sqrt(8kT/(pi m)); N = N0 e^(-t/tau).
-const KB = 1.380649e-23, AMU = 1.66053907e-27;
-const V_FLASK = 1.0e-3;                 // m^3: a 10 cm glass cube
-const MASS = { h2: 2, o2: 32 };         // u
-const TS = 3;                           // sim seconds per screen second at 1x
-const UK = 1 / 95;                      // drawn speed: cm per sim-second for each m/s of real mean speed
-const W = 10, HGT = 10;                 // flask interior (cm)
-const WALL = 0.3, RW = 0.15;            // glass wall, thin right wall (cm)
-const RX0 = W + RW, XP = 16.5, RY0 = 1, RY1 = 9;   // receiver interior, cold-plate face (cm)
-const HOLE_Y = 5, GAP_PER_MM2 = 8;      // drawn gap (cm) per mm^2 of hole: enlarged to be seen
-const FLOOR = -1.0;                     // bench top (cm)
-const N_DRAWN = 120;
-const T_AXIS = 120;                    // s: the graph's one fixed time axis, the same at every setting
-const PAL = {
-  card: { light: '#f6f8fb', dark: '#f6f8fb' },
-  h2: { light: '#2f8fd8', dark: '#7cc4f0' },
-  o2: { light: '#d23a3a', dark: '#f26b6b' },
-};
+window.__SIM_MANIFEST = {"title":"Effusion Through a Pinhole","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"gas","type":"segmented","label":"Gas in the flask","default":"mix","options":[{"value":"h2","label":"hydrogen"},{"value":"o2","label":"oxygen"},{"value":"mix","label":"half and half"}],"group":"The gas","info":"Fills the flask with one gas or both","help":"Chooses hydrogen, oxygen or an equal mix of both in the flask.","domId":"p-gas"},{"id":"area","type":"slider","label":"Hole area","quantity":"area","min":0.05,"max":0.4,"step":0.01,"default":0.1,"decimals":2,"unit":"mm²","group":"The pinhole","info":"Widens or narrows the hole A","help":"Sets the pinhole's area, 0.05 to 0.4 mm²; the run restarts.","domId":"p-area"},{"id":"temp","type":"slider","label":"Temperature","quantity":"temperature","min":150,"max":600,"step":10,"default":300,"decimals":0,"unit":"K","group":"The gas","info":"Sets the wall temperature T","help":"Sets the temperature the walls hold the gas at, 150 to 600 K.","domId":"p-temp"}],"readouts":[{"id":"hpct","label":"Hydrogen left in flask","key":"hPct","decimals":0,"unit":"%","from":0,"domId":"ro-hpct","rowId":"row-hpct"},{"id":"opct","label":"Oxygen left in flask","key":"oPct","decimals":0,"unit":"%","from":0,"domId":"ro-opct","rowId":"row-opct"},{"id":"time","label":"Time since opening","key":"t","decimals":0,"unit":"s","from":2,"domId":"ro-time","rowId":"row-time"},{"id":"leak","label":"Hydrogen leaks faster by","key":"leakText","decimals":1,"unit":"×","highlight":true,"from":5,"domId":"ro-leak","rowId":"row-leak"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"gas":"mix","area":0.1,"temp":300},"restart":true,"pause":true},{"set":{"gas":"mix","area":0.1,"temp":300},"restart":true,"pause":true},{"set":{"gas":"mix","area":0.1,"temp":300},"pause":true,"try":["play"]},{"set":{}},{"set":{"gas":"mix","area":0.1,"temp":300},"restart":true,"pause":true},{"set":{"gas":"mix","area":0.1,"temp":300},"pause":true,"try":["area","play"]},{"set":{}},{"set":{"gas":"mix","area":0.1,"temp":300},"restart":true,"pause":true,"try":["temp"]}],"audit":null,"tutor":[{"id":"timeConstants","type":"toggle","default":false,"what":"shows each gas's time constant τ by the pinhole"}],"keep":{"canvas":"graph","readouts":["leak"]},"parts":[{"name":"vacuum chamber","label":"vacuum chamber","what":"The empty space beyond the pinhole, a perfect vacuum that escaped molecules cross in straight lines."},{"name":"collector plate","label":"collector plate","what":"A cold plate at the far end of the vacuum where every escaped molecule sticks where it lands."},{"name":"escaped molecules","label":"escaped molecules","what":"Dots stuck on the collector; their mix of blue and red shows the makeup of the gas that leaked out."},{"name":"flask","label":"flask","what":"The one-litre container of thin gas, where molecules fly straight between wall hits without hitting each other."},{"name":"thin wall","label":"thin wall","what":"The flask's right wall, so thin that the hole in it acts as a simple opening, not a tube."},{"name":"pinhole","label":"pinhole","what":"The tiny hole, drawn enlarged; any molecule whose path happens to reach it passes straight out."},{"name":"a hydrogen molecule","label":"hydrogen molecule","what":"A small blue dot standing for a light H2 molecule (2 u)."},{"name":"an oxygen molecule","label":"oxygen molecule","what":"A larger red dot standing for a heavy O2 molecule (32 u)."},{"name":"wall temperature","label":"wall temperature","what":"Label giving the temperature at which the flask walls hold the gas, which sets the molecules' speeds."},{"name":"clock","label":"clock","what":"The simulated time since the hole opened, running faster than real time."},{"name":"count inside","label":"count inside","what":"Live labels giving how many hydrogen and oxygen molecules are still in the flask, and their fractions."},{"name":"escaped count","label":"escaped count","what":"Labels by the collector giving how many of each gas have escaped and their hydrogen to oxygen ratio."},{"name":"fraction graph","label":"fraction graph","what":"Graph of the fraction of each gas left in the flask against time, blue for hydrogen, red for oxygen."},{"name":"1/e line","label":"one over e line","what":"Dashed horizontal line at 0.37 on the graph; a curve crosses it at that gas's time constant."}],"state":[{"key":"t","meaning":"time since the hole opened","unit":"s"},{"key":"hLeft","meaning":"number of hydrogen molecules still in the flask","unit":""},{"key":"oLeft","meaning":"number of oxygen molecules still in the flask","unit":""},{"key":"hEscaped","meaning":"number of hydrogen molecules that have escaped","unit":""},{"key":"oEscaped","meaning":"number of oxygen molecules that have escaped","unit":""},{"key":"escaped","meaning":"total number of molecules escaped","unit":""},{"key":"hLanded","meaning":"number of hydrogen molecules stuck on the collector","unit":""},{"key":"oLanded","meaning":"number of oxygen molecules stuck on the collector","unit":""},{"key":"hFraction","meaning":"fraction of hydrogen left, N/N0","unit":""},{"key":"oFraction","meaning":"fraction of oxygen left, N/N0","unit":""},{"key":"hPct","meaning":"percentage of hydrogen left in the flask","unit":"%"},{"key":"oPct","meaning":"percentage of oxygen left in the flask","unit":"%"},{"key":"hasHydrogen","meaning":"whether the flask contains hydrogen","unit":""},{"key":"hasOxygen","meaning":"whether the flask contains oxygen","unit":""},{"key":"tauH","meaning":"hydrogen's effusion time constant 4V/(A⟨v⟩)","unit":"s"},{"key":"tauO","meaning":"oxygen's effusion time constant 4V/(A⟨v⟩)","unit":"s"},{"key":"tauRatio","meaning":"ratio of oxygen's to hydrogen's time constant","unit":""},{"key":"vMeanH","meaning":"mean thermal speed of hydrogen molecules","unit":"m/s"},{"key":"vMeanO","meaning":"mean thermal speed of oxygen molecules","unit":"m/s"},{"key":"leakRatio","meaning":"measured factor by which hydrogen leaks faster than oxygen","unit":""},{"key":"leakMeasured","meaning":"whether the leak ratio has been measured yet","unit":""},{"key":"hReachedE","meaning":"whether hydrogen has fallen to 1/e of its start","unit":""},{"key":"oReachedE","meaning":"whether oxygen has fallen to 1/e of its start","unit":""},{"key":"tauHMeasured","meaning":"measured time for hydrogen to fall to 1/e","unit":"s"},{"key":"tauOMeasured","meaning":"measured time for oxygen to fall to 1/e","unit":"s"},{"key":"escapedHPerO","meaning":"ratio of hydrogen to oxygen in the escaped gas","unit":""},{"key":"insideHPerO","meaning":"ratio of hydrogen to oxygen still inside the flask","unit":""},{"key":"runEnd","meaning":"clock time at which the run stops","unit":"s"},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"holeArea","meaning":"area of the pinhole","unit":"mm²"},{"key":"temperature","meaning":"temperature of the walls and gas","unit":"K"}]};
+// Effusion of an ideal gas through a pinhole in a thin wall into vacuum (free-molecular regime).
+// Real physics: <v> = sqrt(8kT/(pi m)), tau = 4V/(A<v>), N = N0 exp(-t/tau).
+// Drawn model: a 2D box (W x H world units) of point molecules, diffuse (cosine) re-emission at the walls with the
+// Maxwell flux speed distribution, no molecule-molecule collisions. In 2D the per-molecule escape rate is
+// h<v_d>/(pi S (1 - phi)), phi = mean share of directions that see the hole (0.247 h for this box). The drawn hole
+// height h(A) and the drawn speed scale CDISP are chosen so that this equals A<v>/(4V) per second of clock time.
+const KB = 1.380649e-23, AMU = 1.66053907e-27, VOL = 1.0e-3;     // SI; V = 1 litre
+const MASS = [2 * AMU, 32 * AMU];                                 // H2, O2
+const W = 1.25, H = 1.0, YC = 0.5, R = 0.55;                      // flask interior, hole centre height, collector radius (world units)
+const KH = 1.426;                                                 // drawn hole height per mm² in the small-hole limit
+const PHI = 0.247;                                                // depletion: mean share of directions that see the hole, per unit h
+const CDISP = Math.PI * W * H / (4 * VOL * KH * 1e6);             // world units per clock second, per m/s
+const CLOCK = 5;                                                  // clock seconds per screen second at 1x
+const N_TOTAL = 400;
+const E1 = Math.exp(-1);
+const PAL = { h2: { dark: '#0284c7', light: '#0284c7' }, o2: { dark: '#dc2626', light: '#dc2626' }, card: { dark: '#f4f6f9', light: '#f4f6f9' } };
+const COL = [PAL.h2, PAL.o2];
 
 function phys(p) {
-  const mean = (m) => Math.sqrt(8 * KB * p.temperature / (Math.PI * m * AMU));
-  const vH = mean(MASS.h2), vO = mean(MASS.o2);          // m/s
-  const A = p.area * 1e-6;                                // m^2
-  const tauH = 4 * V_FLASK / (A * vH), tauO = 4 * V_FLASK / (A * vO);   // s
-  const has = { h2: p.gas !== 'o2', o2: p.gas !== 'h2' };
-  const tEnd = Math.min(T_AXIS, 2.3 * (has.o2 ? tauO : tauH));
-  const gap = GAP_PER_MM2 * p.area;                       // drawn hole (cm)
-  const uH = vH * UK, uO = vO * UK;                       // drawn mean speeds (cm per sim s)
-  // 2D drawn gas: each molecule meets the gap at rate gap*<u>/(pi*S); the passage chance makes that 1/tau
-  const pass = Math.min(1, Math.PI * W * HGT / (tauH * gap * uH));
-  return { vH, vO, tauH, tauO, has, tEnd, gap, uH, uO, pass };
+  const T = p.temp, A = p.area * 1e-6;
+  const vH = Math.sqrt(8 * KB * T / (Math.PI * MASS[0]));
+  const vO = Math.sqrt(8 * KB * T / (Math.PI * MASS[1]));
+  const tauH = 4 * VOL / (A * vH), tauO = 4 * VOL / (A * vO);
+  const kA = KH * p.area, hole = kA / (1 + PHI * kA);
+  const sig = [CDISP * Math.sqrt(KB * T / MASS[0]), CDISP * Math.sqrt(KB * T / MASS[1])];
+  const has = [p.gas !== 'o2', p.gas !== 'h2'];
+  const tauSlow = has[1] ? tauO : tauH;
+  return { vH, vO, tauH, tauO, hole, sig, has, tEnd: 1.2 * tauSlow };
 }
 
+// seeded generator kept in the run state (plain data, so a kept snapshot clones cleanly)
 function rnd(s) {
   s.seed = (s.seed + 0x6D2B79F5) | 0;
   let t = s.seed;
@@ -5719,241 +5722,304 @@ function rnd(s) {
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
-function gauss(s) { let u = 0; while (u < 1e-12) u = rnd(s); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd(s)); }
-const sigmaOf = (ph, k) => (k ? ph.uO : ph.uH) / Math.sqrt(Math.PI / 2);   // 2D Maxwell scale
-
-// a wall at temperature T re-emits the molecule: flux-weighted speed, cosine law about the inward normal
-function emit(s, m, nx, ny, sig) {
-  const a = gauss(s), b = gauss(s), c = gauss(s);
-  const sp = sig * Math.sqrt(a * a + b * b + c * c);
+function gauss(s) { const u = 1 - rnd(s), v = rnd(s); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+// speed of a molecule leaving a wall: Maxwell flux distribution ~ v^3 exp(-v^2/2sigma^2)
+function fluxSpeed(s, sig) { return sig * Math.sqrt(2 * (-Math.log(1 - rnd(s)) - Math.log(1 - rnd(s)))); }
+// re-emit from a wall with inward normal (nx, ny), cosine-weighted direction
+function reemit(s, m, nx, ny) {
+  const sp = fluxSpeed(s, s.sig[m.sp]);
   const sn = 2 * rnd(s) - 1, cs = Math.sqrt(Math.max(0, 1 - sn * sn));
-  m.vx = sp * (cs * nx - sn * ny);
-  m.vy = sp * (cs * ny + sn * nx);
+  const tx = -ny, ty = nx;
+  m.vx = sp * (cs * nx + sn * tx);
+  m.vy = sp * (cs * ny + sn * ty);
 }
 
-function moveOne(s, m, ph, h, time) {
-  if (m.st === 2) return;
-  m.x += m.vx * h; m.y += m.vy * h;
-  if (m.st === 0) {
-    const sig = sigmaOf(ph, m.k);
-    if (m.x < 0) { m.x = Math.min(W, -m.x); emit(s, m, 1, 0, sig); }
-    else if (m.x > W) {
-      const yc = m.y - m.vy * (m.x - W) / m.vx;
-      if (time > 0 && Math.abs(yc - HOLE_Y) < ph.gap / 2 && rnd(s) < ph.pass) {
-        m.st = 1; m.x = RX0 + (m.x - W);
-        m.y = Math.max(HOLE_Y - ph.gap / 2, Math.min(HOLE_Y + ph.gap / 2, yc));
-        if (m.k) s.escO++; else s.escH++;
-        return;
-      }
-      m.x = Math.max(0, 2 * W - m.x); emit(s, m, -1, 0, sig);
-    }
-    if (m.y < 0) { m.y = Math.min(HGT, -m.y); emit(s, m, 0, 1, sig); }
-    else if (m.y > HGT) { m.y = Math.max(0, 2 * HGT - m.y); emit(s, m, 0, -1, sig); }
-  } else {
-    if (m.y < RY0) { m.y = 2 * RY0 - m.y; m.vy = -m.vy; }
-    else if (m.y > RY1) { m.y = 2 * RY1 - m.y; m.vy = -m.vy; }
-    if (m.x >= XP) {
-      m.st = 2; m.x = XP; m.tl = time;
-      m.y = Math.max(RY0 + 0.25, Math.min(RY1 - 0.25, m.y));
-      const bin = Math.floor(m.y / 0.45);
-      m.d = s.bins[bin] || 0; s.bins[bin] = m.d + 1;
-      if (m.k) s.landO++; else s.landH++;
+// move a molecule inside the flask for rem clock seconds; returns the time left after it escapes (0 if it did not)
+function inside(s, m, rem) {
+  for (let it = 0; it < 200 && rem > 0; it++) {
+    const tx = m.vx > 0 ? (W - m.x) / m.vx : m.vx < 0 ? -m.x / m.vx : Infinity;
+    const ty = m.vy > 0 ? (H - m.y) / m.vy : m.vy < 0 ? -m.y / m.vy : Infinity;
+    const tw = Math.max(0, Math.min(tx, ty));
+    if (tw >= rem) { m.x += m.vx * rem; m.y += m.vy * rem; return 0; }
+    m.x += m.vx * tw; m.y += m.vy * tw; rem -= tw;
+    if (tx <= ty) {
+      if (m.vx > 0) {
+        m.x = W;
+        if (Math.abs(m.y - YC) <= s.hole / 2) { m.st = 1; s.esc[m.sp]++; return rem; }   // through the pinhole
+        reemit(s, m, -1, 0);
+      } else { m.x = 0; reemit(s, m, 1, 0); }
+    } else {
+      if (m.vy > 0) { m.y = H; reemit(s, m, 0, -1); } else { m.y = 0; reemit(s, m, 0, 1); }
     }
   }
+  return 0;
+}
+
+// straight flight across the vacuum to the collector arc (radius R about the hole)
+function fly(s, m, rem, tNow) {
+  const dx = m.x - W, dy = m.y - YC;
+  const a = m.vx * m.vx + m.vy * m.vy, b = 2 * (dx * m.vx + dy * m.vy), c = dx * dx + dy * dy - R * R;
+  const disc = Math.max(0, b * b - 4 * a * c);
+  const tc = a > 0 ? (-b + Math.sqrt(disc)) / (2 * a) : Infinity;
+  if (tc <= rem) {
+    m.x += m.vx * tc; m.y += m.vy * tc; m.st = 2;
+    m.tl = tNow - (rem - tc);
+    m.dep = 0.03 * rnd(s);
+    s.landed[m.sp]++;
+    s.puffs.push({ x: m.x, y: m.y, t: m.tl, sp: m.sp });
+    if (s.puffs.length > 20) s.puffs.shift();
+  } else { m.x += m.vx * rem; m.y += m.vy * rem; }
+}
+
+function niceStep(raw) { for (const c of [1, 2, 5, 10, 20, 25, 50, 100, 200]) if (c >= raw) return c; return 500; }
+function fmtTau(t) { return t < 10 ? t.toFixed(1) + ' s' : Math.round(t) + ' s'; }
+
+function halfRing(ctx, cx, cy, r0, r1) {
+  ctx.beginPath();
+  ctx.arc(cx, cy, r1, -Math.PI / 2, Math.PI / 2, false);
+  ctx.arc(cx, cy, r0, Math.PI / 2, -Math.PI / 2, true);
+  ctx.closePath();
+}
+function paintRing(g, k2, name, cx, cy, r0, r1) {
+  const ctx = g.ctx;
+  ctx.save(); halfRing(ctx, cx, cy, r0, r1); ctx.clip();
+  k2.mat.paint(ctx, name, { x: cx - 2, y: cy - r1 - 2, w: r1 + 4, h: 2 * r1 + 4 }, { shape: 'rect', axis: 'v' });
+  ctx.restore();
+  ctx.save(); halfRing(ctx, cx, cy, r0, r1); ctx.strokeStyle = k2.mat.stroke(name); ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
 }
 
 Kit.sim({
   state(p, kit) {
-    const ph = phys(p);
-    const s = { t: 0, seed: 20261214, mols: [], escH: 0, escO: 0, landH: 0, landO: 0, bins: {}, ended: false };
-    for (let i = 0; i < N_DRAWN; i++) {
-      const k = p.gas === 'mix' ? (i % 2) : (p.gas === 'o2' ? 1 : 0);
-      const sig = sigmaOf(ph, k);
-      const x = 0.4 + 9.2 * rnd(s), y = 0.4 + 9.2 * rnd(s);
-      let u = 0; while (u < 1e-12) u = rnd(s);
-      const sp = sig * Math.sqrt(-2 * Math.log(u)), ang = 2 * Math.PI * rnd(s);
-      s.mols.push({ k, x, y, vx: sp * Math.cos(ang), vy: sp * Math.sin(ang), st: 0, tl: 0, d: 0 });
+    const f = phys(p);
+    const s = {
+      t: 0, seed: 20261216, tEnd: f.tEnd, hole: f.hole, sig: f.sig, ended: false,
+      mol: [], n0: [0, 0], esc: [0, 0], landed: [0, 0], puffs: [],
+      ht: [0], hF: [1], oF: [1], dS: f.tEnd / 300, nextS: f.tEnd / 300,
+      tauM: [0, 0], leak: null
+    };
+    for (let i = 0; i < N_TOTAL; i++) {
+      const sp = p.gas === 'mix' ? i % 2 : (p.gas === 'h2' ? 0 : 1);
+      const g1 = gauss(s), g2 = gauss(s), g3 = gauss(s);
+      const speed = s.sig[sp] * Math.sqrt(g1 * g1 + g2 * g2 + g3 * g3);   // Maxwell speeds, isotropic directions
+      const ang = 2 * Math.PI * rnd(s);
+      s.mol.push({ sp, x: W * rnd(s), y: H * rnd(s), vx: speed * Math.cos(ang), vy: speed * Math.sin(ang), st: 0, tl: 0, dep: 0 });
+      s.n0[sp]++;
     }
     return s;
   },
 
   advance(s, p, dt, kit) {
     if (s.ended) { kit.pause(); return; }
-    const ph = phys(p);
-    let h = Math.min(dt * TS, 0.2), end = false;
-    if (s.t + h >= ph.tEnd) { h = Math.max(0, ph.tEnd - s.t); end = true; }
-    let vmax = 0;
-    for (const m of s.mols) if (m.st < 2) vmax = Math.max(vmax, Math.hypot(m.vx, m.vy));
-    const n = Math.min(80, Math.max(1, Math.ceil(vmax * h / 0.25)));
-    const sub = h / n;
-    for (let i = 0; i < n; i++) {
-      const time = s.t + (i + 1) * sub;
-      for (const m of s.mols) moveOne(s, m, ph, sub, time);
+    const t1 = Math.min(s.tEnd, s.t + dt * CLOCK), step = t1 - s.t;
+    if (step <= 0) return;
+    for (const m of s.mol) {
+      if (m.st === 2) continue;
+      let rem = step;
+      if (m.st === 0) rem = inside(s, m, rem);
+      if (m.st === 1 && rem > 0) fly(s, m, rem, t1);
     }
-    s.t += h;
-    if (end) { s.t = ph.tEnd; s.ended = true; kit.pause(); }
+    s.t = t1;
+    const fH = s.n0[0] ? (s.n0[0] - s.esc[0]) / s.n0[0] : 0;
+    const fO = s.n0[1] ? (s.n0[1] - s.esc[1]) / s.n0[1] : 0;
+    while (s.nextS <= s.t + 1e-9) { s.ht.push(s.t); s.hF.push(fH); s.oF.push(fO); s.nextS += s.dS; }
+    if (s.n0[0] && !s.tauM[0] && fH <= E1) s.tauM[0] = s.t;
+    if (s.n0[1] && !s.tauM[1] && fO <= E1) s.tauM[1] = s.t;
+    if (s.n0[0] && s.n0[1] && fH <= 0.9 && fO <= 0.95 && (s.n0[0] - s.esc[0]) >= 5) s.leak = Math.log(fH) / Math.log(fO);
+    if (s.t >= s.tEnd - 1e-9) { s.ended = true; kit.pause(); }
   },
 
-  onParam() { return 'restart'; },
+  onParam(id, v, s, p, kit) { return 'restart'; },
 
-  derive(s, p) {
-    const ph = phys(p);
-    const fH = Math.exp(-s.t / ph.tauH), fO = Math.exp(-s.t / ph.tauO);
-    let inH = 0, inO = 0;
-    for (const m of s.mols) if (m.st === 0) { if (m.k) inO++; else inH++; }
-    const plate = s.landH + s.landO;
-    const eH = 1 - fH, eO = 1 - fO;
-    const lawPct = p.gas === 'mix'
-      ? (s.t > 0 ? 100 * eH / (eH + eO) : 100 * ph.tauO / (ph.tauO + ph.tauH))
-      : (p.gas === 'h2' ? 100 : 0);
+  derive(s, p, kit) {
+    const f = phys(p);
+    const left = [s.n0[0] - s.esc[0], s.n0[1] - s.esc[1]];
+    const both = s.n0[0] > 0 && s.n0[1] > 0;
     return {
-      t: s.t, tEnd: ph.tEnd, ended: s.ended, holeOpen: s.t > 0,
-      tauH: ph.tauH, tauO: ph.tauO, tauRatio: ph.tauO / ph.tauH,
-      meanSpeedH: ph.vH, meanSpeedO: ph.vO,
-      leftH: ph.has.h2 ? 100 * fH : 'none', leftO: ph.has.o2 ? 100 * fO : 'none',
-      fracH: ph.has.h2 ? fH : 0, fracO: ph.has.o2 ? fO : 0,
-      inFlaskH: inH, inFlaskO: inO, escapedH: s.escH, escapedO: s.escO,
-      landedH: s.landH, landedO: s.landO, plateCount: plate,
-      plateH2Pct: plate > 0 ? 100 * s.landH / plate : 0,
-      escapedH2PctLaw: lawPct,
-      hydrogenHalfGone: ph.has.h2 && fH <= 0.5, oxygenHalfGone: ph.has.o2 && fO <= 0.5,
+      t: s.t,
+      hLeft: left[0], oLeft: left[1],
+      hEscaped: s.esc[0], oEscaped: s.esc[1], escaped: s.esc[0] + s.esc[1],
+      hLanded: s.landed[0], oLanded: s.landed[1],
+      hFraction: s.n0[0] ? left[0] / s.n0[0] : 0,
+      oFraction: s.n0[1] ? left[1] / s.n0[1] : 0,
+      hPct: s.n0[0] ? 100 * left[0] / s.n0[0] : 'none',
+      oPct: s.n0[1] ? 100 * left[1] / s.n0[1] : 'none',
+      hasHydrogen: s.n0[0] > 0, hasOxygen: s.n0[1] > 0,
+      tauH: f.tauH, tauO: f.tauO, tauRatio: f.tauO / f.tauH,
+      vMeanH: f.vH, vMeanO: f.vO,
+      leakText: s.leak == null ? (both ? '—' : 'needs both gases') : s.leak,
+      leakRatio: s.leak == null ? 0 : s.leak,
+      leakMeasured: s.leak != null,
+      hReachedE: s.tauM[0] > 0, oReachedE: s.tauM[1] > 0,
+      tauHMeasured: s.tauM[0], tauOMeasured: s.tauM[1],
+      escapedHPerO: s.esc[1] ? s.esc[0] / s.esc[1] : 0,
+      insideHPerO: left[1] ? left[0] / left[1] : 0,
+      runEnd: s.tEnd, ended: s.ended, holeArea: p.area, temperature: p.temp
     };
   },
 
   paint: {
     scene(g, s, p, q, kit) {
-      const k2 = kit.k2, ctx = g.ctx, ph = phys(p);
-      // cropped to the apparatus and the action: flask, receiver, plate and their labels; bench room keeps the orb corner clear
-      const v = k2.fit(g, [{ x0: -1.0, x1: 19.0, y0: -3.5, y1: 12.9 }], { fill: 0.96 });
-      k2.setting(g, 'lab', { floorY: v.y(FLOOR) });
-      g.reserve(0, g.h - 110, 110, 110);
-      const R = (x0, y0, x1, y1) => ({ x: v.x(x0), y: v.y(y1), w: v.x(x1) - v.x(x0), h: v.y(y0) - v.y(y1) });
-      const gap = ph.gap, hy0 = HOLE_Y - gap / 2, hy1 = HOLE_Y + gap / 2;
+      const k2 = kit.k2, ctx = g.ctx;
+      const v = k2.fit(g, [{ x0: -0.05, x1: W + R + 0.1, y0: -0.25, y1: 1.22 }], { fill: 0.98 });
+      const benchY = v.y(-0.22);
+      k2.setting(g, 'lab', { floorY: benchY });
+      const st = v.stage || { w: g.w, h: g.h };
+      const big = Math.min(st.w, st.h);
+      const L = (d) => v.len(d);
+      const gt = Math.max(L(0.025), 6), wp = Math.max(L(0.02), 6);
+      const X0 = v.x(0), X1 = v.x(W), Yb = v.y(0), Yt = v.y(H);
+      const cx = X1, cy = v.y(YC), Rp = L(R);
+      const rc1 = Rp + Math.max(L(0.035), 8);           // copper collector outer edge
+      const rs0 = rc1 + 3, rs1 = rs0 + Math.max(L(0.03), 8);   // steel chamber shell
 
       // supports on the bench
-      k2.mat.paint(ctx, 'rubber', R(0.8, FLOOR, 2.2, -WALL), { shape: 'rect' });
-      k2.mat.paint(ctx, 'rubber', R(7.6, FLOOR, 9.0, -WALL), { shape: 'rect' });
-      k2.mat.paint(ctx, 'aluminium', R(13.0, FLOOR, 13.6, RY0 - WALL), { shape: 'rect', axis: 'v' });
-      k2.mat.paint(ctx, 'aluminium', R(12.3, FLOOR, 14.3, FLOOR + 0.3), { shape: 'rect' });
-      k2.mat.paint(ctx, 'aluminium', R(XP + 0.12, FLOOR, XP + 0.48, RY0 - WALL - 0.2), { shape: 'rect', axis: 'v' });
+      k2.part.block(g, { x: v.x(0.32), y: benchY, width: L(0.16), height: benchY - (Yb + gt), material: 'oak' });
+      k2.part.block(g, { x: v.x(0.93), y: benchY, width: L(0.16), height: benchY - (Yb + gt), material: 'oak' });
+      const dxs = L(0.3), shellBottom = cy + Math.sqrt(Math.max(0, rs1 * rs1 - dxs * dxs));
+      if (benchY - shellBottom > 2) k2.part.block(g, { x: cx + dxs, y: benchY, width: L(0.12), height: benchY - shellBottom + 2, material: 'painted', color: 'neutral' });
 
-      // the gas space and the flask's glass walls (thin right wall with the pinhole)
-      const inner = R(0, 0, W, HGT);
-      g.rect(inner.x, inner.y, inner.w, inner.h, { fill: g.rgba('blue', 0.05) });
-      k2.mat.paint(ctx, 'glass', R(-WALL, -WALL, 0, HGT + WALL), { shape: 'rect' });
-      k2.mat.paint(ctx, 'glass', R(0, -WALL, W + RW, 0), { shape: 'rect' });
-      k2.mat.paint(ctx, 'glass', R(0, HGT, W + RW, HGT + WALL), { shape: 'rect' });
-      k2.mat.paint(ctx, 'glass', R(W, 0, W + RW, hy0), { shape: 'rect' });
-      k2.mat.paint(ctx, 'glass', R(W, hy1, W + RW, HGT), { shape: 'rect' });
-      // the evacuated receiver
-      k2.mat.paint(ctx, 'glass', R(RX0, RY1, XP, RY1 + WALL), { shape: 'rect' });
-      k2.mat.paint(ctx, 'glass', R(RX0, RY0 - WALL, XP, RY0), { shape: 'rect' });
-      // the cold plate and its cooling pipe
-      k2.mat.paint(ctx, 'copper', R(XP + 0.15, RY1 + WALL + 0.2, XP + 0.45, 11.2), { shape: 'rect', axis: 'v' });
-      k2.mat.paint(ctx, 'copper', R(XP - 0.1, 11.0, XP + 0.7, 11.5), { shape: 'round' });
-      k2.mat.paint(ctx, 'copper', R(XP, RY0 - WALL - 0.2, XP + 0.6, RY1 + WALL + 0.2), { shape: 'rect', axis: 'v' });
+      // the evacuated chamber, its cold copper collector and steel shell
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rs0, -Math.PI / 2, Math.PI / 2, false); ctx.closePath();
+      ctx.fillStyle = g.rgba('neutral', 0.07); ctx.fill(); ctx.restore();
+      paintRing(g, k2, 'steel', cx, cy, rs0, rs1);
+      paintRing(g, k2, 'copper', cx, cy, Rp, rc1);
+      g.region('vacuum chamber', { x: cx + wp, y: cy - Rp, w: Rp - wp, h: 2 * Rp });
+      g.region('collector plate', { x: cx, y: cy - rc1, w: rc1, h: 2 * rc1 });
+      g.region('escaped molecules', { x: cx + Rp * 0.72, y: cy - Rp * 0.6, w: rc1 - Rp * 0.72, h: Rp * 1.2 });
 
-      const flaskR = g.region('flask', R(-WALL, -WALL, W + RW, HGT + WALL));
-      const recvR = g.region('receiver', R(RX0, RY0 - WALL, XP, RY1 + WALL));
-      g.region('pinhole', R(W - 0.4, hy0 - 0.4, W + RW + 0.5, hy1 + 0.4));
-      g.region('cold plate', R(XP, RY0 - WALL - 0.2, XP + 0.7, 11.5));
-      g.region('escaped molecules', R(XP - 2.8, RY0, XP, RY1));
+      // the glass flask (open on the right, where the steel wall closes it)
+      ctx.save(); ctx.beginPath();
+      ctx.rect(X0 - gt, Yt - gt, (X1 - X0) + gt, (Yb - Yt) + 2 * gt);
+      ctx.rect(X0, Yt, X1 - X0, Yb - Yt);
+      ctx.clip('evenodd');
+      k2.mat.paint(ctx, 'glass', { x: X0 - gt, y: Yt - gt, w: (X1 - X0) + gt, h: (Yb - Yt) + 2 * gt }, { shape: 'rect' });
+      ctx.restore();
+      g.rect(X0, Yt, X1 - X0, Yb - Yt, { fill: g.rgba('neutral', 0.05) });
+      const gs = k2.mat.stroke('glass');
+      g.path([[X1, Yt - gt], [X0 - gt, Yt - gt], [X0 - gt, Yb + gt], [X1, Yb + gt]], { color: gs, width: 1.5 });
+      g.path([[X1, Yt], [X0, Yt], [X0, Yb], [X1, Yb]], { color: gs, width: 1 });
+      g.region('flask', { x: X0 - gt, y: Yt - gt, w: (X1 - X0) + gt, h: (Yb - Yt) + 2 * gt });
 
-      // molecules: in the flask, crossing the vacuum, stuck on the plate (with a puff as each lands)
-      const rH = Math.max(v.len(0.16), 4), rO = Math.max(v.len(0.24), 6);
+      const rr = [Math.max(2.6, big * 0.0042), Math.max(4, big * 0.0068)];
+      // molecules stuck on the collector: a thin frost on its inner face
+      for (const m of s.mol) {
+        if (m.st !== 2) continue;
+        const ang = Math.atan2(m.y - YC, m.x - W), rad = Rp - rr[m.sp] - L(m.dep);
+        g.dot(cx + rad * Math.cos(ang), cy - rad * Math.sin(ang), rr[m.sp], COL[m.sp]);
+      }
+
+      // the thin steel wall with the pinhole
+      const hTop = v.y(YC + s.hole / 2), hBot = v.y(YC - s.hole / 2);
+      const pTop = cy - rs1 - 4, pBot = cy + rs1 + 4;
+      k2.mat.paint(ctx, 'steel', { x: X1, y: pTop, w: wp, h: hTop - pTop }, { shape: 'rect' });
+      k2.mat.paint(ctx, 'steel', { x: X1, y: hBot, w: wp, h: pBot - hBot }, { shape: 'rect' });
+      g.region('thin wall', { x: X1 - 2, y: pTop, w: wp + 4, h: pBot - pTop });
+      g.region('pinhole', { x: X1 - 8, y: hTop - 8, w: wp + 16, h: (hBot - hTop) + 16 });
+
+      // molecules inside and in flight
       let firstH = null, firstO = null;
-      for (const m of s.mols) {
-        const r = m.k ? rO : rH, col = m.k ? PAL.o2 : PAL.h2;
-        let x = m.x;
-        if (m.st === 2) x = XP - (m.k ? 0.24 : 0.16) - Math.min(m.d, 12) * 0.2;
-        const X = v.x(x), Y = v.y(m.y);
-        if (m.st === 2) {
-          const age = s.t - m.tl;
-          if (age >= 0 && age < 0.5) {
-            const a = 1 - age / 0.5;
-            g.circle(v.x(XP), Y, r + (1 - a) * r * 2.2, { color: col, width: 1.5, alpha: 0.8 * a });
-          }
-        }
-        g.ball(X, Y, r, { color: col, shadow: false });
-        if (!m.k && !firstH) firstH = [X, Y];
-        if (m.k && !firstO) firstO = [X, Y];
+      for (const m of s.mol) {
+        if (m.st === 2) continue;
+        const r0 = rr[m.sp];
+        const x = m.st === 0 ? X0 + r0 + (m.x / W) * (X1 - X0 - 2 * r0) : v.x(m.x);
+        const y = m.st === 0 ? Yb - r0 - (m.y / H) * (Yb - Yt - 2 * r0) : v.y(m.y);
+        g.dot(x, y, rr[m.sp], COL[m.sp]);
+        if (m.st === 0) { if (m.sp === 0 && !firstH) firstH = [x, y]; if (m.sp === 1 && !firstO) firstO = [x, y]; }
       }
-      if (firstH) g.region('a hydrogen molecule', { x: firstH[0] - rH - 3, y: firstH[1] - rH - 3, w: 2 * rH + 6, h: 2 * rH + 6 });
-      if (firstO) g.region('an oxygen molecule', { x: firstO[0] - rO - 3, y: firstO[1] - rO - 3, w: 2 * rO + 6, h: 2 * rO + 6 });
+      if (firstH) g.region('a hydrogen molecule', { x: firstH[0] - rr[0] - 5, y: firstH[1] - rr[0] - 5, w: 2 * rr[0] + 10, h: 2 * rr[0] + 10 });
+      if (firstO) g.region('an oxygen molecule', { x: firstO[0] - rr[1] - 5, y: firstO[1] - rr[1] - 5, w: 2 * rr[1] + 10, h: 2 * rr[1] + 10 });
 
-      // the shutter over the hole until the run starts (fades as Play opens the hole)
-      if (s.t < 0.3) {
-        ctx.save(); ctx.globalAlpha = 1 - s.t / 0.3;
-        k2.mat.paint(ctx, 'steel', R(W + RW, hy0 - 0.35, W + RW + 0.3, hy1 + 0.35), { shape: 'rect', axis: 'v' });
-        ctx.restore();
+      // a puff where each molecule lands, on its landing
+      for (const pf of s.puffs) {
+        const a = s.t - pf.t;
+        if (a < 0 || a > 1.2) continue;
+        g.circle(v.x(pf.x), v.y(pf.y), rr[pf.sp] + 3 + a * 12, { color: COL[pf.sp], width: 1.5, alpha: Math.max(0, 1 - a / 1.2) });
       }
 
-      // how much of each gas is left: one still label beside the flask
-      const pH = Math.round(100 * q.fracH), pO = Math.round(100 * q.fracO);
-      const leftTxt = p.gas === 'mix' ? `left: H_2 ${pH}%, O_2 ${pO}%`
-        : (p.gas === 'h2' ? `H_2 left ${pH}%` : `O_2 left ${pO}%`);
-
-      // still names beside the still parts
-      let plateTxt = 'cold plate';
-      if (q.plateCount > 0) {
-        plateTxt = p.gas === 'mix' ? `escaped gas: ${Math.round(q.plateH2Pct)}% H_2`
-          : (p.gas === 'h2' ? 'escaped gas: all H_2' : 'escaped gas: all O_2');
+      // still labels
+      const hasH = s.n0[0] > 0, hasO = s.n0[1] > 0;
+      const parts = (a, b) => [hasH ? 'H_2 ' + a : null, hasO ? 'O_2 ' + b : null].filter(Boolean).join(' · ');
+      const rowY = Yt - gt - 10;
+      g.label('walls ' + Math.round(p.temp) + ' K', X0 - gt, rowY, { anchor: 'sw', size: 13, color: 'inkMid' });
+      g.region('wall temperature', { x: X0 - gt, y: rowY - 20, w: 110, h: 22 });
+      g.label('t = ' + Math.round(s.t) + ' s', X1 - 6, rowY, { anchor: 'se', size: 13, font: 'mono' });
+      g.region('clock', { x: X1 - 90, y: rowY - 20, w: 86, h: 22 });
+      const insideText = 'inside  ' + parts(s.n0[0] - s.esc[0], s.n0[1] - s.esc[1]);
+      const inX = (X0 + X1) / 2;
+      g.label(insideText, inX, rowY, { anchor: 's', size: 13 });
+      g.region('count inside', { x: inX - insideText.length * 3.7 - 4, y: rowY - 22, w: insideText.length * 7.4 + 8, h: 24 });
+      const escText = 'escaped  ' + parts(s.esc[0], s.esc[1]);
+      const escX = cx + Rp * 0.45, escY = cy - rs1 - 8;
+      g.label(escText, escX, escY, { anchor: 's', size: 13 });
+      g.region('escaped count', { x: escX - escText.length * 3.7 - 4, y: escY - 22, w: escText.length * 7.4 + 8, h: 24 });
+      k2.callout(g, 'pinhole ' + kit.fmt(p.area, 2, 'mm²'), 'pinhole', { side: 's', avoid: [{ x: X0, y: Yt, w: X1 - X0, h: Yb - Yt }, { x: cx + wp, y: cy - rs1, w: rs1, h: 2 * rs1 }] });
+      // time constants (a spoiler before the first prediction: staged, and bound to the tutor setting)
+      const tutorOn = !!(kit.tutor && kit.tutor.timeConstants);
+      if (tutorOn || (!kit.free && kit.step >= 6)) {
+        const tq = phys(p);
+        const tauText = 'τ: ' + [hasH ? 'H_2 ' + fmtTau(tq.tauH) : null, hasO ? 'O_2 ' + fmtTau(tq.tauO) : null].filter(Boolean).join(' · ');
+        g.label(tauText, escX, escY - 22, { anchor: 's', size: 13 });
       }
-      const avoid = [flaskR, recvR];
-      k2.callout(g, 'pinhole', 'pinhole', { side: 'n', avoid });
-      k2.callout(g, leftTxt, 'flask', { side: 'n', avoid: [recvR] });
-      k2.callout(g, 'vacuum', 'receiver', { side: 's', avoid: [flaskR] });
-      k2.callout(g, plateTxt, 'cold plate', { side: 'n', avoid });
 
-      const items = [];
-      if (ph.has.h2) items.push({ text: 'hydrogen', color: PAL.h2, mark: 'dot' });
-      if (ph.has.o2) items.push({ text: 'oxygen', color: PAL.o2, mark: 'dot' });
-      g.key(items);
+      g.key([
+        { text: 'hydrogen, H_2', color: PAL.h2, mark: 'dot' },
+        { text: 'oxygen, O_2', color: PAL.o2, mark: 'dot' }
+      ]);
     },
 
     graph(g, s, p, q, kit) {
-      const ph = phys(p);
+      // the graph card is a light card in every setting: lay its own pale ground so it never reads dark
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const r = g.inset(null, 12, 14, 46, 62);
-      const v = g.view({ x0: 0, x1: T_AXIS, y0: 0, y1: 1.05 }, r);
-      const tStep = 20;
-      const tLabels = [];
-      for (let x = 0; x <= T_AXIS + 1e-9; x += tStep) tLabels.push(x);
-      g.axes(v, { x: { step: tStep, labels: tLabels, grid: tStep, title: 'time (s)', decimals: 0 },
-                  y: { labels: [0, 0.25, 0.5, 0.75, 1], title: 'fraction left', decimals: 2 } });
-      g.region('leak graph', v.rect);
-      const E = Math.exp(-1);
-      g.line(v.x(0), v.y(E), v.x(T_AXIS), v.y(E), { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.8 });
-      g.label('1/e', v.x(T_AXIS) - 4, v.y(E) - 3, { anchor: 'se', size: 12, color: 'muted' });
-      g.region('1/e line', { x: v.x(0), y: v.y(E) - 6, w: v.x(T_AXIS) - v.x(0), h: 12 });
+      const r = g.inset(null, 12, 16, 46, 62);
+      const tEnd = s.tEnd;
+      const v = g.view({ x0: 0, x1: tEnd, y0: 0, y1: 1.05 }, r);
+      const step = niceStep(tEnd / 5);
+      g.axes(v, {
+        x: { step, labels: step, title: 'time (s)', decimals: 0 },
+        y: { step: 0.25, labels: [0, 0.25, 0.5, 0.75, 1], title: 'fraction left', decimals: 2 }
+      });
+      g.region('fraction graph', v.rect);
+      g.line(v.x(0), v.y(E1), v.x(tEnd), v.y(E1), { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.8 });
+      g.label('1/e', v.x(tEnd) - 4, v.y(E1) - 3, { anchor: 'se', size: 12, color: 'muted' });
+      g.region('1/e line', { x: v.rect.x, y: v.y(E1) - 6, w: v.rect.w, h: 12 });
+      g.pickArea('time on the graph', v.rect, { view: v, axis: 'x', snap: (x) => Math.max(0, Math.min(tEnd, Math.round(x))) });
 
-      // the kept run: faint, shifted a few px so equal runs stay apart
-      if (kit.kept && kit.kept.p) {
-        const kp = kit.kept.p, kph = phys(kp), kt = Math.min(T_AXIS, (kit.kept.q && kit.kept.q.t) || (kit.kept.s && kit.kept.s.t) || 0);
-        if (kt > 0) {
-          const kv = g.view({ x0: 0, x1: T_AXIS, y0: 0, y1: 1.05 }, { x: r.x, y: r.y + 3, w: r.w, h: r.h });
-          const ks = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
-          if (kph.has.h2) g.plot(kv, (t) => Math.exp(-t / kph.tauH), Object.assign({}, ks, { x0: 0, x1: kt }));
-          if (kph.has.o2) g.plot(kv, (t) => Math.exp(-t / kph.tauO), Object.assign({}, ks, { x0: 0, x1: kt }));
-          if (g.drewKept) g.drewKept(kv.rect);
+      // the kept run, faint, on the same axes
+      const K = kit.kept;
+      if (K && K.s && K.s.ht && K.s.ht.length > 1) {
+        const ks = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
+        const xs = [], hs = [], os = [];
+        for (let i = 0; i < K.s.ht.length; i++) { if (K.s.ht[i] > tEnd) break; xs.push(K.s.ht[i]); hs.push(K.s.hF[i]); os.push(K.s.oF[i]); }
+        if (xs.length > 1) {
+          if (K.s.n0 && K.s.n0[0]) g.series(v, xs, hs, ks);
+          if (K.s.n0 && K.s.n0[1]) g.series(v, xs, os, ks);
+          g.drewKept(v.rect);
         }
       }
 
-      // this run, drawn as it goes, from the exponential law
-      const gases = [];
-      if (ph.has.h2) gases.push({ tau: ph.tauH, col: PAL.h2, name: 'hydrogen', at: 1.6 });
-      if (ph.has.o2) gases.push({ tau: ph.tauO, col: PAL.o2, name: 'oxygen', at: 0.5 });
-      for (const G of gases) {
-        const f = (t) => Math.exp(-t / G.tau);
-        if (s.t > 0) g.plot(v, f, { x0: 0, x1: s.t, color: G.col, width: 2.5, samplesPerPx: 2 });
-        if (s.t >= G.tau) g.circle(v.x(G.tau), v.y(E), 5, { color: G.col, width: 2 });
-        const ta = G.at * G.tau;
-        if (s.t >= ta && ta <= ph.tEnd) g.label(G.name, v.x(ta) + 6, v.y(f(ta)) - 6, { anchor: 'sw', size: 12, color: 'inkMid' });
-        g.dot(v.x(s.t), v.y(f(s.t)), 5, G.col, true);
+      const has = [s.n0[0] > 0, s.n0[1] > 0];
+      const fr = [q.hFraction, q.oFraction];
+      const ys = [s.hF, s.oF];
+      for (let i = 0; i < 2; i++) {
+        if (!has[i]) continue;
+        if (s.ht.length > 1) g.series(v, s.ht, ys[i], { color: COL[i], width: 2.5 });
+        if (s.tauM[i]) {
+          const x = v.x(s.tauM[i]);
+          g.line(x, v.y(E1), x, v.y(0), { color: COL[i], width: 1, dash: [2, 4] });
+          g.dot(x, v.y(E1), 5, COL[i]);
+          g.label('τ', x, v.y(E1) - 8, { anchor: 's', size: 12, color: COL[i] });
+        }
+        g.dot(v.x(s.t), v.y(fr[i]), 4, COL[i]);
       }
-      if (g.pickArea) g.pickArea('time', v.rect, { view: v, axis: 'x', snap: (x) => (x >= 0 && x <= ph.tEnd ? Math.round(x) : null) });
-    },
-  },
+      if (has[0] && has[1]) {
+        const lx = r.x + r.w - 92, ly = v.y(0.8);
+        g.line(lx, ly, lx + 18, ly, { color: PAL.h2, width: 2.5 });
+        g.label('hydrogen', lx + 24, ly, { anchor: 'w', size: 12 });
+        g.line(lx, ly + 18, lx + 18, ly + 18, { color: PAL.o2, width: 2.5 });
+        g.label('oxygen', lx + 24, ly + 18, { anchor: 'w', size: 12 });
+      }
+    }
+  }
 });</script>
 
 <script id="fermi-clipaudio">
@@ -6327,25 +6393,25 @@ const cgSteps = [
     sel: "#box-gas",
     mode: "hide",
     title: "Gas in the flask",
-    text: "Fills the flask with hydrogen, oxygen, or an equal mix of the two."
-  },
-  {
-    sel: "#box-temperature",
-    mode: "hide",
-    title: "Temperature",
-    text: "Sets the gas temperature, 100 to 900 K; the flask refills and waits for Play."
+    text: "Chooses hydrogen, oxygen or an equal mix of both in the flask."
   },
   {
     sel: "#box-area",
     mode: "hide",
     title: "Hole area",
-    text: "Sets the pinhole's area, 0.05 to 0.5 mm²; the flask refills and waits for Play."
+    text: "Sets the pinhole's area, 0.05 to 0.4 mm²; the run restarts."
+  },
+  {
+    sel: "#box-temp",
+    mode: "hide",
+    title: "Temperature",
+    text: "Sets the temperature the walls hold the gas at, 150 to 600 K."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Hydrogen left, Oxygen left."
+    text: "Live values: Hydrogen left in flask, Oxygen left in flask."
   },
   {
     sel: null,
@@ -6546,9 +6612,10 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Fills the flask half and half at 300 K with a 0.20 mm² hole and opens it.", scene: {"gas":"mix","temperature":300,"area":0.2,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Fills the flask with the half-and-half mix and opens the hole.", scene: {"gas":"mix","area":0.1,"temp":300,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } },
+  "see2": { msg: "Widens the hole to 0.40 mm² with the half-and-half mix and opens it.", scene: {"gas":"mix","area":0.4,"temp":300,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"scene","region":"pinhole","label":"the pinhole"},null,{"target":"scene","region":"cold plate","label":"escaped gas lands here"},{"target":"graph","region":"leak graph","label":"two exponential decays"},null,{"target":"scene","region":"flask","label":"watch the pace"},{"target":"graph","region":"leak graph","label":"both curves move together"},{"target":"scene","region":"cold plate","label":"enriched in hydrogen"}];</script>
+window.__giSpots = [{"target":"scene","region":"pinhole","label":"the pinhole"},null,{"target":"graph","region":"fraction graph","label":"fraction of each gas left"},{"target":"scene","region":"collector plate","label":"mostly hydrogen escaped"},null,null,{"target":"scene","region":"pinhole","label":"both τ scale as 1/A"},{"target":"scene","region":"collector plate","label":"the escaped gas"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -7107,8 +7174,8 @@ window.__giSpots = [{"target":"scene","region":"pinhole","label":"the pinhole"},
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to gas through a pinhole.',
-'One flask holds hydrogen and oxygen side by side, with a tiny hole into vacuum. Which gas gets out faster, and by how much?',    'Choose how you would like to begin.',
+'Welcome to leak through a pinhole.',
+'A flask holds hydrogen and oxygen, with one tiny hole opening onto a vacuum. Which gas gets out faster, and why?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7673,106 +7740,72 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>
-/* Effusion · figure colours: the sim's own hydrogen / oxygen / copper hues, dark and light */
-.fx-h{fill:#7cc4f0;} .fx-o{fill:#f26b6b;} .fx-cu{fill:#d08a4a;}
-.sx-h{stroke:#7cc4f0;} .sx-o{stroke:#f26b6b;}
-html[data-theme="light"] .fx-h, body.light-theme .fx-h{fill:#2f8fd8;}
-html[data-theme="light"] .fx-o, body.light-theme .fx-o{fill:#d23a3a;}
-html[data-theme="light"] .fx-cu, body.light-theme .fx-cu{fill:#b87333;}
-html[data-theme="light"] .sx-h, body.light-theme .sx-h{stroke:#2f8fd8;}
-html[data-theme="light"] .sx-o, body.light-theme .sx-o{stroke:#d23a3a;}
-.phys-art .ps-eqn{font-family:"STIX Two Text",Georgia,serif;font-size:1.12em;text-align:center;margin:.3em 0;line-height:1.5;}
-.phys-art #phys-live:empty{display:none;}
+/* Effusion · the sheet's equation lines and figure colours (the sim's own blue, red and copper), dark and light */
+.ef-eq{margin:.25em 0;text-align:center;font-family:"STIX Two Text",Georgia,serif;font-size:1.12em;line-height:1.6;}
+.ef-hd{fill:#0284c7;} .ef-od{fill:#dc2626;}
+.ef-hl{stroke:#38bdf8;} .ef-ol{stroke:#f87171;} .ef-cus{stroke:#d97706;}
+.ef-h{fill:#38bdf8;} .ef-o{fill:#f87171;} .ef-cut{fill:#f59e0b;}
+html[data-theme="light"] .ef-hd, body.light-theme .ef-hd{fill:#0284c7;}
+html[data-theme="light"] .ef-od, body.light-theme .ef-od{fill:#dc2626;}
+html[data-theme="light"] .ef-hl, body.light-theme .ef-hl{stroke:#0284c7;}
+html[data-theme="light"] .ef-ol, body.light-theme .ef-ol{stroke:#dc2626;}
+html[data-theme="light"] .ef-cus, body.light-theme .ef-cus{stroke:#b45309;}
+html[data-theme="light"] .ef-h, body.light-theme .ef-h{fill:#0369a1;}
+html[data-theme="light"] .ef-o, body.light-theme .ef-o{fill:#b91c1c;}
+html[data-theme="light"] .ef-cut, body.light-theme .ef-cut{fill:#b45309;}
+.ps-chip.ps-box{border-color:currentColor;opacity:.7;}
 </style>
 <script>
 (function(){
   'use strict';
   /* the sim's own constants and formula: tau = 4V/(A<v>), <v> = sqrt(8kT/(pi m)) */
-  var KB=1.380649e-23, AMU=1.66053907e-27, V_FLASK=1.0e-3, MASS={h2:2,o2:32};
-  function taus(T,areaMm2){
-    var mean=function(m){return Math.sqrt(8*KB*T/(Math.PI*m*AMU));};
-    var A=areaMm2*1e-6;
-    return {h:4*V_FLASK/(A*mean(MASS.h2)), o:4*V_FLASK/(A*mean(MASS.o2))};
-  }
+  var KB = 1.380649e-23, AMU = 1.66053907e-27, VOL = 1.0e-3, MASS = [2 * AMU, 32 * AMU];
+  function tauOf(area, temp, i){ var v = Math.sqrt(8 * KB * temp / (Math.PI * MASS[i])); return 4 * VOL / (area * 1e-6 * v); }
+  function fmtTau(t){ return t < 10 ? t.toFixed(1) + ' s' : Math.round(t) + ' s'; }
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : null; }
   function cur(){
-    var K=window.__kit, p=(K&&K.p)||{};
-    var T=(p.temperature!=null&&!isNaN(+p.temperature))?+p.temperature:300;
-    var a=(p.area!=null&&!isNaN(+p.area))?+p.area:0.2;
-    return {gas:p.gas||'mix', temperature:T, area:a};
+    var p = (window.__kit && window.__kit.p) || {};
+    var a = num(p.area), T = num(p.temp), ea, et;
+    if (a === null) { ea = document.getElementById('p-area'); if (ea && 'value' in ea) a = num(ea.value); }
+    if (T === null) { et = document.getElementById('p-temp'); if (et && 'value' in et) T = num(et.value); }
+    return (a !== null && T !== null) ? { area: a, temp: T } : null;
   }
-  function f1(x){return x.toFixed(1);}
+  /* §05 · the time constants at the student's own settings */
+  function refresh(){
+    var el = document.getElementById('ps-tau'); if (!el) return;
+    var c = cur(); if (!c) return;
+    el.innerHTML = '<b>At your settings</b> (hole ' + c.area.toFixed(2) + ' mm², ' + Math.round(c.temp) + ' K): τ = <b>' +
+      fmtTau(tauOf(c.area, c.temp, 0)) + '</b> for hydrogen, <b>' + fmtTau(tauOf(c.area, c.temp, 1)) + '</b> for oxygen.';
+  }
+  window.__psRefresh = refresh;
+  document.addEventListener('input', function(){ setTimeout(refresh, 0); }, true);
+  document.addEventListener('change', function(){ setTimeout(refresh, 0); }, true);
+
+  /* the hero view: "panel-<id>" for the manifest's panels (scene, graph) */
   function view(id){
-    var sel=document.getElementById('kit-view'); if(!sel) return;
-    var want=id;
-    if(sel.options){
-      var ok=false;
-      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===want){ok=true;break;} }
-      if(!ok) want='all';
-    }
-    sel.value=want; sel.dispatchEvent(new Event('change'));
-  }
-  function sc(over){
-    var c=cur(), o={gas:c.gas, temperature:c.temperature, area:c.area, launch:true};
-    for(var k in over) o[k]=over[k];
-    return o;
-  }
-  function tauTxt(T,a){
-    var t=taus(T,a);
-    return '\u03c4(H\u2082) = <b>'+f1(t.h)+' s</b>, \u03c4(O\u2082) = <b>'+f1(t.o)+' s</b>, ratio <b>'+(t.o/t.h).toFixed(1)+'</b>';
+    var sel = document.getElementById('kit-view'); if (!sel) return;
+    var want = 'panel-' + id, ok = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === want) ok = true;
+    if (!ok) return;
+    sel.value = want;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  window.__psShow={
-    setup:{
-      scene:function(){return sc({gas:'mix'});},
-      run:function(){view('panel-scene');},
-      msg:function(){var c=cur();return 'Half and half at <b>'+c.temperature+' K</b> with a <b>'+c.area.toFixed(2)+' mm\u00b2</b> hole; the hole is open.';}
-    },
-    arrivals:{
-      scene:function(){return sc({gas:'mix',temperature:300,area:0.2});},
-      run:function(){view('panel-scene');},
-      msg:'Half and half at <b>300 K</b> with a <b>0.20 mm\u00b2</b> hole; the hole is open.'
-    },
-    expo:{
-      scene:function(){return sc({gas:'h2',temperature:300,area:0.2});},
-      run:function(){view('panel-graph');},
-      msg:function(){return 'Hydrogen alone at <b>300 K</b>, <b>0.20 mm\u00b2</b>: \u03c4 = <b>'+f1(taus(300,0.2).h)+' s</b>.';}
-    },
-    graham:{
-      scene:function(){return sc({gas:'mix',temperature:300,area:0.2});},
-      run:function(){view('panel-graph');},
-      msg:function(){return 'Half and half at 300 K, 0.20 mm\u00b2: '+tauTxt(300,0.2)+'.';}
-    },
-    hot:{
-      scene:function(){return sc({gas:'mix',temperature:900});},
-      run:function(){view('panel-graph');},
-      msg:function(){var c=cur();return '900 K, '+c.area.toFixed(2)+' mm\u00b2: '+tauTxt(900,c.area)+'.';}
-    },
-    wide:{
-      scene:function(){return sc({gas:'mix',area:0.5});},
-      run:function(){view('panel-scene');},
-      msg:function(){var c=cur();return c.temperature+' K, 0.50 mm\u00b2: '+tauTxt(c.temperature,0.5)+'.';}
-    },
-    plate:{
-      scene:function(){return sc({gas:'mix',temperature:300,area:0.2});},
-      run:function(){view('panel-scene');},
-      msg:'Half and half at <b>300 K</b>, <b>0.20 mm\u00b2</b>. The first gas out is 80% hydrogen on average.'
-    }
+  window.__psShow = {
+    setup:   { msg: 'The half-and-half mix at <b>0.10 mm²</b> and <b>300 K</b>, with the hole open.',
+               scene: { gas: 'mix', area: 0.1, temp: 300, launch: true }, run() { view('scene'); } },
+    single:  { msg: 'Hydrogen alone, hole <b>0.10 mm²</b>, <b>300 K</b>, with the graph in view.',
+               scene: { gas: 'h2', area: 0.1, temp: 300, launch: true }, run() { view('graph'); } },
+    race:    { msg: 'The half-and-half mix at <b>0.10 mm²</b> and <b>300 K</b>, with the graph in view.',
+               scene: { gas: 'mix', area: 0.1, temp: 300, launch: true }, run() { view('graph'); } },
+    wide:    { msg: 'The mix through a <b>0.40 mm²</b> hole at <b>300 K</b>: four times the opening area.',
+               scene: { gas: 'mix', area: 0.4, temp: 300, launch: true }, run() { view('graph'); } },
+    hot:     { msg: 'The mix at <b>600 K</b>, hole <b>0.10 mm²</b>: twice the opening temperature.',
+               scene: { gas: 'mix', area: 0.1, temp: 600, launch: true }, run() { view('graph'); } },
+    escaped: { msg: 'The mix at <b>0.10 mm²</b> and <b>300 K</b>: read the escaped counts above the chamber.',
+               scene: { gas: 'mix', area: 0.1, temp: 300, launch: true }, run() { view('scene'); } }
   };
-
-  /* the live line in section 06: the time constants at the student's own settings */
-  function refreshLive(){
-    var el=document.getElementById('phys-live'); if(!el) return;
-    var c=cur();
-    el.innerHTML='<b>At your settings</b> ('+c.temperature+' K, '+c.area.toFixed(2)+' mm\u00b2): '+tauTxt(c.temperature,c.area)+'.';
-  }
-  window.__psRefresh=refreshLive;
-  window.__psSnapshot=function(){
-    var c=cur();
-    return 'Your snapshot when you saved this: <b>'+c.temperature+' K</b>, hole <b>'+c.area.toFixed(2)+' mm\u00b2</b> \u2192 '+tauTxt(c.temperature,c.area)+'.';
-  };
-  var bd=document.getElementById('phys-backdrop');
-  if(bd) new MutationObserver(function(){ if(bd.classList.contains('open')) refreshLive(); }).observe(bd,{attributes:true,attributeFilter:['class']});
-  refreshLive();
+  refresh();
 })();
 </script>
 <style id="sb-sheet-head">

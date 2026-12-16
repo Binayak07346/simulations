@@ -1045,7 +1045,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heating a Gas</title>
+<title>Molar Heat Capacity</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: the heat one mole of gas takes per kelvin, for helium or nitrogen, with the piston pinned or free</h2>
+        <h2>About: how much heat one mole of gas takes per kelvin, with its volume or its pressure held fixed</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A glass cylinder on a lab bench holding 1 mol of gas, drawn as a few dozen molecules (helium atoms or nitrogen dumbbells). It has a heater coil in its base and a steel piston carrying a weight. A pin through the wall either holds the piston or is pulled out so the piston can rise. A thermometer and a pressure gauge are fixed to the cylinder. The card shows the heat that has gone in, split into equal boxes.</dd>
-  <dt>Controls</dt><dd>Gas: helium or nitrogen. Hold fixed: volume (pin in, piston held) or pressure (pin out, piston and weight free to rise). Changing either starts the run again from 300 K and 1 atm, paused. ▶ Play switches the heater on until exactly 500 J has gone in.</dd>
-  <dt>Measured</dt><dd>Heat in counts the joules the heater has delivered. The thermometer and the gauge read the gas's temperature and pressure. Heat per kelvin is the heat in divided by the temperature rise. The model is an ideal gas, heated slowly, with no heat lost to the glass or the room.</dd>
+  <dt>On screen</dt><dd>A glass cylinder on a lab bench holding 1 mol of gas at 300 K and 101.3 kPa (24.6 L), with a copper heater coil in its base, a steel piston and weight on top and a locking pin through the guide. Enlarged molecules fly inside: helium as single spheres, nitrogen as two-atom dumbbells that also tumble. A thermometer and a pressure gauge sit on the cylinder, litre marks run up its side, and a stacked energy bar beside it fills with where the heat goes. The graph card plots the gas temperature against the heat supplied so far.</dd>
+  <dt>Controls</dt><dd>Gas picks helium or nitrogen. Hold fixed picks the volume (pin in, piston locked) or the pressure (pin out, piston free, pressed down by the air above and its weight). Heat supplied sets the total heat, 200 to 2000 J. ▶ Play turns on the heater, which delivers the heat at a steady rate; any change starts a fresh run at 300 K.</dd>
+  <dt>Measured</dt><dd>The temperature rise, pressure and volume come from the ideal gas law and the first law for one mole; the heat capacity is C = Q/ΔT, the heat delivered so far divided by the rise so far.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,7 +1840,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Heating a Gas</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
+      <div class="phys-title"><div class="phys-title-row"><h2>Molar Heat Capacity</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
       <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
@@ -1850,68 +1850,61 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 01 · AT A GLANCE ============ -->
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">One mole of gas starts at 300 K and 1 atm, and a heater puts exactly 500 J into it. You choose the gas and whether the piston is pinned or free, and the thermometer shows how far the temperature rises.</p>
+<p class="lede">A heater pours a set amount of heat into one mole of gas in a glass cylinder, and a thermometer records how far it warms. The sim follows every joule: into the molecules' flight, into their tumbling, or into work lifting the piston.</p>
 <div class="ps-glance">
 <div class="ps-card"><h4>What you’ll learn</h4><ul class="pts">
-<li>What “heat per kelvin” measures, and how to read it off a run.</li>
-<li>How the shape of a molecule decides where heat can go.</li>
-<li>Where the heat goes when the piston is free to rise.</li>
-<li>How C<sub>V</sub> and C<sub>P</sub> of an ideal gas are related.</li>
+<li>How the temperature rise for a given heat depends on the shape of the molecules.</li>
+<li>How freeing the piston changes where the heat goes and what the gauge reads.</li>
+<li>How the measured heat capacity C = Q/ΔT compares with the gas constant R.</li>
+<li>Why the amount of heat supplied leaves the heat capacity unchanged.</li>
 </ul></div>
 <div class="fig f0">
-<svg viewBox="0 0 300 192" role="img" aria-label="A glass cylinder on a bench holding one mole of gas, with a heater coil in its base, a steel piston carrying a weight, a pin through the wall above the piston, a thermometer on the right and a pressure gauge on the left">
-<line x1="10" y1="172" x2="290" y2="172" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
-<rect x="96" y="160" width="108" height="12" rx="3" fill="currentColor" opacity=".25"/>
-<rect x="106" y="76" width="88" height="84" class="hgf-mol" fill="#0891b2" opacity=".08"/>
-<line x1="105" y1="32" x2="105" y2="160" stroke="currentColor" stroke-width="2" opacity=".55"/>
-<line x1="195" y1="32" x2="195" y2="160" stroke="currentColor" stroke-width="2" opacity=".55"/>
-<rect x="106" y="66" width="88" height="10" fill="currentColor" opacity=".45"/>
-<rect x="128" y="42" width="44" height="24" rx="3" fill="currentColor" opacity=".7"/>
-<rect x="145" y="36" width="10" height="6" rx="2" fill="currentColor" opacity=".7"/>
-<line x1="86" y1="62" x2="116" y2="62" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-<circle cx="82" cy="62" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<g class="hgf-mol" fill="#0891b2">
-<circle cx="122" cy="98" r="4"/><circle cx="150" cy="136" r="4"/><circle cx="176" cy="100" r="4"/>
-<circle cx="130" cy="146" r="4"/><circle cx="166" cy="124" r="4"/><circle cx="140" cy="118" r="4"/>
-</g>
-<path d="M114,156 L120,150 L126,156 L132,150 L138,156 L144,150 L150,156 L156,150 L162,156 L168,150 L174,156 L180,150 L186,156" fill="none" class="hgs-heat" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="186" cy="138" r="4" class="hgf-th" fill="#dc2626"/>
-<line x1="190" y1="138" x2="238" y2="138" class="hgs-th" stroke="#dc2626" stroke-width="2"/>
-<rect x="235" y="48" width="6" height="92" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
-<rect x="236.5" y="100" width="3" height="38" class="hgf-th" fill="#dc2626"/>
-<g stroke="currentColor" stroke-width="1" opacity=".5">
-<line x1="242" y1="60" x2="246" y2="60"/><line x1="242" y1="72" x2="246" y2="72"/><line x1="242" y1="84" x2="246" y2="84"/>
-<line x1="242" y1="96" x2="246" y2="96"/><line x1="242" y1="108" x2="246" y2="108"/><line x1="242" y1="120" x2="246" y2="120"/><line x1="242" y1="132" x2="246" y2="132"/>
-</g>
-<line x1="80" y1="118" x2="105" y2="118" stroke="currentColor" stroke-width="3" opacity=".5"/>
-<circle cx="60" cy="118" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="60" y1="118" x2="52" y2="104" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-<circle cx="60" cy="118" r="2.5" fill="currentColor"/>
-<text x="60" y="132" font-size="8" text-anchor="middle" fill="currentColor" opacity=".7">atm</text>
-<line x1="76" y1="44" x2="127" y2="50" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
-<line x1="76" y1="79" x2="106" y2="72" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
-<text x="74" y="47" font-size="10" text-anchor="end" fill="currentColor">weight</text>
-<text x="74" y="65" font-size="10" text-anchor="end" fill="currentColor">pin</text>
-<text x="74" y="82" font-size="10" text-anchor="end" fill="currentColor">piston</text>
-<text x="60" y="153" font-size="10" text-anchor="middle" fill="currentColor">pressure gauge</text>
-<text x="238" y="40" font-size="10" text-anchor="middle" fill="currentColor">thermometer</text>
-<text x="150" y="90" font-size="10" text-anchor="middle" fill="currentColor" opacity=".85">1 mol of gas</text>
-<text x="150" y="186" font-size="10" text-anchor="middle" class="hgf-heat" fill="#ea580c">heater in the base: 500 J</text>
+<svg viewBox="0 0 300 212" role="img" aria-label="A glass cylinder of gas with a heater coil in its base, a piston and weight on top held by a locking pin, a thermometer on the left, a pressure gauge and an empty energy bar on the right">
+<rect x="92" y="186" width="86" height="8" rx="1.5" fill="currentColor" opacity=".35"/>
+<rect x="100" y="46" width="70" height="140" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/>
+<g stroke="currentColor" stroke-width="1" opacity=".55"><line x1="170" y1="60" x2="176" y2="60"/><line x1="170" y1="80" x2="176" y2="80"/><line x1="170" y1="100" x2="176" y2="100"/><line x1="170" y1="120" x2="176" y2="120"/></g>
+<path class="hc-cu-s" d="M115,186 V176 l5,-5 l5,10 l5,-10 l5,10 l5,-10 l5,10 l5,-10 l5,5 V186" fill="none" stroke="#b87333" stroke-width="2" stroke-linejoin="round"/>
+<g class="hc-fl-f" fill="#0b5a98"><circle cx="114" cy="114" r="4.5"/><circle cx="157" cy="110" r="4.5"/><circle cx="121" cy="158" r="4.5"/><circle cx="150" cy="160" r="4.5"/><circle cx="140" cy="116" r="3.6"/><circle cx="148" cy="122" r="3.6"/></g>
+<line class="hc-fl-s" x1="140" y1="116" x2="148" y2="122" stroke="#0b5a98" stroke-width="2.4"/>
+<text x="135" y="141" font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">1 mol of gas</text>
+<rect x="102" y="92" width="66" height="8" fill="currentColor" opacity=".55"/>
+<rect x="132" y="26" width="6" height="66" fill="currentColor" opacity=".45"/>
+<rect x="116" y="22" width="38" height="4" fill="currentColor" opacity=".55"/>
+<rect x="121" y="6" width="28" height="16" rx="2" fill="currentColor" opacity=".7"/>
+<rect x="94" y="42" width="82" height="4" fill="currentColor" opacity=".45"/>
+<rect x="128" y="32" width="14" height="10" fill="currentColor" opacity=".35"/>
+<line x1="112" y1="37" x2="150" y2="37" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+<circle cx="107" cy="37" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text x="101" y="27" font-size="10" text-anchor="end" fill="currentColor">locking pin</text>
+<text x="156" y="17" font-size="10" fill="currentColor">piston and weight</text>
+<rect x="78" y="70" width="8" height="108" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
+<rect class="hc-te-f" x="80.5" y="150" width="3" height="30" fill="#0e7490"/>
+<circle class="hc-te-f" cx="82" cy="181" r="6" fill="#0e7490"/>
+<line x1="88" y1="181" x2="100" y2="181" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<text x="72" y="124" font-size="10" text-anchor="end" fill="currentColor">thermometer</text>
+<line x1="170" y1="130" x2="184" y2="130" stroke="currentColor" stroke-width="2" opacity=".6"/>
+<circle cx="200" cy="130" r="16" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="200" y1="130" x2="190" y2="121" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="200" cy="130" r="2" fill="currentColor"/>
+<text x="200" y="160" font-size="10" text-anchor="middle" fill="currentColor">gauge</text>
+<rect x="240" y="70" width="18" height="116" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>
+<text x="249" y="62" font-size="10" text-anchor="middle" fill="currentColor">heat Q</text>
+<text x="249" y="200" font-size="10" text-anchor="middle" fill="currentColor">energy bar</text>
+<text x="135" y="208" font-size="10" text-anchor="middle" fill="currentColor">heater coil</text>
 </svg>
-<div class="cap">The apparatus: a mole of gas under a piston and weight, a heater, a pin that can hold the piston, a thermometer and a gauge.</div>
+<div class="cap">One mole of gas in a glass cylinder: a heater coil below, a piston and weight above, and a pin that can lock the piston.</div>
 </div>
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><span class="ps-chip hgc-mol" style="border-color:#0891b2"></span><b>Teal molecules</b>: the gas. Helium atoms fly; nitrogen dumbbells fly and tumble.</li>
-<li><span class="ps-chip hgc-th" style="border-color:#dc2626"></span><b>Red column</b>: the thermometer, in kelvin. When a run ends, ΔT and C appear beside it.</li>
-<li><span class="ps-chip ps-box"></span><b>Gauge</b>: the gas pressure in atm.</li>
-<li><span class="ps-chip ps-box"></span><b>Q in, ΔU, W labels</b>: heat delivered, energy kept by the gas, work done lifting the piston.</li>
-<li><span class="ps-chip hgc-b1" style="border-color:#2563eb"></span><b>Blue boxes</b>: heat that went into flight.</li>
-<li><span class="ps-chip hgc-b2" style="border-color:#d97706"></span><b>Amber boxes</b>: heat that went into tumbling.</li>
-<li><span class="ps-chip hgc-b3" style="border-color:#059669"></span><b>Green boxes</b>: heat that left as work on the piston.</li>
+<li><span class="ps-chip hc-c-fl"></span><b>Blue molecules and bar segment</b>: the gas, and the energy of its molecules' flight.</li>
+<li><span class="ps-chip hc-c-tu"></span><b>Amber segment</b>: energy of the nitrogen molecules' tumbling.</li>
+<li><span class="ps-chip hc-c-wk"></span><b>Green segment and W = PΔV label</b>: work lifting the piston and weight, pin out only.</li>
+<li><span class="ps-chip hc-c-te"></span><b>Teal thermometer and graph line</b>: the gas temperature, and its climb against the heat supplied.</li>
+<li><span class="ps-chip ps-dash hc-c-gr"></span><b>Dashed grey lines</b>: your previous run on the graph; the piston's starting level when the pin is out.</li>
+<li><span class="ps-chip ps-box"></span><b>C label above the thermometer</b>: the measured heat capacity, in J/K and in units of R.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat a mole of helium with the piston pinned. <span class="ps-watch">Watch for: the heater glowing and the Q in label counting up to 500 J while the thermometer climbs.</span></div><button type="button" class="shell-btn seesim" data-show="setup" data-live="Temperature rise=#ro-dT|Heat per kelvin=#ro-C">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat one mole of helium with the pin in. <span class="ps-watch">Watch for: the coil glowing, the molecules speeding up and the thermometer climbing as the energy bar fills.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 02 · THE CONTROLS ============ -->
@@ -1919,177 +1912,158 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Gas</b></td><td>Helium (single atoms) or nitrogen (two-atom molecules). Changing it restarts the run from 300 K and 1 atm, paused.</td><td>Helium / Nitrogen<br><small>opens on Helium</small></td><td><button type="button" class="ps-loc" data-locate="#box-gas" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Hold fixed</b></td><td>Volume: the pin holds the piston. Pressure: the pin is pulled, so the piston and weight can rise. Also restarts the run.</td><td>Volume (pinned) / Pressure (free)<br><small>opens on Volume (pinned)</small></td><td><button type="button" class="ps-loc" data-locate="#box-hold" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Heat in, Temperature rise, Gas pressure, and Heat per kelvin (heat in ÷ temperature rise).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Play / Pause</b></td><td>Switches the heater on. It stops by itself once exactly 500 J has gone in.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The 500 J and the temperature rise stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Gas</b></td><td>One mole of helium (single atoms) or of nitrogen (two-atom dumbbells).</td><td>Helium / Nitrogen<br><small>opens on Helium</small></td><td><button type="button" class="ps-loc" data-locate="#box-gas" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Hold fixed</b></td><td>Pin in: the piston is locked, so the volume is fixed. Pin out: the weighted piston may rise, so the pressure is fixed.</td><td>Volume (pin in) / Pressure (pin out)<br><small>opens on Volume (pin in)</small></td><td><button type="button" class="ps-loc" data-locate="#box-hold" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Heat supplied</b></td><td>The total heat the coil delivers in one run, at a steady rate. It sets the full height of the energy bar.</td><td>200 J to 2000 J, steps of 50 J<br><small>opens at 1000 J</small></td><td><button type="button" class="ps-loc" data-locate="#box-heat" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values, including Temperature rise and the measured Heat capacity C = Q/ΔT (a dash until heat arrives).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Play / Pause</b></td><td>Turns on the heater and runs the gas; a run stops once all the heat is in.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The results stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Fixed: 1 mol of ideal gas starting at 300 K and 1 atm (24.6 L), 500 J per run, and no heat lost to the glass or the room.</p>
+<p class="ps-note">Changing Gas, Hold fixed or Heat supplied sets up a fresh run at 300 K; your last run stays on the graph as a faint dashed line.</p>
+<p class="ps-note">Fixed: 1 mol of ideal gas starting at 300 K and 101.3 kPa (24.6 L); R = 8.314 J/(mol·K); the heater, glass and piston take no heat, and none leaks out.</p>
 </section>
 
-<!-- ============ 03 · FIRST LAW ============ -->
-<section class="ps-sec" data-short="Heat in, energy kept">
-<div class="ps-h"><span class="ps-no">03</span><h3>Heat in, energy kept, work out</h3></div>
-<p class="ps-p">The heater’s joules can go two ways. Some stay in the gas as internal energy, ΔU: the energy of its moving molecules, which the temperature follows. Some can leave as work, W, when the gas pushes the piston up. Energy is conserved, so:</p>
-<div class="board"><div class="hg-eq">Q = ΔU + W</div><div class="cap">The first law of thermodynamics. W is the work done by the gas.</div></div>
+<!-- ============ 03 · EQUIPARTITION ============ -->
+<section class="ps-sec" data-short="Heat is shared equally">
+<div class="ps-h"><span class="ps-no">03</span><h3>Heat is shared equally among every square term</h3></div>
+<p class="ps-p">A molecule's energy is a sum of square terms: ½mv² for its flight along each of three directions, and ½Iω² for each axis it can tumble about. Collisions keep trading energy between them, so each holds ½k<sub>B</sub>T on average (k<sub>B</sub> is Boltzmann's constant; for one mole, ½RT). This is <b>equipartition</b>.</p>
 <div class="fig f1">
-<svg viewBox="0 0 320 118" role="img" aria-label="A thick heat arrow Q splits into an energy-kept branch ΔU that stays in the gas and a work branch W that lifts the piston">
-<path d="M18,78 L120,78" fill="none" class="hgs-heat" stroke="#ea580c" stroke-width="10"/>
-<path d="M118,78 L204,78" fill="none" class="hgs-mol" stroke="#0891b2" stroke-width="7"/>
-<polygon points="204,69 218,78 204,87" class="hgf-mol" fill="#0891b2"/>
-<path d="M112,74 C150,74 160,32 204,32" fill="none" class="hgs-b3" stroke="#059669" stroke-width="4"/>
-<polygon points="204,25 218,32 204,39" class="hgf-b3" fill="#059669"/>
-<text x="18" y="64" font-size="14" font-style="italic" class="hgf-heat" fill="#ea580c">Q</text>
-<text x="32" y="64" font-size="10" fill="currentColor" opacity=".85">heat in</text>
-<text x="224" y="82" font-size="12" class="hgf-mol" fill="#0891b2">ΔU</text>
-<text x="224" y="96" font-size="10" fill="currentColor" opacity=".85">kept in the gas</text>
-<text x="224" y="36" font-size="12" font-style="italic" class="hgf-b3" fill="#059669">W</text>
-<text x="224" y="50" font-size="10" fill="currentColor" opacity=".85">lifts the piston</text>
-<text x="18" y="110" font-size="10" fill="currentColor" opacity=".75">With the pin in, the W branch carries nothing.</text>
+<svg viewBox="0 0 300 150" role="img" aria-label="Left: a helium atom with three flight arrows. Right: a nitrogen dumbbell with two amber tumbling arrows about the axes across its bond">
+<defs>
+<marker id="f1-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+<marker id="f1-at" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="hc-tu-f" d="M0,0 L8,4 L0,8 z" fill="#c97a00"/></marker>
+</defs>
+<g stroke="currentColor" stroke-width="1.6" fill="none">
+<line x1="70" y1="72" x2="110" y2="72" marker-end="url(#f1-ah)"/>
+<line x1="70" y1="72" x2="70" y2="34" marker-end="url(#f1-ah)"/>
+<line x1="70" y1="72" x2="46" y2="96" marker-end="url(#f1-ah)"/>
+</g>
+<circle class="hc-fl-f" cx="70" cy="72" r="11" fill="#0b5a98"/>
+<text x="114" y="76" font-size="10" fill="currentColor" font-style="italic">x</text>
+<text x="74" y="32" font-size="10" fill="currentColor" font-style="italic">y</text>
+<text x="36" y="106" font-size="10" fill="currentColor" font-style="italic">z</text>
+<text x="70" y="126" font-size="10" text-anchor="middle" fill="currentColor">helium: flies</text>
+<text x="70" y="141" font-size="10" text-anchor="middle" fill="currentColor">f = 3</text>
+<line x1="150" y1="14" x2="150" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".4"/>
+<line x1="217" y1="34" x2="217" y2="108" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>
+<line class="hc-fl-s" x1="200" y1="72" x2="234" y2="72" stroke="#0b5a98" stroke-width="3"/>
+<circle class="hc-fl-f" cx="200" cy="72" r="8" fill="#0b5a98"/>
+<circle class="hc-fl-f" cx="234" cy="72" r="8" fill="#0b5a98"/>
+<path class="hc-tu-s" d="M205,44 A12,4 0 1,0 229,44" fill="none" stroke="#c97a00" stroke-width="1.8" marker-end="url(#f1-at)"/>
+<path class="hc-tu-s" d="M231,47.8 A28,28 0 0,1 244,64.8" fill="none" stroke="#c97a00" stroke-width="1.8" marker-end="url(#f1-at)"/>
+<circle cx="217" cy="72" r="2.2" fill="currentColor"/>
+<text x="217" y="126" font-size="10" text-anchor="middle" fill="currentColor">nitrogen: flies, plus</text>
+<text class="hc-tu-t" x="217" y="141" font-size="10" text-anchor="middle" fill="#c97a00">2 tumbles: f = 5</text>
 </svg>
-<div class="cap">Where the heater’s joules can go.</div>
+<div class="cap">Three flight terms for any molecule; a dumbbell adds two end-over-end tumbles about axes across its bond.</div>
 </div>
-<p class="ps-p">With the pin in, the piston cannot move, so W = 0 and all 500 J becomes ΔU. The volume stays at 24.6 L, so the pressure climbs in step with the temperature, P = 1 atm × T/(300 K), and ends at 1.134 atm for helium.</p>
-<p class="ps-p">The sim’s Heat per kelvin is C = Q/ΔT: the heat that warms this gas by 1 K in this setup. It is not fixed by the gas alone. It depends on how many ways ΔU is stored, and on whether W is paid.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat helium with the pin in. <span class="ps-watch">Watch for: Q in and ΔU on the cylinder counting up together, W staying at 0 J, and the gauge needle climbing.</span></div><button type="button" class="shell-btn seesim" data-show="first" data-live="Temperature rise=#ro-dT|Heat per kelvin=#ro-C">▶ Show me in the sim</button></div>
+<p class="ps-p">A helium atom only flies: f = 3. A nitrogen dumbbell also tumbles: f = 5. Spinning about the bond itself, and vibrating, store nothing at these temperatures, so the sim treats nitrogen as rigid.</p>
+<p class="ps-p">With the pin in, the gas does no work, so all the heat becomes internal energy U = (f/2)RT for the mole:</p>
+<div class="board"><p class="ps-eqt">C<sub>V</sub> = (f/2) R</p><div class="cap">Helium: 3/2 R = 12.5 J/K. Nitrogen: 5/2 R = 20.8 J/K.</div></div>
+<p class="ps-p">So 1000 J warms helium by 80.2 K but nitrogen by only 48.1 K, three-fifths as much: 600 J goes into flight and 400 J into tumbling.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat one mole of nitrogen with the pin in, 1000 J. <span class="ps-watch">Watch for: the amber tumbling segment growing beside the blue flight segment, and the thermometer stopping at ΔT = 48 K.</span></div><button type="button" class="shell-btn seesim" data-show="share" data-live="Temperature rise=#ro-dT|Heat capacity=#ro-cap">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 04 · EQUIPARTITION ============ -->
-<section class="ps-sec" data-short="Equal shares">
-<div class="ps-h"><span class="ps-no">04</span><h3>Equal shares: each square term holds ½k<sub>B</sub>T</h3></div>
-<p class="ps-p">Collisions keep passing energy around until every square term in a molecule’s energy (energy that goes as the square of a speed, like ½mv<sub>x</sub>²) holds the same average, ½k<sub>B</sub>T. This is equipartition. Count the terms, f:</p>
-<ul class="pts">
-<li><b>Helium atom:</b> flight along x, y and z, so f = 3.</li>
-<li><b>Nitrogen molecule:</b> the same flight, plus tumbling about the two axes across its bond, so f = 5. Spin about the bond stores almost nothing, and the bond’s vibration needs more energy than collisions near 300 K supply; the sim treats both as frozen.</li>
-</ul>
+<!-- ============ 04 · FIXED PRESSURE ============ -->
+<section class="ps-sec" data-short="Freeing the piston adds work">
+<div class="ps-h"><span class="ps-no">04</span><h3>Freeing the piston adds work: C<sub>P</sub> = C<sub>V</sub> + R</h3></div>
+<p class="ps-p">With the pin out, the weight on the piston holds the gas at a fixed pressure, 101.3 kPa. As the gas warms it expands by ΔV and lifts the weight, doing work W = PΔV. For one mole at fixed P, the gas law PV = RT gives PΔV = RΔT.</p>
 <div class="fig f2">
-<svg viewBox="0 0 320 156" role="img" aria-label="A helium atom with three flight arrows, and a nitrogen dumbbell with the same three flight arrows plus two curved tumbling arrows">
-<g class="hgs-b1" stroke="#2563eb" stroke-width="2">
-<line x1="70" y1="70" x2="112" y2="70"/><line x1="70" y1="70" x2="70" y2="28"/><line x1="70" y1="70" x2="44" y2="96"/>
-<line x1="230" y1="72" x2="282" y2="72"/><line x1="230" y1="72" x2="230" y2="26"/><line x1="230" y1="72" x2="204" y2="98"/>
-</g>
-<g class="hgf-b1" fill="#2563eb">
-<polygon points="112,65 122,70 112,75"/><polygon points="65,28 70,18 75,28"/><polygon points="37,103 47.5,99.5 40.5,92.5"/>
-<polygon points="282,67 292,72 282,77"/><polygon points="225,26 230,16 235,26"/><polygon points="197,105 207.5,101.5 200.5,94.5"/>
-</g>
-<circle cx="70" cy="70" r="12" class="hgf-mol" fill="#0891b2"/>
-<line x1="214" y1="72" x2="246" y2="72" class="hgs-mol" stroke="#0891b2" stroke-width="4"/>
-<circle cx="214" cy="72" r="10" class="hgf-mol" fill="#0891b2"/>
-<circle cx="246" cy="72" r="10" class="hgf-mol" fill="#0891b2"/>
-<path d="M216,40 A14,5 0 0,0 244,40" fill="none" class="hgs-b2" stroke="#d97706" stroke-width="2"/>
-<polygon points="244,34 250,41 240,43" class="hgf-b2" fill="#d97706"/>
-<path d="M260.1,82.9 A32,32 0 0,1 240.9,102.1" fill="none" class="hgs-b2" stroke="#d97706" stroke-width="2"/>
-<polygon points="233.4,104.8 242.3,105.9 239.5,98.3" class="hgf-b2" fill="#d97706"/>
-<text x="124" y="74" font-size="10" font-style="italic" fill="currentColor">x</text>
-<text x="78" y="22" font-size="10" font-style="italic" fill="currentColor">y</text>
-<text x="26" y="112" font-size="10" font-style="italic" fill="currentColor">z</text>
-<text x="254" y="30" font-size="10" class="hgf-b2" fill="#d97706">tumble</text>
-<text x="264" y="108" font-size="10" class="hgf-b2" fill="#d97706">tumble</text>
-<text x="70" y="134" font-size="11" text-anchor="middle" fill="currentColor">helium: f = 3</text>
-<text x="70" y="149" font-size="10" text-anchor="middle" class="hgf-b1" fill="#2563eb">3 flight</text>
-<text x="240" y="134" font-size="11" text-anchor="middle" fill="currentColor">nitrogen: f = 5</text>
-<text x="240" y="149" font-size="10" text-anchor="middle" fill="currentColor" opacity=".85">3 flight + 2 tumbling</text>
+<svg viewBox="0 0 300 190" role="img" aria-label="A cylinder with its piston risen above the dashed starting level; the green band between them is the extra volume, and an arrow shows the work lifting the weight while the gauge stays at 101 kilopascals">
+<defs><marker id="f2-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="hc-wk-f" d="M0,0 L8,4 L0,8 z" fill="#00825a"/></marker></defs>
+<g stroke="currentColor" stroke-width="1.6" opacity=".7"><line x1="110" y1="30" x2="110" y2="170"/><line x1="180" y1="30" x2="180" y2="170"/><line x1="110" y1="170" x2="180" y2="170"/></g>
+<rect class="hc-wk-f" x="111" y="82" width="68" height="22" fill="#00825a" opacity=".22"/>
+<text class="hc-wk-t" x="145" y="97" font-size="10" text-anchor="middle" fill="#00825a">ΔV</text>
+<line class="hc-gr-s" x1="112" y1="104" x2="178" y2="104" stroke="#5b6b80" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text class="hc-gr-t" x="104" y="107" font-size="10" text-anchor="end" fill="#5b6b80">start level</text>
+<rect x="111" y="74" width="68" height="8" fill="currentColor" opacity=".55"/>
+<rect x="142" y="24" width="6" height="50" fill="currentColor" opacity=".45"/>
+<rect x="127" y="8" width="36" height="16" rx="2" fill="currentColor" opacity=".7"/>
+<line class="hc-wk-s" x1="194" y1="104" x2="194" y2="78" stroke="#00825a" stroke-width="2" marker-end="url(#f2-ah)"/>
+<text class="hc-wk-t" x="202" y="88" font-size="10" fill="#00825a">W = PΔV</text>
+<text x="202" y="101" font-size="10" fill="currentColor" opacity=".8">lifts the weight</text>
+<g class="hc-fl-f" fill="#0b5a98"><circle cx="124" cy="120" r="4"/><circle cx="160" cy="126" r="4"/><circle cx="138" cy="144" r="4"/><circle cx="168" cy="150" r="4"/><circle cx="120" cy="150" r="4"/></g>
+<path class="hc-cu-s" d="M125,170 V161 l5,-5 l5,10 l5,-10 l5,10 l5,-10 l5,10 l5,-10 l5,5 V170" fill="none" stroke="#b87333" stroke-width="2" stroke-linejoin="round"/>
+<text x="145" y="184" font-size="10" text-anchor="middle" fill="currentColor">heat Q in</text>
+<line x1="92" y1="130" x2="110" y2="130" stroke="currentColor" stroke-width="2" opacity=".6"/>
+<circle cx="76" cy="130" r="16" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="76" y1="130" x2="66" y2="121" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="76" cy="130" r="2" fill="currentColor"/>
+<text x="76" y="160" font-size="10" text-anchor="middle" fill="currentColor">P = 101 kPa</text>
+<text x="76" y="173" font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">steady</text>
 </svg>
-<div class="cap">Flight (blue) and tumbling (amber): each is a square term that takes an equal share.</div>
+<div class="cap">Pin out: the gas expands by ΔV at a steady pressure P and lifts the weight, doing work W = PΔV.</div>
 </div>
-<p class="ps-p">One mole then gains ΔU = (f/2)nRΔT, so with the pin in:</p>
-<div class="board"><div class="hg-eq">C<sub>V</sub> = (f/2) nR</div><div class="cap">12.5 J/K for helium, 20.8 J/K for nitrogen (n = 1 mol).</div></div>
-<p class="ps-p">More shares means the same 500 J raises each share, and so T, by less: 40.1 K for helium, 24.1 K for nitrogen. Mass does not enter: at the same temperature a heavier molecule flies more slowly, with the same energy per share.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat nitrogen with the pin in. <span class="ps-watch">Watch for: five boxes in the card filling together to 100 J each, three blue for flight and two amber for tumbling.</span></div><button type="button" class="shell-btn seesim" data-show="shares" data-live="Temperature rise=#ro-dT|Heat per kelvin=#ro-C">▶ Show me in the sim</button></div>
+<p class="ps-p">That work is paid from the heat, so every kelvin of warming now costs an extra R:</p>
+<div class="board"><p class="ps-eqt">C<sub>P</sub> = C<sub>V</sub> + R</p><div class="cap">For one mole that is 8.3 J/K more, for any ideal gas.</div></div>
+<p class="ps-p">Helium with 1000 J: 400 J lifts the piston and only 600 J goes into flight, so it warms by 48.1 K instead of 80.2 K. Its volume grows from 24.6 L to 28.6 L while the gauge holds at 101 kPa. With the pin in, the same heat drives the gauge up to 128 kPa instead.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat one mole of helium with the pin out, 1000 J. <span class="ps-watch">Watch for: the piston rising and a green work segment growing while the gauge needle stays at 101 kPa.</span></div><button type="button" class="shell-btn seesim" data-show="free" data-live="Temperature rise=#ro-dT|Heat capacity=#ro-cap">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 05 · FIXED PRESSURE ============ -->
-<section class="ps-sec" data-short="A free piston adds R">
-<div class="ps-h"><span class="ps-no">05</span><h3>A free piston adds R for the work</h3></div>
-<p class="ps-p">Pull the pin and the piston and weight can rise. They and the air above hold the gas at 1 atm, so it expands as it warms, V ∝ T. Lifting them takes work:</p>
-<div class="board"><div class="hg-eq">W = PΔV = nRΔT</div><div class="cap">For an ideal gas at fixed pressure, whatever that pressure is.</div></div>
-<p class="ps-p">ΔU is still (f/2)nRΔT: an ideal gas’s internal energy depends only on its temperature. Adding the work:</p>
-<div class="board"><div class="hg-eq">C<sub>P</sub> = C<sub>V</sub> + nR</div><div class="cap">One extra R per mole: two more boxes of ½RΔT.</div></div>
+<!-- ============ 05 · READING C ============ -->
+<section class="ps-sec" data-short="The heat capacity">
+<div class="ps-h"><span class="ps-no">05</span><h3>The heat capacity is the graph's inverse slope</h3></div>
+<p class="ps-p">The graph plots the gas temperature against the heat delivered so far. Heat arrives at a steady rate and C stays the same throughout a run, so each run draws a straight line up from 300 K with slope 1/C. The label on the bench and the Heat capacity readout give C = Q/ΔT.</p>
 <div class="fig f3">
-<svg viewBox="0 0 320 112" role="img" aria-label="A bar of seven equal boxes, each holding one half R delta T: three for flight, two for tumbling, two for work on the piston">
-<g class="hgf-b1 hgs-b1" fill="#2563eb" stroke="#2563eb" fill-opacity=".22" stroke-width="1.5">
-<rect x="22" y="18" width="36" height="40" rx="3"/><rect x="62" y="18" width="36" height="40" rx="3"/><rect x="102" y="18" width="36" height="40" rx="3"/>
-</g>
-<g class="hgf-b2 hgs-b2" fill="#d97706" stroke="#d97706" fill-opacity=".22" stroke-width="1.5">
-<rect x="142" y="18" width="36" height="40" rx="3"/><rect x="182" y="18" width="36" height="40" rx="3"/>
-</g>
-<g class="hgf-b3 hgs-b3" fill="#059669" stroke="#059669" fill-opacity=".22" stroke-width="1.5">
-<rect x="222" y="18" width="36" height="40" rx="3"/><rect x="262" y="18" width="36" height="40" rx="3"/>
-</g>
-<g font-size="9" text-anchor="middle" fill="currentColor">
-<text x="40" y="42">½RΔT</text><text x="80" y="42">½RΔT</text><text x="120" y="42">½RΔT</text><text x="160" y="42">½RΔT</text>
-<text x="200" y="42">½RΔT</text><text x="240" y="42">½RΔT</text><text x="280" y="42">½RΔT</text>
-</g>
-<line x1="24" y1="66" x2="136" y2="66" class="hgs-b1" stroke="#2563eb" stroke-width="2"/>
-<line x1="144" y1="66" x2="216" y2="66" class="hgs-b2" stroke="#d97706" stroke-width="2"/>
-<line x1="224" y1="66" x2="296" y2="66" class="hgs-b3" stroke="#059669" stroke-width="2"/>
-<g font-size="10" text-anchor="middle" fill="currentColor">
-<text x="80" y="81">flight</text><text x="180" y="81">tumbling</text><text x="260" y="81">work on piston</text>
-</g>
-<g font-size="9" text-anchor="middle" fill="currentColor" opacity=".75">
-<text x="80" y="96">every gas</text><text x="180" y="96">nitrogen</text><text x="260" y="96">piston free</text>
-</g>
+<svg viewBox="0 0 320 192" role="img" aria-label="Temperature against heat supplied: three straight lines from 300 kelvin, labelled three halves R, five halves R and seven halves R, the steepest for the smallest heat capacity">
+<g stroke="currentColor" stroke-width="1" opacity=".15"><line x1="50" y1="121.1" x2="280" y2="121.1"/><line x1="50" y1="82.2" x2="280" y2="82.2"/><line x1="50" y1="43.3" x2="280" y2="43.3"/></g>
+<path d="M50,15 V160 H285" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<g font-size="10" fill="currentColor" text-anchor="end"><text x="45" y="163">300</text><text x="45" y="124.1">350</text><text x="45" y="85.2">400</text><text x="45" y="46.3">450</text></g>
+<g font-size="10" fill="currentColor" text-anchor="middle"><text x="50" y="173">0</text><text x="165" y="173">1000</text><text x="280" y="173">2000</text></g>
+<text x="165" y="188" font-size="10" text-anchor="middle" fill="currentColor">heat supplied (J)</text>
+<text x="14" y="90" font-size="10" text-anchor="middle" fill="currentColor" transform="rotate(-90 14 90)">temperature (K)</text>
+<g class="hc-te-s" stroke="#0e7490" stroke-width="2" fill="none"><line x1="50" y1="160" x2="280" y2="35.3"/><line x1="50" y1="160" x2="280" y2="85.2"/><line x1="50" y1="160" x2="280" y2="106.5"/></g>
+<circle class="hc-te-f" cx="50" cy="160" r="3" fill="#0e7490"/>
+<g class="hc-te-t" font-size="10" fill="#0e7490"><text x="285" y="38.5">3/2 R</text><text x="285" y="88.5">5/2 R</text><text x="285" y="110">7/2 R</text></g>
+<text x="58" y="108" font-size="10" fill="currentColor" opacity=".8">slope = 1/C</text>
 </svg>
-<div class="cap">The card’s boxes. Helium fills the blue ones, nitrogen adds amber, a free piston adds green.</div>
+<div class="cap">Runs up to 2000 J. 3/2 R: helium, pin in. 5/2 R: nitrogen pin in, or helium pin out. 7/2 R: nitrogen, pin out.</div>
 </div>
-<p class="ps-p">For helium the 500 J now splits into ΔU = 300 J and W = 200 J, the piston sweeps 2.0 L, and the rise is 24.1 K. The gauge stays at 1.00 atm all run; it is in the pinned runs that the pressure climbs.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat helium with the pin pulled. <span class="ps-watch">Watch for: the piston and weight rising while the gauge needle stays at 1.00 atm, and W counting up to 200 J.</span></div><button type="button" class="shell-btn seesim" data-show="free" data-live="Temperature rise=#ro-dT|Heat per kelvin=#ro-C">▶ Show me in the sim</button></div>
+<table class="ps-num"><thead><tr><th>gas, pin</th><th>C = Q/ΔT</th><th>ΔT for 1000 J</th></tr></thead><tbody>
+<tr><td>Helium, pin in</td><td>12.5 J/K = 3/2 R</td><td>80.2 K</td></tr>
+<tr><td>Nitrogen, pin in</td><td>20.8 J/K = 5/2 R</td><td>48.1 K</td></tr>
+<tr><td>Helium, pin out</td><td>20.8 J/K = 5/2 R</td><td>48.1 K</td></tr>
+<tr><td>Nitrogen, pin out</td><td>29.1 J/K = 7/2 R</td><td>34.4 K</td></tr>
+</tbody></table>
+<p class="ps-p">Helium with the pin out matches nitrogen with the pin in: one R of work costs the same as two tumbling terms of ½R each.</p>
+<p class="ps-p">More heat only makes the line longer. The temperature rise, the pressure rise and the piston's rise all grow in proportion to Q, so C and the split of the energy bar stay the same. C belongs to the gas and to what is held fixed, not to the amount of heat.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat nitrogen with the pin out, 2000 J, with the graph filling the stage. <span class="ps-watch">Watch for: the Heat capacity readout holding at 29.1 J/K while the Temperature rise climbs to 68.7 K.</span></div><button type="button" class="shell-btn seesim" data-show="slope" data-live="Temperature rise=#ro-dT|Heat capacity=#ro-cap">▶ Show me in the sim</button></div>
 </section>
 
-<!-- ============ 06 · FOUR RUNS ============ -->
-<section class="ps-sec" data-short="Four runs">
-<div class="ps-h"><span class="ps-no">06</span><h3>Four runs, one rule</h3></div>
-<p class="ps-p">All four runs take the same 500 J. The card cuts it into equal boxes of ½RΔT: f boxes for the shares, plus 2 when the piston is free. More boxes means less heat in each, and a smaller rise. C is the heat per kelvin.</p>
-<table class="ps-num">
-<thead><tr><th>run</th><th>boxes</th><th>each box</th><th>ΔT</th><th>C</th></tr></thead>
-<tbody>
-<tr><td>Helium, pinned</td><td>3</td><td>167 J</td><td>40.1 K</td><td>12.5 J/K</td></tr>
-<tr><td>Helium, free</td><td>5</td><td>100 J</td><td>24.1 K</td><td>20.8 J/K</td></tr>
-<tr><td>Nitrogen, pinned</td><td>5</td><td>100 J</td><td>24.1 K</td><td>20.8 J/K</td></tr>
-<tr><td>Nitrogen, free</td><td>7</td><td>71 J</td><td>17.2 K</td><td>29.1 J/K</td></tr>
-</tbody>
-</table>
-<p class="ps-p">Helium with the piston free and nitrogen pinned end at the same 24.1 K: each spreads 500 J over five boxes, one through work, the other through tumbling. After either free run the note by the thermometer reads C<sub>P</sub> − C<sub>V</sub> = 8.3 J/K = R.</p>
-<div class="ps-key"><b>Key idea.</b> The heat per kelvin counts boxes: ½R per mole for each square term, and one more R when the gas does work on the piston.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Heat nitrogen with the pin pulled. <span class="ps-watch">Watch for: seven boxes filling together to 71 J each: three blue, two amber and two green.</span></div><button type="button" class="shell-btn seesim" data-show="n2free" data-live="Temperature rise=#ro-dT|Heat per kelvin=#ro-C">▶ Show me in the sim</button></div>
-</section>
-
-<!-- ============ 07 · WHERE IT MATTERS ============ -->
+<!-- ============ 06 · WHERE IT MATTERS ============ -->
 <section class="ps-sec" data-short="Where it matters">
-<div class="ps-h"><span class="ps-no">07</span><h3>Where it matters</h3></div>
+<div class="ps-h"><span class="ps-no">06</span><h3>Where it matters</h3></div>
 <ul class="pts">
-<li><b>The speed of sound.</b> In an ideal gas it is √(γRT/M), with γ = C<sub>P</sub>/C<sub>V</sub>. Air is mostly two-atom molecules, so γ = 7/5; helium has 5/3. That, and helium’s far smaller molar mass M, is why sound travels faster in helium.</li>
-<li><b>Engines and pumps.</b> Squeeze a gas quickly, as in a diesel cylinder or a bicycle pump, and it heats up; how much depends on γ.</li>
-<li><b>Rising air.</b> Air rising in the atmosphere expands and cools. Its cooling rate with height is set by air’s heat per kelvin at fixed pressure.</li>
+<li><b>The speed of sound.</b> Air is mostly nitrogen and oxygen, both dumbbells with f = 5, so its ratio γ = C<sub>P</sub>/C<sub>V</sub> = (7/2)/(5/2) = 7/5. For helium, γ = 5/3. This γ sets how stiffly a gas resists the fast squeezes of a sound wave, and so enters the speed of sound, √(γRT/M).</li>
+<li><b>Calorimetry.</b> Chemists measure reaction heats at fixed volume in a sealed bomb calorimeter and at fixed pressure in an open cup. When a reaction makes or uses gas, the two results differ by the work that gas does on the surroundings.</li>
 </ul>
-<details class="ps-deep"><summary>Go deeper: when nitrogen’s vibration wakes up</summary>
-<p class="ps-p">A vibrating bond stores energy two ways, as motion and as stretch, so it would add two square terms. Quantum mechanics lets it take energy only in steps far larger than k<sub>B</sub>T at 300 K, so collisions cannot set it going and it takes no share. In gas thousands of kelvin hot it joins in, and C<sub>V</sub> rises towards (7/2)R. The sim stays near 300 K, where f = 5.</p>
+<details class="ps-deep"><summary>Go deeper: when nitrogen stops being rigid</summary>
+<p class="ps-p">Rotation and vibration take energy in quantum steps. Nitrogen's rotational steps are tiny next to k<sub>B</sub>T at room temperature, so its tumbling behaves classically. Its vibrational step is about k<sub>B</sub> × 3400 K, so vibration stays almost empty until the gas is very hot; above roughly 1000 K it starts to take a share, and C<sub>V</sub> climbs towards 7/2 R. The sim keeps nitrogen rigid, so it never shows this.</p>
 </details>
 </section>
 
-<!-- ============ 08 · SUMMARY ============ -->
+<!-- ============ 07 · SUMMARY ============ -->
 <section class="ps-sec" data-short="Summary">
-<div class="ps-h"><span class="ps-no">08</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> The heat per kelvin counts where heat can go: ½R per mole for each square term, plus R when the gas does work lifting the piston.</div>
+<div class="ps-h"><span class="ps-no">07</span><h3>Summary</h3></div>
+<div class="ps-key"><b>In one line.</b> A gas's heat capacity counts where each joule can go: flight, tumbling and, with the piston free, work.</div>
 <h4 class="ps-sub">Key points</h4>
 <ul class="pts">
-<li>Q = ΔU + W, and only ΔU warms the gas.</li>
-<li>Pinned piston: C<sub>V</sub> = (f/2)R per mole; helium f = 3, nitrogen f = 5.</li>
-<li>Free piston: C<sub>P</sub> = C<sub>V</sub> + R, because the gas lifts the weight and the air.</li>
-<li>The same 500 J gives a smaller rise when there are more boxes to fill.</li>
+<li>Each square term holds ½RT per mole, so C<sub>V</sub> = (f/2)R: 3/2 R for helium, 5/2 R for nitrogen.</li>
+<li>With the pin out the gas also lifts the weight, so C<sub>P</sub> = C<sub>V</sub> + R for any ideal gas.</li>
+<li>C = Q/ΔT is the graph's inverse slope and does not depend on how much heat is supplied.</li>
 </ul>
 <h4 class="ps-sub">Common mix-ups</h4>
 <ul class="ps-myth">
-<li><span>“The same heat always gives the same temperature rise.”</span> The rise depends on how many shares the heat fills, and on whether some leaves as work.</li>
-<li><span>“Nitrogen warms less because its molecules are heavier.”</span> Mass does not enter: every share holds ½k<sub>B</sub>T. Nitrogen warms less because it has more shares.</li>
-<li><span>“C<sub>P</sub> is bigger because the pressure is higher.”</span> At fixed pressure the gauge stays at 1 atm; the extra heat pays for the work.</li>
+<li><span>“Equal heat gives an equal temperature rise in any gas.”</span> Nitrogen shares the heat with its tumbling, so it warms only three-fifths as much as helium.</li>
+<li><span>“Heavier molecules soak up more heat.”</span> Mass does not set the share: each square term holds ½k<sub>B</sub>T whatever the mass. Nitrogen has more terms, that is all.</li>
+<li><span>“C<sub>P</sub> is larger because the pressure is higher.”</span> With the pin out the pressure does not rise at all; the extra heat pays for lifting the weight.</li>
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Run all four cases, divide each Heat per kelvin by ½R ≈ 4.2 J/K, and compare with the number of boxes in the card.</li>
-<li>Run helium pinned, then helium free, and compare the ΔU label: 500 J, then 300 J.</li>
+<li>Run helium with the pin in, then nitrogen with the pin in, and compare the two lines on the graph.</li>
+<li>Run helium with the pin out, then nitrogen with the pin in, and check that the two C labels agree.</li>
+<li>Run at 200 J, then at 2000 J, and check that the Heat capacity readout stays the same.</li>
 </ul>
 </section>
 
@@ -2110,7 +2084,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Heating a Gas</div>
+    <div class="shell-title">Molar Heat Capacity</div>
     <div class="shell-group" hidden>
       
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
@@ -2133,12 +2107,12 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-scene">
-  <div class="plot-title">Gas cylinder on the bench<span class="plot-inline">1 mol, 300 K, 1 atm at the start</span></div>
+  <div class="plot-title">Gas cylinder on the bench</div>
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
-<div class="plot-box" id="panel-share" data-place="float">
-  <div class="plot-title">Where the heat went<span class="plot-inline">the heat in, in equal boxes</span></div>
-  <div class="kit-stage" id="stage-share"><canvas id="share"></canvas></div>
+<div class="plot-box" id="panel-graph" data-place="float">
+  <div class="plot-title">Temperature vs heat supplied<span class="plot-inline">T against Q</span></div>
+  <div class="kit-stage" id="stage-graph"><canvas id="graph"></canvas></div>
 </div>
 
 
@@ -2156,11 +2130,16 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box" id="box-hold">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Hold fixed</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Hold fixed" data-kit-seg="hold"><button type="button" class="kit-seg-btn active" id="p-hold--V" aria-label="Hold fixed: Volume (pinned)" data-value="V" role="radio" aria-checked="true">Volume (pinned)</button><button type="button" class="kit-seg-btn" id="p-hold--P" aria-label="Hold fixed: Pressure (free)" data-value="P" role="radio" aria-checked="false">Pressure (free)</button></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Hold fixed" data-kit-seg="hold"><button type="button" class="kit-seg-btn active" id="p-hold--volume" aria-label="Hold fixed: Volume (pin in)" data-value="volume" role="radio" aria-checked="true">Volume (pin in)</button><button type="button" class="kit-seg-btn" id="p-hold--pressure" aria-label="Hold fixed: Pressure (pin out)" data-value="pressure" role="radio" aria-checked="false">Pressure (pin out)</button></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-heat">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Heat supplied</span><span class="slider-val" id="p-heat-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-heat" min="200" max="2000" step="50" value="1000" aria-label="Heat supplied"></div>
+  <div class="control-range"><span id="p-heat-min">200</span><span id="p-heat-max">2000</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Gas cylinder on the bench</option><option value="panel-share">Where the heat went</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Gas cylinder on the bench</option><option value="panel-graph">Temperature vs heat supplied</option></select>
 </div>
 
 
@@ -2169,10 +2148,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-heatIn"><span class="stat-label"><span>Heat in</span></span><span class="stat-value" id="ro-heatIn">—</span></div>
-<div class="stat-row" id="row-dT"><span class="stat-label"><span>Temperature rise</span></span><span class="stat-value highlight" id="ro-dT">—</span></div>
-<div class="stat-row" id="row-pressure"><span class="stat-label"><span>Gas pressure</span></span><span class="stat-value" id="ro-pressure">—</span></div>
-<div class="stat-row" id="row-C"><span class="stat-label"><span>Heat per kelvin</span></span><span class="stat-value" id="ro-C">—</span></div>
+<div class="stat-row" id="row-dT"><span class="stat-label"><span>Temperature rise</span></span><span class="stat-value" id="ro-dT">—</span></div>
+<div class="stat-row" id="row-cap"><span class="stat-label"><span>Heat capacity</span></span><span class="stat-value highlight" id="ro-cap">—</span></div>
+<div class="stat-row" id="row-press"><span class="stat-label"><span>Gas pressure</span></span><span class="stat-value" id="ro-press">—</span></div>
+<div class="stat-row" id="row-vol"><span class="stat-label"><span>Gas volume</span></span><span class="stat-value" id="ro-vol">—</span></div>
 </div></div>
 </div></div>
 
@@ -5679,7 +5658,7 @@ window.Kit = (function () {
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/settings.js:',e);}
 /* kit2d/place.js */try{
-(function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,V=new WeakMap;function Z(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function U(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=Z(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},z=T*2+f*.05;if(i&&o){var D=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));z+=D*10}for(var m=0;m<v.length;m++)z+=U(k,v[m])*1;for(m=0;m<u.length;m++)z+=U(k,u[m])*1;for(m=0;m<S.length;m++)z+=U(k,S[m])*.25;l.w!=null&&(z+=U(k,l)*1),(!s||z<s.score)&&(s={score:z,box:k,side:P[f],a:_})}var p=s.box;if(h){var E=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},O=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),K=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(O-s.a.x,K-s.a.y)>3&&sa(h,s.a.x,s.a.y,O,K,E),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=$(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],Z(a)),u=Q(a);function S(d){var I={x:v[d].x,y:v[d].y,w:y,h:l},R=0,B;for(B=0;B<x.length;B++)R+=U(I,x[B]);for(var G in u)R+=U(I,u[G])*.5;var H=28;return R+=U(I,{x:n.x-H,y:n.y-H,w:2*H,h:2*H})*4,R+.001*Math.hypot(I.x+y/2-n.x,I.y+l/2-n.y)}var P=a&&a.canvas&&V.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(d,I){return S(d)-S(I)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,V.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};Z(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(d){r.moveTo(d[0],d[1]),r.lineTo(d[2],d[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,z=f.y+l*.52,D=t.body||{},m=D.r||Math.min(y,l)*.09,p=t.arrows||[],E=0;p.forEach(function(d){E=Math.max(E,Math.hypot(d.x||0,d.y||0))}),t.ref>0&&(E=Math.max(E,t.ref));var F=Math.max(10,Math.min(y,l)*.38-m),O=E>0?F/E:0;if(W.scale=O,p.forEach(function(d){var I=(d.x||0)*O,R=-(d.y||0)*O,B=Math.hypot(I,R);if(!(B<1)){var G=k+I/B*m,H=z+R/B*m,g=G+I,aa=H+R;a&&typeof a.arrow=="function"&&(a.arrow(G,H,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow(G,H,g,aa,{color:d.color||"primary",width:3})),d.label&&N(a,d.label,g+I/B*14,aa+R/B*12,{size:12,color:d.color||"primary"})}}),D.material?C.mat.paint(r,D.material,{x:k-m,y:z-m,w:2*m,h:2*m},{shape:D.shape||"circle",color:D.color}):(r.save(),r.fillStyle=L.color(D.color||"primary"),r.beginPath(),r.arc(k,z,m,0,Math.PI*2),r.fill(),r.restore()),O>0&&t.unit){var K=ia(E);K*O>F*.9&&(K/=2);var A=K*O,q=f.x+14,J=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(q,J-4),r.lineTo(q,J+4),r.moveTo(q,J),r.lineTo(q+A,J),r.moveTo(q+A,J-4),r.lineTo(q+A,J+4),r.stroke(),r.restore(),N(a,j(K)+" "+t.unit,q+A+8,J,{size:12,anchor:"w",font:"mono"})}return W};function $(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=$,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=$(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&V.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,V.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=$(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return Z(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
+(function(C){"use strict";if(!C||C.callout)return;var L=C.util,ra=new WeakMap,G=new WeakMap;function V(a){var e=a&&a.boxes||a;if(!e||typeof e!="object")return[];var t=ra.get(e);return t||(t=[],ra.set(e,t)),t}function D(a,e){var t=Math.min(a.x+a.w,e.x+e.w)-Math.max(a.x,e.x),r=Math.min(a.y+a.h,e.y+e.h)-Math.max(a.y,e.y);return t>0&&r>0?t*r:0}function ta(a,e,t){if(a&&typeof a.measure=="function"){var r=a.measure(e,t,{font:"sans"});return{w:r.w+6,h:r.asc+r.desc+6}}return{w:String(e).length*t*.56+6,h:t*1.25+6}}function Q(a){return a&&a.regionsRec||{}}function ea(a,e){if(typeof e=="string"){var t=Q(a)[e];if(!t)throw new Error("k2: no region "+JSON.stringify(e)+" drawn yet this frame (call g.region first)");return{x:t.x,y:t.y,w:t.w,h:t.h,name:e}}return e}function la(a,e,t){return a.w==null?{x:a.x,y:a.y}:{x:a.x+a.w/2+e*a.w/2,y:a.y+a.h/2+t*a.h/2}}function b(a,e,t){return L.color(e||"ink",t||"#3b4350")}function sa(a,e,t,r,h,i){a.save(),a.setLineDash([2,3]),a.lineCap="round",a.lineWidth=3,a.strokeStyle="rgba(255,255,255,0.7)",a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.lineWidth=1.2,a.strokeStyle=i,a.globalAlpha=.8,a.beginPath(),a.moveTo(e,t),a.lineTo(r,h),a.stroke(),a.setLineDash([]),a.globalAlpha=1,a.fillStyle=i,a.beginPath(),a.arc(e,t,2,0,Math.PI*2),a.fill(),a.restore()}function N(a,e,t,r,h){if(a&&typeof a.label=="function")return a.label(e,t,r,h);var i=L.ctx(a);return i&&(i.save(),i.fillStyle=L.color(h.color||"ink","#1f2933"),i.font="500 "+(h.size||12)+"px sans-serif",i.textAlign="center",i.textBaseline="middle",i.fillText(e,t,r),i.restore()),null}var na={n:[0,-1],ne:[.71,-.71],e:[1,0],se:[.71,.71],s:[0,1],sw:[-.71,.71],w:[-1,0],nw:[-.71,-.71]},oa=["ne","e","nw","w","n","se","s","sw"];C.callout=function(a,e,t,r){r=r||{};for(var h=L.ctx(a),i=a&&a.w||0,o=a&&a.h||0,n=Math.max(12,r.size||12),y=ta(a,e,n),l=ea(a,t),c=r.dist==null?22:r.dist,w=V(a),v=(r.avoid||[]).slice(),x=Q(a),u=(a&&a.boxes||[]).concat(w),S=Object.keys(x).filter(function(A){return A!==l.name}).map(function(A){return x[A]}),P=r.side&&na[r.side]?[r.side].concat(oa.filter(function(A){return A!==r.side})):oa,s=null,T=0;T<3&&!(s&&s.score<1);T++)for(var f=0;f<P.length;f++){var W=na[P[f]],_=la(l,W[0],W[1]),M=c*(1+T*.8),X=_.x+W[0]*(M+y.w/2),Y=_.y+W[1]*(M+y.h/2),k={x:X-y.w/2,y:Y-y.h/2,w:y.w,h:y.h},I=T*2+f*.05;if(i&&o){var R=Math.max(0,4-k.x)+Math.max(0,k.x+k.w-(i-4))+Math.max(0,4-k.y)+Math.max(0,k.y+k.h-(o-4));I+=R*10}for(var d=0;d<v.length;d++)I+=D(k,v[d])*1;for(d=0;d<u.length;d++)I+=D(k,u[d])*1;for(d=0;d<S.length;d++)I+=D(k,S[d])*.25;l.w!=null&&(I+=D(k,l)*1),(!s||I<s.score)&&(s={score:I,box:k,side:P[f],a:_})}var p=s.box;if(h){var H=b(a,r.color),F={x:p.x+p.w/2,y:p.y+p.h/2},E=Math.max(p.x,Math.min(s.a.x,p.x+p.w)),U=Math.max(p.y,Math.min(s.a.y,p.y+p.h));Math.hypot(E-s.a.x,U-s.a.y)>3&&sa(h,s.a.x,s.a.y,E,U,H),N(a,e,F.x,F.y,{size:n,anchor:"c",color:r.color})}return w.push(p),{x:p.x,y:p.y,w:p.w,h:p.h,side:s.side}};function ia(a){var e=Math.pow(10,Math.floor(Math.log10(a))),t=a/e;return(t>=5?5:t>=2?2:1)*e}function j(a){return Math.abs(a)>=100||Math.abs(a)<.01?a.toPrecision(2).replace(/\.?0+e/,"e"):String(+a.toPrecision(3))}function ha(a,e,t){var r=[[t.x,t.y],[t.x+t.w,t.y],[t.x,t.y+t.h],[t.x+t.w,t.y+t.h]];if(a.x>t.x-e&&a.x<t.x+t.w+e&&a.y>t.y-e&&a.y<t.y+t.h+e)return null;for(var h=null,i=0;i<4;i++)for(var o=i+1;o<4;o++){var n=Math.atan2(r[i][1]-a.y,r[i][0]-a.x),y=Math.atan2(r[o][1]-a.y,r[o][0]-a.x),l=Math.abs(n-y);l>Math.PI&&(l=2*Math.PI-l),(!h||l>h.d)&&(h={d:l,A:r[i],B:r[o]})}var c=Math.atan2(h.A[1]-a.y,h.A[0]-a.x),w=Math.atan2(h.B[1]-a.y,h.B[0]-a.x),v=Math.atan2(Math.sin(c)+Math.sin(w),Math.cos(c)+Math.cos(w));function x(u,S){var P=Math.hypot(u[0]-a.x,u[1]-a.y),s=Math.acos(Math.min(1,e/P)),T=S+s,f=S-s,W=function(M){var X=Math.atan2(Math.sin(M-v),Math.cos(M-v));return Math.abs(X)},_=W(T)>W(f)?T:f;return[a.x+e*Math.cos(_),a.y+e*Math.sin(_),u[0],u[1]]}return[x(h.A,c),x(h.B,w)]}C.zoomCone=ha,C.closeup=function(a,e,t){t=t||{};var r=L.ctx(a),h=a&&a.w||0,i=a&&a.h||0,o=ea(a,e),n=o.w!=null?{x:o.x+o.w/2,y:o.y+o.h/2}:o,y=t.w||Math.max(170,Math.min(300,h*.24)),l=t.h||Math.max(150,Math.min(260,i*.32)),c=16,w=Z(a),v={tl:{x:w.x+c,y:w.y+c},tr:{x:w.x+w.w-y-c,y:w.y+c},bl:{x:w.x+c,y:w.y+w.h-l-c},br:{x:w.x+w.w-y-c,y:w.y+w.h-l-c}},x=(a&&a.boxes||[]).concat(t.avoid||[],V(a)),u=Q(a);function S(m){var z={x:v[m].x,y:v[m].y,w:y,h:l},O=0,B;for(B=0;B<x.length;B++)O+=D(z,x[B]);for(var $ in u)O+=D(z,u[$])*.5;var J=28;return O+=D(z,{x:n.x-J,y:n.y-J,w:2*J,h:2*J})*4,O+.001*Math.hypot(z.x+y/2-n.x,z.y+l/2-n.y)}var P=a&&a.canvas&&G.get(a.canvas)||{},s=t.corner&&v[t.corner]?t.corner:null;if(!s){var T=Object.keys(v).sort(function(m,z){return S(m)-S(z)});s=P.corner&&v[P.corner]&&S(P.corner)<S(T[0])+y*l*.08?P.corner:T[0]}a&&a.canvas&&(P.corner=s,G.set(a.canvas,P));var f={x:v[s].x,y:v[s].y,w:y,h:l};V(a).push(f);var W={card:f,corner:s,scale:0};if(!r)return W;var _=b(a,t.color),M=t.ring||14;r.save(),r.lineWidth=3,r.strokeStyle="rgba(255,255,255,0.8)",r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.lineWidth=1.6,r.strokeStyle=_,r.beginPath(),r.arc(n.x,n.y,M,0,Math.PI*2),r.stroke(),r.restore();var X=ha(n,M,f);X&&(r.save(),r.setLineDash([2,3]),r.lineCap="round",r.lineWidth=1,r.strokeStyle=L.color("neutral","#64748b"),r.beginPath(),X.forEach(function(m){r.moveTo(m[0],m[1]),r.lineTo(m[2],m[3])}),r.stroke(),r.restore());var Y=typeof window<"u"&&window.__gx&&window.__gx.frost;if(Y&&a.canvas&&a.canvas.isConnected)try{Y(r,f.x,f.y,y,l,12)}catch{Y=null}(!Y||!(a.canvas&&a.canvas.isConnected))&&(r.save(),r.shadowColor="rgba(20,40,70,.22)",r.shadowBlur=20,r.shadowOffsetY=8,L.rr(r,f.x,f.y,y,l,12),r.fillStyle="rgba(248,250,253,0.94)",r.fill(),r.shadowColor="transparent",r.strokeStyle="rgba(255,255,255,0.95)",r.lineWidth=1.2,r.stroke(),r.restore()),N(a,t.title||"Close up",f.x+12,f.y+16,{size:12,anchor:"w",weight:600});var k=f.x+y/2,I=f.y+l*.52,R=t.body||{},d=R.r||Math.min(y,l)*.09,p=t.arrows||[],H=0;p.forEach(function(m){H=Math.max(H,Math.hypot(m.x||0,m.y||0))});var F=Math.min(y,l)*.38,E=H>0?F/H:0;if(W.scale=E,p.forEach(function(m){var z=(m.x||0)*E,O=-(m.y||0)*E,B=Math.hypot(z,O);if(!(B<1)){var $=k+z/B*d,J=I+O/B*d,g=k+z,aa=I+O;a&&typeof a.arrow=="function"&&(a.arrow($,J,g,aa,{color:"#ffffff",width:6,alpha:.85}),a.arrow($,J,g,aa,{color:m.color||"primary",width:3})),m.label&&N(a,m.label,g+z/B*14,aa+O/B*12,{size:12,color:m.color||"primary"})}}),R.material?C.mat.paint(r,R.material,{x:k-d,y:I-d,w:2*d,h:2*d},{shape:R.shape||"circle",color:R.color}):(r.save(),r.fillStyle=L.color(R.color||"primary"),r.beginPath(),r.arc(k,I,d,0,Math.PI*2),r.fill(),r.restore()),E>0&&t.unit){var U=ia(H);U*E>F*.9&&(U/=2);var A=U*E,K=f.x+14,q=f.y+l-16;r.save(),r.strokeStyle=_,r.lineWidth=1.5,r.beginPath(),r.moveTo(K,q-4),r.lineTo(K,q+4),r.moveTo(K,q),r.lineTo(K+A,q),r.moveTo(K+A,q-4),r.lineTo(K+A,q+4),r.stroke(),r.restore(),N(a,j(U)+" "+t.unit,K+A+8,q,{size:12,anchor:"w",font:"mono"})}return W};function Z(a){var e=a&&a.w||0,t=a&&a.h||0,r={x:0,y:0,w:e,h:t};try{if(typeof window<"u"&&window.__gx&&window.__gx.ref&&a.canvas){var h=window.__gx.ref(a.canvas,e,t);h&&(r={x:Math.max(0,h.x),y:h.y,w:Math.min(e,h.w-Math.max(0,h.x)),h:h.h})}}catch{}var i=a&&a.covers||[];return i.forEach(function(o){if(o.what==="panel"){var n=r.x+r.w-o.x,y=r.y+r.h-o.y,l={x:r.x,y:r.y,w:Math.max(0,o.x-r.x),h:r.h},c={x:r.x,y:r.y,w:r.w,h:Math.max(0,o.y-r.y)};n>0&&y>0&&(r=l.w*l.h>=c.w*c.h?l:c)}}),r}C.stage=Z,C.fit=function(a,e,t){t=t||{};var r=t.margin==null?24:t.margin,h=t.fill||.8,i=Z(a),o={x:i.x+r,y:i.y+r,w:Math.max(10,i.w-2*r),h:Math.max(10,i.h-2*r)},n={x0:1/0,x1:-1/0,y0:1/0,y1:-1/0};(e||[]).forEach(function(M){n.x0=Math.min(n.x0,M.x0),n.x1=Math.max(n.x1,M.x1),n.y0=Math.min(n.y0,M.y0),n.y1=Math.max(n.y1,M.y1)}),n.x1>n.x0||(n.x0-=.5,n.x1+=.5),n.y1>n.y0||(n.y0-=.5,n.y1+=.5);var y=n.x1-n.x0,l=n.y1-n.y0,c=Math.min(o.w*h/y,o.h*h/l);t.floor&&(c=Math.min(c,(t.floor.px-o.y)*h/Math.max(1e-9,n.y1-t.floor.y)));var w=Math.pow(1.25,Math.floor(Math.log(c)/Math.log(1.25))),v=a&&a.canvas&&G.get(a.canvas)||{},x=w;v.fit&&v.fit<=c&&c<v.fit*1.35&&(x=v.fit),a&&a.canvas&&(v.fit=x,G.set(a.canvas,v));var u=(n.x0+n.x1)/2,S=(n.y0+n.y1)/2,P=o.x+o.w/2-(u-n.x0)*x,s=o.w,T=o.h,f={x0:n.x0-(P-o.x)/x,x1:0,y0:0,y1:0};f.x1=f.x0+s/x;var W=o.y+o.h/2;t.floor?f.y0=t.floor.y-(o.y+o.h-t.floor.px)/x:f.y0=S-(o.y+o.h-W)/x,f.y1=f.y0+T/x;var _=a&&typeof a.view=="function"?a.view(f,{x:o.x,y:o.y,w:s,h:T},{equal:!0}):{world:f,rect:o,sx:x,sy:x,x:function(M){return o.x+(M-f.x0)*x},y:function(M){return o.y+o.h-(M-f.y0)*x},len:function(M){return M*x}};return _.scale=x,_.stage=i,_.share=y*x*l*x/Math.max(1,i.w*i.h),_},C.scale=function(a,e){e=e||{};var t=L.ctx(a),r=Z(a),h=e.at||"bl",i=24,o=e.pxPerUnit||(e.view?e.view.sx:0),n=!e.factor&&o>0,y=n?ia(140/o):0,l=y*o,c=n?j(y)+" "+(e.unit||""):(e.what?e.what+" ":"")+"drawn \xD7"+j(e.factor)+", not to scale",w=ta(a,c,12),v=n?l+8+w.w:w.w,x=22,u=h==="br"||h==="tr"?r.x+r.w-i-v:r.x+i,S=h==="tl"||h==="tr"?r.y+i:r.y+r.h-i-x;if(t)if(n){var P=b(a,e.color),s=S+x/2;t.save(),t.lineCap="round",t.strokeStyle="rgba(255,255,255,0.75)",t.lineWidth=4,t.beginPath(),t.moveTo(u,s-5),t.lineTo(u,s+5),t.moveTo(u,s),t.lineTo(u+l,s),t.moveTo(u+l,s-5),t.lineTo(u+l,s+5),t.stroke(),t.strokeStyle=P,t.lineWidth=1.6,t.stroke(),t.restore(),N(a,c,u+l+6,s,{size:12,anchor:"w",font:"mono",color:e.color})}else N(a,c,u,S+x/2,{size:12,anchor:"w",color:e.color});var T={x:u,y:S,w:v,h:x};return V(a).push(T),T}})(typeof window<"u"?window.__SIM_K2:globalThis.__SIM_K2);
 
 }catch(e){if(typeof console!=='undefined')console.error('kit2d/place.js:',e);}
 
@@ -5687,255 +5666,249 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Heating a Gas","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"gas","type":"segmented","label":"Gas","default":"he","options":[{"value":"he","label":"Helium"},{"value":"n2","label":"Nitrogen"}],"group":"The gas","info":"Picks single atoms or two-atom molecules","help":"Chooses helium (single atoms) or nitrogen (two-atom molecules); the run restarts.","domId":"p-gas"},{"id":"hold","type":"segmented","label":"Hold fixed","default":"V","options":[{"value":"V","label":"Volume (pinned)"},{"value":"P","label":"Pressure (free)"}],"group":"The piston","info":"Pins the piston, or lets it rise","help":"Volume keeps the pin in; pressure pulls it so the piston can rise.","domId":"p-hold"}],"readouts":[{"id":"heatIn","label":"Heat in","key":"Q","decimals":0,"unit":"J","domId":"ro-heatIn","rowId":"row-heatIn"},{"id":"dT","label":"Temperature rise","key":"dT","decimals":1,"unit":"K","highlight":true,"domId":"ro-dT","rowId":"row-dT"},{"id":"pressure","label":"Gas pressure","key":"Patm","decimals":3,"unit":"atm","from":2,"domId":"ro-pressure","rowId":"row-pressure"},{"id":"C","label":"Heat per kelvin","key":"cShown","decimals":1,"unit":"J/K","from":3,"domId":"ro-C","rowId":"row-C"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"share","aspect":null}],"stage":[],"steps":[{"set":{"gas":"he","hold":"V"},"restart":true,"pause":true,"try":["play"]},{"set":{"gas":"he","hold":"V"}},{"set":{"gas":"n2","hold":"V"},"restart":true,"pause":true,"try":["play"]},{"set":{"gas":"n2","hold":"V"}},{"set":{"gas":"he","hold":"V"},"restart":true,"pause":true},{"set":{"gas":"he","hold":"P"},"restart":true,"pause":true,"try":["play"]},{"set":{"gas":"he","hold":"P"}},{"set":{"gas":"n2","hold":"P"},"restart":true,"pause":true,"try":["play"]}],"audit":null,"tutor":[{"id":"shareBoxes","type":"toggle","default":true,"what":"splits the heat bar into equal boxes with their joules"},{"id":"endNote","type":"toggle","default":true,"what":"shows ΔT and C by the thermometer when a run ends, and C_P − C_V after a fixed-pressure run"}],"keep":{"canvas":"share","readouts":["dT"]},"parts":[{"name":"a molecule","label":"a molecule","what":"One drawn gas particle, a helium sphere or nitrogen dumbbell, whose speed and tumbling show how hot the gas is."},{"name":"glass cylinder","label":"glass cylinder","what":"The upright glass container on the bench that holds the one mole of gas being heated."},{"name":"heater","label":"heater","what":"The electric heater in the cylinder's base; it glows while delivering exactly 500 J of heat into the gas."},{"name":"gas","label":"the gas","what":"The one mole of helium or nitrogen inside the cylinder, whose internal energy rises as heat flows in."},{"name":"piston","label":"piston","what":"The gas-tight steel piston capping the gas; it stays put when pinned and rises, doing work, when free."},{"name":"weight","label":"weight","what":"The weight resting on the piston, which with the air above holds the gas at 1 atm when the piston is free."},{"name":"pin","label":"pin","what":"The pin through the cylinder wall that locks the piston, keeping the gas volume fixed."},{"name":"thermometer","label":"thermometer","what":"A thermometer on the cylinder whose column shows the gas temperature, with the rise and heat per kelvin shown beside it."},{"name":"pressure gauge","label":"pressure gauge","what":"A dial gauge on the cylinder whose needle shows the gas pressure in atmospheres."},{"name":"flight boxes","label":"flight boxes","what":"The three equal boxes in the inset bar holding the heat that went into the molecules' flying motion."},{"name":"where the heat went","label":"where the heat went","what":"The inset bar splitting the heat into equal boxes of half R times the temperature rise: flight, tumbling, work."}],"state":[{"key":"t","meaning":"elapsed display time of the run","unit":"s"},{"key":"Q","meaning":"heat delivered so far by the heater","unit":"J"},{"key":"dT","meaning":"temperature rise of the gas","unit":"K"},{"key":"T","meaning":"gas temperature","unit":"K"},{"key":"Patm","meaning":"gas pressure","unit":"atm"},{"key":"volumeL","meaning":"gas volume","unit":"L"},{"key":"dV","meaning":"volume swept by the piston","unit":"L"},{"key":"W","meaning":"work done by the gas lifting the piston and weight","unit":"J"},{"key":"dU","meaning":"change in the gas's internal energy","unit":"J"},{"key":"heatPerKelvin","meaning":"heat capacity of the gas for the current setup","unit":"J/K"},{"key":"cShown","meaning":"displayed heat per kelvin, C = Q/ΔT (dash before heating)","unit":"J/K"},{"key":"f","meaning":"number of energy-sharing motions per molecule (degrees of freedom)","unit":""},{"key":"boxes","meaning":"number of equal boxes in the heat-share bar","unit":""},{"key":"boxJ","meaning":"heat held in each box, half R times the temperature rise","unit":"J"},{"key":"heightCm","meaning":"height of the gas column under the piston","unit":"cm"},{"key":"pistonRiseCm","meaning":"distance the piston has risen","unit":"cm"},{"key":"ended","meaning":"whether the current run has finished","unit":""},{"key":"heating","meaning":"whether the heater is currently delivering heat","unit":""},{"key":"runsEnded","meaning":"number of completed runs","unit":""},{"key":"gasName","meaning":"which gas is in the cylinder","unit":""},{"key":"holdName","meaning":"which quantity is held fixed, volume or pressure","unit":""},{"key":"cpMinusCv","meaning":"difference C_P minus C_V, equal to R","unit":"J/K"}]};
-// One mole of ideal gas heated with 500 J, at fixed volume (pin in) or fixed pressure (pin out).
-const R = 8.314462618, T0 = 300, P0 = 101325, QTOT = 500, HEAT = 6;   // SI; HEAT: seconds of sim time the heater runs
-const V0L = R * T0 / P0 * 1000;                 // 24.62 L for 1 mol at 300 K, 1 atm
-const RIN = 15, AREA = Math.PI * RIN * RIN;     // cylinder inner radius (cm), area (cm²)
-const H0 = V0L * 1000 / AREA;                   // starting gas column (cm), 34.8
-const PIST = 4, WT_H = 9, GLASS_TOP = 46;
-const PIN_Y = H0 + PIST + 0.8;
-const FIT = { x0: -40, x1: 52, y0: -13, y1: 58 };  // fixed: holds the tallest case, so every run shares one scale
-const PAL = { thermo: { dark: '#f87171', light: '#c0392b' }, card: { dark: '#f6f7f9', light: '#f6f7f9' } };
-let RUNS_DONE = 0;                               // counts finished runs across runs (since: step)
+window.__SIM_MANIFEST = {"title":"Molar Heat Capacity","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"gas","type":"segmented","label":"Gas","default":"he","options":[{"value":"he","label":"Helium"},{"value":"n2","label":"Nitrogen"}],"group":"The gas","info":"Swaps single atoms for two-atom dumbbells","help":"Picks one mole of helium atoms or of nitrogen dumbbell molecules.","domId":"p-gas"},{"id":"hold","type":"segmented","label":"Hold fixed","default":"volume","options":[{"value":"volume","label":"Volume (pin in)"},{"value":"pressure","label":"Pressure (pin out)"}],"group":"The piston","info":"Locks the piston or lets it rise","help":"Pin in keeps the volume fixed; pin out lets the weighted piston rise at fixed pressure.","domId":"p-hold"},{"id":"heat","type":"slider","label":"Heat supplied","quantity":"heat","min":200,"max":2000,"step":50,"default":1000,"decimals":0,"unit":"J","group":"The heater","info":"Sets how much heat the coil delivers","help":"Sets the total heat the coil delivers during a run, 200 to 2000 J.","domId":"p-heat"}],"readouts":[{"id":"dT","label":"Temperature rise","key":"dTK","decimals":1,"unit":"K","domId":"ro-dT","rowId":"row-dT"},{"id":"cap","label":"Heat capacity","key":"CJK","decimals":1,"unit":"J/K","highlight":true,"domId":"ro-cap","rowId":"row-cap"},{"id":"press","label":"Gas pressure","key":"PkPa","decimals":1,"unit":"kPa","from":5,"domId":"ro-press","rowId":"row-press"},{"id":"vol","label":"Gas volume","key":"VL","decimals":1,"unit":"L","from":5,"domId":"ro-vol","rowId":"row-vol"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"gas":"he","hold":"volume","heat":1000},"restart":true,"pause":true,"try":["play"]},{"set":{"gas":"he","hold":"volume","heat":1000}},{"set":{"gas":"n2","hold":"volume","heat":1000},"restart":true,"pause":true,"try":["play"]},{"set":{"gas":"n2","hold":"volume"}},{"set":{"gas":"he","hold":"volume","heat":1000},"restart":true,"play":true},{"set":{"gas":"he","hold":"volume","heat":1000},"try":["hold","play"]},{"set":{"gas":"he","hold":"pressure"}},{"set":{"gas":"n2","hold":"pressure","heat":1000},"restart":true,"pause":true,"try":["heat"]}],"audit":null,"tutor":[{"id":"hideC","type":"toggle","default":false,"what":"hides the heat capacity label on the bench and the slope label on the graph"}],"keep":{"canvas":"graph","readouts":["cap"]},"parts":[{"name":"glass cylinder","label":"glass cylinder","what":"The tall glass container holding one mole of gas; its inside is the space the gas fills."},{"name":"heater coil","label":"heater coil","what":"The copper coil in the cylinder base that glows while it delivers heat into the gas."},{"name":"gas molecules","label":"gas molecules","what":"A few dozen enlarged molecules standing for the whole mole; helium spheres fly, nitrogen dumbbells also tumble."},{"name":"piston and weight","label":"piston and weight","what":"The steel piston and its weight closing the cylinder top; it can rise when the pin is out."},{"name":"locking pin","label":"locking pin","what":"The pin through the piston; in, it fixes the volume, out, it lets the piston rise."},{"name":"volume scale","label":"volume scale","what":"A scale on the cylinder marking the piston's position as the gas volume in litres."},{"name":"pressure gauge","label":"pressure gauge","what":"The dial on the cylinder wall whose needle shows the gas pressure in kilopascals."},{"name":"thermometer","label":"thermometer","what":"The thermometer on the cylinder wall showing the gas temperature and its rise during the run."},{"name":"heat capacity label","label":"heat capacity label","what":"The label giving the measured heat capacity C = Q/ΔT in joules per kelvin and in units of R."},{"name":"energy bar","label":"energy bar","what":"A stacked bar of total height Q showing where the heat goes: flight, tumbling and work pushing the piston up against the air and the weight."},{"name":"temperature graph","label":"temperature graph","what":"A graph of temperature against heat supplied; the line's slope is 1/C, with the previous run kept faintly."}],"state":[{"key":"tS","meaning":"time since the run started","unit":"s"},{"key":"qDel","meaning":"heat delivered so far","unit":"J"},{"key":"heatJ","meaning":"total heat supplied in the run","unit":"J"},{"key":"TK","meaning":"gas temperature","unit":"K"},{"key":"dTK","meaning":"temperature rise so far","unit":"K"},{"key":"PkPa","meaning":"gas pressure","unit":"kPa"},{"key":"VL","meaning":"gas volume","unit":"L"},{"key":"CJK","meaning":"displayed measured heat capacity Q/ΔT (dash before a run)","unit":"J/K"},{"key":"capJK","meaning":"measured heat capacity Q/ΔT","unit":"J/K"},{"key":"CinR","meaning":"heat capacity in units of R","unit":""},{"key":"f","meaning":"number of energy shares (degrees of freedom) per molecule","unit":""},{"key":"flightJ","meaning":"energy gone into molecular flight","unit":"J"},{"key":"tumbleJ","meaning":"energy gone into molecular tumbling","unit":"J"},{"key":"workJ","meaning":"work done lifting the piston","unit":"J"},{"key":"pistonRiseCm","meaning":"height the piston has risen","unit":"cm"},{"key":"heating","meaning":"whether the coil is delivering heat now","unit":""},{"key":"heatingDone","meaning":"whether all the heat has been delivered","unit":""},{"key":"runEnded","meaning":"whether the current run has finished","unit":""},{"key":"runsCompleted","meaning":"number of runs completed","unit":""},{"key":"fractionDelivered","meaning":"fraction of the heat delivered so far","unit":""}]};
+// One mole of ideal gas heated at fixed volume or fixed pressure; equipartition sets U = (f/2)nRT.
+const R = 8.314, T0 = 300, P0 = 101300, V0 = R * T0 / P0;        // SI; V0 = 0.0246 m³ = 24.6 L
+const RIN = 0.125, A = Math.PI * RIN * RIN, WALL = 0.012, OUT = RIN + WALL;   // cylinder bore (m)
+const YB = 0.05, TUBE_TOP = 0.80, ROD = 0.30, H0 = V0 / A;         // gas floor, tube top, piston rod, start column (m)
+const D_HEAT = 3.0, T_END = 4.2;                                    // heater on for 3 s of run time, then a short hold
+const NMOL = 28, VB = 0.18, W0 = 2.5;                               // drawn molecules; display speed (m/s) and tumble rate at 300 K
+const MASS = { he: 4, n2: 28 };                                     // molar masses (g/mol): at one T, speed ∝ 1/√m
+const BAR = 0.0004;                                                 // energy bar: m of height per joule
+const PAL = { card: { dark: '#f4f7fb', light: '#f4f7fb' } };      // the graph card's light ground in every theme
 
-// THE PHYSICS: one function, used by derive and the painters
-function phys(gas, hold, Q) {
-  const f = gas === 'n2' ? 5 : 3, free = hold === 'P';
-  const C = (f / 2 + (free ? 1 : 0)) * R;       // J/K for n = 1 mol
-  const dT = Q / C, T = T0 + dT;
-  const VL = free ? V0L * T / T0 : V0L;
-  return { f, free, C, dT, T, dU: f / 2 * R * dT, W: free ? R * dT : 0, Patm: free ? 1 : T / T0,
-           VL, dV: VL - V0L, h: VL * 1000 / AREA, boxes: f + (free ? 2 : 0), boxJ: 0.5 * R * dT };
+// THE physics, used by derive and both painters
+function phys(gas, hold, qDel) {
+  const f = gas === 'n2' ? 5 : 3;
+  const Cv = f / 2 * R, C = hold === 'pressure' ? Cv + R : Cv;
+  const dT = qDel / C, T = T0 + dT;
+  const P = hold === 'pressure' ? P0 : P0 * T / T0;
+  const V = hold === 'pressure' ? V0 * T / T0 : V0;
+  const W = P0 * (V - V0);                                          // = RΔT when free, 0 when locked
+  const dU = qDel - W;
+  return { f, Cv, C, dT, T, P, V, W, dU, flight: dU * 3 / f, tumble: dU * (f - 3) / f, h: V / A };
 }
-const heatAt = (t) => QTOT * Math.min(Math.max(t, 0), HEAT) / HEAT;
-// ∫ sqrt(T/T0) dt in closed form (T rises linearly while the heater runs): drives molecule speeds ∝ √T
-function phaseAt(gas, hold, t) {
-  const tt = Math.min(Math.max(t, 0), HEAT), k = phys(gas, hold, QTOT).dT / HEAT;
-  if (tt <= 0 || k <= 0) return tt;
-  const T = T0 + k * tt;
-  return 2 / (3 * k * Math.sqrt(T0)) * (Math.pow(T, 1.5) - Math.pow(T0, 1.5));
-}
-const TY = (T) => 10 + (T - 280) * 0.5;          // thermometer scale: kelvin -> cm up the stem
-const VBAR = { he: 22, n2: 22 * Math.sqrt(4 / 28) };   // mean display speed at 300 K (cm/s), ∝ 1/√m
+const molR = (gas) => (gas === 'n2' ? 0.021 : 0.011);
 
 function rng(seed) {
-  return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  let a = seed >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-const MOLS = (() => {
-  const r = rng(20261214), out = [];
-  for (let i = 0; i < 28; i++) {
-    const u = Math.max(1e-6, r());
-    const spd = Math.min(2.2, Math.max(0.35, Math.sqrt(-2 * Math.log(u)) / 1.2533));   // 2D speed spread, mean 1
-    const a = r() * 2 * Math.PI;
-    out.push({ x0: r(), y0: r(), cx: Math.cos(a) * spd, cy: Math.sin(a) * spd, th0: r() * Math.PI,
-               w: (r() < 0.5 ? -1 : 1) * (1.6 + r() * 2.4) });
+function gauss(r) { const u = Math.max(1e-9, r()), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function makeMols(gas) {
+  const r = rng(gas === 'n2' ? 7177 : 4242), rad = molR(gas), out = [];
+  const yLo = YB + 0.05 + rad, yHi = YB + H0 - rad;
+  for (let i = 0; i < NMOL; i++) {
+    out.push({ x: -RIN + rad + 2 * (RIN - rad) * r(), y: yLo + (yHi - yLo) * r(), vx: gauss(r), vy: gauss(r),
+               a: 2 * Math.PI * r(), w: (r() < 0.5 ? -1 : 1) * (0.6 + 0.8 * r()) });
   }
   return out;
-})();
-const tri = (u) => { let m = u % 2; if (m < 0) m += 2; return m > 1 ? 2 - m : m; };
+}
+
+let curRun = null, lastRun = null, runsCompleted = 0;             // the previous run's line on the graph; runs finished
 
 Kit.sim({
-  state(p, kit) { return { t: 0, ended: false }; },
+  state(p, kit, reason) {
+    if (curRun && curRun.qDel > 0) lastRun = curRun;
+    curRun = null;
+    return { t: 0, qDel: 0, heated: false, ended: false, mols: makeMols(p.gas) };
+  },
 
   advance(s, p, dt, kit) {
     if (s.ended) return;
-    s.t += dt;
-    if (s.t >= HEAT) { s.t = HEAT; s.ended = true; RUNS_DONE++; kit.pause(); }
+    s.t = Math.min(T_END, s.t + dt);
+    s.qDel = p.heat * Math.min(1, s.t / D_HEAT);
+    const ph = phys(p.gas, p.hold, s.qDel);
+    const k = VB * Math.sqrt((ph.T / T0) * (MASS.he / MASS[p.gas])), om = W0 * Math.sqrt(ph.T / T0);
+    const reach = molR(p.gas), xL = -RIN + reach, xR = RIN - reach, yLo = YB + 0.05 + reach, yHi = YB + ph.h - reach;
+    const n = Math.max(1, Math.ceil(dt / 0.02)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      for (const m of s.mols) {
+        m.x += m.vx * k * h; m.y += m.vy * k * h; m.a += m.w * om * h;
+        if (m.x < xL) { m.x = Math.min(xR, 2 * xL - m.x); m.vx = Math.abs(m.vx); }
+        if (m.x > xR) { m.x = Math.max(xL, 2 * xR - m.x); m.vx = -Math.abs(m.vx); }
+        if (m.y < yLo) { m.y = Math.min(yHi, 2 * yLo - m.y); m.vy = Math.abs(m.vy); }
+        if (m.y > yHi) { m.y = Math.max(yLo, 2 * yHi - m.y); m.vy = -Math.abs(m.vy); }
+      }
+    }
+    if (s.t >= D_HEAT) s.heated = true;
+    curRun = { gas: p.gas, hold: p.hold, qDel: s.qDel, T: ph.T };
+    if (s.t >= T_END) { s.ended = true; runsCompleted++; kit.pause(); }
   },
 
-  onParam(id, v, s, p, kit) { return 'restart'; },
+  onParam() { return 'restart'; },
 
   derive(s, p, kit) {
-    const Q = heatAt(s.t), r = phys(p.gas, p.hold, Q);
+    const ph = phys(p.gas, p.hold, s.qDel), on = s.qDel > 0;
     return {
-      t: s.t, Q, dT: r.dT, T: r.T, Patm: r.Patm, volumeL: r.VL, dV: r.dV, W: r.W, dU: r.dU,
-      heatPerKelvin: r.C, cShown: Q > 0 ? r.C : '—', f: r.f, boxes: r.boxes, boxJ: r.boxJ,
-      heightCm: r.h, pistonRiseCm: r.h - H0, ended: !!s.ended, heating: s.t > 0 && !s.ended,
-      runsEnded: RUNS_DONE, gasName: p.gas === 'n2' ? 'nitrogen' : 'helium',
-      holdName: p.hold === 'P' ? 'pressure' : 'volume', cpMinusCv: R, phase: phaseAt(p.gas, p.hold, s.t)
+      tS: s.t, qDel: s.qDel, heatJ: p.heat, TK: ph.T, dTK: ph.dT, PkPa: ph.P / 1000, VL: ph.V * 1000,
+      CJK: on ? ph.C : '—', capJK: on ? ph.C : 0, CinR: on ? ph.C / R : 0, f: ph.f,
+      flightJ: ph.flight, tumbleJ: ph.tumble, workJ: ph.W, pistonRiseCm: (ph.h - H0) * 100,
+      heating: s.t > 0 && s.t < D_HEAT, heatingDone: s.heated, runEnded: s.ended, runsCompleted,
+      fractionDelivered: s.qDel / p.heat
     };
   },
 
   paint: {
     scene(g, s, p, q, kit) {
-      const k2 = kit.k2, ctx = g.ctx, tut = kit.tutor || {};
-      const v = k2.fit(g, [FIT], { fill: 0.92 });
-      k2.setting(g, 'lab', { floorY: v.y(-8) });
+      const k2 = kit.k2, ctx = g.ctx;
+      const hEnd = phys(p.gas, p.hold, p.heat).h;                       // where this run's piston ends (the fit holds the whole run)
+      const yTop = Math.max(1.0, YB + hEnd + 0.035 + ROD + 0.082 + 0.025);
+      const v = k2.fit(g, [{ x0: -0.37, x1: 0.68, y0: -0.03, y1: yTop }], { fill: 0.96 });
       const X = (x) => v.x(x), Y = (y) => v.y(y), L = (d) => v.len(d);
-      const box = (x0, y0, x1, y1) => ({ x: X(x0), y: Y(y1), w: X(x1) - X(x0), h: Y(y0) - Y(y1) });
-      const h = q.heightCm;
+      const box = (x0, y0, x1, y1) => ({ x: X(x0), y: Y(y1), w: L(x1 - x0), h: L(y1 - y0) });
+      k2.setting(g, 'lab', { floorY: Y(0) });
+      const ph = phys(p.gas, p.hold, s.qDel), free = p.hold === 'pressure', n2 = p.gas === 'n2';
+      const hideC = !!(kit.tutor && kit.tutor.hideC);
+      const yG = YB + ph.h;
 
-      // base and feet
-      k2.mat.paint(ctx, 'rubber', box(-20, -8, -16, -7), { shape: 'rect' });
-      k2.mat.paint(ctx, 'rubber', box(16, -8, 20, -7), { shape: 'rect' });
-      k2.mat.paint(ctx, 'aluminium', box(-22, -7, 22, 0), { shape: 'round' });
+      // base, thermometer side arm, glass tube
+      k2.mat.paint(ctx, 'iron', box(-0.18, 0, 0.18, YB), { shape: 'rect' });
+      k2.mat.paint(ctx, 'glass', box(-0.21, 0.07, -OUT + 0.002, 0.13), { shape: 'rect' });
+      k2.mat.paint(ctx, 'glass', box(-OUT, YB, OUT, TUBE_TOP), { shape: 'rect' });
+      g.region('glass cylinder', box(-OUT, YB, OUT, TUBE_TOP));
 
-      // glass cylinder (back), gas
-      k2.mat.paint(ctx, 'glass', box(-16, 0, 16, GLASS_TOP), { shape: 'rect' });
-      g.rect(X(-15), Y(h), L(30), L(h), { fill: g.rgba('primary', 0.06) });
-
-      // heater coil in the base
-      if (q.heating) {
-        const gx = X(0), gy = Y(1.5), gr = Math.max(4, L(11));
-        const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
-        grad.addColorStop(0, g.rgba('warm', 0.45));
-        grad.addColorStop(1, g.rgba('warm', 0));
-        ctx.save(); ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(gx, gy, gr, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      // heater coil in the base of the gas
+      const cx0 = -0.09, cx1 = 0.09, cy = YB + 0.025, turns = 8, pts = [];
+      for (let i = 0; i <= 240; i++) {
+        const u = i / 240, a = u * turns * 2 * Math.PI;
+        pts.push([X(cx0 + (cx1 - cx0) * u + 0.007 * Math.cos(a)), Y(cy + 0.015 * Math.sin(a))]);
       }
-      const coil = [];
-      for (let i = 0; i <= 16; i++) coil.push([X(-11 + i * 22 / 16), Y(i % 2 ? 2.4 : 0.7)]);
-      g.line(X(-11), Y(0.7), X(-11), Y(0), { color: 'inkMid', width: 2 });
-      g.line(X(11), Y(0.7), X(11), Y(0), { color: 'inkMid', width: 2 });
-      g.path(coil, { color: q.heating ? 'warm' : 'inkMid', width: 2.6, cap: 'round' });
+      const cu = k2.mat.stroke('copper');
+      g.line(X(cx0), Y(cy), X(cx0), Y(0.012), { color: cu, width: 3 });
+      g.line(X(cx1), Y(cy), X(cx1), Y(0.012), { color: cu, width: 3 });
+      g.path(pts, { color: cu, width: 3.5 });
+      if (q.heating) g.path(pts, { color: 'warm', width: 2.2, alpha: 0.9 });
+      g.region('heater coil', box(cx0 - 0.012, -0.03, cx1 + 0.012, YB + 0.045));
 
-      // molecules: free flight between the walls, speed ∝ √T (closed-form phase); nitrogen also tumbles
-      const n2 = p.gas === 'n2', rA = n2 ? 0.85 : 1.0, half = 0.8, rw = n2 ? half + rA : rA;
-      const d = VBAR[p.gas] * q.phase, xl = -15 + rw, Lx = 30 - 2 * rw, yb = 3 + rw;
-      const Ly0 = H0 - rw - yb, Ly = h - rw - yb;
-      MOLS.forEach((m, i) => {
-        const x = xl + tri(m.x0 + m.cx * d / Lx) * Lx;
-        const y = yb + tri(m.y0 + m.cy * d / Ly0) * Ly;
+      // molecules: helium spheres, nitrogen dumbbells
+      const rA = L(0.0095), d = L(0.012);
+      for (const m of s.mols) {
+        const mx = X(m.x), my = Y(m.y);
         if (n2) {
-          const th = m.th0 + m.w * q.phase, dx = Math.cos(th) * half, dy = Math.sin(th) * half;
-          g.line(X(x - dx), Y(y - dy), X(x + dx), Y(y + dy), { color: 'primary', width: L(0.7) });
-          g.ball(X(x - dx), Y(y - dy), L(rA), { color: 'primary' });
-          g.ball(X(x + dx), Y(y + dy), L(rA), { color: 'primary' });
-        } else {
-          g.ball(X(x), Y(y), L(rA), { color: 'primary' });
-        }
-        if (i === 0) g.region('a molecule', box(x - rw - 0.3, y - rw - 0.3, x + rw + 0.3, y + rw + 0.3));
-      });
-
-      // piston with its seal, and the weight
-      k2.mat.paint(ctx, 'steel', box(-15, h, 15, h + PIST), { shape: 'rect', axis: 'v' });
-      k2.mat.paint(ctx, 'rubber', box(-15, h + 1.5, 15, h + 2.3), { shape: 'rect' });
-      k2.mat.paint(ctx, 'iron', box(-9, h + PIST, 9, h + PIST + WT_H), { shape: 'round' });
-      k2.mat.paint(ctx, 'iron', box(-2, h + PIST + WT_H, 2, h + PIST + WT_H + 1.6), { shape: 'round' });
-
-      // glass walls in front, rims
-      k2.mat.paint(ctx, 'glass', box(-16, 0, -15, GLASS_TOP), { shape: 'rect' });
-      k2.mat.paint(ctx, 'glass', box(15, 0, 16, GLASS_TOP), { shape: 'rect' });
-      k2.mat.paint(ctx, 'glass', box(-16.7, GLASS_TOP - 0.6, -14.8, GLASS_TOP + 0.4), { shape: 'round' });
-      k2.mat.paint(ctx, 'glass', box(14.8, GLASS_TOP - 0.6, 16.7, GLASS_TOP + 0.4), { shape: 'round' });
-
-      // the pin through the left wall: over the piston (volume fixed) or pulled out (pressure fixed)
-      const pinned = p.hold === 'V', pa = pinned ? -25 : -31, pb = pinned ? -10.5 : -17.3;
-      k2.mat.paint(ctx, 'brass', box(-17, PIN_Y - 1.3, -14.6, PIN_Y + 1.3), { shape: 'rect' });
-      k2.mat.paint(ctx, 'steel', box(pa, PIN_Y - 0.6, pb, PIN_Y + 0.6), { shape: 'round', axis: 'h' });
-      g.circle(X(pa - 1.1), Y(PIN_Y), L(1.1), { color: 'inkMid', width: 2 });
-
-      // thermometer: bulb in the gas through a rubber grommet, stem outside on the right
-      k2.mat.paint(ctx, 'glass', box(11.5, 4.3, 24.6, 5.7), { shape: 'rect' });
-      k2.mat.paint(ctx, 'glass', box(23.3, 4.3, 24.7, 46.5), { shape: 'round' });
-      k2.mat.paint(ctx, 'glass', box(10.1, 3.6, 12.9, 6.4), { shape: 'circle' });
-      k2.mat.paint(ctx, 'rubber', box(14.4, 3.6, 16.6, 6.4), { shape: 'rect' });
-      g.circle(X(11.5), Y(5), L(1.0), { fill: PAL.thermo, color: PAL.thermo });
-      g.rect(X(11.5), Y(5.3), X(24.3) - X(11.5), L(0.6), { fill: PAL.thermo });
-      g.rect(X(23.7), Y(TY(q.T)), L(0.6), Y(5) - Y(TY(q.T)), { fill: PAL.thermo });
-      for (let T = 280; T <= 350; T += 5) {
-        const major = T % 10 === 0;
-        g.line(X(24.9), Y(TY(T)), X(major ? 26.1 : 25.6), Y(TY(T)), { color: 'inkMid', width: 1 });
+          const dx = Math.cos(m.a) * d, dy = -Math.sin(m.a) * d;
+          g.line(mx - dx, my - dy, mx + dx, my + dy, { color: 'series1', width: Math.max(2, L(0.006)) });
+          g.ball(mx - dx, my - dy, rA, { color: 'series1', shadow: false });
+          g.ball(mx + dx, my + dy, rA, { color: 'series1', shadow: false });
+        } else g.ball(mx, my, L(0.011), { color: 'series1', shadow: false });
       }
-      for (const T of [300, 320, 340]) g.label(String(T), X(26.6), Y(TY(T)), { size: 12, anchor: 'w', font: 'mono', color: 'inkMid' });
-      g.label('K', X(26.6), Y(46.4), { size: 12, anchor: 'w', color: 'inkMid' });
+      g.region('gas molecules', box(-RIN, YB + 0.05, RIN, yG));
 
-      // pressure gauge on the left, piped into the cylinder
-      const cx = X(-28), cy = Y(15), rr = L(6.6);
-      k2.mat.paint(ctx, 'copper', box(-21, 14.5, -16, 15.5), { shape: 'rect' });
-      k2.mat.paint(ctx, 'steel', box(-35.5, 7.5, -20.5, 22.5), { shape: 'circle' });
-      k2.mat.paint(ctx, 'ceramic', box(-34.6, 8.4, -21.4, 21.6), { shape: 'circle' });
-      const ang = (P) => (210 - (Math.min(1.2, Math.max(0.9, P)) - 0.9) / 0.3 * 240) * Math.PI / 180;
-      for (let i = 0; i <= 12; i++) {
-        const P = 0.9 + i * 0.025, a = ang(P), major = i % 4 === 0, r0 = major ? 0.74 : 0.84;
-        g.line(cx + rr * r0 * Math.cos(a), cy - rr * r0 * Math.sin(a), cx + rr * 0.95 * Math.cos(a), cy - rr * 0.95 * Math.sin(a),
-               { color: 'inkMid', width: major ? 1.6 : 1 });
+      // front glass walls over the gas
+      k2.mat.paint(ctx, 'glass', box(-OUT, YB, -RIN, TUBE_TOP), { shape: 'rect' });
+      k2.mat.paint(ctx, 'glass', box(RIN, YB, OUT, TUBE_TOP), { shape: 'rect' });
+
+      // start level of the piston (rest position) when it may rise
+      if (free) g.line(X(-RIN), Y(YB + H0), X(RIN), Y(YB + H0), { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.6 });
+
+      // piston, rod, platform and weight
+      const pT = yG + 0.035, plat = pT + ROD;
+      k2.mat.paint(ctx, 'rubber', box(-RIN, yG, RIN, yG + 0.009), { shape: 'rect' });
+      k2.mat.paint(ctx, 'steel', box(-RIN, yG + 0.007, RIN, pT), { shape: 'rect' });
+      k2.mat.paint(ctx, 'steel', box(-0.009, pT, 0.009, plat), { shape: 'rect' });
+      k2.mat.paint(ctx, 'steel', box(-0.085, plat, 0.085, plat + 0.012), { shape: 'rect' });
+      k2.mat.paint(ctx, 'iron', box(-0.065, plat + 0.012, 0.065, plat + 0.082), { shape: 'round' });
+      // bridge on the tube rim with its guide sleeve
+      k2.mat.paint(ctx, 'aluminium', box(-0.165, TUBE_TOP, 0.165, TUBE_TOP + 0.02), { shape: 'rect' });
+      k2.mat.paint(ctx, 'brass', box(-0.024, TUBE_TOP + 0.02, 0.024, TUBE_TOP + 0.065), { shape: 'rect' });
+      g.region('piston and weight', box(-RIN, yG, RIN, plat + 0.082));
+
+      // locking pin: through the sleeve and rod, or pulled out
+      const pinY = TUBE_TOP + 0.042, px0 = free ? -0.17 : -0.075, px1 = free ? -0.07 : 0.035;
+      k2.mat.paint(ctx, 'steel', box(px0, pinY - 0.005, px1, pinY + 0.005), { shape: 'round' });
+      g.circle(X(px0 - 0.012), Y(pinY), L(0.012), { color: k2.mat.stroke('steel'), width: 2.5 });
+      g.region('locking pin', box(px0 - 0.026, pinY - 0.02, px1, pinY + 0.02));
+      g.label('locking pin', X(Math.min(px0 - 0.03, -0.13)), Y(pinY), { size: 12, anchor: 'e', color: 'inkMid' });
+
+      // litre marks on the glass
+      for (let lt = 20; lt <= 33; lt++) {
+        const yy = YB + lt / 1000 / A, major = lt % 5 === 0;
+        g.line(X(OUT), Y(yy), X(OUT + (major ? 0.018 : 0.01)), Y(yy), { color: 'inkMid', width: 1 });
+        if (major) g.label(lt + ' L', X(OUT + 0.022), Y(yy), { size: 12, anchor: 'w', color: 'inkMid' });
       }
-      for (const P of [0.9, 1.0, 1.1, 1.2]) {
-        const a = ang(P);
-        g.label(P.toFixed(1), cx + rr * 1.32 * Math.cos(a), cy - rr * 1.32 * Math.sin(a), { size: 12, anchor: 'c', font: 'mono', color: 'inkMid' });
+      g.region('volume scale', box(OUT, YB + 0.02 / A - 0.01, OUT + 0.07, YB + 0.033 / A + 0.01));
+
+      // pressure gauge on a copper pipe
+      const gx = 0.27, gy = 0.30, gr = 0.085;
+      k2.mat.paint(ctx, 'copper', box(OUT - 0.002, gy - 0.006, gx - gr + 0.004, gy + 0.006), { shape: 'rect' });
+      k2.mat.paint(ctx, 'steel', box(gx - gr, gy - gr, gx + gr, gy + gr), { shape: 'circle' });
+      k2.mat.paint(ctx, 'ceramic', box(gx - gr * 0.86, gy - gr * 0.86, gx + gr * 0.86, gy + gr * 0.86), { shape: 'circle' });
+      const ang = (P) => (225 - 270 * P / 200) * Math.PI / 180;
+      for (let kk = 0; kk <= 200; kk += 10) {
+        const a = ang(kk), r1 = gr * 0.8, r0 = gr * (kk % 50 === 0 ? 0.66 : 0.72);
+        g.line(X(gx + r0 * Math.cos(a)), Y(gy + r0 * Math.sin(a)), X(gx + r1 * Math.cos(a)), Y(gy + r1 * Math.sin(a)), { color: 'inkMid', width: kk % 50 === 0 ? 1.6 : 1 });
       }
-      g.label('atm', cx, cy + rr * 0.42, { size: 12, anchor: 'c', color: 'muted' });
-      const an = ang(q.Patm);
-      g.line(cx, cy, cx + rr * 0.86 * Math.cos(an), cy - rr * 0.86 * Math.sin(an), { color: 'ink', width: 2.5, cap: 'round' });
-      g.circle(cx, cy, 3.5, { fill: 'ink', color: 'ink' });
+      for (const kk of [0, 100, 200]) { const a = ang(kk), rl = gr * 1.22; g.label(String(kk), X(gx + rl * Math.cos(a)), Y(gy + rl * Math.sin(a)), { size: 12, color: 'inkMid' }); }
+      const na = ang(ph.P / 1000);
+      g.line(X(gx), Y(gy), X(gx + gr * 0.74 * Math.cos(na)), Y(gy + gr * 0.74 * Math.sin(na)), { color: 'ink', width: 2.5, cap: 'round' });
+      g.dot(X(gx), Y(gy), 3.5, 'ink');
+      g.label(kit.fmt(ph.P / 1000, 0, 'kPa'), X(gx), Y(gy - gr - 0.012), { size: 13, anchor: 'n' });
+      g.region('pressure gauge', box(gx - gr, gy - gr - 0.05, gx + gr, gy + gr));
 
-      // still labels with dotted leaders: heat in, energy kept by the gas, work on the piston
-      const lead = (x0, y0, x1, y1) => g.line(X(x0), Y(y0), X(x1), Y(y1), { color: 'neutral', width: 1, dash: [2, 3] });
-      lead(-17.3, 3.2, -11.3, 1.6);
-      g.label('Q in ' + kit.fmt(q.Q, 0, 'J'), X(-17.6), Y(3.2), { size: 13, anchor: 'e', backing: true });
-      lead(-18.3, 30, -12, 28.5);
-      g.label('ΔU ' + kit.fmt(q.dU, 0, 'J'), X(-18.6), Y(30), { size: 13, anchor: 'e', backing: true });
-      lead(18.8, 53.6, 14.5, h + PIST * 0.5);
-      g.label('W ' + kit.fmt(q.W, 0, 'J') + ', ΔV ' + kit.fmt(q.dV, 1, 'L'), X(19.2), Y(54), { size: 13, anchor: 'w', backing: true });
+      // thermometer: bulb in the side arm, printed kelvin scale
+      const tx = -0.185, yT = (T) => 0.16 + (T - 280) * 0.0027;
+      k2.mat.paint(ctx, 'ceramic', box(tx - 0.016, 0.13, tx + 0.016, 0.745), { shape: 'round' });
+      for (let T = 280; T <= 480; T += 10) { const yy = yT(T), major = T % 50 === 0; g.line(X(tx + 0.004), Y(yy), X(tx + (major ? 0.014 : 0.01)), Y(yy), { color: 'inkMid', width: major ? 1.4 : 1 }); }
+      for (const T of [300, 350, 400, 450]) g.label(T + ' K', X(tx - 0.02), Y(yT(T)), { size: 12, anchor: 'e', color: 'inkMid' });
+      k2.mat.paint(ctx, 'glass', box(tx - 0.006, 0.10, tx + 0.006, 0.735), { shape: 'round' });
+      g.rect(X(tx - 0.0025), Y(yT(ph.T)), L(0.005), Y(0.10) - Y(yT(ph.T)), { fill: 'primary' });
+      g.circle(X(tx), Y(0.10), L(0.013), { fill: 'primary', color: 'inkMid' });
+      g.line(X(tx - 0.014), Y(yT(T0)), X(tx - 0.004), Y(yT(T0)), { color: 'neutral', width: 1.5 });
+      g.label(kit.fmt(ph.T, 0, 'K') + ', ΔT = ' + kit.fmt(ph.dT, 0, 'K'), X(tx + 0.02), Y(0.758), { size: 13, anchor: 'se', color: 'primary' });
+      g.region('thermometer', box(tx - 0.15, 0.07, tx + 0.02, 0.792));
 
-      // the result where it is read: beside the thermometer once the run is over
-      if (q.ended && tut.endNote !== false) {
-        g.label('ΔT ' + kit.fmt(q.dT, 1, 'K') + ', C ' + kit.fmt(q.heatPerKelvin, 1, 'J/K'), X(31.5), Y(35), { size: 13, anchor: 'w', backing: true, color: 'primary' });
-        if (p.hold === 'P') g.label('C_P − C_V = ' + kit.fmt(R, 1, 'J/K') + ' = R', X(31.5), Y(25), { size: 13, anchor: 'w', backing: true });
+      // measured heat capacity, still, above the thermometer
+      const cTxt = (s.qDel > 0 && !hideC) ? 'C = ' + kit.fmt(ph.C, 1, 'J/K') + ' = ' + Math.round(2 * ph.C / R) + '/2 R' : 'C = Q/ΔT';
+      g.label(cTxt, X(-0.165), Y(0.797), { size: 13, anchor: 'se', color: 'primary' });
+      g.region('heat capacity label', box(-0.365, 0.794, -0.16, 0.828));
+
+      // gas volume and, with the pin out, the work label with its leader
+      g.label('gas ' + kit.fmt(ph.V * 1000, 1, 'L'), X(0.18), Y(0.86), { size: 13, anchor: 'w' });
+      if (free) {
+        const lx = X(0.18), ly = Y(0.93);
+        g.label('W = PΔV = RΔT', lx, ly, { size: 13, anchor: 'w', color: 'series3' });
+        g.line(lx - 4, ly, X(RIN) + 2, Y(yG + 0.02), { color: 'neutral', width: 1, dash: [2, 3] });
       }
 
-      // named parts
-      g.region('glass cylinder', box(-16.7, 0, 16.7, GLASS_TOP + 0.4));
-      g.region('heater', box(-27, 0.4, 11.5, 4.3));
-      g.region('gas', box(-15, 0, 15, h));
-      g.region('piston', box(-15, h, 15, h + PIST));
-      g.region('weight', box(-9, h + PIST, 9, h + PIST + WT_H + 1.6));
-      g.region('pin', box(pa - 2.3, PIN_Y - 1.3, pb, PIN_Y + 1.3));
-      g.region('thermometer', box(10, 3.5, 30, 47));
-      g.region('pressure gauge', box(-35.5, 7.5, -16, 22.5));
+      // heater label with a short leader
+      g.label('heater', X(0), Y(-0.006), { size: 12, anchor: 'n', color: 'inkMid' });
+
+      // energy bar: total height = Q, filled as the heat arrives
+      const bx0 = 0.42, bx1 = 0.51, top = YB + p.heat * BAR;
+      const segs = [['flight', ph.flight, 'series1']];
+      if (n2) segs.push(['tumbling', ph.tumble, 'series2']);
+      if (free) segs.push(['work', ph.W, 'series3']);
+      let yb = YB;
+      for (const [, val, col] of segs) { const hh = val * BAR; if (hh > 0.0004) g.rect(X(bx0), Y(yb + hh), L(bx1 - bx0), L(hh), { fill: col }); yb += hh; }
+      g.path([[X(bx0), Y(YB)], [X(bx0), Y(top)], [X(bx1), Y(top)], [X(bx1), Y(YB)], [X(bx0), Y(YB)]], { color: 'inkMid', width: 1.5, dash: [6, 5] });
+      g.label('heat ' + kit.fmt(p.heat, 0, 'J'), X((bx0 + bx1) / 2), Y(top + 0.012), { size: 13, anchor: 's' });
+      segs.forEach(([name, val, col], i) => g.label(name + ' ' + kit.fmt(val, 0, 'J'), X(bx1 + 0.015), Y(YB + 0.02 + i * 0.05), { size: 13, anchor: 'w', color: col }));
+      g.region('energy bar', box(bx0 - 0.01, YB, bx1 + 0.16, top + 0.05));
     },
 
-    share(g, s, p, q, kit) {
-      const tut = kit.tutor || {};
+    graph(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const pad = 16, x0 = pad, W = g.w - 2 * pad;
-      const barY = 30, barH = Math.max(36, Math.min(62, g.h * 0.3));
-      const frac = q.Q / QTOT;
-      g.label('heat in ' + kit.fmt(q.Q, 0, 'J') + ' of 500 J', x0, barY - 5, { size: 12, anchor: 'sw', color: 'inkMid' });
-
-      if (tut.shareBoxes === false) {
-        g.rect(x0, barY, W, barH, { fill: g.rgba('neutral', 0.08), color: 'inkMid', radius: 3 });
-        if (frac > 0) g.rect(x0, barY, W * frac, barH, { fill: g.rgba('neutral', 0.55), radius: 3 });
-        g.region('where the heat went', { x: x0, y: barY, w: W, h: barH });
-      } else {
-        const n = q.boxes, bw = W / n;
-        for (let i = 0; i < n; i++) {
-          const role = i < 3 ? 'series1' : (i < q.f ? 'series2' : 'series3'), bx = x0 + i * bw;
-          g.rect(bx + 2, barY, bw - 4, barH, { fill: g.rgba(role, 0.1), color: role, radius: 3 });
-          const fh = barH * frac;
-          if (fh > 0.5) g.rect(bx + 2, barY + barH - fh, bw - 4, fh, { fill: g.rgba(role, 0.8), radius: 2 });
-          g.label(kit.fmt(q.boxJ, 0, 'J'), bx + bw / 2, barY + barH / 2, { size: 12, anchor: 'c', font: 'mono', backing: true });
-        }
-        const groups = [{ a: 0, b: 3, role: 'series1', text: ['into flying'], name: 'flight boxes' }];
-        if (q.f > 3) groups.push({ a: 3, b: q.f, role: 'series2', text: ['into', 'tumbling'], name: 'tumbling boxes' });
-        if (q.boxes > q.f) groups.push({ a: q.f, b: q.boxes, role: 'series3', text: ['lifting', 'the piston'], name: 'work boxes' });
-        const gy = barY + barH + 6;
-        for (const gr of groups) {
-          const ga = x0 + gr.a * bw + 3, gb = x0 + gr.b * bw - 3;
-          g.line(ga, gy, gb, gy, { color: gr.role, width: 2 });
-          gr.text.forEach((t, k) => g.label(t, (ga + gb) / 2, gy + 4 + k * 15, { size: 12, anchor: 'n', color: 'ink' }));
-          g.region(gr.name, { x: ga - 2, y: barY, w: gb - ga + 4, h: barH + 6 + 4 + gr.text.length * 15 });
-        }
-        g.region('where the heat went', { x: x0, y: barY - 18, w: W, h: barH + 18 });
+      const v = g.view({ x0: 0, x1: 2000, y0: 300, y1: 480 }, g.inset(null, 14, 16, 46, 62));
+      g.axes(v, { x: { labels: [0, 500, 1000, 1500, 2000], title: 'heat supplied (J)', grid: 500 },
+                  y: { labels: [300, 350, 400, 450], title: 'temperature (K)', grid: 50 } });
+      g.region('temperature graph', v.rect);
+      const hideC = !!(kit.tutor && kit.tutor.hideC);
+      const keptSt = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
+      const kq = kit.kept && kit.kept.q;
+      if (kq && kq.qDel > 0) {
+        g.line(v.x(0), v.y(T0), v.x(kq.qDel), v.y(kq.TK), keptSt);
+        if (g.drewKept) g.drewKept({ x: v.x(0), y: v.y(kq.TK), w: v.x(kq.qDel) - v.x(0), h: v.y(T0) - v.y(kq.TK) });
+      } else if (lastRun) {
+        g.line(v.x(0), v.y(T0), v.x(lastRun.qDel), v.y(lastRun.T), { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 });
+        g.label('last run', v.x(lastRun.qDel) + 4, v.y(lastRun.T), { size: 12, anchor: 'w', color: 'muted', avoid: true });
       }
-
-      // a kept run: a faint thinner bar below, its own boxes
-      const kept = kit.kept;
-      if (kept && kept.q && kept.q.boxes) {
-        const kq = kept.q, ky = barY + barH + 52, kh = 16, kn = kq.boxes, kbw = W / kn;
-        const st = Object.assign({ color: 'neutral', dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}, { width: 1.2 });
-        g.label('kept: ' + kq.gasName + ', ' + kq.holdName + ' fixed', x0, ky - 4, { size: 12, anchor: 'sw', color: 'muted' });
-        for (let i = 0; i < kn; i++) {
-          const bx = x0 + i * kbw + 2, bw2 = kbw - 4, fw = kh * (kq.Q / QTOT);
-          if (fw > 0.5) g.rect(bx, ky + kh - fw, bw2, fw, { fill: g.rgba('neutral', 0.3) });
-          g.path([[bx, ky], [bx + bw2, ky], [bx + bw2, ky + kh], [bx, ky + kh], [bx, ky]], st);
-        }
-        g.drewKept({ x: x0, y: ky - 20, w: W, h: kh + 20 });
-      }
-    },
-  },
+      if (q.qDel > 0) {
+        g.line(v.x(0), v.y(T0), v.x(q.qDel), v.y(q.TK), { color: 'primary', width: 2.5 });
+        g.dot(v.x(q.qDel), v.y(q.TK), 5, 'primary', true);
+        if (!hideC) g.label('slope = 1/C', v.x(q.qDel / 2) - 4, v.y(T0 + q.dTK / 2) - 4, { size: 12, anchor: 'se', color: 'primary', avoid: true });
+      } else g.dot(v.x(0), v.y(T0), 4, 'primary', true);
+    }
+  }
 });</script>
 
 <script id="fermi-clipaudio">
@@ -6045,7 +6018,6 @@ Kit.sim({
   // normalised text, so the recorder and the player must agree on it.
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
-.replace(/½/g,' one half ')
 .replace(/Δ/g,'delta ')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
@@ -6307,19 +6279,25 @@ const cgSteps = [
     sel: "#box-gas",
     mode: "hide",
     title: "Gas",
-    text: "Chooses helium (single atoms) or nitrogen (two-atom molecules); the run restarts."
+    text: "Picks one mole of helium atoms or of nitrogen dumbbell molecules."
   },
   {
     sel: "#box-hold",
     mode: "hide",
     title: "Hold fixed",
-    text: "Volume keeps the pin in; pressure pulls it so the piston can rise."
+    text: "Pin in keeps the volume fixed; pin out lets the weighted piston rise at fixed pressure."
+  },
+  {
+    sel: "#box-heat",
+    mode: "hide",
+    title: "Heat supplied",
+    text: "Sets the total heat the coil delivers during a run, 200 to 2000 J."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Heat in, Temperature rise."
+    text: "Live values: Temperature rise, Heat capacity."
   },
   {
     sel: null,
@@ -6520,9 +6498,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Fills a pinned cylinder of nitrogen with 500 J.", scene: {"gas":"n2","hold":"V","launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets nitrogen with the piston locked and turns on the heater.", scene: {"gas":"n2","hold":"volume","heat":1000,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"scene","region":"heater","label":"500 J goes in here"},null,{"target":"share","region":"where the heat went","label":"boxes fill together"},{"target":"share","region":"tumbling boxes","label":"two tumbling shares"},null,{"target":"scene","region":"piston","label":"free to rise"},{"target":"share","region":"work boxes","label":"work on the piston"},{"target":"scene","region":"thermometer","label":"the smallest rise"}];</script>
+window.__giSpots = [{"target":"scene","region":"glass cylinder","label":"One mole of gas"},null,{"target":"scene","region":"thermometer","label":"Watch the rise"},{"target":"scene","region":"energy bar","label":"Flight and tumbling"},null,{"target":"scene","region":"piston and weight","label":"Watch it rise"},{"target":"scene","region":"piston and weight","label":"Work lifts the weight"},{"target":"scene","region":"energy bar","label":"Every joule accounted"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -7081,8 +7059,8 @@ window.__giSpots = [{"target":"scene","region":"heater","label":"500 J goes in h
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to heating a gas.',
-'Five hundred joules of heat go into one mole of gas. Does the temperature rise depend on which gas it is, or on the piston?',    'Choose how you would like to begin.',
+'Welcome to heat capacity of gases.',
+'One mole of gas in a glass cylinder, and a heater that delivers a set amount of heat. Does every gas, held every way, warm by the same amount?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7647,68 +7625,77 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>
-/* Heating a Gas · figure colours (the sim's own hues), dark first, then light */
-.hgf-mol{fill:#22d3ee;} .hgs-mol{stroke:#22d3ee;}
-.hgf-th{fill:#f87171;} .hgs-th{stroke:#f87171;}
-.hgf-heat{fill:#fb923c;} .hgs-heat{stroke:#fb923c;}
-.hgf-b1{fill:#60a5fa;} .hgs-b1{stroke:#60a5fa;}
-.hgf-b2{fill:#fbbf24;} .hgs-b2{stroke:#fbbf24;}
-.hgf-b3{fill:#34d399;} .hgs-b3{stroke:#34d399;}
-html[data-theme="light"] .hgf-mol, body.light-theme .hgf-mol{fill:#0e7490;}
-html[data-theme="light"] .hgs-mol, body.light-theme .hgs-mol{stroke:#0e7490;}
-html[data-theme="light"] .hgf-th, body.light-theme .hgf-th{fill:#c0392b;}
-html[data-theme="light"] .hgs-th, body.light-theme .hgs-th{stroke:#c0392b;}
-html[data-theme="light"] .hgf-heat, body.light-theme .hgf-heat{fill:#c2410c;}
-html[data-theme="light"] .hgs-heat, body.light-theme .hgs-heat{stroke:#c2410c;}
-html[data-theme="light"] .hgf-b1, body.light-theme .hgf-b1{fill:#0b5a98;}
-html[data-theme="light"] .hgs-b1, body.light-theme .hgs-b1{stroke:#0b5a98;}
-html[data-theme="light"] .hgf-b2, body.light-theme .hgf-b2{fill:#b45309;}
-html[data-theme="light"] .hgs-b2, body.light-theme .hgs-b2{stroke:#b45309;}
-html[data-theme="light"] .hgf-b3, body.light-theme .hgf-b3{fill:#00825a;}
-html[data-theme="light"] .hgs-b3, body.light-theme .hgs-b3{stroke:#00825a;}
-/* legend chips */
-.ps-chip.hgc-mol{border-color:#22d3ee !important;}
-.ps-chip.hgc-th{border-color:#f87171 !important;}
-.ps-chip.hgc-b1{border-color:#60a5fa !important;}
-.ps-chip.hgc-b2{border-color:#fbbf24 !important;}
-.ps-chip.hgc-b3{border-color:#34d399 !important;}
-html[data-theme="light"] .ps-chip.hgc-mol, body.light-theme .ps-chip.hgc-mol{border-color:#0e7490 !important;}
-html[data-theme="light"] .ps-chip.hgc-th, body.light-theme .ps-chip.hgc-th{border-color:#c0392b !important;}
-html[data-theme="light"] .ps-chip.hgc-b1, body.light-theme .ps-chip.hgc-b1{border-color:#0b5a98 !important;}
-html[data-theme="light"] .ps-chip.hgc-b2, body.light-theme .ps-chip.hgc-b2{border-color:#c97a00 !important;}
-html[data-theme="light"] .ps-chip.hgc-b3, body.light-theme .ps-chip.hgc-b3{border-color:#00825a !important;}
-/* keep tables inside the phone width */
-.phys-art table.ps-num,.phys-art table.ps-ctl{width:100%;max-width:100%;table-layout:fixed;font-size:.88em;}
-.phys-art table.ps-num td,.phys-art table.ps-num th,.phys-art table.ps-ctl td,.phys-art table.ps-ctl th{overflow-wrap:anywhere;word-break:break-word;padding-left:.25em;padding-right:.25em;}
-.phys-art .fig svg{max-width:100%;height:auto;}
-/* plain-text display equations */
-.hg-eq{font-family:"STIX Two Text",Georgia,"Times New Roman",serif;font-size:1.3em;text-align:center;padding:.25em 0;letter-spacing:.01em;}
+/* Heat capacity of gases · figure colours and chips (dark first, then light) */
+.hc-fl-f{fill:#5aa9e6;} .hc-fl-s{stroke:#5aa9e6;}
+.hc-tu-f{fill:#f0a92e;} .hc-tu-s{stroke:#f0a92e;} .hc-tu-t{fill:#f0a92e;}
+.hc-wk-f{fill:#34c38f;} .hc-wk-s{stroke:#34c38f;} .hc-wk-t{fill:#34c38f;}
+.hc-te-f{fill:#2cc0d6;} .hc-te-s{stroke:#2cc0d6;} .hc-te-t{fill:#2cc0d6;}
+.hc-gr-s{stroke:#94a3b8;} .hc-gr-t{fill:#94a3b8;}
+.hc-cu-s{stroke:#d08a4e;}
+.ps-chip.hc-c-fl{border-color:#5aa9e6;} .ps-chip.hc-c-tu{border-color:#f0a92e;} .ps-chip.hc-c-wk{border-color:#34c38f;}
+.ps-chip.hc-c-te{border-color:#2cc0d6;} .ps-chip.hc-c-gr{border-color:#94a3b8;}
+.phys-art .ps-eqt{margin:.2em 0 .1em;text-align:center;font-size:1.3em;font-family:'STIX Two Text',Georgia,serif;}
+
+html[data-theme="light"] .hc-fl-f, body.light-theme .hc-fl-f{fill:#0b5a98;}
+html[data-theme="light"] .hc-fl-s, body.light-theme .hc-fl-s{stroke:#0b5a98;}
+html[data-theme="light"] .hc-tu-f, body.light-theme .hc-tu-f{fill:#b45309;}
+html[data-theme="light"] .hc-tu-s, body.light-theme .hc-tu-s{stroke:#b45309;}
+html[data-theme="light"] .hc-tu-t, body.light-theme .hc-tu-t{fill:#b45309;}
+html[data-theme="light"] .hc-wk-f, body.light-theme .hc-wk-f{fill:#00825a;}
+html[data-theme="light"] .hc-wk-s, body.light-theme .hc-wk-s{stroke:#00825a;}
+html[data-theme="light"] .hc-wk-t, body.light-theme .hc-wk-t{fill:#00825a;}
+html[data-theme="light"] .hc-te-f, body.light-theme .hc-te-f{fill:#0e7490;}
+html[data-theme="light"] .hc-te-s, body.light-theme .hc-te-s{stroke:#0e7490;}
+html[data-theme="light"] .hc-te-t, body.light-theme .hc-te-t{fill:#0e7490;}
+html[data-theme="light"] .hc-gr-s, body.light-theme .hc-gr-s{stroke:#5b6b80;}
+html[data-theme="light"] .hc-gr-t, body.light-theme .hc-gr-t{fill:#5b6b80;}
+html[data-theme="light"] .hc-cu-s, body.light-theme .hc-cu-s{stroke:#a15c22;}
+html[data-theme="light"] .ps-chip.hc-c-fl, body.light-theme .ps-chip.hc-c-fl{border-color:#0b5a98;}
+html[data-theme="light"] .ps-chip.hc-c-tu, body.light-theme .ps-chip.hc-c-tu{border-color:#c97a00;}
+html[data-theme="light"] .ps-chip.hc-c-wk, body.light-theme .ps-chip.hc-c-wk{border-color:#00825a;}
+html[data-theme="light"] .ps-chip.hc-c-te, body.light-theme .ps-chip.hc-c-te{border-color:#0e7490;}
+html[data-theme="light"] .ps-chip.hc-c-gr, body.light-theme .ps-chip.hc-c-gr{border-color:#5b6b80;}
 </style>
 <script>
 (function(){
   'use strict';
-  /* show one hero panel: "panel-scene" (the cylinder) or "panel-share" (where the heat went) */
-  function view(v){
-    var sel=document.getElementById('kit-view'); if(!sel) return;
-    var opts=sel.options;
-    if(opts && opts.length){
-      var has=function(x){ for(var i=0;i<opts.length;i++){ if(opts[i].value===x) return true; } return false; };
-      if(!has(v)){ if(has('all')) v='all'; else return; }
-    }
-    sel.value=v; sel.dispatchEvent(new Event('change',{bubbles:true}));
+  /* current value of a control, so a See-it keeps what the student set unless it fixes a value on purpose */
+  function cur(id, dflt){
+    var k = window.__kit, p = k && k.p;
+    var v = (p && p[id] != null) ? p[id] : dflt;
+    return id === 'heat' ? (Number(v) || dflt) : v;
   }
-  /* Every See-it fixes both controls on purpose (the sim has only these two). */
+  /* the hero view: 'all' (cylinder with the graph card) or one panel ('panel-scene' / 'panel-graph') */
+  function view(v){
+    var sel = document.getElementById('kit-view'); if (!sel) return;
+    if (sel.options) {
+      var ok = false;
+      for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === v) ok = true; }
+      if (!ok) { if (v !== 'all') view('all'); return; }
+    }
+    sel.value = v; sel.dispatchEvent(new Event('change'));
+  }
   window.__psShow = {
-    setup:  { msg:'Helium with the <b>piston pinned</b>: the heater puts 500 J into 1 mol at 300 K and 1 atm.',
-              scene:{gas:'he', hold:'V', launch:true}, run:function(){ view('panel-scene'); } },
-    first:  { msg:'Helium with the <b>pin in</b>: Q in, \u0394U and W are labelled on the cylinder.',
-              scene:{gas:'he', hold:'V', launch:true}, run:function(){ view('panel-scene'); } },
-    shares: { msg:'Nitrogen with the <b>pin in</b>: the card splits the heat into equal boxes.',
-              scene:{gas:'n2', hold:'V', launch:true}, run:function(){ view('panel-share'); } },
-    free:   { msg:'Helium with the <b>pin pulled</b>: the piston and weight are free to rise.',
-              scene:{gas:'he', hold:'P', launch:true}, run:function(){ view('panel-scene'); } },
-    n2free: { msg:'Nitrogen with the <b>pin pulled</b>: flight, tumbling and work all take boxes.',
-              scene:{gas:'n2', hold:'P', launch:true}, run:function(){ view('panel-share'); } }
+    setup: {
+      get msg(){ return 'One mole of <b>helium</b>, pin in, <b>' + cur('heat', 1000) + ' J</b> of heat. The heater is on.'; },
+      get scene(){ return { gas: 'he', hold: 'volume', heat: cur('heat', 1000), launch: true }; },
+      run() { view('all'); }
+    },
+    share: {
+      msg: 'One mole of <b>nitrogen</b>, pin in, <b>1000 J</b> of heat. The heater is on.',
+      scene: { gas: 'n2', hold: 'volume', heat: 1000, launch: true },
+      run() { view('all'); }
+    },
+    free: {
+      msg: 'One mole of <b>helium</b>, pin out, <b>1000 J</b> of heat. The piston is free to rise.',
+      scene: { gas: 'he', hold: 'pressure', heat: 1000, launch: true },
+      run() { view('all'); }
+    },
+    slope: {
+      msg: 'One mole of <b>nitrogen</b>, pin out, <b>2000 J</b> of heat, with the temperature graph filling the stage.',
+      scene: { gas: 'n2', hold: 'pressure', heat: 2000, launch: true },
+      run() { view('panel-graph'); }
+    }
   };
 })();
 </script>
