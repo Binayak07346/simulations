@@ -5714,6 +5714,7 @@ const NSEED = Math.ceil(XMAX / SPACING);
 const Y_MAX = 7;                 // graph's sigma axis, in eps0 E0
 const D2R = Math.PI / 180;
 const PAL = { card: { dark: '#1a2130', light: '#f7f9fc' } };   // the graph card's own ground
+const POS = 'bad', NEG = 'blue';  // + charge red, − charge blue: the info panel's and the Physics sheet's colours
 let SWITCH_ONS = 0;              // field switch-ons completed (counted across runs)
 
 // THE physics: every number drawn or read out comes from here.
@@ -5893,8 +5894,8 @@ Kit.sim({
       };
       const gstep = v.len(2.5), yUg = (yTop + yu) / 2;
       for (let x = cx - Math.floor((cx - M - 10) / gstep) * gstep; x < g.w - M - 8; x += gstep) {
-        glyph(x, (yl + yf) / 2, true, 'positive');
-        glyph(x, Math.max(6, yUg), false, 'negative');
+        glyph(x, (yl + yf) / 2, true, POS);
+        glyph(x, Math.max(6, yUg), false, NEG);
       }
       g.region('lower plate', { x: M, y: yl, w: g.w - 2 * M, h: Math.max(6, yf - yl) });
       g.region('upper plate', { x: M, y: yTop, w: g.w - 2 * M, h: Math.max(8, yu - yTop) });
@@ -5911,7 +5912,7 @@ Kit.sim({
           const sg = q.amp * (-Math.sin(am)) + q.k;          // world cos(theta) = -sin(screen angle)
           const al = Math.min(0.92, Math.abs(sg) / 3.4);
           if (al < 0.02) continue;
-          g.arc(cx, cy, rb, a0, a1 + 0.004, { color: sg > 0 ? 'positive' : 'negative', width: bw, alpha: al, cap: 'butt' });
+          g.arc(cx, cy, rb, a0, a1 + 0.004, { color: sg > 0 ? POS : NEG, width: bw, alpha: al, cap: 'butt' });
         }
         const rs = Rpx - bw - Math.max(6, Rpx * 0.14);
         let ns = Math.max(8, Math.floor(2 * Math.PI * rs / 17)); if (ns % 2) ns++;
@@ -5919,7 +5920,7 @@ Kit.sim({
         for (let j = 0; j < ns; j++) {
           const am = -Math.PI / 2 + j * 2 * Math.PI / ns, sg = q.amp * (-Math.sin(am)) + q.k;
           if (Math.abs(sg) < 0.3) continue;
-          const x = cx + rs * Math.cos(am), y = cy + rs * Math.sin(am), col = sg > 0 ? 'positive' : 'negative', al = Math.min(1, Math.abs(sg) / 1.8);
+          const x = cx + rs * Math.cos(am), y = cy + rs * Math.sin(am), col = sg > 0 ? POS : NEG, al = Math.min(1, Math.abs(sg) / 1.8);
           g.line(x - arm, y, x + arm, y, { color: col, width: 1.8, alpha: al });
           if (sg > 0) g.line(x, y - arm, x, y + arm, { color: col, width: 1.8, alpha: al });
         }
@@ -5971,8 +5972,8 @@ Kit.sim({
       const items = [];
       if (f > 0) items.push({ text: 'line meeting the metal', color: 'secondary', mark: 'line' });
       if (q.amp > 0 || q.k !== 0) {
-        if (q.sigmaTop > 0 || q.sigmaBottom > 0) items.push({ text: 'positive charge', color: 'positive', mark: 'swatch' });
-        if (q.sigmaTop < 0 || q.sigmaBottom < 0) items.push({ text: 'negative charge', color: 'negative', mark: 'swatch' });
+        if (q.sigmaTop > 0 || q.sigmaBottom > 0) items.push({ text: 'positive charge', color: POS, mark: 'swatch' });
+        if (q.sigmaTop < 0 || q.sigmaBottom < 0) items.push({ text: 'negative charge', color: NEG, mark: 'swatch' });
       }
       if (items.length) g.key(items);
     },
@@ -5988,22 +5989,39 @@ Kit.sim({
         frame: 'box',
       });
       g.line(v.x(0), v.y(0), v.x(180), v.y(0), { color: 'neutral', width: 1, dash: [6, 5] });
-      const clamp = (y) => Math.max(-Y_MAX, Math.min(Y_MAX, y));
-      const sig = (th) => clamp(q.amp * Math.cos(th * D2R) + q.k);
+      const sig = (th) => q.amp * Math.cos(th * D2R) + q.k;   // unclamped: the plot and the shading clip at the frame
 
       // the kept run: faint, offset a few px so an equal result stays visible
       if (kit.kept && kit.kept.q) {
         const kq = kit.kept.q, kr = { x: r.x, y: r.y + 3, w: r.w, h: r.h }, kv = g.view(range, kr);
         const ks = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
-        g.plot(kv, (th) => clamp((kq.amp || 0) * Math.cos(th * D2R) + (kq.k || 0)), Object.assign({ x0: 0, x1: 180 }, ks));
+        g.plot(kv, (th) => (kq.amp || 0) * Math.cos(th * D2R) + (kq.k || 0), Object.assign({ x0: 0, x1: 180 }, ks));
         g.drewKept(kr);
       }
 
-      g.area(v, (th) => Math.max(0, sig(th)), { x0: 0, x1: 180, fill: 'positive', alpha: 0.16, base: 0 });
-      g.area(v, (th) => Math.min(0, sig(th)), { x0: 0, x1: 180, fill: 'negative', alpha: 0.16, base: 0 });
+      g.area(v, (th) => Math.max(0, sig(th)), { x0: 0, x1: 180, fill: POS, alpha: 0.16, base: 0 });
+      g.area(v, (th) => Math.min(0, sig(th)), { x0: 0, x1: 180, fill: NEG, alpha: 0.16, base: 0 });
       g.plot(v, sig, { x0: 0, x1: 180, color: 'ink', width: 2.5, samplesPerPx: 2 });
-      if (q.amp + q.k > Y_MAX) g.arrow(v.x(5), v.y(Y_MAX) + 14, v.x(5), v.y(Y_MAX) + 1, { color: 'ink', width: 2 });
-      if (q.k - q.amp < -Y_MAX) g.arrow(v.x(175), v.y(-Y_MAX) - 14, v.x(175), v.y(-Y_MAX) - 1, { color: 'ink', width: 2 });
+      // off the scale: where the curve crosses the frame a double-slash break, and an arrow out of the frame mid-stretch
+      for (const sg of [1, -1]) {
+        let a = null;
+        for (let th = 0; th <= 181; th += 1) {
+          const out = th <= 180 && sg * sig(th) > Y_MAX;
+          if (out && a === null) a = th;
+          if (!out && a !== null) {
+            const b = th - 1, ye = v.y(sg * Y_MAX), mk = (t) => {
+              const xm = v.x(t);
+              g.line(xm - 6, ye + 6, xm - 1, ye - 6, { color: 'ink', width: 2 });
+              g.line(xm + 1, ye + 6, xm + 6, ye - 6, { color: 'ink', width: 2 });
+            };
+            if (a > 0) mk(a); if (b < 180) mk(b);
+            if (a === 0 && b === 180) mk(80);               // the whole curve is off the scale
+            const xa = v.x(Math.min(175, Math.max(5, (a + b) / 2 + (a === 0 && b === 180 ? 12 : 0))));
+            g.arrow(xa, ye + sg * 14, xa, ye + sg * 1, { color: 'ink', width: 2 });
+            a = null;
+          }
+        }
+      }
 
       const has = typeof q.theta0Deg === 'number', th0 = has ? q.theta0Deg : 90;
       if (has) {

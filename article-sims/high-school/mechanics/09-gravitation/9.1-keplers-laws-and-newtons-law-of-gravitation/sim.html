@@ -1881,7 +1881,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip" style="border-color:#e8833a"></i><b>Orange disc</b>: the planet, drawn far larger than life.</li>
 <li><i class="ps-chip" style="border-color:#fbbf24"></i><b>Bright disc</b>: the star, labelled with its mass in M☉.</li>
 <li><i class="ps-chip" style="border-color:#5eead4"></i><b>Shaded wedges</b>: the area the star-to-planet line sweeps in each twelfth of a lap, labelled in AU².</li>
-<li><i class="ps-chip" style="border-color:#fb7185"></i><b>Red arrow</b>: gravity on the planet, its length following M/r², cut short near the star.</li>
+<li><i class="ps-chip" style="border-color:#fb7185"></i><b>Red arrow</b>: gravity on the planet, its length following M/r² on one fixed scale; a pull too long to fit before the star is cut short there and crossed by a double bar.</li>
 <li><i class="ps-chip" style="border-color:#34d399"></i><b>Green arrow</b>: the planet's velocity; a label above the orbit gives its speed.</li>
 <li><i class="ps-chip" style="border-color:#93c5fd"></i><b>Thin ellipse</b>: the orbit, with r_p and r_a at its nearest and farthest points.</li>
 <li><i class="ps-chip ps-box"></i><b>Graph card</b>: period squared against semi-major axis cubed, with faint dots for Mercury, Venus, Earth and Mars.</li>
@@ -1973,7 +1973,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>e = 0.50</td><td>51.6 km/s</td><td>17.2 km/s</td><td>3.0</td></tr>
 <tr><td>e = 0.70</td><td>70.9 km/s</td><td>12.5 km/s</td><td>5.7</td></tr>
 </tbody></table>
-<p class="ps-p">Energy tells the same story. Falling in, gravity pulls partly along the motion and speeds the planet up; climbing out, it slows it by the same amount, so every lap repeats. On the opening orbit gravity is (r<sub>a</sub>/r<sub>p</sub>)² = 9 times stronger at perihelion than at aphelion. The red arrow grows as the planet falls in, though near the star it is cut short.</p>
+<p class="ps-p">Energy tells the same story. Falling in, gravity pulls partly along the motion and speeds the planet up; climbing out, it slows it by the same amount, so every lap repeats. On the opening orbit gravity is (r<sub>a</sub>/r<sub>p</sub>)² = 9 times stronger at perihelion than at aphelion. The red arrow grows as the planet falls in; on a tighter orbit, where it would reach the star, it is cut short and crossed by a double bar.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Play a strongly stretched orbit, e = 0.70. <span class="ps-watch">Watch for: the speed label at 70.9 km/s as the planet passes the star, falling to 12.5 km/s at the far end.</span></div><button type="button" class="shell-btn seesim" data-show="speed" data-live="Planet's speed=#ro-speed|Distance from the star=#ro-dist">▶ Show me in the sim</button></div>
 </section>
 
@@ -5856,11 +5856,20 @@ Kit.sim({
       const pl = k2.part.planet(g, { x: px, y: py, r: pr, light: Math.atan2(sy - py, sx - px), color: '#e8833a' });
       g.region('planet', (pl && pl.bbox) || { x: px - pr, y: py - pr, w: 2 * pr, h: 2 * pr });
 
-      // gravity on the planet, toward the star, length ∝ M/r²
+      // gravity on the planet, toward the star, length ∝ M/r² on ONE fixed scale (0.07 AU of length per unit of M/r²):
+      // the opening orbit's closest-approach pull fits before the star; a longer pull is cut there and marked with a double bar
       const dxs = sx - px, dys = sy - py, ds = Math.hypot(dxs, dys) || 1, gx = dxs / ds, gy = dys / ds;
-      const Lg = Math.max(0, Math.min(big * 0.03 * ph.g, ds - pr - sr - 6));   // stops short of the star
+      const LgFull = v.len(0.07 * ph.g), LgRoom = Math.max(0, ds - pr - sr - 6), gCut = LgFull > LgRoom;
+      const Lg = Math.min(LgFull, LgRoom);
       const g0x = px + gx * pr, g0y = py + gy * pr, g1x = g0x + gx * Lg, g1y = g0y + gy * Lg;
       g.arrow(g0x, g0y, g1x, g1y, { color: PAL.force, width: 4, head: 12 });
+      if (gCut && Lg > 20) {
+        const bL = Math.max(4, (Lg - 12) * 0.5), nx = -gy, ny = gx;
+        for (const d of [-3, 3]) {
+          const bx = g0x + gx * (bL + d), by = g0y + gy * (bL + d);
+          g.line(bx - nx * 7 - gx * 3, by - ny * 7 - gy * 3, bx + nx * 7 + gx * 3, by + ny * 7 + gy * 3, { color: PAL.force, width: 2 });
+        }
+      }
       g.region('gravity arrow', bboxOf([[g0x, g0y], [g1x, g1y]], 7));
       // velocity, length ∝ speed
       const vx = ph.ux, vy = -ph.uy, Lv = Math.min(big * 0.3, ph.v * big * 0.12 / 51.6);
@@ -5869,7 +5878,7 @@ Kit.sim({
       g.region('velocity arrow', bboxOf([[v0x, v0y], [v1x, v1y]], 7));
 
       // still labels beside still parts
-      g.label(`star ${o.M.toFixed(1)} M_☉`, sx, sy - sr - 6, { size: 12, color: 'ink', anchor: 's', backing: true });
+      g.label(`star ${o.M.toFixed(1)} M☉`, sx, sy - sr - 6, { size: 12, color: 'ink', anchor: 's', backing: true });
       k2.callout(g, `r_p ${o.rp.toFixed(2)} AU`, 'closest point', { side: 'w' });
       const roomRight = xA + 110 < st.x + st.w;
       k2.callout(g, `r_a ${o.ra.toFixed(2)} AU`, 'farthest point', { side: roomRight ? 'e' : 'w' });

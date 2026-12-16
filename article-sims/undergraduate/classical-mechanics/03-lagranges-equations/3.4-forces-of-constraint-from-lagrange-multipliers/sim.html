@@ -2039,7 +2039,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>3.2–3.5 m/s</td><td>at once</td></tr>
 </tbody></table>
 <p class="ps-p">At v₀ = √(gR) ≈ 3.13 m/s gravity alone just supplies the inward force at the top, so faster than that the dome cannot hold the puck at all. The run begins 2° past the top, so from 3.2 m/s the puck leaves at that first point and the label reads 2.0°.</p>
-<p class="ps-p">On the wire hoop the same shift deepens the pull: at 3.5 m/s the force card reaches −6.25 mg at the bottom.</p>
+<p class="ps-p">On the wire hoop the same shift deepens the pull: at 3.5 m/s the force card passes −6.25 mg at the bottom.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the dome with 2.0 m/s over the top. <span class="ps-watch">Watch for: the Support-to-weight ratio starting at 0.59, not 1.00, and the label "leaves at 36.6°".</span></div><button type="button" class="shell-btn seesim" data-show="faster" data-live="Support-to-weight ratio=#ro-lam|Angle from the top=#ro-theta">▶ Show me in the sim</button></div>
 </section>
 
@@ -5754,7 +5754,7 @@ Kit.sim({
   state(p, kit) {
     const w0 = startW(p.v0), l0 = phys(TH0, w0).lamMg;
     return { t: 0, th: TH0, w: w0, mode: 'on', lift: null, land: null, cross: null, ended: false, lifts: 0,
-             hx: [TH0 * DEG], hy: [p.support === 'dome' ? Math.max(0, l0) : l0] };
+             hx: [TH0 * DEG], hy: [p.support === 'dome' ? Math.max(0, l0) : l0], bottom: null };
   },
 
   advance(s, p, dt, kit) {
@@ -5767,11 +5767,15 @@ Kit.sim({
         if (dome && lp <= 0) { detach(s); continue; }          // the dome cannot pull: it lets go
         const h = Math.min(H, rem);
         const [tn, wn] = rk4(s.th, s.w, h);
-        if (!dome && tn >= Math.PI) {                          // the bead reaches the bottom: hold there
-          const f = (Math.PI - s.th) / (tn - s.th);
-          s.t += f * h; s.th = Math.PI; s.w = Math.sqrt((4 * G + p.v0 * p.v0 / R) / R);
-          s.mode = 'bottom'; rem = 0;
-          pushHist(s, 180, phys(s.th, s.w).lamMg);
+        if (!dome && !s.bottom && tn >= Math.PI) {             // the bead passes the bottom at full speed and carries on round
+          s.bottom = { lamMg: phys(Math.PI, Math.sqrt((4 * G + p.v0 * p.v0 / R) / R)).lamMg };
+          pushHist(s, 180, s.bottom.lamMg);
+        }
+        if (!dome && tn >= 2 * Math.PI - TH0) {                // round the hoop and back up to the top: the run ends where it began
+          const f = (2 * Math.PI - TH0 - s.th) / (tn - s.th);
+          s.t += f * h; s.th = 2 * Math.PI - TH0; s.w = startW(p.v0);
+          rem = 0;
+          pushHist(s, TH0 * DEG, phys(s.th, s.w).lamMg);
           endRun(s, kit); break;
         }
         const ln = phys(tn, wn).lamN;
@@ -5795,7 +5799,7 @@ Kit.sim({
         if (s.t + rem >= te) { s.t = te; rem = 0; endRun(s, kit); } else { s.t += rem; rem = 0; }
       } else break;
     }
-    if (s.mode === 'on') { const l = phys(s.th, s.w).lamMg; pushHist(s, s.th * DEG, dome ? Math.max(0, l) : l); }
+    if (s.mode === 'on') { const l = phys(s.th, s.w).lamMg; pushHist(s, (s.th > Math.PI ? 2 * Math.PI - s.th : s.th) * DEG, dome ? Math.max(0, l) : l); }
     else if (s.mode === 'fly') {
       const L = s.lift, tau = s.t - L.t;
       const x = L.x0 + L.vx * tau, y = Math.max(0, L.y0 + L.vy * tau - 0.5 * G * tau * tau);
@@ -5812,7 +5816,7 @@ Kit.sim({
     let x, y, thDeg, lamMg, speed;
     if (s.mode === 'on' || s.mode === 'bottom') {
       const ph = phys(s.th, s.w);
-      x = R * Math.sin(s.th); y = R * Math.cos(s.th); thDeg = s.th * DEG;
+      x = R * Math.sin(s.th); y = R * Math.cos(s.th); thDeg = (s.th > Math.PI ? 2 * Math.PI - s.th : s.th) * DEG;   // from the top, on either side
       lamMg = dome ? Math.max(0, ph.lamMg) : ph.lamMg; speed = ph.speed;
     } else if (s.mode === 'fly') {
       const L = s.lift, tau = s.t - L.t;
@@ -5827,7 +5831,7 @@ Kit.sim({
       t: s.t, mode: s.mode, x, y, thetaDeg: thDeg, lamMg, lamN: lamMg * M * G, speed,
       leftDome: !!s.lift, leaveDeg, liftOffs: s.lifts, leaveShow,
       landed: !!s.land, landPastRim: s.land ? s.land.x - R : 0,
-      pullStarted: !!s.cross, pullDeg, atBottom: s.mode === 'bottom',
+      pullStarted: !!s.cross, pullDeg, atBottom: !!s.bottom,
       lamTopMg: 1 - p.v0 * p.v0 / (G * R), ended: s.ended, runsFinished: RUNS
     };
   },
@@ -5859,16 +5863,16 @@ Kit.sim({
         try {
           k2.mat.paint(ctx, 'painted', { x: sx - baseW / 2, y: Y - baseH, w: baseW, h: baseH }, { shape: 'round', color: 'neutral' });
           k2.mat.paint(ctx, 'steel', { x: sx - rodW / 2, y: cy - v.len(0.14), w: rodW, h: Y - baseH - cy + v.len(0.14) }, { shape: 'rect', axis: 'v' });
-          k2.mat.paint(ctx, 'steel', { x: sx, y: cy - rodW * 0.4, w: v.x(-1) - sx, h: rodW * 0.8 }, { shape: 'rect', axis: 'h' });
+          k2.mat.paint(ctx, 'steel', { x: sx, y: cy - rodW * 0.4, w: cx - sx, h: rodW * 0.8 }, { shape: 'rect', axis: 'h' });
           k2.mat.paint(ctx, 'iron', { x: sx - rodW * 1.4, y: cy - rodW * 1.4, w: rodW * 2.8, h: rodW * 2.8 }, { shape: 'round' });
         } catch (e) { g.rect(sx - rodW / 2, cy, rodW, Y - cy, { fill: 'neutral' }); }
-        g.region('stand', { x: sx - baseW / 2, y: cy - v.len(0.14), w: v.x(-1) - sx + baseW / 2, h: Y - cy + v.len(0.14) });
+        g.region('stand', { x: sx - baseW / 2, y: cy - v.len(0.14), w: cx - sx + baseW / 2, h: Y - cy + v.len(0.14) });
         const ww = Math.max(3, Rp * 0.012);
         ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, Rp, 0, 2 * Math.PI);
         ctx.lineWidth = ww + 2; ctx.strokeStyle = g.rgba('inkMid', 0.85); ctx.stroke();
         let grad = null; try { grad = k2.mat.fill(ctx, 'steel', { x: cx - Rp, y: cy - Rp, w: 2 * Rp, h: 2 * Rp }, { shape: 'circle' }); } catch (e) {}
         ctx.lineWidth = ww; ctx.strokeStyle = grad || g.rgba('neutral', 0.8); ctx.stroke(); ctx.restore();
-        try { k2.mat.paint(ctx, 'brass', { x: v.x(-1) - rodW, y: cy - rodW, w: rodW * 2, h: rodW * 2 }, { shape: 'round' }); } catch (e) {}
+        try { k2.mat.paint(ctx, 'brass', { x: cx - rodW, y: cy - rodW, w: rodW * 2, h: rodW * 2 }, { shape: 'round' }); } catch (e) {}
         g.region('wire hoop', { x: cx - Rp, y: cy - Rp, w: 2 * Rp, h: 2 * Rp });
       }
 
@@ -5890,10 +5894,12 @@ Kit.sim({
       g.line(cx, cy, cx, cy - Rp * 1.14, { color: 'neutral', width: 1, dash: [6, 5] });
       g.line(cx, cy, px, py, { color: 'neutral', width: 1, dash: [6, 5] });
       const thA = Math.min(Math.PI - 0.002, q.thetaDeg / DEG);
-      if (thA >= 15 / DEG) g.angle(cx, cy, Rp * 0.22, -Math.PI / 2, thA - Math.PI / 2, { label: 'θ', color: 'inkMid' });
+      const lft = s.th > Math.PI && (q.mode === 'on' || q.mode === 'bottom');   // the bead has come round to the left of the top
+      const aA = lft ? -Math.PI / 2 - thA : -Math.PI / 2, aB = lft ? -Math.PI / 2 : thA - Math.PI / 2;
+      if (thA >= 15 / DEG) g.angle(cx, cy, Rp * 0.22, aA, aB, { label: 'θ', color: 'inkMid' });
       else {
-        g.angle(cx, cy, Rp * 0.22, -Math.PI / 2, thA - Math.PI / 2, { color: 'inkMid' });
-        g.label('θ', cx + Rp * 0.3 * Math.tan(thA) + 10, cy - Rp * 0.3, { anchor: 'w', color: 'inkMid', backing: true });
+        g.angle(cx, cy, Rp * 0.22, aA, aB, { color: 'inkMid' });
+        g.label('θ', cx + (lft ? -1 : 1) * (Rp * 0.3 * Math.tan(thA) + 10), cy - Rp * 0.3, { anchor: lft ? 'e' : 'w', color: 'inkMid', backing: true });
       }
       g.region('angle from the top', { x: cx - Rp * 0.28, y: cy - Rp * 0.3, w: Rp * 0.56, h: Rp * 0.34 });
 
@@ -5923,7 +5929,7 @@ Kit.sim({
           g.region('where the wire starts to pull', boxOf(cp[0] - rb - 6, cp[1] - rb - 6, lx + 140, ly + 12, 4));
         } else g.region('where the wire starts to pull', { x: cx, y: cy - Rp, w: Rp, h: Rp });
         const bY = v.y(-R);
-        if (q.mode === 'bottom') g.label('λ = ' + signed(q.lamMg, 1) + ' mg', cx + rb + 12, bY + rb + 4, { anchor: 'nw', backing: true, color: 'series2', font: 'mono' });
+        if (s.bottom) g.label('λ = ' + signed(s.bottom.lamMg, 1) + ' mg', cx + rb + 12, bY + rb + 4, { anchor: 'nw', backing: true, color: 'series2', font: 'mono' });
         g.region('bottom of the hoop', { x: cx - 70, y: bY - 34, w: 140, h: 34 + rb + 40 });
       }
 
@@ -5989,6 +5995,9 @@ Kit.sim({
       if (tut.forecast) {
         const k = p.v0 * p.v0 / (G * R);
         g.plot(v, (x) => 3 * Math.cos(x / DEG) - 2 - k, { x0: 0, x1: XR, color: 'neutral', width: 1.5, dash: [6, 5] });
+      } else {
+        const k = p.v0 * p.v0 / (G * R);
+        g.plot(v, (x) => (dome ? Math.max(0, 3 * Math.cos(x / DEG) - 2 - k) : 3 * Math.cos(x / DEG) - 2 - k), { x0: 0, x1: XR, color: 'neutral', width: 1.5, alpha: 0.55 });
       }
       // the kept run, faint and thin
       const K = kit.kept;

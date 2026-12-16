@@ -5864,8 +5864,8 @@ Kit.sim({
     turn(g, s, p, q, kit) {
       const P = phys(p);
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the graph card is a light card in every setting: never the space ground beneath it
-      const yMax = niceCeil(Math.max(1, P.predDeg * N_ORB * 1.25));
-      const ys = niceStep(yMax / 5);
+      // one fixed axis for every setting: the largest case (strength 0.008, eccentricity 0.60) turns 13.5° per orbit, 162° after 12
+      const yMax = 180, ys = 30;
       const v = g.view({ x0: 0, x1: N_ORB, y0: 0, y1: yMax }, g.inset(null, 14, 18, 46, 62));
       g.axes(v, {
         x: { labels: [0, 2, 4, 6, 8, 10, 12], title: 'orbit number', decimals: 0 },
@@ -5874,13 +5874,11 @@ Kit.sim({
       g.region('turn graph', v.rect);
 
       // the two predictions
-      const fcOn = (kit.tutor && kit.tutor.forecast === true) || (!kit.free && typeof kit.step === 'number' && kit.step >= 6);
-      if (fcOn) {
+      {
         g.plot(v, (n) => P.predADeg * n, { color: 'neutral', width: 1.5, dash: [6, 5] });
         g.plot(v, (n) => P.predDeg * n, { color: 'series1', width: 2 });
       }
-      const showPred = (kit.tutor && kit.tutor.forecast === true) || (!kit.free && typeof kit.step === 'number' && kit.step >= 6);
-      if (showPred) {   // a small legend in the empty upper-left corner, off the data
+      {   // a small legend in the empty upper-left corner, off the data
         const lx = v.rect.x + 10, ly = v.rect.y + 12;
         g.circle(lx + 9, ly, 4, { fill: PAL.peri, color: PAL.peri, fillAlpha: 1 });
         g.label('measured nearest points', lx + 24, ly, { anchor: 'w', color: 'ink', size: 12 });

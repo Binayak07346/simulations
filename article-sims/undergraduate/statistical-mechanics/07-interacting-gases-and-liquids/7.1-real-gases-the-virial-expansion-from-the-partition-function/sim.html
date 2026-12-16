@@ -5703,6 +5703,7 @@ const P0 = 10;                        // the run starts at 10 bar (bar)
 const K_STEPS = 8;                    // equal weights added, one per step
 const D = 0.8;                        // display seconds per step (8 steps ≈ 13 s of wall time at 0.5×)
 const GAUGE_MAX = 400;                // bar
+const V_VIEW = R_BAR * 600 / P0;      // L: the largest starting volume (600 K, 10 bar); one drawing scale for every setting and the whole run
 
 // B2(T) in cm³/mol: smooth fit to measured argon (−47 at 200 K, −15.5 at 300 K, 0 near 412 K, +12 at 600 K)
 function B2of(T) { const x = 1 / T; return 35.5 - 12900 * x - 720000 * x * x; }
@@ -5799,7 +5800,7 @@ Kit.sim({
   derive(s, p, kit) {
     const T = p.temperature, plan = runPlan(p), tl = timeline(s.t, plan);
     const ph = phys(T, tl.P);
-    const vref = ph.Vid;   // the view follows the gas: the ideal line holds still, the piston shows only the gap
+    const vref = V_VIEW;   // one fixed scale: the piston and the ideal line sink as the gas is squeezed
     const dots = dotsFor(p, s.t), fit = lsq(dots);
     const done = s.t >= plan.K * D - 1e-9;
     let zMin = 1, pAtZmin = P0;
@@ -5831,7 +5832,7 @@ Kit.sim({
       const cylL = cx - cw / 2, cylR = cx + cw / 2, wallT = 14, baseH = 22;
       const yF = Y - baseH, innerL = cylL + wallT, innerR = cylR - wallT, innerW = innerR - innerL;
       const top = st.y + 16, H = Math.max(120, yF - top);
-      const scale = 0.62 * H / q.vref;                       // px per litre: the view follows the gas, the ideal line stays at yStar
+      const scale = 0.62 * H / q.vref;                       // px per litre, fixed: the largest starting volume reaches yStar
       const yP = yF - q.V * scale, yI = yF - q.Vid * scale, yStar = yF - 0.62 * H;
 
       // interior back wall of the cutaway
@@ -5922,8 +5923,8 @@ Kit.sim({
       // where an ideal gas would put the piston: a dashed reference across the cylinder
       const bx = cylR + 16;
       g.line(cylL - 6, yI, bx + 8, yI, { color: 'neutral', width: 2, dash: [6, 5] });
-      g.label('ideal gas', cylL - 10, yStar, { anchor: 'e', size: 13, color: 'inkMid', backing: true });
-      g.region('ideal gas line', { x: cylL - 90, y: Math.min(yI, yStar) - 10, w: bx + 8 - cylL + 90, h: Math.abs(yI - yStar) + 20 });
+      g.label('ideal gas', yI > tb.y - 30 ? tb.x - 10 : cylL - 10, yI, { anchor: 'e', size: 13, color: 'inkMid', backing: true });
+      g.region('ideal gas line', { x: cylL - 90, y: yI - 10, w: bx + 8 - cylL + 90, h: 20 });
 
       // the bracket between the piston and the ideal line (appears once the squeeze begins)
       const role = q.Z < 1 ? 'series1' : 'series2';
@@ -5935,21 +5936,20 @@ Kit.sim({
         g.line(bx - 6, yP, bx + 6, yP, { color: role, width: 3 });
         g.line(bx - 6, yI, bx + 6, yI, { color: role, width: 3 });
         ctx.restore();
-        // a still label beside the band the bracket sweeps over the run (the view keeps the gap near yStar), never riding it
-        let zLo = 1, zHi = 1;
-        for (let i = 0; i <= 40; i++) { const z = phys(p.temperature, P0 + (p.finalPressure - P0) * i / 40).Z; zLo = Math.min(zLo, z); zHi = Math.max(zHi, z); }
-        const bandT = yF - (yF - yStar) * zHi, bandB = yF - (yF - yStar) * zLo;
-        k2.callout(g, 'PV/NkT ' + q.Z.toFixed(3), { x: bx - 6, y: bandT - 4, w: 12, h: Math.max(24, bandB - bandT + 8) }, { side: 'e', color: role });
+        // the label goes with the bracket as the piston sinks
+        const bMid = (yP + yI) / 2, bH = Math.max(24, Math.abs(yP - yI) + 8);
+        k2.callout(g, 'PV/NkT ' + q.Z.toFixed(3), { x: bx - 6, y: bMid - bH / 2, w: 12, h: bH }, { side: 'e', color: role,
+          avoid: [gb, { x: cylR, y: portY - 8, w: gx - cylR, h: 16 }, { x: gx - 8, y: gb.y + gb.h, w: 16, h: portY - gb.y - gb.h }] });
       }
       // a still close-up of the gap beside the cylinder: the region at the right wall enlarged by one factor the settings fix
       {
-        const wx = bx + 124, ww = Math.min(240, st.x + st.w - 20 - wx), wh = clamp(0.26 * H, 110, 190);
+        const wx = bx + 24, ww = Math.min(240, st.x + st.w - 20 - wx), wh = clamp(0.26 * H, 110, 190);
         const wy = clamp(yStar - wh / 2, st.y + 130, gb.y - 18 - wh);
         if (ww >= 130 && wy + wh <= gb.y - 10) {
           g.region('gap close-up', { x: wx, y: wy, w: ww, h: wh });
           g.reserve(wx, wy, ww, wh);
           if (q.started && tut.gapBracket !== false) {
-            const M = clamp(0.44 * wh / (0.06 * (yF - yStar)), 2, 40), srcH = Math.max(6, wh / M);   // one magnification for every setting
+            const M = clamp(0.44 * wh / (0.05 * scale), 2, 60), srcH = Math.max(6, wh / M);   // one magnification for every setting: a 0.05 L gap fills the window
             const sx0 = innerR - 24, sx1 = bx + 8, sy0 = yI - srcH / 2;
             g.rect(sx0, sy0, sx1 - sx0, srcH, { color: 'neutral', dash: [2, 3] });
             g.line(sx1, sy0, wx, wy, { color: 'neutral', width: 1, dash: [2, 3] });

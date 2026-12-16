@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A pulse generator on a lab bench feeds both instruments. Top: an oscilloscope showing the pulse train (height A = 1 V) against time in ms, with brackets for the period T and the pulse width τ and a dashed line at the mean value Aτ/T. Bottom: a spectrum analyser showing a line of height |c<sub>n</sub>| at each frequency n/T from −5 to +5 kHz, under the dashed sin(u)/u envelope, the seven central lines (n = 0, ±1, ±2, ±3) each with a small amber arrow for its phase. The card under the controls shows the arrow c<sub>n</sub> in the complex plane for n = 0, ±1, ±2, ±3.</dd>
-  <dt>Controls</dt><dd>Period sets T (2 to 8 ms), Duration sets the pulse width τ (0.2 to 2 ms), Time delays the whole train by t<sub>0</sub> (0 to 8 ms). Each change puts the run back to its start and pauses. ▶ Play rolls the trace across the oscilloscope; the spectrum is that of the steady periodic signal.</dd>
+  <dt>Controls</dt><dd>Period sets T (2 to 8 ms), Duration sets the pulse width τ (0.2 to 2 ms), Delay t₀ shifts the whole train later by t<sub>0</sub> (0 to 8 ms). Each change puts the run back to its start and pauses. ▶ Play rolls the trace across the oscilloscope; the spectrum is that of the steady periodic signal.</dd>
   <dt>Measured</dt><dd>Every value comes from the closed form c<sub>n</sub> = (Aτ/T)·sin(nπτ/T)/(nπτ/T)·e<sup>−inωt<sub>0</sub></sup>, with ω = 2π/T and A = 1 V. Since T is in ms, frequencies n/T are in kHz.</dd>
 </dl></div>
     </div>
@@ -1916,7 +1916,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Period</b></td><td>The time T from one pulse to the next.</td><td>2.0 ms to 8.0 ms<br><small>opens at 4.0 ms</small></td><td><button type="button" class="ps-loc" data-locate="#box-period" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Duration</b></td><td>The width τ of each pulse.</td><td>0.20 ms to 2.00 ms<br><small>opens at 1.00 ms</small></td><td><button type="button" class="ps-loc" data-locate="#box-duration" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Time</b></td><td>Delays the whole train by t₀ against the undelayed one.</td><td>0.00 ms to 8.00 ms<br><small>opens at 0.00 ms</small></td><td><button type="button" class="ps-loc" data-locate="#box-delay" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Delay t₀</b></td><td>Delays the whole train by t₀ against the undelayed one.</td><td>0.00 ms to 8.00 ms<br><small>opens at 0.00 ms</small></td><td><button type="button" class="ps-loc" data-locate="#box-delay" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Live values: Frequency step of lines (1/T), First zero of envelope (1/τ).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Rolls the trace across the oscilloscope, or freezes it. The spectrum stays the same.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the trace rolls on screen. The signal and its spectrum do not change.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -2104,7 +2104,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>Set T = τ = 2 ms and see only the central line remain, at 1 V.</li>
 <li>Set τ = 0.2 ms and follow the first-zero marker out to 5 kHz.</li>
-<li>At T = 4 ms, slide Time from 0 to 4 ms and follow the n = 1 arrow through one full clockwise turn.</li>
+<li>At T = 4 ms, slide Delay t₀ from 0 to 4 ms and follow the n = 1 arrow through one full clockwise turn.</li>
 </ul>
 </section>
 
@@ -2176,8 +2176,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="control-range"><span id="p-duration-min">0.2</span><span id="p-duration-max">2</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-delay">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Time</span><span class="slider-val" id="p-delay-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-delay" min="0" max="8" step="0.05" value="0" aria-label="Time"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Delay t₀</span><span class="slider-val" id="p-delay-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-delay" min="0" max="8" step="0.05" value="0" aria-label="Delay t₀"></div>
   <div class="control-range"><span id="p-delay-min">0</span><span id="p-delay-max">8</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
@@ -5716,10 +5716,11 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Pulse Train Spectrum","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"period","type":"slider","label":"Period","quantity":"period","min":2,"max":8,"step":0.1,"default":4,"decimals":1,"unit":"ms","help":"Sets the time from one pulse to the next, 2 to 8 ms.","group":"The pulse train","info":"Sets how often the pulses repeat","domId":"p-period"},{"id":"duration","type":"slider","label":"Duration","quantity":"duration","min":0.2,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"ms","help":"Sets the width of each pulse, 0.2 to 2 ms.","group":"The pulse train","info":"Sets how long each pulse lasts","domId":"p-duration"},{"id":"delay","type":"slider","label":"Time","quantity":"time","min":0,"max":8,"step":0.05,"default":0,"decimals":2,"unit":"ms","help":"Delays the whole train by 0 to 8 ms against the undelayed one.","group":"The delay","info":"Delays every pulse by this time","domId":"p-delay"}],"readouts":[{"id":"spacing","label":"Frequency step of lines","key":"spacingKHz","decimals":3,"unit":"kHz","highlight":true,"domId":"ro-spacing","rowId":"row-spacing"},{"id":"firstZero","label":"First zero of envelope","key":"firstZeroKHz","decimals":2,"unit":"kHz","domId":"ro-firstZero","rowId":"row-firstZero"},{"id":"mean","label":"Mean value","key":"meanV","decimals":3,"unit":"V","from":3,"domId":"ro-mean","rowId":"row-mean"}],"buttons":[],"keys":{},"canvases":[{"id":"bench","aspect":null},{"id":"dials","aspect":null}],"stage":[],"steps":[{"set":{"period":4,"duration":1,"delay":0},"restart":true,"pause":true},{"set":{"period":4,"duration":1,"delay":0},"restart":true,"pause":true},{"set":{"period":4,"duration":1,"delay":0},"try":["duration","period"]},{"set":{"period":4,"duration":0.5,"delay":0}},{"set":{"period":4,"duration":1,"delay":0},"restart":true,"pause":true},{"set":{"period":4,"duration":1,"delay":0},"try":["delay"]},{"set":{"period":4,"duration":1,"delay":1}},{"set":{"period":8,"duration":1,"delay":0},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"envelope","type":"toggle","default":true,"what":"Shows the dashed envelope and the first-zero marker on the spectrum"},{"id":"phaseArrows","type":"toggle","default":true,"what":"Shows the small amber phase arrows on the spectrum lines"}],"parts":[{"name":"spectrum analyser","label":"spectrum analyser","what":"The bottom screen showing the pulse train's spectrum: line heights against frequency on a fixed axis."},{"name":"oscilloscope","label":"oscilloscope","what":"The top screen showing the pulse train voltage against time in milliseconds."},{"name":"pulse generator","label":"pulse generator","what":"The function generator that feeds the same rectangular pulse train to both screens."},{"name":"pulse train","label":"pulse train","what":"The repeating rectangular pulses of height 1 V traced against time on the oscilloscope."},{"name":"mean line","label":"mean line","what":"Dashed line on the oscilloscope marking the signal's average value, pulse height times width over period."},{"name":"period bracket","label":"period bracket","what":"Bracket on the trace marking the period T, the time from one pulse to the next."},{"name":"pulse width bracket","label":"pulse width bracket","what":"Bracket on the trace marking the pulse width τ, how long each pulse stays high."},{"name":"spectrum lines","label":"spectrum lines","what":"Vertical lines at whole multiples of 1/T whose heights are the sizes of the Fourier coefficients."},{"name":"envelope","label":"envelope","what":"Dashed sin(u)/u curve bounding the line heights, whose width is set by the pulse width alone."},{"name":"central line","label":"central line","what":"The zero-frequency spectrum line, whose height equals the signal's mean value c0."},{"name":"line spacing","label":"line spacing","what":"Bracket between neighbouring lines labelled with their frequency step, one over the period."},{"name":"first zero","label":"first zero","what":"Marker where the envelope first drops to zero, at frequency one over the pulse width."},{"name":"dial for line 0","label":"dial for line zero","what":"Complex-plane dial showing the arrow c0, the mean value, with its length and angle."},{"name":"dial for line 1","label":"dial for line one","what":"Complex-plane dial showing coefficient c1 as an arrow: its length is the line height, its angle the phase."},{"name":"dial for line minus 1","label":"dial for line minus one","what":"Complex-plane dial showing coefficient c−1 as an arrow, the mirror image of line one's arrow."},{"name":"dial for line 2","label":"dial for line two","what":"Complex-plane dial showing coefficient c2 as an arrow: its length is the line height, its angle the phase."},{"name":"dial for line minus 2","label":"dial for line minus two","what":"Complex-plane dial showing coefficient c−2 as an arrow, the mirror image of line two's arrow."},{"name":"dial for line 3","label":"dial for line three","what":"Complex-plane dial showing coefficient c3 as an arrow: its length is the line height, its angle the phase."},{"name":"dial for line minus 3","label":"dial for line minus three","what":"Complex-plane dial showing coefficient c−3 as an arrow, the mirror image of line three's arrow."}],"state":[{"key":"tMs","meaning":"display time of the scrolling trace","unit":"ms"},{"key":"periodMs","meaning":"period T of the pulse train","unit":"ms"},{"key":"durationMs","meaning":"pulse width τ","unit":"ms"},{"key":"delayMs","meaning":"time delay t0 of the whole train","unit":"ms"},{"key":"spacingKHz","meaning":"frequency step between lines, 1/T","unit":"kHz"},{"key":"firstZeroKHz","meaning":"frequency of the envelope's first zero, 1/τ","unit":"kHz"},{"key":"meanV","meaning":"mean value of the signal, Aτ/T","unit":"V"},{"key":"linesToZero","meaning":"period over pulse width, T/τ: lines up to first zero","unit":""},{"key":"dutyCycle","meaning":"fraction of each period the pulse is high, τ/T","unit":""},{"key":"delayInPeriods","meaning":"delay expressed as a fraction of the period","unit":""},{"key":"linesShown","meaning":"number of line positions drawn within ±5 kHz","unit":""},{"key":"missingLines","meaning":"number of drawn line positions with zero height","unit":""},{"key":"evenLinesGone","meaning":"whether every even line has vanished","unit":""},{"key":"line0V","meaning":"height of the central line, c0","unit":"V"},{"key":"line1V","meaning":"height of line n = 1, |c1|","unit":"V"},{"key":"line2V","meaning":"height of line n = 2, |c2|","unit":"V"},{"key":"line3V","meaning":"height of line n = 3, |c3|","unit":"V"},{"key":"line4V","meaning":"height of line n = 4, |c4|","unit":"V"},{"key":"phase1Deg","meaning":"phase angle of line n = 1","unit":"°"},{"key":"phase2Deg","meaning":"phase angle of line n = 2","unit":"°"},{"key":"phase3Deg","meaning":"phase angle of line n = 3","unit":"°"},{"key":"pulsesPassed","meaning":"number of pulses scrolled past since Play","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Pulse Train Spectrum","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"period","type":"slider","label":"Period","quantity":"period","min":2,"max":8,"step":0.1,"default":4,"decimals":1,"unit":"ms","help":"Sets the time from one pulse to the next, 2 to 8 ms.","group":"The pulse train","info":"Sets how often the pulses repeat","domId":"p-period"},{"id":"duration","type":"slider","label":"Duration","quantity":"duration","min":0.2,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"ms","help":"Sets the width of each pulse, 0.2 to 2 ms.","group":"The pulse train","info":"Sets how long each pulse lasts","domId":"p-duration"},{"id":"delay","type":"slider","label":"Delay t₀","quantity":"time","min":0,"max":8,"step":0.05,"default":0,"decimals":2,"unit":"ms","help":"Delays the whole train by 0 to 8 ms against the undelayed one.","group":"The delay","info":"Delays every pulse by this time","domId":"p-delay"}],"readouts":[{"id":"spacing","label":"Frequency step of lines","key":"spacingKHz","decimals":3,"unit":"kHz","highlight":true,"domId":"ro-spacing","rowId":"row-spacing"},{"id":"firstZero","label":"First zero of envelope","key":"firstZeroKHz","decimals":2,"unit":"kHz","domId":"ro-firstZero","rowId":"row-firstZero"},{"id":"mean","label":"Mean value","key":"meanV","decimals":3,"unit":"V","from":3,"domId":"ro-mean","rowId":"row-mean"}],"buttons":[],"keys":{},"canvases":[{"id":"bench","aspect":null},{"id":"dials","aspect":null}],"stage":[],"steps":[{"set":{"period":4,"duration":1,"delay":0},"restart":true,"pause":true},{"set":{"period":4,"duration":1,"delay":0},"restart":true,"pause":true},{"set":{"period":4,"duration":1,"delay":0},"try":["duration","period"]},{"set":{"period":4,"duration":0.5,"delay":0}},{"set":{"period":4,"duration":1,"delay":0},"restart":true,"pause":true},{"set":{"period":4,"duration":1,"delay":0},"try":["delay"]},{"set":{"period":4,"duration":1,"delay":1}},{"set":{"period":8,"duration":1,"delay":0},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"envelope","type":"toggle","default":true,"what":"Shows the dashed envelope and the first-zero marker on the spectrum"},{"id":"phaseArrows","type":"toggle","default":true,"what":"Shows the small amber phase arrows on the spectrum lines"}],"parts":[{"name":"spectrum analyser","label":"spectrum analyser","what":"The bottom screen showing the pulse train's spectrum: line heights against frequency on a fixed axis."},{"name":"oscilloscope","label":"oscilloscope","what":"The top screen showing the pulse train voltage against time in milliseconds."},{"name":"pulse generator","label":"pulse generator","what":"The function generator that feeds the same rectangular pulse train to both screens."},{"name":"pulse train","label":"pulse train","what":"The repeating rectangular pulses of height 1 V traced against time on the oscilloscope."},{"name":"mean line","label":"mean line","what":"Dashed line on the oscilloscope marking the signal's average value, pulse height times width over period."},{"name":"period bracket","label":"period bracket","what":"Bracket on the trace marking the period T, the time from one pulse to the next."},{"name":"pulse width bracket","label":"pulse width bracket","what":"Bracket on the trace marking the pulse width τ, how long each pulse stays high."},{"name":"spectrum lines","label":"spectrum lines","what":"Vertical lines at whole multiples of 1/T whose heights are the sizes of the Fourier coefficients."},{"name":"envelope","label":"envelope","what":"Dashed sin(u)/u curve bounding the line heights, whose width is set by the pulse width alone."},{"name":"central line","label":"central line","what":"The zero-frequency spectrum line, whose height equals the signal's mean value c0."},{"name":"line spacing","label":"line spacing","what":"Bracket between neighbouring lines labelled with their frequency step, one over the period."},{"name":"first zero","label":"first zero","what":"Marker where the envelope first drops to zero, at frequency one over the pulse width."},{"name":"dial for line 0","label":"dial for line zero","what":"Complex-plane dial showing the arrow c0, the mean value, with its length and angle."},{"name":"dial for line 1","label":"dial for line one","what":"Complex-plane dial showing coefficient c1 as an arrow: its length is the line height, its angle the phase."},{"name":"dial for line minus 1","label":"dial for line minus one","what":"Complex-plane dial showing coefficient c−1 as an arrow, the mirror image of line one's arrow."},{"name":"dial for line 2","label":"dial for line two","what":"Complex-plane dial showing coefficient c2 as an arrow: its length is the line height, its angle the phase."},{"name":"dial for line minus 2","label":"dial for line minus two","what":"Complex-plane dial showing coefficient c−2 as an arrow, the mirror image of line two's arrow."},{"name":"dial for line 3","label":"dial for line three","what":"Complex-plane dial showing coefficient c3 as an arrow: its length is the line height, its angle the phase."},{"name":"dial for line minus 3","label":"dial for line minus three","what":"Complex-plane dial showing coefficient c−3 as an arrow, the mirror image of line three's arrow."}],"state":[{"key":"tMs","meaning":"display time of the scrolling trace","unit":"ms"},{"key":"periodMs","meaning":"period T of the pulse train","unit":"ms"},{"key":"durationMs","meaning":"pulse width τ","unit":"ms"},{"key":"delayMs","meaning":"time delay t0 of the whole train","unit":"ms"},{"key":"spacingKHz","meaning":"frequency step between lines, 1/T","unit":"kHz"},{"key":"firstZeroKHz","meaning":"frequency of the envelope's first zero, 1/τ","unit":"kHz"},{"key":"meanV","meaning":"mean value of the signal, Aτ/T","unit":"V"},{"key":"linesToZero","meaning":"period over pulse width, T/τ: lines up to first zero","unit":""},{"key":"dutyCycle","meaning":"fraction of each period the pulse is high, τ/T","unit":""},{"key":"delayInPeriods","meaning":"delay expressed as a fraction of the period","unit":""},{"key":"linesShown","meaning":"number of line positions drawn within ±5 kHz","unit":""},{"key":"missingLines","meaning":"number of drawn line positions with zero height","unit":""},{"key":"evenLinesGone","meaning":"whether every even line has vanished","unit":""},{"key":"line0V","meaning":"height of the central line, c0","unit":"V"},{"key":"line1V","meaning":"height of line n = 1, |c1|","unit":"V"},{"key":"line2V","meaning":"height of line n = 2, |c2|","unit":"V"},{"key":"line3V","meaning":"height of line n = 3, |c3|","unit":"V"},{"key":"line4V","meaning":"height of line n = 4, |c4|","unit":"V"},{"key":"phase1Deg","meaning":"phase angle of line n = 1","unit":"°"},{"key":"phase2Deg","meaning":"phase angle of line n = 2","unit":"°"},{"key":"phase3Deg","meaning":"phase angle of line n = 3","unit":"°"},{"key":"pulsesPassed","meaning":"number of pulses scrolled past since Play","unit":""}]};
 // Pulse train spectrum: c_n = (A tau/T) sin(n pi tau/T)/(n pi tau/T) e^{-i n w t0}, w = 2 pi/T.
 // Times in ms, so frequencies n/T are in kHz. A = 1 V. Every drawn and read value comes from phys().
-const A = 1, FMAX = 5, RATE = 4;            // RATE: ms of signal per second of the sim clock (2 ms/s at 0.5x)
+const A = 1, FMAX = 5, RATE = 4;
+const DIAL_TOP = 0.32;                      // the dials' one fixed scale: a full-radius arrow is 0.32 V (line ±1 never exceeds 1/π V); a longer one is cut, with a double bar            // RATE: ms of signal per second of the sim clock (2 ms/s at 0.5x)
 const wrap = (a) => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
 
 function line(n, T, tau, t0) {
@@ -5740,7 +5741,7 @@ function phys(p) {
   const nMax = Math.floor(FMAX * T + 1e-9), lines = [];
   let missing = 0;
   for (let n = -nMax; n <= nMax; n++) { const L = line(n, T, tau, t0); if (n !== 0 && L.zero) missing++; lines.push(L); }
-  const yTop = [0.3, 0.6, 1.1].find((y) => y >= 1.08 * c0) || 1.1;   // spectrum and dial scale: a 3-step ladder
+  const yTop = 0.6;   // the analyser's one fixed scale (V) for every setting; a taller line is cut at the top, with a double bar
   const at = (n) => lines[nMax + n];
   return { T, tau, t0, d, c0, nMax, lines, at, missing, yTop, spacingKHz: 1 / T, firstZeroKHz: 1 / tau, ratio: T / tau };
 }
@@ -5875,30 +5876,37 @@ Kit.sim({
       // the highest the envelope (so any line, |c_n| <= envelope) reaches over a pixel span, as a pixel y
       const pxK = vf.x(1) - vf.x(0);
       const topOver = (xl, xr) => { let m = 0; for (let i = 0; i <= 48; i++) { const f = (xl + (xr - xl) * i / 48 - vf.x(0)) / pxK; m = Math.max(m, env(f)); } return vf.y(m); };
-      if (tut.envelope !== false) g.plot(vf, env, { x0: -5.3, x1: 5.3, color: 'neutral', width: 1.5, dash: [6, 5], samplesPerPx: 2 });
+      if (tut.envelope !== false) {
+        ctx.save(); ctx.beginPath(); ctx.rect(pf.x, pf.y, pf.w, pf.h); ctx.clip();      // cut at the screen's top, like the lines
+        g.plot(vf, env, { x0: -5.3, x1: 5.3, color: 'neutral', width: 1.5, dash: [6, 5], samplesPerPx: 2 });
+        ctx.restore();
+      }
+      const cutMark = (X, y) => { for (const dy of [0, 5]) g.line(X - 6, y + dy + 2, X + 6, y + dy - 2, { color: 'ink', width: 1.5 }); };
       const sp = vf.x(1 / P.T) - vf.x(0), Y0 = vf.y(0);
       const lw = sp >= 7 ? 3 : 2, al = 12;
       for (const L of P.lines) {
         if (L.mag < 1e-9) continue;
-        const X = vf.x(L.f), Yt = vf.y(L.mag);
+        const X = vf.x(L.f), Yt = vf.y(Math.min(L.mag, P.yTop));
         g.line(X, Y0, X, Yt, { color: 'primary', width: lw, cap: 'butt' });
         g.dot(X, Yt, lw === 3 ? 3 : 2, 'primary');
+        if (L.mag > P.yTop) cutMark(X, Yt + 22);
         if (tut.phaseArrows !== false && Math.abs(L.n) <= 3)
           g.arrow(X, Yt, X + al * Math.cos(L.phase), Yt - al * Math.sin(L.phase), { color: 'series2', width: 2, head: 5 });
       }
       g.region('spectrum lines', pf);
       const lob = Math.min(5.3, 1 / P.tau);
-      g.region('envelope', { x: vf.x(-lob), y: vf.y(P.c0), w: vf.x(lob) - vf.x(-lob), h: Y0 - vf.y(P.c0) });
+      g.region('envelope', { x: vf.x(-lob), y: vf.y(Math.min(P.c0, P.yTop)), w: vf.x(lob) - vf.x(-lob), h: Y0 - vf.y(Math.min(P.c0, P.yTop)) });
       // the central line c_0
-      const Xc = vf.x(0), Yc = vf.y(P.c0);
-      g.label('c_0 = Aτ/T = ' + kit.fmt(P.c0, 3, 'V'), Xc, Yc - 8, { size: 12, color: 'primary', anchor: 's', backing: true });
+      const Xc = vf.x(0), Yc = vf.y(Math.min(P.c0, P.yTop));
+      if (P.c0 > P.yTop) g.label('c_0 = Aτ/T = ' + kit.fmt(P.c0, 3, 'V'), Xc + 22, Yc + 2, { size: 12, color: 'primary', anchor: 'nw', backing: true });
+      else g.label('c_0 = Aτ/T = ' + kit.fmt(P.c0, 3, 'V'), Xc, Yc - 8, { size: 12, color: 'primary', anchor: 's', backing: true });
       g.region('central line', { x: Xc - 8, y: Yc - 26, w: 16, h: Y0 - Yc + 26 });
       // the spacing 1/T, between two neighbouring lines near -3 kHz, where the lines are short and the label sits clear of them
       const nb = -Math.max(1, Math.round(3 * P.T)), na = nb - 1;
       const xA = vf.x(na / P.T), xB = vf.x(nb / P.T);
       // the envelope label's place (drawn below): beside the curve, its foot clear of the envelope over its width
       const fe = -0.5 / P.tau, xe = vf.x(fe) - 8;
-      const ye = Math.min(vf.y(env(fe)), topOver(xe - 62, xe + 8)) - 10;
+      const ye = Math.min(Y0 - 40, Math.max(pf.y + 22, Math.min(vf.y(env(fe)), topOver(xe - 62, xe + 8)) - 10));   // never down among short lines
       // the spacing bracket: 14 px above the envelope over the label's whole width, and above the envelope label if they share x
       const sTxt = 'spacing 1/T = ' + kit.fmt(P.spacingKHz, 3, 'kHz'), xm = (xA + xB) / 2, hw = sTxt.length * 3.2 + 8;
       let yS = topOver(xm - hw, xm + hw) - 14;
@@ -5937,8 +5945,15 @@ Kit.sim({
         g.circle(cx, cy, r, { color: 'axis' });
         g.line(cx - r, cy, cx + r, cy, { color: 'grid', width: 1 });
         g.line(cx, cy - r, cx, cy + r, { color: 'grid', width: 1 });
-        const len = L.mag / P.yTop * r, a = Math.atan2(L.im, L.re);
+        const len = Math.min(L.mag, DIAL_TOP) / DIAL_TOP * r, a = Math.atan2(L.im, L.re);
         if (len >= 3) g.arrow(cx, cy, cx + len * Math.cos(a), cy - len * Math.sin(a), { color: 'series2', width: 2.5, head: 7 });
+        if (L.mag > DIAL_TOP) {
+          const ca = Math.cos(a), sa = -Math.sin(a), mx = cx + 0.45 * len * ca, my = cy + 0.45 * len * sa;
+          for (const o of [-2.5, 2.5]) {
+            const bx = mx + o * ca, by = my + o * sa;
+            g.line(bx - 5 * sa - 2 * ca, by + 5 * ca - 2 * sa, bx + 5 * sa + 2 * ca, by - 5 * ca + 2 * sa, { color: 'ink', width: 1.5 });
+          }
+        }
         else g.dot(cx, cy, 2.5, 'series2');
         g.label('line ' + (n < 0 ? '−' + (-n) : n), cx, cy + r + 4, { size: 12, color: 'inkMid', anchor: 'n' });
         g.region(n === 0 ? 'dial for line 0' : n > 0 ? 'dial for line ' + n : 'dial for line minus ' + (-n),
@@ -6336,7 +6351,7 @@ const cgSteps = [
   {
     sel: "#box-delay",
     mode: "hide",
-    title: "Time",
+    title: "Delay t₀",
     text: "Delays the whole train by 0 to 8 ms against the undelayed one."
   },
   {

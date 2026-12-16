@@ -5886,8 +5886,12 @@ Kit.sim({
 
     diagram(g, s, p, q, kit) {
       const r = phys(p, s.t), t = r.t;
-      const rect = g.inset(null, 14, 16, 46, 62);
-      const v = g.view({ x0: -1.0, x1: 3.9, y0: 0, y1: 13 }, rect);
+      const box = g.inset(null, 14, 16, 46, 62);
+      // one light-year across is drawn as long as one light-year up, so light would run at 45 degrees
+      const ppl = Math.min(box.h / 13, box.w / 6.8);
+      const rect = { x: box.x, y: box.y + (box.h - 13 * ppl), w: 6.8 * ppl, h: 13 * ppl };
+      const v = g.view({ x0: -2.9, x1: 3.9, y0: 0, y1: 13 }, rect);
+      const XO = 3.5 / ppl;   // ly: the Kestrel's resting leg drawn a few pixels right of the beacon's
       g.axes(v, { x: { labels: [0, 1, 2, 3], title: 'distance from Earth (ly)', grid: 1 },
                   y: { labels: [0, 2, 4, 6, 8, 10, 12], title: "Earth time, ct (ly)", grid: 2 }, frame: 'box' });
       g.region('spacetime diagram', v.rect);

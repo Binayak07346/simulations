@@ -5697,7 +5697,7 @@ window.__SIM_MANIFEST = {"title":"Solenoid Magnetic Field","time":{"mode":"conti
 const MU0 = 4e-7 * Math.PI, TURNS_PER_M = 200, CURRENT_A = 5;
 const B0_T = MU0 * TURNS_PER_M * CURRENT_A;        // mu0 n I, tesla
 const B0_MT = B0_T * 1e3;                          // 1.2566 mT
-const FRACS = [0.38, 0.6, 0.8, 0.97];              // field-line seeds across the bore at mid-coil (fraction of the clear bore)
+const FRACS = [0, 0.222, 0.444, 0.667, 0.889];     // field-line seeds across the bore at mid-coil (fraction of the clear bore): evenly spaced, one on the axis
 
 // field on the axis (T); z, L, R in metres
 function axisB(z, L, R) {
@@ -5781,6 +5781,7 @@ function computeLines(L, R, inner, box) {
       for (let i = bw.pts.length - 2; i >= 2; i -= 2) pts.push(bw.pts[i], bw.pts[i + 1]);
       for (let i = 0; i < fw.pts.length; i++) pts.push(fw.pts[i]);
     }
+    if (f === 0) { lines.push(finishLine(pts, closed)); continue; }   // the axis line is its own mirror
     const lo = pts.slice(); for (let i = 1; i < lo.length; i += 2) lo[i] = -lo[i];
     lines.push(finishLine(pts, closed), finishLine(lo, closed));
   }
@@ -5814,7 +5815,7 @@ function unionBox(a, b) {
 }
 
 // one row of turns in cross-section: copper circles, dots (current toward you) or crosses (away)
-function drawRow(g, k2, v, zs, yPx, wr, out) {
+function drawRow(g, k2, v, zs, yPx, wr, out, marks = true) {
   const ctx = g.ctx, xa = v.x(zs[0]), xb = v.x(zs[zs.length - 1]);
   const box = { x: xa - wr, y: yPx - wr, w: xb - xa + 2 * wr, h: 2 * wr };
   ctx.save();
@@ -5826,7 +5827,8 @@ function drawRow(g, k2, v, zs, yPx, wr, out) {
   ctx.fill();
   ctx.lineWidth = 0.8; ctx.strokeStyle = k2.mat.stroke('copper') || g.rgba('inkMid', 1); ctx.stroke();
   ctx.beginPath();
-  if (out) {
+  if (!marks) { /* current off: bare turns, no direction marks */ }
+  else if (out) {
     const gr = Math.max(1.1, wr * 0.3);
     for (let k = 0; k < zs.length; k++) { const x = v.x(zs[k]); ctx.moveTo(x + gr, yPx); ctx.arc(x, yPx, gr, 0, Math.PI * 2); }
     ctx.fillStyle = g.rgba('ink', 0.9); ctx.fill();
@@ -5981,8 +5983,8 @@ Kit.sim({
       k2.part.wire(g, { style: 'real', points: [[st.x + 18, Y0 + hh / 2], [st.x + 18, plus[1]], [plus[0], plus[1]]], color: 'inkMid', width: 3 });
 
       // the turns: dots on top (current toward you), crosses below (away)
-      const topBox = drawRow(g, k2, v, zs, v.y(R), wr, true);
-      const botBox = drawRow(g, k2, v, zs, v.y(-R), wr, false);
+      const topBox = drawRow(g, k2, v, zs, v.y(R), wr, true, q.currentOn);
+      const botBox = drawRow(g, k2, v, zs, v.y(-R), wr, false, q.currentOn);
 
       // the probe drawn over everything in the bore
       k2.mat.paint(ctx, 'plastic', { x: hx1, y: Y0 - th / 2, w: Math.max(1, tipX - 9 - hx1), h: th }, { shape: 'rect', axis: 'h', color: 'neutral' });
@@ -6003,8 +6005,10 @@ Kit.sim({
 
       // labels: still, beside their parts; keep the orb's corner free
       g.reserve(0, g.h - 110, 110, 110);
-      k2.callout(g, 'current out', { x: v.x(zs[N - 1]) + wr, y: v.y(R) - wr }, { side: 'ne' });
-      k2.callout(g, 'current in', { x: v.x(zs[N - 1]) + wr, y: v.y(-R) + wr }, { side: 'se' });
+      if (q.currentOn) {
+        k2.callout(g, 'current out', { x: v.x(zs[N - 1]) + wr, y: v.y(R) - wr }, { side: 'ne' });
+        k2.callout(g, 'current in', { x: v.x(zs[N - 1]) + wr, y: v.y(-R) + wr }, { side: 'se' });
+      }
       k2.callout(g, kit.fmt(q.bProbe, 2, 'mT') + ' · ' + q.probeRatio.toFixed(2) + ' μ_{0}nI', mb, { side: 'n' });
       k2.callout(g, 'Hall probe', { x: hx0, y: Y0 - hh / 2, w: hx1 - hx0, h: hh }, { side: 's' });
       g.key([

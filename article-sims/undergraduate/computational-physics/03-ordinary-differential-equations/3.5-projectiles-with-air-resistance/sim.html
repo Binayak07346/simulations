@@ -6048,7 +6048,7 @@ Kit.sim({
       const inner = { x: card.x, y: card.y + 26, w: cw, h: ch - 26 };
       const ccx = inner.x + inner.w / 2, ccy = inner.y + inner.h / 2;
       const Lc = 0.4 * Math.min(inner.w, inner.h);
-      const kNc = Lc / Math.max(WEIGHT, cOf(p.cd) * p.speed * p.speed), kVc = Lc / p.speed;
+      const kNc = Lc / (cOf(0.6) * 50 * 50), kVc = Lc / 50;   // one fixed scale for every setting: the largest drag (3.9 N, at 50 m/s and 0.60) and speed (50 m/s) the sliders allow
       const rcB = clamp(0.07 * Math.min(cw, ch), 9, 14);
       const cvE = [ccx + P.vx * kVc, ccy - P.vz * kVc], cwE = [ccx, ccy + WEIGHT * kNc], cdE = [ccx - ux * Fd * kNc, ccy + uz * Fd * kNc];
       g.arrow(ccx, ccy, cvE[0], cvE[1], { color: 'good', width: 2, head: 8 });
@@ -6088,7 +6088,7 @@ Kit.sim({
       g.line(v.x(45), v.y(0), v.x(45), v.y(yMax), { color: 'neutral', width: 1.5, dash: [6, 5] });
       g.label('best with no air', v.x(45) + 5, v.y(yMax) + 4, { anchor: 'nw', size: 12, color: 'inkMid' });
       const tut = kit.tutor || {};
-      if (tut.rangeCurve) g.series(v, sc.angs, sc.rs, { color: 'primary', width: 1.5, alpha: 0.55 });
+      g.series(v, sc.angs, sc.rs, { color: 'primary', width: 1.5, alpha: 0.55 });   // the range curve for these settings, always
       // one dot per finished flight at these settings
       const dots = LOG.key === logKey(p) ? LOG.dots : [];
       for (const d of dots) {

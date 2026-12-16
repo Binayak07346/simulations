@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The plane of motion. Violet arrows show the electric field E pointing up the page. Grey dots show the magnetic field B pointing out of the page. A starting line has a millimetre ruler under it, and the open circle marks the release point. The red proton leaves a teal path, and the green arrow shows its velocity. Later in the run, a bracket and an amber arrow mark two results of the run. The graph card shows two parts of the canonical momentum p<sub>y</sub> against time in a rolling 2.5 µs window: the kinetic part m v<sub>y</sub> and the field part qBx, plus their sum.</dd>
+  <dt>On screen</dt><dd>The plane of motion. Violet arrows show the electric field E pointing up the page, longer for a stronger field. Grey dots show the magnetic field B pointing out of the page, larger for a stronger field. Two small arrows in the lower-left corner show the x direction (up the page) and the y direction (to the left). A starting line has a millimetre ruler under it, and the open circle marks the release point. The red proton leaves a teal path, and the green arrow shows its velocity. Later in the run, a bracket and an amber arrow mark two results of the run. The graph card shows two parts of the canonical momentum p<sub>y</sub> against time in a rolling 2.5 µs window: the kinetic part m v<sub>y</sub> and the field part qBx, plus their sum.</dd>
   <dt>Controls</dt><dd>Electric field strength sets E, from 500 to 1500 V/m. Magnetic flux density sets B, from 0.08 to 0.14 T. Changing either one puts the proton back at rest on the starting line and pauses. ▶ Play releases it.</dd>
   <dt>Measured</dt><dd>Every value comes from the exact closed-form motion of a non-relativistic proton (m = 1.673 × 10<sup>-27</sup> kg, q = 1.602 × 10<sup>-19</sup> C). The y axis of the gauge A = Bx ŷ points opposite to the sideways motion, so m v<sub>y</sub> is negative. Momenta are given in units of 10<sup>-23</sup> kg·m/s.</dd>
 </dl></div>
@@ -1897,8 +1897,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip cf-c-r"></i><b>Red ball</b>: the proton, released at rest inside the open circle.</li>
 <li><i class="ps-chip cf-c-p"></i><b>Teal path</b>: where it has been since ▶ Play.</li>
 <li><i class="ps-chip cf-c-g"></i><b>Green arrow</b> on the proton: its velocity.</li>
-<li><i class="ps-chip cf-c-v"></i><b>Violet arrows</b>: the electric field E, up the page.</li>
-<li><i class="ps-chip cf-c-b"></i><b>Grey dots</b>: the magnetic field B, out of the page.</li>
+<li><i class="ps-chip cf-c-v"></i><b>Violet arrows</b>: the electric field E, up the page; their length grows with E.</li>
+<li><i class="ps-chip cf-c-b"></i><b>Grey dots</b>: the magnetic field B, out of the page; their size grows with B.</li>
+<li><i class="ps-chip ps-box"></i><b>x and y arrows</b> (lower left): x is the height up the page, y points left, against the drift.</li>
 <li><i class="ps-chip ps-box"></i><b>After the first cycle</b>: a bracket with the greatest height, a green arrow with the average sideways speed, and a tick at each stop on the line.</li>
 <li><i class="ps-chip ps-box"></i><b>Graph card</b>: kinetic part m v<sub>y</sub>, field part qBx and their sum p<sub>y</sub> against time.</li>
 </ul>
@@ -5756,14 +5757,15 @@ Kit.sim({
       for (let i = i0; i <= i1; i++) {
         for (let j = 0; j < 12; j++) {
           const hy = 0.55 + j * sp; if (hy > L.y1 - 0.35) break;
-          const X = v.x(i * sp), Ya = v.y(hy - 0.28), Yb = v.y(hy + 0.28);
+          const eh = 0.28 * p.eField / 1000, X = v.x(i * sp), Ya = v.y(hy - eh), Yb = v.y(hy + eh);   // one fixed scale: arrow length ∝ E
           g.arrow(X, Ya, X, Yb, { color: ea, width: 2, head: 8 });
           if (!eBox && X > R.x + 0.3 * R.w) eBox = { x: X - 9, y: Yb - 4, w: 18, h: Ya - Yb + 8 };
           const hb = hy + sp / 2;
           if (hb < L.y1 - 0.2) {
             const Xb = v.x((i + 0.5) * sp), Yc = v.y(hb);
-            g.circle(Xb, Yc, 6, { color: bc, width: 1.3 });
-            g.dot(Xb, Yc, 2, bc);
+            const bs = p.bField / 0.1;   // one fixed scale: ring size ∝ B
+            g.circle(Xb, Yc, 6 * bs, { color: bc, width: 1.3 });
+            g.dot(Xb, Yc, 2 * bs, bc);
             if (!bBox && Xb > R.x + 0.3 * R.w) bBox = { x: Xb - 10, y: Yc - 10, w: 20, h: 20 };
           }
         }
@@ -5785,6 +5787,11 @@ Kit.sim({
         if (Math.abs(X - pXr) < rrR + 22 && pYr > Yl - rrR - 24) continue;   // the proton covers this tick label
         g.label(m + ' mm', X, Yl + 13, { size: 12, color: 'inkMid', anchor: 'n', font: 'mono', avoid: false });
       }
+      { const ox = st.x + 64, oy = Math.min(Yl + 76, g.h - 14), al = 38;   // x up the page (along E), y to the left (against the drift)
+        g.arrow(ox, oy, ox, oy - al, { color: 'inkMid', width: 1.8, head: 7 });
+        g.arrow(ox, oy, ox - al, oy, { color: 'inkMid', width: 1.8, head: 7 });
+        g.label('x', ox + 6, oy - al + 4, { size: 13, color: 'ink', anchor: 'w', avoid: false });
+        g.label('y', ox - al + 2, oy - 8, { size: 13, color: 'ink', anchor: 's', avoid: false }); }
       g.region('ruler', { x: left, y: Yl, w: right - left, h: 30 });
       g.region('starting line', { x: left, y: Yl - 6, w: right - left, h: 12 });
 

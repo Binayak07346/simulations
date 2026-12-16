@@ -1969,7 +1969,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">No wire: electrons pushed into the leaves, the knob left short, the total unchanged.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the opening bench with no ground wire. <span class="ps-watch">Watch for: dots drifting down the rod into the leaves, the leaves opening to 38°, and the net charge staying at 0.00 nC.</span></div><button type="button" class="shell-btn seesim" data-show="induce" data-live="Net charge=#ro-qnet|Leaf opening=#ro-angle">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the opening bench with no ground wire. <span class="ps-watch">Watch for: the extra dots in the leaves, the leaves open at 38°, and the net charge staying at 0.00 nC.</span></div><button type="button" class="shell-btn seesim" data-show="induce" data-live="Net charge=#ro-qnet|Leaf opening=#ro-angle">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · SIGN AND DISTANCE ============ -->
@@ -5805,14 +5805,37 @@ function slot(i, n) {
   const r = j - NK, b = KNOB_X[r % KNOB_X.length], o = 0.2 * Math.floor(r / KNOB_X.length);
   return [b[0] + o, b[1] - o];
 }
+// electrons move only through the metal: within the knob, down the rod's line, through the hinge into a leaf
+const WK = [0, KY - 0.6 * RD], WL = [0, HY];
+function zone(x, y) { return y < HY - 0.02 ? (x < 0 ? 'L-' : 'L+') : Math.abs(x) < 0.05 ? 'R' : 'K'; }
+function route(x, y, t) {
+  const a = zone(x, y), b = zone(t[0], t[1]);
+  if (a === b) return [t];
+  if (a === 'K') return b === 'R' ? [WK, t] : [WK, WL, t];
+  if (a === 'R') return b === 'K' ? [WK, t] : [WL, t];
+  return b === 'K' ? [WL, WK, t] : [WL, t];
+}
+function walk(s, i, t, k) {                      // the same easing as before, measured along the metal path
+  const pts = route(s.ex[i], s.ey[i], t);
+  let x = s.ex[i], y = s.ey[i], len = 0, px = x, py = y;
+  for (const q of pts) { len += Math.hypot(q[0] - px, q[1] - py); px = q[0]; py = q[1]; }
+  let d = len * k;
+  for (const q of pts) {
+    const seg = Math.hypot(q[0] - x, q[1] - y);
+    if (d <= seg) { const f = seg > 0 ? d / seg : 0; x += (q[0] - x) * f; y += (q[1] - y) * f; break; }
+    d -= seg; x = q[0]; y = q[1];
+  }
+  s.ex[i] = x; s.ey[i] = y;
+}
 const signOf = (x) => (x > 0.04 ? '+' : x < -0.04 ? '−' : '0');
 const clean = (x) => (Math.abs(x) < 0.005 ? 0 : x);
 
 Kit.sim({
   state(p, kit) {
-    const n = counts(0, 0), ex = [], ey = [], ea = [];
+    const qLeaf0 = phys(p.combQ, p.combDist, 0, false).leafEq;   // induction is immediate: start separated for the comb where it stands
+    const n = counts(0, qLeaf0), ex = [], ey = [], ea = [];
     for (let i = 0; i < MAXE; i++) { const sl = slot(i, n); ex.push(sl[0]); ey.push(sl[1]); ea.push(i < n.Ne ? 1 : 0); }
-    return { t: 0, qNet: 0, qLeaf: 0, current: 0, phase: 0, moved: 0, connects: 0, ex, ey, ea };
+    return { t: 0, qNet: 0, qLeaf: qLeaf0, current: 0, phase: 0, moved: 0, connects: 0, ex, ey, ea };
   },
 
   advance(s, p, dt) {
@@ -5831,8 +5854,7 @@ Kit.sim({
     const n = counts(s.qNet, s.qLeaf), ke = 1 - Math.exp(-dt / TAU_E), ka = 1 - Math.exp(-dt / TAU_A);
     for (let i = 0; i < MAXE; i++) {
       const sl = slot(i, n);
-      s.ex[i] += (sl[0] - s.ex[i]) * ke;
-      s.ey[i] += (sl[1] - s.ey[i]) * ke;
+      walk(s, i, sl, ke);
       let aT = 1;
       if (i >= n.Ne) aT = Math.hypot(s.ex[i] - ATTACH[0], s.ey[i] - ATTACH[1]) < 0.45 ? 0 : 1;
       s.ea[i] += (aT - s.ea[i]) * ka;
@@ -5906,6 +5928,7 @@ Kit.sim({
       for (const n of LEAF_N) { const a = toPx(n); plus(a[0], a[1]); }
       for (let i = 0; i < MAXE; i++) {
         const a = s.ea[i]; if (a < 0.03) continue;
+        if (Math.abs(s.ex[i]) < 1.2 && s.ey[i] > 13.4 && s.ey[i] < 15.4) continue;   // inside the rod, behind the rubber stopper
         const pt = toPx([s.ex[i], s.ey[i]]);
         ctx.save(); ctx.globalAlpha = Math.min(1, a); g.dot(pt[0], pt[1], 3.4, 'negative'); ctx.restore();
       }

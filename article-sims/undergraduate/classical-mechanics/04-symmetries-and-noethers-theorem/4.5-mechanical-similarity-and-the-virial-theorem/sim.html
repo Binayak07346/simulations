@@ -1893,7 +1893,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="ps-keys">
 <li><i class="ps-chip tp-cn" style="border-color:#0b5a98"></i><b>Blue puck and flag</b>: the near puck, always released 5 cm from the lowest point.</li>
 <li><i class="ps-chip tp-cf" style="border-color:#c97a00"></i><b>Amber puck and flag</b>: the far puck, at the distance you set. Each flag stamps a return time when its puck first comes back.</li>
-<li><i class="ps-chip tp-cv" style="border-color:#047857"></i><b>Green arrows</b>: each puck's velocity, on one scale for the run.</li>
+<li><i class="ps-chip tp-cv" style="border-color:#047857"></i><b>Green arrows</b>: each puck's velocity, on one scale for every setting.</li>
 <li><i class="ps-chip ps-box"></i><b>Clocks and readouts</b>: a clock per trough runs until its puck returns; the label between the troughs then shows τ<sub>2</sub>/τ<sub>1</sub> beside the rule's value.</li>
 <li><i class="ps-chip tp-ct" style="border-color:#0e7490"></i><b>Teal line on the graph card</b>: period against release distance, on logarithmic axes.</li>
 </ul>
@@ -2032,7 +2032,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">Period lines for three exponents. Dots: the near puck at 5 cm and the far puck at 10 cm for n<sub>U</sub> = 4.</div>
 </div>
-<p class="ps-p">Every line passes through 2.00 s at 5 cm, because the near puck always takes 2.00 s. Each puck shows as a ring on the distance axis until it returns, then as a dot at its measured period; the line appears once both are back.</p>
+<p class="ps-p">Every line passes through 2.00 s at 5 cm, because the near puck always takes 2.00 s. Each puck shows as a ring on the distance axis until it returns, then as a dot at its measured period; the line for the current exponent is always drawn.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Opens the graph for a V trough (n<sub>U</sub> = 1) with the far puck at 20 cm. <span class="ps-watch">Watch for: the far dot landing at 4.00 s, then the teal line with slope 0.5.</span></div><button type="button" class="shell-btn seesim" data-show="graph" data-live="Far puck back after=#ro-tau2">▶ Show me in the sim</button></div>
 </section>
 
@@ -5815,8 +5815,9 @@ Kit.sim({
         g.region(fnames[i], { x: fx - 46, y: top - 24, w: 92, h: fy - top + 24 });
       }
 
-      // the pucks, riding their profiles, with velocity arrows on one fixed scale for this run
-      const vmax = Math.max(q.vmaxNearCm, q.vmaxFarCm), aScale = v.len(9.5) / vmax;
+      // the pucks, riding their profiles, with velocity arrows on ONE fixed scale for every setting (the default far puck's top
+      // speed is drawn 9.5 cm long); an arrow longer than ARW_MAX cm is drawn at that length with a break mark across its shaft
+      const ARW_MAX = 12, aScale = v.len(9.5) / phys(4, 10).vmaxFarCm;
       const xs = [q.xNearCm, q.xFarCm], vs = [q.vNearCmS, q.vFarCmS];
       const pnames = ['near puck', 'far puck'], anames = ['near velocity arrow', 'far velocity arrow'];
       const pw = Math.max(v.len(3.2), 46), ph = pw * 0.42;
@@ -5828,8 +5829,9 @@ Kit.sim({
         ctx.restore();
         const cx = px - Math.sin(ang) * ph / 2, cy = py - Math.cos(ang) * ph / 2;
         g.region(pnames[i], { x: cx - pw / 2 - 3, y: cy - pw / 2, w: pw + 6, h: pw });
-        const len = vs[i] * aScale;
+        const raw = vs[i] * aScale, capped = Math.abs(raw) > v.len(ARW_MAX), len = capped ? Math.sign(raw) * v.len(ARW_MAX) : raw;
         g.arrow(cx, cy, cx + len, cy, { color: 'good', width: 3.5, head: 12 });
+        if (capped) for (const bx of [cx + len * 0.7, cx + len * 0.7 + 6 * Math.sign(len)]) g.line(bx - 3, cy + 8, bx + 3, cy - 8, { color: 'ink', width: 1.6 });
         const ax0 = Math.min(cx, cx + len), ax1 = Math.max(cx, cx + len);
         g.region(anames[i], { x: Math.min(ax0, cx - 14), y: cy - 10, w: Math.max(ax1, cx + 14) - Math.min(ax0, cx - 14), h: 20 });
       }
@@ -5892,7 +5894,7 @@ Kit.sim({
 
       // the period line τ = 2.00 s × (ℓ/5 cm)^(1 − n/2): shown once this run's race is over (or by the lesson)
       const ya = v.y(lineY(lx5, q.slope)), yb = v.y(lineY(lx20, q.slope));
-      if (q.raceOver || (kit.tutor && kit.tutor.trend)) {
+      {
         g.plot(v, (lx) => lineY(lx, q.slope), { x0: lx5, x1: lx20, color: 'primary', width: 2.5 });
         const lm = Math.log10(13);
         g.label('slope ' + trim(q.slope, 2), v.x(lm), v.y(lineY(lm, q.slope)) - 10, { size: 12, anchor: 's', color: 'primary', backing: true });

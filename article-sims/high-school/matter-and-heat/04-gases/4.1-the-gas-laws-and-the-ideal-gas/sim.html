@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A glass cylinder in cross-section on a heating and cooling plate, sealed by a steel piston, with a litre scale on the glass. The dots stand for molecules, about 60 per mole, and a small ring flashes wherever one hits a wall. A dial gauge reads the absolute pressure, an angle thermometer reads kelvin and Celsius, and a gas bottle feeds the cylinder through a valve. The graph card plots pressure against volume at the current temperature and amount.</dd>
+  <dt>On screen</dt><dd>A glass cylinder in cross-section on a heating and cooling plate, sealed by a steel piston pinned at the set volume, with a litre scale on the glass. The dots stand for molecules, about 60 per mole, and a small ring flashes wherever one hits a wall. A dial gauge reads the absolute pressure, an angle thermometer reads kelvin and Celsius, and a gas bottle feeds the cylinder through a valve. The graph card plots pressure against volume at the current temperature and amount.</dd>
   <dt>Controls</dt><dd>Volume of the gas moves the piston, from 10 to 40 L. Temperature of the gas sets the plate and the gas temperature, from 200 to 500 K. Amount of gas in the cylinder sets the moles inside, from 0.5 to 2.0 mol. Each change sets up a new state at rest. ▶ Play sets the molecules moving.</dd>
   <dt>Measured</dt><dd>The gauge reading is p = nRT/V with R = 8.314 J/(mol·K) and V in m³. It comes from the settings, not from counting the drawn hits. The Celsius readout is T − 273.15, rounded to a whole degree. The gas constant readout is pV/(nT) from the same numbers.</dd>
 </dl></div>
@@ -5879,6 +5879,15 @@ Kit.sim({
       k2.mat.paint(ctx, 'rubber', box(-R_IN, H + 0.008, R_IN, H + 0.015), { shape: 'rect' });
       k2.mat.paint(ctx, 'steel', box(-0.011, H + 0.04, 0.011, H + 0.12), { shape: 'rect', axis: 'v' });
       k2.mat.paint(ctx, 'plastic', box(-0.035, H + 0.12, 0.035, H + 0.15), { shape: 'round', color: 'inkMid' });
+      const pinH = Math.max(5, L(0.009)), pinY = Y(H + 0.027) - pinH / 2;   // two locking pins, wall into piston
+      for (const sg of [-1, 1]) {
+        const xa = X(sg > 0 ? R_IN - 0.035 : -R_IN - WALL), xb = X(sg > 0 ? R_IN + WALL : -R_IN + 0.035);
+        k2.mat.paint(ctx, 'brass', { x: xa, y: pinY, w: xb - xa, h: pinH }, { shape: 'rect', axis: 'v' });
+        g.rect(xa, pinY, xb - xa, pinH, { color: 'ink', width: 1 });
+        const hx = X(sg > 0 ? R_IN + WALL * 0.35 : -R_IN - WALL), hw = L(WALL * 0.65);
+        k2.mat.paint(ctx, 'brass', { x: hx, y: pinY - pinH * 0.45, w: hw, h: pinH * 1.9 }, { shape: 'rect', axis: 'v' });
+        g.rect(hx, pinY - pinH * 0.45, hw, pinH * 1.9, { color: 'ink', width: 1 });
+      }
       g.region('piston', box(-R_IN, H, R_IN, H + 0.15));
       g.region('hits on the piston', { x: X(-R_IN), y: Y(H), w: L(2 * R_IN), h: 12 });
       g.label(kit.fmt(p.volume, 1, 'L'), X(0.045), Y(H + 0.10), { anchor: 'w', font: 'mono', color: 'ink', size: 13 });
@@ -5928,8 +5937,9 @@ Kit.sim({
       }
 
       const tut = kit.tutor || {};
-      // the isotherm answers the Boyle prediction: drawn only when the lesson turns it on, or from the resolve card on
-      const showCurve = !!tut.isotherm || (!kit.free && kit.step >= 3);
+      // the isotherm for the current temperature and amount: always in free play (the dot slides along it); in the guided lesson
+      // it answers the Boyle prediction, so there it is drawn when the lesson turns it on, or from the resolve card on
+      const showCurve = kit.free || !!tut.isotherm || kit.step >= 3;
       const f = (V) => pAt(p.amount, p.temperature, V);
       if (showCurve) g.plot(v, f, { x0: 10, x1: 40, color: 'primary', width: 2.5, samplesPerPx: 2 });
       const yTop = v.y(Math.min(P_MAX, f(10))), yBot = v.y(f(40));
