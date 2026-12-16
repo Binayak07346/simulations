@@ -5670,7 +5670,7 @@ const FLIGHT = 1.0;               // meeting point to each detector face (line u
 const LP = 0.3;                   // length of a drawn photon packet (line units)
 const T_HIT = TA + FLIGHT / C_DISP;               // both photons reach their detectors together
 const T_END = TA + (FLIGHT + LP) / C_DISP + 0.4;  // packets absorbed, a short hold, then the run ends
-const K_ARROW = 0.42;             // ONE scale for every momentum arrow in a run: line units per MeV/c (shrunk only so the longest arrow stays 1 line unit)
+const K_ARROW = 0.1738;           // ONE scale for every momentum arrow at every setting: line units per MeV/c (the largest, the forward photon's 5.755 MeV/c at 5 MeV, is 1 line unit)
 const LAMBDA0 = 52;               // wiggle spacing (px) of a 0.511 MeV photon; spacing ∝ 1/E
 const PAL = { card: { dark: '#f4f6f9', light: '#f4f6f9' } };   // the graph card's light ground (a light card in every setting)
 
@@ -5767,7 +5767,7 @@ Kit.sim({
       const ph = phys(p.positronKE);
       const r = Math.max(12, Math.min(34, U * 0.085));
       const t = s.t;
-      const kpx = Math.min(K_ARROW, 1.0 / ph.E1) * U;
+      const kpx = K_ARROW * U;
       const aIn = s.ann ? Math.min(1, (t - TA) / 0.3) : 0;
       const yUp = v.y(0.3), yDn = v.y(-0.3);
 
@@ -5799,11 +5799,7 @@ Kit.sim({
         g.arrow(tip - ph.pc * kpx, yUp, tip, yUp, { color: 'primary', width: 3, head: 10 });
         g.region('positron', { x: px - r - 2, y: Y0 - r - 2, w: 2 * r + 4, h: 2 * r + 4 });
       } else {
-        // where they met: a faint copy of both, kept until the next run
-        ctx.save(); ctx.globalAlpha = 0.35;
-        g.ball(ex, Y0, r, { color: 'inkMid', shadow: false });
-        drawPositron(X0 - r);
-        ctx.restore();
+        // both particles are gone: only the flash and the two photons remain
         g.region('positron', { x: X0 - 2 * r - 2, y: Y0 - r - 2, w: 2 * r + 4, h: 2 * r + 4 });
         // the flash at the moment of annihilation
         const fT = (t - TA) / 0.45;
@@ -5861,8 +5857,10 @@ Kit.sim({
 
       // names: still labels right under each particle's place (the photon wiggle passes above them)
       const yLab = Y0 + Math.max(r, amp + 3) + 5;
-      g.label('electron', X0 + 3, yLab, { size: 12, color: 'inkMid', anchor: 'nw', backing: true, avoid: false });
-      g.label('positron', Math.min(startX + r, X0 - 3), yLab, { size: 12, color: 'primary', anchor: 'ne', backing: true, avoid: false });
+      if (!s.ann) {
+        g.label('electron', X0 + 3, yLab, { size: 12, color: 'inkMid', anchor: 'nw', backing: true, avoid: false });
+        g.label('positron', Math.min(startX + r, X0 - 3), yLab, { size: 12, color: 'primary', anchor: 'ne', backing: true, avoid: false });
+      }
 
       // still names and energies beside each photon's arrow track (the arrows sweep under/over them)
       if (s.ann) {
@@ -5890,8 +5888,8 @@ Kit.sim({
 
       const tutorOn = !!(kit.tutor && kit.tutor.energyCurves);
       const guided = !kit.free;
-      const showCurves = tutorOn || (guided && kit.step >= 5);
-      const showDots = tutorOn || (guided && kit.step >= 2);
+      const showCurves = true;                       // the two curves at every setting
+      const showDots = true;                           // the current positron kinetic energy on them
       if (showCurves) {
         g.plot(v, (K) => L(phys(K).E1), { x0: 0, x1: 5, color: 'series1', width: 2.5 });
         g.plot(v, (K) => L(phys(K).E2), { x0: 0, x1: 5, color: 'series2', width: 2.5 });

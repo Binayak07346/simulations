@@ -5901,21 +5901,14 @@ Kit.sim({
       // the two end clocks on posts above the ends
       g.line(rcx, cBot, tx0 + 3, bodyTop, { color: 'inkMid', width: 3 });
       g.line(fcx, cBot, tx1 - 3, bodyTop, { color: 'inkMid', width: 3 });
-      clock(rcx, cTop, cw, ch, P.rearR, t >= P.rearStart && t > 0, 'rear clock', 'rear', fs);
-      clock(fcx, cTop, cw, ch, P.frontR, t >= P.frontStart && t > 0, 'front clock', 'front', fs);
+      const rcBox = clock(rcx, cTop, cw, ch, P.rearR, t >= P.rearStart && t > 0, 'rear clock', 'rear', fs);
+      const fcBox = clock(fcx, cTop, cw, ch, P.frontR, t >= P.frontStart && t > 0, 'front clock', 'front', fs);
 
-      // still names beside the stretch each clock sweeps over the run (never riding the clock)
-      const sweep = (x0m, x1m, top, w, h) => {
-        const a = Math.min(v.x(x0m), v.x(x1m)) - w / 2, b = Math.max(v.x(x0m), v.x(x1m)) + w / 2;
-        return { x: a, y: top, w: b - a, h };
-      };
-      const dxRun = P.plat ? P.v * P.tEnd : 0;
-      const rearSw = sweep(-P.len / 2, -P.len / 2 + dxRun, cTop, cw, ch);
-      const frontSw = sweep(P.len / 2, P.len / 2 + dxRun, cTop, cw, ch);
-      const platSw = sweep(0, P.plat ? 0 : -P.v * P.tEnd, pcTop, pcW, pcH);
-      k2.callout(g, 'rear clock', rearSw, { side: 'nw' });
-      k2.callout(g, 'front clock', frontSw, { side: 'nw' });
-      k2.callout(g, 'platform clock', platSw, { side: 'e' });
+      // each name rides its own clock, so it stays on the clock it names as the train or platform moves
+      const bracketZone = { x: Math.min(rcx, fcx), y: cTop - 20, w: Math.abs(fcx - rcx), h: 20 };   // where the lead bracket goes
+      k2.callout(g, 'rear clock', rcBox, { side: 'nw', avoid: [bracketZone] });
+      k2.callout(g, 'front clock', fcBox, { side: 'ne', avoid: [bracketZone] });
+      k2.callout(g, 'platform clock', pcBox, { side: 'e' });
 
       // still names, with dotted leaders to the parts that move
       const stillName = (text, lx2, ly2, tx, ty, color) => {

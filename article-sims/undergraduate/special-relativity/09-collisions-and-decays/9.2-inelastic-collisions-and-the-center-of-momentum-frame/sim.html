@@ -5861,7 +5861,6 @@ Kit.sim({
         const roomA = (aR - aL - 2 * r - 8) / 2;
         varrow(aL, yA, w, r + 2, roomA); varrow(aR, yA, -w, r + 2, roomA);
       } else {
-        lump(aL, yA, 0.35); lump(aR, yA, 0.35);
         blob(cx, compY(yA));
         puff(cx, yA);
       }
@@ -5892,7 +5891,6 @@ Kit.sim({
         varrow(bL, yB, u1, r + 2, u1 > 0 ? (both ? gapB / 2 : gapB) : null);
         varrow(bR, yB, u2, r + 2, u2 < 0 ? (both ? gapB / 2 : gapB) : null);
       } else {
-        lump(bL, yB, 0.35); lump(bR, yB, 0.35);
         if (showGhost) {
           const pts = ell(xg, yc, cA, cB);
           g.polygon(pts, { fill: g.rgba('neutral', 0.12) });
@@ -5911,8 +5909,10 @@ Kit.sim({
       // still speed labels at the lumps' starting places
       g.label(fmtc(u1), px(-u1) - r, yB - r - 10, { size: 13, anchor: 'se', font: 'mono', avoid: true });
       g.label(Math.abs(u2) < 5e-4 ? 'at rest' : fmtc(u2), px(-u2) + r, yB - r - 10, { size: 13, anchor: 'sw', font: 'mono', avoid: true });
-      tie(px(-u1) - r, yB - r - 10, bL, yB - r - 2);
-      tie(px(-u2) + r, yB - r - 10, bR, yB - r - 2);
+      if (!after) {   // the lumps are gone into the composite after contact: no leader to where they were
+        tie(px(-u1) - r, yB - r - 10, bL, yB - r - 2);
+        tie(px(-u2) + r, yB - r - 10, bR, yB - r - 2);
+      }
       if (after) {
         // the composite's label stands still where its run ends, joined by a dotted leader
         const xl = Math.max(railX0 + 60, Math.min(railX0 + railW - 60, px(uc)));
