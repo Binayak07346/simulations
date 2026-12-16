@@ -1828,8 +1828,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Two rigid-rod pendulums on one pivot: A (black) and B (orange), B starting a tiny angle further on. A red curved arrow at the pivot shows the periodic drive pushing both alike; a count of drive periods sits above. Once the rods are visibly apart, a teal arc spans the gap between them. The graph card plots the gap d after each drive period on a logarithmic axis, with the 0.1 rad level dashed and, as the run goes, the line d<sub>0</sub> e<sup>λt</sup>.</dd>
-  <dt>Controls</dt><dd>Angle sets B's head start over A's 0.2 rad, from 1e-12 to 1e-3 rad (each arrow key step is a factor of ten; click the value to type one). Amplitude sets the drive strength F, 0.50 to 1.50. Changing either returns to t = 0 and waits for ▶ Play.</dd>
+  <dt>On screen</dt><dd>Two rigid-rod pendulums on one pivot: A (black) and B (orange), B starting a tiny angle further on. A red curved arrow at the pivot shows the periodic drive pushing both alike; a count of drive periods sits above. Once the rods are visibly apart, a teal arc spans the angle between them. The graph card plots the gap d after each drive period on a logarithmic axis, with the 0.1 rad level dashed and, as the run goes, the line d<sub>0</sub> e<sup>λt</sup>.</dd>
+  <dt>Controls</dt><dd>Starting gap (B ahead of A) sets B's head start over A's 0.2 rad, from 1e-12 to 1e-3 rad (each arrow key step is a factor of ten; click the value to type one). Drive strength sets the drive strength F, 0.50 to 1.50. Changing either returns to t = 0 and waits for ▶ Play.</dd>
   <dt>Measured</dt><dd>Each pendulum obeys θ'' + γθ' + sin θ = F cos ωt with γ = 0.5, ω = 2/3, time in units of 1/ω<sub>0</sub>, stepped by RK4 at 200 steps per drive period. The gap d = √(δθ² + δω²) combines the angle difference (whole turns removed) and the angular-velocity difference, as in the article. λ is measured for the current F by cutting the gap back every period over 1000 periods after 100 of start-up.</dd>
 </dl></div>
     </div>
@@ -1892,7 +1892,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip tcp-ca" style="border-color:#0f172a"></i><b>Black pendulum</b>: A, released from rest at 0.2 rad.</li>
 <li><i class="ps-chip tcp-cb" style="border-color:#c97a00"></i><b>Orange pendulum</b>: B, released from rest d<sub>0</sub> further on, drawn under A.</li>
 <li><i class="ps-chip tcp-cr" style="border-color:#be123c"></i><b>Red curved arrow</b>: the drive’s push at the pivot, the same for both; its length follows the push.</li>
-<li><i class="ps-chip tcp-ct" style="border-color:#0e7490"></i><b>Teal</b>: the gap d, as the label beside the bobs, as an arc between the rods once visible, and as one dot per drive period on the graph.</li>
+<li><i class="ps-chip tcp-ct" style="border-color:#0e7490"></i><b>Teal</b>: the gap d, as the label beside the bobs and as one dot per drive period on the graph; the arc between the rods, once visible, marks the angle between them.</li>
 <li><i class="ps-chip ps-dash tcp-cg" style="border-color:#5b6b80"></i><b>Dashed lines</b> (graph): the 0.1 rad parting level, and the line d<sub>0</sub>e<sup>λt</sup>, drawn as the run goes.</li>
 <li><i class="ps-chip ps-box"></i><b>Labels on the stage</b>: drive periods so far above the pivot; once the pair parts, the period it parted at and the predicted t<sub>p</sub>.</li>
 </ul>
@@ -1902,11 +1902,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 02 · THE CONTROLS ============ -->
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
-<p class="ps-p">Press ⌖ to find a control in the sim. Changing the Angle or the Amplitude returns both pendulums to the start and waits for ▶ Play.</p>
+<p class="ps-p">Press ⌖ to find a control in the sim. Changing the Starting gap or the Drive strength returns both pendulums to the start and waits for ▶ Play.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Angle</b></td><td>B’s head start d<sub>0</sub> beyond A’s 0.2 rad, in factors of ten (one arrow-key step is one factor; click the value to type one).</td><td>10⁻¹² to 10⁻³ rad<br><small>opens at 10⁻⁹ rad</small></td><td><button type="button" class="ps-loc" data-locate="#box-d0" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Amplitude</b></td><td>The drive strength F: the same push on both pendulums.</td><td>0.50 to 1.50 rad<br><small>opens at 1.20 rad</small></td><td><button type="button" class="ps-loc" data-locate="#box-F" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values such as the Angular difference (the gap d) and the Drive periods so far.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Starting gap (B ahead of A)</b></td><td>B’s head start d<sub>0</sub> beyond A’s 0.2 rad, in factors of ten (one arrow-key step is one factor; click the value to type one).</td><td>10⁻¹² to 10⁻³ rad<br><small>opens at 10⁻⁹ rad</small></td><td><button type="button" class="ps-loc" data-locate="#box-d0" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Drive strength</b></td><td>The drive strength F: the same push on both pendulums.</td><td>0.50 to 1.50<br><small>opens at 1.20</small></td><td><button type="button" class="ps-loc" data-locate="#box-F" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values such as the Gap d and the Drive periods so far.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes both pendulums. A run lasts 30 drive periods, then stops.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the run plays on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
@@ -1918,7 +1918,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <section class="ps-sec" data-short="Two pendulums, one rule">
 <div class="ps-h"><span class="ps-no">03</span><h3>Two pendulums, one rule of motion</h3></div>
 <p class="ps-p">Each pendulum obeys the same equation. Time is measured in units of 1/ω<sub>0</sub>, where ω<sub>0</sub> is the pendulum’s own small-swing angular frequency, so no g or L appears:</p>
-<div class="board"><p class="tcp-eq">θ″ + γ θ′ + sin θ = F cos ωt</p><div class="cap">γ = 0.5, ω = 2/3, F set by the Amplitude. One drive period is T = 2π/ω = 3π ≈ 9.42 time units.</div></div>
+<div class="board"><p class="tcp-eq">θ″ + γ θ′ + sin θ = F cos ωt</p><div class="cap">γ = 0.5, ω = 2/3, F set by the Drive strength. One drive period is T = 2π/ω = 3π ≈ 9.42 time units.</div></div>
 <p class="ps-p">Nothing is random. The rule, the drive and the damping are identical for A and B, and the sim steps both the same way, so a run repeats exactly. Only the start differs: A from rest at 0.2 rad, B from rest at 0.2 rad + d<sub>0</sub>.</p>
 <p class="ps-p">The gap is the distance between the two states, d = √(δθ² + δω²): the angle difference δθ (whole turns removed) together with the angular-velocity difference δω. Both start from rest, so at first d = d<sub>0</sub>.</p>
 <div class="fig f1">
@@ -2072,7 +2072,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
 <li>Run at 10⁻⁹ rad and at 10⁻¹² rad, note Parted at period each time, and compare the difference with 3 × 1.9 periods.</li>
-<li>Set the Amplitude to 0.50 and read the slope label on the graph.</li>
+<li>Set the Drive strength to 0.50 and read the growth-rate label on the graph.</li>
 </ul>
 </section>
 
@@ -2134,13 +2134,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-d0">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Angle</span><span class="slider-val" id="p-d0-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-d0" min="1e-12" max="0.001" step="1e-12" value="1e-9" aria-label="Angle"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Starting gap (B ahead of A)</span><span class="slider-val" id="p-d0-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-d0" min="1e-12" max="0.001" step="1e-12" value="1e-9" aria-label="Starting gap (B ahead of A)"></div>
   <div class="control-range"><span id="p-d0-min">1e-12</span><span id="p-d0-max">0.001</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-F">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Amplitude</span><span class="slider-val" id="p-F-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-F" min="0.5" max="1.5" step="0.05" value="1.2" aria-label="Amplitude"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Drive strength</span><span class="slider-val" id="p-F-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-F" min="0.5" max="1.5" step="0.05" value="1.2" aria-label="Drive strength"></div>
   <div class="control-range"><span id="p-F-min">0.5</span><span id="p-F-max">1.5</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
@@ -2154,7 +2154,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-gap"><span class="stat-label"><span>Angular difference</span></span><span class="stat-value" id="ro-gap">—</span></div>
+<div class="stat-row" id="row-gap"><span class="stat-label"><span>Gap d</span></span><span class="stat-value" id="ro-gap">—</span></div>
 <div class="stat-row" id="row-periods"><span class="stat-label"><span>Drive periods so far</span></span><span class="stat-value" id="ro-periods">—</span></div>
 <div class="stat-row" id="row-parted"><span class="stat-label"><span>Parted at period</span></span><span class="stat-value highlight" id="ro-parted">—</span></div>
 <div class="stat-row" id="row-lambda"><span class="stat-label"><span>Lyapunov exponent</span></span><span class="stat-value" id="ro-lambda">—</span></div>
@@ -5672,7 +5672,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Two Chaotic Pendulums","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"d0","type":"slider","label":"Angle","quantity":"angle","min":1e-12,"max":0.001,"step":1e-12,"default":1e-9,"decimals":12,"unit":"rad","help":"B's head start beyond A's 0.2 rad; arrow keys step by factors of ten.","group":"The start","info":"Sets B's start, measured from A's 0.2 rad","domId":"p-d0"},{"id":"F","type":"slider","label":"Amplitude","quantity":"amplitude","min":0.5,"max":1.5,"step":0.05,"default":1.2,"decimals":2,"unit":"rad","help":"Sets the drive strength F, an angular acceleration in units of ω0².","group":"The drive","info":"Sets how hard the drive pushes both","domId":"p-F"}],"readouts":[{"id":"gap","label":"Angular difference","key":"gapText","unit":"rad","domId":"ro-gap","rowId":"row-gap"},{"id":"periods","label":"Drive periods so far","key":"periodsDone","decimals":1,"domId":"ro-periods","rowId":"row-periods"},{"id":"parted","label":"Parted at period","key":"partedText","highlight":true,"from":2,"domId":"ro-parted","rowId":"row-parted"},{"id":"lambda","label":"Lyapunov exponent","key":"lambda","decimals":3,"from":6,"domId":"ro-lambda","rowId":"row-lambda"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"gapPlot","aspect":null}],"stage":[],"steps":[{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true},{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true},{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true,"try":["play"]},{"set":{}},{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true},{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true,"try":["play","d0"]},{"set":{}},{"set":{"d0":1e-9,"F":0.5},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":false,"what":"Shows the predicted horizon t_p and the whole growth line before the run"}],"keep":{"canvas":"gapPlot","readouts":["parted"]},"parts":[{"name":"stand","label":"stand","what":"The fixed support frame holding the shared pivot from which both pendulums hang."},{"name":"pendulum B","label":"pendulum B","what":"The orange rigid-rod pendulum, started a tiny angle d0 further round than pendulum A."},{"name":"pendulum A","label":"pendulum A","what":"The black rigid-rod pendulum, released from rest at 0.2 rad, the reference for the gap."},{"name":"pivot and drive","label":"pivot and drive","what":"The shared pivot with an arrow showing the periodic driving torque pushing both pendulums identically."},{"name":"drive period counter","label":"period counter","what":"Counter above the pivot showing how many drive periods have elapsed since release."},{"name":"gap reading","label":"gap reading","what":"Label beside the bobs giving the current angular gap d between the pendulums in scientific notation."},{"name":"parting result","label":"parting result","what":"Shows the period when the gap first passed 0.1 rad, beside the predicted horizon from the Lyapunov exponent."},{"name":"gap graph","label":"gap graph","what":"Inset plotting the gap on a logarithmic axis against time in drive periods, one dot per period."},{"name":"parting line","label":"parting line","what":"Horizontal line on the gap graph marking 0.1 rad, the gap counted as the pendulums parting."},{"name":"growth line","label":"growth line","what":"Dashed reference line on the gap graph showing exponential gap change at the Lyapunov rate."}],"state":[{"key":"gapText","meaning":"current gap between the pendulums, as displayed text","unit":"rad"},{"key":"gap","meaning":"current angular gap d between pendulums A and B","unit":"rad"},{"key":"logGap","meaning":"base-ten logarithm of the current gap","unit":""},{"key":"periodsDone","meaning":"drive periods elapsed since release","unit":""},{"key":"tUnits","meaning":"elapsed time in scaled units of 1/ω0","unit":""},{"key":"d0","meaning":"starting gap between B and A","unit":"rad"},{"key":"lambda","meaning":"Lyapunov exponent, average gap growth rate per scaled time unit","unit":""},{"key":"horizonPeriods","meaning":"predicted prediction horizon until the gap reaches 0.1 rad, in drive periods","unit":""},{"key":"perDecadePeriods","meaning":"extra drive periods gained per factor of ten smaller starting gap","unit":""},{"key":"parted","meaning":"whether the gap has passed 0.1 rad","unit":""},{"key":"partedPeriod","meaning":"drive period at which the pendulums parted (−1 if not yet)","unit":""},{"key":"partedText","meaning":"displayed parting period, a dash if not yet parted","unit":""},{"key":"dotsCount","meaning":"number of gap dots plotted on the graph","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"drive","meaning":"current driving term F cos(ωt), angular acceleration in units of ω0²","unit":"rad"}]};
+window.__SIM_MANIFEST = {"title":"Two Chaotic Pendulums","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"d0","type":"slider","label":"Starting gap (B ahead of A)","quantity":"angle","min":1e-12,"max":0.001,"step":1e-12,"default":1e-9,"decimals":12,"unit":"rad","help":"B's head start beyond A's 0.2 rad; arrow keys step by factors of ten.","group":"The start","info":"Sets B's start, measured from A's 0.2 rad","domId":"p-d0"},{"id":"F","type":"slider","label":"Drive strength","quantity":"amplitude","min":0.5,"max":1.5,"step":0.05,"default":1.2,"decimals":2,"unit":"","help":"Sets the drive strength F, an angular acceleration in units of ω0².","group":"The drive","info":"Sets how hard the drive pushes both","domId":"p-F"}],"readouts":[{"id":"gap","label":"Gap d","key":"gapText","unit":"rad","domId":"ro-gap","rowId":"row-gap"},{"id":"periods","label":"Drive periods so far","key":"periodsDone","decimals":1,"domId":"ro-periods","rowId":"row-periods"},{"id":"parted","label":"Parted at period","key":"partedText","highlight":true,"from":2,"domId":"ro-parted","rowId":"row-parted"},{"id":"lambda","label":"Lyapunov exponent","key":"lambda","decimals":3,"from":6,"domId":"ro-lambda","rowId":"row-lambda"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"gapPlot","aspect":null}],"stage":[],"steps":[{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true},{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true},{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true,"try":["play"]},{"set":{}},{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true},{"set":{"d0":1e-9,"F":1.2},"restart":true,"pause":true,"try":["play","d0"]},{"set":{}},{"set":{"d0":1e-9,"F":0.5},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":false,"what":"Shows the predicted horizon t_p and the whole growth line before the run"}],"keep":{"canvas":"gapPlot","readouts":["parted"]},"parts":[{"name":"stand","label":"stand","what":"The fixed support frame holding the shared pivot from which both pendulums hang."},{"name":"pendulum B","label":"pendulum B","what":"The orange rigid-rod pendulum, started a tiny angle d0 further round than pendulum A."},{"name":"pendulum A","label":"pendulum A","what":"The black rigid-rod pendulum, released from rest at 0.2 rad, the reference for the gap."},{"name":"pivot and drive","label":"pivot and drive","what":"The shared pivot with an arrow showing the periodic driving torque pushing both pendulums identically."},{"name":"drive period counter","label":"period counter","what":"Counter above the pivot showing how many drive periods have elapsed since release."},{"name":"gap reading","label":"gap reading","what":"Label beside the bobs giving the current angular gap d between the pendulums in scientific notation."},{"name":"parting result","label":"parting result","what":"Shows the period when the gap first passed 0.1 rad, beside the predicted horizon from the Lyapunov exponent."},{"name":"gap graph","label":"gap graph","what":"Inset plotting the gap on a logarithmic axis against time in drive periods, one dot per period."},{"name":"parting line","label":"parting line","what":"Horizontal line on the gap graph marking 0.1 rad, the gap counted as the pendulums parting."},{"name":"growth line","label":"growth line","what":"Dashed reference line on the gap graph showing exponential gap change at the Lyapunov rate."}],"state":[{"key":"gapText","meaning":"current gap between the pendulums, as displayed text","unit":"rad"},{"key":"gap","meaning":"current angular gap d between pendulums A and B","unit":"rad"},{"key":"logGap","meaning":"base-ten logarithm of the current gap","unit":""},{"key":"periodsDone","meaning":"drive periods elapsed since release","unit":""},{"key":"tUnits","meaning":"elapsed time in scaled units of 1/ω0","unit":""},{"key":"d0","meaning":"starting gap between B and A","unit":"rad"},{"key":"lambda","meaning":"Lyapunov exponent, average gap growth rate per scaled time unit","unit":""},{"key":"horizonPeriods","meaning":"predicted prediction horizon until the gap reaches 0.1 rad, in drive periods","unit":""},{"key":"perDecadePeriods","meaning":"extra drive periods gained per factor of ten smaller starting gap","unit":""},{"key":"parted","meaning":"whether the gap has passed 0.1 rad","unit":""},{"key":"partedPeriod","meaning":"drive period at which the pendulums parted (−1 if not yet)","unit":""},{"key":"partedText","meaning":"displayed parting period, a dash if not yet parted","unit":""},{"key":"dotsCount","meaning":"number of gap dots plotted on the graph","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"drive","meaning":"current driving term F cos(ωt), angular acceleration in units of ω0²","unit":"rad"}]};
 // The damped, driven pendulum in scaled units (time in 1/ω0): θ'' + γθ' + sin θ = F cos ωt.
 const G = 0.5, W = 2 / 3, T = 2 * Math.PI / W;         // damping, drive angular frequency, drive period (= 3π)
 const N = 200, H = T / N;                              // RK4 steps per drive period (the article's Listing 1)
@@ -5898,9 +5898,7 @@ Kit.sim({
 
       const lx = v.x(-1.18);
       const gy = v.y(0.12);
-      g.label(`gap ${q.gapText}`, lx, gy, { size: 14, color: 'primary', anchor: 'e', font: 'mono' });
-      const ma = Math.PI / 2 - s.a[0] - dth / 2;   // the gap arc's middle (on A's rod while the gap is unseen)
-      g.line(lx + 4, gy, px + 0.62 * L * Math.cos(ma), py + 0.62 * L * Math.sin(ma), { color: 'neutral', width: 1, dash: [2, 3] });
+      g.label(`gap d ${q.gapText}`, lx, gy, { size: 14, color: 'primary', anchor: 'e', font: 'mono' });
       g.region('gap reading', { x: lx - 184, y: gy - 13, w: 188, h: 26 });
 
       const y1 = gy + 30, y2 = gy + 54;
@@ -5918,7 +5916,7 @@ Kit.sim({
         { text: 'pendulum A', color: 'ink', mark: 'dot' },
         { text: 'pendulum B', color: 'series2', mark: 'dot' },
         { text: 'drive push', color: 'bad', mark: 'arrow' },
-        { text: 'gap', color: 'primary', mark: 'line' },
+        { text: 'angle between rods', color: 'primary', mark: 'line' },
       ]);
     },
 
@@ -5948,9 +5946,9 @@ Kit.sim({
       const x1 = Math.min(tutor.forecast ? PERIODS : q.periodsDone, tMax);
       if (x1 > 0.02) {
         g.plot(v, f, { x0: 0, x1, color: 'neutral', width: 1.5, dash: [6, 5] });
-        const txt = `slope λ = ${lam >= 0 ? '+' : '−'}${Math.abs(lam).toFixed(2)}`;
+        const txt = `growth rate λ = ${lam >= 0 ? '+' : '−'}${Math.abs(lam).toFixed(2)} per unit time`;
         if (lam >= 0) g.label(txt, v.x(PERIODS) - 4, v.y(-16) - 6, { size: 12, color: 'muted', anchor: 'se' });
-        else g.label(txt, v.x(PERIODS) - 4, v.y(1) + 6, { size: 12, color: 'muted', anchor: 'ne' });
+        else g.label(txt, v.x(PERIODS) - 4, v.y(-1) + 8, { size: 12, color: 'muted', anchor: 'ne' });
       }
 
       // the kept run, faint and shifted a little
@@ -6348,20 +6346,20 @@ const cgSteps = [
   {
     sel: "#box-d0",
     mode: "hide",
-    title: "Angle",
+    title: "Starting gap (B ahead of A)",
     text: "B's head start beyond A's 0.2 rad; arrow keys step by factors of ten."
   },
   {
     sel: "#box-F",
     mode: "hide",
-    title: "Amplitude",
+    title: "Drive strength",
     text: "Sets the drive strength F, an angular acceleration in units of ω0²."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Angular difference, Drive periods so far."
+    text: "Live values: Gap d, Drive periods so far."
   },
   {
     sel: null,
