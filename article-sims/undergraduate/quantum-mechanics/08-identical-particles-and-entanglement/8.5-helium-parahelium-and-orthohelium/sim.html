@@ -5672,7 +5672,7 @@ function phys() {
   return { dIR, dUV, lamIR: HC / dIR, lamUV: HC / dUV, gap2S: E.s2S - E.t2S, gap2P: E.s2P - E.t2P };
 }
 const P = phys();
-const N_O = 30, N_P = 10, ROW_O = 15, TAU_O = 1.0, TAU_P = 0.45, DROP = 0.4, PH = 0.9, SEED = 20251216;
+const N_O = 30, N_P = 10, ROW_O = 15, TAU_O = 1.0, TAU_P = 0.45, DROP = 0, PH = 0.9, SEED = 20251216;
 function rng(seed) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -5704,7 +5704,7 @@ function followIndex(v) {
   if (v[0] === 'p' && n <= N_P) return N_O + n - 1;
   return -1;
 }
-function atomState(a, t) { return t < a.td ? 0 : Math.min(1, (t - a.td) / DROP); }
+function atomState(a, t) { return t < a.td ? 0 : 1; }   // a jump: the atom is on the lower level the instant its photon leaves
 function tally(t) {
   let nOrthoUpper = 0, nParaUpper = 0, nMeta = 0, nGround = 0, storedEV = 0, photonsIR = 0, photonsUV = 0;
   for (const a of ATOMS) {

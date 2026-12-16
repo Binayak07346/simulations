@@ -1828,9 +1828,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The Hertzsprung-Russell diagram: luminosity in solar units (L_☉) on a log scale from 10<sup>−4</sup> to 10<sup>6</sup>, against surface temperature on a log scale running backward from 40,000 K to 2,500 K, with the spectral classes O B A F G K M under it. Shaded groups mark the main sequence, the red giants, the supergiants and the white dwarfs. Dashed diagonals are lines of equal radius, 0.01 to 1,000 R_☉. The amber dot is the Sun; your star is the ball in its blackbody colour. The card under the controls shows the star's disk to scale beside the Sun, or beside the Earth when the star is under 0.05 R_☉.</dd>
+  <dt>On screen</dt><dd>The Hertzsprung-Russell diagram: luminosity in solar units (L☉) on a log scale from 10<sup>−4</sup> to 10<sup>6</sup>, against surface temperature on a log scale running backward from 40,000 K to 2,500 K, with the spectral classes O B A F G K M under it. Shaded groups mark the main sequence, the red giants, the supergiants and the white dwarfs. Dashed diagonals are lines of equal radius, 0.01 to 1,000 R☉. The amber dot is the Sun; your star is the ball in its blackbody colour. The card under the controls shows the star's disk to scale beside the Sun, or beside the Earth when the star is under 0.05 R☉.</dd>
   <dt>Controls</dt><dd>Preset star loads the measured temperature and radius of the Sun, Sirius A, Sirius B, Aldebaran or Betelgeuse. Surface temperature (2,500 to 40,000 K) and Star radius (3,500 to 700,000,000 km) set your own star; changing either restarts the run. ▶ Play sweeps the temperature from 3,000 K to 30,000 K at the set radius.</dd>
-  <dt>Measured</dt><dd>Luminosity from the Stefan-Boltzmann law for a spherical blackbody, L/L_☉ = (R/R_☉)<sup>2</sup>(T/T_☉)<sup>4</sup>, with T_☉ = 5,772 K and R_☉ = 695,700 km. The spectral class comes from standard temperature bands; the group outlines are schematic.</dd>
+  <dt>Measured</dt><dd>Luminosity from the Stefan-Boltzmann law for a spherical blackbody, L/L☉ = (R/R☉)<sup>2</sup>(T/T☉)<sup>4</sup>, with T☉ = 5,772 K and R☉ = 695,700 km. The spectral class comes from standard temperature bands; the group outlines are schematic.</dd>
 </dl></div>
     </div>
   </div>
@@ -2125,11 +2125,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-hr">
-  <div class="plot-title">Luminosity against temperature<span class="plot-inline">L/L_☉ against T, both on log scales</span></div>
+  <div class="plot-title">Luminosity against temperature<span class="plot-inline">L/L☉ against T, both on log scales</span></div>
   <div class="kit-stage" id="stage-hr"><canvas id="hr"></canvas></div>
 </div>
 <div class="plot-box" id="panel-size" data-place="float">
-  <div class="plot-title">Star's size to scale<span class="plot-inline">R beside R_☉ or the Earth</span></div>
+  <div class="plot-title">Star's size to scale<span class="plot-inline">R beside R☉ or the Earth</span></div>
   <div class="kit-stage" id="stage-size"><canvas id="size"></canvas></div>
 </div>
 
@@ -5848,7 +5848,7 @@ Kit.sim({
       // axes: luminosity up (log), temperature backward (log)
       g.axes(v, {
         x: { labels: [40000, 20000, 10000, 5000, 3000].map((t) => -Math.log10(t)), format: (u) => grouped(Math.pow(10, -u)), grid: false },
-        y: { labels: [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6], format: (y) => (y === 0 ? '1' : `10^{${y < 0 ? '−' + (-y) : y}}`), title: 'luminosity (L_☉)' },
+        y: { labels: [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6], format: (y) => (y === 0 ? '1' : `10^{${y < 0 ? '−' + (-y) : y}}`), title: 'luminosity (L☉)' },
         frame: 'box', grid: false,
       });
       g.region('diagram', R);
@@ -5892,7 +5892,7 @@ Kit.sim({
           if (logLAt(LOGT_MAX, r) > LOGL_MAX) lt = Math.log10(T_SUN) + (LOGL_MAX - 2 * Math.log10(r)) / 4;   // enters at the top
           lt -= 0.07;                                                                                        // a little way in
           const lx = X(lt), ly = Y(logLAt(lt, r));
-          g.label(`${r >= 1000 ? grouped(r) : r} R_☉`, lx + 4, ly, { size: 12, color: 'muted', anchor: 'sw', backing: true });
+          g.label(`${r >= 1000 ? grouped(r) : r} R☉`, lx + 4, ly, { size: 12, color: 'muted', anchor: 'sw', backing: true });
           if (r === 1) g.region('line of one Sun radius', { x: lx - 8, y: ly - 22, w: 84, h: 30 });
         }
       }
@@ -5954,7 +5954,7 @@ Kit.sim({
 
       // the star's values beside it, while it stands still
       if (!kit.playing) {
-        const txt = `${fmtL(q.lumLsun)} L_☉ · ${grouped(q.tempK)} K`;
+        const txt = `${fmtL(q.lumLsun)} L☉ · ${grouped(q.tempK)} K`;
         k2.callout(g, txt, 'your star', { side: sx > R.x + R.w * 0.62 ? 'w' : 'e', color: 'ink' });
       }
 
@@ -5991,8 +5991,8 @@ Kit.sim({
 
       // its radius, in Sun radii and km (and Earth radii when the Earth is the yardstick)
       const txt = useEarth
-        ? `${fmtR(q.radiusRsun)} R_☉ · ${q.radiusEarth.toFixed(2)} Earth radii`
-        : `${fmtR(q.radiusRsun)} R_☉ · ${grouped(q.radiusKm)} km`;
+        ? `${fmtR(q.radiusRsun)} R☉ · ${q.radiusEarth.toFixed(2)} Earth radii`
+        : `${fmtR(q.radiusRsun)} R☉ · ${grouped(q.radiusKm)} km`;
       g.label(txt, g.w / 2, 10, { size: 13, color: 'ink', anchor: 'n' });
     },
   },

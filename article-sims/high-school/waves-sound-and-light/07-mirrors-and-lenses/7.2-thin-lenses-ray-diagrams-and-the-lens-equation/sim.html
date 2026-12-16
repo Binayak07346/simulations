@@ -5902,10 +5902,10 @@ Kit.sim({
       const clip = { x: v.rect.x - 4, y: v.rect.y - 4, w: v.rect.w + 8, h: v.rect.h + 8 };
       const withClip = (fn) => { ctx.save(); ctx.beginPath(); ctx.rect(clip.x, clip.y, clip.w, clip.h); ctx.clip(); fn(); ctx.restore(); };
 
-      // the optical bench: a rail with its cm scale, zero at the lens centre
+      // the optical bench: a rail with its cm scale, distance from the lens centre on either side (no sign)
       const tr = k2.part.track(g, { x0: v.x(X0 + 1), x1: v.x(X1 - 1), y: Lo.railTop, height: Lo.railH, origin: xL, pxPerUnit: pxcm, unit: 'cm', step: 10 });
       g.region('optical bench', tr.bbox);
-      for (let c = Math.ceil((X0 + 1) / 10) * 10; c <= X1 - 1; c += 10) g.label(String(c).replace('-', '−'), v.x(c), Lo.railTop + Lo.railH * 0.66, { anchor: 'c', size: 12, color: 'inkMid', backing: true, font: 'mono' });
+      for (let c = Math.ceil((X0 + 1) / 10) * 10; c <= X1 - 1; c += 10) g.label(String(Math.abs(c)), v.x(c), Lo.railTop + Lo.railH * 0.66, { anchor: 'c', size: 12, color: 'inkMid', backing: true, font: 'mono' });
 
       const xc = v.x(-o.d), cw = clamp(1.6 * pxcm, 12, 20);
       const yLensTop = v.y(LENS_H), yLensBot = v.y(-LENS_H);

@@ -5856,8 +5856,8 @@ Kit.sim({
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const rc = g.inset(null, 16, 16, 16, 16);
       const ox = rc.x + rc.w * 0.34, oy = rc.y + rc.h * 0.6;       // left and low: clear of the key in the top-right corner
-      const L = 0.36 * Math.min(rc.w, rc.h);                         // px: the velocity's length, filling the card
-      const per = L / p.speed;                                       // px per m/s for this run
+      const per = 0.36 * Math.min(rc.w, rc.h) / V_MAX;               // px per m/s: one fixed scale, the 6 m/s maximum fills the card
+      const L = per * p.speed;                                       // px: the velocity's length at this speed
       // equal lengths: both velocity tips lie on this circle
       g.circle(ox, oy, L, { color: 'neutral', dash: [6, 5], width: 1 });
       const tipNow = [ox + per * P.vx, oy - per * P.vy];

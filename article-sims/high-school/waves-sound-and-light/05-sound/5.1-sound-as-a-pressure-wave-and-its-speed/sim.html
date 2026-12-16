@@ -5660,6 +5660,7 @@ const P_ATM = 101325, R_AIR = 287.05;     // Pa; J/(kg K) for dry air
 const DRIVERS = [0.42, 1.08, 1.74], CONE_H = 0.25;
 const CARD_BG = { dark: '#f5f7fa', light: '#f5f7fa' };   // the graph card is a light card in every setting
 const LADDER = [0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5, 7.5, 10, 15, 20, 30, 50, 75, 100];
+const P_AXIS = 20;                        // Pa: ONE fixed pressure axis for every setting, covering the slider's 20 Pa, as the air-shift axis is fixed
 function niceMax(a) { const t = 1.15 * a; for (const v of LADDER) if (v >= t) return v; return t; }
 
 // p: params; tReal: the sound's own time (s)
@@ -5913,7 +5914,7 @@ Kit.sim({
       const area = g.inset(null, 30, 16, 48, 70);
       const gap = 24, hh = Math.max(30, (area.h - gap) / 2);
       const rTop = { x: area.x, y: area.y, w: area.w, h: hh }, rBot = { x: area.x, y: area.y + hh + gap, w: area.w, h: hh };
-      const yM = Math.ceil(1.15 * phys({ frequency: 200, temperature: -20, pressure: 20 }, 0).sMax * 1e6 / 5) * 5, pM = niceMax(P.dp);   // still axes across pitch and temperature
+      const yM = Math.ceil(1.15 * phys({ frequency: 200, temperature: -20, pressure: 20 }, 0).sMax * 1e6 / 5) * 5, pM = P_AXIS;   // still axes across pitch, temperature and loudness
       const vT = g.view({ x0: 0, x1: L_AIR, y0: -yM, y1: yM }, rTop);
       const vB = g.view({ x0: 0, x1: L_AIR, y0: -pM, y1: pM }, rBot);
       g.axes(vT, { x: { step: 1, labels: false, grid: 1 }, y: { labels: [-yM, 0, yM], format: num, grid: yM } });

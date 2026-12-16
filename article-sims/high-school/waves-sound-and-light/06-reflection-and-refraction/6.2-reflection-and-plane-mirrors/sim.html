@@ -5932,19 +5932,22 @@ Kit.sim({
       k2.callout(g, 'mirror', { x: mx - 20, y: Y0 - ms, w: 40, h: ms }, { side: 's' });
       g.label('behind the mirror', mx, Y0 - ms - 16, { size: 12, color: 'muted', anchor: 's' });
 
-      // the angle pairs, still, beside each hit point
+      // the angle pairs, still, beside each hit point (never over the candle or its image)
+      const grow = (b, m) => ({ x: b.x - m, y: b.y - m, w: b.w + 2 * m, h: b.h + 2 * m });
+      const keepClear = [grow(candleBox, 12), grow(ghostBox, 12)];
       order.forEach((idx, j) => {
         const k = G[idx];
         if (k.st.fade <= 0) return;
         const sideH = k.r.xh >= 0 ? 'e' : 'w';
         const txt = 'θ_i = ' + Math.round(k.r.thI) + '°, θ_r = ' + Math.round(k.r.thR) + '°';
         ctx.save(); ctx.globalAlpha = k.st.fade;
-        k2.callout(g, txt, { x: k.H[0] - 2, y: k.H[1] - 2, w: 4, h: 4 }, { side: (j === 0 ? 'n' : 's') + sideH });
+        k2.callout(g, txt, { x: k.H[0] - 2, y: k.H[1] - 2, w: 4, h: 4 }, { side: (j === 0 ? 'n' : 's') + sideH, avoid: keepClear });
         ctx.restore();
       });
       if (tl.ghost > 0) {
         ctx.save(); ctx.globalAlpha = tl.ghost;
-        k2.callout(g, 'virtual image', ghostBox, { side: 'n' + ed });
+        // the image's name stays behind the glass, beside the faint image, at every candle distance
+        k2.callout(g, 'virtual image', ghostBox, { side: 'n' + ed, avoid: [{ x: 0, y: Y0 - ms, w: g.w, h: Math.max(1, g.h - Y0 + ms) }, grow(candleBox, 8)] });
         ctx.restore();
       }
 

@@ -5846,7 +5846,10 @@ Kit.sim({
       if (carView) {
         k2.callout(g, 'fictitious ' + kit.fmt(M * Math.abs(a), 2, 'N'), { x: fwd > 0 ? sw.x - reachF : sw.x, y: sw.y, w: sw.w + reachF, h: sw.h }, { side: backSide, avoid: [allBox] });
       } else {
-        k2.callout(g, 'net force', { x: fwd > 0 ? sw.x : sw.x - reachF, y: sw.y, w: sw.w + reachF, h: sw.h }, { side: fwdSide, avoid: [allBox] });
+        // the name sits at the tip of the teal arrow and follows it; no name while the net force is too small to draw
+        if (Math.hypot(tN[0] - bx, tN[1] - by) >= 6) {
+          k2.callout(g, 'net force', { x: tN[0], y: tN[1] }, { side: fwdSide, avoid: [box(tT, 14), box(tW, 14), { x: bx - r, y: by - r, w: 2 * r, h: 2 * r }] });
+        }
       }
       const side = a >= 0 ? 1 : -1;
       g.label(Math.abs(s.th * DEG).toFixed(0) + '°', P.x + side * 10, P.y + Ld * 0.3, { size: 13, anchor: side > 0 ? 'w' : 'e', backing: true, color: 'primary' });

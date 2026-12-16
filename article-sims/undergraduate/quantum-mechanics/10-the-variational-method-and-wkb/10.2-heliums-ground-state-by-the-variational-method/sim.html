@@ -1896,7 +1896,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip hv-c-out"></i><b>Amber cloud</b>: the outer cloud, density e<sup>−2br/a<sub>0</sub></sup>, with its dashed circle at a<sub>0</sub>/b.</li>
 <li><i class="ps-chip hv-c-nuc"></i><b>Nucleus</b>: +2e for helium, +1e for H⁻. Faint grey circles show where the clouds stood when a roll began.</li>
 <li><i class="ps-chip hv-c-tl"></i><b>Teal marker</b>: the trial energy of your guess, labelled in eV.</li>
-<li><i class="ps-chip ps-dash hv-c-ms"></i><b>Dashed rung</b>: the measured ground energy. Faint rungs mark frozen He⁺ clouds and the best one-size guess; a bracket spans your gap.</li>
+<li><i class="ps-chip ps-dash hv-c-ms"></i><b>Dashed rung</b>: the measured ground energy. Faint rungs mark both clouds at He⁺ size and the best one-size guess; a bracket spans your gap.</li>
 <li><i class="ps-chip ps-box"></i><b>Threshold line</b> (1 e only): a hydrogen atom plus a far-away electron.</li>
 <li><i class="ps-chip hv-c-gr"></i><b>Graph card</b>: the green curve is the lowest energy at each ratio b/a; the teal dot is your guess.</li>
 </ul>
@@ -1949,7 +1949,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <p class="ps-p">So every setting of the two sliders gives an upper bound on helium's ground energy. The dashed line at −79.0 eV is the measured value, a fixed reference. A better guess is simply a lower one.</p>
 <div class="ps-key"><b>Key idea.</b> Lowering the trial energy can only bring you closer to E<sub>0</sub>, and always from above.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Freeze both clouds at He⁺'s size, a = b = 2. <span class="ps-watch">Watch for: the teal marker on the “frozen He⁺” rung, with Energy above measured at 4.17 eV.</span></div><button type="button" class="shell-btn seesim" data-show="frozen" data-live="Trial energy=#ro-etrial|Energy above measured=#ro-gap">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Freeze both clouds at He⁺'s size, a = b = 2. <span class="ps-watch">Watch for: the teal marker on the “clouds at He⁺ size” rung, with Energy above measured at 4.17 eV.</span></div><button type="button" class="shell-btn seesim" data-show="frozen" data-live="Trial energy=#ro-etrial|Energy above measured=#ro-gap">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · ONE SHARED SIZE ============ -->
@@ -5669,7 +5669,7 @@ const HA = 27.2114;                       // eV per hartree
 const RATE = 2.2, VMAX = 1.5;             // descent pace (per unit of sim time) and its speed cap
 const CASE = {
   he:     { Z: 2, measured: -79.0,  lo: -80.0, hi: -73.6, tick: 1,   R: 2.0 },
-  hminus: { Z: 1, measured: -14.35, lo: -14.6, hi: -12.3, tick: 0.5, R: 4.6 },
+  hminus: { Z: 1, measured: -14.35, lo: -14.6, hi: -12.3, tick: 0.5, R: 6.8 },
 };
 const caseOf = (p) => CASE[p.nucleus] || CASE.he;
 const PAL = { card: { dark: '#f4f7fb', light: '#f4f7fb' } };   // the graph card is light in every setting
@@ -5802,9 +5802,17 @@ Kit.sim({
         ring(ctx, g, cx, cy, unit / s.a0, 'neutral', 0.35, 0);
         ring(ctx, g, cx, cy, unit / s.b0, 'neutral', 0.35, 6);
       }
-      ring(ctx, g, cx, cy, ro, 'series2', 1, 0);
-      ring(ctx, g, cx, cy, ri, 'series1', 1, 6);
+      ring(ctx, g, cx, cy, Math.min(ro, Rv - 2), 'series2', 1, 0);
+      ring(ctx, g, cx, cy, Math.min(ri, Rv - 2), 'series1', 1, 6);
       ctx.restore();
+      [[ro, 'series2', 0.125], [ri, 'series1', 0]].forEach(([r, role, turn]) => {   // ring beyond the view: arrowheads point outward
+        if (!(r > Rv - 2)) return;
+        for (let k = 0; k < 4; k++) {
+          const th = (turn + k / 4) * 2 * Math.PI - Math.PI / 2, ux = Math.cos(th), uy = Math.sin(th);
+          const tip = Rv + 9, base = Rv - 5;
+          g.polygon([[cx + tip * ux, cy + tip * uy], [cx + base * ux - 7 * uy, cy + base * uy + 7 * ux], [cx + base * ux + 7 * uy, cy + base * uy - 7 * ux]], { fill: role });
+        }
+      });
       g.region('outer cloud', boxAround(cx, cy, Math.min(ro, Rv), ladL - 6, g.h));
       g.region('inner cloud', boxAround(cx, cy, Math.min(ri, Rv), ladL - 6, g.h));
 
@@ -5820,7 +5828,7 @@ Kit.sim({
         { text: 'outer cloud', color: 'series2', mark: 'dash' },
         { text: 'start of run', color: 'neutral', mark: 'dash' },
       ]);
-      g.label('b/a = ' + q.ratio.toFixed(2), cx, cy + Rv + 20, { anchor: 'c', size: 13, color: 'inkMid', backing: true });
+      g.label('b/a = ' + q.ratio.toFixed(2), cx, cy + Rv + 26, { anchor: 'c', size: 13, color: 'inkMid', backing: true });
 
       // the energy ladder
       const ladW = st.x + st.w - ladL;
@@ -5845,7 +5853,7 @@ Kit.sim({
         g.region(name, { x: railX, y: y - 9, w: xR + 8 - railX + 120, h: 18 });
         return y;
       };
-      if (c.Z === 2) rung(q.frozenEv, 'frozen He⁺ ' + sgn(q.frozenEv, 1), { color: 'neutral', width: 1.2, alpha: 0.8 }, 'frozen clouds rung');
+      if (c.Z === 2) rung(q.frozenEv, 'clouds at He⁺ size ' + sgn(q.frozenEv, 1), { color: 'neutral', width: 1.2, alpha: 0.8 }, 'frozen clouds rung');
       if (show(2) && tut.oneSizeRung !== false)
         rung(q.oneSizeEv, 'one size ' + sgn(q.oneSizeEv, c.Z === 2 ? 1 : 2), { color: 'neutral', width: 1.4, alpha: 0.85 }, 'one size rung');
       if (c.Z === 1) {

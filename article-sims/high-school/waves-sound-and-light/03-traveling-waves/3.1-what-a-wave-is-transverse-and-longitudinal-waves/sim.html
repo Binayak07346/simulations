@@ -5797,11 +5797,9 @@ Kit.sim({
         const x = i * DX, y = disp(x, s.t, p);
         C.push(long ? [v.x(x + y), Y0] : [v.x(x), v.y(y)]);
       }
-      // smooth tangents at each coil
-      const TN = C.map((c, i) => {
-        const a = C[Math.max(0, i - 1)], b = C[Math.min(N - 1, i + 1)];
-        let tx = b[0] - a[0], ty = b[1] - a[1]; const d = Math.hypot(tx, ty) || 1; return [tx / d, ty / d];
-      });
+      // every coil is drawn across the spring's straight rest line (each coil only shifts, as the wave moves it),
+      // so on a steep short wave the coils never swing round and fold over one another
+      const TN = C.map(() => [1, 0]);
       // the helix of the slinky, seen from above
       const M = 10, wl = Math.min(Rpx * 0.22, 6), pts = [];
       for (let i = 0; i < N - 1; i++) {
@@ -5933,8 +5931,9 @@ Kit.sim({
 
       if (s.t > 0) {
         const A = amp(p.mode);
-        g.plot(v, (t) => hand(t, A) * 100, { x0: 0, x1: s.t, color: 'series1', width: 2.5, samplesPerPx: 2 });
-        g.plot(v, (t) => disp(p.position, t, p) * 100, { x0: 0, x1: s.t, color: 'series3', width: 2.5, samplesPerPx: 2 });
+        // the hand's line wider underneath, the coil's narrower on top: both stay visible where they coincide
+        g.plot(v, (t) => hand(t, A) * 100, { x0: 0, x1: s.t, color: 'series1', width: 5, samplesPerPx: 2 });
+        g.plot(v, (t) => disp(p.position, t, p) * 100, { x0: 0, x1: s.t, color: 'series3', width: 2, samplesPerPx: 2 });
       }
       g.dot(v.x(s.t), v.y(q.handCm), 4, 'series1');
       g.dot(v.x(s.t), v.y(q.coilCm), 4, 'series3');
