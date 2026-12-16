@@ -5711,6 +5711,10 @@ function fieldArrow(g, x, y, ux, uy, L, cap) {
   const len = Math.max(0, Math.min(L, cap));
   if (len < 1) return { x: x - 4, y: y - 4, w: 8, h: 8 };
   g.arrow(x, y, x + ux * len, y + uy * len, { color: ARROW, width: 3.5, head: 12 });
+  if (L > cap) for (const f of [0.4, 0.4 + 7 / len]) {   // too long to draw in full: two short bars across the shaft
+    const mx = x + ux * len * f, my = y + uy * len * f;
+    g.line(mx - uy * 8 - ux * 3, my + ux * 8 - uy * 3, mx + uy * 8 + ux * 3, my - ux * 8 + uy * 3, { color: ARROW, width: 2.5 });
+  }
   const xa = Math.min(x, x + ux * len), ya = Math.min(y, y + uy * len);
   return { x: xa - 8, y: ya - 8, w: Math.abs(ux * len) + 16, h: Math.abs(uy * len) + 16 };
 }
@@ -5775,8 +5779,12 @@ Kit.sim({
 
       const kpx = 0.17 * big / G0_EARTH;          // px per N/kg: one fixed scale for every arrow
       const Lmax = 0.42 * big;
-      // one scale for both arrows, set by the settings alone (fixed through a run); g <= g0 outside, so the probe arrow fits
-      const kEff = Math.min(kpx, 0.95 * Rpx / pl.g0, Lmax / pl.g0);
+      // the same scale for both arrows at every setting; an arrow that would run past the planet's centre (or past Lmax)
+      // is drawn up to there with two bars across it
+      // the scale is set from Earth's own disc in this canvas (the fit's px per km for Earth's radius, less its
+      // rounding), so Earth's surface arrow is always drawn in full
+      const cE = Math.min((st.w - 48) * 0.9 / (2.05 * R_EARTH + HMAX * 1.04), (st.h - 48) * 0.9 / (2.1 * R_EARTH));
+      const kEff = Math.min(kpx, 0.7 * cE * R_EARTH / G0_EARTH), Lcap = Math.min(Lmax, 0.95 * Rpx);
       const rb = Math.max(11, 0.02 * big);        // the test mass, drawn larger than life
       // the still r and g labels' boxes (fixed through a run): field lines stop short of them
       const cutX = cx + Rpx, cutStart = Math.max(v.x(R + p.height), cutX + rb);
@@ -5868,7 +5876,7 @@ Kit.sim({
 
       // the surface field g0, at a point on the surface, toward the centre
       const th = -0.85, sx = cx + Rpx * Math.cos(th), sy = cy + Rpx * Math.sin(th);
-      const sBox = fieldArrow(g, sx, sy, -Math.cos(th), -Math.sin(th), kEff * pl.g0, Infinity);
+      const sBox = fieldArrow(g, sx, sy, -Math.cos(th), -Math.sin(th), kEff * pl.g0, Lcap);
       g.region('surface field arrow', clip(g, { x: Math.min(sBox.x, sx - 10), y: Math.min(sBox.y, sy - 10), w: Math.max(sBox.w, 20), h: Math.max(sBox.h, 20) }));
       k2.callout(g, `g_0 = ${fmtG(pl.g0)} N/kg`, 'surface field arrow', { side: 'ne' });
 
@@ -5878,7 +5886,7 @@ Kit.sim({
       // the 1 kg test mass and the field on it
       k2.mat.paint(g.ctx, 'painted', { x: bx - rb, y: cy - rb, w: 2 * rb, h: 2 * rb }, { shape: 'circle', color: 'series2' });
       g.region('test mass', { x: bx - rb - 4, y: cy - rb - 4, w: 2 * rb + 8, h: 2 * rb + 8 });
-      const pBox = fieldArrow(g, bx, cy, -1, 0, kEff * q.gProbe, Infinity);
+      const pBox = fieldArrow(g, bx, cy, -1, 0, kEff * q.gProbe, Math.min(Lmax, 0.95 * (bx - cx)));
       g.region('field arrow at the probe', clip(g, pBox));
 
       // still labels: g at the probe (leader to the moving mass) and r
@@ -5904,7 +5912,8 @@ Kit.sim({
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const pl = planet(p), R = pl.R;
       const xmax = XLAD.find((x) => x >= (R + HMAX) * 1.04) || 50000;
-      const ymax = YLAD.find((y) => y >= pl.g0 * 1.12) || 2000;
+      const ymax = 12;                              // N/kg: one fixed field axis for every setting
+      const rTop = Math.sqrt(pl.GM / ymax) / 1e3;   // km: where the curve comes down through the top of the axis
       const v = g.view({ x0: 0, x1: xmax, y0: 0, y1: ymax }, g.inset(null, 14, 18, 46, 62));
       const xstep = xmax <= 25000 ? 5000 : 10000, xs = [];
       for (let x = 0; x <= xmax + 1; x += xstep) xs.push(x);
@@ -5933,15 +5942,22 @@ Kit.sim({
       // tutor hint: twice the surface distance, a quarter of the surface field
       if (kit.tutor && kit.tutor.quarterHint) {
         g.line(v.x(2 * R), v.y(0), v.x(2 * R), v.y(ymax), { color: 'reference', width: 1, dash: [6, 5] });
-        g.line(v.x(0), v.y(pl.g0 / 4), v.x(xmax), v.y(pl.g0 / 4), { color: 'reference', width: 1, dash: [6, 5] });
+        if (pl.g0 / 4 <= ymax) g.line(v.x(0), v.y(pl.g0 / 4), v.x(xmax), v.y(pl.g0 / 4), { color: 'reference', width: 1, dash: [6, 5] });
       }
 
       // the law outside the planet
-      g.plot(v, (r) => gAt(pl.GM, r), { x0: R, x1: xmax, color: 'primary', width: 2.5, samplesPerPx: 2 });
+      const xIn = Math.min(Math.max(R, rTop), xmax);
+      if (xIn < xmax) g.plot(v, (r) => gAt(pl.GM, r), { x0: xIn, x1: xmax, color: 'primary', width: 2.5, samplesPerPx: 2 });
+      if (xIn > R) {   // the stretch above the axis: a dashed line along the top edge with up-pointing ticks
+        const yT = v.y(ymax);
+        g.line(v.x(R), yT, v.x(xIn), yT, { color: 'primary', width: 2, dash: [5, 4] });
+        for (let x = v.x(R) + 6; x < v.x(xIn) - 4; x += 22) g.path([[x - 4, yT + 5], [x, yT + 1], [x + 4, yT + 5]], { color: 'primary', width: 1.5 });
+      }
 
       // the fall so far, and the test mass's point
-      if (s.t > 0 && s.r0Km > q.rKm) g.plot(v, (r) => gAt(pl.GM, r), { x0: q.rKm, x1: s.r0Km, color: 'series2', width: 4, alpha: 0.55 });
-      const dx = v.x(q.rKm), dy = v.y(q.gProbe);
+      const f0 = Math.max(q.rKm, rTop);
+      if (s.t > 0 && s.r0Km > f0) g.plot(v, (r) => gAt(pl.GM, r), { x0: f0, x1: s.r0Km, color: 'series2', width: 4, alpha: 0.55 });
+      const dx = v.x(q.rKm), dy = v.y(Math.min(q.gProbe, ymax));
       g.dot(dx, dy, 5, 'series2', true);
       if (s.landed) g.label('lands', dx + 9, dy, { anchor: 'w', size: 12, color: 'series2', avoid: true });
       g.region('probe point on graph', { x: dx - 10, y: dy - 10, w: 20, h: 20 });

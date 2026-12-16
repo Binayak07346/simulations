@@ -5872,9 +5872,9 @@ Kit.sim({
       g.region('switch', (sw && sw.bbox) || { x: swA[0], y: swA[1] - size * 0.5, w: swB[0] - swA[0], h: size * 0.6 });
       const Ishow = f.noLimit ? 300 : f.I;
       const aMax = ammeterRange(Ishow);
-      const am = safe(() => k2.part.meter(g, { a: amA, b: amB, r: mr, value: Math.min(Ishow, aMax), min: 0, max: aMax, unit: 'A' }));
+      const am = safe(() => k2.part.meter(g, { style: 'schematic', a: amA, b: amB, r: mr, value: Math.min(Ishow, aMax), min: 0, max: aMax, unit: 'A' }));
       g.region('ammeter', (am && am.bbox) || { x: amA[0], y: amA[1] - mr, w: amB[0] - amA[0], h: 2 * mr });
-      const vm = safe(() => k2.part.meter(g, { a: vmA, b: vmB, r: mr, value: f.noLimit ? 0 : f.V, min: 0, max: 10, unit: 'V' }));
+      const vm = safe(() => k2.part.meter(g, { style: 'schematic', a: vmA, b: vmB, r: mr, value: f.noLimit ? 0 : f.V, min: 0, max: 10, unit: 'V' }));
       g.region('voltmeter', (vm && vm.bbox) || { x: vmA[0], y: vmA[1] - mr, w: vmB[0] - vmA[0], h: 2 * mr });
 
       // conventional current: from + round the outside to −, then up through the battery
@@ -5887,13 +5887,16 @@ Kit.sim({
       const travel = Ltot > 0 ? (Idots * DOT_SPEED * q.t * v.len(1)) : 0;
       if (Ltot > 0) {
         const off = travel % gap;
+        // the charges pass through the ammeter: none drawn over its face
+        const amC = [(amA[0] + amB[0]) / 2, (amA[1] + amB[1]) / 2];
+        const inAm = (x, y) => Math.hypot(x - amC[0], y - amC[1]) < mr + 2;
         for (let d = off; d < Ltot; d += gap) {
           const [x, y] = alongPath(pts, d);
-          g.dot(x, y, 3.5, 'blue');
+          if (!inAm(x, y)) g.dot(x, y, 3.5, 'blue');
         }
         // one marked charge, starting at the + terminal, so the trip round the loop can be followed
         const [mx, my] = alongPath(pts, travel % Ltot);
-        g.dot(mx, my, 6.5, 'highlight', true);
+        if (!inAm(mx, my)) g.dot(mx, my, 6.5, 'highlight', true);
         g.region('marked charge', { x: mx - 9, y: my - 9, w: 18, h: 18 });
       }
       g.region('moving charges', { x: v.x(-0.1), y: v.y(YTOP) - 8, w: v.len(0.6), h: 16 });

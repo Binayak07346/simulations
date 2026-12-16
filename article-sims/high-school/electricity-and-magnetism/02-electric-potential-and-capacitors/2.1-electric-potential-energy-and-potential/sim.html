@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A proton (left, red) and a second charge (red if positive, blue if negative, grey if neutral) on one line. Each has a green velocity arrow, a red force arrow and a still speed label. A dimension line gives their centre-to-centre separation r, with a position scale in nm under it. The inset bars show the kinetic energy E<sub>k</sub>, the potential energy U<sub>E</sub> and their total, in eV. The graph card plots U<sub>E</sub> against r, with the total energy as a horizontal line and a dot at the present separation.</dd>
+  <dt>On screen</dt><dd>A proton (left, red) and a second charge (red if positive, blue if negative, grey if neutral) on one line. Each has a green velocity arrow, a red force arrow and a still speed label. A dimension line gives their centre-to-centre separation r, with a position scale in nm under it. The inset bars show the kinetic energy E<sub>k</sub>, the potential energy U<sub>E</sub> and their total, in eV. The graph card plots U<sub>E</sub> against r, with the total energy as a horizontal line and a dot at the present separation. The bars and the graph share one fixed energy scale, −4 to +6 eV; a value beyond it is cut at the edge with a break mark.</dd>
   <dt>Controls</dt><dd>Second charge: −2 e to +2 e (the left particle is always a proton). Starting separation: 0.5 to 5.0 nm. Outward launch speed of each particle: 0 to 30 km/s, given to both in opposite directions. Changing any of them puts the pair back at the start, paused. ▶ Play releases them.</dd>
   <dt>Measured</dt><dd>r from centre to centre in nm and speeds in km/s. Energies are in eV from U<sub>E</sub> = kq<sub>1</sub>q<sub>2</sub>/r, with ke² = 1.44 eV·nm, and E<sub>k</sub> = 2·½m<sub>pv</sub>², with both particles given the proton's mass. The motion is integrated step by step with velocity Verlet and shown slowed down. A run ends when r reaches 10 nm, when the particles touch, or after 4 ps of the pair's time.</dd>
 </dl></div>
@@ -5751,6 +5751,12 @@ function ranges(p, withEk) {
   const dec = step >= 1 ? 0 : (step === 0.25 ? 2 : 1);
   return { lo, hi, step, dec };
 }
+// ONE energy scale (eV) for the bars and the graph, the same for every setting; a value beyond it is cut with a break mark
+const EAX = { lo: -4, hi: 6, step: 2, dec: 0 };
+const inEAX = (e) => Math.max(EAX.lo, Math.min(EAX.hi, e));
+function brk(g, x0, x1, y, up) {                       // two slanted strokes across a bar or line cut at the scale's edge
+  for (const d of [24, 30]) { const yy = up ? y + d : y - d; g.line(x0 - 3, yy + 4, x1 + 3, yy - 4, { color: 'ink', width: 2 }); }
+}
 function fmt(kit, v, d, u, o) { return kit.fmt ? kit.fmt(v, d, u, o) : (v.toFixed(d) + ' ' + u); }
 function clip(g, r, fn) { const c = g.ctx; c.save(); c.beginPath(); c.rect(r.x, r.y, r.w, r.h); c.clip(); fn(); c.restore(); }
 function drawCharge(g, x, y, R, qe) {
@@ -5930,13 +5936,14 @@ Kit.sim({
 
     graph(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const c = setup(p), Rg = ranges(p, false);
+      const c = setup(p), Rg = EAX;
       const rect = g.inset(null, 14, 16, 46, 62);
       const v = g.view({ x0: 0, x1: 10.5, y0: Rg.lo, y1: Rg.hi }, rect);
       g.axes(v, { x: { step: 2, labels: 2, title: 'separation (nm)', grid: 2, decimals: 0 },
                   y: { step: Rg.step, labels: Rg.step, title: 'energy (eV)', grid: Rg.step, decimals: Rg.dec } });
       g.line(v.x(0), v.y(0), v.x(10.5), v.y(0), { color: 'inkMid', width: 1 });
-      const span = Rg.hi - Rg.lo;
+      const span = Rg.hi - Rg.lo, Eout = c.E > Rg.hi || c.E < Rg.lo;
+      const Ey = c.E > Rg.hi ? v.y(Rg.hi) + 1 : c.E < Rg.lo ? v.y(Rg.lo) - 1 : v.y(c.E);
       const clampU = (y) => Math.max(Rg.lo - span, Math.min(Rg.hi + span, y));
       const Uof = (K) => (r) => clampU(K / Math.max(r, 0.02));
 
@@ -5952,37 +5959,40 @@ Kit.sim({
         // the potential energy curve: faint everywhere, bold where this run has been
         g.plot(v, Uof(c.K), { x0: 0.05, x1: 10.5, color: 'primary', width: 1.6, alpha: 0.55, samplesPerPx: 2 });
         if (s.rMax - s.rMin > 1e-3) g.plot(v, Uof(c.K), { x0: s.rMin, x1: s.rMax, color: 'primary', width: 2.8, samplesPerPx: 2 });
-        // the total energy line
-        g.line(v.x(0), v.y(c.E), v.x(10.5), v.y(c.E), { color: 'series2', width: 2 });
+        // the total energy line (at the scale's edge, cut, when it lies beyond it)
+        g.line(v.x(0), Ey, v.x(10.5), Ey, { color: 'series2', width: 2 });
       });
+      if (Eout) { const xb = v.x(6.6); g.line(xb - 3, Ey + 7, xb + 3, Ey - 7, { color: 'ink', width: 2 }); g.line(xb + 3, Ey + 7, xb + 9, Ey - 7, { color: 'ink', width: 2 }); }
 
-      const U = clampU(q.UeV), X = v.x(q.rNm);
-      if (q.EeV - q.UeV > 1e-6) g.line(X, v.y(U), X, v.y(c.E), { color: 'good', width: 3 });   // the gap: E_k
-      g.dot(X, v.y(U), 5, 'primary', true);
+      const U = inEAX(q.UeV), X = v.x(q.rNm);
+      if (q.EeV - q.UeV > 1e-6) g.line(X, v.y(U), X, Ey, { color: 'good', width: 3 });   // the gap: E_k
+      if (q.UeV > Rg.hi) g.polygon([[X, v.y(U) - 3], [X - 7, v.y(U) + 10], [X + 7, v.y(U) + 10]], { fill: 'primary' });      // above the scale
+      else if (q.UeV < Rg.lo) g.polygon([[X, v.y(U) + 3], [X - 7, v.y(U) - 10], [X + 7, v.y(U) - 10]], { fill: 'primary' }); // below the scale
+      else g.dot(X, v.y(U), 5, 'primary', true);
 
       // the turning point: marked when it happens (or forecast by the tutor)
       const fc = kit.tutor && kit.tutor.forecast;
       if (s.turned) {
-        g.dot(v.x(s.rTurn), v.y(c.E), 5, 'primary', true);
-        g.label('turns back', v.x(s.rTurn), v.y(c.E) - 8, { anchor: 's', size: 12, color: 'primary', backing: true, avoid: true });
+        g.dot(v.x(s.rTurn), Ey, 5, 'primary', true);
+        g.label('turns back', v.x(s.rTurn), Ey - 8, { anchor: 's', size: 12, color: 'primary', backing: true, avoid: true });
       } else if (fc && isFinite(c.rTurn) && c.rTurn <= 10.5) {
-        g.circle(v.x(c.rTurn), v.y(c.E), 5, { color: 'primary', width: 2 });
+        g.circle(v.x(c.rTurn), Ey, 5, { color: 'primary', width: 2 });
       }
       if (s.met) g.label('they meet', v.x(R_MEET) + 8, v.y(U), { anchor: 'w', size: 12, color: 'primary', backing: true, avoid: true });
       if (s.far && c.E < 0) g.label('still bound: turns back at ' + fmt(kit, c.rTurn, 1, 'nm'), v.x(10.3), v.y(c.E) + 6, { anchor: 'ne', size: 12, color: 'primary', backing: true, avoid: true });
 
-      g.label('total energy', v.x(10.3), v.y(c.E) - 4, { anchor: 'se', size: 12, color: 'series2', backing: true, avoid: true });
+      g.label('total energy', v.x(10.3), c.E > Rg.hi ? Ey + 4 : Ey - 4, { anchor: c.E > Rg.hi ? 'ne' : 'se', size: 12, color: 'series2', backing: true, avoid: true });
       const yl = clampU(c.K / 7);
       g.label('potential energy', v.x(7), v.y(yl) + (c.K >= 0 ? -6 : 6), { anchor: c.K >= 0 ? 's' : 'n', size: 12, color: 'primary', backing: true, avoid: true });
 
       g.region('potential energy curve', v.rect);
-      g.region('total energy line', { x: v.rect.x, y: v.y(c.E) - 8, w: v.rect.w, h: 16 });
+      g.region('total energy line', { x: v.rect.x, y: Ey - 8, w: v.rect.w, h: 16 });
       g.region('dot on the curve', { x: X - 9, y: v.y(U) - 9, w: 18, h: 18 });
     },
 
     bars(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const c = setup(p), Rb = ranges(p, true);
+      const c = setup(p), Rb = EAX;
       const rect = g.inset(null, 12, 12, 40, 58);
       const v = g.view({ x0: 0, x1: 3, y0: Rb.lo, y1: Rb.hi }, rect);
       g.axes(v, { x: { labels: false, step: 3 }, y: { step: Rb.step, labels: Rb.step, title: 'energy (eV)', decimals: Rb.dec }, grid: false });
@@ -5997,6 +6007,7 @@ Kit.sim({
         const xc = i + 0.5, x0 = v.x(xc - 0.27), w = v.x(xc + 0.27) - x0;
         const y0 = v.y(0), y1 = v.y(clampE(val)), top = Math.min(y0, y1), h = Math.abs(y1 - y0);
         if (h > 0.5) g.rect(x0, top, w, h, { fill: role, color: role, radius: 2 });
+        if (val > Rb.hi || val < Rb.lo) brk(g, x0, x0 + w, y1, val > Rb.hi);   // cut at the scale's edge
         if (i < 2 && s.t > 0) {                            // where this bar stood at release
           const ys = v.y(clampE(start));
           g.path([[x0, y0], [x0, ys], [x0 + w, ys], [x0 + w, y0]], { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 });
@@ -6004,8 +6015,8 @@ Kit.sim({
         const shown = Math.abs(val) < 0.005 ? 0 : val;
         const t = (shown < 0 ? '−' : signed && shown > 0 ? '+' : '') + Math.abs(shown).toFixed(2) + ' eV';
         const yRel = (i < 2 && s.t > 0) ? v.y(clampE(start)) : y1;
-        if (val >= 0) g.label(t, v.x(xc), Math.min(y1, yRel, y0) - 4, { anchor: 's', size: 12, color: 'ink', font: 'mono', backing: true });
-        else g.label(t, v.x(xc), Math.max(y1, yRel, y0) + 4, { anchor: 'n', size: 12, color: 'ink', font: 'mono', backing: true });
+        if (val >= 0) g.label(t, v.x(xc), Math.max(rect.y + 14, Math.min(y1, yRel, y0) - 4), { anchor: 's', size: 12, color: 'ink', font: 'mono', backing: true });
+        else g.label(t, v.x(xc), Math.min(rect.y + rect.h - 14, Math.max(y1, yRel, y0) + 4), { anchor: 'n', size: 12, color: 'ink', font: 'mono', backing: true });
         g.label(name, v.x(xc), rect.y + rect.h + 6, { anchor: 'n', size: 12, color: 'inkMid' });
         const yTop = Math.min(top, y0) - 20, yBot = Math.max(top + h, y0) + 20;
         g.region(reg, { x: x0 - 6, y: yTop, w: w + 12, h: yBot - yTop });

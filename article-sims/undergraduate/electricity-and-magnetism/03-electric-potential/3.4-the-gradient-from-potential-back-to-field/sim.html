@@ -5757,7 +5757,8 @@ function niceUp(x, ms) {
   for (const m of ms) if (m * e >= x * (1 - 1e-9)) return m * e;
   return 10 * e;
 }
-const meterRange = (EmagVm) => niceUp(1.15 * EmagVm * DL * 0.01, [1, 2, 5, 10]);
+const METER_V = 20, GRAPH_KV = 8;                          // fixed full scales, set by the landing view; larger values pin / clip
+const meterRange = () => METER_V;
 
 // ---- the equipotential map: marching squares once, in world cm ----
 let MAP = null;
@@ -5877,13 +5878,26 @@ function solid(g, k2, pts, mat, color) {
   ctx.strokeStyle = k2.mat.stroke(mat) || g.rgba('inkMid', 1); ctx.lineWidth = 1.2; ctx.stroke();
   ctx.restore();
 }
+const clipKV = (c) => Math.max(-GRAPH_KV, Math.min(GRAPH_KV, c));
 function traceRuns(g, v, pp, visited, st) {
-  let run = null;
+  let run = null, cut = null;
+  const yc = (a) => v.y(clipKV(compKV(pp, a)));
   for (let i = 0; i < 360; i++) {
     if (!visited[i]) continue;
     if (!run) run = [];
-    run.push([v.x(i), v.y(compKV(pp, i))], [v.x(i + 0.5), v.y(compKV(pp, i + 0.5))]);
-    if (i === 359 || !visited[i + 1]) { run.push([v.x(i + 1), v.y(compKV(pp, i + 1))]); g.path(run, st); run = null; }
+    run.push([v.x(i), yc(i)], [v.x(i + 0.5), yc(i + 0.5)]);
+    if (i === 359 || !visited[i + 1]) { run.push([v.x(i + 1), yc(i + 1)]); g.path(run, st); run = null; }
+  }
+  // a stretch beyond the fixed scale runs along the card's edge: a break mark at its middle says it is cut off there
+  for (let i = 0; i <= 360; i++) {
+    const c = i < 360 && visited[i] ? compKV(pp, i + 0.5) : 0, over = Math.abs(c) > GRAPH_KV ? Math.sign(c) : 0;
+    if (over && !cut) cut = { a: i, sg: over };
+    if (cut && (!over || over !== cut.sg)) {
+      const X = v.x((cut.a + i) / 2), Y = v.y(cut.sg * GRAPH_KV), ctx = g.ctx;
+      ctx.save(); ctx.fillStyle = PAL.card.light; ctx.fillRect(X - 4, Y - 7, 8, 14); ctx.restore();
+      for (const dx of [-4, 4]) g.line(X + dx - 3, Y + 6, X + dx + 3, Y - 6, { color: st.color || 'primary', width: 1.6 });
+      cut = over ? { a: i, sg: over } : null;
+    }
   }
 }
 
@@ -6056,9 +6070,7 @@ Kit.sim({
     sweep(g, s, p, q, kit) {
       const tut = kit.tutor || {}, kept = kit.kept;
       const keptOk = !!(kept && kept.p && kept.s && kept.s.visited);
-      let Emax = q.fieldKV;
-      if (keptOk && kept.q && kept.q.fieldKV) Emax = Math.max(Emax, kept.q.fieldKV);
-      const Y = niceUp(1.15 * Emax, [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]);
+      const Y = GRAPH_KV;                                     // one vertical scale for every probe position
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });             // the graph card's own light ground
       const r = g.inset(null, 22, 16, 46, 62);
       const v = g.view({ x0: 0, x1: 360, y0: -Y, y1: Y }, r);
@@ -6067,7 +6079,7 @@ Kit.sim({
                   y: { labels: [-Y, -Y / 2, 0, Y / 2, Y], format: fmtY, title: 'field along step (kV/m)', grid: Y / 2 } });
       g.line(v.x(0), v.y(0), v.x(360), v.y(0), { color: 'neutral', width: 1 });
       g.region('component graph', v.rect);
-      if (tut.forecast) g.plot(v, (a) => compKV(p, a), { x0: 0, x1: 360, color: 'neutral', width: 1.5, dash: [6, 5] });
+      if (tut.forecast) g.plot(v, (a) => clipKV(compKV(p, a)), { x0: 0, x1: 360, color: 'neutral', width: 1.5, dash: [6, 5] });
       if (keptOk) {
         traceRuns(g, v, kept.p, kept.s.visited, Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}));
         if (g.drewKept) g.drewKept(v.rect);
@@ -6079,8 +6091,8 @@ Kit.sim({
       const Ea = q.fieldAngleDeg;
       g.region('peak of the sweep', { x: v.x(Ea) - 10, y: v.rect.y, w: 20, h: v.rect.h });
       if (showMarks && s.visited[Math.floor(Ea) % 360]) {
-        g.dot(v.x(Ea), v.y(q.fieldKV), 5, 'secondary');
-        g.label('field strength', v.x(Ea), v.y(q.fieldKV) - 10, { anchor: 's', size: 12, color: 'secondary', backing: true, avoid: true });
+        g.dot(v.x(Ea), v.y(clipKV(q.fieldKV)), 5, 'secondary');
+        g.label('field strength', v.x(Ea), v.y(clipKV(q.fieldKV)) - 10, { anchor: 's', size: 12, color: 'secondary', backing: true, avoid: true });
       }
       const zs = [mod360(Ea + 90), mod360(Ea - 90)];
       g.region('zero of the reading', { x: v.x(zs[0]) - 10, y: v.rect.y, w: 20, h: v.rect.h });
@@ -6090,7 +6102,7 @@ Kit.sim({
         g.dot(v.x(z), v.y(0), 5, 'ink');
         if (!labelled) { g.label('along the equipotential', v.x(z), v.y(0) + 8, { anchor: 'n', size: 12, color: 'inkMid', backing: true, avoid: true }); labelled = true; }
       }
-      const X = v.x(q.tipAngleDeg), Yd = v.y(q.compKV);
+      const X = v.x(q.tipAngleDeg), Yd = v.y(clipKV(q.compKV));
       g.dot(X, Yd, 5, 'primary', true);
       g.region('current angle dot', { x: X - 9, y: Yd - 9, w: 18, h: 18 });
       g.pickArea('peak', v.rect, { view: v, axis: 'x', snap: 1, accept: (a) => Math.abs(wrap180(a - Ea)) <= 8, within: 12 });

@@ -5755,8 +5755,21 @@ function phys(th1Deg, th2Deg, m) {
   const T1 = W * Math.cos(b) / den, T2 = W * Math.cos(a) / den;
   return { W, T1, T2, across1: T1 * Math.cos(a), across2: T2 * Math.cos(b), up1: T1 * Math.sin(a), up2: T2 * Math.sin(b) };
 }
-// arrow scale (m of scene per N) from the current settings, on a 1.25 ladder so the longest arrow is about 0.44-0.55 m
-function arrowScale(p) { const r = phys(p.leftAngle, p.rightAngle, p.mass); return ladderFloor(0.55 / Math.max(r.W, r.T1, r.T2)); }
+// arrow scale (m of scene per N): ONE fixed scale at every setting; a force longer than ARROW_MAX (50 N) is drawn
+// ARROW_MAX long with a break mark across its shaft
+const K_ARROW = 0.01, ARROW_MAX = 0.5;
+function arrowScale(p) { return K_ARROW; }
+// a break mark: two slanted bars across the middle of a segment (the force is larger than drawn)
+function brk(g, x0, y0, x1, y1, color, half) {
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy); if (L < 24) return;
+  const ux = dx / L, uy = dy / L, nx = -uy, ny = ux, mx = x0 + dx * 0.5, my = y0 + dy * 0.5;
+  for (const o of [-4, 4]) {
+    const bx = mx + ux * o, by = my + uy * o;
+    const a = [bx - nx * half - ux * 3, by - ny * half - uy * 3], b = [bx + nx * half + ux * 3, by + ny * half + uy * 3];
+    g.line(a[0], a[1], b[0], b[1], { color: '#ffffff', width: 5 });
+    g.line(a[0], a[1], b[0], b[1], { color, width: 2 });
+  }
+}
 // the jack lowering: the weight sinks with it until the strings are taut, then the strings take the load
 function release(rel) {
   const jackDrop = 0.06 * smooth(rel), weightDrop = Math.min(jackDrop, RAISE);
@@ -5947,13 +5960,16 @@ Kit.sim({
       const showC = tut.components !== false;
       let maxH = 0, maxV = 0;
       for (const sd of sides) {
-        const hx = v.len(sd.across * kN), vy = v.len(sd.up * kN), ex = K.x + sd.sg * hx;
+        // a capped pull keeps its parts at the corner of the drawn arrow, and they carry the break mark too
+        sd.f = Math.min(1, ARROW_MAX / Math.max(1e-9, sd.pull * kN));
+        const hx = v.len(sd.across * kN * sd.f), vy = v.len(sd.up * kN * sd.f), ex = K.x + sd.sg * hx;
         maxH = Math.max(maxH, hx); maxV = Math.max(maxV, vy);
         if (showC && lam > 0.005) {
           g.line(K.x, K.y, ex, K.y, { color: sd.role, width: 2, dash: [6, 4] });
           if (hx > 14) g.arrow(ex - sd.sg * 8, K.y, ex, K.y, { color: sd.role, width: 2, head: 8 });
           g.line(ex, K.y, ex, K.y - vy, { color: sd.role, width: 2, dash: [6, 4] });
           if (vy > 14) g.arrow(ex, K.y - vy + 8, ex, K.y - vy, { color: sd.role, width: 2, head: 8 });
+          if (sd.f < 1) { brk(g, K.x, K.y, ex - sd.sg * 8, K.y, sd.role, 6); brk(g, ex, K.y, ex, K.y - vy + 8, sd.role, 6); }
           if (tut.componentValues) {
             g.label(kit.fmt(sd.across, 1, 'N'), K.x + sd.sg * hx / 2, K.y + 8, { anchor: 'n', size: 12, color: sd.role, backing: true, avoid: true });
             g.label(kit.fmt(sd.up, 1, 'N'), ex + sd.sg * 6, K.y - vy / 2, { anchor: sd.sg < 0 ? 'e' : 'w', size: 12, color: sd.role, backing: true, avoid: true });
@@ -5967,13 +5983,15 @@ Kit.sim({
 
       // the forces on the knot, to one scale
       for (const sd of sides) {
-        const len = v.len(sd.pull * kN);
+        const len = v.len(Math.min(sd.pull * kN, ARROW_MAX));
         if (lam > 0.005 && len > 1) g.arrow(K.x, K.y, K.x + sd.dx * len, K.y + sd.dy * len, { color: sd.role, width: 4, head: 12 });
+        if (lam > 0.005 && sd.pull * kN > ARROW_MAX) brk(g, K.x, K.y, K.x + sd.dx * (len - 12), K.y + sd.dy * (len - 12), sd.role, 8);
         const lr = Math.max(len, v.len(0.1));
         g.region(sd.key + ' pull arrow', bbox([[K.x, K.y], [K.x + sd.dx * lr, K.y + sd.dy * lr]], 8));
       }
-      const lenW = v.len(q.cordPull * kN);
+      const lenW = v.len(Math.min(q.cordPull * kN, ARROW_MAX));
       if (lam > 0.005 && lenW > 1) g.arrow(K.x, K.y, K.x, K.y + lenW, { color: 'bad', width: 4, head: 12 });
+      if (lam > 0.005 && q.cordPull * kN > ARROW_MAX) brk(g, K.x, K.y, K.x, K.y + lenW - 12, 'bad', 8);
       g.region('weight arrow', { x: K.x - 10, y: K.y, w: 20, h: Math.max(lenW, v.len(0.1)) });
 
       // the knot
@@ -6004,13 +6022,18 @@ Kit.sim({
       const r = g.inset(null, 22, 26, 22, 26);
       g.region('triangle of forces', r);
       const tg = phys(p.leftAngle, p.rightAngle, p.mass);
-      const kt = ladderFloor(Math.min(0.5 * r.w / Math.max(tg.across1, 1e-6), 0.7 * r.h / tg.W));   // px per N, from the settings; room left for the named labels
+      // px per N: ONE fixed scale at every setting (the room, with space left for the named labels, holds 48 N across and 50 N down);
+      // a triangle too large for the room is drawn shrunk to fit, every side with a break mark
+      const kt0 = Math.min(0.5 * r.w / 48, 0.7 * r.h / 50);
+      const fit = Math.min(1, 0.5 * r.w / Math.max(tg.across1 * kt0, 1e-6), 0.7 * r.h / (tg.W * kt0));
+      const kt = kt0 * fit, broken = fit < 0.999;
       const cx = r.x + r.w * 0.55, cy = r.y + r.h / 2;
       if (q.loadShare < 0.01) {
         // before the strings take the load: only the weight, the first side of the triangle, dashed until it acts
         const A0 = [cx - tg.across1 * kt / 2, cy - tg.W * kt / 2], yb = A0[1] + tg.W * kt;
         g.line(A0[0], A0[1], A0[0], yb - 10, { color: 'bad', width: 2.5, dash: [6, 4] });
         g.arrow(A0[0], yb - 12, A0[0], yb, { color: 'bad', width: 2.5, head: 10 });
+        if (broken) brk(g, A0[0], A0[1], A0[0], yb - 10, 'bad', 7);
         g.label('weight ' + kit.fmt(tg.W, 1, 'N'), A0[0] - 8, (A0[1] + yb) / 2, { anchor: 'e', size: 13, color: 'bad', avoid: true });
         return;
       }
@@ -6020,6 +6043,7 @@ Kit.sim({
       g.arrow(A[0], A[1], B[0], B[1], { color: 'bad', width: 3, head: 10 });
       g.arrow(B[0], B[1], C[0], C[1], { color: 'series2', width: 3, head: 10 });
       g.arrow(C[0], C[1], A[0], A[1], { color: 'series1', width: 3, head: 10 });
+      if (broken) { brk(g, A[0], A[1], B[0], B[1], 'bad', 7); brk(g, B[0], B[1], C[0], C[1], 'series2', 7); brk(g, C[0], C[1], A[0], A[1], 'series1', 7); }
       g.label('weight ' + kit.fmt(W, 1, 'N'), A[0] - 8, (A[1] + B[1]) / 2, { anchor: 'e', size: 13, color: 'bad', avoid: true });
       g.label('right string ' + kit.fmt(q.rightPull, 1, 'N'), (B[0] + C[0]) / 2 + 6, (B[1] + C[1]) / 2 + 6, { anchor: 'nw', size: 13, color: 'series2', avoid: true });
       g.label('left string ' + kit.fmt(q.leftPull, 1, 'N'), (C[0] + A[0]) / 2 + 6, (C[1] + A[1]) / 2 - 6, { anchor: 'sw', size: 13, color: 'series1', avoid: true });

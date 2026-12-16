@@ -5879,12 +5879,12 @@ Kit.sim({
       const ys = niceStep(box.y1 / 6);
       let topVal = Math.floor(box.y1 * 0.9 / ys) * ys; if (topVal < ys) topVal = ys;
       const PX = X0 - (h > 0 ? Math.max(Wp, r) : r) - 26;
-      const postTop = yc(topVal) - 8;
+      const postTop = v.y(topVal) - 8;               // the scale reads from the ground: its 0 on the grass, the platform top on its height
       const postRect = { x: PX - 8, y: postTop, w: 16, h: Y - postTop };
       k2.mat.paint(g.ctx, 'ceramic', postRect, { shape: 'rect' });
       const nY = Math.round(topVal / ys);
       for (let i = 0; i <= nY * 2; i++) {
-        const yy = yc(i * ys / 2), major = i % 2 === 0;
+        const yy = v.y(i * ys / 2), major = i % 2 === 0;
         g.line(PX + 8 - (major ? 9 : 5), yy, PX + 8, yy, { color: 'inkMid', width: 1 });
         if (major) g.label(num(i * ys / 2) + (i === nY * 2 ? ' m' : ''), PX - 12, yy, { size: 12, anchor: 'e', color: 'inkMid', font: 'mono' });
       }
@@ -5946,9 +5946,10 @@ Kit.sim({
       c.save(); c.beginPath(); c.ellipse(bx, Y - 1, 10, 3.6, 0, 0, Math.PI * 2);
       c.fillStyle = g.rgba('series2', 0.9); c.fill(); c.restore();
       g.region('ground marker', { x: bx - 13, y: Y - 8, w: 26, h: 14 });
-      if (bx - r - 4 > PX + 22) g.line(PX + 20, by, bx - r - 3, by, { color: 'neutral', width: 1, dash: [2, 4], alpha: 0.7 });
-      g.polygon([[PX + 8, by], [PX + 19, by - 6.5], [PX + 19, by + 6.5]], { fill: 'series3', color: 'series3' });
-      g.region('height marker', { x: PX + 5, y: by - 9, w: 18, h: 18 });
+      const hy = by + r;                             // the height is the ball's bottom (it rests on the platform and lands on the grass)
+      if (bx - r - 4 > PX + 22) g.line(PX + 20, hy, bx - 3, hy, { color: 'neutral', width: 1, dash: [2, 4], alpha: 0.7 });
+      g.polygon([[PX + 8, hy], [PX + 19, hy - 6.5], [PX + 19, hy + 6.5]], { fill: 'series3', color: 'series3' });
+      g.region('height marker', { x: PX + 5, y: hy - 9, w: 18, h: 18 });
 
       // results where they happen, after their events
       if (showResults && q.passedTop) {

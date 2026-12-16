@@ -5906,8 +5906,8 @@ Kit.sim({
       g.region('sound level meter', { x: micX - mr, y: by, w: bx + bw - (micX - mr), h: Y - by });
 
       // still names beside the still parts
-      k2.callout(g, 'speakers', 'speakers', { side: 'n' });
-      k2.callout(g, 'sound-level meter', { x: bx, y: by + bh * 0.7, w: bw, h: bh * 0.3 }, { side: 'e', avoid: [{ x: micX - mr - 2, y: srcY - mr - 2, w: bx - micX + mr + 6, h: 2 * mr + 4 }, { x: dx - 2, y: dy - 2, w: dw + 4, h: dh + 4 }] });
+      k2.callout(g, 'speakers', { x: cx0 - 3, y: cy0 - 3, w: cw + 6, h: ch + 6 }, { side: 'n', avoid: [{ x: poleX - spread, y: cy0 + ch, w: 2 * spread, h: Y - cy0 - ch }] });
+      k2.callout(g, 'sound-level meter', { x: bx, y: by + bh * 0.7, w: bw, h: bh * 0.3 }, { side: 'e', avoid: [{ x: micX - mr - 2, y: srcY - mr - 2, w: bx - micX + mr + 6, h: 2 * mr + 4 }, { x: dx - 2, y: dy - 2, w: dw + 4, h: dh + 4 }, { x: stg.x, y: by - 40, w: Math.max(1, micX - mr - stg.x), h: Y - by + 40 }, { x: bx - 10, y: by + bh, w: bw + 20, h: Y - by - bh }] });
       const a = -0.55, rr = 4.5;
       k2.callout(g, 'sound waves', { x: srcX + rr * m * Math.cos(a), y: srcY + rr * m * Math.sin(a) }, { side: 'ne' });
     },

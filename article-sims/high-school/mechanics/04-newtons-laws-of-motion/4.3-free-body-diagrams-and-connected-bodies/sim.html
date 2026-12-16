@@ -5764,7 +5764,7 @@ Kit.sim({
       const k2 = kit.k2, ctx = g.ctx;
       const bs = blockSize(p.m2);
       const wLen = q.weightN * M_PER_N;
-      const below = Math.max(0.12, wLen + 0.05);       // room under the floor line for the weight arrow at landing
+      const below = 2.0 * G * M_PER_N + 0.05;          // room under the floor line for the heaviest block's (2.0 kg) weight arrow at landing: one view, so one arrow scale, at every setting
       const v = k2.fit(g, [{ x0: TABLE_L - 0.1, x1: PULLEY_X + PULLEY_R + 0.6, y0: -FLOOR - below, y1: 0.40 }], { fill: 0.92 });
       k2.setting(g, 'lab', { floorY: v.y(-FLOOR), variant: 'floor' });
 
@@ -5874,9 +5874,23 @@ Kit.sim({
       const top = 28, foot = showNet ? 34 : 12;
       const cy = top + (H - top - foot) / 2;
       const availV = Math.max(10, (H - top - foot) / 2 - 16);
-      const availH = Math.max(10, W / 4 - 34);
-      // one scale for both diagrams, fixed by the settings (never by the run)
-      const k = Math.min(availV / Math.max(p.m1 * G, p.m2 * G), availH / (p.m2 * G), 9);
+      const availH = Math.max(10, W / 4 - 30);
+      // ONE fixed scale (px per N) for both diagrams at every setting: 11.5 N fills the room up or down, 7 N sideways;
+      // a larger force is drawn to the room's edge with a break mark across its shaft
+      const k = Math.min(availV / 11.5, availH / 7, 9);
+      const farrow = (x0, y0, ux, uy, F, room, color) => {
+        const want = F * k, len = Math.min(want, room);
+        g.arrow(x0, y0, x0 + ux * len, y0 + uy * len, { color, width: 3, head: 10 });
+        if (want > room + 0.5) {
+          const m = len * 0.45, nx = -uy, ny = ux;
+          g.line(x0 + ux * (m - 4), y0 + uy * (m - 4), x0 + ux * (m + 4), y0 + uy * (m + 4), { color: PAL.card, width: 7 });
+          for (const o of [-4, 4]) {
+            const bx = x0 + ux * (m + o), by = y0 + uy * (m + o);
+            g.line(bx - nx * 6 - ux * 3, by - ny * 6 - uy * 3, bx + nx * 6 + ux * 3, by + ny * 6 + uy * 3, { color, width: 2 });
+          }
+        }
+        return len;
+      };
       const c1 = W * 0.25, c2 = W * 0.75;
       const f = (x) => nf(kit, x);
 
@@ -5884,16 +5898,15 @@ Kit.sim({
       const cw = 44, ch = 26;
       g.rect(c1 - cw / 2, cy - ch / 2, cw, ch, { fill: 'series1', radius: 4 });
       g.label('cart', c1, 6, { anchor: 'n', color: 'inkMid', size: 13 });
-      const nL = q.normalN * k, gL = q.cartWeightN * k, tL = q.tensionN * k;
-      g.arrow(c1, cy - ch / 2, c1, cy - ch / 2 - nL, { color: 'inkMid', width: 3, head: 10 });
+      const roomV = availV, roomVb = availV, roomH = availH;
+      const nL = farrow(c1, cy - ch / 2, 0, -1, q.normalN, roomV, 'inkMid');
       g.label('F_N ' + f(q.normalN), c1 + 6, cy - ch / 2 - nL, { anchor: 'w', size: 12, color: 'inkMid' });
-      g.arrow(c1, cy + ch / 2, c1, cy + ch / 2 + gL, { color: 'bad', width: 3, head: 10 });
+      const gL = farrow(c1, cy + ch / 2, 0, 1, q.cartWeightN, roomV, 'bad');
       g.label('F_g ' + f(q.cartWeightN), c1 + 6, cy + ch / 2 + gL, { anchor: 'w', size: 12, color: 'bad' });
-      g.arrow(c1 + cw / 2, cy, c1 + cw / 2 + tL, cy, { color: 'primary', width: 3, head: 10 });
+      const tL = farrow(c1 + cw / 2, cy, 1, 0, q.tensionN, roomH, 'primary');
       g.label('F_T ' + f(q.tensionN), c1 + cw / 2 + tL / 2 + 4, cy - 6, { anchor: 's', size: 12, color: 'primary' });
       if (q.catchN > 0) {
-        const cL = q.catchN * k;
-        g.arrow(c1 - cw / 2, cy, c1 - cw / 2 - cL, cy, { color: 'inkMid', width: 3, head: 10 });
+        const cL = farrow(c1 - cw / 2, cy, -1, 0, q.catchN, roomH, 'inkMid');
         g.label('catch ' + f(q.catchN), c1 - cw / 2 - cL / 2 - 4, cy - 6, { anchor: 's', size: 12, color: 'inkMid' });
       }
       g.region('cart diagram', { x: 4, y: 2, w: W / 2 - 8, h: H - 4 });
@@ -5902,10 +5915,9 @@ Kit.sim({
       const bw = 30;
       g.rect(c2 - bw / 2, cy - bw / 2, bw, bw, { fill: 'series2', radius: 3 });
       g.label('block', c2, 6, { anchor: 'n', color: 'inkMid', size: 13 });
-      const wL = q.weightN * k;
-      g.arrow(c2, cy - bw / 2, c2, cy - bw / 2 - tL, { color: 'primary', width: 3, head: 10 });
-      g.label('F_T ' + f(q.tensionN), c2 + 6, cy - bw / 2 - tL, { anchor: 'w', size: 12, color: 'primary' });
-      g.arrow(c2, cy + bw / 2, c2, cy + bw / 2 + wL, { color: 'bad', width: 3, head: 10 });
+      const tLb = farrow(c2, cy - bw / 2, 0, -1, q.tensionN, roomVb, 'primary');
+      g.label('F_T ' + f(q.tensionN), c2 + 6, cy - bw / 2 - tLb, { anchor: 'w', size: 12, color: 'primary' });
+      const wL = farrow(c2, cy + bw / 2, 0, 1, q.weightN, roomVb, 'bad');
       g.label('F_g ' + f(q.weightN), c2 + 6, cy + bw / 2 + wL, { anchor: 'w', size: 12, color: 'bad' });
       g.region('block diagram', { x: W / 2 + 4, y: 2, w: W / 2 - 8, h: H - 4 });
 

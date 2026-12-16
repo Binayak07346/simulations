@@ -5951,11 +5951,22 @@ Kit.sim({
         ctx.save(); ctx.globalAlpha = fade;
         k2.mat.paint(ctx, 'painted', win, { shape: 'round', color: 'neutral' });
         ctx.beginPath(); ctx.rect(win.x, win.y, win.w, win.h); ctx.clip();
-        ctx.globalCompositeOperation = 'lighter';
-        for (const r of P.rays) {
-          const col = specRGB(r.lam), y = map(r.P3[1]);
-          ctx.fillStyle = rgba(col, many ? 0.55 : 1); ctx.fillRect(win.x + 12, y - 2.6, win.w - 24, 5.2);
-          ctx.fillStyle = rgba(col, 0.12); ctx.fillRect(win.x + 9, y - 5, win.w - 18, 10);
+        const ys = P.rays.map((r) => map(r.P3[1])), nR = ys.length;
+        if (many && Math.abs(ys[nR - 1] - ys[0]) >= 3) {
+          // white light: one continuous band, each height painted in the one colour that lands there (laid on, not added)
+          for (const i of [0, nR - 1]) { ctx.fillStyle = rgba(specRGB(P.rays[i].lam), 1); ctx.fillRect(win.x + 12, ys[i] - 2.6, win.w - 24, 5.2); }
+          for (let i = 0; i < nR - 1; i++) {
+            const ya = ys[i], yb = ys[i + 1], gr = ctx.createLinearGradient(0, ya, 0, yb === ya ? ya + 0.01 : yb);
+            gr.addColorStop(0, rgba(specRGB(P.rays[i].lam), 1)); gr.addColorStop(1, rgba(specRGB(P.rays[i + 1].lam), 1));
+            ctx.fillStyle = gr; ctx.fillRect(win.x + 12, Math.min(ya, yb) - 0.5, win.w - 24, Math.abs(yb - ya) + 1);
+          }
+        } else {
+          ctx.globalCompositeOperation = 'lighter';
+          for (const r of P.rays) {
+            const col = specRGB(r.lam), y = map(r.P3[1]);
+            ctx.fillStyle = rgba(col, many ? 0.55 : 1); ctx.fillRect(win.x + 12, y - 2.6, win.w - 24, 5.2);
+            ctx.fillStyle = rgba(col, 0.12); ctx.fillRect(win.x + 9, y - 5, win.w - 18, 10);
+          }
         }
         ctx.restore();
         for (const lam of [LAM_R, LAM_V]) {

@@ -5780,6 +5780,9 @@ const RATE = T_END / 4;     // circuit seconds per platform second: 2 ms in 8 s 
 const DIV_T = 2e-4;         // s per horizontal division
 const DIV_V = 2.5;          // V per vertical division (+/-10 V in 8 divisions)
 const EBAR = 27.5;          // uJ: the bars' shared full scale (the largest start, 1/2 * 500 nF * (10 V)^2 = 25 uJ, fits)
+const TUBE_FULL = 25;       // uJ: one fixed full scale for the energy tubes and the energy graph at every setting: the largest starting energy, 1/2 * 500 nF * (10 V)^2, so nothing is ever clipped
+const I_FULL = 100;         // mA: the current arrow's one fixed scale, I_FULL = its longest length; more is capped with a break mark
+const DIV_I = 20;           // mA per vertical division: the scope's current channel, fixed for every setting
 const PAL = { card: { dark: '#f5f7fb', light: '#f5f7fb' } };   // the graph card's light ground in every theme
 // The run clock s.t is circuit time in MILLISECONDS (0 to 2 ms), so the published t visibly advances.
 
@@ -6018,7 +6021,7 @@ Kit.sim({
       for (let i = 0; i <= 50; i++) { const xx = vs.x(i / 5); g.line(xx, vs.y(0) - 3, xx, vs.y(0) + 3, { color: g.rgba('inkMid', 0.3), width: 1 }); }
       for (let j = -20; j <= 20; j++) { const yy = vs.y(j / 5); g.line(vs.x(5) - 3, yy, vs.x(5) + 3, yy, { color: g.rgba('inkMid', 0.3), width: 1 }); }
 
-      const tDiv = tc / DIV_T, sc2 = ch2Scale(M.ipk0MA);
+      const tDiv = tc / DIV_T, sc2 = DIV_I;
       ctx.save();
       ctx.beginPath(); ctx.rect(scr.x, scr.y, scr.w, scr.h); ctx.clip();
       if (tDiv > 0) {
@@ -6029,10 +6032,21 @@ Kit.sim({
           g.plot(vs, (x) => -env(x), { x0: 0, x1: tDiv, color: 'neutral', width: 1.5, dash: [6, 5], samplesPerPx: 1 });
         }
         g.plot(vs, (x) => M.at(x * DIV_T).iMA / sc2, { x0: 0, x1: tDiv, color: 'secondary', width: 1.6, samplesPerPx: 3 });
+        { // where the current runs off the screen, a heavy dashed stretch along the edge it left by
+          const nS = 240, lim = 4.35;
+          let run = null;
+          const flush = () => { if (run && run.b > run.a) g.line(vs.x(run.a), vs.y(run.sg * lim) + run.sg * 2, vs.x(run.b), vs.y(run.sg * lim) + run.sg * 2, { color: 'secondary', width: 4, dash: [5, 4] }); run = null; };
+          for (let i = 0; i <= nS; i++) {
+            const x = tDiv * i / nS, yv = M.at(x * DIV_T).iMA / sc2, sg = yv > lim ? 1 : yv < -lim ? -1 : 0;
+            if (sg && run && run.sg === sg) run.b = x;
+            else { flush(); if (sg) run = { a: x, b: x, sg }; }
+          }
+          flush();
+        }
         g.plot(vs, (x) => M.at(x * DIV_T).vC / DIV_V, { x0: 0, x1: tDiv, color: 'primary', width: 2.6, samplesPerPx: 3 });
         const tp = firstTrough(M);
         if (tc >= tp && tp <= T_END) g.dot(vs.x(tp / DIV_T), vs.y(-V0 * Math.exp(-M.a * tp) / DIV_V), 4.5, 'primary', true);
-        g.dot(vs.x(tDiv), vs.y(r.iMA / sc2), 3, 'secondary');
+        g.dot(vs.x(tDiv), vs.y(Math.max(-4.35, Math.min(4.35, r.iMA / sc2))), 3, 'secondary');
       }
       g.dot(vs.x(tDiv), vs.y(r.vC / DIV_V), 4, 'primary');
       ctx.restore();
@@ -6050,12 +6064,19 @@ Kit.sim({
       wire([[54.3, 46], [57.6, 46], [57.6, 26.9], [67.5, 26.9], [67.5, 29.9]], 'neutral');
 
       // ---- the current: a thick arrow on the top wire, its length the current's size, its direction the flow
-      const fI = Math.min(1, Math.abs(r.iMA) / M.ipk0MA), len = 17 * U * fI, cx = X(32.75), cy = Y(57.6);
+      const capI = Math.abs(r.iMA) > I_FULL, fI = Math.min(1, Math.abs(r.iMA) / I_FULL), len = 36 * U * fI, cx = X(32.75), cy = Y(57.6);
       if (len > 2) {
         const dir = r.iMA < 0 ? 1 : -1;      // I < 0: charge leaves the left plate, flowing right along the top wire
-        g.arrow(cx - dir * len / 2, cy, cx + dir * len / 2, cy, { color: 'secondary', width: 4, head: 12 });
+        g.arrow(cx - dir * len / 2, cy, cx + dir * len / 2, cy, { color: 'secondary', width: 4, head: Math.min(12, Math.max(5, len * 0.45)) });
+        if (capI) {                           // beyond the fixed scale: a break (double bar) across the shaft near its tail
+          const bx = cx - dir * len * 0.3;
+          for (const o of [-3.5, 3.5]) {
+            g.line(bx + o - 4, cy + 8, bx + o + 4, cy - 8, { color: '#ffffff', width: 4 });
+            g.line(bx + o - 4, cy + 8, bx + o + 4, cy - 8, { color: 'secondary', width: 1.5 });
+          }
+        }
       }
-      const sweep = B(24.25, 56.3, 41.25, 58.9);
+      const sweep = B(14.75, 56.3, 50.75, 58.9);
       g.region('current arrow', sweep);
       k2.callout(g, len > 2 ? 'current' : 'current ≈ 0', sweep, { side: 'n' });   // nothing to point at: say so
 
@@ -6067,7 +6088,7 @@ Kit.sim({
         { c: 36, e: r.eCoilUJ, role: 'series3', name: 'coil', region: 'coil energy bar' },
         { c: 49.5, e: r.heatUJ, role: 'series2', name: 'heat', region: 'heat bar' }
       ];
-      const full = E0 / 0.85;   // this run's starting energy sits at 85% of every tube
+      const full = TUBE_FULL;   // one fixed microjoule scale for every setting
       bars.forEach((b) => {
         paint('glass', B(b.c - 2.2, 4, b.c + 2.2, 21.5), { shape: 'round' });
         const h = ybH * Math.min(1, b.e / full);
@@ -6075,7 +6096,7 @@ Kit.sim({
         g.label(b.name + ' ' + Math.max(0, b.e).toFixed(dec) + ' µJ', X(b.c), Y(23.4), { size: 13, color: 'ink', anchor: 'c', backing: true });
         g.region(b.region, B(b.c - 5.3, 3.8, b.c + 5.3, 24.8));
       });
-      const yE0 = Y(yb0 + ybH * 0.85);
+      const yE0 = Y(yb0 + ybH * E0 / full);
       g.line(X(12.3), yE0, X(51.7), yE0, { color: 'neutral', width: 1, dash: [6, 5] });
 
       g.key([
@@ -6088,13 +6109,16 @@ Kit.sim({
     energy(g, s, p, q, kit) {
       const M = getModel(p.R, p.L, p.C), E0 = M.E0UJ;
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the graph card is light in every setting
-      const ys = yScale(1.4 * E0), ymax = ys[0], ystep = ys[1];
+      // one fixed energy axis for every setting, 0 to TUBE_FULL (the tubes' scale, the largest starting energy); the strip above it holds the curve names
+      const ymax = TUBE_FULL, ystep = 5;
       const r = g.inset(null, 14, 14, 46, 62);
-      const v = g.view({ x0: 0, x1: 2, y0: 0, y1: ymax }, r);
+      const v = g.view({ x0: 0, x1: 2, y0: 0, y1: ymax * 1.3 }, r);
       g.axes(v, {
         x: { step: 0.5, labels: 0.5, grid: 0.5, title: 'time (ms)', decimals: 1 },
-        y: { step: ystep, labels: ystep, grid: ystep, title: 'energy (µJ)', decimals: ystep < 0.5 ? 2 : ystep < 1 ? 1 : 0 }
+        y: { step: ystep, labels: [0, 5, 10, 15, 20, 25], grid: ystep, title: 'energy (µJ)', decimals: 0 }
       });
+      const yTop = v.y(ymax);
+      g.line(v.x(0), yTop, v.x(2), yTop, { color: 'inkMid', width: 1 });   // the top of the scale
       g.line(v.x(0), v.y(E0), v.x(2), v.y(E0), { color: 'neutral', width: 1, dash: [6, 5] });
       const tMs = s.t;
       const curves = [

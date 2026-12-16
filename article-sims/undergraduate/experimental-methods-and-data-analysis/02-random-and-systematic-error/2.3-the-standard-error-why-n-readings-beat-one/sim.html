@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A hand stopwatch, whose timings of ten swings pop out as blue dots in the readings row. When an experiment's N dots have landed, a tall tick marks their mean x̄ with its bar σ<sub>x</sub>/√N. The mean then drops into the means row and joins the pile of earlier means. Both rows share one time axis from 19.80 s to 20.20 s, with a dashed line at the true time μ = 20.00 s. After ▶ Play, faint dashed lines mark μ ± σ in the readings row, and a shaded band marks μ ± σ/√N in the means row. When errors are shared, a second, dashed band appears. The graph card plots σ/√N against N.</dd>
+  <dt>On screen</dt><dd>A hand stopwatch, whose timings of ten swings pop out as blue dots in the readings row. When an experiment's N dots have landed, a tall tick marks their mean x̄ with its bar σ<sub>x</sub>/√N. The mean then drops into the means row and joins the pile of earlier means. Both rows share one time axis from 19.80 s to 20.20 s, with a dashed line at the true time μ = 20.00 s. After ▶ Play, faint dashed lines mark μ ± σ in the readings row, and a shaded band marks μ ± σ/√N in the means row. When errors are shared, a second, dashed band appears. The graph card plots σ/√N against N; when errors are shared, a second curve in the shared-error colour plots σ/√N<sub>eff</sub>, and the dot for this setting sits on it.</dd>
   <dt>Controls</dt><dd>Readings count sets how many timings each experiment averages, from 1 to 100. Shared error count sets how many readings in a row share one error, from 1 (every error fresh) to 10. Changing either one clears both rows and waits for ▶ Play. ▶ Play runs 200 experiments, slowly at first and then faster.</dd>
   <dt>Measured</dt><dd>Each reading is μ plus a Gaussian error with σ = 0.060 s. When errors are shared, one error is drawn for each block of shared readings. Predicted standard error is σ/√N. Scatter of the means is the standard deviation of all the means so far. Spread of single readings is σ<sub>x</sub> of the latest experiment. Effective independent errors is how many independent errors the N readings are worth, out of N; it equals the number of blocks that share one error only when the shared error count divides N.</dd>
 </dl></div>
@@ -5990,7 +5990,7 @@ Kit.sim({
 
     segraph(g, s, p, q, kit) {
       const tut = kit.tutor || {};
-      const N = nOf(p), ph = phys(N, lOf(p));
+      const N = nOf(p), L = lOf(p), ph = phys(N, L), effOn = L > 1 && ph.neff < N - 1e-9;
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const v = g.view({ x0: 0, x1: 100, y0: 0, y1: 0.07 }, g.inset(null, 18, 22, 50, 66));
       g.axes(v, { x: { labels: [1, 20, 40, 60, 80, 100], decimals: 0, title: 'readings per experiment' },
@@ -5999,11 +5999,19 @@ Kit.sim({
       g.label('single reading 0.060 s', v.x(98), v.y(SIG) - 4, { anchor: 'se', size: 12, color: 'inkMid' });
       g.region('single reading line', { x: v.x(0), y: v.y(SIG) - 22, w: v.x(100) - v.x(0), h: 26 });
       const show = tut.curve !== false && !(kit.step === 1 && !kit.free);
+      const seHere = effOn ? ph.seEff : ph.seN;
       if (show) {
         g.plot(v, (n) => SIG / Math.sqrt(n), { x0: 1, x1: 100, color: 'primary', width: 2.5, samplesPerPx: 2 });
-        g.dot(v.x(N), v.y(ph.seN), 5, 'primary', true);
+        if (L > 1) {   // errors shared in blocks of L: the standard error this setting really gives, in the scene's shared-error colour
+          const pts = [];
+          for (let n = 1; n <= 100; n++) pts.push([v.x(n), v.y(phys(n, L).seEff)]);
+          g.path(pts, { color: 'series2', width: 2.5 });
+          let top = 0; for (let n = 40; n <= 100; n++) top = Math.max(top, phys(n, L).seEff);   // above the curve under the label's width
+          g.label('one error per ' + L + ' readings', v.x(98), v.y(top) - 4, { anchor: 'se', size: 12, color: 'series2' });
+        }
+        g.dot(v.x(N), v.y(seHere), 5, effOn ? 'series2' : 'primary', true);
       }
-      g.region('this readings count point', { x: v.x(N) - 9, y: v.y(ph.seN) - 9, w: 18, h: 18 });
+      g.region('this readings count point', { x: v.x(N) - 9, y: v.y(seHere) - 9, w: 18, h: 18 });
       g.region('standard error graph', v.rect);
     }
   }

@@ -5679,6 +5679,9 @@ const DT = 3;           // s of flight between drawn wavefronts
 const F = 12;           // simulated seconds per screen second at 1x (display rate)
 const X_END = 43;       // km: the run ends when the nose reaches here
 const CARD = { dark: '#f4f6f9', light: '#f4f6f9' };  // the graph card's light paper, in every setting
+// ONE view of the sky for every setting (km), fitted to the largest case (18 km up at Mach 2.5, the boom landing 41 km
+// behind the jet), so a height or a ground distance is drawn the same size whatever the speed and height
+const VIEW = { x0: -12, x1: 47.5, y0: -4.2, y1: 28.8 };
 
 // The one physics function: every number drawn or read comes from here.
 function phys(speed, height) {
@@ -5794,7 +5797,7 @@ Kit.sim({
   paint: {
     sky(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx, P = phys(p.speed, p.height);
-      const v = k2.fit(g, [P.box], { fill: 0.98 });
+      const v = k2.fit(g, [VIEW], { fill: 0.98 });
       const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
       const Y = v.y(0);
       k2.setting(g, 'outdoor', { floorY: Y, horizonY: Y - 12, variant: 'field', clouds: false });
@@ -5928,7 +5931,7 @@ Kit.sim({
       // below Mach 1 there is no cone
       g.rect(v.x(0.5), v.y(100), v.x(1) - v.x(0.5), v.y(0) - v.y(100), { fill: g.rgba('neutral', 0.08) });
       g.label('no cone', v.x(0.75), v.y(50), { color: 'muted', size: 12 });
-      const curveOn = !!(kit.tutor && kit.tutor.angleCurve) || (!kit.free && kit.step >= 6);
+      const curveOn = true;   // the relation's curve is always drawn, so the marker is seen moving along it
       if (curveOn) g.plot(v, (M) => Math.asin(Math.min(1, 1 / M)) * 180 / Math.PI, { x0: 1, x1: 2.5, color: 'primary', width: 2.5, samplesPerPx: 2 });
       // kept run: a hollow ring beside the live marker
       if (kit.kept && kit.kept.q) {
