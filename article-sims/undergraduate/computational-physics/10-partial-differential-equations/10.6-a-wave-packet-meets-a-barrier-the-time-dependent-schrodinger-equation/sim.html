@@ -5762,8 +5762,10 @@ Kit.sim({
 
   derive(s, p) {
     const E0 = p.packetEnergy, U0 = p.barrierEnergy, b = p.length;
+    // the two outcome chances are shown (not '—') only once the packet has reached the barrier
+    const met = s.t >= s.tArrive || s.ended;
     return {
-      tFs: s.t, PT: Math.round(s.PT * 1000) / 1000, PR: Math.round(s.PR * 1000) / 1000, insideBarrier: s.Pin, total: Math.round(s.total * 1000) / 1000,
+      tFs: s.t, PT: met ? Math.round(s.PT * 1000) / 1000 : null, PR: met ? Math.round(s.PR * 1000) / 1000 : null, insideBarrier: s.Pin, total: Math.round(s.total * 1000) / 1000,
       ended: s.ended, reachedBarrier: s.t >= s.tArrive, separated: s.t > s.tArrive && s.near < 0.02,
       runsEnded, packetSpeed: s.vg, tArriveFs: s.tArrive, tEndFs: s.tEnd,
       transmissionAtMean: transmission(E0, U0, b), belowTop: E0 < U0,
@@ -5911,8 +5913,9 @@ Kit.sim({
         if (g.drewKept) g.drewKept({ x: kx - 10, y: ky - 10, w: 20, h: 20 });
       }
       // this run's measured share P_T at its mean energy, rising as probability crosses
-      g.dot(v.x(E0), v.y(Math.min(q.PT, 1.05)), 5, 'primary', true);
-      g.region('measured share dot', { x: v.x(E0) - 8, y: v.y(Math.min(q.PT, 1.05)) - 8, w: 16, h: 16 });
+      const ptNow = q.PT == null ? 0 : q.PT;
+      g.dot(v.x(E0), v.y(Math.min(ptNow, 1.05)), 5, 'primary', true);
+      g.region('measured share dot', { x: v.x(E0) - 8, y: v.y(Math.min(ptNow, 1.05)) - 8, w: 16, h: 16 });
     }
   }
 });</script>

@@ -5764,15 +5764,18 @@ function phys(V, eps) {
            theta: theta + 0, thetaDeg: theta * 180 / Math.PI + 0, gap: 2 * R, gap0: 2 * eps };
 }
 const lam = (t) => (t >= T_RAMP ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, t) / T_RAMP));
-const vNow = (s, p) => lam(s.t) * p.coupling * 1000;   // eV -> meV, times the switch-on fraction
+const frac = (s) => (s.started ? lam(s.t) : 1);       // before Play the set coupling is shown in full; Play replays the switch-on from 0
+const vNow = (s, p) => frac(s) * p.coupling * 1000;   // eV -> meV, times the switch-on fraction
 const sgnTxt = (x, d) => (x > 0.5 * Math.pow(10, -d) ? '+' : x < -0.5 * Math.pow(10, -d) ? '−' : '') + Math.abs(x).toFixed(d);
 
 Kit.sim({
   state(p, kit, reason) {
-    return { t: 0, done: false, lo: 0, hi: 0 };
+    const V0 = p.coupling * 1000;
+    return { t: 0, done: false, started: false, lo: Math.min(0, V0), hi: Math.max(0, V0) };
   },
 
   advance(s, p, dt, kit) {
+    if (!s.started) { s.started = true; s.t = 0; }
     s.t = Math.min(T_RAMP, s.t + dt);
     const V = vNow(s, p);
     s.lo = Math.min(s.lo, V); s.hi = Math.max(s.hi, V);
@@ -5780,7 +5783,7 @@ Kit.sim({
   },
 
   onParam(id, value, s, p, kit, prev, source) {
-    if (s.t <= 0) return 'restart';                       // nothing switched on yet: a fresh start
+    if (!s.started) return 'restart';                     // Play not pressed yet: a fresh start at the new settings
     const V = vNow(s, p);
     if (id === 'halfGap') { s.lo = V; s.hi = V; }         // a new ε is a new curve: clear the traced one
     else if (id === 'coupling') { s.lo = Math.min(s.lo, V); s.hi = Math.max(s.hi, V); }
@@ -5799,7 +5802,7 @@ Kit.sim({
       estOverPush: r.shift > 1e-9 && isFinite(r.estShift) ? r.estShift / r.shift : (r.shift > 1e-9 ? 1e6 : 1),
       thetaDeg: r.thetaDeg, gapMeV: r.gap, gapUncoupledMeV: r.gap0,
       mixedFully: Math.abs(r.thetaDeg) > 44.9,
-      rampDone: s.done, switchFraction: lam(s.t), switchOns: switchOnCount, t: s.t,
+      rampDone: s.done, switchFraction: frac(s), switchOns: switchOnCount, t: s.t,
     };
   },
 
