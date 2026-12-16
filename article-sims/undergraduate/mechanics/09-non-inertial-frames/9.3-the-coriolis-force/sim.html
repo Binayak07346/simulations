@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Left: the air table seen from above by a camera fixed to the floor. The table, its orange rim mark and the launcher turn, and the puck draws its track. Right: the same table seen by a camera that turns with it. This view shows faint x′ and y′ axes, the dashed launch direction, the puck's track, its velocity v′ (green) and the Coriolis force (dashed red). When the puck reaches the rim, the stretch of rim between the puck and the mark is highlighted.</dd>
+  <dt>On screen</dt><dd>Left: the air table seen from above by a camera fixed to the floor. The table, its orange rim mark and the launcher turn, and the puck draws its track. Right: the same table seen by a camera that turns with it. This view shows faint x′ and y′ axes, the dashed launch direction, the puck's track, its velocity v′ (green), the Coriolis force (dashed red) and the centrifugal force (dashed purple). When the puck reaches the rim, the stretch of rim between the puck and the mark is highlighted.</dd>
   <dt>Controls</dt><dd>Table angular velocity runs from 1.50 rad/s turning right (clockwise seen from above) through 0 to 1.50 rad/s turning left (counterclockwise seen from above). Launch speed runs from 0.2 to 2.0 m/s. Launch angle runs from −90° to 90°, measured from the mark, with positive counterclockwise. Changing any control puts the puck back at the centre and pauses.</dd>
   <dt>Measured</dt><dd>Exact closed forms. Seen from the ground, r = vt(cos α, sin α). On the table, the same point is turned back by ωt. The table's radius is R = 1 m. The Coriolis force is given per kilogram of puck.</dd>
 </dl></div>
@@ -1971,7 +1971,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>It stands at right angles to v′, the green arrow, so it turns the track but never speeds the puck up or slows it.</li>
 <li>On a counterclockwise table it points to the right of the motion; on a clockwise table, to the left.</li>
-<li>The <b>centrifugal force</b> mω²r′, pointing straight out from the centre, also acts on the table but is not drawn. It raises v′ from v at the centre to √(v² + ω²R²) at the rim.</li>
+<li>The <b>centrifugal force</b> mω²r′, pointing straight out from the centre, also acts in the table's frame: the dashed purple arrow on the puck. It raises v′ from v at the centre to √(v² + ω²R²) at the rim.</li>
 </ul>
 <p class="ps-p">At the defaults v′ grows from 0.50 to 0.71 m/s, so the Coriolis push per kilogram climbs from 0.50 to 0.71 N/kg.</p>
 <div class="fig f3">
@@ -5944,6 +5944,18 @@ Kit.sim({
           corMid = [(X + tip[0]) / 2, (Y + tip[1]) / 2];
         }
       }
+      // the centrifugal force m ω² r′, straight out from the centre, on the same scale as the Coriolis force: it is what speeds the puck up
+      if (started) {
+        const rr = Math.hypot(q.tx, q.ty), cf = om * om * rr;
+        if (cf > 1e-9) {
+          const Lf = Math.min(0.7, 0.25 * cf), fux = q.tx / rr, fuy = q.ty / rr;
+          const tip = [v.x(q.tx + Lf * fux), v.y(q.ty + Lf * fuy)];
+          const sx = tip[0] - X, sy = tip[1] - Y, sl = Math.hypot(sx, sy) || 1;
+          const hs = Math.min(11, sl * 0.45);
+          g.line(X, Y, tip[0] - sx / sl * hs * 0.8, tip[1] - sy / sl * hs * 0.8, { color: 'secondary', width: 3, dash: [7, 5] });
+          head(g, tip, sx / sl, sy / sl, hs, 'secondary');
+        }
+      }
       g.region('velocity arrow', velBox);
       g.region('Coriolis arrow', corBox);
 
@@ -5961,6 +5973,7 @@ Kit.sim({
       g.key([
         { text: 'velocity v′', color: 'good', mark: 'arrow' },
         { text: 'Coriolis force', color: 'bad', mark: 'dash' },
+        { text: 'centrifugal force', color: 'secondary', mark: 'dash' },
         { text: 'rim mark', color: 'series2', mark: 'swatch' }
       ]);
     },

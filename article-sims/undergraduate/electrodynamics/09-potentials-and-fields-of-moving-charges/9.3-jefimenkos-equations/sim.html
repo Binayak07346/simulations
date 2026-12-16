@@ -5867,12 +5867,14 @@ Kit.sim({
 
       // the stacked bar beside the meter, in equivalent charge (its bottom broken: it runs down to zero)
       const barW = 30, barX = bL + bodyW + 18;
-      const barTop = v.y(3.0), barBot = Y - 12;
+      const barTop = v.y(3.5), barBot = Y - 12;
       const Ia = p.current * 1e-3, tau = f.tau;
-      // one scale per setting (refit on a control change, never during a run): from below the first arriving charge to above the run's last reading
-      const tEnd0 = Math.max(tBase(p.distance), 4 * tauOf(p.distance));
-      const qLo = Q0 - 1.6 * Ia * tau, qHi = Q0 + Ia * tEnd0 + 1.4 * Ia * tau;
+      // ONE charge scale for every setting: the window holds 2.45 x the largest rate x delay the controls allow (2 mA x 20 ns = 40 pC),
+      // so a bigger rate x delay is drawn taller; the ball's starting charge sits at the same height for every setting, and the
+      // window follows the charge now upward only when the run would carry the bar out of its top (the fixed-step ticks then move)
       const brk = 16, inner = Math.max(40, barBot - brk - barTop - 4);
+      const range = 2.45 * 2e-3 * tauOf(RMAX);
+      const qLo = Math.max(Q0 - 0.45 * range, f.Q + 1.15 * Ia * tau - range), qHi = qLo + range;
       const qy = (qq) => Math.max(barTop, Math.min(barBot, barBot - brk - (qq - qLo) / (qHi - qLo) * inner));
       k2.mat.paint(ctx, 'painted', { x: barX - 12, y: Y - 10, w: barW + 24, h: 10 }, { shape: 'round', color: 'neutral' });
       k2.mat.paint(ctx, 'glass', { x: barX - 4, y: barTop - 6, w: barW + 8, h: barBot - barTop + 6 }, { shape: 'round', axis: 'v' });
@@ -5896,7 +5898,7 @@ Kit.sim({
         }
       }
       // tick marks up the bar's edge, a fixed step of equivalent charge
-      const tstep = niceUp((qHi - qLo) / 8);
+      const tstep = 0.01;                               // 10 pC between ticks, in every setting
       for (let qq = Math.ceil(qLo / tstep) * tstep; qq <= qHi; qq += tstep) {
         const yy = qy(qq); g.line(barX + barW - 6, yy, barX + barW, yy, { color: 'inkMid', width: 1 });
       }
@@ -5936,7 +5938,7 @@ Kit.sim({
 
     trace(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: CARD });   // the card's light ground
-      const tau = tauOf(p.distance), A = p.current * tau, yMax = niceUp(1.2 * A);
+      const tau = tauOf(p.distance), yMax = 25;           // ONE axis for every setting (pC); a stretch past it is clipped and marked
       const rect = g.inset(null, 12, 14, 46, 62);
       const v = g.view({ x0: 0, x1: s.tEnd, y0: -yMax, y1: yMax }, rect);
       const xs = s.tEnd <= 30 ? 5 : s.tEnd <= 60 ? 10 : s.tEnd <= 120 ? 20 : 40;
@@ -5947,6 +5949,25 @@ Kit.sim({
       });
       g.region('reading graph', v.rect);
       const clampY = (y) => Math.max(-yMax, Math.min(yMax, y));
+      // a stretch of a curve beyond the axis is drawn along the frame with a zig-zag break, in the curve's colour
+      const markClip = (fn, x1, color) => {
+        const n = Math.max(2, Math.round((v.x(x1) - v.x(0)) / 2));
+        let a = null, sg = 0;
+        const flush = (b) => {
+          if (a == null) return;
+          const xa = v.x(a), xb = v.x(b), ye = v.y(sg * yMax), pts = [];
+          for (let x = xa, i = 0; x <= xb + 0.01; x += 4, i++) pts.push([Math.min(x, xb), ye + (i % 2 ? 3 : -3)]);
+          if (pts.length < 2) pts.push([xb, ye]);
+          g.path(pts, { color, width: 2 });
+          a = null;
+        };
+        for (let i = 0; i <= n; i++) {
+          const t = x1 * i / n, y = fn(t), o = y > yMax ? 1 : y < -yMax ? -1 : 0;
+          if (a != null && o !== sg) flush(t);
+          if (o !== 0 && a == null) { a = t; sg = o; }
+        }
+        flush(x1);
+      };
 
       const kp = kit.kept;
       if (kp && kp.s && kp.p) {
@@ -5962,6 +5983,8 @@ Kit.sim({
         g.line(v.x(0), v.y(0), v.x(s.t), v.y(0), { color: 'series1', width: 5, alpha: 0.35 });
         g.plot(v, (t) => clampY(retAt(t, s.tcut, p.distance, p.current)), { x0: 0, x1: s.t, color: 'neutral', width: 1.5, dash: [6, 5], samplesPerPx: 2 });
         g.plot(v, (t) => clampY(excessAt(t, s.tcut, p.distance, p.current)), { x0: 0, x1: s.t, color: 'primary', width: 2.5, samplesPerPx: 2 });
+        markClip((t) => retAt(t, s.tcut, p.distance, p.current), s.t, 'neutral');
+        markClip((t) => excessAt(t, s.tcut, p.distance, p.current), s.t, 'primary');
         g.key([
           { text: 'meter reading', color: 'primary', mark: 'line' },
           { text: 'charge held now', color: 'series1', mark: 'line' },

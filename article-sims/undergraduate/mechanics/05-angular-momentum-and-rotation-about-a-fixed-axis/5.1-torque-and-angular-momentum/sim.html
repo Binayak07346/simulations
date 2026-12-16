@@ -5954,11 +5954,10 @@ Kit.sim({
       const K = kit.kept && kit.kept.q && kit.kept.p ? kit.kept : null;
       const ph = phys(p, s.t);
       const taus = [ph.tau];
-      let tMax = ph.tEnd;
-      if (K) { const kp = phys(K.p, 0); taus.push(kp.tau); tMax = Math.max(tMax, kp.tEnd); }
+      if (K) { const kp = phys(K.p, 0); taus.push(kp.tau); }
       const neg = taus.some((x) => x < 0), pos = taus.some((x) => x > 0);
       const y0 = neg ? -LMAX : -4, y1 = (pos || !neg) ? LMAX : 4;
-      const tAx = 1.15 * tMax;
+      const tAx = 3.5;   // one time axis for every setting: the 3 s run limit and a margin, so slopes compare by eye
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const rect = g.inset(null, 12, 14, 46, 62);
       const v = g.view({ x0: 0, x1: tAx, y0, y1 }, rect);

@@ -5907,7 +5907,7 @@ Kit.sim({
 
       // E arrows (even stations) and B marks (odd stations)
       const eLen = 0.85 * Math.max(gapPx - 6, gapPx * 0.6) * ph.V / EMF;
-      const rMax = Math.min(0.38 * gapPx, 12), rB = rMax * Math.sqrt(ph.I / IMAX);
+      const rMax = Math.min(0.38 * gapPx, 12), rMin = Math.min(4, rMax), rB = ph.I > 1e-9 ? rMin + (rMax - rMin) * Math.sqrt(ph.I / IMAX) : 0;
       const yMidT = (yTI + yWT) / 2, yMidB = (yWB + yBI) / 2;
       const dotMark = (x, y, r) => { g.circle(x, y, r, { color: 'series2', width: 2, fill: PAL.card }); g.circle(x, y, Math.max(1.2, r * 0.32), { fill: 'series2', color: 'series2' }); };
       const crossMark = (x, y, r) => { g.circle(x, y, r, { color: 'series2', width: 2, fill: PAL.card }); const d = r * 0.6; g.line(x - d, y - d, x + d, y + d, { color: 'series2', width: 2 }); g.line(x - d, y + d, x + d, y - d, { color: 'series2', width: 2 }); };

@@ -5781,12 +5781,12 @@ Kit.sim({
         const py = v.y(q.lastPeakCm / 100), ex = rx0 + rw;
         g.polygon([[ex, py], [ex + 10, py - 6], [ex + 10, py + 6]], { fill: 'series2' });
         g.line(ex + 12, py, bx + r + 8, py, { color: 'neutral', width: 1, dash: [6, 5] });
+        // its name rides the level line, so it always sits at the latest peak's height
+        g.label('latest peak', bx + r + 12, py, { size: 12, anchor: 'w', color: 'ink', backing: true });
         g.region('peak marker', { x: ex, y: py - 10, w: bx + r + 8 - ex, h: 20 });
       } else {
         g.region('peak marker', { x: rx0 + rw, y: Y - 10, w: bx + r - rx0, h: 12 });
       }
-      // a still name beside the strip the peak marker sweeps (never riding it)
-      k2.callout(g, 'latest peak', { x: bx + r + 8, y: v.y(1.0), w: 2, h: Y - v.y(1.0) }, { side: 'e', avoid: [{ x: rx0 - 34, y: yTop - 20, w: rw + 34, h: Y - yTop + 20 }, { x: bx - r - 4, y: v.y(1.05) - 2 * r, w: 2 * r + 8, h: Y - v.y(1.05) + 2 * r }] });
 
       // the ball (drawn larger than life), its shadow, the tap marks
       const h = q.heightCm / 100, by = v.y(h) - r;

@@ -5918,7 +5918,7 @@ Kit.sim({
       g.region('kinetic friction level', inCanvas(g, { x: v.x(0), y: v.y(kin) - 8, w: v.x(P_AX) - v.x(0), h: 22 }));
 
       // the slip, marked on the trace where it happened
-      const bp = s.breakP == null ? lim : Math.min(s.breakP, P_AX);
+      const bp = Math.min(lim, P_AX);   // the crate slips where the push reaches the limit: the end of the line f = P
       if (q.everSlid) {
         g.dot(v.x(bp), v.y(lim), 5, 'primary');
         const nearRight = v.x(bp) > v.rect.x + v.rect.w - 50;

@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A side view of a level road with a tape marked every 10 m from the brakes-on post at 0 m. The car's front bumper sits at its true position; a red arrow on the car is the constant braking force, and the teal bar above it is its kinetic energy K, with a dashed outline at its starting value. A stopwatch runs from the post. At the stop a bracket gives the stopping distance and time. A dashed tick marks where the last finished run stopped. The graph card plots the braking force against position, and the shaded rectangle under it is the work done by the brakes.</dd>
+  <dt>On screen</dt><dd>A side view of a level road with a tape marked every 10 m from the brakes-on post at 0 m. The car's front bumper sits at its true position, marked by a pin tagged car front; a red arrow on the car is the constant braking force, and the teal bar above it is its kinetic energy K, with a dashed outline at its starting value. A stopwatch runs from the post. At the stop a bracket gives the stopping distance and time. A dashed tick marks where the last finished run stopped. The graph card plots the braking force against position, and the shaded rectangle under it is the work done by the brakes.</dd>
   <dt>Controls</dt><dd>Initial speed (5 to 30 m/s), braking force (6 to 12 kN) and car mass (800 to 1600 kg). Each change puts the car back at the post, paused; ▶ Play runs the stop.</dd>
   <dt>Measured</dt><dd>Braking starts at the post: x(t) = v<sub>0</sub>t − ½at² with a = F/m until the car is at rest, K = ½mv², and the work done by the brakes W = −F·x.</dd>
 </dl></div>
@@ -5679,9 +5679,9 @@ window.Kit = (function () {
 window.__SIM_MANIFEST = {"title":"Braking Distance","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"speed","type":"slider","label":"Initial speed","quantity":"speed","min":5,"max":30,"step":1,"default":15,"decimals":0,"unit":"m/s","help":"Sets the speed at which the car passes the brakes-on post.","group":"The approach","info":"Sets how fast the car reaches the post","domId":"p-speed"},{"id":"force","type":"slider","label":"Braking force","quantity":"force","min":6,"max":12,"step":0.5,"default":6,"decimals":1,"unit":"kN","help":"Sets the constant backward force of the road on the car.","group":"The brakes","info":"Sets the constant backward push of the road","domId":"p-force"},{"id":"mass","type":"slider","label":"Car mass","quantity":"mass","min":800,"max":1600,"step":50,"default":1200,"decimals":0,"unit":"kg","help":"Sets the mass of the car, from a small hatchback to a large saloon.","group":"The car","info":"Sets how heavy the car is","domId":"p-mass"}],"readouts":[{"id":"dist","label":"Distance braked","key":"xNow","decimals":1,"unit":"m","highlight":true,"domId":"ro-dist","rowId":"row-dist"},{"id":"time","label":"Time braking","key":"tNow","decimals":1,"unit":"s","domId":"ro-time","rowId":"row-time"},{"id":"ke","label":"Kinetic energy","key":"KkJ","decimals":1,"unit":"kJ","from":3,"domId":"ro-ke","rowId":"row-ke"},{"id":"work","label":"Work done by brakes","key":"WkJ","decimals":1,"unit":"kJ","from":3,"domId":"ro-work","rowId":"row-work"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"forceGraph","aspect":null}],"stage":[],"steps":[{"set":{"speed":15,"force":6,"mass":1200},"restart":true,"pause":true,"try":["play"]},{"set":{"speed":15,"force":6,"mass":1200},"pause":true},{"set":{"speed":15,"force":6,"mass":1200},"pause":true,"try":["speed","play"]},{"set":{"speed":30,"force":6,"mass":1200}},{"set":{"speed":15,"force":6,"mass":1200},"restart":true,"play":true},{"set":{"speed":15,"force":6,"mass":1200},"try":["force","play"]},{"set":{"speed":15,"force":12,"mass":1200}},{"set":{"speed":15,"force":6,"mass":1200},"restart":true,"pause":true,"try":["mass"]}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":false,"what":"Marks on the road where this run will stop"}],"keep":{"canvas":"forceGraph","readouts":["dist"]},"parts":[{"name":"road scale","label":"road scale","what":"Distance marks every 10 m along the level road, measuring how far the car travels after braking begins."},{"name":"brakes on post","label":"brakes on post","what":"The post at the 0 m line where the brakes go on and distance braked is measured from."},{"name":"car","label":"car","what":"The car moving along the level road, slowing steadily under a constant braking force until it stops."},{"name":"braking force arrow","label":"braking force arrow","what":"Thick backward arrow on the car showing the constant braking force of the road; longer means stronger force."},{"name":"kinetic energy bar","label":"kinetic energy bar","what":"Bar above the car showing its kinetic energy in kJ, draining as the brakes remove energy."},{"name":"stopwatch","label":"stopwatch","what":"Clock showing the time since the brakes went on, running until the car comes to rest."},{"name":"stopping distance","label":"stopping distance","what":"Bracket on the road from the 0 m line to the stopped car, labelled with stopping distance and time."},{"name":"force graph","label":"force graph","what":"Inset graph of braking force against position: a horizontal line at minus the constant braking force."},{"name":"work area","label":"work area","what":"Shaded rectangle under the force line whose area is the work done by the brakes, equal to kinetic energy removed."}],"state":[{"key":"tNow","meaning":"time since brakes went on","unit":"s"},{"key":"xNow","meaning":"distance travelled since the brakes-on line","unit":"m"},{"key":"vNow","meaning":"current speed of the car","unit":"m/s"},{"key":"KkJ","meaning":"current kinetic energy of the car","unit":"kJ"},{"key":"WkJ","meaning":"work done by the brakes so far (negative)","unit":"kJ"},{"key":"K0kJ","meaning":"initial kinetic energy at the brakes-on line","unit":"kJ"},{"key":"workAreaKJ","meaning":"shaded area under the force-position graph","unit":"kJ"},{"key":"decel","meaning":"deceleration, braking force divided by mass","unit":"m/s²"},{"key":"forceKN","meaning":"braking force","unit":"kN"},{"key":"stopped","meaning":"whether the car has come to rest","unit":""},{"key":"stopDistance","meaning":"stopping distance of this run","unit":"m"},{"key":"stopTime","meaning":"stopping time of this run","unit":"s"},{"key":"lastStopDistance","meaning":"stopping distance of the previous run","unit":"m"},{"key":"lastStopTime","meaning":"stopping time of the previous run","unit":"s"},{"key":"distanceRatioToLast","meaning":"ratio of this stopping distance to the previous run's","unit":""},{"key":"timeRatioToLast","meaning":"ratio of this stopping time to the previous run's","unit":""},{"key":"runsFinished","meaning":"number of completed braking runs","unit":""}]};
 // Braking with a constant force F on a level road (work-energy theorem).
 // a = F/m, v = v0 - a t, x = v0 t - a t^2/2 until rest; t_s = m v0/F, d = m v0^2/(2F); K = K0 - F x, W = -F x.
-const CAR_LEN = 4.4;          // m: the car's real length (drawn larger than life, front bumper at its true place)
+const CAR_LEN = 4.4;          // m: the car's real length (drawn to the road's scale, front bumper at its true place)
 const K_MAX = 720;            // kJ: 1/2 * 1600 kg * (30 m/s)^2, the largest starting energy the controls allow
-const X0 = -62, X1 = 126;     // m: the road in view (room behind the post for the car and its force arrow; the longest stop is exactly 120 m)
+const X0 = -24, X1 = 126;     // m: the road in view (room behind the post for the car and its force arrow; the longest stop is exactly 120 m)
 let lastDone = null;          // the last run that reached its stop (kept across runs: the "last run" mark)
 let runsDone = 0;             // counter of finished runs (since: step)
 const carFit = {};            // vehicle anchor -> front bumper offset, per drawn size
@@ -5744,7 +5744,7 @@ Kit.sim({
       k2.setting(g, 'outdoor', { floorY: Y, variant: 'road' });
       const r = phys(p.speed, p.force, p.mass, s.t);
 
-      const ppm = Math.max(v.len(1), 0.22 * st.w / CAR_LEN);
+      const ppm = v.len(1);   // the car at the tape's own scale, so a stop is measured in true car lengths
       const carLen = CAR_LEN * ppm, carH = 1.45 * ppm;
       const x0px = v.x(0), tapeY = Y + 4, tapeH = 22, tapeB = tapeY + tapeH;
 
@@ -5759,9 +5759,9 @@ Kit.sim({
       g.region('road scale', { x: tx0, y: tapeY, w: tx1 - tx0, h: tapeH });
 
       // the brakes-on post at 0 m
-      const postH = carH * 0.8;   // lower than the car's roof, so the energy bar above the car always clears it
-      k2.mat.paint(g.ctx, 'aluminium', { x: x0px - 2.5, y: Y - postH, w: 5, h: postH }, { shape: 'rect', axis: 'v' });
-      k2.mat.paint(g.ctx, 'painted', { x: x0px - 9, y: Y - postH - 3, w: 18, h: 10 }, { shape: 'rect', color: 'neutral' });
+      const postH = 2.0 * ppm;   // a 2 m marker post at the road's scale; thin, so the energy bar above the car clears it
+      k2.mat.paint(g.ctx, 'aluminium', { x: x0px - 1.5, y: Y - postH, w: 3, h: postH }, { shape: 'rect', axis: 'v' });
+      k2.mat.paint(g.ctx, 'painted', { x: x0px - 4.5, y: Y - postH - 3, w: 9, h: 7 }, { shape: 'rect', color: 'neutral' });
       g.label('brakes on', x0px, tapeB + 4, { anchor: 'n', size: 12, color: 'inkMid' });
       g.region('brakes on post', { x: x0px - 38, y: Y - postH - 6, w: 76, h: postH + 6 + (tapeB - Y) + 22 });
 
@@ -5787,32 +5787,37 @@ Kit.sim({
       if (car && car.bbox) carFit[key] = bb.x + bb.w - (front - off);
       g.region('car', bb);
       const cx = bb.x + bb.w / 2, shift = front - x0px, cx0 = cx - shift;
+      // a pin from the front bumper up to a small tag: where the front of the car is on the tape, at every moment
+      const pinTop = Y - 46;
+      g.line(front, Y - 1, front, pinTop, { color: 'ink', width: 1.5 });
+      g.dot(front, Y - 1, 2.5, 'ink');
+      g.label('car front', front, pinTop - 2, { anchor: 's', size: 12, color: 'ink', backing: true });
 
-      // the constant braking force, on the car while it moves (length to scale: 6 kN -> 0.36 car lengths)
+      // the constant braking force, on the car while it moves (one fixed scale for every setting: 6 kN -> 5.3% of the stage's width)
       const flX = v.x(-5), flY = Y + 14;
       g.label('braking ' + kit.fmt(p.force, 1, 'kN'), flX, flY, { anchor: 'e', size: 13, color: 'bad' });
       if (!s.stopped) {
-        // where the road pushes: from the rear tyre's contact, backward past the rear bumper along the road (the part past the bumper to scale)
-        const len = carLen * 0.24 * p.force / 6, ay = Y - 3, xt = bb.x + bb.w * 0.17, xh = bb.x - len;
+        // where the road pushes: along the road at tyre level, backward from the rear of the car (its length to scale), clear of the small car
+        const len = 0.053 * st.w * p.force / 6, ay = Y - 3, xt = bb.x - 1, xh = bb.x - len;
         g.arrow(xt, ay, xh, ay, { color: 'bad', width: 4, head: 12 });
         g.line(flX + 3, flY - 2, bb.x - len * 0.5, ay + 3, { color: 'neutral', width: 1, dash: [2, 3] });
         g.region('braking force arrow', { x: xh - 8, y: ay - 10, w: xt - xh + 16, h: 20 });
       }
 
       // kinetic-energy bar above the car: filled = K now, dashed outline = K at the post
-      const base = bb.y - 8;
+      const base = pinTop - 26;   // rides above the car's front pin and its tag, clear of the car
       const Hmax = Math.max(40, base - (st.y + 135));
       const barW = Math.max(16, carLen * 0.13);
       const h0 = Hmax * q.K0kJ / K_MAX, h = Hmax * q.KkJ / K_MAX;
-      const bl = cx - barW / 2, br = cx + barW / 2;
+      const bl = front - barW / 2, br = front + barW / 2;
       g.rect(bl, base - h0, barW, h0, { fill: g.rgba('primary', 0.07) });
       g.path([[bl, base], [bl, base - h0], [br, base - h0], [br, base]], { color: 'neutral', width: 1.5, dash: [6, 5] });
       if (h > 0.5) g.rect(bl, base - h, barW, h, { fill: 'primary', radius: 2 });
       g.region('kinetic energy bar', { x: bl - 4, y: base - h0 - 4, w: barW + 8, h: h0 + 8 });
-      const kx = cx0, ky = base - h0 - 12;
+      const kx = x0px, ky = base - h0 - 12;
       const kText = s.stopped ? 'K ' + fmtK(q.K0kJ) + ' kJ → 0' : 'K ' + fmtK(q.KkJ) + ' kJ';
       g.label(kText, kx, ky, { anchor: 's', size: 13, color: 'primary' });
-      if (Math.hypot(cx - kx, base - h0 - ky) > 24) g.line(kx, ky + 2, cx, base - h0 - 2, { color: 'neutral', width: 1, dash: [2, 3] });
+      if (Math.hypot(front - kx, base - h0 - ky) > 24) g.line(kx, ky + 2, front, base - h0 - 2, { color: 'neutral', width: 1, dash: [2, 3] });
 
       // the stopwatch, started at the post
       const swx = st.x + 66, swy = st.y + 70;

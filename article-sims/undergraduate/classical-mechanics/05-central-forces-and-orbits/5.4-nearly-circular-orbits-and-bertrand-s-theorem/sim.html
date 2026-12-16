@@ -5775,7 +5775,7 @@ function measure(s) {
     if (m >= 1 && Math.abs(k * step - 360 * m) < CLOSE_TOL) { closes = true; break; }
   }
   const lobes = Math.max(1, Math.round(360 / step));            // nearest points per turn
-  const drift = (lobes * step - 360) * 360 / (lobes * step);    // how far the pattern turns per 360° of orbit
+  const drift = lobes * step - 360;    // how far the pattern turns per round: the nearest point one round of lobes on lands this far past the first
   return { thA, step, closes, drift };
 }
 

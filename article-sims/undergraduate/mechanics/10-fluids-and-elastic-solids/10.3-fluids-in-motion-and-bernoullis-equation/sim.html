@@ -2020,9 +2020,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <section class="ps-sec" data-short="Energy per volume">
 <div class="ps-h"><span class="ps-no">06</span><h3>Energy per volume is the same along the pipe</h3></div>
 <p class="ps-p">Each term in Bernoulli’s equation is an energy per cubic metre of water: 1 kPa is 1 kJ per m³. ½ρv² is the kinetic energy of a cubic metre; P is the work the pressure does pushing that cubic metre along.</p>
-<p class="ps-p">The graph card stacks P (teal) under ½ρv² (blue) for each section. At the opening settings they read 20.0 + 0.5, 12.5 + 8.0 and 20.0 + 0.5 kPa, so every top sits on the dashed line at 20.5 kPa. In the throat, energy per volume moves from pressure into motion; beyond it, it moves back. This model has no friction, so none is lost.</p>
+<p class="ps-p">The graph card stacks P (teal) under ½ρv² (orange) for each section. At the opening settings they read 20.0 + 0.5, 12.5 + 8.0 and 20.0 + 0.5 kPa, so every top sits on the dashed line at 20.5 kPa. In the throat, energy per volume moves from pressure into motion; beyond it, it moves back. This model has no friction, so none is lost.</p>
 <p class="ps-p">With a 10 cm throat the pipe no longer narrows: the speed is the same everywhere, the three bars match, and the three columns stand level.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Fill the view with the energy bars and open the flow. <span class="ps-watch">Watch for: the throat bar shifting from teal to blue while all three tops stay on the dashed line.</span></div><button type="button" class="shell-btn seesim" data-show="bars">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Fill the view with the energy bars and open the flow. <span class="ps-watch">Watch for: the throat bar shifting from teal to orange while all three tops stay on the dashed line.</span></div><button type="button" class="shell-btn seesim" data-show="bars">▶ Show me in the sim</button></div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Widen the throat to 10 cm and open the flow. <span class="ps-watch">Watch for: three equal green arrows and three columns standing level at 2.04 m.</span></div><button type="button" class="shell-btn seesim" data-show="level" data-live="Level difference=#ro-dh|Throat speed=#ro-v2">▶ Show me in the sim</button></div>
 </section>
 
@@ -5942,14 +5942,14 @@ Kit.sim({
       for (let i = 0; i < 3; i++) {
         const x = v.x(i + 0.5) - bw / 2;
         g.rect(x, v.y(P[i]), bw, y0 - v.y(P[i]), { fill: 'primary' });
-        if (D[i] > 0) g.rect(x, v.y(P[i] + D[i]), bw, v.y(P[i]) - v.y(P[i] + D[i]), { fill: 'series1' });
+        if (D[i] > 0) g.rect(x, v.y(P[i] + D[i]), bw, v.y(P[i]) - v.y(P[i] + D[i]), { fill: 'warm' });
         g.label(NAMES[i], v.x(i + 0.5), y0 + 5, { anchor: 'n', size: 12 });
       }
       // a small key in the right margin: a swatch beside each part's name; the dashed total named at its own end
       const kx = v.x(3) + 6;
       g.label('total', kx, v.y(q.inletTotal), { anchor: 'w', size: 12, color: 'inkMid' });
-      g.rect(kx, v.y(15) - 5, 10, 10, { fill: 'series1' });
-      g.label('½ρv²', kx + 14, v.y(15), { anchor: 'w', size: 12, color: 'series1' });
+      g.rect(kx, v.y(15) - 5, 10, 10, { fill: 'warm' });
+      g.label('½ρv²', kx + 14, v.y(15), { anchor: 'w', size: 12, color: 'warm' });
       g.rect(kx, v.y(8) - 5, 10, 10, { fill: 'primary' });
       g.label('pressure', kx + 14, v.y(8), { anchor: 'w', size: 12, color: 'primary' });
       g.region('energy bars', v.rect);
@@ -7704,7 +7704,7 @@ html[data-theme="light"] .vt-wa-f, body.light-theme .vt-wa-f{fill:#0b5a98;}
              scene: {"inletSpeed":0.5,"throatDiam":5,"launch":true}, run() { view('panel-scene'); } },
     fast:  { msg: 'Inlet speed at its top value, <b>1.50 m/s</b>, throat <b>5.0 cm</b>.',
              scene: {"inletSpeed":1.5,"throatDiam":5,"launch":true}, run() { view('panel-scene'); } },
-    bars:  { msg: 'The energy bars at <b>1.00 m/s</b> and a <b>5.0 cm</b> throat: P (teal) with ½ρv² (blue) on top.',
+    bars:  { msg: 'The energy bars at <b>1.00 m/s</b> and a <b>5.0 cm</b> throat: P (teal) with ½ρv² (orange) on top.',
              scene: {"inletSpeed":1,"throatDiam":5,"launch":true}, run() { view('panel-bars'); } },
     level: { msg: 'Throat widened to <b>10.0 cm</b>: the pipe no longer narrows. Inlet <b>1.00 m/s</b>.',
              scene: {"inletSpeed":1,"throatDiam":10,"launch":true}, run() { view('panel-scene'); } }

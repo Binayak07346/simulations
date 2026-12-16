@@ -5692,6 +5692,7 @@ const D_END = 2.0;     // m, the run ends when the faster skater has slid this f
 const TS = 0.6;        // display clock: simulated seconds per (screen second x Speed)
 const VIS = 1.7;       // skaters drawn larger than life (positions stay true)
 const XV = 3.4;        // half-width of the view (m): the 2 m slide plus the largest figure
+const TMAX_G = 2.5;    // graph time axis (s), the same for every setting
 const VMAX = 4.3;      // graph speed axis: 1.15 x the fastest leaving speed (300 N / 40 kg x 0.5 s = 3.75 m/s)
 const PAL = { card: { dark: '#f4f6fa', light: '#f4f6fa' } };   // the graph card is a light card in every theme
 let PUSHES = 0;        // pushes completed, across runs (since: step)
@@ -5918,7 +5919,9 @@ Kit.sim({
       // the card's own light ground: the canvas is opaque and light, never transparent or dark
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const r = g.inset(null, 12, 14, 46, 62);
-      const tMax = 1.15 * q.tEnd;
+      // ONE time axis for every setting, so the slopes (each skater's acceleration) and the 0.5 s push band compare
+      // across runs; after the push the speeds stay constant, so a longer run is clipped at the edge and marked there
+      const tMax = TMAX_G;
       const v = g.view({ x0: 0, x1: tMax, y0: 0, y1: VMAX }, r);
       const st = niceStep(tMax), tl = [];
       for (let t = 0; t <= tMax + 1e-9; t += st) tl.push(+t.toFixed(3));
@@ -5951,17 +5954,25 @@ Kit.sim({
       // this run, drawn as it happens
       const aA = q.pushAccelAna, aB = q.pushAccelBen;
       if (showV && s.t > 0) {
-        g.plot(v, (t) => spd(aA, t), { x0: 0, x1: s.t, color: 'series1', width: 2.5 });
-        g.plot(v, (t) => spd(aB, t), { x0: 0, x1: s.t, color: 'series2', width: 2.5 });
+        const tC = Math.min(s.t, tMax), clipped = s.t > tMax;
+        g.plot(v, (t) => spd(aA, t), { x0: 0, x1: tC, color: 'series1', width: 2.5 });
+        g.plot(v, (t) => spd(aB, t), { x0: 0, x1: tC, color: 'series2', width: 2.5 });
         if (q.handsApart) {
           g.circle(v.x(DT), v.y(q.finalSpeedAna), 4, { color: 'series1' });
           g.circle(v.x(DT), v.y(q.finalSpeedBen), 4, { color: 'series2' });
           const top = q.finalSpeedAna >= q.finalSpeedBen;
-          g.label('Ana', v.x(tMax) - 4, v.y(q.finalSpeedAna) + (top ? -5 : 5), { anchor: top ? 'se' : 'ne', size: 12, color: 'series1' });
-          g.label('Ben', v.x(tMax) - 4, v.y(q.finalSpeedBen) + (top ? 5 : -5), { anchor: top ? 'ne' : 'se', size: 12, color: 'series2' });
+          g.label('Ana', v.x(tMax) - (clipped ? 12 : 4), v.y(q.finalSpeedAna) + (top ? -5 : 5), { anchor: top ? 'se' : 'ne', size: 12, color: 'series1' });
+          g.label('Ben', v.x(tMax) - (clipped ? 12 : 4), v.y(q.finalSpeedBen) + (top ? 5 : -5), { anchor: top ? 'ne' : 'se', size: 12, color: 'series2' });
         }
-        g.dot(v.x(s.t), v.y(q.speedAna), 5, 'series1');
-        g.dot(v.x(s.t), v.y(q.speedBen), 5, 'series2');
+        if (clipped) {   // the run goes on past the axis at the same speeds: an arrowhead at the edge on each line
+          for (const [sp, col] of [[q.speedAna, 'series1'], [q.speedBen, 'series2']]) {
+            const X = v.x(tMax), Y = v.y(sp);
+            g.polygon([[X + 2, Y], [X - 8, Y - 5], [X - 8, Y + 5]], { fill: col });
+          }
+        } else {
+          g.dot(v.x(s.t), v.y(q.speedAna), 5, 'series1');
+          g.dot(v.x(s.t), v.y(q.speedBen), 5, 'series2');
+        }
       }
     },
   },

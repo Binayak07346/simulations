@@ -5708,6 +5708,10 @@ window.__SIM_MANIFEST = {"title":"Radiation Reaction","time":{"mode":"continuous
 const K_TIME = 4;          // model seconds per screen second at 1x (period 6.3 s -> about 3 s on screen at 0.5x)
 const X0 = 1;              // release displacement (units of x0)
 const TAU_MAX = 0.08;
+// one fixed scale for every setting: the reaction force and the ring brightness are drawn against the values at the
+// default settings (tau 0.05 s, w0 1 rad/s), so a stiffer spring or a longer radiation time draws a longer arrow and brighter rings
+const F_REF = 0.05, F_LEN = 0.5, F_CAP = 1.35;   // peak force at the defaults -> 0.5 units long; longer arrows are capped with a break mark
+const P_REF = 0.2;                                // ring brightness ~ sqrt(power) (the field strength), full at 4x the default peak power
 const ANCHOR_X = -2.55, BAR_X = 1.85, BAR_W = 0.34, BAR_GAP = 0.2, BAR_H = 2.2, BALL_R = 0.24;
 
 // the graph card is a light card in every setting: give its canvas an opaque light ground
@@ -5818,16 +5822,16 @@ Kit.sim({
       const bTop = v.y(BAR_H / 2), bBot = v.y(-BAR_H / 2), bh = bBot - bTop;
       const clipR = b1x - 0.16 * U;
 
-      // 1. wavefronts: rings from the charge's retarded positions, brightness ~ tau a^2 sin^2(theta)
+      // 1. wavefronts: rings from the charge's retarded positions, brightness grows with tau a^2 sin^2(theta) on one fixed scale
       const Rref = 0.6 * Math.hypot(g.w, g.h), cpx = Rref / (1.25 * 2 * Math.PI);
       if (p.tau > 0 && s.t > 0) {
-        const T = q.period, dtE = T / 18, life = Rref / cpx, Pref = Math.max(1e-9, p.tau * Math.pow(p.omega0, 4) * X0 * X0);
+        const T = q.period, dtE = T / 18, life = Rref / cpx;
         const kmin = Math.max(0, Math.ceil((s.t - life) / dtE)), kmax = Math.floor(s.t / dtE);
         for (let k = kmin; k <= kmax; k++) {
           const te = k * dtE, mm = motion(p.tau, p.omega0, te), P = p.tau * mm.a * mm.a;
           const r = cpx * (s.t - te);
           if (r < R + 2) continue;
-          const base = 0.8 * Math.min(1, P / Pref) * Math.max(0, 1 - 0.55 * r / Rref);
+          const base = 0.8 * Math.sqrt(Math.min(1, P / P_REF)) * Math.max(0, 1 - 0.55 * r / Rref);
           if (base < 0.03) continue;
           const ex = v.x(mm.x);
           for (let i = 0; i < 24; i++) {
@@ -5858,11 +5862,16 @@ Kit.sim({
       const vLen = q.v * 0.6 * U;
       const vy = yc - 0.32 * R, fy = yc + 0.32 * R;
       g.arrow(bx, vy, bx + vLen, vy, { color: 'good', width: 3, head: 10 });
-      const fRef = TAU_MAX * Math.pow(p.omega0, 3);
-      const fLen = p.tau > 0 ? (q.fRad / fRef) * 0.95 * U : 0;
+      const fRaw = p.tau > 0 ? (q.fRad / F_REF) * F_LEN * U : 0, fMax = F_CAP * U;
+      const fRoom = Math.min(fMax, fRaw >= 0 ? clipR - 6 - bx : bx - (post.x + post.w) - 6);   // never across the bars or the post
+      const fCut = Math.abs(fRaw) > fRoom, fLen = fCut ? Math.sign(fRaw) * fRoom : fRaw;
       if (p.tau > 0) g.arrow(bx, fy, bx + fLen, fy, { color: 'bad', width: 3, head: 10 });
+      if (p.tau > 0 && fCut) {   // break mark: the arrow is longer than drawn
+        const mx = bx + 0.55 * fLen;
+        for (const dx of [-4, 4]) g.line(mx + dx - 3, fy + 8, mx + dx + 3, fy - 8, { color: 'bad', width: 2 });
+      }
       g.region('velocity arrow', { x: bx - 0.95 * U, y: vy - 10, w: 1.9 * U, h: 20 });
-      g.region('reaction force arrow', { x: bx - 0.95 * U, y: fy - 10, w: 1.9 * U, h: 20 });
+      g.region('reaction force arrow', { x: bx - fMax, y: fy - 10, w: 2 * fMax, h: 20 });
 
       // the arrows ride the moving charge: they are named in the scene's one key (below), never by a label on the path
 
