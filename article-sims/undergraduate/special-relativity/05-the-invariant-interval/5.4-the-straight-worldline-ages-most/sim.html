@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A spacetime diagram in Earth's frame, with x across and ct upward, both in light-years, so light runs along the dashed 45° lines. The blue vertical line is Earth's worldline from the departure event O to the reunion event B, 8.75 yr later. The orange line is the Kestrel's worldline, out to a turn and back. On Play a grey 'now' line of Earth time rises. Each worldline gets a mark for every year of its own clock's time (blue rings for Earth, orange dots for the Kestrel). Two clock faces at the top left count each clock's time, with one turn of the hand per year. Each leg is labelled with its speed. The graph card plots the ship's total time against turn distance for the current turn time.</dd>
-  <dt>Controls</dt><dd>Turn distance (as a % of one light-year) slides the turning event sideways from Earth's worldline; a far turn moves the turn time toward mid-trip just enough that neither leg passes 0.99c. Turn time by Earth clock slides it up or down between 1.00 and 7.75 yr. Number of round trips repeats the zigzag 2 or 4 times at the same leg speeds. Any change resets the run to O and waits for ▶ Play.</dd>
+  <dt>Controls</dt><dd>Turn distance (in light-years) slides the turning event sideways from Earth's worldline; a far turn moves the turn time toward mid-trip just enough that neither leg passes 0.99c. Turn time by Earth clock slides it up or down between 1.00 and 7.75 yr. Number of round trips repeats the zigzag 2 or 4 times at the same leg speeds. Any change resets the run to O and waits for ▶ Play.</dd>
   <dt>Measured</dt><dd>c = 1 ly/yr. Each clock's reading is its proper time, summed leg by leg from Δτ = Δt·√(1 − v²/c²), where Δt is the Earth time the leg lasts and v its speed in Earth's frame, read at the Earth time of the now line.</dd>
 </dl></div>
     </div>
@@ -1896,9 +1896,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Turn distance</b></td><td>Slides the turning event P sideways from Earth's worldline, in % of one light-year (300 % is 3.00 ly). It stops where either leg would pass 0.99c.</td><td>0 % to 430 %<br><small>opens at 300 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-turnDist" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Turn distance</b></td><td>Slides the turning event P sideways from Earth's worldline, in light-years. It stops where either leg would pass 0.99c.</td><td>0 ly to 4.30 ly<br><small>opens at 3.00 ly</small></td><td><button type="button" class="ps-loc" data-locate="#box-turnDist" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Turn time by Earth clock</b></td><td>Slides P up or down: one leg gets faster, the other slower. Where a leg would pass 0.99c, the turn distance is pulled in.</td><td>1.00 yr to 7.75 yr<br><small>opens at 5.00 yr</small></td><td><button type="button" class="ps-loc" data-locate="#box-turnTime" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Number of round trips</b></td><td>Repeats the out-and-back zigzag 2 or 4 times between O and B, at the same leg speeds (3 or 7 turns).</td><td>1 trip / 2 trips / 4 trips<br><small>opens on 1 trip</small></td><td><button type="button" class="ps-loc" data-locate="#box-trips" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Number of round trips</b></td><td>Repeats the out-and-back zigzag 2 or 4 times between O and B, at the same leg speeds (3 or 7 turns). The one-trip route the sliders set stays dashed beside it.</td><td>1 trip / 2 trips / 4 trips<br><small>opens on 1 trip</small></td><td><button type="button" class="ps-loc" data-locate="#box-trips" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Earth's clock and Kestrel's clock, counting as the now line rises.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Starts the trip from O, or freezes it. Changing any control sends the run back to O to wait for Play.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The clock readings at B stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -2121,8 +2121,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-turnDist">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Turn distance</span><span class="slider-val" id="p-turnDist-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-turnDist" min="0" max="430" step="5" value="300" aria-label="Turn distance"></div>
-  <div class="control-range"><span id="p-turnDist-min">0</span><span id="p-turnDist-max">430</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-turnDist" min="0" max="4.3" step="0.05" value="3" aria-label="Turn distance"></div>
+  <div class="control-range"><span id="p-turnDist-min">0</span><span id="p-turnDist-max">4.30</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-turnTime">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Turn time by Earth clock</span><span class="slider-val" id="p-turnTime-val">—</span></div>
@@ -5661,22 +5661,22 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Twin Paradox Spacetime Diagram","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"turnDist","type":"slider","label":"Turn distance","quantity":"distance","min":0,"max":430,"step":5,"default":300,"decimals":0,"unit":"%","help":"Slides the turning event sideways, 0 to 4.30 ly from Earth's worldline.","group":"The turn","info":"Slides the turning event sideways","domId":"p-turnDist"},{"id":"turnTime","type":"slider","label":"Turn time by Earth clock","quantity":"time","min":1,"max":7.75,"step":0.05,"default":5,"decimals":2,"unit":"yr","help":"Slides the turning event up or down: one leg gets faster, the other slower.","group":"The turn","info":"Slides the turning event up or down","domId":"p-turnTime"},{"id":"trips","type":"segmented","label":"Number of round trips","default":"1","options":[{"value":"1","label":"1 trip"},{"value":"2","label":"2 trips"},{"value":"4","label":"4 trips"}],"help":"Repeats the out-and-back zigzag 2 or 4 times at the same leg speeds.","group":"The route","info":"Splits the trip into smaller zigzags","domId":"p-trips"}],"readouts":[{"id":"earth","label":"Earth's clock","key":"earthTau","decimals":2,"unit":"yr","domId":"ro-earth","rowId":"row-earth"},{"id":"ship","label":"Kestrel's clock","key":"shipTau","decimals":2,"unit":"yr","highlight":true,"domId":"ro-ship","rowId":"row-ship"},{"id":"younger","label":"Kestrel younger by","key":"youngerBy","decimals":2,"unit":"yr","from":3,"domId":"ro-younger","rowId":"row-younger"}],"buttons":[],"keys":{},"canvases":[{"id":"diagram","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"turnDist":300,"turnTime":5,"trips":"1"},"restart":true,"pause":true},{"set":{"turnDist":300,"turnTime":5,"trips":"1"},"restart":true,"pause":true},{"set":{"turnDist":300,"turnTime":5,"trips":"1"},"restart":true,"pause":true,"try":["play"]},{"set":{"turnDist":300,"turnTime":5,"trips":"1"}},{"set":{"turnDist":300,"turnTime":5,"trips":"1"},"restart":true,"pause":true},{"set":{"turnDist":300,"turnTime":5,"trips":"4"},"restart":true,"pause":true,"try":["play"]},{"set":{"turnDist":300,"turnTime":5,"trips":"4"}},{"set":{"trips":"1","turnTime":4.4,"turnDist":300},"restart":true,"pause":true,"try":["turnDist"]}],"audit":null,"links":[{"from":"turnTime","to":"turnDist","kind":"math","rule":"Math.min(p.turnDist, 5 * Math.floor(19.8 * Math.min(p.turnTime, 8.75 - p.turnTime) + 1e-9))","why":"Each leg's speed d/T or d/(8.75 yr − T) must stay at or below 0.99c, so the turn distance stays within 0.99 × the shorter leg's Earth time (in ly)."},{"from":"turnDist","to":"turnTime","kind":"math","rule":"Math.round(Math.min(Math.max(p.turnTime, Math.ceil(p.turnDist / 4.95 - 1e-9) * 0.05), Math.floor((8.75 - p.turnDist / 99) / 0.05 + 1e-9) * 0.05) * 100) / 100","why":"The same 0.99c limit seen from the other side: a far turn needs both legs to last at least d/0.99c of Earth time, so the turn time moves toward the middle of the trip just enough."}],"tutor":[{"id":"curve","type":"toggle","default":true,"what":"Draws the ship's total-time curve and this trip's point on the graph card"}],"keep":{"canvas":"graph","readouts":["ship"]},"parts":[{"name":"spacetime diagram","label":"spacetime diagram","what":"Earth-frame map of events: position across and ct upward in light-years, with dashed 45° light lines."},{"name":"Earth worldline","label":"Earth's worldline","what":"Straight vertical line from departure to reunion: Earth stays put, the inertial path between the two events."},{"name":"Kestrel worldline","label":"Kestrel's worldline","what":"The ship's bent path from departure out to the turning event and back to reunion."},{"name":"departure event","label":"departure event","what":"Fixed event at the bottom where ship and Earth part, both clocks starting from zero."},{"name":"reunion event","label":"reunion event","what":"Fixed event at the top where the Kestrel meets Earth again and the clocks are compared."},{"name":"turning event","label":"turning point","what":"The event where the ship instantly reverses direction; its place is set by turn distance and turn time."},{"name":"outbound leg","label":"outbound leg","what":"Straight segment of the ship's worldline heading away from Earth at constant speed, labelled with its speed."},{"name":"homeward leg","label":"homeward leg","what":"Straight segment of the ship's worldline returning to Earth at constant speed, labelled with its speed."},{"name":"Earth year dots","label":"Earth's year dots","what":"One dot per year of Earth's own clock time, evenly spaced up its worldline as it climbs."},{"name":"Kestrel year dots","label":"ship's year dots","what":"One dot per year of the ship's proper time, spaced further apart on the page on faster legs."},{"name":"now line","label":"now line","what":"Horizontal line marking the current moment of Earth time, rising from departure toward reunion."},{"name":"Earth marker","label":"Earth marker","what":"Marker showing where Earth is on its worldline at the current Earth time."},{"name":"Kestrel marker","label":"ship marker","what":"Marker showing where the Kestrel is on its bent worldline at the current Earth time."},{"name":"Earth clock","label":"Earth's clock","what":"Clock face and digital reading of the proper time elapsed on Earth since departure."},{"name":"Kestrel clock","label":"Kestrel's clock","what":"Clock face and digital reading of the proper time elapsed aboard the ship since departure."},{"name":"age gap","label":"age gap label","what":"Label between the clocks stating how much younger the Kestrel's traveller is than Earth."},{"name":"total time curve","label":"total time curve","what":"Graph of the ship's total proper time against turn distance for the current turn time."},{"name":"current trip point","label":"current trip dot","what":"Dot on the graph marking the present trip's turn distance and the ship's total proper time."}],"state":[{"key":"tEarth","meaning":"Earth-frame time elapsed since departure (now line height)","unit":"yr"},{"key":"earthTau","meaning":"proper time shown on Earth's clock so far","unit":"yr"},{"key":"shipTau","meaning":"proper time shown on the Kestrel's clock so far","unit":"yr"},{"key":"youngerBy","meaning":"current difference between Earth's and ship's clock readings","unit":"yr"},{"key":"shipX","meaning":"ship's current position from Earth's worldline","unit":"ly"},{"key":"v1c","meaning":"outbound leg speed as a fraction of light speed","unit":""},{"key":"v2c","meaning":"homeward leg speed as a fraction of light speed","unit":""},{"key":"speedNow","meaning":"ship's current speed as a fraction of light speed","unit":""},{"key":"legNow","meaning":"which leg the ship is on now (out or home)","unit":""},{"key":"outTau","meaning":"ship's proper time over the outbound leg(s)","unit":"yr"},{"key":"homeTau","meaning":"ship's proper time over the homeward leg(s)","unit":"yr"},{"key":"shipTotal","meaning":"ship's total proper time for the whole trip","unit":"yr"},{"key":"earthTotal","meaning":"Earth's total proper time from departure to reunion","unit":"yr"},{"key":"finalGap","meaning":"final age difference at reunion, Earth minus ship","unit":"yr"},{"key":"turnLy","meaning":"turn distance from Earth's worldline","unit":"ly"},{"key":"turnTimeYr","meaning":"Earth time of the turning event","unit":"yr"},{"key":"trips","meaning":"number of round trips chosen","unit":""},{"key":"turns","meaning":"total number of turns in the trip","unit":""},{"key":"turnsMade","meaning":"number of turns the ship has made so far","unit":""},{"key":"earthDots","meaning":"count of year dots laid on Earth's worldline","unit":""},{"key":"shipDots","meaning":"count of year dots laid on the ship's worldline","unit":""},{"key":"ended","meaning":"flag: the run has finished","unit":""},{"key":"reunited","meaning":"flag: ship and Earth have met at reunion","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Twin Paradox Spacetime Diagram","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"turnDist","type":"slider","label":"Turn distance","quantity":"distance","min":0,"max":4.3,"step":0.05,"default":3,"decimals":2,"unit":"ly","help":"Slides the turning event sideways, 0 to 4.30 ly from Earth's worldline.","group":"The turn","info":"Slides the turning event sideways","domId":"p-turnDist"},{"id":"turnTime","type":"slider","label":"Turn time by Earth clock","quantity":"time","min":1,"max":7.75,"step":0.05,"default":5,"decimals":2,"unit":"yr","help":"Slides the turning event up or down: one leg gets faster, the other slower.","group":"The turn","info":"Slides the turning event up or down","domId":"p-turnTime"},{"id":"trips","type":"segmented","label":"Number of round trips","default":"1","options":[{"value":"1","label":"1 trip"},{"value":"2","label":"2 trips"},{"value":"4","label":"4 trips"}],"help":"Repeats the out-and-back zigzag 2 or 4 times at the same leg speeds; the one-trip route the sliders set stays dashed.","group":"The route","info":"Splits the trip into smaller zigzags","domId":"p-trips"}],"readouts":[{"id":"earth","label":"Earth's clock","key":"earthTau","decimals":2,"unit":"yr","domId":"ro-earth","rowId":"row-earth"},{"id":"ship","label":"Kestrel's clock","key":"shipTau","decimals":2,"unit":"yr","highlight":true,"domId":"ro-ship","rowId":"row-ship"},{"id":"younger","label":"Kestrel younger by","key":"youngerBy","decimals":2,"unit":"yr","from":3,"domId":"ro-younger","rowId":"row-younger"}],"buttons":[],"keys":{},"canvases":[{"id":"diagram","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"turnDist":3,"turnTime":5,"trips":"1"},"restart":true,"pause":true},{"set":{"turnDist":3,"turnTime":5,"trips":"1"},"restart":true,"pause":true},{"set":{"turnDist":3,"turnTime":5,"trips":"1"},"restart":true,"pause":true,"try":["play"]},{"set":{"turnDist":3,"turnTime":5,"trips":"1"}},{"set":{"turnDist":3,"turnTime":5,"trips":"1"},"restart":true,"pause":true},{"set":{"turnDist":3,"turnTime":5,"trips":"4"},"restart":true,"pause":true,"try":["play"]},{"set":{"turnDist":3,"turnTime":5,"trips":"4"}},{"set":{"trips":"1","turnTime":4.4,"turnDist":3},"restart":true,"pause":true,"try":["turnDist"]}],"audit":null,"links":[{"from":"turnTime","to":"turnDist","kind":"math","rule":"Math.min(p.turnDist, Math.round(5 * Math.floor(19.8 * Math.min(p.turnTime, 8.75 - p.turnTime) + 1e-9)) / 100)","why":"Each leg's speed d/T or d/(8.75 yr − T) must stay at or below 0.99c, so the turn distance stays within 0.99 × the shorter leg's Earth time (in ly)."},{"from":"turnDist","to":"turnTime","kind":"math","rule":"Math.round(Math.min(Math.max(p.turnTime, Math.ceil(p.turnDist / 0.0495 - 1e-9) * 0.05), Math.floor((8.75 - p.turnDist / 0.99) / 0.05 + 1e-9) * 0.05) * 100) / 100","why":"The same 0.99c limit seen from the other side: a far turn needs both legs to last at least d/0.99c of Earth time, so the turn time moves toward the middle of the trip just enough."}],"tutor":[{"id":"curve","type":"toggle","default":true,"what":"Draws the ship's total-time curve and this trip's point on the graph card"}],"keep":{"canvas":"graph","readouts":["ship"]},"parts":[{"name":"spacetime diagram","label":"spacetime diagram","what":"Earth-frame map of events: position across and ct upward in light-years, with dashed 45° light lines."},{"name":"Earth worldline","label":"Earth's worldline","what":"Straight vertical line from departure to reunion: Earth stays put, the inertial path between the two events."},{"name":"Kestrel worldline","label":"Kestrel's worldline","what":"The ship's bent path from departure out to the turning event and back to reunion."},{"name":"departure event","label":"departure event","what":"Fixed event at the bottom where ship and Earth part, both clocks starting from zero."},{"name":"reunion event","label":"reunion event","what":"Fixed event at the top where the Kestrel meets Earth again and the clocks are compared."},{"name":"turning event","label":"turning point","what":"The event where the ship instantly reverses direction; its place is set by turn distance and turn time."},{"name":"outbound leg","label":"outbound leg","what":"Straight segment of the ship's worldline heading away from Earth at constant speed, labelled with its speed."},{"name":"homeward leg","label":"homeward leg","what":"Straight segment of the ship's worldline returning to Earth at constant speed, labelled with its speed."},{"name":"Earth year dots","label":"Earth's year dots","what":"One dot per year of Earth's own clock time, evenly spaced up its worldline as it climbs."},{"name":"Kestrel year dots","label":"ship's year dots","what":"One dot per year of the ship's proper time, spaced further apart on the page on faster legs."},{"name":"now line","label":"now line","what":"Horizontal line marking the current moment of Earth time, rising from departure toward reunion."},{"name":"Earth marker","label":"Earth marker","what":"Marker showing where Earth is on its worldline at the current Earth time."},{"name":"Kestrel marker","label":"ship marker","what":"Marker showing where the Kestrel is on its bent worldline at the current Earth time."},{"name":"Earth clock","label":"Earth's clock","what":"Clock face and digital reading of the proper time elapsed on Earth since departure."},{"name":"Kestrel clock","label":"Kestrel's clock","what":"Clock face and digital reading of the proper time elapsed aboard the ship since departure."},{"name":"age gap","label":"age gap label","what":"Label between the clocks stating how much younger the Kestrel's traveller is than Earth."},{"name":"total time curve","label":"total time curve","what":"Graph of the ship's total proper time against turn distance for the current turn time."},{"name":"current trip point","label":"current trip dot","what":"Dot on the graph marking the present trip's turn distance and the ship's total proper time."}],"state":[{"key":"tEarth","meaning":"Earth-frame time elapsed since departure (now line height)","unit":"yr"},{"key":"earthTau","meaning":"proper time shown on Earth's clock so far","unit":"yr"},{"key":"shipTau","meaning":"proper time shown on the Kestrel's clock so far","unit":"yr"},{"key":"youngerBy","meaning":"current difference between Earth's and ship's clock readings","unit":"yr"},{"key":"shipX","meaning":"ship's current position from Earth's worldline","unit":"ly"},{"key":"v1c","meaning":"outbound leg speed as a fraction of light speed","unit":""},{"key":"v2c","meaning":"homeward leg speed as a fraction of light speed","unit":""},{"key":"speedNow","meaning":"ship's current speed as a fraction of light speed","unit":""},{"key":"legNow","meaning":"which leg the ship is on now (out or home)","unit":""},{"key":"outTau","meaning":"ship's proper time over the outbound leg(s)","unit":"yr"},{"key":"homeTau","meaning":"ship's proper time over the homeward leg(s)","unit":"yr"},{"key":"shipTotal","meaning":"ship's total proper time for the whole trip","unit":"yr"},{"key":"earthTotal","meaning":"Earth's total proper time from departure to reunion","unit":"yr"},{"key":"finalGap","meaning":"final age difference at reunion, Earth minus ship","unit":"yr"},{"key":"turnLy","meaning":"turn distance from Earth's worldline","unit":"ly"},{"key":"turnTimeYr","meaning":"Earth time of the turning event","unit":"yr"},{"key":"trips","meaning":"number of round trips chosen","unit":""},{"key":"turns","meaning":"total number of turns in the trip","unit":""},{"key":"turnsMade","meaning":"number of turns the ship has made so far","unit":""},{"key":"earthDots","meaning":"count of year dots laid on Earth's worldline","unit":""},{"key":"shipDots","meaning":"count of year dots laid on the ship's worldline","unit":""},{"key":"ended","meaning":"flag: the run has finished","unit":""},{"key":"reunited","meaning":"flag: ship and Earth have met at reunion","unit":""}]};
 // Special relativity in Earth's inertial frame, c = 1 ly/yr. O = (0, 0), B = (0, 8.75 ly), turn P = (d, T).
 // Each straight leg: v = Δx/Δt, Δτ = Δt·√(1 − v²) = √(Δt² − Δx²). n round trips: the pattern scaled by 1/n.
 const TB = 8.75, RATE = 2, VMAX = 0.99;          // reunion (yr of Earth time); 2 yr of Earth time per sim second (1 yr/s at the page's 0.5×)
 const nTrips = (p) => Math.max(1, parseInt(p.trips, 10) || 1);
-const limPct = (T) => 5 * Math.floor(19.8 * Math.min(T, TB - T) + 1e-9);   // largest turn distance (% of 1 ly, on the slider's 5 % steps) with both legs ≤ 0.99c
+const limPct = (T) => Math.round(5 * Math.floor(19.8 * Math.min(T, TB - T) + 1e-9)) / 100;   // largest turn distance (ly, on the slider's 0.05 ly steps) with both legs ≤ 0.99c
 
 function tauTotal(d, T) {
   const T2 = TB - T;
   return Math.sqrt(Math.max(0, T * T - d * d)) + Math.sqrt(Math.max(0, T2 * T2 - d * d));
 }
 
-// THE physics: turn distance (%), turn time (yr), trips -> legs and proper times (yr, ly)
-function phys(dPct, Tin, n) {
+// THE physics: turn distance (ly), turn time (yr), trips -> legs and proper times (yr, ly)
+function phys(dLy, Tin, n) {
   const T = Math.min(Math.max(Tin, 1), 7.75), T2 = TB - T;
-  const d = Math.max(0, Math.min(dPct / 100, VMAX * Math.min(T, T2)));
+  const d = Math.max(0, Math.min(dLy, VMAX * Math.min(T, T2)));
   const v1 = d / T, v2 = d / T2;
   const tau1 = Math.sqrt(T * T - d * d), tau2 = Math.sqrt(T2 * T2 - d * d);
   const legs = [];
@@ -5747,7 +5747,7 @@ function shipGlyph(g, x, y, dir, s) {
 Kit.sim({
   state(p, kit) {
     const lim = limPct(p.turnTime);
-    if (p.turnDist > lim) kit.setQuiet('turnDist', lim);
+    if (p.turnDist > lim + 1e-9) kit.setQuiet('turnDist', lim);
     return { t: 0, ended: false };
   },
 
@@ -5758,10 +5758,10 @@ Kit.sim({
 
   onParam(id, v, s, p, kit) {
     const lim = limPct(p.turnTime);
-    if (id === 'turnTime' && p.turnDist > lim) kit.setQuiet('turnDist', lim);
-    if (id === 'turnDist' && p.turnDist > lim) {
+    if (id === 'turnTime' && p.turnDist > lim + 1e-9) kit.setQuiet('turnDist', lim);
+    if (id === 'turnDist' && p.turnDist > lim + 1e-9) {
       // the student's turn distance stands; the turn time moves just far enough that both legs stay at or below 0.99c
-      const need = p.turnDist / 99;
+      const need = p.turnDist / VMAX;
       const lo = Math.ceil(need / 0.05 - 1e-9) * 0.05, hi = Math.floor((TB - need) / 0.05 + 1e-9) * 0.05;
       const T = Math.round(Math.min(7.75, Math.max(1, Math.min(Math.max(p.turnTime, lo), hi))) * 100) / 100;
       kit.setQuiet('turnTime', T);
@@ -5770,7 +5770,7 @@ Kit.sim({
   },
 
   formatParam(id, v) {
-    if (id === 'turnDist') return Math.round(v) + '% of 1 ly';
+    if (id === 'turnDist') return Number(v).toFixed(2) + ' ly';
     if (id === 'turnTime') return Number(v).toFixed(2) + ' yr';
     return undefined;
   },
@@ -5825,6 +5825,11 @@ Kit.sim({
       const route = [[v.x(0), v.y(0)]];
       ph.legs.forEach((L) => route.push([v.x(L.x1), v.y(L.t1)]));
       g.path(route, { color: 'series2', width: 3, alpha: 0.45 });
+      if (ph.n > 1) {
+        // the one round trip the sliders set (turn P at d, T), dashed: the zigzag is this route scaled by 1/n, at the same speeds
+        g.path([[xE, v.y(0)], [v.x(ph.d), v.y(ph.T)], [xE, v.y(TB)]], { color: 'series2', width: 2, alpha: 0.8, dash: [7, 5] });
+        g.circle(v.x(ph.d), v.y(ph.T), 5, { color: 'series2', width: 2 });
+      }
       if (t > 0) {
         g.line(xE, v.y(0), xE, v.y(t), { color: 'series1', width: 5, cap: 'round' });
         const done = [[v.x(0), v.y(0)]];
@@ -5915,8 +5920,9 @@ Kit.sim({
         { text: 'Earth', color: 'series1', mark: 'line' },
         { text: 'Kestrel', color: 'series2', mark: 'line' },
         { text: 'light', color: 'neutral', mark: 'dash' },
+      ].concat(ph.n > 1 ? [{ text: '1 trip, same speeds', color: 'series2', mark: 'dash' }] : [], [
         { text: 'year of own time', color: 'inkMid', mark: 'dot' },
-      ]);
+      ]));
     },
 
     graph(g, s, p, q, kit) {
@@ -6535,7 +6541,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets the default trip and runs it.", scene: {"turnDist":300,"turnTime":5,"trips":"1","launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the default trip and runs it.", scene: {"turnDist":3,"turnTime":5,"trips":"1","launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"diagram","region":"Kestrel worldline","label":"The Kestrel's route"},null,{"target":"diagram","region":"Kestrel year dots","label":"One dot per Kestrel year"},{"target":"diagram","region":"Kestrel clock","label":"The ship's own time"},null,{"target":"diagram","region":"Kestrel year dots","label":"Count these dots"},{"target":"diagram","region":"Kestrel clock","label":"Same total"},{"target":"graph","region":"total time curve","label":"Peak at the straight line"}];</script>
 <script>
@@ -7689,22 +7695,22 @@ html[data-theme="light"] .tw-nt, body.light-theme .tw-nt{fill:#475569;}
   }
   window.__psShow = {
     setup: { msg: 'The default trip: the turn P sits <b>3.00 ly</b> out at <b>5.00 yr</b> of Earth time.',
-             scene: {"turnDist":300,"turnTime":5,"trips":"1","launch":true},
+             scene: {"turnDist":3,"turnTime":5,"trips":"1","launch":true},
              run() { view('panel-diagram'); } },
     tilt:  { msg: 'The default trip, with legs at <b>0.600c</b> out and <b>0.800c</b> home.',
-             scene: {"turnDist":300,"turnTime":5,"trips":"1","launch":true},
+             scene: {"turnDist":3,"turnTime":5,"trips":"1","launch":true},
              run() { view('panel-diagram'); } },
     legs:  { msg: 'The default trip, run all the way to the reunion at <b>B</b>.',
-             scene: {"turnDist":300,"turnTime":5,"trips":"1","launch":true},
+             scene: {"turnDist":3,"turnTime":5,"trips":"1","launch":true},
              run() { view('panel-diagram'); } },
     far:   { msg: 'The turn pushed out to <b>3.70 ly</b> at 5.00 yr: legs at <b>0.740c</b> and <b>0.987c</b>.',
-             scene: {"turnDist":370,"turnTime":5,"trips":"1","launch":true},
+             scene: {"turnDist":3.7,"turnTime":5,"trips":"1","launch":true},
              run() { view('panel-diagram'); } },
     trips: { msg: '<b>4 round trips</b> at the default speeds: 7 turns between O and B.',
-             scene: {"turnDist":300,"turnTime":5,"trips":"4","launch":true},
+             scene: {"turnDist":3,"turnTime":5,"trips":"4","launch":true},
              run() { view('panel-diagram'); } },
     curve: { msg: 'A turn at <b>4.30 ly</b> and <b>4.40 yr</b>: legs at 0.977c and 0.989c.',
-             scene: {"turnDist":430,"turnTime":4.4,"trips":"1","launch":true},
+             scene: {"turnDist":4.3,"turnTime":4.4,"trips":"1","launch":true},
              run() { view('panel-graphPanel'); } },
     zero:  { msg: 'Turn distance <b>0</b>: the Kestrel\u2019s route lies on Earth\u2019s worldline.',
              scene: {"turnDist":0,"turnTime":5,"trips":"1","launch":true},

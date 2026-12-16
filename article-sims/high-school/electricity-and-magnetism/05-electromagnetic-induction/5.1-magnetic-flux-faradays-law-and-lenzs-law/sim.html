@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A lab bench seen from the side. A copper coil on a pine base, a bar magnet (red north end, blue south end) on a wooden runner along the coil's axis, and a few of the magnet's field lines in purple. Leads join the coil to a centre-zero galvanometer. Teal arrows on the front of the turns show the induced current, and a red arrow above the magnet shows the force on it. While current flows, a letter at the coil's right face shows which pole it has become. The graph card shows the flux through one turn and the emf against time.</dd>
   <dt>Controls</dt><dd>Magnet speed sets how fast the magnet slides in and out (0 to 50 cm/s); changing it mid-run changes the speed at once, and at 0 the magnet stays where it is. Pole facing the coil turns the magnet round. Number of turns sets how many turns the coil has (50 to 400). The coil, the pole and the very first press of Play start a new run.</dd>
-  <dt>Measured</dt><dd>The flux through one turn comes from the magnet modelled as two poles 5 cm apart (a dipole when far away). Each turn has radius 3.0 cm, and the flux reaches 0.33 mWb with the magnet centred. The emf is −N dΦ/dt, from the magnet's speed and the slope of Φ against its position. The current is emf / 10 Ω, the fixed resistance of coil and meter together. The meter's full scale is ±100 mA.</dd>
+  <dt>Measured</dt><dd>The flux through one turn comes from the magnet modelled as two poles 5 cm apart (a dipole when far away). Each turn has radius 3.0 cm, and the flux reaches 0.33 mWb with the magnet centred. The emf is −N dΦ/dt, from the magnet's speed and the slope of Φ against its position. The current is emf / 10 Ω, the fixed resistance of coil and meter together; the meter is wired so that a north pole pushed in kicks its needle right, so its reading has the opposite sign to the emf. The meter's full scale is ±100 mA.</dd>
 </dl></div>
     </div>
   </div>
@@ -1901,7 +1901,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><span class="ps-chip c-np"></span><b>Bar magnet</b>: north end red, south end blue.</li>
 <li><span class="ps-chip c-fl"></span><b>Purple lines</b>: the magnet's field lines, which move with it.</li>
 <li><span class="ps-chip c-cu"></span><b>Copper coil</b>: the flux through one turn is written above it.</li>
-<li><span class="ps-chip ps-box"></span><b>Centre-zero meter</b>: its needle swings either way with the current; the emf is written above it.</li>
+<li><span class="ps-chip ps-box"></span><b>Centre-zero meter</b>: its needle swings either way with the current, and the current it reads is written above it.</li>
 <li><span class="ps-chip c-tl"></span><b>Teal arrows on the coil</b>: the induced current, only while it flows.</li>
 <li><span class="ps-chip c-rd"></span><b>Red arrow above the magnet</b>: the coil's magnetic force on the magnet.</li>
 <li><span class="ps-chip c-sp"></span><b>N or S letter</b> at the coil's right face: the pole the current gives that face.</li>
@@ -5853,7 +5853,7 @@ Kit.sim({
       distanceCm: s.d * 100,
       fluxMWb: snap(r.phi * 1e3, 3),
       emf: snap(r.emf, 2),
-      currentMA: snap(r.I * 1e3, 1),
+      currentMA: snap(-r.I * 1e3, 1),   // the meter's reading: wired so a north pole pushed in kicks its needle right (the article's Figure 5.1.3)
       forceN: r.F,
       forceOnMagnet: vx === 0 || r.F === 0 ? 'none' : r.Fx > 0 ? 'out of the coil' : 'into the coil',
       nearFace,
@@ -6060,7 +6060,9 @@ Kit.sim({
       const big = Math.abs(q.emf) >= 0.005;
       g.label('flux ' + kit.fmt(q.fluxMWb, 3, 'mWb'), cx - v.len(0.056), Ya - flR - 4, { size: 12, color: 'ink', anchor: 'se', backing: true });
       k2.callout(g, Math.round(p.turns) + ' turns', { x: bx0, y: baseTop, w: bx1 - bx0, h: Y0 - baseTop }, { side: 's' });
-      k2.callout(g, 'emf ' + kit.fmt(big ? q.emf : 0, 2, 'V', { signed: big }), mtr.bbox, { side: 'n', color: 'primary' });
+      // the meter is labelled with the current it reads (its needle's sign); the emf stays on its readout and graph
+      const bigI = Math.abs(q.currentMA) >= 0.05;
+      k2.callout(g, 'current ' + kit.fmt(bigI ? q.currentMA : 0, 1, 'mA', { signed: bigI }), mtr.bbox, { side: 'n', color: 'primary' });
 
       g.key([
         { text: 'field lines', color: 'secondary', mark: 'line' },

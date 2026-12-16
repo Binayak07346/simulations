@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A retort stand holds a dial spring scale with a 10 cm (1.0 L) cube on a string. The cube hangs above a glass overflow jug that is filled to its spout and has a depth scale in cm. Liquid the cube pushes out runs into a catch cup standing on a dial scale. Three arrows on the cube are drawn to one scale, each with its value: weight (amber), buoyant force (teal) and string tension (blue). The graph card plots the spring scale reading and the buoyant force against the depth of the cube's bottom.</dd>
+  <dt>On screen</dt><dd>A retort stand holds a dial spring scale with a 10 cm (1.0 L) cube on a string. The cube hangs above a glass overflow jug that is filled to its spout and has a depth scale in cm. Liquid the cube pushes out runs into a catch cup standing on a dial scale. Three arrows on the cube are drawn to one scale for every setting (an arrow too long for the picture is cut short with a double bar), each with its value: weight (amber), buoyant force (teal) and string tension (blue). The graph card plots the spring scale reading and the buoyant force against the depth of the cube's bottom.</dd>
   <dt>Controls</dt><dd>Depth of the cube's bottom below the surface (0 to 25 cm) sets how far ▶ Play lowers the cube, which takes 5 s. Cube density (400 to 8000 kg/m³) sets the cube's material and weight. Liquid density (800 to 1300 kg/m³; fresh water 1000, seawater 1025, glycerol 1260) sets the liquid in the jug. Changing any of them puts the cube back at the surface, and it waits for ▶ Play.</dd>
   <dt>Measured</dt><dd>Weight W = ρ<sub>cube</sub> V g. Buoyant force F<sub>b</sub> = ρ<sub>liquid</sub> V<sub>sub</sub> g, where V<sub>sub</sub> is the volume of the cube below the surface. Spring scale reading T = W − F<sub>b</sub>, which is zero once a lighter cube floats. Cup scale reading: the weight of the liquid in the cup. g = 9.81 N/kg, cube side a = 10 cm.</dd>
 </dl></div>
@@ -1890,7 +1890,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="ps-keys">
 <li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal arrow and curve</b>: the buoyant force, the liquid's upward push on the cube.</li>
 <li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue arrow and curve</b>: the string's tension, which is what the spring scale reads.</li>
-<li><span class="ps-chip" style="border-color:#c97a00"></span><b>Amber arrow</b>: the cube's weight. All three arrows share one scale and show their values in newtons.</li>
+<li><span class="ps-chip" style="border-color:#c97a00"></span><b>Amber arrow</b>: the cube's weight. All three arrows share one scale for every setting and show their values in newtons; one too long for the picture is cut short with a double bar.</li>
 <li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed grey curves</b>: a kept run, for comparison.</li>
 <li><span class="ps-chip ps-box"></span><b>Cup scale</b>: its reading, in newtons, is printed beside its dial.</li>
 <li><span class="ps-chip ps-box"></span><b>Lowering stop</b>: a pointer on the jug's depth scale at the depth you set.</li>
@@ -5693,7 +5693,8 @@ window.__SIM_MANIFEST = {"title":"Archimedes' Principle","time":{"mode":"continu
 // Archimedes' principle: a 10 cm cube lowered from a spring scale into an overflow jug.
 // The physics, in SI, in ONE function used by advance, derive and both painters.
 const A = 0.10, VOL = A * A * A, G = 9.81, T_LOWER = 5;   // cube side (m), volume (m³), g (N/kg), lowering time (s)
-const LS = 0.12, R_DIAL = 0.062, K_ARROW = 0.004;          // string length (m), spring-scale dial radius (m), arrow metres per newton
+const LS = 0.12, R_DIAL = 0.062, K_ARROW = 0.003;          // string length (m), spring-scale dial radius (m), arrow metres per newton (ONE scale for every setting)
+const A_MAX = LS - 0.016;                                   // longest arrow drawn (m, the string's room); a longer force is cut with a double bar
 const BENCH = -0.33, ROD_X = -0.30;                         // bench top and stand rod (m; y = 0 is the liquid surface at the spout)
 const JUG = { x0: -0.10, x1: 0.10, bot: -0.322, top: 0.05, wall: 0.008 };
 const CUP = { cx: 0.27, r: 0.055, bot: -0.19, h: 0.125, wall: 0.006 };   // inner radius, inner bottom, inner height
@@ -5803,7 +5804,7 @@ Kit.sim({
       const rc = p.cubeDensity, rl = p.liquidDensity;
       const W = rc * VOL * G, dSet = p.depth / 100;
       const dDeep = rc < rl ? Math.min(dSet, A * rc / rl) : dSet;
-      const kA = Math.min(K_ARROW, (LS - 0.016) / W), tip = -dDeep + A / 2 - W * kA;                // lowest point the weight arrow reaches at these settings
+      const kA = K_ARROW, tip = -dDeep + A / 2 - Math.min(W * kA, A_MAX);                // lowest point the weight arrow reaches at these settings
       const v = k2.fit(g, [{ x0: -0.46, x1: 0.44, y0: Math.min(BENCH - 0.06, tip - 0.03), y1: 0.455 }], { fill: 0.94 });
       const Y = v.y(BENCH);
       k2.setting(g, 'lab', { floorY: Y });
@@ -5927,14 +5928,21 @@ Kit.sim({
       g.region('spring scale', box(-R_DIAL - bez, hookY, R_DIAL + bez, ringY + 0.011));
 
       // ── the forces on the cube, one scale (K_ARROW m per N)
-      const pxN = L(kA);
+      const lenPx = (F) => L(Math.min(F * kA, A_MAX));
+      const cut = (x, y0, y1, color) => {                       // a force too long to draw: a double bar across the shaft
+        const ym = y0 + 0.45 * (y1 - y0);
+        for (const o of [-3, 3]) g.line(x - 7, ym + o + 3, x + 7, ym + o - 3, { color, width: 2.2 });
+      };
       const wx = v.x(-0.024), bx = v.x(0.024);
-      const wy0 = v.y(-r.d + A / 2), wy1 = wy0 + r.W * pxN;
+      const wy0 = v.y(-r.d + A / 2), wy1 = wy0 + lenPx(r.W);
       g.arrow(wx, wy0, wx, wy1, { color: 'series2', width: 3, head: 10 });
-      const by0 = v.y(-r.d), by1 = by0 - r.Fb * pxN;
+      if (r.W * kA > A_MAX) cut(wx, wy0, wy1, 'series2');
+      const by0 = v.y(-r.d), by1 = by0 - lenPx(r.Fb);
       if (r.Fb > 0.01) g.arrow(bx, by0, bx, by1, { color: 'primary', width: 3, head: 10 });
-      const ty0 = eyeY - 4, ty1 = ty0 - r.T * pxN;
+      if (r.Fb > 0.01 && r.Fb * kA > A_MAX) cut(bx, by0, by1, 'primary');
+      const ty0 = eyeY - 4, ty1 = ty0 - lenPx(r.T);
       if (r.T > 0.01) g.arrow(xs, ty0, xs, ty1, { color: 'series1', width: 3, head: 10 });
+      if (r.T > 0.01 && r.T * kA > A_MAX) cut(xs, ty0, ty1, 'series1');
       const ar = (x, a, b) => ({ x: x - 8, y: Math.min(a, b) - 8, w: 16, h: Math.abs(b - a) + 16 });
 
       // ── each force's value right beside its own arrow, no leaders

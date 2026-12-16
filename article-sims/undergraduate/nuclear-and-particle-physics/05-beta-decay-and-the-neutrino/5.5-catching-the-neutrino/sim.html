@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A side-on cut through the detector: a water tank with dissolved cadmium chloride between two liquid-scintillator tanks, each watched by a row of photomultiplier tubes, the reactor's shielding wall at the left with antineutrino streaks crossing from it, and three counters in a rack on the right (any flash, both tanks at once, delayed pair). The graph card is a two-trace scope (top tank, bottom tank) of the latest event, with the waiting window shaded.</dd>
-  <dt>Controls</dt><dd>Reactor thermal power sets the core from 0 to 100 % of 1000 MW, and with it the antineutrino flux. Cadmium in the water puts the neutron catcher in or takes it out. Time sets when the waiting window closes after the first flash, 0.005 to 0.100 ms (it opens at 0.002 ms). Any change returns the run to its start. ▶ Play shows one event in slow motion, then runs one hour of flashes.</dd>
+  <dt>Controls</dt><dd>Reactor thermal power sets the core from 0 to 100 % of 1000 MW, and with it the antineutrino flux. Cadmium in the water puts the neutron catcher in or takes it out. Window closes at sets when the waiting window closes after the first flash, 5 μs to 100 μs (it opens at 2 μs). Any change returns the run to its start. ▶ Play shows one event in slow motion, then runs one hour of flashes.</dd>
   <dt>Measured</dt><dd>Counts are Poisson draws about model rates: 86,000 one-tank and 14,000 both-tank background flashes an hour, reactions in proportion to power, capture delays drawn from an exponential with mean 10 μs on cadmium or 200 μs on hydrogen, and chance pairs at the both-tank rate squared times the window length.</dd>
 </dl></div>
     </div>
@@ -1901,7 +1901,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Reactor thermal power</b></td><td>The core's thermal power, as a share of 1000 MW. The violet streaks and the true events follow it; the background does not.</td><td>0 % to 100 %<br><small>opens at 70 % (700 MW)</small></td><td><button type="button" class="ps-loc" data-locate="#box-power" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Cadmium in the water</b></td><td>Puts the cadmium chloride, the neutron catcher, in the water or takes it out.</td><td>on / off<br><small>opens on</small></td><td><button type="button" class="ps-loc" data-locate="#box-cadmium" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Time</b></td><td>When the waiting window closes after the first flash. The window always opens at 0.002 ms (2 μs).</td><td>0.005 ms to 0.100 ms<br><small>opens at 0.020 ms</small></td><td><button type="button" class="ps-loc" data-locate="#box-window" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Window closes at</b></td><td>When the waiting window closes after the first flash. The window always opens at 2 μs.</td><td>5 μs to 100 μs<br><small>opens at 20 μs</small></td><td><button type="button" class="ps-loc" data-locate="#box-window" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>The counts so far, among them Delayed pairs and Any flash.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Plays one event in slow motion (when the reactor runs), then one hour of flashes. Pause freezes the run.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The rates per hour stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -1982,12 +1982,12 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">The capture-delay curve. Shaded teal: what the default window, 2 to 20 μs, keeps.</div>
 </div>
 <table class="ps-num"><thead><tr><th>window closes at</th><th>share kept</th><th>true pairs per hour at 70 %</th></tr></thead><tbody>
-<tr><td>0.005 ms (5 μs)</td><td>21 %</td><td>≈ 0.9</td></tr>
-<tr><td>0.020 ms (20 μs)</td><td>68 %</td><td>≈ 3.0</td></tr>
-<tr><td>0.100 ms (100 μs)</td><td>82 %</td><td>≈ 3.6</td></tr>
+<tr><td>5 μs</td><td>21 %</td><td>≈ 0.9</td></tr>
+<tr><td>20 μs</td><td>68 %</td><td>≈ 3.0</td></tr>
+<tr><td>100 μs</td><td>82 %</td><td>≈ 3.6</td></tr>
 </tbody></table>
 <p class="ps-p">At 70 % power the detector registers about 4.4 reactions an hour. No window keeps more than e<sup>−0.2</sup> ≈ 82 % of them: captures before 2 μs are always lost.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Close the window at 0.005 ms. <span class="ps-watch">Watch for: the capture pulse on the scope at 9 μs, beyond the grey window that now ends at 5 μs.</span></div><button type="button" class="shell-btn seesim" data-show="short">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Close the window at 5 μs. <span class="ps-watch">Watch for: the capture pulse on the scope at 9 μs, beyond the grey window that now ends at 5 μs.</span></div><button type="button" class="shell-btn seesim" data-show="short">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · CHANCE PAIRS ============ -->
@@ -2017,7 +2017,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">Expected delayed pairs per hour at 70 % power, cadmium in. Past about 68 μs, chance pairs outnumber true ones.</div>
 </div>
 <div class="live-panel" id="phys-live"><div class="live-num" id="phys-t"></div><div class="live-sub" id="phys-sub"></div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Close the window at 0.100 ms. <span class="ps-watch">Watch for: the grey window on the scope stretching to 100 μs, then amber chips joining the teal ones on the delayed-pair counter as the hour runs.</span></div><button type="button" class="shell-btn seesim" data-show="long" data-live="Delayed pairs=#ro-countC|Any flash=#ro-countA">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Close the window at 100 μs. <span class="ps-watch">Watch for: the grey window on the scope stretching to 100 μs, then amber chips joining the teal ones on the delayed-pair counter as the hour runs.</span></div><button type="button" class="shell-btn seesim" data-show="long" data-live="Delayed pairs=#ro-countC|Any flash=#ro-countA">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 06 · REACTOR OFF ============ -->
@@ -2079,7 +2079,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
 <li>Run the hour at 100 % and then at 0 %; compare the delayed pairs with about 5 and about 1.</li>
-<li>Set the window to 0.060 ms, then 0.080 ms, and compare the amber chips with the teal ones.</li>
+<li>Set the window to 60 μs, then 80 μs, and compare the amber chips with the teal ones.</li>
 <li>Take the cadmium out at 100 % power and compare the delayed pairs with a run at 0 %.</li>
 </ul>
 </section>
@@ -2150,9 +2150,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <label class="kit-toggle"><span class="ctrl-box-label">Cadmium in the water</span><input type="checkbox" id="p-cadmium" checked></label>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-window">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Time</span><span class="slider-val" id="p-window-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-window" min="0.005" max="0.1" step="0.001" value="0.02" aria-label="Time"></div>
-  <div class="control-range"><span id="p-window-min">0.005</span><span id="p-window-max">0.1</span></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Window closes at</span><span class="slider-val" id="p-window-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-window" min="5" max="100" step="1" value="20" aria-label="Window closes at"></div>
+  <div class="control-range"><span id="p-window-min">5</span><span id="p-window-max">100</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
@@ -5691,7 +5691,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Delayed Coincidence Detector","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"power","type":"slider","label":"Reactor thermal power","quantity":"power","min":0,"max":100,"step":5,"default":70,"decimals":0,"unit":"%","help":"Sets the core's thermal power, 0 to 100 % of 1000 MW; the antineutrino flux follows it.","group":"The reactor","info":"Sets how many antineutrinos the core sends","domId":"p-power"},{"id":"cadmium","type":"toggle","label":"Cadmium in the water","default":true,"help":"Puts the cadmium chloride in the water or takes it out.","group":"The detector","info":"Adds or removes the neutron catcher","domId":"p-cadmium"},{"id":"window","type":"slider","label":"Time","quantity":"time","min":0.005,"max":0.1,"step":0.001,"default":0.02,"decimals":3,"unit":"ms","help":"Sets the window's closing time; 0.020 ms is 20 μs on the scope.","group":"The window","info":"Sets window end; 0.020 ms = 20 μs","domId":"p-window"}],"readouts":[{"id":"countC","label":"Delayed pairs","key":"countC","decimals":0,"unit":"","highlight":true,"domId":"ro-countC","rowId":"row-countC"},{"id":"countA","label":"Any flash","key":"countA","decimals":0,"unit":"","domId":"ro-countA","rowId":"row-countA"},{"id":"countB","label":"Both tanks at once","key":"countB","decimals":0,"unit":"","from":2,"domId":"ro-countB","rowId":"row-countB"},{"id":"countAcc","label":"Chance pairs","key":"countAcc","decimals":0,"unit":"","from":6,"domId":"ro-countAcc","rowId":"row-countAcc"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"scope","aspect":null}],"stage":[],"steps":[{"set":{"power":70,"cadmium":true,"window":0.02},"restart":true,"pause":true},{"set":{"power":70,"cadmium":true,"window":0.02},"restart":true,"pause":true},{"set":{"power":70,"cadmium":true,"window":0.02},"try":["play"]},{"set":{}},{"set":{"power":70,"cadmium":true,"window":0.02},"restart":true,"pause":true},{"set":{"power":70,"cadmium":true,"window":0.02},"pause":true,"try":["power","play"]},{"set":{}},{"set":{"power":70,"cadmium":true,"window":0.02},"restart":true,"pause":true,"try":["cadmium","window"]}],"audit":null,"tutor":[{"id":"split","type":"toggle","default":true,"what":"colours delayed pairs as true events or chance pairs"},{"id":"delayCurve","type":"toggle","default":false,"what":"draws the capture-delay curve e^(-t/τ) on the scope: τ = 10 μs with cadmium, 200 μs without"}],"keep":{"canvas":"scene","readouts":["countC","countA"]},"parts":[{"name":"reactor wall","label":"reactor wall","what":"A strip of the reactor's concrete shielding wall at the left edge, where the antineutrinos come from."},{"name":"bottom scintillator tank","label":"bottom scintillator tank","what":"The liquid-scintillator tank below the water; it flashes when a photon from the water deposits energy in it."},{"name":"water tank","label":"water tank","what":"The middle tank of water with dissolved cadmium chloride, the target where antineutrinos strike protons."},{"name":"top scintillator tank","label":"top scintillator tank","what":"The liquid-scintillator tank above the water; it flashes when a photon from the water deposits energy in it."},{"name":"top photomultipliers","label":"top photomultipliers","what":"The row of photomultiplier tubes on the top tank that turn its light flashes into electrical pulses."},{"name":"bottom photomultipliers","label":"bottom photomultipliers","what":"The row of photomultiplier tubes on the bottom tank that turn its light flashes into electrical pulses."},{"name":"neutron","label":"neutron","what":"The neutron released when a proton absorbs an antineutrino, drawn zigzagging through the water as it slows."},{"name":"capture spot","label":"capture spot","what":"The place in the water where the slowed neutron is captured, giving the gamma burst of the second flash."},{"name":"antineutrino beam","label":"antineutrino streaks","what":"Faint streaks crossing from the reactor, standing for the antineutrino flux; their density follows the reactor power."},{"name":"any flash counter","label":"any flash counter","what":"Counter (a): tallies every flash in either tank, almost all from radioactivity and cosmic rays."},{"name":"both tanks counter","label":"both tanks counter","what":"Counter (b): tallies flashes seen in both scintillator tanks at the same instant."},{"name":"delayed pair counter","label":"delayed coincidence counter","what":"Counter (c): tallies both-tank flashes followed by a second both-tank flash inside the window, coloured true or accidental."},{"name":"scope trace","label":"scope trace","what":"Oscilloscope strip showing top-tank and bottom-tank pulses against time in microseconds for the latest event."},{"name":"waiting window","label":"waiting window","what":"The shaded stretch of the scope trace, from 2 microseconds to the set closing time, where a second flash counts."},{"name":"first pulse","label":"first pulse","what":"The prompt pulse in both traces from the positron's annihilation, which starts the timing of the window."}],"state":[{"key":"countA","meaning":"number of flashes in either tank so far","unit":""},{"key":"countB","meaning":"number of flashes in both tanks at once so far","unit":""},{"key":"countC","meaning":"number of delayed coincidences so far","unit":""},{"key":"countTrue","meaning":"delayed coincidences from true antineutrino events","unit":""},{"key":"countAcc","meaning":"delayed coincidences from accidental chance pairs","unit":""},{"key":"windowUs","meaning":"closing time of the coincidence window after the first flash","unit":"μs"},{"key":"passFraction","meaning":"fraction of true events whose capture falls inside the window","unit":""},{"key":"expectedTrue","meaning":"expected true delayed coincidences per hour","unit":""},{"key":"expectedAcc","meaning":"expected accidental pairs per hour","unit":""},{"key":"powerMW","meaning":"reactor thermal power","unit":"MW"},{"key":"phase","meaning":"current stage of the run (ready, slow-motion event, hour run)","unit":""},{"key":"hourMin","meaning":"elapsed running time within the hour","unit":"min"},{"key":"hourDone","meaning":"whether the hour of running has finished","unit":""},{"key":"demoDone","meaning":"whether the slow-motion demonstration event has finished","unit":""},{"key":"demoDelayUs","meaning":"capture delay of the demonstration event","unit":"μs"},{"key":"demoInWindow","meaning":"whether the demonstration capture fell inside the window","unit":""},{"key":"replays","meaning":"number of passing events replayed in slow motion","unit":""},{"key":"t","meaning":"animation time elapsed on the page","unit":"s"}]};
+window.__SIM_MANIFEST = {"title":"Delayed Coincidence Detector","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"power","type":"slider","label":"Reactor thermal power","quantity":"power","min":0,"max":100,"step":5,"default":70,"decimals":0,"unit":"%","help":"Sets the core's thermal power, 0 to 100 % of 1000 MW; the antineutrino flux follows it.","group":"The reactor","info":"Sets how many antineutrinos the core sends","domId":"p-power"},{"id":"cadmium","type":"toggle","label":"Cadmium in the water","default":true,"help":"Puts the cadmium chloride in the water or takes it out.","group":"The detector","info":"Adds or removes the neutron catcher","domId":"p-cadmium"},{"id":"window","type":"slider","label":"Window closes at","quantity":"time","min":5,"max":100,"step":1,"default":20,"decimals":0,"unit":"μs","help":"Sets when the waiting window closes after the first flash, 5 μs to 100 μs; it always opens at 2 μs.","group":"The window","info":"Sets when the waiting window closes","domId":"p-window"}],"readouts":[{"id":"countC","label":"Delayed pairs","key":"countC","decimals":0,"unit":"","highlight":true,"domId":"ro-countC","rowId":"row-countC"},{"id":"countA","label":"Any flash","key":"countA","decimals":0,"unit":"","domId":"ro-countA","rowId":"row-countA"},{"id":"countB","label":"Both tanks at once","key":"countB","decimals":0,"unit":"","from":2,"domId":"ro-countB","rowId":"row-countB"},{"id":"countAcc","label":"Chance pairs","key":"countAcc","decimals":0,"unit":"","from":6,"domId":"ro-countAcc","rowId":"row-countAcc"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"scope","aspect":null}],"stage":[],"steps":[{"set":{"power":70,"cadmium":true,"window":20},"restart":true,"pause":true},{"set":{"power":70,"cadmium":true,"window":20},"restart":true,"pause":true},{"set":{"power":70,"cadmium":true,"window":20},"try":["play"]},{"set":{}},{"set":{"power":70,"cadmium":true,"window":20},"restart":true,"pause":true},{"set":{"power":70,"cadmium":true,"window":20},"pause":true,"try":["power","play"]},{"set":{}},{"set":{"power":70,"cadmium":true,"window":20},"restart":true,"pause":true,"try":["cadmium","window"]}],"audit":null,"tutor":[{"id":"split","type":"toggle","default":true,"what":"colours delayed pairs as true events or chance pairs"},{"id":"delayCurve","type":"toggle","default":false,"what":"draws the capture-delay curve e^(-t/τ) on the scope: τ = 10 μs with cadmium, 200 μs without"}],"keep":{"canvas":"scene","readouts":["countC","countA"]},"parts":[{"name":"reactor wall","label":"reactor wall","what":"A strip of the reactor's concrete shielding wall at the left edge, where the antineutrinos come from."},{"name":"bottom scintillator tank","label":"bottom scintillator tank","what":"The liquid-scintillator tank below the water; it flashes when a photon from the water deposits energy in it."},{"name":"water tank","label":"water tank","what":"The middle tank of water with dissolved cadmium chloride, the target where antineutrinos strike protons."},{"name":"top scintillator tank","label":"top scintillator tank","what":"The liquid-scintillator tank above the water; it flashes when a photon from the water deposits energy in it."},{"name":"top photomultipliers","label":"top photomultipliers","what":"The row of photomultiplier tubes on the top tank that turn its light flashes into electrical pulses."},{"name":"bottom photomultipliers","label":"bottom photomultipliers","what":"The row of photomultiplier tubes on the bottom tank that turn its light flashes into electrical pulses."},{"name":"neutron","label":"neutron","what":"The neutron released when a proton absorbs an antineutrino, drawn zigzagging through the water as it slows."},{"name":"capture spot","label":"capture spot","what":"The place in the water where the slowed neutron is captured, giving the gamma burst of the second flash."},{"name":"antineutrino beam","label":"antineutrino streaks","what":"Faint streaks crossing from the reactor, standing for the antineutrino flux; their density follows the reactor power."},{"name":"any flash counter","label":"any flash counter","what":"Counter (a): tallies every flash in either tank, almost all from radioactivity and cosmic rays."},{"name":"both tanks counter","label":"both tanks counter","what":"Counter (b): tallies flashes seen in both scintillator tanks at the same instant."},{"name":"delayed pair counter","label":"delayed coincidence counter","what":"Counter (c): tallies both-tank flashes followed by a second both-tank flash inside the window, coloured true or accidental."},{"name":"scope trace","label":"scope trace","what":"Oscilloscope strip showing top-tank and bottom-tank pulses against time in microseconds for the latest event."},{"name":"waiting window","label":"waiting window","what":"The shaded stretch of the scope trace, from 2 microseconds to the set closing time, where a second flash counts."},{"name":"first pulse","label":"first pulse","what":"The prompt pulse in both traces from the positron's annihilation, which starts the timing of the window."}],"state":[{"key":"countA","meaning":"number of flashes in either tank so far","unit":""},{"key":"countB","meaning":"number of flashes in both tanks at once so far","unit":""},{"key":"countC","meaning":"number of delayed coincidences so far","unit":""},{"key":"countTrue","meaning":"delayed coincidences from true antineutrino events","unit":""},{"key":"countAcc","meaning":"delayed coincidences from accidental chance pairs","unit":""},{"key":"windowUs","meaning":"closing time of the coincidence window after the first flash","unit":"μs"},{"key":"passFraction","meaning":"fraction of true events whose capture falls inside the window","unit":""},{"key":"expectedTrue","meaning":"expected true delayed coincidences per hour","unit":""},{"key":"expectedAcc","meaning":"expected accidental pairs per hour","unit":""},{"key":"powerMW","meaning":"reactor thermal power","unit":"MW"},{"key":"phase","meaning":"current stage of the run (ready, slow-motion event, hour run)","unit":""},{"key":"hourMin","meaning":"elapsed running time within the hour","unit":"min"},{"key":"hourDone","meaning":"whether the hour of running has finished","unit":""},{"key":"demoDone","meaning":"whether the slow-motion demonstration event has finished","unit":""},{"key":"demoDelayUs","meaning":"capture delay of the demonstration event","unit":"μs"},{"key":"demoInWindow","meaning":"whether the demonstration capture fell inside the window","unit":""},{"key":"replays","meaning":"number of passing events replayed in slow motion","unit":""},{"key":"t","meaning":"animation time elapsed on the page","unit":"s"}]};
 // Delayed coincidence detector (Reines-Cowan type): rates per hour of running, Poisson draws from a seeded generator.
 // Geometry in metres (side-on cut): bottom scintillator, water + CdCl2, top scintillator.
 const FLOOR = -0.3, TX0 = 0, TX1 = 1.9;
@@ -5705,8 +5705,8 @@ const T_REACT = 0.8, T_ANN = 1.0, PRE = 1.4;  // slow-motion demo timeline (disp
 const REPLAY = 2.0, RPRE = 0.3, RSPAN = 1.0;  // replay of each counted pair (display s)
 
 // THE PHYSICS: one function for derive and painters.
-function phys(power, cd, windowMs) {
-  const T = windowMs * 1000;                                   // window end in μs
+function phys(power, cd, windowUs) {
+  const T = windowUs;                                          // window end in μs
   const pass = cd ? Math.max(0, Math.exp(-T_OPEN / TAU_CD) - Math.exp(-T / TAU_CD)) : 0;
   const nIbd = K_IBD * power;                                  // reactions per hour with a prompt both-tank flash
   const expTrue = nIbd * pass;
@@ -5901,7 +5901,7 @@ Kit.sim({
   onParam(id, value, s, p, kit) { return 'restart'; },
 
   formatParam(id, value) {
-    if (id === 'window') return value.toFixed(3) + ' ms';
+    if (id === 'window') return Math.round(value) + ' μs';
     if (id === 'power') return Math.round(value) + '% of 1000 MW';
     return undefined;
   },
@@ -6092,18 +6092,18 @@ Kit.sim({
       const r = g.inset(null, 14, 14, 46, 62);
       const v = g.view({ x0: -5, x1: 115, y0: -0.2, y1: 2.5 }, r);
       const T = q.windowUs;
-      // the waiting window, from 2 μs to the set closing time
+      g.axes(v, {
+        x: { labels: [0, 20, 40, 60, 80, 100], title: 'time after first flash (μs)', decimals: 0 },
+        y: { labels: [0.1, 1.3], format: (y) => (y < 0.7 ? 'bottom' : 'top'), title: 'pulse in tank' },
+        frame: 'box', grid: false
+      });
+      // the waiting window, from 2 μs to the set closing time (after g.axes, which moves the plot's edges in)
       const wr = { x: v.x(T_OPEN), y: v.y(2.5), w: v.x(T) - v.x(T_OPEN), h: v.y(-0.2) - v.y(2.5) };
       g.rect(wr.x, wr.y, wr.w, wr.h, { fill: g.rgba('neutral', 0.16) });
       g.line(v.x(T_OPEN), wr.y, v.x(T_OPEN), wr.y + wr.h, { color: 'neutral', width: 1, dash: [6, 5] });
       g.line(v.x(T), wr.y, v.x(T), wr.y + wr.h, { color: 'neutral', width: 1, dash: [6, 5] });
       if (T > 60) g.label('window', v.x(T) - 4, wr.y + 4, { anchor: 'ne', size: 12, color: 'inkMid' });
       else g.label('window', v.x(T) + 4, wr.y + 4, { anchor: 'nw', size: 12, color: 'inkMid' });
-      g.axes(v, {
-        x: { labels: [0, 20, 40, 60, 80, 100], title: 'time after first flash (μs)', decimals: 0 },
-        y: { labels: [0.1, 1.3], format: (y) => (y < 0.7 ? 'bottom' : 'top'), title: 'pulse in tank' },
-        frame: 'box', grid: false
-      });
       g.region('scope trace', v.rect);
       g.region('waiting window', wr);
       g.region('first pulse', { x: v.x(-3), y: v.y(2.5), w: v.x(3) - v.x(-3), h: v.y(-0.2) - v.y(2.5) });
@@ -6515,8 +6515,8 @@ const cgSteps = [
   {
     sel: "#box-window",
     mode: "hide",
-    title: "Time",
-    text: "Sets the window's closing time; 0.020 ms is 20 μs on the scope."
+    title: "Window closes at",
+    text: "Sets when the waiting window closes after the first flash, 5 μs to 100 μs; it always opens at 2 μs."
   },
   {
     sel: "#panel-readouts",
@@ -6723,7 +6723,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets the reactor to 70 % with cadmium in and a 0.020 ms window, then plays the first event in slow motion.", scene: {"power":70,"cadmium":true,"window":0.02,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the reactor to 70 % with cadmium in and a 20 μs window, then plays the first event in slow motion.", scene: {"power":70,"cadmium":true,"window":20,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"water tank","label":"the target water"},null,{"target":"scene","region":"delayed pair counter","label":"the delayed-pair counter"},{"target":"scene","region":"any flash counter","label":"mostly background"},null,{"target":"scene","region":"delayed pair counter","label":"watch this count"},{"target":"scene","region":"delayed pair counter","label":"chance pairs remain"},{"target":"scope","region":"waiting window","label":"the waiting window"}];</script>
 <script>
@@ -7887,8 +7887,8 @@ html[data-theme="light"] .ps-chip.dcd-c-gy, body.light-theme .ps-chip.dcd-c-gy{b
   'use strict';
   /* the sim's own model (SIM_JS phys) */
   var R2=14000, TAU_CD=10, T_OPEN=2, K_IBD=4.39/70;
-  function phys(power,cd,windowMs){
-    var T=windowMs*1000;
+  function phys(power,cd,windowUs){
+    var T=windowUs;
     var pass=cd?Math.max(0,Math.exp(-T_OPEN/TAU_CD)-Math.exp(-T/TAU_CD)):0;
     var nIbd=K_IBD*power;
     return {T:T, pass:pass, nIbd:nIbd, expTrue:nIbd*pass, expAcc:R2*(R2/3.6e9)*Math.max(0,T-T_OPEN)};
@@ -7909,7 +7909,7 @@ html[data-theme="light"] .ps-chip.dcd-c-gy, body.light-theme .ps-chip.dcd-c-gy{b
     var c=cur(); if(!c){ t.textContent=''; sub.textContent=''; return; }
     var ph=phys(c.power,c.cadmium,c.window);
     t.innerHTML='At your settings, expected per hour: <b>'+f1(ph.expTrue)+' true pairs</b> and <b>'+f1(ph.expAcc)+' chance pairs</b>';
-    sub.innerHTML='Power '+Math.round(c.power)+' %, cadmium '+(c.cadmium?'in':'out')+', window closing at '+c.window.toFixed(3)+' ms: '+
+    sub.innerHTML='Power '+Math.round(c.power)+' %, cadmium '+(c.cadmium?'in':'out')+', window closing at '+Math.round(c.window)+' \u03bcs: '+
       (c.cadmium ? 'it keeps '+Math.round(ph.pass*100)+' % of the captures.' : 'no true event passes without cadmium.');
   }
   window.__psRefresh=refresh;
@@ -7919,7 +7919,7 @@ html[data-theme="light"] .ps-chip.dcd-c-gy, body.light-theme .ps-chip.dcd-c-gy{b
   window.__psSnapshot=function(){
     var c=cur(); if(!c) return '';
     var ph=phys(c.power,c.cadmium,c.window);
-    return 'Your snapshot when you saved this: <b>power '+Math.round(c.power)+' %</b>, <b>cadmium '+(c.cadmium?'in':'out')+'</b>, <b>window closing at '+c.window.toFixed(3)+' ms</b> \u2192 expected <b>'+f1(ph.expTrue)+' true pairs</b> and <b>'+f1(ph.expAcc)+' chance pairs</b> an hour.';
+    return 'Your snapshot when you saved this: <b>power '+Math.round(c.power)+' %</b>, <b>cadmium '+(c.cadmium?'in':'out')+'</b>, <b>window closing at '+Math.round(c.window)+' μs</b> \u2192 expected <b>'+f1(ph.expTrue)+' true pairs</b> and <b>'+f1(ph.expAcc)+' chance pairs</b> an hour.';
   };
 
   /* hero view helper: falls back to "all" if the requested view is not offered */
@@ -7934,23 +7934,23 @@ html[data-theme="light"] .ps-chip.dcd-c-gy, body.light-theme .ps-chip.dcd-c-gy{b
   }
 
   window.__psShow={
-    setup: { msg:'The opening settings: reactor at <b>70 %</b>, cadmium in, window closing at <b>0.020 ms</b>.',
-             scene:{power:70, cadmium:true, window:0.02, launch:true},
+    setup: { msg:'The opening settings: reactor at <b>70 %</b>, cadmium in, window closing at <b>20 \u03bcs</b>.',
+             scene:{power:70, cadmium:true, window:20, launch:true},
              run:function(){ view('panel-scene'); } },
     event: { msg:'The first event in slow motion: watch both tanks, then the scope card.',
-             scene:{power:70, cadmium:true, window:0.02, launch:true},
+             scene:{power:70, cadmium:true, window:20, launch:true},
              run:function(){ view('all'); } },
-    short: { msg:'The window now closes at <b>0.005 ms</b> (5 \u03bcs).',
-             scene:{power:70, cadmium:true, window:0.005, launch:true},
+    short: { msg:'The window now closes at <b>5 \u03bcs</b>.',
+             scene:{power:70, cadmium:true, window:5, launch:true},
              run:function(){ view('all'); } },
-    long:  { msg:'The window now closes at <b>0.100 ms</b> (100 \u03bcs).',
-             scene:{power:70, cadmium:true, window:0.1, launch:true},
+    long:  { msg:'The window now closes at <b>100 \u03bcs</b>.',
+             scene:{power:70, cadmium:true, window:100, launch:true},
              run:function(){ view('all'); } },
-    off:   { msg:'Reactor at <b>0 %</b>, cadmium in, window closing at 0.020 ms: one hour of flashes.',
-             scene:{power:0, cadmium:true, window:0.02, launch:true},
+    off:   { msg:'Reactor at <b>0 %</b>, cadmium in, window closing at 20 \u03bcs: one hour of flashes.',
+             scene:{power:0, cadmium:true, window:20, launch:true},
              run:function(){ view('all'); } },
-    nocd:  { msg:'Cadmium <b>out</b>, reactor at 70 %, window closing at 0.020 ms.',
-             scene:{power:70, cadmium:false, window:0.02, launch:true},
+    nocd:  { msg:'Cadmium <b>out</b>, reactor at 70 %, window closing at 20 \u03bcs.',
+             scene:{power:70, cadmium:false, window:20, launch:true},
              run:function(){ view('all'); } }
   };
 })();

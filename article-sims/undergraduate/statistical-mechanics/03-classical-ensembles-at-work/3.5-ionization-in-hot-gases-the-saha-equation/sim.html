@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A close-up of hot hydrogen holding 100 nuclei, always drawn at one size: neutral atoms (a grey proton with its small grey electron in a pale halo), bare protons (teal) and fast free electrons (blue), with a brief ring at each ionization and recombination. The bar on the right counts the bare protons out of 100; its dark tick marks the Saha balance. Under the gas: the energy price e<sup>−E<sub>ion</sub>/k<sub>B</sub>T</sup> and the room 1/(nλ<sub>th</sub>³). The graph card: the Saha ionized fraction against temperature at the current density, with the half-ionized line and T½.</dd>
-  <dt>Controls</dt><dd>Temperature, 3000 to 25 000 K. Volume power-law exponent, the power of ten of the sample volume, 10⁻²² to 10⁻¹⁴ m³: the volume the 100 nuclei share, so n = 100/V. Changing either keeps the gas as it is and lets it drift to its new balance. ▶ Play runs the ionizing and recombining.</dd>
+  <dt>Controls</dt><dd>Temperature, 3000 to 25 000 K. Volume, 10⁻²² to 10⁻¹⁴ m³: the volume the 100 nuclei share, so n = 100/V. Changing either keeps the gas as it is and lets it drift to its new balance. ▶ Play runs the ionizing and recombining.</dd>
   <dt>Measured</dt><dd>Ionized fraction = bare protons / 100, counted live. Equilibrium fraction solves x²/(1−x) = e<sup>−E<sub>ion</sub>/k<sub>B</sub>T</sup>/(nλ<sub>th</sub>³) with E<sub>ion</sub> = 13.6 eV and λ<sub>th</sub> = h/√(2πm<sub>ek</sub><sub>B</sub>T). k<sub>B</sub>T in eV; n = 100/V in m⁻³. Event rates obey detailed balance; their overall pace is a display choice.</dd>
 </dl></div>
     </div>
@@ -1912,7 +1912,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Temperature</b></td><td>How hot the gas is. The gas keeps its mix and drifts to the new balance.</td><td>3000–25 000 K<br><small>opens at 12 000 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-temperature" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Volume power-law exponent</b></td><td>The power of ten of the volume the 100 nuclei share: −20 means 10⁻²⁰ m³. The density is n = 100/V.</td><td>−22 to −14<br><small>opens at −20</small></td><td><button type="button" class="ps-loc" data-locate="#box-volume" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Volume</b></td><td>The volume the 100 nuclei share. The density is n = 100/V.</td><td>10⁻²² to 10⁻¹⁴ m³<br><small>opens at 10⁻²⁰ m³</small></td><td><button type="button" class="ps-loc" data-locate="#box-volume" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Thermal energy k<sub>B</sub>T in eV, Number density n, Ionized fraction (the live count over 100), Equilibrium fraction (the Saha value).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs the ionizing and recombining, or freezes it.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>Plays the events faster or slower on screen; the balance stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -2145,8 +2145,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="control-range"><span id="p-temperature-min">3000</span><span id="p-temperature-max">25000</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-volume">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Volume power-law exponent</span><span class="slider-val" id="p-volume-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-volume" min="-22" max="-14" step="0.1" value="-20" aria-label="Volume power-law exponent"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Volume</span><span class="slider-val" id="p-volume-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-volume" min="-22" max="-14" step="0.1" value="-20" aria-label="Volume"></div>
   <div class="control-range"><span id="p-volume-min">-22</span><span id="p-volume-max">-14</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
@@ -5678,7 +5678,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Saha Ionization Equilibrium","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"temperature","type":"slider","label":"Temperature","quantity":"temperature","min":3000,"max":25000,"step":100,"default":12000,"decimals":0,"unit":"K","help":"Sets the gas temperature, 3000 to 25 000 K; the gas drifts to its new balance.","group":"The gas","info":"Sets how hot the hydrogen is","domId":"p-temperature"},{"id":"volume","type":"slider","label":"Volume power-law exponent","quantity":"power-law exponent","min":-22,"max":-14,"step":0.1,"default":-20,"decimals":1,"help":"Sets the power of ten of the volume holding the 100 nuclei: −20 means 10⁻²⁰ m³.","group":"The gas","info":"Sets the volume as a power of ten","domId":"p-volume"}],"readouts":[{"id":"kt","label":"Thermal energy","key":"kTeV","decimals":2,"unit":"eV","from":0,"domId":"ro-kt","rowId":"row-kt"},{"id":"dens","label":"Number density","key":"nText","from":0,"domId":"ro-dens","rowId":"row-dens"},{"id":"xnow","label":"Ionized fraction","key":"xNow","decimals":2,"highlight":true,"from":2,"domId":"ro-xnow","rowId":"row-xnow"},{"id":"xeq","label":"Equilibrium fraction","key":"xSaha","decimals":3,"from":3,"domId":"ro-xeq","rowId":"row-xeq"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"curve","aspect":null}],"stage":[],"steps":[{"set":{"temperature":12000,"volume":-20},"restart":true,"pause":true},{"set":{"temperature":12000,"volume":-20},"restart":true,"pause":true},{"set":{"temperature":12000,"volume":-20},"try":["play"]},{"set":{"temperature":12000,"volume":-20}},{"set":{"temperature":12000,"volume":-20},"restart":true,"pause":true},{"set":{"temperature":12000,"volume":-20},"play":true,"try":["volume"]},{"set":{"temperature":12000,"volume":-18}},{"set":{"temperature":12000,"volume":-18}}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":false,"what":"Shows the Saha curve, its T½ and the balance tick on the bar"}],"keep":{"canvas":"curve","readouts":["xeq"]},"parts":[{"name":"gas","label":"hot hydrogen gas","what":"A close-up view into hot hydrogen, like a star's outer layer, always holding 100 hydrogen nuclei."},{"name":"neutral atom","label":"neutral atom","what":"A proton dot with an electron held against it: a hydrogen atom whose electron is still bound."},{"name":"bare proton","label":"bare proton","what":"A proton dot alone in a different colour: a hydrogen nucleus that has lost its electron."},{"name":"free electron","label":"free electron","what":"A small fast dot: an electron knocked loose from an atom, wandering until it meets a proton."},{"name":"ionized fraction bar","label":"ionized fraction bar","what":"A vertical bar filling to the live ionized fraction x, the number of bare protons out of 100."},{"name":"balance mark","label":"balance mark","what":"A tick on the bar marking the Saha equilibrium fraction, where ionization and recombination balance."},{"name":"energy price","label":"energy price","what":"Live label E_ion/k_BT: ionization energy compared with thermal energy, the factor that makes ionization rare."},{"name":"room per electron","label":"room per electron","what":"Live label 1/(nλ_th³): thermal-wavelength cells per particle, the room that makes recombination rare."},{"name":"Saha curve","label":"Saha curve","what":"Graph of the Saha equilibrium ionized fraction against temperature for the current gas density."},{"name":"half ionized line","label":"half ionized line","what":"Dashed line at x equals one half, labelled with the half-ionization temperature T½ for this density."},{"name":"temperature dot","label":"temperature dot","what":"A dot on the Saha curve marking the current temperature and its equilibrium ionized fraction."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"kTeV","meaning":"thermal energy k_BT","unit":"eV"},{"key":"priceExp","meaning":"energy price E_ion/k_BT","unit":""},{"key":"room","meaning":"room per electron 1/(nλ_th³)","unit":""},{"key":"nPerM3","meaning":"number density of nuclei","unit":"m⁻³"},{"key":"nText","meaning":"number density as displayed text","unit":""},{"key":"xSaha","meaning":"Saha equilibrium ionized fraction","unit":""},{"key":"xNow","meaning":"current ionized fraction, bare protons over 100","unit":""},{"key":"xAvg","meaning":"running time-averaged ionized fraction","unit":""},{"key":"bareProtons","meaning":"number of bare protons","unit":""},{"key":"atoms","meaning":"number of neutral atoms","unit":""},{"key":"freeElectrons","meaning":"number of free electrons","unit":""},{"key":"ionizations","meaning":"total ionization events so far","unit":""},{"key":"recombinations","meaning":"total recombination events so far","unit":""},{"key":"tHalfK","meaning":"half-ionization temperature T½ at this density","unit":"K"},{"key":"settled","meaning":"whether the gas has settled to equilibrium","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Saha Ionization Equilibrium","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"temperature","type":"slider","label":"Temperature","quantity":"temperature","min":3000,"max":25000,"step":100,"default":12000,"decimals":0,"unit":"K","help":"Sets the gas temperature, 3000 to 25 000 K; the gas drifts to its new balance.","group":"The gas","info":"Sets how hot the hydrogen is","domId":"p-temperature"},{"id":"volume","type":"slider","label":"Volume","quantity":"volume, as its power of ten in m³","min":-22,"max":-14,"step":0.1,"default":-20,"decimals":1,"help":"Sets the volume holding the 100 nuclei, 10⁻²² to 10⁻¹⁴ m³, in even steps of its power of ten.","group":"The gas","info":"Sets the volume the 100 nuclei share","domId":"p-volume"}],"readouts":[{"id":"kt","label":"Thermal energy","key":"kTeV","decimals":2,"unit":"eV","from":0,"domId":"ro-kt","rowId":"row-kt"},{"id":"dens","label":"Number density","key":"nText","from":0,"domId":"ro-dens","rowId":"row-dens"},{"id":"xnow","label":"Ionized fraction","key":"xNow","decimals":2,"highlight":true,"from":2,"domId":"ro-xnow","rowId":"row-xnow"},{"id":"xeq","label":"Equilibrium fraction","key":"xSaha","decimals":3,"from":3,"domId":"ro-xeq","rowId":"row-xeq"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"curve","aspect":null}],"stage":[],"steps":[{"set":{"temperature":12000,"volume":-20},"restart":true,"pause":true},{"set":{"temperature":12000,"volume":-20},"restart":true,"pause":true},{"set":{"temperature":12000,"volume":-20},"try":["play"]},{"set":{"temperature":12000,"volume":-20}},{"set":{"temperature":12000,"volume":-20},"restart":true,"pause":true},{"set":{"temperature":12000,"volume":-20},"play":true,"try":["volume"]},{"set":{"temperature":12000,"volume":-18}},{"set":{"temperature":12000,"volume":-18}}],"audit":null,"tutor":[{"id":"forecast","type":"toggle","default":false,"what":"Shows the Saha curve, its T½ and the balance tick on the bar"}],"keep":{"canvas":"curve","readouts":["xeq"]},"parts":[{"name":"gas","label":"hot hydrogen gas","what":"A close-up view into hot hydrogen, like a star's outer layer, always holding 100 hydrogen nuclei."},{"name":"neutral atom","label":"neutral atom","what":"A proton dot with an electron held against it: a hydrogen atom whose electron is still bound."},{"name":"bare proton","label":"bare proton","what":"A proton dot alone in a different colour: a hydrogen nucleus that has lost its electron."},{"name":"free electron","label":"free electron","what":"A small fast dot: an electron knocked loose from an atom, wandering until it meets a proton."},{"name":"ionized fraction bar","label":"ionized fraction bar","what":"A vertical bar filling to the live ionized fraction x, the number of bare protons out of 100."},{"name":"balance mark","label":"balance mark","what":"A tick on the bar marking the Saha equilibrium fraction, where ionization and recombination balance."},{"name":"energy price","label":"energy price","what":"Live label E_ion/k_BT: ionization energy compared with thermal energy, the factor that makes ionization rare."},{"name":"room per electron","label":"room per electron","what":"Live label 1/(nλ_th³): thermal-wavelength cells per particle, the room that makes recombination rare."},{"name":"Saha curve","label":"Saha curve","what":"Graph of the Saha equilibrium ionized fraction against temperature for the current gas density."},{"name":"half ionized line","label":"half ionized line","what":"Dashed line at x equals one half, labelled with the half-ionization temperature T½ for this density."},{"name":"temperature dot","label":"temperature dot","what":"A dot on the Saha curve marking the current temperature and its equilibrium ionized fraction."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"kTeV","meaning":"thermal energy k_BT","unit":"eV"},{"key":"priceExp","meaning":"energy price E_ion/k_BT","unit":""},{"key":"room","meaning":"room per electron 1/(nλ_th³)","unit":""},{"key":"nPerM3","meaning":"number density of nuclei","unit":"m⁻³"},{"key":"nText","meaning":"number density as displayed text","unit":""},{"key":"xSaha","meaning":"Saha equilibrium ionized fraction","unit":""},{"key":"xNow","meaning":"current ionized fraction, bare protons over 100","unit":""},{"key":"xAvg","meaning":"running time-averaged ionized fraction","unit":""},{"key":"bareProtons","meaning":"number of bare protons","unit":""},{"key":"atoms","meaning":"number of neutral atoms","unit":""},{"key":"freeElectrons","meaning":"number of free electrons","unit":""},{"key":"ionizations","meaning":"total ionization events so far","unit":""},{"key":"recombinations","meaning":"total recombination events so far","unit":""},{"key":"tHalfK","meaning":"half-ionization temperature T½ at this density","unit":"K"},{"key":"settled","meaning":"whether the gas has settled to equilibrium","unit":""}]};
 // Saha ionization of pure hydrogen, H <-> p + e, with 100 nuclei ionizing and recombining event by event.
 // ONE physics function (phys) feeds derive, the event rates and both painters.
 const KB_EV = 8.617333262e-5, E_ION = 13.6, H = 6.62607015e-34, ME = 9.1093837015e-31, KB = 1.380649e-23;
@@ -5803,6 +5803,8 @@ Kit.sim({
     s.flashes = s.flashes.filter((f) => s.t - f.t0 < FLASH);
   },
 
+  formatParam(id, v) { return id === 'volume' ? `${sci(Math.pow(10, v))} m³` : undefined; },
+
   onParam(id, v, s, p, kit) {
     if (id === 'temperature' || id === 'volume') { s.tChange = s.t; return 'keep'; }   // the gas drifts to its new balance
     return 'restart';
@@ -5828,7 +5830,7 @@ Kit.sim({
       const st = (v && v.stage) || { x: 0, y: 0, w: g.w, h: g.h };
       k2.setting(g, 'micro', { variant: 'medium' });
       const tutor = kit.tutor || {};
-      const reveal = tutor.forecast === true || (!kit.free && kit.step >= 3);
+      const reveal = tutor.forecast === true || kit.free || kit.step >= 3;
 
       const colW = Math.max(130, Math.min(170, st.w * 0.2));
       const gas = { x: st.x + 24, y: st.y + 24, w: Math.max(200, st.w - 48 - colW), h: Math.max(160, st.h - 24 - 96) };
@@ -5919,7 +5921,7 @@ Kit.sim({
 
     curve(g, s, p, q, kit) {
       const tutor = kit.tutor || {};
-      const reveal = tutor.forecast === true || (!kit.free && kit.step >= 3);
+      const reveal = tutor.forecast === true || kit.free || kit.step >= 3;
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const v = g.view({ x0: T_MIN, x1: T_MAX, y0: 0, y1: 1.05 }, g.inset(null, 14, 16, 46, 62));
       g.axes(v, {
@@ -5948,7 +5950,50 @@ Kit.sim({
       g.region('temperature dot', { x: v.x(p.temperature) - 8, y: reveal ? v.y(q.xSaha) - 8 : v.rect.y, w: 16, h: reveal ? 16 : v.rect.h });
     },
   },
-});</script>
+});
+
+// Click to type the volume in m³ (the slider moves along its power of ten, so the kit's own type box, which takes the
+// slider's value, cannot serve it): accepts 3e-19, 3×10⁻¹⁹ or 3x10^-19; clamped to the range and snapped to the slider's step.
+(function volumeTypeIn() {
+  const val = document.getElementById('p-volume-val'), el = document.getElementById('p-volume');
+  if (!val || !el) return;
+  const SUPN = { '⁻': '-', '⁺': '+', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+  const parse = (t) => {
+    const u = String(t).replace(/m³|m3|m\^3/g, '').replace(/[\s,]/g, (c) => (c === ',' ? '.' : '')).replace(/−/g, '-')
+      .replace(/[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (e) => '^' + e.split('').map((c) => SUPN[c]).join(''));
+    const m = /^([+-]?\d*\.?\d+)(?:[×xX*]10\^?([+-]?\d+))?$/.exec(u);
+    return m ? Number(m[1]) * Math.pow(10, m[2] ? Number(m[2]) : 0) : Number(u);
+  };
+  val.classList.add('kit-typeable'); val.tabIndex = 0; val.setAttribute('role', 'button');
+  val.setAttribute('aria-label', 'Volume: type a value in m³');
+  let box = null;
+  const close = (apply, refocus) => {
+    if (!box) return; const b = box; box = null;
+    const n = parse(b.value);
+    b.remove(); val.classList.remove('kit-typing');
+    if (apply && b.value.trim() !== '' && n > 0 && Number.isFinite(n) && !el.disabled) {
+      const lv = Math.min(-14, Math.max(-22, Math.round(Math.log10(n) * 10) / 10));
+      el.value = String(lv);
+      el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (refocus) val.focus();
+  };
+  const open = () => {
+    if (box || el.disabled) return;
+    box = document.createElement('input');
+    box.type = 'text'; box.className = 'kit-val-edit'; box.setAttribute('inputmode', 'decimal');
+    box.value = Math.pow(10, Number(el.value)).toExponential(1);
+    box.setAttribute('aria-label', 'Volume in m³, 1e-22 to 1e-14: Enter to apply, Esc to cancel');
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); close(true, true); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false, true); }
+    });
+    box.addEventListener('blur', () => close(true, false));
+    val.classList.add('kit-typing'); val.after(box); box.focus(); box.select();
+  };
+  val.addEventListener('click', open);
+  val.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+})();</script>
 
 <script id="fermi-clipaudio">
 /* ClipAudio: every recorded clip (window.__SIM_VOICE, window.__SIM_BGM) plays through Web Audio. The clip's bytes (a base64 data:
@@ -6326,8 +6371,8 @@ const cgSteps = [
   {
     sel: "#box-volume",
     mode: "hide",
-    title: "Volume power-law exponent",
-    text: "Sets the power of ten of the volume holding the 100 nuclei: −20 means 10⁻²⁰ m³."
+    title: "Volume",
+    text: "Sets the volume holding the 100 nuclei, 10⁻²² to 10⁻¹⁴ m³, in even steps of its power of ten."
   },
   {
     sel: "#panel-readouts",

@@ -3673,7 +3673,7 @@ window.Kit = (function () {
   // opt.label: the part's name as a student reads it, when the name alone is not (MANIFEST "parts" label/what win: window.__kit.parts).
   G.region = function (name, rect, opt) { if (rect && Number.isFinite(rect.x)) (this.regionsRec ||= {})[name] = { x: rect.x, y: rect.y, w: rect.w, h: rect.h, ...(Array.isArray(rect.poly) && rect.poly.length > 2 ? { poly: rect.poly } : {}), ...(opt && opt.label ? { label: String(opt.label) } : {}) }; return rect; };
   // the lit parts (window.__kit.highlight): each named region traced in a pulsing gold line with a soft glow, under the labels
-  G.glow = function (names, t) {
+  G.glowParts = function (names, t) {
     const c = this.ctx; if (!c) return;
     const k = 0.6 + 0.4 * Math.sin(t / 260);
     for (const n of names) {
@@ -5015,7 +5015,7 @@ window.Kit = (function () {
       insetLegend(cv);
       LEGENDS[cv.id] = cv.g.legendRec;
       KEYS[cv.id] = cv.g.keysRec || [];
-      if (HL.size) cv.g.glow(HL, performance.now());
+      if (HL.size) cv.g.glowParts(HL, performance.now());
       cv.g.flushLabels();
       if (cv.g.chipHit || cv.g.axesRec.length) titleRow(cv);
       LABELS[cv.id] = cv.g.placed;

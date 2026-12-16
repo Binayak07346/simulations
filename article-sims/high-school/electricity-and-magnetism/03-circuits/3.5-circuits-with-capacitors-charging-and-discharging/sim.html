@@ -2056,7 +2056,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">Charging from empty at C = 1000 µF, on the sim’s own graph axes. Doubling R doubles τ and halves the starting slope; both curves head for the same 6.0 V.</div>
 </div>
-<p class="ps-note">The graph’s time axis depends on C alone, so a larger R stretches the curve across the same axes.</p>
+<p class="ps-note">The graph’s time axis is the same for every R and C, so a larger R or a larger C stretches the curve across the same axes.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Charge from empty with R = 20 kΩ. <span class="ps-watch">Watch for: the Current starting near 0.300 mA, the τ mark at 20 s, and the needle still heading for 6 V.</span></div><button type="button" class="shell-btn seesim" data-show="bigR" data-live="Current=#ro-cur|Capacitor voltage=#ro-vc">▶ Show me in the sim</button></div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Charge from empty with C = 2000 µF. <span class="ps-watch">Watch for: the Current starting near 0.600 mA as before, wider plates, and more plus and minus signs as they fill.</span></div><button type="button" class="shell-btn seesim" data-show="bigC" data-live="Current=#ro-cur|Capacitor voltage=#ro-vc">▶ Show me in the sim</button></div>
 </section>
@@ -5731,8 +5731,8 @@ window.Kit = (function () {
 window.__SIM_MANIFEST = {"title":"RC Charging and Discharging","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"switchPos","type":"segmented","label":"Switch position","default":"charge","options":[{"value":"charge","label":"charge"},{"value":"discharge","label":"discharge"}],"group":"The switch","info":"Puts the battery in the loop or bypasses it","help":"Charge puts the battery in the loop; discharge bypasses it, starting from the present voltage.","domId":"p-switchPos"},{"id":"resistance","type":"slider","label":"Resistance","quantity":"resistance","min":1,"max":20,"step":1,"default":10,"decimals":0,"unit":"kΩ","group":"The parts","info":"Sets how hard charge is to push","help":"Sets the resistor, 1 to 20 kΩ; the run starts again.","domId":"p-resistance"},{"id":"capacitance","type":"slider","label":"Capacitance","quantity":"capacitance","min":100,"max":2000,"step":100,"default":1000,"decimals":0,"unit":"µF","group":"The parts","info":"Sets the plates' charge per volt","help":"Sets the capacitor, 100 to 2000 µF; the run starts again.","domId":"p-capacitance"}],"readouts":[{"id":"vc","label":"Capacitor voltage","key":"vC","decimals":2,"unit":"V","highlight":true,"domId":"ro-vc","rowId":"row-vc"},{"id":"cur","label":"Current","key":"iSizeMA","decimals":3,"unit":"mA","domId":"ro-cur","rowId":"row-cur"},{"id":"time","label":"Time since switching","key":"t","decimals":1,"unit":"s","from":2,"domId":"ro-time","rowId":"row-time"},{"id":"tau","label":"Time constant","key":"tau","decimals":2,"unit":"s","from":5,"domId":"ro-tau","rowId":"row-tau"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"switchPos":"charge","resistance":10,"capacitance":1000},"restart":true,"pause":true},{"set":{"switchPos":"charge","resistance":10,"capacitance":1000},"restart":true,"pause":true},{"set":{"switchPos":"charge","resistance":10,"capacitance":1000},"restart":true,"pause":true,"try":["play"]},{"set":{"switchPos":"charge","resistance":10,"capacitance":1000}},{"set":{"switchPos":"charge","resistance":10,"capacitance":1000},"restart":true,"pause":true},{"set":{"switchPos":"charge","resistance":10,"capacitance":1000},"restart":true,"pause":true,"try":["resistance","play"]},{"set":{"switchPos":"charge","resistance":20,"capacitance":1000}},{"set":{"switchPos":"discharge","resistance":10,"capacitance":1000},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"startRate","type":"toggle","default":false,"what":"draws on the graph the dashed line the voltage would follow if the current kept its starting value"}],"keep":{"canvas":"graph","readouts":["vc"]},"parts":[{"name":"charge dots","label":"charge dots","what":"Moving dots along the wires showing the current; their speed is drawn in proportion to the current's size."},{"name":"bypass wire","label":"bypass wire","what":"A wire that, in the discharge position, closes the loop without the supply so the capacitor empties through the resistor."},{"name":"supply","label":"supply","what":"The ideal 6.0 V battery on the left that pushes charge around the loop while charging."},{"name":"resistor","label":"resistor","what":"The resistor along the top that limits the current; its label shows the size of the current and of the voltage across it, and the green arrow under it points the way the current flows."},{"name":"switch","label":"switch","what":"The two-way switch that puts the supply in the loop for charging or bypasses it for discharging."},{"name":"plate charges","label":"plate charges","what":"Plus signs on one plate and minus signs on the other, showing the separated charge stored on the capacitor."},{"name":"capacitor","label":"capacitor","what":"Two parallel plates with a gap that store charge; no charge ever crosses the gap between them."},{"name":"time constant flag","label":"time constant flag","what":"A flag on the capacitor marking one tau (63% or 37%) and five tau (practically full or empty)."},{"name":"voltmeter","label":"voltmeter","what":"A meter connected across the capacitor whose needle shows the capacitor's voltage."},{"name":"clock","label":"clock","what":"The running time since the switch was last set, shown beside the line giving tau equals RC."},{"name":"voltage graph","label":"voltage graph","what":"An inset graph of capacitor voltage against time, with a faint current trace and a dashed line at the supply voltage."},{"name":"one time constant mark","label":"time constant marker","what":"A vertical line on the graph at one time constant, tau equals RC, where the change is 63% complete."}],"state":[{"key":"vC","meaning":"voltage across the capacitor","unit":"V"},{"key":"vR","meaning":"voltage across the resistor","unit":"V"},{"key":"iMA","meaning":"current in the loop","unit":"mA"},{"key":"qMC","meaning":"charge stored on the capacitor plates","unit":"mC"},{"key":"tau","meaning":"time constant RC","unit":"s"},{"key":"t","meaning":"time since the switch was last set","unit":"s"},{"key":"tEnd","meaning":"length of the run shown on the graph","unit":"s"},{"key":"mode","meaning":"switch position, charge or discharge","unit":""},{"key":"vStart","meaning":"capacitor voltage when the switch was set","unit":"V"},{"key":"vEnd","meaning":"voltage the capacitor is heading toward","unit":"V"},{"key":"startCurrentMA","meaning":"current at the first instant after switching","unit":"mA"},{"key":"progress","meaning":"fraction of the change completed","unit":""},{"key":"percentFull","meaning":"capacitor charge as percent of full","unit":"%"},{"key":"sumV","meaning":"sum of resistor and capacitor voltages","unit":"V"},{"key":"passedTau","meaning":"whether one time constant has passed","unit":""},{"key":"passedFiveTau","meaning":"whether five time constants have passed","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"flips","meaning":"number of times the switch was flipped","unit":""},{"key":"flowRes","meaning":"total charge passed through the resistor","unit":"C"},{"key":"flowBat","meaning":"total charge passed through the supply","unit":"C"},{"key":"flowByp","meaning":"total charge passed through the bypass wire","unit":"C"}]};
 // Series RC circuit with an ideal 6.0 V battery: exact exponential closed forms, ONE function used by derive and the painters.
 const E = 6.0;            // V, the battery's emf
-const axisT = (Cu) => 6 * 20 * Cu / 1000;   // s: the graph's fixed time axis, 6τ at the largest R (20 kΩ) for this C
-const clockRate = (Cu) => axisT(Cu) / 10;  // circuit seconds per screen second: the full axis in 20 s at the page's 0.5x
+const axisT = (Cu) => 120;   // s: the graph's ONE time axis for every R and C (6τ at 10 kΩ with 2000 µF; the opening run uses half of it); a longer run runs off its right edge
+const clockRate = (Cu) => 12;  // circuit seconds per screen second, the same for every R and C: 120 s in 20 s at the page's 0.5x
 const QSIGN = 0.5e-3;     // C of plate charge per drawn sign
 
 // mode 'charge' | 'discharge', V0 (V) at the switch moment, t (s) since it, R in kΩ, C in µF
@@ -5956,7 +5956,7 @@ Kit.sim({
     graph(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });              // the graph card is light in every setting
       const rect = g.inset(null, 14, 16, 46, 62);
-      const tau = q.tau, T = axisT(p.capacitance);          // fixed by C alone: a larger R stretches the curve on still axes
+      const tau = q.tau, T = axisT(p.capacitance);          // one axis for every R and C: a larger R or C stretches the curve on still axes
       const v = g.view({ x0: 0, x1: T, y0: -7, y1: 7 }, rect);
       const st = niceStep(T);
       g.axes(v, { x: { step: st, labels: st, decimals: st < 1 ? 1 : 0, title: 'time since switching (s)' },
@@ -5965,6 +5965,7 @@ Kit.sim({
       g.line(v.x(0), v.y(6), v.x(T), v.y(6), { color: 'neutral', width: 1, dash: [6, 5] });
       const roomFor5 = v.x(5 * tau) - v.x(tau) >= 26;
       for (const [m, lab] of [[1, 'τ'], [5, '5τ']]) {
+        if (m * tau > T) continue;                           // past the axis's end: not drawn outside the card
         g.line(v.x(m * tau), v.y(-7), v.x(m * tau), v.y(7), { color: 'neutral', width: 1, dash: [3, 4] });
         if (m === 1 || roomFor5) g.label(lab, v.x(m * tau) + 4, v.y(6.9), { anchor: 'nw', size: 12, color: 'muted' });
       }
@@ -5986,8 +5987,9 @@ Kit.sim({
         const V0 = s.V0, Ve = q.vEnd;
         g.plot(v, (t) => V0 + (Ve - V0) * t / tau, { x0: 0, x1: Math.min(s.t, tau), color: 'reference', width: 1.5, dash: [6, 5] });
       }
-      g.plot(v, (t) => f(t).VR, { x0: 0, x1: s.t, color: 'series1', width: 1.8, alpha: 0.75 });
-      g.plot(v, (t) => f(t).Vc, { x0: 0, x1: s.t, color: 'primary', width: 2.5 });
+      const tShow = Math.min(s.t, T);                        // a run longer than the axis is cut at its right edge
+      g.plot(v, (t) => f(t).VR, { x0: 0, x1: tShow, color: 'series1', width: 1.8, alpha: 0.75 });
+      g.plot(v, (t) => f(t).Vc, { x0: 0, x1: tShow, color: 'primary', width: 2.5 });
 
       // names of the two curves, beside them where they have already been drawn
       const tl = 2 * tau;                                    // at 2τ the two curves are well apart: one name above, one below
@@ -6001,9 +6003,16 @@ Kit.sim({
       }
 
       // the events on the trace, kept until the next run
-      for (const m of [1, 5]) if (s.t >= m * tau) g.dot(v.x(m * tau), v.y(f(m * tau).Vc), 5, 'primary');
-      g.dot(v.x(s.t), v.y(q.vR), 3.5, 'series1');
-      g.dot(v.x(s.t), v.y(q.vC), 4.5, 'primary', true);
+      for (const m of [1, 5]) if (s.t >= m * tau && m * tau <= T) g.dot(v.x(m * tau), v.y(f(m * tau).Vc), 5, 'primary');
+      if (s.t <= T) {
+        g.dot(v.x(s.t), v.y(q.vR), 3.5, 'series1');
+        g.dot(v.x(s.t), v.y(q.vC), 4.5, 'primary', true);
+      } else {
+        // the run goes on past the axis: each curve ends at the edge in an arrowhead pointing on
+        const xe = v.x(T);
+        g.arrow(xe - 12, v.y(f(T).VR), xe, v.y(f(T).VR), { color: 'series1', width: 1.8, head: 7 });
+        g.arrow(xe - 12, v.y(f(T).Vc), xe, v.y(f(T).Vc), { color: 'primary', width: 2.5, head: 8 });
+      }
     }
   }
 });</script>
