@@ -5996,7 +5996,7 @@ Kit.sim({
         xf = Math.max(xf, x); xb = Math.max(xb, -x); ym = Math.max(ym, y);
       }
       const rect = g.inset(null, 14, 16, 46, 62);
-      const vx0 = -xb * 1.1, vx1 = xf * 1.1;
+      const vx0 = -xb * 1.1 - 0.06 * (xf + xb), vx1 = xf * 1.1;
       const vy1 = Math.max(ym * 1.5, (vx1 - vx0) * rect.h / Math.max(1, rect.w));
       const v = g.view({ x0: vx0, x1: vx1, y0: 0, y1: vy1 }, rect, { equal: true });
       const step = nice(Math.max(xf + xb, ym)), decimals = step < 0.1 ? 2 : step < 1 ? 1 : 0;
@@ -6012,6 +6012,9 @@ Kit.sim({
       if (cur) item((x, y) => g.line(x, y, x + 20, y, { color: 'primary', width: 2.5 }), 'wave prediction');
       item((x, y) => g.line(x, y, x + 20, y, { color: 'neutral', width: 1.5, dash: [6, 5] }), 'classical ball');
       if (cur) item((x, y) => g.dot(x + 10, y, 4.5, 'series2', true), 'at the detector');
+      // the sideways axis through zero along the beam (the origin the curve is measured from); it stops below the key
+      const zx = v.x(0), zTop = zx > lx - 6 && zx < lx + 130 ? ly - 2 : v.rect.y;
+      g.line(zx, v.y(0), zx, zTop, { color: 'axis', width: 1.4 });
       g.region('classical ball circle', { x: v.x(-0.25) - 4, y: v.y(0.25) - 4, w: v.len(0.5) + 8, h: v.len(0.25) + 8 });
 
       if (kept) {

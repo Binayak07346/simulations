@@ -5702,15 +5702,15 @@ function doSweep(s) {
 }
 
 const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
-function sci(v) {
+function sci(v, dp = 1) {   // dp: decimals of the mantissa (1 = two significant figures)
   let e = Math.floor(Math.log10(v));
   let mt = v / Math.pow(10, e);
-  if (mt >= 9.95) { mt /= 10; e += 1; }
-  return mt.toFixed(1) + '×10' + String(e).split('').map((c) => SUP[c] || c).join('');
+  if (mt >= 10 - 0.5 * Math.pow(10, -dp)) { mt /= 10; e += 1; }
+  return mt.toFixed(dp) + '×10' + String(e).split('').map((c) => SUP[c] || c).join('');
 }
-function fmtV(v) {
+function fmtV(v, dp = 1) {
   if (v === 0) return '0 V';
-  if (Math.abs(v) < 1e-3) return sci(Math.abs(v)) + ' V';
+  if (Math.abs(v) < 1e-3) return sci(Math.abs(v), dp) + ' V';
   return v.toFixed(4) + ' V';
 }
 
@@ -5751,7 +5751,7 @@ Kit.sim({
       sweep: s.m,
       vCentre: vc,
       centreText: fmtV(vc),
-      changeText: s.m > 0 ? fmtV(s.delta) : '—',
+      changeText: s.m > 0 ? fmtV(s.delta, 2) : '—',   // three significant figures, so the stop reads below 10⁻⁵ V
       maxChange: s.m > 0 ? s.delta : 0,
       ended: s.ended,
       firstNonzeroSweep: s.firstNonzero,

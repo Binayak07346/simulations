@@ -5839,8 +5839,10 @@ Kit.sim({
       g.label('metal', v.x(0.4), v.y(0) - 4, { size: 12, anchor: 'sw', color: 'muted', backing: true });
       g.region('metal line', { x: v.x(0), y: v.y(0) - 7, w: v.x(20) - v.x(0), h: 14 });
       const tutor = kit.tutor || {};
-      if (((!kit.free && kit.step >= 6) || measured.length >= 3) && !tutor.hideCurve) {
-        g.plot(v, (x) => 1 / (1 + x), { x0: 0, x1: 20, color: 'secondary', width: 2.5, samplesPerPx: 2 });
+      // the relation 1/(1 + χ) is always drawn: faint until runs have measured it, then strong
+      if (!tutor.hideCurve) {
+        const found = (!kit.free && kit.step >= 6) || measured.length >= 3;
+        g.plot(v, (x) => 1 / (1 + x), { x0: 0, x1: 20, color: 'secondary', width: found ? 2.5 : 1.75, alpha: found ? 1 : 0.45, samplesPerPx: 2 });
       }
       // the current setting, and this run's measured ratio on it
       if (!metal) {

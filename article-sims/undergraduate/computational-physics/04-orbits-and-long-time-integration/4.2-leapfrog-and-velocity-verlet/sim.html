@@ -5936,7 +5936,7 @@ Kit.sim({
 
     energy(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: CARD });   // the card's own light ground (never transparent or dark)
-      const r = g.inset(null, 12, 14, 46, 62);
+      const r = g.inset(null, 34, 14, 46, 62);   // a strip above the plot holds the key, so no curve runs under it
       const t0 = win0(s.t);
       const v = g.view({ x0: t0, x1: t0 + WIN, y0: LOG_LO, y1: LOG_HI }, r);
       const xl = []; for (let k = 0; k <= WIN; k += 2) xl.push(t0 + k);
@@ -5970,10 +5970,16 @@ Kit.sim({
       const start = { x: v.x(t0) - 2, y: v.y(LOG_LO) - 16, w: 18, h: 16 };
       g.region('grey trace', (pe.length > 1 && bboxOf(pe.slice(1), R)) || start);
       g.region('orange trace', (po.length > 1 && bboxOf(po.slice(1), R)) || start);
-      g.key([
-        { text: 'Euler (grey)', color: 'neutral', mark: 'line' },
-        { text: `${NAMES[p.method]} (orange)`, color: 'series2', mark: 'line' },
-      ]);
+      // the key, one row in the strip above the plot (never over the curves)
+      const keyItems = [['Euler (grey)', 'neutral'], [`${NAMES[p.method]} (orange)`, 'series2']];
+      let kx = 12, ky = 17;
+      for (const [txt, col] of keyItems) {
+        g.line(kx, ky, kx + 22, ky, { color: col, width: 3 });
+        const lb = g.label(txt, kx + 28, ky, { anchor: 'w', size: 12, color: 'ink', backing: false, avoid: false });
+        const tw = lb ? lb.w : g.measure(txt, 12).w;
+        g.reserve(kx, ky - 9, 28 + tw, 18);
+        kx += 28 + tw + 16;
+      }
     },
   },
 });</script>

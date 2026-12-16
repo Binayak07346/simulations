@@ -5832,8 +5832,9 @@ Kit.sim({
       g.region('string', { x: xa, y: sTop, w: xb - xa, h: sBot - sTop });
       g.region('pluck corner', { x: v.x(XP) - 18, y: D(PEAK * 1e3) - 18, w: 36, h: 36 });
 
-      // one grid spacing h against one step's travel vΔt, both magnified alike
-      const unit = v.len(0.26 * L), xs = v.x(0.42 * L);
+      // one grid spacing h against one step's travel vΔt, both at one fixed magnification for every grid
+      // (13 times the string's own scale: 100 intervals fill 0.13 of its length, 25 intervals 0.52, so even vΔt at C = 1.05 on 25 intervals ends before the bridge)
+      const unit = v.len(0.26 * L) * 50 / s.N, xs = v.x(0.42 * L);
       const bhB = Math.max(10, Math.min(16, v.len(0.016)));
       const y1 = v.y(-0.2), y2 = y1 + bhB + 8;
       k2.mat.paint(ctx, 'steel', { x: xs, y: y1, w: unit, h: bhB }, { shape: 'rect', axis: 'h' });

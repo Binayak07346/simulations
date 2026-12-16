@@ -5885,8 +5885,7 @@ Kit.sim({
     travel(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const r = phys(p.xCross, p.n2);
-      const span = Math.max(0.05, r.tmax - r.tl);
-      const lo = r.tl - 0.15 * span, hi = r.tmax + 0.12 * span;
+      const lo = 1.5, hi = 3.7;   // ns: one time axis for every refractive index, 1.00 to 2.40 (1.67 ns to 3.55 ns)
       const rect = g.inset(null, 12, 16, 46, 62);
       const v = g.view({ x0: 0, x1: 30, y0: lo, y1: hi }, rect);
       const tk = niceTicks(lo, hi);
@@ -5900,7 +5899,8 @@ Kit.sim({
         const mx = v.x(r.xl), my = v.y(r.tl);
         g.line(mx, my - 8, mx, my + 8, { color: 'series2', width: 1.5 });
         g.dot(mx, my, 4, 'series2');
-        g.label('least', mx, my + 10, { anchor: 'n', size: 12, color: 'series2' });
+        const below = v.y(lo) - my > 28;   // near the axis floor the tag sits inside the valley, above its bottom
+        g.label('least', mx, below ? my + 10 : my - 10, { anchor: below ? 'n' : 's', size: 12, color: 'series2' });
         g.region('valley bottom', { x: mx - 16, y: my - 14, w: 32, h: 40 });
       }
       g.pickArea('leastPoint', v.rect, { view: v, axis: 'x', snap: 0.5, accept: [r.xl - 1, r.xl + 1] });

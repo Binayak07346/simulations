@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A slice through a metal sphere on an insulating post. A lead from a supply on the bench charges it; the supply's display reads the sphere's potential in kV. Violet arrows show the field just outside. Red arrows show the push on the surface charge. The + or − marks round the rim are spaced by the charge per area. A patch at the upper right is labelled with its σ, E and P. The graph card plots the field along the outward normal against the distance from the centre.</dd>
+  <dt>On screen</dt><dd>A slice through a metal sphere on an insulating post. A lead from a supply on the bench charges it; the supply's display reads the sphere's potential in kV. Violet arrows show the field just outside. Red arrows show the push on the surface charge. The + or − marks round the rim are spaced by the charge per area. A patch at the upper right is labelled with its σ, E and P. The graph card plots the field along the outward normal against the distance from the centre; the open dot halfway up the jump at the surface is σ/(2ε₀), the field that acts on the surface charge.</dd>
   <dt>Controls</dt><dd>Charge supplied (−4 to +4 µC) sets the charge the supply drives onto the sphere. Sphere radius (5 to 20 cm) sets the sphere's size. While paused, a change starts the run again from zero charge. While playing, the charge and the size ease to the new setting.</dd>
   <dt>Measured</dt><dd>σ = Q/(4πa²). E is the component of the field just outside along the outward normal, σ/ε₀, and is negative when it points into the metal. P = σ²/(2ε₀) is the push per unit area on the surface charge. All are computed for an isolated, smooth sphere in air.</dd>
 </dl></div>
@@ -5964,6 +5964,14 @@ Kit.sim({
       g.path(curve(q.qMicro, a, 0), { color: 'secondary', width: 2.5 });
       const Es = Math.max(-3.6, Math.min(3.6, q.eMV));
       g.dot(v.x(a), v.y(Es), 5, 'secondary');
+      // the field that acts ON the surface charge: halfway up the jump, σ/(2ε₀) (a patch cannot push itself), named in the
+      // half of the plot the curve never enters
+      if (Math.abs(Es) > 0.05) {
+        const xh = v.x(a), yh = v.y(Es / 2), ly = v.y(Es > 0 ? -0.9 : 0.9);
+        g.line(xh, yh, xh + 12, ly, { color: 'inkMid', width: 1 });
+        g.circle(xh, yh, 4.5, { fill: PAL.card, color: 'secondary', width: 2 });
+        g.label('σ/2ε₀ acts on the charge', xh + 14, ly, { size: 12, color: 'ink', anchor: 'w', backing: true });
+      }
       g.region('field at the surface', { x: v.x(a) - 9, y: v.y(Es) - 9, w: 18, h: 18 });
       g.region('field graph', v.rect);
     }

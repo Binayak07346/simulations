@@ -5856,7 +5856,12 @@ Kit.sim({
         const py = v.y(c / 100), len = c % 5 === 0 ? 9 : 5;
         g.line(X0 - len, py, X0, py, { color: 'inkMid', width: 1 });
       }
-      for (const c of [5, 10, 15, 20]) g.label(c === 20 ? '20 cm' : String(c), X0 - 12, v.y(c / 100), { size: 12, color: 'muted', anchor: 'e', font: 'mono' });
+      // the scale's numbers (labels are drawn last); one the magnifying lens below would cover moves just left of its rim
+      const tickLabels = (lens) => { for (const c of [5, 10, 15, 20]) {
+        const ly = v.y(c / 100); let lx = X0 - 12;
+        if (lens && Math.abs(ly - lens[1]) < lens[2]) { const hc = Math.sqrt(lens[2] * lens[2] - (ly - lens[1]) ** 2); if (lx > lens[0] - hc && lx - 50 < lens[0] + hc) lx = lens[0] - hc - 6; }
+        g.label(c === 20 ? '20 cm' : String(c), lx, ly, { size: 12, color: 'muted', anchor: 'e', font: 'mono' });
+      } };
       g.region('bisector', { x: X0 - 34, y: v.y(0.215), w: 40, h: v.y(-0.03) - v.y(0.215) });
 
       // the two fixed charges
@@ -5893,7 +5898,21 @@ Kit.sim({
       if (f.E1 > 0) sc = Math.min(sc, 0.8 * f.r1 / f.E1);
       if (f.E2 > 0) sc = Math.min(sc, 0.8 * f.r2 / f.E2);
       if (f.E > 1e-9) sc = Math.min(sc, 0.8 * Math.min(f.r1, f.r2) / f.E);
-      const tip = (ex, ey) => [tx + ex * sc * ppm, ty - ey * sc * ppm];
+      // far from the charges these arrows are only a few px: then a lens on the test charge shows every arrow (fields and force)
+      // magnified by ONE stated factor, so the parallelogram stays readable and the scale stays honest
+      const fShown = !hideF && p.testCharge !== 0 && f.E > 1e-9;
+      const lenAt1 = Math.max(f.E1 * sc * ppm, f.E2 * sc * ppm, hideTot ? 0 : f.E * sc * ppm, fShown ? q.forceNn * FRW * ppm : 0);
+      let mag = 1;
+      for (const n of [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50]) if (n * lenAt1 <= 86) mag = n;
+      const LENS = 96;
+      tickLabels(mag > 1 ? [tx, ty, LENS] : null);
+      if (mag > 1) {
+        g.circle(tx, ty, LENS, { fill: PAL.card, fillAlpha: 0.97, color: 'inkMid', width: 1.5 });
+        const dxb = X0 - tx;
+        if (Math.abs(dxb) < LENS - 1) { const hc = Math.sqrt(LENS * LENS - dxb * dxb); g.line(X0, ty - hc, X0, ty + hc, { color: 'neutral', width: 1, dash: [6, 5] }); }
+        g.label('arrows ×' + mag, tx + LENS * 0.72, ty + LENS * 0.72 + 2, { size: 12, color: 'inkMid', anchor: 'nw', backing: true });
+      }
+      const tip = (ex, ey) => [tx + ex * sc * mag * ppm, ty - ey * sc * mag * ppm];
       const t0 = [tx, ty], t1 = tip(f.E1x, f.E1y), t2 = tip(f.E2x, f.E2y), tR = tip(f.Ex, f.Ey);
       if (!hideTot) {
         g.line(t1[0], t1[1], tR[0], tR[1], { color: 'neutral', width: 1.2, dash: [6, 5] });
@@ -5922,7 +5941,7 @@ Kit.sim({
       if (sgn !== 0 && f.E > 1e-9) {
         const dx = sgn * f.Ex / f.E, dy = -sgn * f.Ey / f.E, nx = -dy, ny = dx;
         // one fixed nN-to-length scale; an arrow that would reach a source charge (or run past 6 cm) is capped and carries a break mark
-        const full = q.forceNn * FRW * ppm, cap = Math.min(0.06, 0.8 * Math.min(f.r1, f.r2)) * ppm, capped = full > cap;
+        const full = q.forceNn * FRW * ppm * mag, cap = Math.min(0.06, 0.8 * Math.min(f.r1, f.r2)) * ppm, capped = full > cap;
         const a = [tx + nx * (rT + 5), ty + ny * (rT + 5)], len = capped ? cap : full, b = [a[0] + dx * len, a[1] + dy * len];
         if (!hideF) {
           g.arrow(a[0], a[1], b[0], b[1], { color: 'bad', width: 4, head: 12 });
@@ -5947,7 +5966,7 @@ Kit.sim({
       // still value labels beside the probe point, dotted leaders to the arrows
       const lead = (lx, ly, m) => g.line(lx, ly, m[0], m[1], { color: 'neutral', width: 1, dash: [2, 3] });
       const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      const Lr = X0 + 72, Ll = X0 - 72;
+      const Lr = X0 + (mag > 1 ? 108 : 72), Ll = X0 - (mag > 1 ? 108 : 72);
       lead(Lr - 4, py0 + 36, mid(t0, t1));
       g.label('E_1  ' + kit.fmt(q.E1Mag, 0, 'N/C'), Lr, py0 + 36, { size: 13, color: 'ink', anchor: 'w', backing: true, avoid: true });
       lead(Ll + 4, py0 + 36, mid(t0, t2));

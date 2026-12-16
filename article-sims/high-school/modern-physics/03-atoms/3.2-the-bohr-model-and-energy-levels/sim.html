@@ -1875,7 +1875,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal dot and wavy ring</b> the electron and its standing wave round the orbit it is on</li>
+<li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal dot and wavy ring</b> the electron and its standing wave round the orbit it is on: shaded crests outside the orbit, troughs inside, ticks at the nodes</li>
 <li><span class="ps-chip" style="border-color:#5b6b80"></span><b>Faint rings</b> the allowed orbits, drawn to scale and tagged with n</li>
 <li><span class="ps-chip ps-box"></span><b>Orbit label</b> the occupied orbit's n, radius in nm and energy in eV</li>
 <li><span class="ps-chip" style="border-color:#e11d48"></span><b>Wavy line</b> a photon, drawn in its own colour; grey and tagged UV or IR outside the visible range</li>
@@ -5771,12 +5771,24 @@ Kit.sim({
       g.circle(cx, cy, rFin, { color: g.rgba('inkMid', 0.9), width: 1.6, dash: [6, 5] });
       g.region('final orbit', { x: cx - rFin - 3, y: cy - rFin - 3, w: 2 * rFin + 6, h: 2 * rFin + 6 });
 
-      // the occupied orbit carries a standing wave of exactly n wavelengths (2πr = nλ)
-      const nOcc = q.nNow, rOcc = px(lev(nOcc).rNm), A = Math.max(2.5, Math.min(10, 0.08 * rOcc));
+      // the occupied orbit carries a standing wave of exactly n wavelengths (2πr = nλ): a ripple riding on the orbit, its crests
+      // outside and troughs inside, each lobe between the ripple and the orbit shaded so it reads as a wave about the orbit
+      // (n = 1 included) and never as a second, off-centre orbit; the orbit is the ripple's centre line, where the electron is
+      const nOcc = q.nNow, rOcc = px(lev(nOcc).rNm), A = Math.max(2.5, Math.min(22, 0.3 * rOcc));
+      const wpt = (th) => { const rr = rOcc + A * Math.sin(nOcc * th); return [cx + rr * Math.cos(th), cy - rr * Math.sin(th)]; };
+      const opt = (th) => [cx + rOcc * Math.cos(th), cy - rOcc * Math.sin(th)];
       const pts = [];
-      for (let i = 0; i <= 360; i++) {
-        const th = i / 360 * 2 * Math.PI, rr = rOcc + A * Math.sin(nOcc * th);
-        pts.push([cx + rr * Math.cos(th), cy - rr * Math.sin(th)]);
+      for (let i = 0; i <= 720; i++) pts.push(wpt(i / 720 * 2 * Math.PI));
+      for (let k = 0; k < 2 * nOcc; k++) {
+        const a0 = k * Math.PI / nOcc, a1 = (k + 1) * Math.PI / nOcc, lobe = [];
+        for (let j = 0; j <= 40; j++) lobe.push(wpt(a0 + (a1 - a0) * j / 40));
+        for (let j = 40; j >= 0; j--) lobe.push(opt(a0 + (a1 - a0) * j / 40));
+        g.polygon(lobe, { fill: g.rgba('primary', 0.26) });
+      }
+      g.circle(cx, cy, rOcc, { color: g.rgba('primary', 0.7), width: 1.4 });
+      for (let k = 0; k < 2 * nOcc; k++) {             // the nodes, where the wave crosses the orbit
+        const th = k * Math.PI / nOcc, c = Math.cos(th), sn = Math.sin(th), d = Math.min(6, A * 0.5 + 2);
+        g.line(cx + (rOcc - d) * c, cy - (rOcc - d) * sn, cx + (rOcc + d) * c, cy - (rOcc + d) * sn, { color: 'primary', width: 2 });
       }
       g.path(pts, { color: 'primary', width: 2.2, alpha: 0.85 });
       g.region('occupied orbit', { x: cx - rOcc - A, y: cy - rOcc - A, w: 2 * (rOcc + A), h: 2 * (rOcc + A) });

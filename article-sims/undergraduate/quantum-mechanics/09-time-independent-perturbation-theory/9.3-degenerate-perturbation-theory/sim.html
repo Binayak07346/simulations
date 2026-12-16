@@ -5765,6 +5765,11 @@ function phys(thetaDeg, U0, stretchPct) {
   };
 }
 
+// One fixed energy scale (meV above 5E1) for the ladder and the graph, the same for every plateau height and stretch: from the
+// highest level the controls allow (plateau 0.1 eV, square box) to the lowest (plateau 0.001 eV, box 5% taller).
+const E_TOP = phys(45, 0.1, 0).up, E_BOT = Math.min(phys(0, 0.001, 5).lo, phys(0, 0.001, 5).e12);
+const E_HI = E_TOP + 0.1 * (E_TOP - E_BOT), E_LO = E_BOT - 0.06 * (E_TOP - E_BOT);
+
 function mark(s, a, b) {
   const i0 = clamp(Math.round(Math.min(a, b)), 0, 180), i1 = clamp(Math.round(Math.max(a, b)), 0, 180);
   for (let i = i0; i <= i1; i++) s.visited[i] = 1;
@@ -5936,8 +5941,7 @@ Kit.sim({
 
       // ── the energy ladder, right (meV above 5E1 of the square box) ──
       const L = { x: W - M - ladW, y: M + 130, w: ladW, h: Math.max(160, H - 2 * M - 150) };
-      const eMin = Math.min(0, r.lo, r.e12), eMax = Math.max(0, r.up, r.e21), eSpan = Math.max(eMax - eMin, 1e-6);
-      const eHi = eMax + 0.25 * eSpan, eLo = eMin - 0.35 * eSpan;   // fitted to this setting's levels; fixed through a run
+      const eHi = E_HI, eLo = E_LO;   // one fixed energy scale for every setting, so a smaller split is drawn smaller
       const lv = g.view({ x0: 0, x1: 1, y0: eLo, y1: eHi }, L);
       g.arrow(lv.x(0.03), lv.y(eLo), lv.x(0.03), lv.y(eHi), { color: 'inkMid', width: 1.5, head: 8 });
       g.label('energy', lv.x(0.03) + 8, lv.y(eHi) + 4, { anchor: 'w', size: 12, color: 'inkMid' });
@@ -5994,7 +5998,7 @@ Kit.sim({
     graph(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // an opaque light card ground, never the scene's
       const r0 = phys(0, p.energy, p.stretch);
-      const lo = r0.mean - 1.5 * r0.R, hi = r0.mean + 1.5 * r0.R;
+      const lo = E_LO, hi = E_HI;   // the ladder's fixed energy scale
       const rect = g.inset(null, 20, 22, 46, 62);
       const v = g.view({ x0: 0, x1: 180, y0: lo, y1: hi }, rect);
       const st = niceStep((hi - lo) / 4), dec = Math.max(0, -Math.floor(Math.log10(st) + 1e-9));

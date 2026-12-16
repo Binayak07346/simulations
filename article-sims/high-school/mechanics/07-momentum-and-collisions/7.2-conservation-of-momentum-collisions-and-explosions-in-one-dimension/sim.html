@@ -5884,13 +5884,12 @@ Kit.sim({
       const gap = 52, w = (r.w - gap) / 2;
       const rP = { x: r.x, y: r.y, w, h: r.h }, rK = { x: r.x + w + gap, y: r.y, w, h: r.h };
       const P = q.pBefore, K0 = q.keBefore;
-      const kq = kit.kept && kit.kept.q && kit.kept.q.hit ? kit.kept.q : null;   // a kept run widens the axes so it is never cut off
-      const pEnv = (pb) => 1.15 * pb * Math.max(1, 10 / (pb / U + 5));   // cart 2's largest share at this cart 1 mass (m2 = 5 kg, e = 1)
-      const Km = Math.max(K0, kq ? kq.keBefore : 0);
-      const pLo = 0, pHi = Math.max(pEnv(P), kq ? pEnv(kq.pBefore) : 0), kHi = 1.25 * Km;
+      // one fixed scale for every setting (and a kept run): the largest bar the controls allow is 10 kg·m/s and 10 J
+      // (cart 1 at 5.0 kg and 2.0 m/s), so 0 to 11 holds every bar with room for its number
+      const pLo = 0, pHi = 11, kHi = 11;
       const vp = g.view({ x0: 0, x1: 2, y0: pLo, y1: pHi }, rP);
       const vk = g.view({ x0: 0, x1: 2, y0: 0, y1: kHi }, rK);
-      const sp = niceStep(pHi - pLo, 4), sk = niceStep(kHi, 4);
+      const sp = 2, sk = 2;
       const xFmt = (x) => (x < 1 ? 'before' : 'after');
       g.axes(vp, { x: { labels: [0.5, 1.5], format: xFmt, grid: false }, y: { step: sp, labels: sp, decimals: decOf(sp) } });
       g.axes(vk, { x: { labels: [0.5, 1.5], format: xFmt, grid: false }, y: { step: sk, labels: sk, decimals: decOf(sk) } });

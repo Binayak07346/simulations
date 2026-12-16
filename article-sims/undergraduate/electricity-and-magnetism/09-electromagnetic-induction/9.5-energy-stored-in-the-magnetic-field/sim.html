@@ -5742,7 +5742,7 @@ const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' } };   // the graph card
 const R_COIL = 0.05, LEN = 0.50, AREA = Math.PI * R_COIL * R_COIL, VOL = AREA * LEN;   // m, m, m^2, m^3
 const TAU_BUILD = 0.6, TAU_LAMP = 0.45;      // display seconds of the rise and of the decay (slowed for the eye)
 const I_MAX = 5;                              // A, the slider's top: the graph's current axis
-const U_SHADE = Math.pow(MU0 * 4000 * I_MAX, 2) / (2 * MU0);   // J/m^3 for full shading (4000 turns/m at 5 A, the largest u_B the controls reach); opacity is linear in u_B
+const U_SHADE = Math.pow(MU0 * 4000 * I_MAX, 2) / (2 * MU0);   // J/m^3 for full shading (4000 turns/m at 5 A, the largest u_B the controls reach); opacity grows with the fourth root of u_B
 const B_REF = MU0 * 4000 * I_MAX, U_REF = B_REF * B_REF / (2 * MU0), LAMP_REF = 0.25;   // T for full arrow length, J/m^3 for full shading, J for full lamp glow
 // the bench layout (world metres, bench top at y = 0); the coil's drawn radius is larger than life
 const XL = -0.08, XR = XL + LEN, YA = 0.30, RW = 0.075, XA = -0.16, XB = 0.48, XLAMP = 0.56, YTOP = 0.53;
@@ -5891,8 +5891,9 @@ Kit.sim({
         k2.mat.paint(ctx, 'oak', { x: v.x(xs) - w / 2, y: yB + tr, w, h: v.y(0) - (yB + tr) }, { shape: 'rect' });
       }
 
-      // the energy density inside: shading depth follows u_B
-      const a = 0.85 * Math.min(1, q.uB / U_SHADE);
+      // the energy density inside: shading depth follows u_B on one fixed scale for every setting, compressed (fourth root,
+      // i.e. growing with the square root of B) so the tint is seen from the smallest setting to the largest; none without a field
+      const a = 0.85 * Math.pow(Math.min(1, Math.max(0, q.uB) / U_SHADE), 0.25);
       if (a > 0.002) g.rect(coilRect.x, coilRect.y, coilRect.w, coilRect.h, { fill: g.rgba('primary', a) });
       g.path([[x0p, yT], [x1p, yT], [x1p, yB], [x0p, yB], [x0p, yT]], { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.6 });
 
