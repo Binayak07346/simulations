@@ -6001,7 +6001,8 @@ Kit.sim({
         }
       } else {
         g.label('V = 0', v.x(0.1), Y0 - 6, { size: 13, anchor: 's', backing: true, color: 'inkMid' });
-        k2.callout(g, 'image ' + (qn === 0 ? '0.0 nC' : kit.fmt(-qn, 1, 'nC', { signed: true })), { x: bx - rb, y: yi - rb, w: 2 * rb, h: 2 * rb }, { side: 'e' });
+        const imgNow = q.totalNc === 0 ? '0.0 nC' : kit.fmt(q.totalNc, 1, 'nC', { signed: true }), imgEnd = qn === 0 ? '0.0 nC' : kit.fmt(-qn, 1, 'nC', { signed: true });
+        k2.callout(g, 'image ' + (f >= 1 || qn === 0 ? imgEnd : imgNow + ' of ' + imgEnd), { x: bx - rb, y: yi - rb, w: 2 * rb, h: 2 * rb }, { side: 'e' });
       }
       if (qn !== 0 && f > 0.02) {
         const yF = y0a + Math.max(Lshow, 14) - 4;
@@ -6041,6 +6042,9 @@ Kit.sim({
         }
       }
 
+      if (p.charge !== 0 && f < 1) {
+        g.plot(v, (x) => Math.min(YM, ringDensity(p.charge, p.height, x)), { x0: 0, x1: 15, color: role, width: 1.8, dash: [6, 5], alpha: 0.55, samplesPerPx: 2 });
+      }
       if (f > 0 && p.charge !== 0) {
         const fn = (x) => Math.min(YM, f * ringDensity(p.charge, p.height, x));
         if (tut.halfMark !== false) {

@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A pendulum on a retort stand on a lab bench: the pivot, a light rigid rod and a brass bob, the dashed vertical line through the pivot and the arc of the angle θ from it. The red arrow on the bob is the pull along the arc, mg sin θ, drawn to one scale for every mass. A stopwatch times each full swing; beside it are the measured period T and the small-angle value T<sub>0</sub>. The graph card shows the swing angle against time, with the small-angle cosine θ<sub>0</sub> cos(ω<sub>0</sub> t) as a dashed line drawn with the run.</dd>
+  <dt>On screen</dt><dd>A pendulum on a retort stand on a lab bench: the pivot, a light rigid rod and a brass bob, the dashed vertical line through the pivot and the arc of the angle θ from it. The red arrow on the bob is the pull along the arc, mg sin θ, drawn to one scale for every mass and release angle; a pull too long to fit is drawn shortened, with a break mark. A stopwatch times each full swing; beside it are the measured period T and the small-angle value T<sub>0</sub>. The graph card shows the swing angle against time, with the small-angle cosine θ<sub>0</sub> cos(ω<sub>0</sub> t) as a dashed line drawn with the run.</dd>
   <dt>Controls</dt><dd>Rod length 0.20 to 2.00 m, bob mass 0.1 to 2.0 kg, release angle 5° to 170° from the vertical. Changing any of them puts the bob back at its release point, paused; ▶ Play releases it from rest.</dd>
   <dt>Measured</dt><dd>The bob's motion follows Newton's second law along the arc, stepped by fourth-order Runge–Kutta with g = 9.8 m/s², no friction and no air. The measured period is the time between successive moments when the bob comes to rest on the release side; T<sub>0</sub> is the small-angle prediction for this rod.</dd>
 </dl></div>
@@ -1889,7 +1889,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
 <li><span class="ps-chip" style="border-color:#b8860b"></span><b>Brass bob</b> on its light rigid rod; a heavier bob is drawn bigger.</li>
-<li><span class="ps-chip" style="border-color:#be123c"></span><b>Red arrow</b> the pull along the arc, mg sin θ, drawn to one scale for every mass.</li>
+<li><span class="ps-chip" style="border-color:#be123c"></span><b>Red arrow</b> the pull along the arc, mg sin θ, drawn to one scale for every mass and release angle; a pull too long to fit is drawn shortened, with a break mark.</li>
 <li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal arc and curve</b> the angle θ from the vertical, at the pivot and on the graph.</li>
 <li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Grey dashed curve</b> the small-angle cosine θ<sub>0</sub> cos(ω<sub>0</sub>t) on the graph, drawn as the run goes.</li>
 <li><span class="ps-chip ps-box"></span><b>Stopwatch</b> with T, the measured period, and T<sub>0</sub>, the small-angle period.</li>
@@ -5792,13 +5792,12 @@ Kit.sim({
     bench(g, s, p, q, kit) {
       const k2 = kit.k2;
       const ph = phys(p.length, p.angle);
-      // the frame fits the current rod, never smaller than 0.8 m, so a short pendulum is drawn large
-      // the frame fits the current rod and its swing (never below 0.45 m), so a short pendulum fills the stage too
-      const Lr = p.length, Lf = Math.max(Lr, 0.45);
+      // the frame fits the longest rod (2.00 m) and its swing, the same for every rod length, so a longer rod is drawn longer
+      const Lr = p.length, Lf = 2.0;
       const a0 = p.angle * DEG;
-      const hx = Lr * Math.sin(Math.min(a0, Math.PI / 2)) + 0.09 * Lf;
-      const benchW = -(Lr + 0.25 * Lf);
-      const top = Math.max(0.4 * (Lr + 0.25 * Lf), a0 > Math.PI / 2 ? -Lr * Math.cos(a0) + 0.12 * Lf : 0);
+      const hx = Lf * Math.sin(Math.min(a0, Math.PI / 2)) + 0.09 * Lf;
+      const benchW = -(Lf + 0.25 * Lf);
+      const top = Math.max(0.25 * (Lf + 0.25 * Lf), a0 > Math.PI / 2 ? -Lf * Math.cos(a0) + 0.12 * Lf : 0);
       const swX = hx + 0.2 * Lf;
       const v = k2.fit(g, [{ x0: -hx - 0.27 * Lf, x1: swX + 0.45 * Lf, y0: benchW - 0.03 * Lf, y1: top }], { fill: 0.92 });
       const geo = k2.setting(g, 'lab', { floorY: v.y(benchW) });
@@ -5810,15 +5809,13 @@ Kit.sim({
       const Lpx = v.len(p.length);
       const rB = Math.min(Math.max(0.04 * big, 14) * Math.cbrt(p.mass / 0.5), 0.45 * Lpx);
 
-      // the retort stand, its rod behind the plane of the swing
-      const rodX = v.x(-0.3 * Lf);
-      // the clamp sits above the pivot (the boss is about a sixth of the stand's height below its top), clear of the bob's path
-      const standH = Math.max(40, (Y - Py) / 0.76);
-      const stand = k2.part.stand(g, { x: rodX, y: Y, height: standH, reach: Math.max(20, Px - rodX - 0.035 * standH), arm: true, side: 'right' });
-      if (stand && stand.anchors && stand.anchors.jaw) {
-        const j = stand.anchors.jaw;
-        if (Math.hypot(j[0] - Px, j[1] - Py) > 3) g.line(j[0], j[1], Px, Py, { color: 'inkMid', width: 4, cap: 'round' });
-      }
+      // the retort stand: its upright clear of the bob's widest swing (rod × sin of the release angle, plus the bob),
+      // and the clamp's jaw holding the pivot itself (the boss at the pivot's height, the jaw centred on it)
+      const reachW = Lr * Math.sin(Math.min(a0, Math.PI / 2));
+      const rodX = Math.min(v.x(-0.35 * Lf), Px - v.len(reachW) - rB - 28);
+      const standH = Math.max(40, (Y - Py) / 0.85);
+      const jawW = 2.6 * Math.max(5, 0.026 * standH);
+      const stand = k2.part.stand(g, { x: rodX, y: Y, height: standH, boss: Y - Py, reach: Math.max(20, Px - rodX - jawW / 2), arm: true, side: 'right' });
       if (stand && stand.bbox) g.region('stand', stand.bbox);
 
       // the dashed vertical through the pivot
@@ -5848,18 +5845,34 @@ Kit.sim({
       const arcR = Math.max(22, Math.min(0.3 * Lpx, 90, Lpx - rB - 6));
       const rodAng = Math.atan2(By - Py, Bx - Px);
       if (Math.abs(q.thetaDeg) > 0.8) g.angle(Px, Py, arcR, Math.PI / 2, rodAng, { color: 'primary', minAngle: 0.01 });
-      g.label('θ = ' + Math.round(Math.abs(q.thetaDeg)) + '°', Px - 6, Py + arcR + 6, { size: 13, color: 'primary', anchor: 'ne', font: 'mono', backing: true });
+      const thY = Lpx < 100 ? Py + Lpx + rB + 56 : Py + arcR + 6;   // a short rod: well below the bob, clear of its arrow
+      g.label('θ = ' + Math.round(Math.abs(q.thetaDeg)) + '°', Px - 6, thY, { size: 13, color: 'primary', anchor: 'ne', font: 'mono', backing: true });
       g.region('angle arc', { x: Px - 84, y: Py - 4, w: arcR + 84, h: arcR + 30 });
 
-      // the pull along the arc, mg sin θ, to one scale for every mass at this release angle
-      // drawn from the bob's surface, so the whole length shows: the heaviest bob's pull at release is 0.2 of the stage
-      const kF = 0.2 * big / (2.0 * G * Math.max(Math.sin(Math.min(a0, Math.PI / 2)), Math.sin(5 * DEG)));
+      // the pull along the arc, mg sin θ, to ONE scale for every mass and every release angle (0.045 of the stage per newton,
+      // so the default 1.27 N reads clearly), drawn from the bob's surface; a pull longer than the cap (0.22 of the stage),
+      // or one that would reach the bench or the stage's edge, is drawn at the length that fits with a break mark on it
+      const kF = 0.045 * big, CAP = 0.22 * big;
       const ths = Math.atan2(Bx - Px, By - Py);           // the drawn angle from the downward vertical
       const F = p.mass * G * Math.sin(ths);
-      const ax = -F * Math.cos(ths) * kF, ay = F * Math.sin(ths) * kF, aL = Math.hypot(ax, ay);
-      const ux = aL > 1e-9 ? ax / aL : 0, uy = aL > 1e-9 ? ay / aL : 0;
-      const baseX = Bx + ux * rB, baseY = By + uy * rB, tipX = baseX + ax, tipY = baseY + ay;
+      const ax0 = -F * Math.cos(ths) * kF, ay0 = F * Math.sin(ths) * kF, aL0 = Math.hypot(ax0, ay0);
+      const ux = aL0 > 1e-9 ? ax0 / aL0 : 0, uy = aL0 > 1e-9 ? ay0 / aL0 : 0;
+      const baseX = Bx + ux * rB, baseY = By + uy * rB;
+      const sX0 = ((v.stage && v.stage.x) || 0) + 6, sX1 = ((v.stage && v.stage.x) || 0) + st.w - 6, sY0 = ((v.stage && v.stage.y) || 0) + 6, sY1 = Y - 6;
+      let aL = Math.min(aL0, CAP);
+      if (ux > 1e-6) aL = Math.min(aL, (sX1 - baseX) / ux); else if (ux < -1e-6) aL = Math.min(aL, (sX0 - baseX) / ux);
+      if (uy > 1e-6) aL = Math.min(aL, (sY1 - baseY) / uy); else if (uy < -1e-6) aL = Math.min(aL, (sY0 - baseY) / uy);
+      aL = Math.max(0, aL);
+      const broken = aL < aL0 - 0.5;
+      const ax = ux * aL, ay = uy * aL, tipX = baseX + ax, tipY = baseY + ay;
       if (aL > 1) g.arrow(baseX, baseY, tipX, tipY, { color: 'bad', width: 4, head: Math.min(12, Math.max(6, 0.6 * aL)) });
+      if (broken && aL > 24) {                             // the break mark: two short slanted bars across the shaft
+        const nx = -uy, ny = ux, cxm = baseX + ux * aL * 0.45, cym = baseY + uy * aL * 0.45;
+        for (const d of [-3.5, 3.5]) {
+          const qx = cxm + ux * d, qy = cym + uy * d;
+          g.line(qx - nx * 8 - ux * 3, qy - ny * 8 - uy * 3, qx + nx * 8 + ux * 3, qy + ny * 8 + uy * 3, { color: 'bad', width: 2.2, cap: 'round' });
+        }
+      }
       g.region('restoring pull', { x: Math.min(Bx, tipX) - 10, y: Math.min(By, tipY) - 10, w: Math.abs(tipX - Bx) + 20, h: Math.abs(tipY - By) + 20 });
       // its still name, with a thin dotted leader to the arrow
       const stX = (v.stage && v.stage.x) || 0, stY = (v.stage && v.stage.y) || 0, Rl = Lpx + rB + 40;

@@ -1899,7 +1899,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Pump rate</b></td><td>How fast atoms are lifted to the upper level, in units of the 99% mirror's threshold pump. The run carries on, like turning a knob on a running laser.</td><td>0.00 to 3.00<br><small>opens at 2.00</small></td><td><button type="button" class="ps-loc" data-locate="#box-pump" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Output mirror reflectance</b></td><td>The share of light the right mirror returns. The laser starts again from off, and the graph's readings start afresh.</td><td>97.0 % to 99.9 %<br><small>opens at 99.0 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-reflectance" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Beam out and Side glow, in photons per unit time.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: Beam out and Side glow, in units of the 99% mirror's threshold pump.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value and clears the graph's readings.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
@@ -1993,7 +1993,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <text x="40" y="173" text-anchor="middle">0</text><text x="121.7" y="173" text-anchor="middle">1</text><text x="203.3" y="173" text-anchor="middle">2</text><text x="285" y="173" text-anchor="middle">3</text>
 <text x="33" y="163" text-anchor="end">0</text><text x="33" y="122.4" text-anchor="end">1</text><text x="33" y="81.8" text-anchor="end">2</text><text x="33" y="41.3" text-anchor="end">3</text>
 <text x="162" y="189" text-anchor="middle">pump rate (99% threshold = 1)</text>
-<text x="44" y="13">light out (per unit time)</text>
+<text x="44" y="13">light out (× 99%-mirror threshold)</text>
 <text x="125" y="31">threshold</text>
 </g>
 <polyline points="40,160 121.7,119.4 285,119.4" fill="none" class="lt-gsd" stroke="#0b5a98" stroke-width="2.2"/>
@@ -2130,7 +2130,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-pump">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Pump rate</span><span class="slider-val" id="p-pump-val">—</span></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Pump rate (× 99%-mirror threshold)</span><span class="slider-val" id="p-pump-val">—</span></div>
   <div class="ctrl-slider-row"><input type="range" id="p-pump" min="0" max="3" step="0.05" value="2" aria-label="Pump rate"></div>
   <div class="control-range"><span id="p-pump-min">0</span><span id="p-pump-max">3</span></div>
 </div>
@@ -5668,7 +5668,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Laser Threshold","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"pump","type":"slider","label":"Pump rate","quantity":"pump rate","min":0,"max":3,"step":0.05,"default":2,"decimals":2,"unit":"","help":"Sets the pump, 0 to 3 times the 99% mirror's threshold pump; the run carries on.","group":"The pump","info":"Sets how fast atoms are lifted up","domId":"p-pump"},{"id":"reflectance","type":"slider","label":"Output mirror reflectance","quantity":"reflectance","min":97,"max":99.9,"step":0.1,"default":99,"decimals":1,"unit":"%","help":"Sets how much light the right mirror returns, 97% to 99.9%; the laser restarts.","group":"The mirrors","info":"Sets the share of light reflected back","domId":"p-reflectance"}],"readouts":[{"id":"beam","label":"Beam out","key":"beamRate","decimals":2,"unit":"per unit time","highlight":true,"domId":"ro-beam","rowId":"row-beam"},{"id":"side","label":"Side glow","key":"sideGlow","decimals":2,"unit":"per unit time","domId":"ro-side","rowId":"row-side"},{"id":"upper","label":"Upper atoms","key":"upperAtoms","decimals":1,"unit":"of 100","from":2,"domId":"ro-upper","rowId":"row-upper"},{"id":"gain","label":"Round-trip gain","key":"roundTrip","decimals":4,"unit":"","from":2,"domId":"ro-gain","rowId":"row-gain"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"pump":2,"reflectance":99},"restart":true,"pause":true},{"set":{"pump":2,"reflectance":99},"restart":true,"pause":true},{"set":{"pump":2,"reflectance":99},"restart":true,"play":true,"try":["pump"]},{"set":{"reflectance":99}},{"set":{"pump":2,"reflectance":99},"pause":true},{"set":{"pump":2,"reflectance":99},"play":true,"try":["reflectance","pump"]},{"set":{},"focus":"graph"},{"set":{"pump":1,"reflectance":99.9},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"curves","type":"toggle","default":false,"what":"draws the ideal steady beam and side glow lines on the graph"},{"id":"kink","type":"toggle","default":false,"what":"marks the threshold pump on the graph with a dashed line"}],"keep":{"canvas":"graph","readouts":["beam","side"]},"parts":[{"name":"light out graph","label":"light out graph","what":"Inset graph of beam and side glow output against pump rate, with a dot on each curve at the current pump."}],"state":[{"key":"t","meaning":"elapsed simulation time, in upper-level lifetimes τ","unit":"τ"},{"key":"pumpRate","meaning":"pump rate as a multiple of the 99% mirror's threshold pump","unit":""},{"key":"reflectance","meaning":"output mirror reflectance R2","unit":"%"},{"key":"upperAtoms","meaning":"number of atoms in the upper level, N2 (of 100)","unit":""},{"key":"sideGlow","meaning":"spontaneous side glow photon rate","unit":""},{"key":"beamRate","meaning":"beam photon rate out of the output mirror","unit":""},{"key":"roundTrip","meaning":"round-trip gain G·R1·R2","unit":""},{"key":"storedPhotons","meaning":"photons stored between the mirrors along the axis","unit":""},{"key":"lasing","meaning":"whether the laser is above threshold and lasing","unit":""},{"key":"status","meaning":"output mirror tag: below threshold or lasing","unit":""},{"key":"thresholdPump","meaning":"threshold pump for the current mirror, in units of the 99% threshold","unit":""},{"key":"beamStarts","meaning":"count of times the beam has switched on","unit":""},{"key":"sideFlashes","meaning":"count of side glow dashes emitted","unit":""},{"key":"stimCopies","meaning":"count of stimulated emission copies made","unit":""},{"key":"cavityDashes","meaning":"number of axis photon dashes drawn in the tube","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Laser Threshold","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"pump","type":"slider","label":"Pump rate (× 99%-mirror threshold)","quantity":"pump rate","min":0,"max":3,"step":0.05,"default":2,"decimals":2,"unit":"","help":"Sets the pump, 0 to 3 times the 99% mirror's threshold pump; the run carries on.","group":"The pump","info":"Sets how fast atoms are lifted up","domId":"p-pump"},{"id":"reflectance","type":"slider","label":"Output mirror reflectance","quantity":"reflectance","min":97,"max":99.9,"step":0.1,"default":99,"decimals":1,"unit":"%","help":"Sets how much light the right mirror returns, 97% to 99.9%; the laser restarts.","group":"The mirrors","info":"Sets the share of light reflected back","domId":"p-reflectance"}],"readouts":[{"id":"beam","label":"Beam out","key":"beamRate","decimals":2,"unit":"× 99%-mirror threshold","highlight":true,"domId":"ro-beam","rowId":"row-beam"},{"id":"side","label":"Side glow","key":"sideGlow","decimals":2,"unit":"× 99%-mirror threshold","domId":"ro-side","rowId":"row-side"},{"id":"upper","label":"Upper atoms","key":"upperAtoms","decimals":1,"unit":"of 100","from":2,"domId":"ro-upper","rowId":"row-upper"},{"id":"gain","label":"Round-trip gain","key":"roundTrip","decimals":4,"unit":"","from":2,"domId":"ro-gain","rowId":"row-gain"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"pump":2,"reflectance":99},"restart":true,"pause":true},{"set":{"pump":2,"reflectance":99},"restart":true,"pause":true},{"set":{"pump":2,"reflectance":99},"restart":true,"play":true,"try":["pump"]},{"set":{"reflectance":99}},{"set":{"pump":2,"reflectance":99},"pause":true},{"set":{"pump":2,"reflectance":99},"play":true,"try":["reflectance","pump"]},{"set":{},"focus":"graph"},{"set":{"pump":1,"reflectance":99.9},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"curves","type":"toggle","default":false,"what":"draws the ideal steady beam and side glow lines on the graph"},{"id":"kink","type":"toggle","default":false,"what":"marks the threshold pump on the graph with a dashed line"}],"keep":{"canvas":"graph","readouts":["beam","side"]},"parts":[{"name":"light out graph","label":"light out graph","what":"Inset graph of beam and side glow output against pump rate, with a dot on each curve at the current pump."}],"state":[{"key":"t","meaning":"elapsed simulation time, in upper-level lifetimes τ","unit":"τ"},{"key":"pumpRate","meaning":"pump rate as a multiple of the 99% mirror's threshold pump","unit":""},{"key":"reflectance","meaning":"output mirror reflectance R2","unit":"%"},{"key":"upperAtoms","meaning":"number of atoms in the upper level, N2 (of 100)","unit":""},{"key":"sideGlow","meaning":"spontaneous side glow photon rate","unit":""},{"key":"beamRate","meaning":"beam photon rate out of the output mirror","unit":""},{"key":"roundTrip","meaning":"round-trip gain G·R1·R2","unit":""},{"key":"storedPhotons","meaning":"photons stored between the mirrors along the axis","unit":""},{"key":"lasing","meaning":"whether the laser is above threshold and lasing","unit":""},{"key":"status","meaning":"output mirror tag: below threshold or lasing","unit":""},{"key":"thresholdPump","meaning":"threshold pump for the current mirror, in units of the 99% threshold","unit":""},{"key":"beamStarts","meaning":"count of times the beam has switched on","unit":""},{"key":"sideFlashes","meaning":"count of side glow dashes emitted","unit":""},{"key":"stimCopies","meaning":"count of stimulated emission copies made","unit":""},{"key":"cavityDashes","meaning":"number of axis photon dashes drawn in the tube","unit":""}]};
 // Laser rate equations (four-level gain medium, R1 = 100%, R2 set by the student), in ONE place.
 // Units: time in τ (upper-level lifetime); N2 and the photon number n in units of the threshold inversion of a 99% mirror,
 // so the pump P (and every light rate) is in units of the threshold pump for R2 = 99%.
@@ -5882,7 +5882,7 @@ Kit.sim({
   paint: {
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx, R = R_T;
-      const v = k2.fit(g, [{ x0: -0.26, x1: 1.46, y0: -0.3, y1: 0.36 }], { floor: { y: -0.3, px: 46 }, fill: 0.95 });
+      const st = k2.stage(g), v = k2.fit(g, [{ x0: -0.26, x1: 1.46, y0: -0.3, y1: 0.36 }], { floor: { y: -0.3, px: st.y + st.h * 0.8 }, fill: 0.95 });
       const geo = k2.setting(g, 'lab', { floorY: v.y(-0.3), variant: 'bench' });
       const X = (x) => v.x(x), Y = (y) => v.y(y), Lp = (d) => v.len(d);
       const tableY = geo && Number.isFinite(geo.benchTop) ? geo.benchTop : (geo && Number.isFinite(geo.floorY) ? geo.floorY : Y(-0.3));
@@ -5959,7 +5959,7 @@ Kit.sim({
 
       // still labels
       const lab = (text, x, y, anchor) => { g.label(text, x, y, { size: 13, anchor, backing: true }); return boxOf(text, x, y, anchor); };
-      const sideTxt = 'side glow ' + kit.fmt(q.sideGlow, 2) + ' per unit time';
+      const sideTxt = 'side glow ' + kit.fmt(q.sideGlow, 2) + ' × 99%-mirror threshold';
       const sideBox = lab(sideTxt, X(0.5), Y(0.315), 'c');
       g.region('side glow', union({ x: X(0), y: Y(0.34), w: Lp(1), h: Lp(0.34 - R) }, sideBox));
       const upBox = lab('upper atoms ' + kit.fmt(q.upperAtoms, 0) + ' of 100', X(0.3), Y(-R - 0.045), 'n');
@@ -5970,8 +5970,9 @@ Kit.sim({
       g.region('full mirror', union({ x: X(-0.05), y: Y(0.17), w: Lp(0.05), h: Lp(0.34) }, lmBox));
       const rmBox = lab('mirror ' + rp(p.reflectance) + '%', X(1.025), Y(0.185), 's');
       g.region('output mirror', union({ x: X(0.996), y: Y(0.17), w: Lp(0.054), h: Lp(0.34) }, rmBox));
-      const bTxt = q.status + ' · beam ' + kit.fmt(q.beamRate, 2) + ' per unit time';
-      const bBox = lab(bTxt, X(1.24), Y(-0.07), 'n');
+      const bTxt = 'beam ' + kit.fmt(q.beamRate, 2) + ' × 99%-mirror threshold';
+      const bx = Math.max(X(1.24), X(1.07) + boxOf(bTxt, 0, 0, 'n').w / 2);
+      const bBox = union(lab(q.status, bx, Y(-0.07), 'n'), lab(bTxt, bx, Y(-0.07) + 22, 'n'));
       g.region('beam', union({ x: X(1.02), y: Y(0.06), w: Math.max(10, Math.min(stageR, X(1.46)) - X(1.02)), h: Lp(0.12) }, bBox));
     },
 
@@ -5979,8 +5980,8 @@ Kit.sim({
       // the graph card is light in every setting: paint its pale ground so the plot never sits on a dark or empty canvas
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const v = g.view({ x0: 0, x1: 3, y0: 0, y1: 3.45 }, g.inset(null, 12, 14, 46, 62));
-      g.axes(v, { x: { step: 0.5, labels: [0, 1, 2, 3], title: 'pump rate', decimals: 0 },
-                  y: { step: 1, labels: [0, 1, 2, 3], title: 'photons out per unit time', decimals: 0 } });
+      g.axes(v, { x: { step: 0.5, labels: [0, 1, 2, 3], title: 'pump rate (× 99%-mirror threshold)', decimals: 0 },
+                  y: { step: 1, labels: [0, 1, 2, 3], title: 'light out (× 99%-mirror threshold)', decimals: 0 } });
       g.region('light out graph', v.rect);
       g.pickArea('kink', v.rect, { view: v, axis: 'x', snap: 0.05 });
       const tut = kit.tutor || {}, r = v.rect, ctx = g.ctx;

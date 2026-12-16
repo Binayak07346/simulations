@@ -2021,7 +2021,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">The same two clocks timed from each frame. Whichever clock moves in the frame doing the timing traces the zigzag and ticks slow by the same γ.</div>
 </div>
 <p class="ps-p">The rule is the same in both frames: the clock that moves in the frame doing the timing ticks slow by γ. Only the relative speed enters γ, so neither clock is slow in any absolute sense.</p>
-<p class="ps-note">Both frames can be right because they disagree about which distant events happen at the same time. The sim does not draw that relativity of simultaneity, nor the length contraction of the train and platform; it shows each frame's timing on its own.</p>
+<p class="ps-note">Both frames can be right because they disagree about which distant events happen at the same time. The sim does not draw that relativity of simultaneity; it shows each frame's timing on its own, and draws whatever moves (the rail car in the platform frame, the platform and track in the train frame) shortened by γ along its motion.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Time the same run from the train. <span class="ps-watch">Watch for: the platform clock's pulse now tracing the zigzag, and the platform counter falling behind the train counter.</span></div><button type="button" class="shell-btn seesim" data-show="swap" data-live="Time in this frame=#ro-time|Moving clock's tick=#ro-tickMoving|Lorentz factor=#ro-gamma">▶ Show me in the sim</button></div>
 </section>
 
@@ -5787,6 +5787,16 @@ Kit.sim({
       const shift = r.dir * r.vMns * t;                 // how far the moving lane has gone (m)
       const groundOff = plat ? 0 : shift;               // in the train frame the track and platform slide left
       const spin = r.vMns * t / 0.22;
+      // length contraction: whatever moves in the viewed frame is drawn shortened by γ along the motion (heights unchanged)
+      const cg = plat ? 1 : 1 / r.gamma, cm = plat ? 1 / r.gamma : 1;   // the ground (track, platform), the rail car
+      const gA = plat ? 0 : groundOff + r.x0 * (1 - cg);  // shortened about the platform clock, so each mark keeps its place on the platform
+      const squash = (xc, k, fn) => {
+        if (k === 1) return fn();
+        const X = v.x(xc); ctx.save(); ctx.translate(X, 0); ctx.scale(k, 1); ctx.translate(-X, 0);
+        const out = fn(); ctx.restore(); return out;
+      };
+      const sq = (b, xc, k) => { const X = v.x(xc); return { x: X + (b.x - X) * k, y: b.y, w: b.w * k, h: b.h }; };
+      const sqClock = (c, xc, k) => ({ box: sq(c.box, xc, k), counter: sq(c.counter, xc, k), yF: c.yF });
 
       // keep the drawn track, platform and clocks off the canvas edges: a thin margin of the setting shows round them
       const ex0 = Math.max(0, st.x) + 8, ex1 = Math.min(g.w, st.x + st.w) - 8;
@@ -5798,36 +5808,36 @@ Kit.sim({
 
       // ── the track behind the platform ──
       g.rect(0, v.y(3.26), g.w, v.y(3.0) - v.y(3.26), { fill: g.rgba('neutral', 0.4), radius: 2 });
-      const first = Math.floor((xL - 1 - groundOff) / 0.7);
-      for (let k = first; groundOff + k * 0.7 <= xR + 1; k++) {
-        const xs = groundOff + k * 0.7;
-        k2.mat.paint(ctx, 'pine', B(xs - 0.13, 3.2, xs + 0.13, 3.28), { shape: 'rect' });
+      const first = Math.floor((xL - 1 - gA) / (0.7 * cg));
+      for (let k = first; gA + k * 0.7 * cg <= xR + 1; k++) {
+        const xs = gA + k * 0.7 * cg;
+        k2.mat.paint(ctx, 'pine', B(xs - 0.13 * cg, 3.2, xs + 0.13 * cg, 3.28), { shape: 'rect' });
       }
       k2.mat.paint(ctx, 'steel', { x: 0, y: v.y(UP_RAIL), w: g.w, h: v.len(0.12) }, { shape: 'rect' });
       g.region('track', { x: st.x, y: v.y(UP_RAIL), w: st.w, h: v.y(3.0) - v.y(UP_RAIL) });
 
       // ── the rail car and the train clock ──
       const trainX = plat ? wrap(r.x0 + shift) : r.x0;
-      const carBox = drawCar(g, k2, v, B, trainX, spin);
+      const carBox = sq(squash(trainX, cm, () => drawCar(g, k2, v, B, trainX, spin)), trainX, cm);
       g.region('flat rail car', carBox);
       const trainN = plat ? r.nMove : r.nRest;
-      const tc = drawClock(g, k2, B, trainX, UP_BASE, trainN);
+      const tc = sqClock(squash(trainX, cm, () => drawClock(g, k2, B, trainX, UP_BASE, trainN)), trainX, cm);
 
       // ── the platform in front ──
       const faceTop = v.y(0);
       k2.mat.paint(ctx, 'painted', { x: 0, y: faceTop, w: g.w, h: g.h - faceTop }, { shape: 'rect', color: 'neutral' });
       k2.mat.paint(ctx, 'ceramic', { x: 0, y: v.y(0.35), w: g.w, h: v.len(0.35) }, { shape: 'rect' });
-      const pf = Math.floor((xL - 1 - groundOff) / 1.0);
-      for (let k = pf; groundOff + k <= xR + 1; k++) {
-        const xj = v.x(groundOff + k);
+      const pf = Math.floor((xL - 1 - gA) / cg);
+      for (let k = pf; gA + k * cg <= xR + 1; k++) {
+        const xj = v.x(gA + k * cg);
         g.line(xj, v.y(0.35), xj, v.y(0), { color: 'neutral', width: 1, alpha: 0.45 });
       }
       g.line(0, faceTop, g.w, faceTop, { color: 'inkMid', width: 1.5 });
       // the platform's metre marks along its face (part of the platform; they ride with it)
       g.rect(0, v.y(-0.22), g.w, v.len(0.3), { fill: g.mix('warm', 'grid', 0.82) });
-      const rf = Math.floor((xL - 1 - groundOff) / 0.5);
-      for (let k = rf; groundOff + k * 0.5 <= xR + 1; k++) {
-        const xm = groundOff + k * 0.5, X = v.x(xm), major = k % 2 === 0;
+      const rf = Math.floor((xL - 1 - gA) / (0.5 * cg));
+      for (let k = rf; gA + k * 0.5 * cg <= xR + 1; k++) {
+        const xm = gA + k * 0.5 * cg, X = v.x(xm), major = k % 2 === 0;
         g.line(X, v.y(-0.22), X, v.y(major ? -0.36 : -0.29), { color: 'ink', width: 1 });
         if (k % 4 === 0 && X > 118 && X < ex1 - 24) g.label(Math.round(k * 0.5) + ' m', X, v.y(-0.38), { size: 12, color: 'inkMid', anchor: 'n', font: 'mono' });
       }
@@ -5835,7 +5845,7 @@ Kit.sim({
 
       const platX = plat ? r.x0 : wrap(r.x0 + shift);
       const platN = plat ? r.nRest : r.nMove;
-      const pc = drawClock(g, k2, B, platX, LOW_BASE, platN);
+      const pc = sqClock(squash(platX, cg, () => drawClock(g, k2, B, platX, LOW_BASE, platN)), platX, cg);
 
       // ── the moving pulse's trail, generated from the run (exact piecewise-linear zigzag) ──
       const ybMove = (plat ? UP_BASE : LOW_BASE) + FACE;

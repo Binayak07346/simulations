@@ -1945,7 +1945,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 04 · THIN VS THICK ============ -->
 <section class="ps-sec" data-short="The straight line">
 <div class="ps-h"><span class="ps-no">04</span><h3>The straight line is only the first step</h3></div>
-<p class="ps-p">For a thin slab the absorbed share is close to x/ℓ: every nucleus sees almost the full beam. That straight line is the thin-target rule, and the sim prints its claim above the counter as “straight line”. Expanding the exponential shows where it fails:</p>
+<p class="ps-p">For a thin slab the absorbed share is close to x/ℓ: every nucleus sees almost the full beam. That straight line is the thin-target rule, and the sim prints its claim above the counter as “straight-line rule: … absorbed”. Expanding the exponential shows where it fails:</p>
 <div class="board"><div class="ps-eqn">absorbed share = 1 − e<sup>−x/ℓ</sup> = x/ℓ − ½(x/ℓ)<sup>2</sup> + …</div><div class="cap">The straight line is the first term. The next term, the front shadowing the back, matters once x is no longer ≪ ℓ.</div></div>
 <table class="ps-num"><thead><tr><th>lead, x</th><th>the law absorbs</th><th>the straight line claims</th></tr></thead><tbody>
 <tr><td>1 cm</td><td>5.4%</td><td>5.6%</td></tr>
@@ -5715,28 +5715,33 @@ function addInterval(iv, a, b) {
 }
 
 // The nuclei of one material over the longest slab (a slab of length X is its first X cm).
-// Depths: a Poisson process with 1/ℓ discs per cm of path (areal density 1/(ℓd)). Heights: random, each picked
-// from a few random tries so the drawn slab's covered share tracks a real slab's average 1 − e^{−x/ℓ}
-// (a real slab holds ~10^23 nuclei and has no layout scatter; a few dozen drawn ones would).
+// Depths: 1/ℓ discs per cm of path (areal density 1/(ℓd)), one in each equal stretch at a jittered depth. Heights: each
+// picked from random tries so the share of the beam's own neutrons the discs block tracks a real slab's
+// 1 − e^{−x/ℓ} at every depth (a real slab holds ~10^23 nuclei and has no layout scatter; a few dozen drawn ones would).
 const LAYOUTS = {};
 function layout(mid) {
   if (LAYOUTS[mid]) return LAYOUTS[mid];
   const P = phys(mid, 1), r = P.d / 2, yLo = S0 + r, yHi = S0 + H - r, beam = B1 - B0;
   const rate = (yHi - yLo) / (P.l * P.d);
   const rnd = rng32(1009 + ORDER.indexOf(mid) * 7919);
-  const xs = []; let x = 0;
-  for (;;) { x += -Math.log(1 - rnd()) / rate; if (x >= XMAX) break; xs.push(x); }
-  let iv = [], cov = 0; const discs = [];
+  const xs = [];
+  for (let j = 0; ; j++) { const x = (j + 0.5 + 0.5 * (rnd() - 0.5)) / rate; if (x >= XMAX) break; xs.push(x); }
+  // the beam's neutron heights, exactly as every run fires them (state: rng32(4242))
+  const hb = new Float32Array(NTOT), hit = new Uint8Array(NTOT), rb = rng32(4242);
+  for (let i = 0; i < NTOT; i++) hb[i] = B0 + (B1 - B0) * rb();
+  let nHit = 0; const discs = [];
   for (let j = 0; j < xs.length; j++) {
     const xn = j + 1 < xs.length ? xs[j + 1] : XMAX;
     const aim = 1 - Math.exp(-0.5 * (xs[j] + xn) / P.l);
-    let by = yLo, ba = 0, be = Infinity;
-    for (let c = 0; c < 8; c++) {
-      const y = yLo + (yHi - yLo) * rnd(), add = newlyCovered(iv, y - r, y + r);
-      const e = Math.abs((cov + add) / beam - aim);
-      if (e < be) { be = e; by = y; ba = add; }
+    let by = yLo, be = Infinity;
+    for (let c = 0; c < 16; c++) {
+      const y = yLo + (yHi - yLo) * rnd(); let add = 0;
+      for (let i = 0; i < NTOT; i++) if (!hit[i]) { const dy = hb[i] - y; if (dy > -r && dy < r) add++; }
+      const e = Math.abs((nHit + add) / NTOT - aim);
+      if (e < be) { be = e; by = y; }
     }
-    iv = addInterval(iv, by - r, by + r); cov += ba; discs.push({ x: xs[j], y: by });
+    for (let i = 0; i < NTOT; i++) if (!hit[i]) { const dy = hb[i] - by; if (dy > -r && dy < r) { hit[i] = 1; nHit++; } }
+    discs.push({ x: xs[j], y: by });
   }
   return (LAYOUTS[mid] = { discs, r, d: P.d });
 }
@@ -5923,8 +5928,8 @@ Kit.sim({
       const dcxR = rb.x + rb.w / 2, ya = rb.y - 6, ys = rb.y - 28;
       if (typeof q.absPct === 'number') g.label('absorbed ' + kit.fmt(q.absPct, 1, '%'), dcxR, ya, { anchor: 's', color: 'series2', font: 'mono', size: 13, backing: true });
       g.region('absorbed share', { x: dcxR - 75, y: ya - 20, w: 150, h: 22 });
-      if (tut.straight !== false && (kit.free || kit.step >= 2)) g.label('straight line ' + kit.fmt(P.thinAbsPct, 1, '%'), dcxR, ys, { anchor: 's', color: 'neutral', size: 13, backing: true });
-      g.region('straight line claim', { x: dcxR - 90, y: ys - 20, w: 180, h: 22 });
+      if (tut.straight !== false && (kit.free || kit.step >= 2)) g.label('straight-line rule: ' + kit.fmt(P.thinAbsPct, 1, '%') + ' absorbed', cbox.x + cbox.w + 6, ys, { anchor: 'sw', color: 'neutral', size: 13, backing: true });
+      g.region('straight line claim', { x: cbox.x + cbox.w + 2, y: ys - 20, w: 236, h: 22 });
 
       // under the slab: a face-on nucleus (σ = πR²) and the measured ℓ and σ
       const rD = 2.3 * P.Rfm, rMax = 2.3 * R_PB;
@@ -5974,8 +5979,8 @@ Kit.sim({
       g.line(v.x(X), v.y(0), v.x(X), v.y(105), { color: 'neutral', width: 1, dash: [3, 4] });
       g.label('slab ends', X > 30 ? v.x(X) - 4 : v.x(X) + 4, v.y(103), { anchor: X > 30 ? 'ne' : 'nw', color: 'neutral', size: 12 });
 
-      // the two laws grow with the run (nothing before Play)
-      const xEnd = 42 * Math.min(1, s.t / T_GROW);
+      // the two laws for the chosen material, drawn at all times
+      const xEnd = 42;
       if (xEnd > 0.05) {
         if (tut.straight !== false) {
           g.plot(v, (x) => 100 * (1 - x / P.l), { x0: 0, x1: Math.max(0.06, Math.min(xEnd, P.l)), color: 'neutral', width: 1.5, dash: [6, 5] });
@@ -7749,7 +7754,7 @@ html[data-theme="light"] .ps-chip.psk-bl, body.light-theme .ps-chip.psk-bl{borde
                scene: {material:'lead', length:10, launch:true}, run() { setView('all'); } },
     thin:    { msg: '<b>Lead, thinned to 1 cm</b>: compare the absorbed share with the straight-line note above it.',
                scene: {material:'lead', length:1, launch:true}, run() { setView('panel-beam'); } },
-    thick:   { msg: '<b>Lead, 40 cm</b>, on the graph: the law and the straight line are drawn as the run starts.',
+    thick:   { msg: '<b>Lead, 40 cm</b>, on the graph: the law and the straight line for lead.',
                scene: {material:'lead', length:40, launch:true}, run() { setView('panel-graph'); } },
     measure: { msg: '<b>Lead, 10 cm</b>: the measured ℓ and σ under the slab settle as neutrons are counted.',
                scene: {material:'lead', length:10, launch:true}, run() { setView('panel-beam'); } },
