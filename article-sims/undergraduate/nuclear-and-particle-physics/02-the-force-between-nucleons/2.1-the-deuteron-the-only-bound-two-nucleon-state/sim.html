@@ -5809,7 +5809,7 @@ Kit.sim({
       const stripTop = stripBot - stripH;
       const eTop = st.y + 22, eBot = stripTop - 30;
       const zeroY = eTop + 0.52 * (eBot - eTop);
-      const Erange = ladder(V0);
+      const Erange = 150;   // one energy scale for every depth the slider allows (10-130 MeV), so a deeper well is drawn deeper
       const Y = (E) => zeroY - E / Erange * (eBot - zeroY);
       const Hw = zeroY - eTop - 6;
 
@@ -5968,9 +5968,8 @@ Kit.sim({
 
     binding(g, s, p, q, kit) {
       const R = p.length, V0 = p.energy;
-      // the binding axis covers what the depth slider reaches at this reach: about 1.15 × E_B at 130 MeV
-      const ebTop = (() => { const b = solveZ(130, R); return b.bound ? b.EB : 0; })();
-      const YMAX = [4, 8, 12, 16, 20, 24, 32, 40, 60, 80, 100, 120].find((m) => m >= 1.15 * ebTop) || 120;
+      // one binding axis for every reach: 0-120 MeV covers the deepest, widest well (98 MeV at 130 MeV and 3.0 fm)
+      const YMAX = 120;
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const v = g.view({ x0: 10, x1: 130, y0: 0, y1: YMAX }, g.inset(null, 12, 14, 46, 62));
       g.axes(v, {

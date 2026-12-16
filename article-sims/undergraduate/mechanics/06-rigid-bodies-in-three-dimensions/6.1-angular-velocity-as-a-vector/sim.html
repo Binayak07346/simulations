@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A turntable with a post at its centre. A 0.6 m axle runs from the pivot O on the post to a wheel of radius 0.2 m with one white painted spot on its rim. The arrows from O: dark for the spin along the axle, amber for the platform's turning up the post, and later a bold teal arrow with a dashed teal line through O. Green arrows on the wheel's top, centre and bottom, and a grey line for the spot's recent path. The side-view card shows the axle's vertical plane, which turns with the platform.</dd>
+  <dt>On screen</dt><dd>A turntable with a post at its centre. A 0.6 m axle runs from the pivot O on the post to a wheel of radius 0.2 m with one white painted spot on its rim. The arrows from O: dark for the spin along the axle, amber for the platform's turning along the clear post, and later a bold teal arrow with a dashed teal line through O. Green arrows on the wheel's top, centre and bottom, and a grey line for the spot's recent path. The side-view card shows the axle's vertical plane, which turns with the platform.</dd>
   <dt>Controls</dt><dd>Wheel angular velocity sets the spin on the axle, from −6 to 6 rad/s; positive points along the axle away from the post. Platform angular velocity sets how fast the platform turns, from −2 to 2 rad/s; positive is counterclockwise seen from above. Changing either one starts the run again from t = 0.</dd>
   <dt>Measured</dt><dd>In the 3D scene, angular-velocity arrows are drawn at 0.12 m per rad/s; the side view scales them to fit its card. Each speed is |ω × r| for the point of the wheel at the top, centre or bottom at that instant, with r measured from the fixed pivot O. The tilt is atan(ω<sub>2</sub>/|ω<sub>1</sub>|); a negative tilt means the arrow points below the axle line.</dd>
 </dl></div>
@@ -9639,9 +9639,11 @@ Kit.sim({
           }
           top.position.set(0, 0, FLOOR + BASE_H + TT_H / 2);
           k3.add(top, { id: 'turntable' });
-          // the post and its flange
+          // the post and its flange: a clear acrylic post, so the platform's arrow along it stays visible when it points down
           const post = new THREE.Group();
-          const rod = new THREE.Mesh(orient(k3.geo.cyl(0.022, H_O).clone(), H_O, 'z'), M(['aluminium', 'steel']));
+          const postMat = M(['clear acrylic', 'aluminium', 'steel']).clone();
+          if (postMat.transparent) postMat.opacity = Math.max(postMat.opacity, 0.25);
+          const rod = new THREE.Mesh(orient(k3.geo.cyl(0.022, H_O).clone(), H_O, 'z'), postMat);
           rod.position.set(0, 0, zT + H_O / 2); post.add(rod);
           const flange = new THREE.Mesh(orient(k3.geo.cyl(0.06, 0.015).clone(), 0.015, 'z'), M(['cast iron', 'steel']));
           flange.position.set(0, 0, zT + 0.0075); post.add(flange);

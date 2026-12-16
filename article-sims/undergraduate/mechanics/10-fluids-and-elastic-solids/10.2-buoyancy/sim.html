@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A glass tank of liquid on a lab bench, with low ridges on its floor so the liquid reaches under the block. A cube block is held at mid-depth by a thin rod until Play. The part of the block under the surface is shaded blue: the displaced volume. Red arrow: the weight, from the block's centre of mass G. Blue arrow: the buoyant force, from the centre of buoyancy C, the middle of the shaded part. Amber arrow: the floor's support on a block resting on the ridges. All arrows share one scale in newtons, and the two arrows on the centre line are drawn a little apart for clarity. The bar beside the block spans d, the block's height under the surface. The graph card plots the fraction of the block under the surface against the block's density divided by the liquid's, with a dot for this run.</dd>
+  <dt>On screen</dt><dd>A glass tank of liquid on a lab bench, with low ridges on its floor so the liquid reaches under the block. A cube block is held at mid-depth by a thin rod until Play. The part of the block under the surface is shaded blue: the displaced volume. Red arrow: the weight, from the block's centre of mass G. Blue arrow: the buoyant force, from the centre of buoyancy C, the middle of the shaded part. Amber arrow: the floor's support on a block resting on the ridges. All arrows share one scale in newtons, and the two arrows on the centre line are drawn a little apart for clarity. The bar beside the block spans d, the block's height under the surface. The graph card plots the fraction of the block under the surface against the block's density divided by the liquid's, with the line the law gives and a dot for this run.</dd>
   <dt>Controls</dt><dd>Block density, 200 to 2000 kg/m³. Liquid density, 800 to 1300 kg/m³ (water is 1000). Block side length, 10 to 30 cm. Changing any of them puts the block back at mid-depth, held, and pauses. ▶ Play releases it.</dd>
   <dt>Measured</dt><dd>Weight W = ρ<sub>b</sub> L³ g and buoyant force F<sub>B</sub> = ρ<sub>f</sub> L² d g, with g = 9.81 m/s² and d the block's height under the surface. The block moves up and down under these forces with a linear damping. The support from the floor is W − F<sub>B</sub> while the block rests on the ridges. The fraction under the surface is d/L.</dd>
 </dl></div>
@@ -1887,7 +1887,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><span class="ps-chip" style="border-color:#93c5fd"></span><b>Blue shading</b>: the part of the block under the surface, the displaced volume.</li>
 <li><span class="ps-chip" style="border-color:#c97a00"></span><b>Amber arrow</b>: the floor's support, only on a block resting on the ridges.</li>
 <li><span class="ps-chip ps-box"></span><b>Bar beside the block</b>: d, the block's height under the surface. The label V<sub>sub</sub>/V gives the fraction under.</li>
-<li><span class="ps-chip" style="border-color:#0e7490"></span><b>Graph card</b>: fraction under against block density ÷ liquid density, with a dot for this run.</li>
+<li><span class="ps-chip" style="border-color:#0e7490"></span><b>Graph card</b>: fraction under against block density ÷ liquid density, with the line the law gives and a dot for this run.</li>
 </ul>
 <p class="ps-note">All arrows share one scale in newtons.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Release the default block. <span class="ps-watch">Watch for: the block rising through the surface, bobbing, and settling with part of it above the waterline.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
@@ -5886,7 +5886,7 @@ Kit.sim({
         frame: 'box'
       });
       g.region('fraction graph', v.rect);
-      if ((kit.tutor && kit.tutor.law) || (!kit.free && kit.step >= 6)) {
+      {   // the law, always drawn: fraction under = block ÷ liquid density up to 1, then 1 (the block sinks)
         g.plot(v, (x) => Math.min(1, x), { x0: 0, x1: 2.6, color: 'primary', width: 2.5 });
         g.label('sinks', v.x(1.95), v.y(1) - 6, { anchor: 's', color: 'muted', size: 12 });
       }

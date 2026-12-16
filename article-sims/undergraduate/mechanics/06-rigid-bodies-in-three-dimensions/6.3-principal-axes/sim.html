@@ -9673,6 +9673,9 @@ Kit.sim({
           o.wArr.set(V.O, V.w, 1);
           const hasL = showL && V.r.L > 1e-6;
           o.LArr.set(V.O, hasL ? V.L : [0, 0, 1e-4], hasL ? 1 : 0);
+          // omega and L lie along the axle (L does at 90 degrees): drawn over the axle, hub and bearing, omega over L
+          o.wArr.m.depthTest = false; o.LArr.m.depthTest = false;
+          o.LArr.g.renderOrder = 7; o.wArr.g.renderOrder = 8;
           const hasT = showT && V.r.tau > 1e-6;
           o.tArr.set(V.O, hasT ? V.tau : [1e-4, 0, 0], hasT ? 1 : 0);
           o.fTopArr.set(V.top, hasT ? V.fTop : [1e-4, 0, 0], hasT ? 1 : 0);

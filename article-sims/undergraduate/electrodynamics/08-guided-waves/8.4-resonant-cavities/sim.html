@@ -5772,10 +5772,11 @@ Kit.sim({
   paint: {
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx, R = p.radius, ph = phys(p);
-      // the view fits the can at THESE settings; the source, timer and bar cabinet are sized to the can's height H and stand close beside it
-      const H = CRADLE + 2 * WALL + 2 * R, dF = Math.max(p.length, 0.8);
+      // ONE fixed scale for every setting, fitted to the largest can (radius 9.0 cm, length 8.0 cm), so a wider or longer can is drawn bigger;
+      // the source, timer and bar cabinet keep the size they have beside the default can (H) and stand close beside the can
+      const H = CRADLE + 2 * WALL + 2 * 5, HMAX = CRADLE + 2 * WALL + 2 * 9, dF = Math.max(p.length, 0.8);
       const xs = dF + WALL + 0.25 * H;                    // the source's left side; the bar cabinet stands beside it
-      const v = k2.fit(g, [{ x0: -0.25 * H, x1: xs + 0.97 * H, y0: -0.03 * H, y1: 1.1 * H }], { fill: 0.92 });
+      const v = k2.fit(g, [{ x0: -0.25 * H, x1: 8 + WALL + 0.25 * H + 0.97 * H, y0: -0.03 * HMAX, y1: 1.1 * HMAX }], { fill: 0.92 });
       k2.setting(g, 'lab', { floorY: v.y(0) });
       const px = v.len(1);
       const dW = Math.max(p.length, 18 / px);           // a squashed gap is never drawn thinner than 18 px

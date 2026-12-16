@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>An electron in empty space with its velocity arrow (green) and acceleration arrow (red). The view follows the electron, and a row of faint ticks drifts backward at its speed. After each kick a thin shell of radiation grows at c from where the electron was at that kick. Its brightness around the ring follows the power sent into each direction, scaled to the pattern's own peak, so it grows with a² but not with speed. The shaded lobe around the electron shows the same emission pattern, scaled to its own peak, and gets brighter with a². A dashed line marks the lobe's peak, with its angle from the direction of motion. The graph card plots the power as a multiple of Larmor's value against speed, on a log scale, for a push along the motion and a push across it.</dd>
+  <dt>On screen</dt><dd>An electron in empty space with its velocity arrow (green) and, during each brief kick, its acceleration arrow (red): each kick pushes one way and then back, so the speed rises (or turns) and returns to the set value. The view follows the electron, and a row of faint ticks drifts backward at its speed. After each kick a thin shell of radiation grows at c from where the electron was at that kick. Its brightness around the ring follows the power sent into each direction, scaled to the pattern's own peak, so it grows with a² but not with speed. The shaded lobe around the electron shows the same emission pattern, scaled to its own peak, and gets brighter with a². A dashed line marks the lobe's peak, with its angle from the direction of motion. The graph card plots the power as a multiple of Larmor's value against speed, on a log scale, for a push along the motion and a push across it.</dd>
   <dt>Controls</dt><dd>Acceleration sets the size of each kick, from 0 to 2.0×10²³ m/s². Acceleration direction turns the push along or across the velocity. Speed sets the electron's steady speed, from 0 to 90% of c. Changing any of them starts the run again from t = 0, paused. ▶ Play starts the kicks.</dd>
   <dt>Measured</dt><dd>The power uses Liénard's formula, P = γ⁶·q²(a² − |v×a|²/c²)/(6πε₀c³): γ⁶ times Larmor's value for a push along v and γ⁴ times for a push across it. The brightest direction is the peak of the power per steradian in the plane of v and a, measured from v.</dd>
 </dl></div>
@@ -5666,12 +5666,30 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Accelerating Charge Radiation","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"accel","type":"slider","label":"Acceleration","quantity":"acceleration","min":0,"max":2e+23,"step":1e+21,"default":9e+22,"decimals":0,"unit":"m/s²","help":"Sets the size of each kick; the power grows as its square.","group":"The push","info":"Sets how hard each kick pushes","domId":"p-accel"},{"id":"dir","type":"segmented","label":"Acceleration direction","default":"along","options":[{"value":"along","label":"Along the velocity"},{"value":"across","label":"Across the velocity"}],"help":"Turns the push along the motion or at right angles to it.","group":"The push","info":"Turns the acceleration arrow by 90°","domId":"p-dir"},{"id":"speed","type":"slider","label":"Speed","quantity":"speed","min":0,"max":90,"step":1,"default":0,"decimals":0,"unit":"%","help":"Sets the electron's steady speed, 0 to 90% of the speed of light.","group":"The motion","info":"Sets how fast the electron coasts","domId":"p-speed"}],"readouts":[{"id":"factor","label":"Ratio to Larmor's value","key":"factor","decimals":2,"unit":"","highlight":true,"domId":"ro-factor","rowId":"row-factor"},{"id":"power","label":"Power emitted","key":"powerNW","decimals":1,"unit":"nW","domId":"ro-power","rowId":"row-power"},{"id":"peak","label":"Brightest angle from motion","key":"peakDeg","decimals":1,"unit":"°","from":2,"domId":"ro-peak","rowId":"row-peak"},{"id":"gamma","label":"Lorentz factor","key":"gamma","decimals":3,"unit":"","from":6,"domId":"ro-gamma","rowId":"row-gamma"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"accel":9e+22,"speed":0,"dir":"along"},"restart":true,"pause":true},{"set":{"accel":9e+22,"speed":0,"dir":"along"},"restart":true,"pause":true},{"set":{"accel":9e+22,"speed":0,"dir":"along"},"play":true,"focus":"scene","try":["play"]},{"set":{"accel":9e+22,"speed":0,"dir":"along"}},{"set":{"accel":9e+22,"speed":90,"dir":"along"},"restart":true,"pause":true},{"set":{"accel":9e+22,"speed":90,"dir":"along"},"focus":"scene","try":["accel","play"]},{"set":{"accel":9e+22,"speed":60,"dir":"along"},"restart":true,"play":true},{"set":{"accel":9e+22,"speed":60,"dir":"across"},"restart":true,"play":true,"try":["dir"]}],"audit":null,"tutor":[{"id":"hideLobe","type":"toggle","default":false,"what":"hides the cyan emission lobe and its peak line around the electron"},{"id":"hidePeak","type":"toggle","default":false,"what":"hides the dashed brightest-direction line and its angle"},{"id":"hidePower","type":"toggle","default":false,"what":"hides the power label beside the electron"}],"keep":{"canvas":"graph","readouts":["factor"]},"parts":[{"name":"speed ticks","label":"speed ticks","what":"A faint row of tick marks drifting backward past the electron, showing how fast it moves."},{"name":"radiation shells","label":"radiation shells","what":"Thin expanding circles, one per kick, each centred where the electron was then; brightness shows power per steradian."},{"name":"emission lobe","label":"emission lobe","what":"Coloured polar curve around the electron showing how strongly radiation goes out in each direction."},{"name":"brightest direction line","label":"brightest direction line","what":"Thin line along the lobe's peak, labelled with the angle from the velocity where radiation is strongest."},{"name":"electron","label":"electron","what":"The charged particle being kicked, drawn far larger than life at the centre of the view."},{"name":"velocity arrow","label":"velocity arrow","what":"Thick arrow labelled v showing the direction the electron is moving."},{"name":"acceleration arrow","label":"acceleration arrow","what":"Thick arrow labelled a showing the push direction, either along the motion or at right angles."},{"name":"power label","label":"power label","what":"Text beside the electron giving the total radiated power in watts and as a multiple of Larmor's value."},{"name":"power graph","label":"power graph","what":"Log-scale inset of radiated power over Larmor's value against speed, with gamma-six and gamma-four curves and a dot."}],"state":[{"key":"t","meaning":"elapsed simulation lab time","unit":"s"},{"key":"beta","meaning":"electron speed as a fraction of the speed of light","unit":""},{"key":"gamma","meaning":"Lorentz factor","unit":""},{"key":"factor","meaning":"radiated power as a multiple of Larmor's value","unit":""},{"key":"powerW","meaning":"total radiated power","unit":"W"},{"key":"powerNW","meaning":"total radiated power in nanowatts","unit":"nW"},{"key":"larmorW","meaning":"low-speed Larmor power for this acceleration","unit":"W"},{"key":"powerText","meaning":"radiated power as displayed text","unit":""},{"key":"peakDeg","meaning":"angle from the velocity of the brightest emission direction","unit":"°"},{"key":"darkDeg","meaning":"angle from the velocity of the dark, no-emission direction","unit":"°"},{"key":"alongMotion","meaning":"whether the acceleration points along the velocity","unit":""},{"key":"shellsSent","meaning":"number of radiation shells emitted so far","unit":""},{"key":"radiating","meaning":"whether the electron is radiating (nonzero acceleration)","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Accelerating Charge Radiation","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"accel","type":"slider","label":"Acceleration","quantity":"acceleration","min":0,"max":2e+23,"step":1e+21,"default":9e+22,"decimals":0,"unit":"m/s²","help":"Sets the size of each kick; the power grows as its square.","group":"The push","info":"Sets how hard each kick pushes","domId":"p-accel"},{"id":"dir","type":"segmented","label":"Acceleration direction","default":"along","options":[{"value":"along","label":"Along the velocity"},{"value":"across","label":"Across the velocity"}],"help":"Turns the push along the motion or at right angles to it.","group":"The push","info":"Turns the acceleration arrow by 90°","domId":"p-dir"},{"id":"speed","type":"slider","label":"Speed","quantity":"speed","min":0,"max":90,"step":1,"default":0,"decimals":0,"unit":"%","help":"Sets the electron's steady speed, 0 to 90% of the speed of light.","group":"The motion","info":"Sets how fast the electron coasts","domId":"p-speed"}],"readouts":[{"id":"factor","label":"Ratio to Larmor's value","key":"factor","decimals":2,"unit":"","highlight":true,"domId":"ro-factor","rowId":"row-factor"},{"id":"power","label":"Power emitted","key":"powerNW","decimals":1,"unit":"nW","domId":"ro-power","rowId":"row-power"},{"id":"peak","label":"Brightest angle from motion","key":"peakDeg","decimals":1,"unit":"°","from":2,"domId":"ro-peak","rowId":"row-peak"},{"id":"gamma","label":"Lorentz factor","key":"gamma","decimals":3,"unit":"","from":6,"domId":"ro-gamma","rowId":"row-gamma"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"accel":9e+22,"speed":0,"dir":"along"},"restart":true,"pause":true},{"set":{"accel":9e+22,"speed":0,"dir":"along"},"restart":true,"pause":true},{"set":{"accel":9e+22,"speed":0,"dir":"along"},"play":true,"focus":"scene","try":["play"]},{"set":{"accel":9e+22,"speed":0,"dir":"along"}},{"set":{"accel":9e+22,"speed":90,"dir":"along"},"restart":true,"pause":true},{"set":{"accel":9e+22,"speed":90,"dir":"along"},"focus":"scene","try":["accel","play"]},{"set":{"accel":9e+22,"speed":60,"dir":"along"},"restart":true,"play":true},{"set":{"accel":9e+22,"speed":60,"dir":"across"},"restart":true,"play":true,"try":["dir"]}],"audit":null,"tutor":[{"id":"hideLobe","type":"toggle","default":false,"what":"hides the cyan emission lobe and its peak line around the electron"},{"id":"hidePeak","type":"toggle","default":false,"what":"hides the dashed brightest-direction line and its angle"},{"id":"hidePower","type":"toggle","default":false,"what":"hides the power label beside the electron"}],"keep":{"canvas":"graph","readouts":["factor"]},"parts":[{"name":"speed ticks","label":"speed ticks","what":"A faint row of tick marks drifting backward past the electron, showing how fast it moves."},{"name":"radiation shells","label":"radiation shells","what":"Thin expanding circles, one per kick, each centred where the electron was then; brightness shows power per steradian."},{"name":"emission lobe","label":"emission lobe","what":"Coloured polar curve around the electron showing how strongly radiation goes out in each direction."},{"name":"brightest direction line","label":"brightest direction line","what":"Thin line along the lobe's peak, labelled with the angle from the velocity where radiation is strongest."},{"name":"electron","label":"electron","what":"The charged particle being kicked, drawn far larger than life at the centre of the view."},{"name":"velocity arrow","label":"velocity arrow","what":"Thick arrow labelled v showing the direction the electron is moving."},{"name":"acceleration arrow","label":"acceleration arrow","what":"Thick arrow labelled a, shown during each kick: the push one way and then back, either along the motion or at right angles."},{"name":"power label","label":"power label","what":"Text beside the electron giving the total radiated power in watts and as a multiple of Larmor's value."},{"name":"power graph","label":"power graph","what":"Log-scale inset of radiated power over Larmor's value against speed, with gamma-six and gamma-four curves and a dot."}],"state":[{"key":"t","meaning":"elapsed simulation lab time","unit":"s"},{"key":"beta","meaning":"electron speed as a fraction of the speed of light","unit":""},{"key":"gamma","meaning":"Lorentz factor","unit":""},{"key":"factor","meaning":"radiated power as a multiple of Larmor's value","unit":""},{"key":"powerW","meaning":"total radiated power","unit":"W"},{"key":"powerNW","meaning":"total radiated power in nanowatts","unit":"nW"},{"key":"larmorW","meaning":"low-speed Larmor power for this acceleration","unit":"W"},{"key":"powerText","meaning":"radiated power as displayed text","unit":""},{"key":"peakDeg","meaning":"angle from the velocity of the brightest emission direction","unit":"°"},{"key":"darkDeg","meaning":"angle from the velocity of the dark, no-emission direction","unit":"°"},{"key":"alongMotion","meaning":"whether the acceleration points along the velocity","unit":""},{"key":"shellsSent","meaning":"number of radiation shells emitted so far","unit":""},{"key":"radiating","meaning":"whether the electron is radiating (nonzero acceleration)","unit":""}]};
 // Radiation from an accelerated electron: Larmor at low speed, Liénard at any speed below c.
 // SI constants; the scene's shells grow at a display speed (lobe radius = 1 world unit).
 const Q = 1.602176634e-19, EPS0 = 8.8541878128e-12, C = 2.99792458e8;
 const A_DEF = 9e22, A_MAX = 2e23;
 const TK = 0.35, T0 = 0.05, NSHELL = 24, CW = 1 / 0.9;   // kick interval (s), first kick, shells kept, shell growth (world units / s)
+const DK = 0.2, DFAC = 0.01, DBMAX = 0.03;   // each kick lasts DK s: a push one way for its first half, an equal push back for its second half.
+// The kick is brief, so it changes the speed only a little: at its middle the Liénard factor is at most DFAC (1%) above its value at the
+// set speed (at the largest push; less for a smaller one) and the speed is at most DBMAX (0.03c) from the set speed; then it returns.
+// the kick in progress at time t (null between kicks): which way it pushes now (+1 forward or up, -1 back or down) and the velocity it gives (units of c)
+function kickNow(t, p) {
+  if (!(p.accel > 0) || !(t >= T0)) return null;
+  const u = ((t - T0) % TK) / DK;
+  if (u >= 1) return null;
+  const w = u < 0.5 ? 2 * u : 2 * (1 - u), b0 = p.speed / 100, r = 1 + DFAC * Math.min(1, p.accel / A_MAX), push = u < 0.5 ? 1 : -1;
+  if (p.dir === 'across') {
+    // gamma^4 grows as cosh^4 of the sideways rapidity, at any speed
+    const by = Math.min(Math.tanh(Math.acosh(Math.pow(r, 0.25))) * Math.sqrt(1 - b0 * b0), DBMAX);
+    return { push, bx: b0, by: w * by };
+  }
+  // gamma^6 grows as cosh^6 of the rapidity
+  const e0 = Math.atanh(b0), b1 = Math.min(Math.tanh(Math.acosh(Math.cosh(e0) * Math.pow(r, 1 / 6))), b0 + DBMAX);
+  return { push, bx: b0 + w * (b1 - b0), by: 0 };
+}
 
 // theme roles, one per quantity (correct on the light studio ground and in dark)
 const PAL = { wave: 'primary', electron: 'inkMid', vel: 'good', acc: 'bad', guide: 'neutral',
@@ -5811,25 +5829,31 @@ Kit.sim({
       g.ball(ex, ey, re, { color: PAL.electron, shadow: false });
       g.region('electron', { x: ex - re, y: ey - re, w: 2 * re, h: 2 * re });
 
-      // velocity and acceleration arrows on the electron
-      const Lmax = U * 0.62, Lv = Lmax * r.beta / 0.9, La = Lmax * p.accel / A_MAX;
+      // velocity and acceleration arrows on the electron: the acceleration exists only during a kick (a push one way, then back),
+      // and the velocity follows it: it rises (or turns) through the kick and is back at the set speed when the kick ends
+      const kk = kickNow(s.t, p);
+      const vbx = kk ? kk.bx : r.beta, vby = kk ? kk.by : 0, vb = Math.hypot(vbx, vby), vph = Math.atan2(vby, vbx);
+      const Lmax = U * 0.62, Lv = Lmax * vb / 0.9, La = kk ? Lmax * p.accel / A_MAX : 0, Lr = Lmax * p.accel / A_MAX;
       const along = r.along, vy = along ? ey : ey + 0.45 * re;
-      if (Lv > 1) g.arrow(ex, vy, ex + re + Lv, vy, { color: PAL.vel, width: 3, head: 10 });
-      const vBox = { x: ex, y: vy - 9, w: re + Math.max(Lv, 6), h: 18 };
+      const vx0 = along ? ex : ex + 0.45 * re * Math.sin(vph), vy0s = along ? ey : ey + 0.45 * re * Math.cos(vph);
+      const vtx = vx0 + (re + Lv) * Math.cos(vph), vty = vy0s - (re + Lv) * Math.sin(vph);
+      if (Lv > 1) g.arrow(vx0, vy0s, vtx, vty, { color: PAL.vel, width: 3, head: 10 });
+      const vBox = { x: Math.min(vx0, vtx), y: Math.min(vy0s, vty) - 9, w: Math.max(Math.abs(vtx - vx0), re + 6), h: Math.abs(vty - vy0s) + 18 };
       g.region('velocity arrow', vBox);
       let aBox;
       if (along) {
-        // a push along v drawn behind the electron, pointing at it: on the back axis (dark at every speed), clear of the forward lobes and the v arrow
+        // a push along v drawn behind the electron: on the back axis (dark at every speed), clear of the forward lobes and the v arrow;
+        // forward, it points at the electron; back, it points away from it
         const ay = ey, ax1 = ex - re - 3, ax0 = ax1 - Math.max(La, 6);
-        if (La > 1) g.arrow(ax0, ay, ax1, ay, { color: PAL.acc, width: 3, head: 10 });
-        aBox = { x: ax0, y: ay - 9, w: ax1 - ax0, h: 18 };
+        if (La > 1) { if (kk.push > 0) g.arrow(ax0, ay, ax1, ay, { color: PAL.acc, width: 3, head: 10 }); else g.arrow(ax1, ay, ax0, ay, { color: PAL.acc, width: 3, head: 10 }); }
+        aBox = { x: ex - re - 3 - Math.max(Lr, 6), y: ay - 9, w: Math.max(Lr, 6), h: 18 };
       } else {
-        if (La > 1) g.arrow(ex, ey, ex, ey - re - La, { color: PAL.acc, width: 3, head: 10 });
-        aBox = { x: ex - 9, y: ey - re - Math.max(La, 6), w: 18, h: re + Math.max(La, 6) };
+        if (La > 1) g.arrow(ex, ey, ex, ey - kk.push * (re + La), { color: PAL.acc, width: 3, head: 10 });
+        aBox = { x: ex - 9, y: ey - re - Math.max(Lr, 6), w: 18, h: 2 * (re + Math.max(Lr, 6)) };
       }
       g.region('acceleration arrow', aBox);
       // still labels at the arrow tips (left of the electron when an arrow is zero), clear of the angle arc
-      if (Lv > 1) g.label('v = ' + r.beta.toFixed(2) + 'c', ex + re + Lv + 8, vy, { size: 13, anchor: 'w', backing: true, color: PAL.vel });
+      if (Lv > 1) g.label('v = ' + vb.toFixed(2) + 'c', vtx + 8 * Math.cos(vph), vty - 8 * Math.sin(vph), { size: 13, anchor: 'w', backing: true, color: PAL.vel });
       else if (p.accel > 0) {
         // on a dark direction of the pattern (ahead along v for an along push, below for an across push), clear of the bright shells
         const vx0 = along ? ex + 0.78 * U : ex, vy0 = along ? ey : ey + 0.78 * U;
@@ -5838,8 +5862,9 @@ Kit.sim({
       } else g.label('v = 0', ex - re - 8, ey - 0.45 * re, { size: 13, anchor: 'e', backing: true, color: PAL.vel });
       if (La > 1) {
         if (along) g.label('a', ex - re - 3 - La - 8, ey, { size: 13, anchor: 'e', backing: true, color: PAL.acc });
-        else g.label('a', ex, ey - re - La - 6, { size: 13, anchor: 's', backing: true, color: PAL.acc });
-      } else g.label('a = 0', ex - re - 8, ey + 0.45 * re, { size: 13, anchor: 'e', backing: true, color: PAL.acc });
+        else if (kk.push > 0) g.label('a', ex, ey - re - La - 6, { size: 13, anchor: 's', backing: true, color: PAL.acc });
+        else g.label('a', ex, ey + re + La + 6, { size: 13, anchor: 'n', backing: true, color: PAL.acc });
+      } else if (!(p.accel > 0)) g.label('a = 0', ex - re - 8, ey + 0.45 * re, { size: 13, anchor: 'e', backing: true, color: PAL.acc });
 
       // the power emitted, beside the electron
       const py = ey + U * 1.03;
@@ -5852,7 +5877,7 @@ Kit.sim({
       const keyItems = [];   // the key names only what is drawn now
       if (showLobe) keyItems.push({ text: 'emission pattern', color: PAL.wave, mark: 'swatch' });
       if (p.accel > 0 && s.kicks > 0) keyItems.push({ text: 'radiation shell', color: PAL.wave, mark: 'line' });
-      if (r.beta > 0) keyItems.push({ text: 'velocity', color: PAL.vel, mark: 'arrow' });
+      if (r.beta > 0 || p.accel > 0) keyItems.push({ text: 'velocity', color: PAL.vel, mark: 'arrow' });
       if (p.accel > 0) keyItems.push({ text: 'acceleration', color: PAL.acc, mark: 'arrow' });
       if (keyItems.length) g.key(keyItems);
     },
@@ -7641,11 +7666,11 @@ html[data-theme="light"] .ps-chip.rd-ca, body.light-theme .ps-chip.rd-ca{border-
     if(sel){ sel.value='panel-'+id; sel.dispatchEvent(new Event('change')); }
   }
   window.__psShow = {
-    "setup":    { msg: 'The electron at rest, kicked to the right again and again: one shell per kick.',
+    "setup":    { msg: 'The electron at rest, kicked again and again, each kick to the right and then back: one shell per kick.',
                   scene: {"speed":0,"accel":9e+22,"dir":"along","launch":true}, run() { view('scene'); } },
     "doughnut": { msg: 'At rest, pushed along the line of motion at the opening <b>9.0\u00d710\u00b2\u00b2 m/s\u00b2</b>.',
                   scene: {"speed":0,"accel":9e+22,"dir":"along","launch":true}, run() { view('scene'); } },
-    "turn":     { msg: 'At rest, with the push turned <b>across</b>: the red arrow now points up.',
+    "turn":     { msg: 'At rest, with the push turned <b>across</b>: the red arrow now points up, then back down.',
                   scene: {"speed":0,"accel":9e+22,"dir":"across","launch":true}, run() { view('scene'); } },
     "half":     { msg: 'At rest, with the push halved to <b>4.5\u00d710\u00b2\u00b2 m/s\u00b2</b>.',
                   scene: {"speed":0,"accel":4.5e+22,"dir":"along","launch":true}, run() { view('scene'); } },

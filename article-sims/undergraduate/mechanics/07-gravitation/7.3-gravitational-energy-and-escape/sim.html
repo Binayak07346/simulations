@@ -5773,10 +5773,9 @@ Kit.sim({
       s.swept += d; s.phi = phi; s.laps = Math.floor(Math.abs(s.swept) / (2 * Math.PI));
       if (s.x3 === null && r >= 3) { s.x3 = s.x; s.y3 = s.y; }
       if (r < R_HIT && vr < 0) {
-        // back on the surface, at the surface speed energy conservation gives (the launch speed)
-        const spNow = Math.hypot(s.vx, s.vy), u0 = p.launchSpeed / VU_KMS;
+        // back on the surface: it hits the ground and stops there, at rest
         s.x /= r; s.y /= r;
-        if (spNow > 0) { s.vx *= u0 / spNow; s.vy *= u0 / spNow; }
+        s.vx = 0; s.vy = 0;
         s.landed = true; s.ended = true;
       }
       else if (r > R_OUT) { s.left = true; s.ended = true; }
@@ -5946,7 +5945,7 @@ Kit.sim({
         g.line(v.x(1), yE, v.x(6), yE, { color: 'primary', width: 2.5 });
         g.label('total energy', v.x(6) - 4, yE - 4, { size: 12, color: 'primary', anchor: 'se', avoid: true });
         g.region('total energy line', { x: v.x(1), y: yE - 7, w: v.x(6) - v.x(1), h: 14 });
-        if (yU - yE > 1) {
+        if (yU - yE > 1 && !s.landed) {   // landed: at rest on the ground, no kinetic energy left
           g.rect(xr - 4, yE, 8, yU - yE, { fill: g.rgba('good', 0.4) });
           if (yU - yE > 12) { const kr = xr > v.x(4); g.label('kinetic energy', kr ? xr - 9 : xr + 9, (yE + yU) / 2, { size: 12, color: 'good', anchor: kr ? 'e' : 'w', avoid: true }); }
         }

@@ -5742,8 +5742,8 @@ Kit.sim({
     orbit(g, s, p, q, kit) {
       const k2 = kit.k2, tu = kit.tutor || {};
       const a = p.semiMajor, e = p.eccentricity, r = phys(a, e, s.t), b = r.b;
-      // view size (au): grows more slowly than a (equal to a only at 2.5 au), so a larger orbit is drawn visibly larger on the same stars
-      const aV = Math.pow(2.5, 0.36) * Math.pow(a, 0.64);
+      // view size (au): one fixed scale for every orbit, chosen so the 2.5 au orbit fits; an orbit k times larger is drawn k times larger
+      const aV = 2.5;
       const v = k2.fit(g, [{ x0: -1.32 * aV, x1: 1.32 * aV, y0: -1.02 * aV, y1: 1.02 * aV }], { fill: 0.9 });
       const st = v.stage || { w: g.w, h: g.h };
       const big = Math.min(st.w, st.h);
@@ -5792,8 +5792,8 @@ Kit.sim({
 
       // sizes: larger than life, kept clear of each other at the nearest point
       const gapPx = v.len(r.rMin);
-      const sunR = Math.max(8, Math.min(big * 0.032, 0.55 * gapPx));
-      const pr = Math.max(8, Math.min(big * 0.027, 0.4 * gapPx));
+      const sunR = Math.max(5, Math.min(v.len(0.13), 0.5 * gapPx));   // on the orbit's fixed scale, so a small orbit is not hidden under them
+      const pr = Math.max(4, Math.min(v.len(0.1), 0.35 * gapPx));
 
       // semi-major axis a, marked along the left half of the major axis
       const dy = v.y(0) + sunR + 16, dx0 = v.x(-a), dx1 = v.x(0);
@@ -5804,7 +5804,7 @@ Kit.sim({
       g.region('semi-major axis', { x: dx0, y: dy - 6, w: dx1 - dx0, h: 30 });
 
       // area labels in the finished wedges
-      if (tu.areaLabels !== false) {
+      if (tu.areaLabels !== false && v.len(a) >= 110) {   // a small orbit has no room for them: the readout gives the area
         for (let k = 0; k < done; k++) {
           const Em = solveE(TAU * (k + 0.5) / 8, e);
           const mx = a * e + 0.62 * (a * Math.cos(Em) - a * e), my = 0.62 * b * Math.sin(Em);

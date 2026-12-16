@@ -5736,6 +5736,7 @@ function arrowOn(g, B, ux, uy, rb, len, color, dash) {
 
 Kit.sim({
   state(p, kit, reason) {
+    if (reason === 'reset' || reason === 'free' || reason === 'boot') { MEAS.length = 0; measCount = 0; }   // Reset clears the measured points
     return { t: 0, phi: 0, w: 0, phiMin: 0, phiMax: 0, turns: 0, settled: false, ended: false, stopped: false };
   },
 
@@ -5921,7 +5922,7 @@ Kit.sim({
       const clamp = (d) => Math.max(-80, Math.min(80, d));
       const tut = kit.tutor || {};
       g.region('steady tilt curve', { x: v.x(-1), y: v.y(45), w: v.x(1) - v.x(-1), h: v.y(-45) - v.y(45) });
-      if (tut.curve === true || (!kit.free && kit.step >= 6)) {
+      {   // the steady-tilt curve tan θ = A/g, always drawn, so the dot is seen against it
         g.plot(v, (a) => Math.atan(a) * DEG, { color: 'neutral', width: 2, dash: [6, 5], x0: -1, x1: 1 });
         g.label('steady tilt', v.x(0.6), v.y(Math.atan(0.6) * DEG) + 12, { anchor: 'nw', color: 'muted', size: 12 });
       }

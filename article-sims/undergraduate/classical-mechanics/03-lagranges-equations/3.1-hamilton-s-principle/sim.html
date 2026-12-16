@@ -2138,7 +2138,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="kit-stage" id="stage-actionPlot"><canvas id="actionPlot"></canvas></div>
 </div>
 
-<div class="kit-band" id="kit-band" style="height:min(170px, 34%)"><div class="plot-box" id="panel-strip" style="flex:1 1 0">
+<div class="kit-band" id="kit-band" style="height:min(240px, 34%)"><div class="plot-box" id="panel-strip" style="flex:1 1 0">
   <div class="plot-title">Kinetic minus potential energy<span class="plot-inline">K − U against t</span></div>
   <div class="kit-stage" id="stage-strip"><canvas id="strip"></canvas></div>
 </div></div>
@@ -5708,6 +5708,7 @@ window.__SIM_MANIFEST = {"title":"Hamilton's Principle","time":{"mode":"continuo
 const M = 0.15, G = 9.8, T = 2.0;                 // kg, m/s², s
 const RATE = 0.5;                                   // ball seconds per sim second (2 s flight ≈ 8 s at 0.5×)
 const Y0 = -1.2, Y1 = 11.4;                         // height axis (m): what the controls' extremes reach
+const L_CAP = 8;                                    // K − U strip: fixed range ±8 J (Newton's arch reaches ±7.2 J); beyond it the curve is capped with a break mark
 const H_TRUE = G * T * T / 8;                       // 4.9 m: Newton's arch
 const S_TRUE = -M * G * G * T * T * T / 24;         // −4.80 J s
 let FLIGHTS = 0;                                    // flights completed (sim-level counter, never reset)
@@ -5752,8 +5753,7 @@ function table(h, A, n) {
     cum[i] = cum[i - 1] + 0.5 * (prev + L) * dt;
     prev = L; if (L < lo) lo = L; if (L > hi) hi = L;
   }
-  const Lhi = nice(Math.max(hi * 1.15, -lo * 0.15, 0.5));
-  const Llo = -nice(Math.max(-lo * 1.15, hi * 0.15, 0.5));
+  const Lhi = L_CAP, Llo = -L_CAP;                   // one fixed range for every path, so a bigger action is a bigger area
   TAB = { key, N, cum, Lhi, Llo };
   return TAB;
 }
@@ -5927,7 +5927,7 @@ Kit.sim({
       const v = g.view({ x0: 0, x1: T, y0: q.Llo, y1: q.Lhi }, rect);
       g.axes(v, {
         x: { step: 0.25, labels: [0, 0.5, 1, 1.5, 2], decimals: 1, title: 'time since toss (s)' },
-        y: { labels: [q.Llo, 0, q.Lhi], format: fmtJ, title: 'K − U (J)' },
+        y: { labels: [q.Llo, q.Llo / 2, 0, q.Lhi / 2, q.Lhi], format: fmtJ, title: 'K − U (J)' },
         frame: 'box',
       });
       g.region('K minus U strip', v.rect);
@@ -5941,7 +5941,22 @@ Kit.sim({
       if (s.t > 0) {
         g.plot(v, L, { color: 'primary', width: 2.5, x0: 0, x1: s.t, samplesPerPx: 2 });
         g.line(v.x(s.t), v.y(q.Llo), v.x(s.t), v.y(q.Lhi), { color: 'neutral', width: 1, dash: [6, 5] });
-        g.dot(v.x(s.t), v.y(q.lagrangian), 4.5, 'primary', true);
+        g.dot(v.x(s.t), v.y(Math.max(q.Llo, Math.min(q.Lhi, q.lagrangian))), 4.5, 'primary', true);
+      }
+      // where K − U runs past the fixed range, the capped stretch carries a zig-zag break mark along the edge
+      const NB = 400, runs = [];
+      let run = null;
+      for (let i = 0; i <= NB; i++) {
+        const t = i * T / NB, l = L(t), side = l > q.Lhi ? 1 : l < q.Llo ? -1 : 0;
+        if (side && run && run.side === side) run.t1 = t;
+        else { if (run) runs.push(run); run = side ? { side, t0: t, t1: t } : null; }
+      }
+      if (run) runs.push(run);
+      for (const r of runs) {
+        const xa = v.x(r.t0), xb = Math.max(v.x(r.t1), xa + 6), ye = v.y(r.side > 0 ? q.Lhi : q.Llo), dir = r.side > 0 ? 1 : -1;
+        const pts = [];
+        for (let x = xa, k = 0; x <= xb + 0.01; x += 4, k++) pts.push([Math.min(x, xb), ye + dir * (k % 2 ? 5 : 1)]);
+        g.path(pts, { color: 'primary', width: 1.6 });
       }
       // the running total sits in the left margin, off the curve and the area it adds up
       const tx = st.x + 12, ty = v.rect.y;

@@ -5953,8 +5953,10 @@ Kit.sim({
       g.label('v_x', W - 12, cy - 4, { size: 12, color: 'muted', anchor: 'se' });
       g.label('v_y', cx + 6, 12, { size: 12, color: 'muted', anchor: 'nw' });
       const showA = accelShown(kit);
-      const Rpx = Math.max(20, 0.36 * Math.min(W, H));
-      const k = Rpx / Math.max(s.vRef, 1e-6);                 // px per m/s, fixed through the run
+      // px per m/s: ONE scale for every setting, the fastest rider the controls allow (3 m x 2.5 rad/s = 7.5 m/s) reaching
+      // the card's edge, so a slower rider's velocity and change in velocity are drawn shorter here, as on the roundabout
+      const Rpx = Math.max(20, Math.min(cx, cy, H - cy) - 14);
+      const k = Rpx / (3 * WMAX);
       const vel = (th, om) => [-p.radius * om * Math.sin(th), p.radius * om * Math.cos(th)];
       const P = (u) => [cx + u[0] * k, cy - u[1] * k];
 
