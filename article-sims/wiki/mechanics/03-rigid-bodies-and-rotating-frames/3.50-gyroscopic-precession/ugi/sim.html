@@ -1816,6 +1816,52 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 }
 
 </style>
+<style data-relayout-css="0">#stage-bench{position:relative;overflow:hidden}
+#scene-tip{position:absolute;z-index:6;pointer-events:none;max-width:300px;font:500 12px/1.35 var(--font-sans,"DM Sans",system-ui,sans-serif);color:#fff;background:#0f172a;padding:6px 9px;border-radius:7px;box-shadow:0 4px 12px rgba(15,23,42,.25);opacity:0;transition:opacity .12s}
+#scene-tip.on{opacity:1}
+#gy-try{position:absolute;left:14px;top:12px;z-index:4;pointer-events:none;font:600 14px/1.2 var(--font-sans,"DM Sans",system-ui,sans-serif);color:#0f172a;background:rgba(255,255,255,.9);border:1px solid rgba(15,23,42,.12);border-radius:999px;padding:8px 16px;box-shadow:0 2px 10px rgba(15,23,42,.12);white-space:nowrap;transition:opacity .6s ease}
+#gy-try.gone{opacity:0}
+#view-hints{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:5;pointer-events:auto}#view-hints .vh{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.14);color:#475569;box-shadow:0 1px 2px rgba(15,23,42,.08);padding:0;cursor:default}#view-hints .vh-btn{cursor:pointer}#view-hints .vh-btn:hover,#view-hints .vh-btn:focus-visible{color:#0f172a;border-color:rgba(15,23,42,.35);outline:none}#view-hints svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#view-hints .vh::after{content:attr(data-tip);position:absolute;left:36px;bottom:3px;white-space:nowrap;font:500 12px/1.3 var(--font-sans,system-ui);background:#0f172a;color:#fff;padding:5px 8px;border-radius:6px;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s;pointer-events:none}#view-hints .vh:hover::after,#view-hints .vh:focus-visible::after{opacity:1;transform:none}
+html[data-theme="dark"] #view-hints .vh,body:not(.light-theme) #view-hints .vh{background:rgba(15,23,42,.82);border-color:rgba(148,163,184,.28);color:#cbd5e1}
+/* FINAL design (2026-11-20): Spin None / Slow / Fast, Reverse spin, a collapsed "More", Readouts collapsed except the pinned
+   row (One lap round the post, or Falls onto the post in). Hidden readout rows stay hidden (also in app mode's floating chip). */
+#panel-readouts .stat-row[hidden],.fapp-chip-b .stat-row[hidden]{display:none !important}
+#panel-readouts.collapsed .shell-panel-body{display:block !important}
+#panel-readouts.collapsed .shell-panel-body .stat-row:not(.ro-pin){display:none !important}
+#panel-readouts .stat-row.ro-stack{flex-direction:column;align-items:flex-start;gap:3px}
+#panel-readouts .stat-row.ro-stack .stat-label{max-width:none;min-width:0}
+#panel-readouts .stat-row.ro-stack .stat-value{font-weight:700;font-size:16px;text-align:left}
+#panel-readouts .stat-row#row-omega .stat-value{font-weight:700}
+#box-spin .kit-seg-btn .seg-sub{display:block;font-size:10.5px;font-weight:500;opacity:.72;margin-top:1px;letter-spacing:0}
+#box-spin .kit-seg-btn{font-size:13.5px;padding:7px 6px;line-height:1.2}
+#box-reverse .kit-actions-row{margin-top:6px}
+#btn-reverse[disabled]{opacity:.45;cursor:not-allowed}
+/* #btn-reverse.rv-on: filled by gyRows() (inline), see gyp.js */
+#box-reverse #rv-state .rv-g{font-size:17px;line-height:1;vertical-align:-1px;margin-left:3px}
+#box-reverse #rv-state,#btn-reverse{font-family:var(--font-sans,"DM Sans",system-ui,sans-serif) !important;font-weight:600}
+#box-arrows .kit-toggle .ctrl-box-label{min-width:0}
+</style>
+<style data-relayout-css="1">
+/* Wheel held at one end · figure colours (L blue, τ orange, tape red) and chips, dark and light */
+.gy-bs{stroke:#60a5fa;} .gy-bf{fill:#60a5fa;} .gy-bt{fill:#60a5fa;}
+.gy-ws{stroke:#f97316;} .gy-wf{fill:#f97316;} .gy-wt{fill:#f97316;}
+.gy-tape{stroke:#f87171;}
+.ps-chip.gy-chip-b{border-color:#60a5fa;} .ps-chip.gy-chip-w{border-color:#f97316;} .ps-chip.gy-chip-t{border-color:#f87171;}
+html[data-theme="light"] .gy-bs, body.light-theme .gy-bs{stroke:#1d4ed8;}
+html[data-theme="light"] .gy-bf, body.light-theme .gy-bf, html[data-theme="light"] .gy-bt, body.light-theme .gy-bt{fill:#1d4ed8;}
+html[data-theme="light"] .gy-ws, body.light-theme .gy-ws{stroke:#c2410c;}
+html[data-theme="light"] .gy-wf, body.light-theme .gy-wf, html[data-theme="light"] .gy-wt, body.light-theme .gy-wt{fill:#c2410c;}
+html[data-theme="light"] .gy-tape, body.light-theme .gy-tape{stroke:#b91c1c;}
+html[data-theme="light"] .ps-chip.gy-chip-b, body.light-theme .ps-chip.gy-chip-b{border-color:#1d4ed8;}
+html[data-theme="light"] .ps-chip.gy-chip-w, body.light-theme .ps-chip.gy-chip-w{border-color:#c2410c;}
+html[data-theme="light"] .ps-chip.gy-chip-t, body.light-theme .ps-chip.gy-chip-t{border-color:#b91c1c;}
+</style>
+<style data-relayout-css="2">/* readouts pass 2026-11-21: a row its rule shows fades in (150 ms); hidden rows stay hidden under the shared CSS */
+@keyframes roFadeIn{from{opacity:0}to{opacity:1}}#panel-readouts .stat-row{animation:roFadeIn .15s ease-out}
+#panel-readouts .stat-row[hidden]{display:none!important}
+/* the first VISIBLE row has no rule above it (the shared CSS keys this on :first-of-type, which may be a hidden row) */
+#panel-readouts .ctrl-box > .stat-row{border-top-width:0!important;padding-top:2px!important}#panel-readouts .ctrl-box > .stat-row:not(.ro-hide):not([hidden]):not(.ro-off) ~ .stat-row{border-top-width:1px!important;padding-top:9px!important}
+</style>
 </head>
 <body class="light-theme">
 <div id="shell">

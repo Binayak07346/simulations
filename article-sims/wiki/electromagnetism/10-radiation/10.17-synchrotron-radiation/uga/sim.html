@@ -1816,6 +1816,42 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 }
 
 </style>
+<style data-relayout-css="0">
+#view-hints{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:5;pointer-events:auto}
+#view-hints .vh{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.14);color:#475569;box-shadow:0 1px 2px rgba(15,23,42,.08);padding:0;cursor:default;outline:none}
+#view-hints .vh:hover,#view-hints .vh:focus-visible{z-index:20;color:#0f172a;border-color:rgba(15,23,42,.35)}
+#view-hints svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#view-hints .vh::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 7px);z-index:20;white-space:nowrap;font:500 12px/1.3 var(--font-sans,system-ui);background:#0f172a;color:#fff;padding:5px 8px;border-radius:6px;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s;pointer-events:none}
+#view-hints .vh:hover::after,#view-hints .vh:focus-visible::after{opacity:1;transform:none}
+html[data-theme="dark"] #view-hints .vh,body:not(.light-theme) #view-hints .vh{background:rgba(15,23,42,.82);border-color:rgba(148,163,184,.28);color:#cbd5e1}
+#stage-hall > #hall{position:relative;z-index:1}
+#hall-cue{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 40px);padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.92);color:#1e293b;border:1px solid rgba(15,23,42,.08);font:600 13px/1.35 var(--font-sans,system-ui);text-align:center;z-index:4;pointer-events:none;box-shadow:0 1px 6px rgba(15,23,42,.12);opacity:1;transition:opacity .6s ease}
+#hall-cue.gone{opacity:0}
+#hall-cue[hidden]{display:none}
+#hall-tip{position:absolute;z-index:6;pointer-events:none;padding:4px 9px;border-radius:7px;background:rgba(15,23,42,.92);color:#f8fafc;font:600 12px/1.3 var(--font-sans,system-ui);white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.22)}
+#hall-tip[hidden]{display:none}
+</style>
+<style data-relayout-css="1">
+/* Synchrotron Radiation · figure colours in both themes (the sim's own object colours) */
+.phys-art .sr-warm{stroke:#f97316;} .phys-art .sr-fill{fill:#f97316;}
+.phys-art .sr-bead{fill:#e2e8f0;stroke:#3b82f6;}
+.phys-art .sr-brass{fill:#c9a227;} .phys-art .sr-concrete{fill:#8b8f94;} .phys-art .sr-steel-s{stroke:#7d8a96;} .phys-art .sr-mirror{fill:#1f2937;}
+html[data-theme="light"] .phys-art .sr-warm, body.light-theme .phys-art .sr-warm{stroke:#c2410c;}
+html[data-theme="light"] .phys-art .sr-fill, body.light-theme .phys-art .sr-fill{fill:#c2410c;}
+html[data-theme="light"] .phys-art .sr-bead, body.light-theme .phys-art .sr-bead{fill:#1e293b;stroke:#1d4ed8;}
+html[data-theme="light"] .phys-art .sr-brass, body.light-theme .phys-art .sr-brass{fill:#8a6d12;}
+html[data-theme="light"] .phys-art .sr-concrete, body.light-theme .phys-art .sr-concrete{fill:#6b7075;}
+html[data-theme="light"] .phys-art .sr-steel-s, body.light-theme .phys-art .sr-steel-s{stroke:#5c6873;}
+</style>
+<style data-relayout-css="2">/* readouts pass 2026-11-21: a row its rule shows fades in (150 ms); hidden rows stay hidden under the shared CSS */
+@keyframes roFadeIn{from{opacity:0}to{opacity:1}}#panel-readouts .stat-row{animation:roFadeIn .15s ease-out}
+#panel-readouts .stat-row[hidden]{display:none!important}
+/* the pinned row (Beam half-angle) stays visible while Readouts is collapsed, for the AI tutor orb */
+#panel-readouts.collapsed .shell-panel-body{display:block!important}#panel-readouts.collapsed .shell-panel-body .stat-row:not(.ro-pin){display:none!important}
+#panel-readouts.collapsed .shell-panel-body .ctrl-box:not(:has(.stat-row.ro-pin:not([hidden]))){display:none!important}
+/* the first VISIBLE row has no rule above it (the shared CSS keys this on :first-of-type, which may be a hidden row) */
+#panel-readouts .ctrl-box > .stat-row{border-top-width:0!important;padding-top:2px!important}#panel-readouts .ctrl-box > .stat-row:not(.ro-hide):not([hidden]) ~ .stat-row{border-top-width:1px!important;padding-top:9px!important}
+</style>
 </head>
 <body class="light-theme">
 <div id="shell">
@@ -6032,7 +6068,7 @@ window.SR3D = (function () {
 })();
 </script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Synchrotron Radiation","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"play"},"params":[{"id":"electron","type":"segmented","label":"Electron","default":"fast","options":[{"value":"slow","label":"Slow"},{"value":"fast","label":"Fast"}],"help":"Slow: 10% of light speed. Fast: 98%, so γ ≈ 5. Both go round in the same time on screen.","domId":"p-electron"},{"id":"speed","type":"slider","label":"How close to light speed","min":0,"max":1000,"step":1,"default":750,"decimals":0,"help":"Any speed from 10% to 99.5% of light speed. Drag it up and the beam narrows.","quantity":"speed","domId":"p-speed"}],"readouts":[{"id":"speed","label":"Speed","key":"speedTxt","domId":"ro-speed","rowId":"row-speed"},{"id":"cone","label":"Beam half-angle","key":"coneTxt","domId":"ro-cone","rowId":"row-cone"},{"id":"pulse","label":"Flash length","key":"flashTxt","domId":"ro-pulse","rowId":"row-pulse"},{"id":"harm","label":"Strongest harmonic","key":"harmTxt","domId":"ro-harm","rowId":"row-harm"}],"buttons":[],"keys":{},"canvases":[{"id":"hall","aspect":null},{"id":"scope","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title":"Synchrotron Radiation","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"play"},"params":[{"id":"electron","type":"segmented","label":"Electron","default":"fast","options":[{"value":"slow","label":"Slow"},{"value":"fast","label":"Fast"}],"help":"Slow: 10% of light speed. Fast: 98%, so γ ≈ 5. Both go round in the same time on screen.","domId":"p-electron"},{"id":"speed","type":"slider","label":"How close to light speed","min":0,"max":1000,"step":1,"default":750,"decimals":0,"help":"Any speed from 10% to 99.5% of light speed. Drag it up and the beam narrows.","quantity":"speed","domId":"p-speed"}],"readouts":[{"id":"speed","label":"Speed","key":"speedTxt","domId":"ro-speed","rowId":"row-speed"},{"id":"cone","label":"Beam half-angle","key":"coneTxt","domId":"ro-cone","rowId":"row-cone"},{"id":"pulse","label":"Flash length","key":"flashTxt","domId":"ro-pulse","rowId":"row-pulse"},{"id":"harm","label":"Strongest harmonic","key":"harmTxt","domId":"ro-harm","rowId":"row-harm"}],"buttons":[],"keys":{},"canvases":[{"id":"hall","aspect":null,"bg":""},{"id":"scope","aspect":null}],"stage":[],"steps":[],"audit":null};
 function __oldGlow(g, x, y, r, role = 'reference', a = 0.55) { const c = g.ctx; if (!c || !(r > 0)) return; c.save(); const gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, g.rgba(role, a)); gr.addColorStop(1, g.rgba(role, 0)); c.fillStyle = gr; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore(); }
 // Physics: one charge going round a circle at constant speed βc, watched by a detector far away in the plane of the orbit, to the
 // right. The scene is drawn in units of the orbit radius a (a = 1): the orbit lies in z = 0, z up, anticlockwise from above.

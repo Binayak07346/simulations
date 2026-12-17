@@ -1816,6 +1816,80 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 }
 
 </style>
+<style data-relayout-css="0">
+/* Pushing a Swing: hover icons on the stage, the graph's checkbox, control help lines */
+#stage-playground{position:relative}
+#view-hints{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:5;pointer-events:auto}
+#view-hints .vh{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.14);color:#475569;box-shadow:0 1px 2px rgba(15,23,42,.08);padding:0;cursor:default}
+#view-hints .vh-btn{cursor:pointer}
+#view-hints .vh-btn:hover,#view-hints .vh-btn:focus-visible{color:#0f172a;border-color:rgba(15,23,42,.35);outline:none}
+#view-hints svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#view-hints .vh::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 7px);white-space:nowrap;font:500 12px/1.3 var(--font-sans,system-ui);background:#0f172a;color:#fff;padding:5px 8px;border-radius:6px;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s;pointer-events:none;z-index:20}
+#view-hints .vh:hover::after,#view-hints .vh:focus-visible::after{opacity:1;transform:none}
+html:not([data-theme="light"]) body:not(.light-theme) #view-hints .vh{background:rgba(15,23,42,.82);border-color:rgba(148,163,184,.28);color:#cbd5e1}
+.ctrl-help{margin-top:6px;font-size:12px;line-height:1.4;color:var(--color-text-muted,#5b6b80)}
+#box-actions .kit-actions-row{display:flex;flex-direction:column;gap:8px}
+#box-actions .kit-actions-row .kit-btn[hidden]{display:none}
+
+/* Round 2: the WebGL park under the kit canvas (a transparent overlay for the name tags and the graph) */
+#playground-gl{position:absolute;left:0;top:0;z-index:0;pointer-events:none;display:block}
+#stage-playground > #playground{position:relative;z-index:1}
+.try-first{position:absolute;left:14px;top:64px;z-index:3;max-width:calc(100% - 360px);font:600 14px/1.35 var(--font-sans,system-ui);color:#0f172a;background:rgba(255,255,255,.9);border:1px solid rgba(15,23,42,.12);border-radius:999px;padding:6px 14px;box-shadow:0 1px 3px rgba(15,23,42,.10);pointer-events:none;transition:opacity .6s ease}
+.try-first.gone{opacity:0}
+.obj-tip{position:absolute;z-index:6;pointer-events:none;white-space:nowrap;font:500 12px/1.3 var(--font-sans,system-ui);background:#0f172a;color:#fff;padding:5px 8px;border-radius:6px;box-shadow:0 2px 6px rgba(15,23,42,.2)}
+.stat-row.ro-off{display:none}
+
+/* the sidebar View switch */
+#box-view .kit-select{margin-top:6px;width:100%;max-width:100%}
+#stage-playground.view-graph #view-hints,#stage-playground.view-graph .obj-tip,#stage-playground.view-graph .try-first{visibility:hidden}
+#stage-playground.view-graph #playground{cursor:default !important}
+#panel-readouts .stat-row{transition:opacity .25s ease}
+
+/* FINAL: the four-way Pushes switch as a 2 x 2 grid (one row clips 'At random' at 1280-1440); the Push button under it */
+.kit-seg.kit-seg--4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kit-seg.kit-seg--4 .kit-seg-btn{white-space:nowrap;overflow-wrap:normal}
+#btn-push{display:block;width:100%;margin-top:10px}
+#btn-push[hidden]{display:none !important}
+</style>
+<style data-relayout-css="1">
+/* Pushing a Swing · the sheet's figure colours (the sim's own roles and PAL), dark and light */
+.ps-f-bl{fill:#60a5fa;} .ps-f-gn{fill:#34d399;} .ps-f-wd{fill:#a47148;} .ps-f-nt{fill:#94a3b8;}
+.ps-s-gn{stroke:#34d399;} .ps-s-rd{stroke:#fb7185;} .ps-s-wd{stroke:#a47148;} .ps-s-rp{stroke:#9ca3af;}
+.ps-t-gn{fill:#34d399;} .ps-t-rd{fill:#fb7185;}
+.ps-chip.ps-c-bl{border-color:#60a5fa;} .ps-chip.ps-c-gn{border-color:#34d399;} .ps-chip.ps-c-rd{border-color:#fb7185;}
+.ps-chip.ps-c-wd{border-color:#a47148;} .ps-chip.ps-c-am{border-color:#fbbf24;} .ps-chip.ps-c-or{border-color:#f97316;}
+.ps-f-bk{fill:#8f6a4b;} .ps-s-bk{stroke:#8f6a4b;} .ps-f-lf{fill:#3f7a4a;} .ps-f-or{fill:#f97316;} .ps-t-or{fill:#f97316;} .ps-s-po{stroke:#cbd5e1;} .ps-s-ro{stroke:#cbb38a;}
+.ps-f-sh{fill:#e4572e;} .ps-f-sk{fill:#f0c39a;} .ps-f-jn{fill:#5b7fb0;} .ps-f-pa{fill:#9b7fc7;}
+html[data-theme="light"] .ps-f-bk, body.light-theme .ps-f-bk{fill:#7a5a3c;} html[data-theme="light"] .ps-s-bk, body.light-theme .ps-s-bk{stroke:#7a5a3c;}
+html[data-theme="light"] .ps-f-lf, body.light-theme .ps-f-lf{fill:#4f8a3f;} html[data-theme="light"] .ps-f-or, body.light-theme .ps-f-or{fill:#c2410c;} html[data-theme="light"] .ps-t-or, body.light-theme .ps-t-or{fill:#c2410c;}
+html[data-theme="light"] .ps-s-po, body.light-theme .ps-s-po{stroke:#64748b;} html[data-theme="light"] .ps-s-ro, body.light-theme .ps-s-ro{stroke:#9a7a4c;}
+html[data-theme="light"] .ps-f-jn, body.light-theme .ps-f-jn{fill:#3d5a80;} html[data-theme="light"] .ps-f-pa, body.light-theme .ps-f-pa{fill:#7b5ea7;}
+html[data-theme="light"] .ps-chip.ps-c-or, body.light-theme .ps-chip.ps-c-or{border-color:#c2410c;}
+html[data-theme="light"] .ps-f-bl, body.light-theme .ps-f-bl{fill:#1d4ed8;}
+html[data-theme="light"] .ps-f-gn, body.light-theme .ps-f-gn{fill:#047857;}
+html[data-theme="light"] .ps-f-wd, body.light-theme .ps-f-wd{fill:#8b5a2b;}
+html[data-theme="light"] .ps-f-nt, body.light-theme .ps-f-nt{fill:#5b6b80;}
+html[data-theme="light"] .ps-s-gn, body.light-theme .ps-s-gn{stroke:#047857;}
+html[data-theme="light"] .ps-s-rd, body.light-theme .ps-s-rd{stroke:#be123c;}
+html[data-theme="light"] .ps-s-wd, body.light-theme .ps-s-wd{stroke:#8b5a2b;}
+html[data-theme="light"] .ps-s-rp, body.light-theme .ps-s-rp{stroke:#4b5563;}
+html[data-theme="light"] .ps-t-gn, body.light-theme .ps-t-gn{fill:#047857;}
+html[data-theme="light"] .ps-t-rd, body.light-theme .ps-t-rd{fill:#be123c;}
+html[data-theme="light"] .ps-chip.ps-c-bl, body.light-theme .ps-chip.ps-c-bl{border-color:#1d4ed8;}
+html[data-theme="light"] .ps-chip.ps-c-gn, body.light-theme .ps-chip.ps-c-gn{border-color:#047857;}
+html[data-theme="light"] .ps-chip.ps-c-rd, body.light-theme .ps-chip.ps-c-rd{border-color:#be123c;}
+html[data-theme="light"] .ps-chip.ps-c-wd, body.light-theme .ps-chip.ps-c-wd{border-color:#8b5a2b;}
+html[data-theme="light"] .ps-chip.ps-c-am, body.light-theme .ps-chip.ps-c-am{border-color:#b45309;}
+</style>
+<style data-relayout-css="2">/* readouts pass 2026-11-21: a row its rule shows fades in (150 ms); hidden rows stay hidden under the shared CSS */
+@keyframes roFadeIn{from{opacity:0}to{opacity:1}}#panel-readouts .stat-row{animation:roFadeIn .15s ease-out}
+#panel-readouts .stat-row[hidden],#panel-readouts .stat-row.ro-off{display:none!important}
+/* the pinned row (Latest reach) stays visible while Readouts is collapsed, so the AI tutor orb can read it (as on the gyroscope) */
+#panel-readouts.collapsed .shell-panel-body{display:block!important}#panel-readouts.collapsed .shell-panel-body .stat-row:not(.ro-pin){display:none!important}
+/* the first VISIBLE row has no rule above it (the shared CSS keys this on :first-of-type, which may be a hidden row) */
+#panel-readouts .ctrl-box > .stat-row{border-top-width:0!important;padding-top:2px!important}#panel-readouts .ctrl-box > .stat-row:not(.ro-hide):not([hidden]):not(.ro-off) ~ .stat-row{border-top-width:1px!important;padding-top:9px!important}
+/* sidebar cleanup: no help lines left under the controls, so the boxes keep one rhythm */
+#panel-controls .ctrl-box .control-range{margin-bottom:0}</style>
 </head>
 <body class="light-theme">
 <div id="shell">
@@ -10117,6 +10191,7 @@ window.Swing3D = (function () {
 </script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
 window.__SIM_MANIFEST = {"title":"Pushing a Swing","time":{"mode":"continuous","timeless":false,"autoplay":true,"onParamChange":"keep"},"params":[{"id":"mode","type":"segmented","label":"Pushes","default":"step","options":[{"value":"step","label":"In step"},{"value":"random","label":"At random"},{"value":"none","label":"None"},{"value":"tap","label":"You push"}],"help":"The same push every time; only when it comes changes.","domId":"p-mode"},{"id":"eta","type":"slider","label":"Losses","min":0.15,"max":0.5,"step":0.01,"default":0.25,"decimals":2,"unit":"","help":"The share η of its energy the swing loses each swing.","quantity":"tension","domId":"p-eta"}],"readouts":[{"id":"reach","label":"Latest reach","key":"reach","domId":"ro-reach","rowId":"row-reach"},{"id":"steady","label":"Levels off at","key":"steady","decimals":1,"unit":"°","from":2,"domId":"ro-steady","rowId":"row-steady"},{"id":"pushes","label":"Pushes so far","key":"pushes","domId":"ro-pushes","rowId":"row-pushes"},{"id":"avg","label":"Average reach","key":"avg","domId":"ro-avg","rowId":"row-avg"},{"id":"period","label":"Time per swing","key":"period","domId":"ro-period","rowId":"row-period"},{"id":"T0","label":"Natural period T_0","key":"T0","domId":"ro-T0","rowId":"row-T0"},{"id":"work","label":"Work of last push","key":"work","domId":"ro-work","rowId":"row-work"},{"id":"red","label":"Red pushes","key":"red","domId":"ro-red","rowId":"row-red"}],"buttons":[{"id":"push","label":"Push","action":"push","when":"always","help":"Gives one push now (also the space bar).","where":"sidebar","domId":"btn-push"}],"keys":{" ":"push"},"canvases":[{"id":"playground","aspect":null}],"stage":[],"steps":[],"audit":null};
+(function __relayoutGL(){ /* the published page's markup had <canvas id="playground-gl"> under #playground: the 3D park draws into it */ function put(){ var k = document.getElementById('playground'); if (!k || document.getElementById(String('playground-gl'))) return; var c = document.createElement('canvas'); c.id = 'playground-gl'; c.setAttribute('aria-hidden', 'true'); k.parentNode.insertBefore(c, k); } put(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); })();
 function __oldGlow(g, x, y, r, role = 'reference', a = 0.55) { const c = g.ctx; if (!c || !(r > 0)) return; c.save(); const gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, g.rgba(role, a)); gr.addColorStop(1, g.rgba(role, 0)); c.fillStyle = gr; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore(); }
 // ── Physics: an idealised swing (the small-swing law at every angle), theta'' = -w0^2 theta - 2 gamma theta' + F(t)/(M l), by RK4.
 // gamma = eta/(2 T0): a swing in steady motion loses exactly eta * (1/2)kA^2 per cycle (the article's loss). Every push is the same:
