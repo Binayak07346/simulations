@@ -49,6 +49,13 @@
 
   Promise.all([get(simUrl, 'simulation'), get(new URL('light.json', tutorDir), 'tutor')]).then(function (got) {
     var html = got[0], light = got[1];
+    // a Da Vinci share page (the 7 lab demos): the gallery file is a whole player page and the sim is its
+    // window.__SHARE.simHtml string (assemble.mjs: JSON.stringify, with the closing script tag and the comment opener escaped); play that sim
+    var wrapped = /<script>window\.__SHARE\.simHtml=("(?:[^"\\]|\\[\s\S])*");<\/script>/.exec(html);
+    if (wrapped) {
+      try { html = JSON.parse(wrapped[1].replace(/<\\\//g, '</').replace(/<\\!--/g, '<' + '!--')); }
+      catch (e) { throw new Error('the Da Vinci page\'s sim could not be read'); }
+    }
     if (!light || !Array.isArray(light.intro) || !Array.isArray(light.tour)) throw new Error('the tutor file is not one this page reads');
     var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
     var title = (t && t[1].replace(/\s+/g, ' ').trim()) || sim.split('/').slice(-2, -1)[0].replace(/^[\d.]+-/, '').replace(/-/g, ' ');
