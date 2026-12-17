@@ -8,11 +8,11 @@ Each sim with a light tutor has a `tutor/` folder beside its `sim.html`. The `si
   tutor/
     light.json      the intro, the walkthrough and its spotlights   ← what the player reads
     check.json      what it was checked against (sim sha256, date, result)
-    voice/          the clips, one per line (not recorded yet)
 tutor/index.json    every sim that has a tutor (fields below)
+tutor/player/       the one player page for every sim: play.html, share-lab.js, share-lab.css
 ```
 
-`index.json`: `{version, rules, count, sims: {<sim path>: {tutor, sim_sha256, sim_git_blob, lines, voiced, checked_at}}}`, where `lines` is the number of spoken lines (2 intro + walkthrough) and `voiced` says whether clips exist. `check.json`: `{status, sim, sim_sha256, sim_git_blob, checked_at, viewport}`.
+`index.json`: `{version, rules, player, count, sims: {<sim path>: {tutor, sim_sha256, sim_git_blob, lines, voiced, checked_at}}}`, where `lines` is the number of spoken lines (2 intro + walkthrough) and `voiced` says whether clips exist. `check.json`: `{status, sim, sim_sha256, sim_git_blob, checked_at, viewport}`.
 
 Nothing is written to `meta.json` or `catalog.json`, because the farm rewrites both on every cycle. The tutor is found by convention: the folder of the catalog row's `file`, plus `tutor/light.json`.
 
@@ -42,9 +42,24 @@ All flow decisions belong to the player and need no change to these files. That 
 }
 ```
 
-- **`voice`** appears only once the clips are recorded, and no file has it yet. Until then the player decides how to speak a line: show the bubble timed by its length (about 2.5 words a second), or speak it with the site's live voice. The "Start intro (N s)" and "Walkthrough (~N min)" labels can be estimated the same way, from `index.json` `lines` or from the word count. The clip key is `sha1("<voice_id>|<model>|<text>")`, and the paths are relative to `tutor/`, so the folder can be uploaded anywhere.
+- **`voice`** appears once the clips are recorded. The clips are NOT in this repo: they are in the products' content bucket, one folder per sim, `simulations/<uuid>/tutor/voice/<NN>-<intro|tour>-<key>.mp3` (+ `.timing.json`), beside a copy of this light.json and a `manifest.json`; `simulations/_tutor/index.json` lists them all (a sim not yet uploaded to the products is under `simulations/_tutor/pending/<sim dir>/`). Each clip in the block has `n`, `part`, `text`, `key`, `file` (relative to the sim's S3 `tutor/` folder), `timing`, `seconds` and `s3_key`; the block also names `bucket` and `prefix`. Voice: George – Teacher (`jaJPMbicLce0HUswUo6w`), `eleven_v4`, stability 0.5, similarity 0.8, MP3 44.1 kHz 128 kbps, the golden sample's voice. There is one clip per line the player says: each intro sentence, and each walkthrough `say`. Without it the player decides how to speak a line: show the bubble timed by its length (about 2.5 words a second), or speak it with the site's live voice. The "Start intro (N s)" and "Walkthrough (~N min)" labels can be estimated the same way, from `index.json` `lines` or from the word count. The clip key is `sha1("<voice_id>|<model>|<text>")`, and the paths are relative to `tutor/`, so the folder can be uploaded anywhere.
 - **`settle`** is for us, not the player. It records how the sim answers the intro's question.
 - **Before line 1**, the player silently puts the sim at its defaults: paused, default view, readout sections open. The files carry no setup steps.
+
+## Playing it: `tutor/player/play.html`
+
+One page plays every sim's tutor, so a new sim needs nothing but its `tutor/` folder:
+
+```
+https://capacity-simulations.github.io/simulations/article-sims/tutor/player/play.html?sim=<sim path>
+e.g. …/play.html?sim=high-school/mechanics/06-work-energy-and-power/6.5-energy-diagrams-and-stability/sim.html
+```
+
+- **The player** is the golden sample's: `share-lab.js` and `share-lab.css` are the study-tools-v2 share build of `SimTutor` and the Da Vinci Lab with `VITE_SIM_LIGHT=1` (branch `binayak/inquiry-ui` @ `1b44d1415` plus the light-tutor edits; the source is kept with the golden sample). Same orb, same opening box, same spotlights.
+- **`play.html`** fetches the sim's `sim.html` and `tutor/light.json`, makes the walkthrough into the lab the player reads (the setup before line 1, `defaults` and `pause`, is added here), and gives the player the sim in a same-origin frame. The `sim.html` file is never changed: the frame gets a copy with a `<base>` pointing at the sim's folder and the lab as an inert `<script id="sim-lab" type="application/json">` block.
+- **The voice**: the bucket is private and sends no CORS headers, so `play.html` never downloads a clip; it hands the player each clip's URL to play. `&review=<name>` reads `review-<name>.json` (presigned GET URLs by S3 key, valid 7 days from when it was made; `expires_at` says when). Without a valid URL a line is shown as a caption timed by its length.
+- **Not in this page:** live questions. The last line says "just ask me"; on the site the tutor answers, here the ask box is off.
+- **The check** (`playcheck.py`, with the generator) opens each sim's player headless at 1440×820 and plays it through: the orb and the opening box show, both intro lines are said (with their clips), the walkthrough offer appears, every line is said, and while each is said every spotlight it names is drawn over that thing, on screen, with no page errors.
 
 ## Resolving a spotlight (`marks[].at`)
 
