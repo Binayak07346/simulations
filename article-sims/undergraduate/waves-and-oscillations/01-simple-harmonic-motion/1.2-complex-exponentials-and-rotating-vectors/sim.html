@@ -5836,8 +5836,8 @@ Kit.sim({
       const sr = Math.max(L * 0.45, 5);
       k2.mat.paint(ctx, 'steel', { x: cx - sr, y: cy - sr, w: 2 * sr, h: 2 * sr }, { shape: 'circle' });
 
-      // the angle θ = ω0 t + φ from the Re axis (wrapped to −π..π)
-      const thw = Math.atan2(Math.sin(ph.th), Math.cos(ph.th));
+      // the angle θ = ω0 t + φ from the Re axis, counterclockwise (wrapped to 0..2π)
+      const thw = ((ph.th % TAU) + TAU) % TAU;
       const rA = Math.max(22, L * Math.min(2.4, A * 0.4));
       const arc = [];
       for (let i = 0; i <= 48; i++) { const a = thw * i / 48; arc.push([cx + rA * Math.cos(a), cy - rA * Math.sin(a)]); }
