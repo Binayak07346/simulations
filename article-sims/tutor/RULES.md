@@ -159,6 +159,20 @@ A strip of screenshots is saved per sim.
 - Does any line give the answer away?
 - Does every control line say correctly what the control changes?
 
-**On failure:** a failing sim is regenerated once with the failures attached, then left for a person.
+**On failure:** a failing sim is regenerated with the failures attached (at most two rounds of the look-at-every-spotlight check). Owner, 17 Dec: nothing is left for a person. What still fails gets the fix a careful teacher would make by hand: a spotlight that cannot be right is dropped and the thing is said in words ("When you press Play, … appears", lighting Play and where it will show); a part the sim maps to the wrong place is not lit, and the control that changes it is lit instead. Fewer spotlights is fine; a wrong one never is.
 
 - **Checked in the browser:** a scene-part spotlight whose area is empty at load (fewer than 0.6% of its pixels differ from the area's main colour) fails S7.
+
+## 8. Voice (17 Dec 2026)
+
+- **V1. The golden voice for every sim:** George – Teacher (`jaJPMbicLce0HUswUo6w`), `eleven_v4`, stability 0.5, similarity 0.8, MP3 44.1 kHz 128 kbps.
+- **V2. One clip per line the player says:** each intro sentence (the player says the intro one sentence at a time, 650 ms apart) and each walkthrough `say`. The clip is found by `sha1("<voice_id>|<model>|<text>")` of exactly that text.
+- **V3. A line's text is never changed after it is voiced** without voicing it again; a line with no clip is shown as a caption.
+- **V4. Spoken lines have no numbers or symbols** (I3, W7), so the voice never reads a value or a sign.
+- **V5. Where the clips are:** the products' content bucket, `simulations/<uuid>/tutor/voice/`, never this repo; `light.json`'s `voice` block names each clip's file and S3 key.
+
+## 9. Lines without something to light (17 Dec 2026)
+
+- A walkthrough line may have no spotlight when nothing on screen shows what it says (a sim that exposes no named parts, or a result that appears only after Play). It then uses no "this", "these" or "here".
+- A sim without a graph or without readouts leaves those lines out.
+- A tutor may be intro-only (no walkthrough) when the sim has nothing a walkthrough could point at; the player then offers no walkthrough.
