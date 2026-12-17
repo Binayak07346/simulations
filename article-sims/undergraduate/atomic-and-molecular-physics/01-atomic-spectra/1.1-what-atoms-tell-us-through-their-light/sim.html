@@ -5825,7 +5825,7 @@ Kit.sim({
       g.region('series limit', { x: xLim - 12, y: stripTop - 26, w: 24, h: stripH + 26 });
       if (showLimit) {
         g.line(xLim, stripTop + 1, xLim, stripBot - 1, { color: PAL.stripLimit, width: 1.5, dash: [6, 5] });
-        g.label('limit ' + q.limitNm.toFixed(1) + ' nm = R_H/' + nl * nl, xLim + 4, stripTop - 6, { anchor: 'sw', size: 13, color: 'ink', backing: true, font: 'mono' });
+        g.label('limit ' + q.limitNm.toFixed(1) + ' nm = ' + nl * nl + '/R_H', xLim + 4, stripTop - 6, { anchor: 'sw', size: 13, color: 'ink', backing: true, font: 'mono' });
       }
       // this run's line: named where it will land, drawn only when the photon arrives
       const xLine = sv.x(q.lambdaNm);
@@ -5838,20 +5838,24 @@ Kit.sim({
       }
 
       // --- the term diagram, to scale: depth below the ionization limit ∝ term ---
-      const depthY = (T) => yTop + (T / term(nl)) * (yBot - yTop);
-      const yU = depthY(q.termUpper), yL = yBot;
+      const depthY = (T) => yTop + (T / term(1)) * (yBot - yTop);
+      const yU = depthY(q.termUpper), yL = depthY(q.termLower);
       g.line(lx0, yTop, lx1, yTop, { color: 'inkMid', width: 1.5, dash: [6, 5] });
       g.region('ionization limit', { x: lx1 - 130, y: yTop - 24, w: 130, h: 30 });
       g.label('ionization limit', lx1 - 4, yTop - 5, { anchor: 'se', size: 13, color: 'ink' });
-      for (let n = nl; n <= 40; n++) {
+      for (let n = 1; n <= 40; n++) {
         const y = depthY(term(n));
         if (y - yTop < 1.2) break;
         const strong = n === nl || n === nu;
         g.line(lx0, y, lx1, y, { color: strong ? 'ink' : 'inkMid', width: strong ? 2.5 : (n <= 20 ? 1.5 : 1), alpha: n <= 20 ? 1 : 0.45 });
       }
-      const named = [nl, nl + 1, nl + 2];
-      if (nu > nl + 2) named.push(nu);
-      for (const n of named) g.label('n = ' + n + '   ' + grp(Math.round(term(n))) + ' cm⁻¹', lx1 + 8, depthY(term(n)), { anchor: 'w', size: 13, color: 'ink', font: 'mono' });
+      const named = [nl, nu, 1, 2, nl + 1, nl + 2], placed = [];
+      for (const n of named) {
+        const yn = Math.max(depthY(term(n)), yTop + 22);   // clear of the key at the top right
+        if (placed.some((v) => Math.abs(v - yn) < 16)) continue;
+        placed.push(yn);
+        g.label('n = ' + n + '   ' + grp(Math.round(term(n))) + ' cm⁻¹', lx1 + 8, yn, { anchor: 'w', size: 13, color: 'ink', font: 'mono' });
+      }
       g.region('term diagram', { x: lx0 - 4, y: yTop - 12, w: lx1 - lx0 + 190, h: yBot - yTop + 24 });
       g.region('upper rung', { x: lx0, y: yU - 8, w: lx1 - lx0 + 170, h: 16 });
       g.region('lower rung', { x: lx0, y: yL - 8, w: lx1 - lx0 + 170, h: 16 });
@@ -5877,7 +5881,7 @@ Kit.sim({
       g.ball(dotX, yDot, 11, { color: 'primary', shadow: false });
       g.region('atom', { x: dotX - 14, y: yDot - 14, w: 28, h: 28 });
       if (q.dropped) {
-        const ym = (yU + yL) / 2, a = r1(q.termLower), b = r1(q.termUpper);
+        const ym = yL - yU >= 40 ? (yU + yL) / 2 : yL + 16, a = r1(q.termLower), b = r1(q.termUpper);
         g.label('ν̃ = T_{' + nl + '} − T_{' + nu + '} = ' + grp(r1(a - b), 1) + ' cm⁻¹ (' + q.energyEV.toFixed(2) + ' eV)', ax + 12, ym, { anchor: 'w', size: 13, color: 'ink', backing: true });
       }
 

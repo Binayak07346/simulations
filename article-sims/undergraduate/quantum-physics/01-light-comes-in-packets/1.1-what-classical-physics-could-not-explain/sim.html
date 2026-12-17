@@ -6017,6 +6017,27 @@ Kit.sim({
         g.drewKept(v.rect);
       }
 
+      // the spectrum for the set wall temperature, faint, at all times: the live curves warm into it during Play
+      const Ts = p.temperature, showClSet = (free || step >= 2) && tut.classical !== false;
+      const us = (x) => uPlanck(x * 1e14, Ts) / 1e-15;
+      if (showClSet) {
+        const rs = (x) => uRJ(x * 1e14, Ts) / 1e-15, xTs = Math.min(30, Math.sqrt(Y1 / rs(1)));
+        g.plot(v, rs, { x0: 0, x1: xTs, color: 'reference', width: 1.5, dash: [6, 5], alpha: 0.5 });
+        if (!q.started && xTs < 30) g.arrow(v.x(xTs) + 7, v.y(Y1 * 0.84), v.x(xTs) + 7, v.y(Y1) + 1, { color: 'reference', width: 1.5, alpha: 0.5 });
+      }
+      g.plot(v, us, { x0: 0, x1: 30, color: 'primary', width: 2, alpha: 0.5, samplesPerPx: 2 });
+      if (!q.started && (free || step >= 2) && tut.peak !== false) {
+        const xs = 2.821439 * KB * Ts / H / 1e14;
+        g.dot(v.x(xs), v.y(Math.min(us(xs), Y1)), 4, g.rgba('primary', 0.6));
+      }
+      if (!q.started && showClSet) {
+        const kx = v.rect.x + v.rect.w - 92, ky = v.rect.y + 14;
+        g.line(kx, ky, kx + 18, ky, { color: 'primary', width: 2.5 });
+        g.label('measured', kx + 24, ky, { anchor: 'w', size: 12, color: 'ink' });
+        g.line(kx, ky + 18, kx + 18, ky + 18, { color: 'reference', width: 2, dash: [6, 5] });
+        g.label('classical', kx + 24, ky + 18, { anchor: 'w', size: 12, color: 'ink' });
+      }
+
       if (q.started) {
         if (showCl) {
           const ur = (x) => uRJ(x * 1e14, T) / 1e-15;

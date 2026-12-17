@@ -5827,14 +5827,15 @@ Kit.sim({
       const sw = 0.05 * Hobj, hw = 0.1875 * Hobj, hl = 0.25 * Hobj;
       k2.mat.paint(ctx, 'steel', { x: xObj - 3, y: axis + 2, w: 6, h: Math.max(4, benchTop - axis - 10) }, { shape: 'rect', axis: 'v' });
       k2.mat.paint(ctx, 'painted', { x: xObj - 36, y: benchTop - 9, w: 72, h: 9 }, { shape: 'round', color: 'inkMid' });
-      const apts = [[xObj - sw, axis], [xObj - sw, axis - Hobj + hl], [xObj - hw, axis - Hobj + hl], [xObj, axis - Hobj],
-                 [xObj + hw, axis - Hobj + hl], [xObj + sw, axis - Hobj + hl], [xObj + sw, axis]];
+      // the same three strokes the screen images (SEGS): shaft and two head strokes, so the image is its inverted, scaled copy
       ctx.save();
-      ctx.beginPath(); apts.forEach((pt, i) => (i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]))); ctx.closePath();
-      const aEdge = css(g, PAL.lightFill), aCore = css(g, PAL.lightCore), agr = ctx.createLinearGradient(xObj - hw, 0, xObj + hw, 0);
-      agr.addColorStop(0, aEdge); agr.addColorStop(0.5, aCore); agr.addColorStop(1, aEdge);
-      ctx.shadowColor = aEdge; ctx.shadowBlur = 16; ctx.fillStyle = agr; ctx.fill();
-      ctx.shadowBlur = 0; ctx.lineWidth = 1.5; ctx.strokeStyle = css(g, PAL.light); ctx.stroke();
+      ctx.beginPath();
+      SEGS.forEach((sg) => { ctx.moveTo(xObj + sg[0] * kyo, axis - sg[1] * kyo); ctx.lineTo(xObj + sg[2] * kyo, axis - sg[3] * kyo); });
+      const aEdge = css(g, PAL.lightFill), aCore = css(g, PAL.lightCore);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.shadowColor = aEdge; ctx.shadowBlur = 14; ctx.lineWidth = 7; ctx.strokeStyle = css(g, PAL.light); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 4.5; ctx.strokeStyle = aEdge; ctx.stroke();
+      ctx.lineWidth = 1.8; ctx.strokeStyle = aCore; ctx.stroke();
       ctx.restore();
       g.region('lit arrow', { x: xObj - hw - 4, y: axis - Hobj - 4, w: 2 * hw + 8, h: benchTop - axis + Hobj + 4 });
 
@@ -5856,7 +5857,7 @@ Kit.sim({
       const yImg = axis + 0.1 * p.screenL * kyc;
       g.line(xObj, axis - Hobj, xW, axis, { color: PAL.light, width: 2.2 });
       g.line(xW, axis, xS, yImg, { color: PAL.light, width: 2.2 });
-      g.line(xObj + sw, axis, xS, axis, { color: PAL.light, width: 2.2 });
+      g.line(xObj, axis, xS, axis, { color: PAL.light, width: 2.2 });
       g.region('ray from the top', { x: xObj, y: axis - Hobj, w: xS - xObj, h: yImg - axis + Hobj });
       if (s.n > 0) g.line(xS - 2, axis, xS - 2, yImg, { color: PAL.light, width: 4, alpha: Math.min(1, 0.25 + s.n / 800) });
 
