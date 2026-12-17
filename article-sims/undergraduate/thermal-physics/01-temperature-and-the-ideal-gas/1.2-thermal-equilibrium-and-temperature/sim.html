@@ -2009,7 +2009,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>Foam passes energy ten times more slowly, so every stage takes ten times longer, and the end is the same.</li>
 <li>The vacuum gap has G = 0: no arrows, and the columns stay at their starting readings. The sim ignores radiation, which a real vacuum gap still passes.</li>
-<li>The graph's time axis stretches with the wall (0–7 s for metal and vacuum, 0–70 s for foam), so the curves look alike: read the time labels.</li>
+<li>The graph's time axis runs 0–70 s for every wall: the metal run settles within the first tenth of the card, foam takes the whole width.</li>
 </ul>
 <div class="fig f3">
 <svg viewBox="0 0 300 160" role="img" aria-label="Gap against time from 80 and 20 degrees for the three walls on one time axis: metal falls fast, foam slowly, vacuum stays at 60">
@@ -5704,7 +5704,7 @@ function model(p) {
   const w = WALLS[p.wall] || WALLS.metal;
   const D0 = p.tA0 - p.tB0, M = (p.tA0 + p.tB0) / 2;
   const tSettle = w.g > 0 ? (Math.abs(D0) > EQ ? w.tau * Math.log(Math.abs(D0) / EQ) : 0) : Infinity;
-  const tEnd = w.g > 0 ? 7 * w.tau : 7;        // run length and graph time axis (holds the settling for every gap up to 100 °C)
+  const tEnd = w.g > 0 ? 7 * w.tau : 7;        // run length (holds the settling for every gap up to 100 °C); the graph's time axis is fixed at 0-70 s
   return { w, D0, M, tSettle, tEnd };
 }
 // settings + time -> readings (°C) and the flow through the wall (relative: 1 = metal sheet at a 100 °C gap)
@@ -5865,7 +5865,7 @@ Kit.sim({
       // the graph card is a light card in every setting: give it its own light ground
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const r = g.inset(null, 14, 16, 46, 62);
-      const m = model(p), x1 = m.tEnd, st = x1 / 7;
+      const m = model(p), x1 = 70, st = 10;   // one time axis, 0-70 s, for every wall
       const v = g.view({ x0: 0, x1, y0: -3, y1: 103 }, r);
       g.axes(v, { x: { step: st, labels: st, decimals: 0, title: 'time (s)' },
                   y: { labels: [0, 20, 40, 60, 80, 100], step: 20, grid: 20, title: 'temperature (°C)' } });
@@ -5901,7 +5901,8 @@ Kit.sim({
       if (s.settled && s.settleT <= x1) {
         const ex = v.x(s.settleT), ey = v.y(m.M);
         g.circle(ex, ey, 5, { fill: 'inkMid', color: 'inkMid' });
-        g.label('equal', ex, ey - 10, { anchor: 's', size: 12, color: 'inkMid' });
+        const early = s.settleT < 35;   // early settling: the label right of its dot, clear of the steep curves
+        g.label('equal', early ? ex + 6 : ex, ey - 10, { anchor: early ? 'sw' : 's', size: 12, color: 'inkMid' });
       }
     },
   },

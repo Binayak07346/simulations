@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The lab frame seen from above: the ship and its lamp moving right, with a green velocity arrow. On Play the lamp fires ten crests. Each crest is a short piece of a plane wave, drawn at right angles to its direction of travel. Their colour turns bluer when the lab frequency is above f<sub>0</sub> and redder when it is below. A solid line from the firing point marks the lab ray, and a dashed line marks the direction the lamp was aimed on board. An arc gives the lab angle. The 'Seen on the ship' panel shows the same lamp at rest, firing the same ten crests at f<sub>0</sub>. The graph card plots the lab frequency against the lab direction at the current speed, on a doubling scale, with a dot on the current ray.</dd>
+  <dt>On screen</dt><dd>The lab frame seen from above: the ship and its lamp moving right, with a green velocity arrow. On Play the lamp fires for one fixed stretch of lab time: ten crests up to about 0.77c, fewer above, because the ship's clock runs slow. Each crest is a short piece of a plane wave, drawn at right angles to its direction of travel. Their colour turns bluer when the lab frequency is above f<sub>0</sub> and redder when it is below. A solid line from the firing point marks the lab ray, and a dashed line marks the direction the lamp was aimed on board. An arc gives the lab angle. The 'Seen on the ship' panel shows the same lamp at rest, firing the same crests at f<sub>0</sub>, drawn at the same scale as the lab view. The graph card plots the lab frequency against the lab direction at the current speed, on a doubling scale, with a dot on the current ray.</dd>
   <dt>Controls</dt><dd>Ship speed sets v from 0 to 284,803 km/s (0 to 0.950c). Lamp aim angle sets θ′, the lamp's direction on board, measured from the bow (0° to 180°). Changing either starts a new run from t = 0, paused. ▶ Play fires the lamp.</dd>
   <dt>Measured</dt><dd>Lab ray direction is cos θ = (cos θ′ + β)/(1 + β cos θ′). Frequency seen in the lab is f = γ f<sub>0</sub> (1 + β cos θ′). Speed is shown as β = v/c, with c = 299,792.458 km/s. Crest spacings are drawn to scale against the ship's wavelength.</dd>
 </dl></div>
@@ -1910,7 +1910,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <tr><td><b>Ship speed</b></td><td>The ship's speed v through the lab. Changing it starts a new run, paused.</td><td>0–284,803 km/s (0–0.950c)<br><small>opens at 179,875 km/s (0.600c)</small></td><td><button type="button" class="ps-loc" data-locate="#box-speed" title="Show me this control">⌖</button></td></tr>
       <tr><td><b>Lamp aim angle</b></td><td>The lamp's direction θ′ on board, measured from the bow. Changing it starts a new run, paused.</td><td>0°–180°<br><small>opens at 90°</small></td><td><button type="button" class="ps-loc" data-locate="#box-aim" title="Show me this control">⌖</button></td></tr>
       <tr><td><b>Readouts</b></td><td>Ship speed as a fraction of light speed, Lab ray direction, and the Doppler factor f/f₀.</td><td>panel</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show me this panel">⌖</button></td></tr>
-      <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Fires the lamp: ten crests, then the run stops by itself.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show me this control">⌖</button></td></tr>
+      <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Fires the lamp for one fixed stretch of lab time (ten crests at 0.600c, fewer at higher speed as the ship's clock runs slow), then the run stops by itself.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show me this control">⌖</button></td></tr>
       <tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The physics stays the same.</td><td>drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show me this control">⌖</button></td></tr>
       <tr><td><b>↻ Reset</b></td><td>Returns every control to its starting value.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show me this control">⌖</button></td></tr>
     </tbody>
@@ -5759,6 +5759,9 @@ function phys(speedKms, aimDeg) {
 // the lab frequency as a function of the lab direction (°): f/f0 = 1/[γ(1 − β cos θ)]
 const ratioAtLab = (P, deg) => 1 / (P.gamma * (1 - P.beta * Math.cos(deg * Math.PI / 180)));
 const runLength = (gam) => (N_CRESTS - 1) * gam + 3;
+// one stretch of lab time for every speed (the run at 0.6c), so the lab view keeps one scale per ship wavelength
+const T_RUN = runLength(1.25);
+let LAB_PPU = 0;   // pixels per ship wavelength in the lab view; the ship card uses the same
 
 function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function mixHex(a, b, t) { const A = hexRgb(a), B = hexRgb(b); return 'rgb(' + A.map((x, i) => Math.round(x + (B[i] - x) * t)).join(',') + ')'; }
@@ -5817,7 +5820,7 @@ function drawShip(g, k2, cx, cy, L, alpha, lit) {
 
 Kit.sim({
   state(p) {
-    const P = phys(p.speed, p.aim), tEnd = runLength(P.gamma);
+    const tEnd = T_RUN;
     return { t: 0, tEnd, rate: tEnd / RUN_SIM, fired: 0, ended: false };
   },
 
@@ -5854,6 +5857,7 @@ Kit.sim({
       const v = g.view({ x0: -R * 1.04, x1: R * 1.04 + 1.2, y0: -R * 0.22, y1: R * 1.06 }, g.inset(null, 18, 18, 18, 18), { equal: true });
       const st = v.rect;
       const ppu = v.len(1), L = Math.max(v.len(1.6), 0.1 * Math.min(st.w, st.h));
+      LAB_PPU = ppu;
       const W = Math.max(1.0, 22 / ppu);
       const ray = shiftColour(P.ratio, LIGHTC);
       const ox = v.x(0), oy = v.y(0);
@@ -5912,28 +5916,39 @@ Kit.sim({
     },
 
     ship(g, s, p, q, kit) {
-      const k2 = kit.k2, P = phys(p.speed, p.aim), Rs = 12.5;
-      const r = g.inset(null, 12, 14, 12, 14);
-      const v = g.view({ x0: -Rs, x1: Rs, y0: -2.4, y1: Rs }, r, { equal: true });
+      const k2 = kit.k2, P = phys(p.speed, p.aim);
+      const r0 = g.inset(null, 12, 14, 12, 14), r = { x: r0.x, y: r0.y + 30, w: r0.w, h: Math.max(40, r0.h - 30) };
+      // the same pixels per ship wavelength as the lab view, so the two crest trains compare directly
+      const ppu = LAB_PPU > 0 ? LAB_PPU : Math.min(r.w, r.h) / 7.5, yb = 30;
+      const v = g.view({ x0: -r.w / 2 / ppu, x1: r.w / 2 / ppu, y0: -yb / ppu, y1: (r.h - yb) / ppu }, r, { equal: true });
       const tau = s.t / P.gamma;                    // the ship's own time: crest n leaves at τ = n
-      const ox = v.x(0), oy = v.y(0), L = Math.max(v.len(3.2), 44);
+      const ox = v.x(0), oy = v.y(0), m = Math.min(r0.w, r0.h), L = Math.max(44, 0.17 * m);
       const ca = Math.cos(P.aim), sa = Math.sin(P.aim);
-      const col = shiftColour(1, LIGHTC);
-      const segs = crestSegs({ kx: ca, ky: sa, beta: 0, gamma: 1 }, Math.min(tau, Rs * 1.02), 1.6);
+      const col = shiftColour(1, LIGHTC), W = Math.max(1.0, 22 / ppu);
+      const ctx = g.ctx;
+      ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();   // only the crests that fit in the card
+      const segs = tau > 0 ? crestSegs({ kx: ca, ky: sa, beta: 0, gamma: 1 }, tau, W) : [];
       for (const [x0, y0, x1, y1] of segs) g.line(v.x(x0), v.y(y0), v.x(x1), v.y(y1), { color: col, width: 2.5, cap: 'round' });
-      const final = crestSegs({ kx: ca, ky: sa, beta: 0, gamma: 1 }, Math.min(s.tEnd / P.gamma, Rs), 1.6)
+      ctx.restore();
+      const final = crestSegs({ kx: ca, ky: sa, beta: 0, gamma: 1 }, s.tEnd / P.gamma, W)
         .flatMap(([x0, y0, x1, y1]) => [[v.x(x0), v.y(y0)], [v.x(x1), v.y(y1)]]);
-      g.region('crests on the ship', boxOf(final.length ? final : [[ox, oy]], 6));
+      const fb = boxOf(final.length ? final : [[ox, oy]], 6);
+      const fx0 = Math.max(fb.x, r.x), fy0 = Math.max(fb.y, r.y), fx1 = Math.min(fb.x + fb.w, r.x + r.w), fy1 = Math.min(fb.y + fb.h, r.y + r.h);
+      g.region('crests on the ship', { x: fx0, y: fy0, w: Math.max(1, fx1 - fx0), h: Math.max(1, fy1 - fy0) });
 
       const sb = drawShip(g, k2, ox, oy, L, 1, s.t > 0 && s.t <= (N_CRESTS - 1) * P.gamma + 0.4);
       g.region('lamp on the ship', sb);
-      const al = Math.max(v.len(3.5), 40);
+      const al = Math.max(40, 0.16 * m);
       g.arrow(ox, oy, ox + al * ca, oy - al * sa, { color: 'inkMid', width: 3, head: 10 });
       g.region('aiming arrow', boxOf([[ox, oy], [ox + al * ca, oy - al * sa]], 10));
       g.angle(ox, oy, 26, 0, -Math.min(P.aim, Math.PI - 0.002), { label: kit.fmt(p.aim, 1) + '°', color: 'inkMid', minAngle: 0.02 });
       g.region('aim angle', { x: ox - 34, y: oy - 34, w: 68, h: 40 });
-      if (tau >= 5) {
-        const px = v.x(4 * ca), py = v.y(4 * sa);
+      // the f0 label on the crests, at a spot along the aim that stays inside the card
+      const reach = Math.min(ca > 1e-6 ? (r.w / 2 / ppu) / ca : ca < -1e-6 ? (r.w / 2 / ppu) / -ca : Infinity,
+                             sa > 1e-6 ? ((r.h - yb) / ppu) / sa : Infinity);
+      const dl = Math.min(4, 0.6 * reach);
+      if (tau >= dl + 1) {
+        const px = v.x(dl * ca), py = v.y(dl * sa);
         k2.callout(g, 'f_0', { x: px - 1, y: py - 1, w: 2, h: 2 }, { side: p.aim < 90 ? 'se' : 'sw', color: col, avoid: [sb] });
       }
     },

@@ -5990,7 +5990,8 @@ Kit.sim({
       });
       g.region('heat capacity graph', v.rect);
 
-      const show = !!(kit.tutor && kit.tutor.curves) || (!kit.free && kit.step >= 6);
+      const guideHides = !kit.free && typeof kit.step === 'number' && kit.step < 6;
+      const show = !!(kit.tutor && kit.tutor.curves) || !guideHides;
       if (show) {
         // T³ law (dotted), Einstein (dashed), Debye (solid)
         const lxEnd = (0.2 - LOG_T3C) / 3;

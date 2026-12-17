@@ -5858,10 +5858,10 @@ Kit.sim({
         }
       }
 
-      // the Poisson prediction (a tutor setting; held back until the first resolve card)
+      // the Poisson prediction for the current cube and pressure, always drawn over the bars
       const pts = []; for (let N = R.lo; N <= R.hi; N++) pts.push([v.x(N), v.y(pmf(N, ph.mean))]);
       g.region('Poisson curve', { x: v.x(R.lo) - 4, y: v.y(R.pmax) - 22, w: v.x(R.hi) - v.x(R.lo) + 8, h: v.y(0) - v.y(R.pmax) + 22 });
-      const showCurve = !!(kit.tutor && kit.tutor.poisson) || (!kit.free && kit.step >= 3);
+      const showCurve = true;
       if (showCurve) {
         g.path(pts, { color: 'series2', width: 2 });
         if (R.hi - R.lo <= 40) for (const pt of pts) g.dot(pt[0], pt[1], 2.6, 'series2');
