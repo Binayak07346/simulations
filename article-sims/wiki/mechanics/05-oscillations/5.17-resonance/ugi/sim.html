@@ -1816,6 +1816,82 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 }
 
 </style>
+<style data-relayout-css="0">#stage-track{position:relative;overflow:hidden;background:#dcd7ce}
+#scene-tip{position:absolute;z-index:6;pointer-events:none;max-width:300px;font:500 12px/1.35 var(--font-sans,"DM Sans",system-ui,sans-serif);color:#fff;background:#0f172a;padding:6px 9px;border-radius:7px;box-shadow:0 4px 12px rgba(15,23,42,.25);opacity:0;transition:opacity .12s}
+#scene-tip.on{opacity:1}
+#rs-try{position:absolute;left:14px;top:12px;z-index:4;pointer-events:none;font:600 14px/1.2 var(--font-sans,"DM Sans",system-ui,sans-serif);color:#0f172a;background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.12);border-radius:999px;padding:8px 16px;box-shadow:0 2px 10px rgba(15,23,42,.12);white-space:nowrap;transition:opacity .6s ease}
+#rs-try.gone{opacity:0}
+#view-hints{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:5;pointer-events:auto}#view-hints .vh{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.14);color:#475569;box-shadow:0 1px 2px rgba(15,23,42,.08);padding:0;cursor:default}#view-hints .vh-btn{cursor:pointer}#view-hints .vh-btn:hover,#view-hints .vh-btn:focus-visible{color:#0f172a;border-color:rgba(15,23,42,.35);outline:none}#view-hints svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#view-hints .vh::after{content:attr(data-tip);position:absolute;left:36px;bottom:3px;white-space:nowrap;font:500 12px/1.3 var(--font-sans,system-ui);background:#0f172a;color:#fff;padding:5px 8px;border-radius:6px;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s;pointer-events:none}#view-hints .vh:hover::after,#view-hints .vh:focus-visible::after{opacity:1;transform:none}
+html[data-theme="dark"] #view-hints .vh,body:not(.light-theme) #view-hints .vh{background:rgba(15,23,42,.82);border-color:rgba(148,163,184,.28);color:#cbd5e1}
+/* the sidebar View select (THE view switch): the scene + one graph, the scene alone, or one graph filling the hero */
+#kit-band > .plot-box.rs-off{display:none !important}
+#kit-hero[data-view="scene"] > #kit-band{display:none !important}
+#kit-hero[data-view$="-only"] > #panel-trackPanel{display:none !important}
+#kit-hero[data-view$="-only"] > #kit-band{flex:1 1 0 !important;height:auto !important;min-height:0}
+#box-view select{width:100%;max-width:100%;box-sizing:border-box}
+/* the graphs' colour keys, in their title rows (no legend on the plot itself) */
+.plot-title .rs-key{display:inline-flex;align-items:center;gap:5px;margin-left:12px;font-weight:600;letter-spacing:0;text-transform:none;font-size:12px}
+.plot-title .rs-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.plot-title .rs-ln{display:inline-block;width:16px;height:0;border-top:2px solid}
+.plot-title .rs-dash{display:inline-block;width:16px;height:0;border-top:1.6px dashed}
+/* one readout row can carry two values (A · ωA/ω₀, the two pins) */
+#panel-readouts .stat-value .rs-sep{opacity:.55;padding:0 .25em}
+#panel-readouts #row-amp .stat-label,#panel-readouts #row-pinA .stat-label,#panel-readouts #row-swept .stat-label,#panel-readouts #row-largest .stat-label{max-width:46%;min-width:0;white-space:nowrap}
+#panel-readouts #row-amp .stat-value,#panel-readouts #row-pinA .stat-value,#panel-readouts #row-swept .stat-value,#panel-readouts #row-largest .stat-value{white-space:nowrap;overflow-wrap:normal}
+#panel-readouts #row-pinA .stat-value.highlight{font-size:inherit}
+</style>
+<style data-relayout-css="1">
+/* FINAL (RES-UGI-FINAL.md): the Drive at switch (3 buttons, Widest swing greyed below the dial), Your choice's slider tucked under it,
+   the Brake slider's Figure 1 ticks and light/heavy ends, the readouts (collapsed, Drive frequency pinned; all hidden on predict cards),
+   the curves' y-axis (i) */
+#box-drive .rs-seg3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#box-drive .rs-seg3 .kit-seg-btn[data-value="choice"]{grid-column:1 / -1;min-height:32px}
+#box-drive .kit-seg-btn{font-size:13px;padding:6px 6px;white-space:normal;line-height:1.2;min-height:38px}
+#box-drive .kit-seg-btn:disabled,#box-drive .kit-seg-btn.rs-greyed{opacity:.42;cursor:not-allowed}
+#box-freq.rs-sub{margin-top:-2px;border-left:3px solid var(--accent-soft,rgba(65,105,225,.3));padding-left:9px}
+#box-gamma .rs-ticked{position:relative}
+#box-gamma .rs-ticks{position:absolute;left:0;right:0;bottom:-7px;height:6px;pointer-events:none}
+#box-gamma .rs-ticks .rs-tk{position:absolute !important;display:block !important;top:0;left:calc(9px + var(--k) * (100% - 18px));width:0 !important;height:6px !important;margin-left:-1px;border:0 !important;border-left:2px solid #64748b !important;opacity:.75}
+#box-gamma .control-range{margin-top:5px}
+#box-gamma .control-range span{text-transform:none}
+#panel-readouts .stat-row[hidden]{display:none !important}
+#panel-readouts.collapsed .shell-panel-body{display:block !important}
+#panel-readouts.collapsed .shell-panel-body .stat-row:not(.ro-pin){display:none !important}
+#panel-readouts.rs-pred .shell-panel-body .stat-row{display:none !important}
+#panel-readouts .stat-row.ro-stack{flex-direction:column;align-items:flex-start;gap:3px}
+#panel-readouts .stat-row.ro-stack .stat-label{max-width:none !important;min-width:0}
+#panel-readouts .stat-row.ro-stack .stat-value{font-weight:700;font-size:14.5px;text-align:left;white-space:normal}
+#panel-readouts .rs-tag{font-weight:500;opacity:.72}
+#stage-curves{position:relative}
+#stage-curves .rs-yinfo{position:absolute;left:236px;top:6px;z-index:3;width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font:italic 700 11px/1 Georgia,serif;color:#475569;background:rgba(255,255,255,.9);border:1px solid rgba(15,23,42,.22);cursor:help}
+#stage-curves .rs-yinfo::after{content:attr(data-tip);position:absolute;left:22px;top:-2px;white-space:nowrap;font:500 12px/1.3 var(--font-sans,system-ui);background:#0f172a;color:#fff;padding:5px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+#stage-curves .rs-yinfo:hover::after,#stage-curves .rs-yinfo:focus-visible::after{opacity:1}
+</style>
+<style data-relayout-css="2">
+/* The Air-Track Resonator: the sheet's figure colours (the sim's own roles), dark and light */
+.ps-st-bl{stroke:#60a5fa;} .ps-st-or{stroke:#f97316;} .ps-st-gr{stroke:#34d399;} .ps-st-gy{stroke:#94a3b8;} .ps-st-sl{stroke:#a3b1c2;} .ps-st-al{stroke:#b8c0cc;}
+.ps-fi-bl{fill:#60a5fa;} .ps-fi-or{fill:#f97316;} .ps-fi-cu{fill:#d9895b;} .ps-fi-br{fill:#d4a849;}
+.ps-tx-bl{fill:#60a5fa;} .ps-tx-or{fill:#f97316;} .ps-tx-gr{fill:#34d399;}
+.ps-ch-bl{border-color:#60a5fa;} .ps-ch-or{border-color:#f97316;} .ps-ch-gr{border-color:#34d399;} .ps-ch-gy{border-color:#94a3b8;}
+html[data-theme="light"] .ps-st-bl, body.light-theme .ps-st-bl{stroke:#1d4ed8;}
+html[data-theme="light"] .ps-st-or, body.light-theme .ps-st-or{stroke:#c2410c;}
+html[data-theme="light"] .ps-st-gr, body.light-theme .ps-st-gr{stroke:#047857;}
+html[data-theme="light"] .ps-st-gy, body.light-theme .ps-st-gy{stroke:#5b6b80;}
+html[data-theme="light"] .ps-st-sl, body.light-theme .ps-st-sl{stroke:#52606d;}
+html[data-theme="light"] .ps-st-al, body.light-theme .ps-st-al{stroke:#64748b;}
+html[data-theme="light"] .ps-fi-bl, body.light-theme .ps-fi-bl{fill:#1d4ed8;}
+html[data-theme="light"] .ps-fi-or, body.light-theme .ps-fi-or{fill:#c2410c;}
+html[data-theme="light"] .ps-fi-cu, body.light-theme .ps-fi-cu{fill:#9a4a1f;}
+html[data-theme="light"] .ps-fi-br, body.light-theme .ps-fi-br{fill:#8a6a1c;}
+html[data-theme="light"] .ps-tx-bl, body.light-theme .ps-tx-bl{fill:#1d4ed8;}
+html[data-theme="light"] .ps-tx-or, body.light-theme .ps-tx-or{fill:#c2410c;}
+html[data-theme="light"] .ps-tx-gr, body.light-theme .ps-tx-gr{fill:#047857;}
+html[data-theme="light"] .ps-ch-bl, body.light-theme .ps-ch-bl{border-color:#1d4ed8;}
+html[data-theme="light"] .ps-ch-or, body.light-theme .ps-ch-or{border-color:#c2410c;}
+html[data-theme="light"] .ps-ch-gr, body.light-theme .ps-ch-gr{border-color:#047857;}
+html[data-theme="light"] .ps-ch-gy, body.light-theme .ps-ch-gy{border-color:#5b6b80;}
+</style>
 </head>
 <body class="light-theme">
 <div id="shell">

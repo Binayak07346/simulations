@@ -1816,6 +1816,98 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 }
 
 </style>
+<style data-relayout-css="0">
+/* Light in a Bell Jar: stage overlays (try-first line, scale chip with its tooltip, hover icons for the view gestures) */
+#stage-hall{position:relative}
+#stage-hall .bj-chip{position:absolute;z-index:4;top:10px;font:500 13px/1.4 var(--font-sans,'DM Sans',system-ui,sans-serif);color:#1e293b;background:rgba(255,255,255,.93);border:1px solid rgba(15,23,42,.13);border-radius:8px;padding:6px 10px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+#stage-hall .bj-chip[hidden]{display:none}
+#bj-try{left:12px;max-width:min(480px,52%)}
+#bj-try b{color:#1d4ed8;font-weight:700}
+#bj-scale{right:12px;font-size:12px;color:#475569;cursor:help;white-space:nowrap}
+#bj-scale b{font-weight:600;margin-left:2px}
+#bj-scale::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 6px);width:300px;white-space:normal;background:#0f172a;color:#fff;padding:7px 9px;border-radius:6px;font-size:12px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .15s}
+#bj-scale:hover::after,#bj-scale:focus-visible::after{opacity:1}
+#view-hints{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:5;pointer-events:auto}
+#view-hints .vh{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.14);color:#475569;box-shadow:0 1px 2px rgba(15,23,42,.08);padding:0;cursor:default}
+#view-hints .vh-btn{cursor:pointer}
+#view-hints .vh-btn:hover,#view-hints .vh-btn:focus-visible{color:#0f172a;border-color:rgba(15,23,42,.35);outline:none}
+#view-hints svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#view-hints .vh::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 7px);z-index:20;white-space:nowrap;font:500 12px/1.3 var(--font-sans,system-ui);background:#0f172a;color:#fff;padding:5px 8px;border-radius:6px;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s;pointer-events:none}
+#view-hints .vh:hover::after,#view-hints .vh:focus-visible::after{opacity:1;transform:none}
+html[data-theme="dark"] #stage-hall .bj-chip,body:not(.light-theme) #stage-hall .bj-chip{background:rgba(15,23,42,.86);border-color:rgba(148,163,184,.28);color:#e2e8f0}
+html[data-theme="dark"] #bj-try b,body:not(.light-theme) #bj-try b{color:#93c5fd}
+html[data-theme="dark"] #bj-scale,body:not(.light-theme) #bj-scale{color:#cbd5e1}
+html[data-theme="dark"] #view-hints .vh,body:not(.light-theme) #view-hints .vh{background:rgba(15,23,42,.82);border-color:rgba(148,163,184,.28);color:#cbd5e1}
+</style>
+<style data-relayout-css="1">
+/* round 2: the WebGL lab under the kit canvas; the try line fades once; part names on hover; readout rows by mode */
+#stage-hall #hall3d{position:absolute;left:0;top:0}
+#stage-hall #hall{position:relative;z-index:1}
+#bj-try{transition:opacity .4s ease;font-size:13px}
+#bj-try.bj-gone{opacity:0;pointer-events:none}
+#bj-tip{position:absolute;z-index:6;pointer-events:none;max-width:280px;font:500 12px/1.4 var(--font-sans,'DM Sans',system-ui,sans-serif);background:#0f172a;color:#fff;padding:5px 9px;border-radius:6px;box-shadow:0 2px 8px rgba(15,23,42,.25)}
+#bj-tip[hidden]{display:none}
+.stat-row.bj-off{display:none !important}
+@media (prefers-reduced-motion: no-preference){#panel-readouts .stat-row{animation:bjRowIn .3s ease-out}}
+@keyframes bjRowIn{from{opacity:0}to{opacity:1}}
+</style>
+<style data-relayout-css="2">
+/* final: the View (Bell jar | What is waving?); the hover icons move to the top right (the two meters fill the bottom); the bell-sound
+   button; in the diagram the lab's gesture icons, tooltips and grab cursor go */
+#box-view .kit-select{margin-top:6px;max-width:100%}
+#bj-more{margin-top:8px;border:1px solid var(--line,rgba(100,116,139,.3));border-radius:10px}
+#bj-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--text)}
+#bj-more>summary::-webkit-details-marker{display:none}
+#bj-more>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
+#bj-more[open]>summary::before{transform:rotate(45deg)}
+#bj-more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+#bj-more>.ctrl-box{margin:0 8px 8px}
+.bj-group-head{margin:14px 2px 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#stage-hall #view-hints{left:auto;right:10px;bottom:auto;top:10px}
+#stage-hall #view-hints .vh::after{left:auto;right:0;bottom:auto;top:calc(100% + 7px)}
+#view-hints #vh-sound .vh-mute{display:none}
+#view-hints #vh-sound.vh-off .vh-mute{display:block}
+#view-hints #vh-sound.vh-off .vh-on{display:none}
+#view-hints #vh-sound.vh-off{color:#94a3b8}
+#stage-hall.bj-view-waving #view-hints .vh:not(#vh-sound),#stage-hall.bj-view-waving #bj-tip{display:none !important}
+#stage-hall.bj-view-waving #hall{cursor:default !important}
+
+</style>
+<style data-relayout-css="3">
+/* Bell Jar sheet: figure colours (the sim's own roles and PAL), dark first, light overrides */
+.ps-bl-f{fill:#60a5fa;} .ps-bl-s{stroke:#60a5fa;}
+.ps-gn-f{fill:#34d399;} .ps-gn-s{stroke:#34d399;}
+.ps-gy-f{fill:#94a3b8;} .ps-gy-s{stroke:#94a3b8;}
+.ps-rd-f{fill:#fb7185;} .ps-rd-s{stroke:#fb7185;}
+.ps-vi-f{fill:#a78bfa;} .ps-vi-s{stroke:#a78bfa;}
+.ps-br-f{fill:#d4a64a;} .ps-br-s{stroke:#d4a64a;}
+.ps-wd-f{fill:#a47148;} .ps-wd-s{stroke:#a47148;}
+.ps-dv-f{fill:#6b7280;} .ps-dv-s{stroke:#6b7280;}
+.ps-gl-f{fill:#cfeaf7;} .ps-gl-s{stroke:#cfeaf7;}
+.ps-chip.ps-c-bl{border-color:#60a5fa;} .ps-chip.ps-c-gn{border-color:#34d399;} .ps-chip.ps-c-gy{border-color:#94a3b8;}
+html[data-theme="light"] .ps-bl-f, body.light-theme .ps-bl-f{fill:#1d4ed8;} html[data-theme="light"] .ps-bl-s, body.light-theme .ps-bl-s{stroke:#1d4ed8;}
+html[data-theme="light"] .ps-gn-f, body.light-theme .ps-gn-f{fill:#047857;} html[data-theme="light"] .ps-gn-s, body.light-theme .ps-gn-s{stroke:#047857;}
+html[data-theme="light"] .ps-gy-f, body.light-theme .ps-gy-f{fill:#5b6b80;} html[data-theme="light"] .ps-gy-s, body.light-theme .ps-gy-s{stroke:#5b6b80;}
+html[data-theme="light"] .ps-rd-f, body.light-theme .ps-rd-f{fill:#be123c;} html[data-theme="light"] .ps-rd-s, body.light-theme .ps-rd-s{stroke:#be123c;}
+html[data-theme="light"] .ps-vi-f, body.light-theme .ps-vi-f{fill:#6d28d9;} html[data-theme="light"] .ps-vi-s, body.light-theme .ps-vi-s{stroke:#6d28d9;}
+html[data-theme="light"] .ps-br-f, body.light-theme .ps-br-f{fill:#8a6a1f;} html[data-theme="light"] .ps-br-s, body.light-theme .ps-br-s{stroke:#8a6a1f;}
+html[data-theme="light"] .ps-wd-f, body.light-theme .ps-wd-f{fill:#8b5a2b;} html[data-theme="light"] .ps-wd-s, body.light-theme .ps-wd-s{stroke:#8b5a2b;}
+html[data-theme="light"] .ps-dv-f, body.light-theme .ps-dv-f{fill:#4b5563;} html[data-theme="light"] .ps-dv-s, body.light-theme .ps-dv-s{stroke:#4b5563;}
+html[data-theme="light"] .ps-gl-f, body.light-theme .ps-gl-f{fill:#3f7a9a;} html[data-theme="light"] .ps-gl-s, body.light-theme .ps-gl-s{stroke:#3f7a9a;}
+html[data-theme="light"] .ps-chip.ps-c-bl, body.light-theme .ps-chip.ps-c-bl{border-color:#1d4ed8;}
+html[data-theme="light"] .ps-chip.ps-c-gn, body.light-theme .ps-chip.ps-c-gn{border-color:#047857;}
+html[data-theme="light"] .ps-chip.ps-c-gy, body.light-theme .ps-chip.ps-c-gy{border-color:#5b6b80;}
+</style>
+<style data-relayout-css="4">/* readouts pass 2026-11-21: a row its rule shows fades in (150 ms); hidden rows stay hidden under the shared CSS */
+@keyframes roFadeIn{from{opacity:0}to{opacity:1}}#panel-readouts .stat-row{animation:roFadeIn .15s ease-out}
+#panel-readouts .stat-row[hidden],#panel-readouts .stat-row.bj-off{display:none!important}
+/* the pinned row (Sound detected) stays visible while Readouts is collapsed, for the AI tutor orb */
+#panel-readouts.collapsed .shell-panel-body{display:block!important}#panel-readouts.collapsed .shell-panel-body .stat-row:not(.ro-pin){display:none!important}
+/* the first VISIBLE row has no rule above it (the fleet @layer border colour beats unlayered !important, so the width is switched) */
+#panel-readouts .ctrl-box > .stat-row{border-top-width:0!important;padding-top:2px!important}#panel-readouts .ctrl-box > .stat-row:not(.ro-hide):not([hidden]):not(.bj-off) ~ .stat-row{border-top-width:1px!important;padding-top:9px!important}
+/* sidebar cleanup: More looks like the other sims' More (a panel head: small caps label, caret on the right); every box 8 px apart */
+#bj-more{margin:0 0 8px!important;border-radius:8px!important}#bj-more>summary{justify-content:space-between;padding:10px 12px;font:600 11px/1.3 var(--font-sans,system-ui,sans-serif);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted,#5b6f82)}#bj-more>summary::before{display:none}#bj-more>summary::after{content:"\25BE";font-size:11px;letter-spacing:0;transform:rotate(-90deg);transition:transform .15s}#bj-more[open]>summary::after{transform:none}.bj-group-head{margin:4px 2px 8px!important}
+</style>
 </head>
 <body class="light-theme">
 <div id="shell">
@@ -5547,7 +5639,7 @@ const BJAUDIO = (function () {
   return { tick, setOn, get on() { return on; }, get state() { return ac ? ac.state : (unlocked ? (robot() ? 'robot' : 'none') : 'locked'); }, get unlocked() { return unlocked; } };
 })();</script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Light Crossing a Vacuum","time":{"mode":"continuous","timeless":false,"autoplay":true,"onParamChange":"play"},"params":[{"id":"air","type":"segmented","label":"Air in the jar","default":"in","options":[{"value":"in","label":"In"},{"value":"out","label":"Pumped out"}],"help":"Pumped out runs the pump for about 3 s on screen and empties the jar (a real pump takes minutes); In lets the air back. It never restarts the run.","domId":"p-air"},{"id":"lamp","type":"segmented","label":"Lamp","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}],"help":"Switches the lamp in the jar. The change leaves the lamp and travels down the tube to the light detector.","domId":"p-lamp"},{"id":"f14","type":"slider","label":"Color","min":4,"max":8,"step":0.1,"default":5.5,"decimals":1,"unit":"×10¹⁴ Hz","help":"Red to violet. A higher frequency brings the crests closer (λ = c/f); the change travels down the tube at c.","domId":"p-f14"},{"id":"e0","type":"slider","label":"Brightness","min":200,"max":1000,"step":50,"default":1000,"decimals":0,"unit":"V/m","help":"The electric field's amplitude E0; B follows it (B = E/c). The light detected goes as E0 squared; the speed stays c.","quantity":"electric field","domId":"p-e0"}],"readouts":[{"id":"sound","label":"Sound detected","key":"soundStr","highlight":true,"domId":"ro-sound","rowId":"row-sound"},{"id":"light","label":"Light detected","key":"lightStr","domId":"ro-light","rowId":"row-light"},{"id":"lam","label":"Wavelength","key":"lamNm","domId":"ro-lam","rowId":"row-lam"},{"id":"c","label":"Speed c","key":"cStr","domId":"ro-c","rowId":"row-c"}],"buttons":[],"keys":{},"canvases":[{"id":"hall","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title":"Light Crossing a Vacuum","time":{"mode":"continuous","timeless":false,"autoplay":true,"onParamChange":"play"},"params":[{"id":"air","type":"segmented","label":"Air in the jar","default":"in","options":[{"value":"in","label":"In"},{"value":"out","label":"Pumped out"}],"help":"Pumped out runs the pump for about 3 s on screen and empties the jar (a real pump takes minutes); In lets the air back. It never restarts the run.","domId":"p-air"},{"id":"lamp","type":"segmented","label":"Lamp","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}],"help":"Switches the lamp in the jar. The change leaves the lamp and travels down the tube to the light detector.","domId":"p-lamp"},{"id":"f14","type":"slider","label":"Color","min":4,"max":8,"step":0.1,"default":5.5,"decimals":1,"unit":"×10¹⁴ Hz","help":"Red to violet. A higher frequency brings the crests closer (λ = c/f); the change travels down the tube at c.","domId":"p-f14"},{"id":"e0","type":"slider","label":"Brightness","min":200,"max":1000,"step":50,"default":1000,"decimals":0,"unit":"V/m","help":"The electric field's amplitude E0; B follows it (B = E/c). The light detected goes as E0 squared; the speed stays c.","quantity":"electric field","domId":"p-e0"}],"readouts":[{"id":"sound","label":"Sound detected","key":"soundStr","highlight":true,"domId":"ro-sound","rowId":"row-sound"},{"id":"light","label":"Light detected","key":"lightStr","domId":"ro-light","rowId":"row-light"},{"id":"lam","label":"Wavelength","key":"lamNm","domId":"ro-lam","rowId":"row-lam"},{"id":"c","label":"Speed c","key":"cStr","domId":"ro-c","rowId":"row-c"}],"buttons":[],"keys":{},"canvases":[{"id":"hall","aspect":null,"bg":false}],"stage":[],"steps":[],"audit":null};
 // FINAL (owner 2026-11-20 ~19:40, revised ~21:30): one SOUND detector and one LIGHT detector, two equal meters side by side.
 // The round-2 lab stays: bench, room, the bell jar with its bell, the pump and gauge, your light crossing the jar and running down
 // the glass tube to the detector box, its E and B arrows. Gone: the second (comparison) light with its lane, and the pulse race with its plot.
