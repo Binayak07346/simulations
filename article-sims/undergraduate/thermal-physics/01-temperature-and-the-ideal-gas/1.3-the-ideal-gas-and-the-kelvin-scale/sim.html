@@ -5731,6 +5731,7 @@ function phys(tC, vL) {
 // sim-level memory (no run resets it): earlier finished runs, and whether a run has found the zero yet
 let RUN = 0, RUNS_DONE = 0, ZERO_SEEN = false;
 const PAST = [];
+const TRAIL = [];   // the settings visited at rest as the sliders move (cleared on Reset)
 
 // the gas dots: a fixed, seeded set, so the same dots are always there
 function rng(seed) {
@@ -5767,6 +5768,9 @@ const yT = (c) => 10 + (c + 150) * 0.2;      // thermometer: cm along the stem f
 
 Kit.sim({
   state(p, kit, reason) {
+    if (reason === 'reset') TRAIL.length = 0;
+    const lt = TRAIL[TRAIL.length - 1];
+    if (!lt || lt.hold !== p.hold || lt.T !== p.temp || lt.V !== p.vol) { TRAIL.push({ hold: p.hold, T: p.temp, V: p.vol }); if (TRAIL.length > 150) TRAIL.shift(); }
     return { t: 0, phase: 'ready', T0C: p.temp, V0: p.vol, Tc: p.temp, V: p.vol, f: 0, ext: 0, zeroHit: false, ph: 0, runId: ++RUN };
   },
 
@@ -5963,6 +5967,13 @@ Kit.sim({
         g.region('pressure graph', v.rect);
         const line = (V) => (tc) => NR * (tc - ABS0) / V;
 
+        // the line for this volume over the whole bath range, dashed on to zero pressure; the settings visited as small dots
+        if (!isPredictCard(kit)) {
+          g.plot(v, line(s.V0), { x0: T_MIN, x1: 100, color: 'primary', width: 2, alpha: 0.6 });
+          g.plot(v, line(s.V0), { x0: ABS0, x1: T_MIN, color: 'primary', width: 2, dash: [6, 5], alpha: 0.6 });
+          for (const t of TRAIL) if (t.hold === 'volume') g.circle(v.x(t.T), v.y(line(t.V)(t.T)), 2.5, { fill: g.rgba('primary', 0.4) });
+        }
+
         // earlier runs: faint, measured part solid, extension dashed
         for (const e of past) {
           if (e.T0C - T_MIN > 1e-6) g.plot(v, line(e.V0), { x0: T_MIN, x1: e.T0C, color: 'neutral', width: 1.5, alpha: 0.55 });
@@ -6010,6 +6021,12 @@ Kit.sim({
                     y: { labels: [0, 100, 200, 300], title: 'gas pressure (kPa)' } });
         g.region('pressure graph', v.rect);
         const curve = (tc) => (V) => NR * (tc - ABS0) / V;
+
+        // the hyperbola for this bath temperature over the whole volume range; the settings visited as small dots
+        if (!isPredictCard(kit)) {
+          g.plot(v, curve(s.T0C), { x0: 1, x1: 4, color: 'primary', width: 2, alpha: 0.6 });
+          for (const t of TRAIL) if (t.hold === 'temperature') g.circle(v.x(t.V), v.y(curve(t.T)(t.V)), 2.5, { fill: g.rgba('primary', 0.4) });
+        }
 
         for (const e of past) {
           if (e.V0 - e.Vend > 1e-6) g.plot(v, curve(e.T0C), { x0: e.Vend, x1: e.V0, color: 'neutral', width: 1.5, alpha: 0.55 });

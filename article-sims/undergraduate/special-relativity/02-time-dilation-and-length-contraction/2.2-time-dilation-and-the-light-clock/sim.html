@@ -5936,7 +5936,7 @@ Kit.sim({
         y: { labels: [1, 2, 3, 4], decimals: 0, title: 'platform tick ÷ train tick', grid: 1 },
       });
       g.region('stretch curve', v.rect);
-      const show = T.gammaCurve === true || (!kit.free && kit.step >= 6);
+      const show = true;   // the relation's curve for every setting, always
       const dx = v.x(p.beta);
       if (show) {
         g.line(v.x(1), v.y(1), v.x(1), v.y(4), { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.6 });
@@ -5958,7 +5958,8 @@ Kit.sim({
         g.circle(kx, ky, 9, { color: ks.color || 'neutral', dash: ks.dash || [3, 3] });
         g.drewKept({ x: kx - 10, y: ky - 10, w: 20, h: 20 });
       }
-      let dy = v.y(1) - 6;
+      let dy = v.y(Math.min(4, 1 / Math.sqrt(1 - p.beta * p.beta)));
+      if (!s.done) g.circle(dx, dy, 5, { fill: PAL.plot, color: 'primary', width: 2 });   // the current speed on the curve
       if (s.done) {
         dy = v.y(Math.min(4, q.platformClock / q.trainClock));
         g.line(v.x(0), dy, dx, dy, { color: 'neutral', width: 1, dash: [3, 4] });

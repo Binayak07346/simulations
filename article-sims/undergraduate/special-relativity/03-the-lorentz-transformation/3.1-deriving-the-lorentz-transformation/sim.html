@@ -1913,7 +1913,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Ship speed</b></td><td>The ship's speed v past the station, as a percentage of the speed of light c.</td><td>0 % to 90 % of c<br><small>opens at 60 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Firecracker position</b></td><td>Where the star sits on the station ruler, measured from the station's zero O: the station's x for the flash.</td><td>0 m to 1200 m<br><small>opens at 720 m</small></td><td><button type="button" class="ps-loc" data-locate="#box-pos" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Firecracker time</b></td><td>The station time t of the flash. The slider shows it in ms: 0.0020 ms is 2.00 μs.</td><td>0.0000 ms to 0.0040 ms<br><small>opens at 0.0020 ms</small></td><td><button type="button" class="ps-loc" data-locate="#box-time" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Firecracker time</b></td><td>The station time t of the flash, in μs, the unit every clock shows.</td><td>0.00 μs to 4.00 μs<br><small>opens at 2.00 μs</small></td><td><button type="button" class="ps-loc" data-locate="#box-time" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Live values: the time the station clocks read, and the ship's clock and ruler readings beside the star.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Runs station time until the firecracker flashes, then stops; Pause freezes every clock.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>Plays the motion faster or slower on screen; no reading changes.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -2169,8 +2169,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-time">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Firecracker time</span><span class="slider-val" id="p-time-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-time" min="0" max="0.004" step="0.0001" value="0.002" aria-label="Firecracker time"></div>
-  <div class="control-range"><span id="p-time-min">0</span><span id="p-time-max">0.004</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-time" min="0" max="4" step="0.1" value="2" aria-label="Firecracker time"></div>
+  <div class="control-range"><span id="p-time-min">0</span><span id="p-time-max">4</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
@@ -5709,7 +5709,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Lorentz Transformation","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"speed","type":"slider","label":"Ship speed","quantity":"speed","min":0,"max":90,"step":1,"default":60,"decimals":0,"unit":"%","group":"The ship","info":"Sets how fast the ship passes, v","help":"Sets the ship's speed past the station, 0 to 90% of the speed of light.","domId":"p-speed"},{"id":"pos","type":"slider","label":"Firecracker position","quantity":"position","min":0,"max":1200,"step":10,"default":720,"decimals":0,"unit":"m","group":"The firecracker","info":"Moves the star along the station ruler, x","help":"Places the firecracker along the station ruler, measured from the station origin O.","domId":"p-pos"},{"id":"time","type":"slider","label":"Firecracker time","quantity":"time","min":0,"max":0.004,"step":0.0001,"default":0.002,"decimals":4,"unit":"ms","group":"The firecracker","info":"Sets the station time of the flash, t","help":"Sets the station clock time at which the firecracker flashes, 0 to 4 μs.","domId":"p-time"}],"readouts":[{"id":"tstation","label":"Station clocks read","key":"tStationUs","decimals":2,"unit":"μs","from":0,"domId":"ro-tstation","rowId":"row-tstation"},{"id":"tship","label":"Ship clock beside the star","key":"tShipUs","decimals":2,"unit":"μs","highlight":true,"from":2,"domId":"ro-tship","rowId":"row-tship"},{"id":"xship","label":"Ship ruler beside the star","key":"xShipM","decimals":0,"unit":"m","from":2,"domId":"ro-xship","rowId":"row-xship"},{"id":"stretch","label":"Stretch measured by station","key":"stretchM","decimals":0,"unit":"m","from":3,"domId":"ro-stretch","rowId":"row-stretch"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"logbook","aspect":null}],"stage":[],"steps":[{"set":{"speed":60,"pos":720,"time":0.002},"restart":true,"pause":true},{"set":{"speed":60,"pos":720,"time":0.002},"restart":true,"pause":true},{"set":{"speed":60,"pos":720,"time":0.002},"restart":true,"pause":true,"try":["play"]},{"set":{"speed":60,"pos":720,"time":0.002}},{"set":{"speed":60,"pos":720,"time":0.002},"restart":true,"pause":true},{"set":{"speed":60,"pos":720,"time":0.002},"try":["pos","play"]},{"set":{"speed":60,"time":0.002}},{"set":{"speed":0,"pos":720,"time":0.002},"restart":true,"pause":true,"try":["play"]}],"audit":null,"tutor":[{"id":"shipLog","type":"toggle","default":true,"what":"Shows the ship's log after the flash: teal mark and clock, bracket, O′ label and lag arrow"},{"id":"galileo","type":"toggle","default":true,"what":"Shows Galileo's entry (x − vt, t) in the logbook after the flash"},{"id":"shipClocks","type":"toggle","default":true,"what":"Shows the numbers on the blue ship clocks"}],"keep":{"canvas":"logbook","readouts":["tship"]},"parts":[{"name":"ship origin","label":"O prime","what":"The zero mark O' of the ship's ruler, which lined up with the station origin O at time zero."},{"name":"ship origin clock","label":"O prime clock","what":"The ship clock at O'; it ticks slowly as seen from the station, reading station time divided by gamma."},{"name":"ship clocks","label":"ship clocks","what":"The row of ship clocks, one per ship 300 m mark, slow and out of step; forward clocks read less."},{"name":"ship","label":"the ship","what":"The moving ship frame: its ruler and clocks sliding right, drawn contracted as the station finds it."},{"name":"ship ruler","label":"ship ruler","what":"The ship's own ruler, marked every 300 m from O', its marks crowded together by length contraction."},{"name":"station ruler","label":"station ruler","what":"The station's ruler along the bottom, marked every 300 m from the station origin O."},{"name":"station clocks","label":"station clocks","what":"The row of station clocks along the station ruler, all synchronized and showing the same station time."},{"name":"stretch the station measures","label":"measured stretch bracket","what":"A bracket from O' to the star: the distance x minus vt that the station measures on the ship ruler."},{"name":"ship mark beside the star","label":"ship mark at star","what":"The ship ruler position beside the firecracker, giving the ship's logged position x' for the event."},{"name":"ship clock beside the star","label":"ship clock at star","what":"The ship clock reading beside the firecracker, giving the ship's logged time t' for the event."},{"name":"clock lag arrow","label":"clock lag arrow","what":"An arrow from the O' clock to the clock beside the star, showing how far that clock lags: vx'/c²."},{"name":"firecracker","label":"firecracker","what":"The star marking the event: a firecracker that flashes at the chosen station position and station time."},{"name":"logbook","label":"logbook","what":"Card listing the station's entry (x, t) and the ship's Lorentz entry (x', t'), with Galileo's entry greyed."}],"state":[{"key":"tStationUs","meaning":"current time on all station clocks","unit":"μs"},{"key":"tShipUs","meaning":"current reading of the ship clock beside the star","unit":"μs"},{"key":"xShipM","meaning":"current ship ruler reading beside the star","unit":"m"},{"key":"stretchM","meaning":"station-measured distance from O' to the star","unit":"m"},{"key":"gamma","meaning":"Lorentz factor gamma","unit":""},{"key":"tOprimeUs","meaning":"current reading of the clock at O'","unit":"μs"},{"key":"lagUs","meaning":"lag of the clock beside the star behind the O' clock","unit":"μs"},{"key":"shipOriginM","meaning":"station position of the ship origin O'","unit":"m"},{"key":"flashed","meaning":"whether the firecracker has flashed","unit":""},{"key":"flashCount","meaning":"number of flashes in this run","unit":""},{"key":"totalFlashes","meaning":"total number of flashes seen","unit":""},{"key":"eventXm","meaning":"station position of the firecracker event","unit":"m"},{"key":"eventTUs","meaning":"station time of the firecracker event","unit":"μs"},{"key":"logXShipM","meaning":"ship's logged position x' of the event","unit":"m"},{"key":"logTShipUs","meaning":"ship's logged time t' of the event","unit":"μs"},{"key":"galileoXm","meaning":"Galileo's predicted ship position x minus vt","unit":"m"},{"key":"galileoTUs","meaning":"Galileo's predicted ship time, equal to station time","unit":"μs"},{"key":"shipTimeNegative","meaning":"whether the ship's logged time is negative","unit":""},{"key":"shipMarkSpacingM","meaning":"station-measured spacing of the ship's 300 m marks","unit":"m"},{"key":"clockStepUs","meaning":"reading difference between neighbouring ship clocks","unit":"μs"}]};
+window.__SIM_MANIFEST = {"title":"Lorentz Transformation","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"speed","type":"slider","label":"Ship speed","quantity":"speed","min":0,"max":90,"step":1,"default":60,"decimals":0,"unit":"%","group":"The ship","info":"Sets how fast the ship passes, v","help":"Sets the ship's speed past the station, 0 to 90% of the speed of light.","domId":"p-speed"},{"id":"pos","type":"slider","label":"Firecracker position","quantity":"position","min":0,"max":1200,"step":10,"default":720,"decimals":0,"unit":"m","group":"The firecracker","info":"Moves the star along the station ruler, x","help":"Places the firecracker along the station ruler, measured from the station origin O.","domId":"p-pos"},{"id":"time","type":"slider","label":"Firecracker time","quantity":"time","min":0,"max":4,"step":0.1,"default":2,"decimals":2,"unit":"μs","group":"The firecracker","info":"Sets the station time of the flash, t","help":"Sets the station clock time at which the firecracker flashes, 0 to 4 μs.","domId":"p-time"}],"readouts":[{"id":"tstation","label":"Station clocks read","key":"tStationUs","decimals":2,"unit":"μs","from":0,"domId":"ro-tstation","rowId":"row-tstation"},{"id":"tship","label":"Ship clock beside the star","key":"tShipUs","decimals":2,"unit":"μs","highlight":true,"from":2,"domId":"ro-tship","rowId":"row-tship"},{"id":"xship","label":"Ship ruler beside the star","key":"xShipM","decimals":0,"unit":"m","from":2,"domId":"ro-xship","rowId":"row-xship"},{"id":"stretch","label":"Stretch measured by station","key":"stretchM","decimals":0,"unit":"m","from":3,"domId":"ro-stretch","rowId":"row-stretch"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"logbook","aspect":null}],"stage":[],"steps":[{"set":{"speed":60,"pos":720,"time":2},"restart":true,"pause":true},{"set":{"speed":60,"pos":720,"time":2},"restart":true,"pause":true},{"set":{"speed":60,"pos":720,"time":2},"restart":true,"pause":true,"try":["play"]},{"set":{"speed":60,"pos":720,"time":2}},{"set":{"speed":60,"pos":720,"time":2},"restart":true,"pause":true},{"set":{"speed":60,"pos":720,"time":2},"try":["pos","play"]},{"set":{"speed":60,"time":2}},{"set":{"speed":0,"pos":720,"time":2},"restart":true,"pause":true,"try":["play"]}],"audit":null,"tutor":[{"id":"shipLog","type":"toggle","default":true,"what":"Shows the ship's log after the flash: teal mark and clock, bracket, O′ label and lag arrow"},{"id":"galileo","type":"toggle","default":true,"what":"Shows Galileo's entry (x − vt, t) in the logbook after the flash"},{"id":"shipClocks","type":"toggle","default":true,"what":"Shows the numbers on the blue ship clocks"}],"keep":{"canvas":"logbook","readouts":["tship"]},"parts":[{"name":"ship origin","label":"O prime","what":"The zero mark O' of the ship's ruler, which lined up with the station origin O at time zero."},{"name":"ship origin clock","label":"O prime clock","what":"The ship clock at O'; it ticks slowly as seen from the station, reading station time divided by gamma."},{"name":"ship clocks","label":"ship clocks","what":"The row of ship clocks, one per ship 300 m mark, slow and out of step; forward clocks read less."},{"name":"ship","label":"the ship","what":"The moving ship frame: its ruler and clocks sliding right, drawn contracted as the station finds it."},{"name":"ship ruler","label":"ship ruler","what":"The ship's own ruler, marked every 300 m from O', its marks crowded together by length contraction."},{"name":"station ruler","label":"station ruler","what":"The station's ruler along the bottom, marked every 300 m from the station origin O."},{"name":"station clocks","label":"station clocks","what":"The row of station clocks along the station ruler, all synchronized and showing the same station time."},{"name":"stretch the station measures","label":"measured stretch bracket","what":"A bracket from O' to the star: the distance x minus vt that the station measures on the ship ruler."},{"name":"ship mark beside the star","label":"ship mark at star","what":"The ship ruler position beside the firecracker, giving the ship's logged position x' for the event."},{"name":"ship clock beside the star","label":"ship clock at star","what":"The ship clock reading beside the firecracker, giving the ship's logged time t' for the event."},{"name":"clock lag arrow","label":"clock lag arrow","what":"An arrow from the O' clock to the clock beside the star, showing how far that clock lags: vx'/c²."},{"name":"firecracker","label":"firecracker","what":"The star marking the event: a firecracker that flashes at the chosen station position and station time."},{"name":"logbook","label":"logbook","what":"Card listing the station's entry (x, t) and the ship's Lorentz entry (x', t'), with Galileo's entry greyed."}],"state":[{"key":"tStationUs","meaning":"current time on all station clocks","unit":"μs"},{"key":"tShipUs","meaning":"current reading of the ship clock beside the star","unit":"μs"},{"key":"xShipM","meaning":"current ship ruler reading beside the star","unit":"m"},{"key":"stretchM","meaning":"station-measured distance from O' to the star","unit":"m"},{"key":"gamma","meaning":"Lorentz factor gamma","unit":""},{"key":"tOprimeUs","meaning":"current reading of the clock at O'","unit":"μs"},{"key":"lagUs","meaning":"lag of the clock beside the star behind the O' clock","unit":"μs"},{"key":"shipOriginM","meaning":"station position of the ship origin O'","unit":"m"},{"key":"flashed","meaning":"whether the firecracker has flashed","unit":""},{"key":"flashCount","meaning":"number of flashes in this run","unit":""},{"key":"totalFlashes","meaning":"total number of flashes seen","unit":""},{"key":"eventXm","meaning":"station position of the firecracker event","unit":"m"},{"key":"eventTUs","meaning":"station time of the firecracker event","unit":"μs"},{"key":"logXShipM","meaning":"ship's logged position x' of the event","unit":"m"},{"key":"logTShipUs","meaning":"ship's logged time t' of the event","unit":"μs"},{"key":"galileoXm","meaning":"Galileo's predicted ship position x minus vt","unit":"m"},{"key":"galileoTUs","meaning":"Galileo's predicted ship time, equal to station time","unit":"μs"},{"key":"shipTimeNegative","meaning":"whether the ship's logged time is negative","unit":""},{"key":"shipMarkSpacingM","meaning":"station-measured spacing of the ship's 300 m marks","unit":"m"},{"key":"clockStepUs","meaning":"reading difference between neighbouring ship clocks","unit":"μs"}]};
 // Lorentz transformation, built in the station's frame S from the ship's contracted ruler,
 // slowed clocks and the lag of forward clocks. Units: metres and microseconds, c = 300 m/μs.
 const C = 300;              // speed of light, m per μs
@@ -5761,7 +5761,7 @@ Kit.sim({
 
   advance(s, p, dt, kit) {
     if (s.flashed) { kit.pause(); return; }
-    const tE = p.time * 1000;
+    const tE = p.time;
     s.t += dt * RATE;
     if (s.t >= tE - 1e-9) {               // the flash: the run ends here
       s.t = tE; s.flashed = true; s.flashCount += 1; FLASHES += 1;
@@ -5777,7 +5777,7 @@ Kit.sim({
   },
 
   derive(s, p, kit) {
-    const tE = p.time * 1000, P = phys(p.speed, p.pos, tE, s.t);
+    const tE = p.time, P = phys(p.speed, p.pos, tE, s.t);
     return {
       tStationUs: s.t, tShipUs: P.tShip, xShipM: P.xShip, stretchM: P.xGal,
       gamma: P.gam, tOprimeUs: P.tO, lagUs: P.lag, shipOriginM: P.oPrime,
@@ -5794,7 +5794,7 @@ Kit.sim({
       const v = k2.fit(g, [{ x0: X0, x1: X1, y0: -120, y1: 120 }], { fill: 0.96 });
       const st = v.stage;
 
-      const P = phys(p.speed, p.pos, p.time * 1000, s.t);
+      const P = phys(p.speed, p.pos, p.time, s.t);
       const ppm = v.len(1);
       const top = st.y + 8, bot = st.y + st.h - 112, Hc = Math.max(300, Math.min(g.h - 12 - top, Math.max(340, bot - top)));
       const clockH = clamp(Hc * 0.07, 28, 46), stripH = clamp(Hc * 0.055, 24, 34);
@@ -5942,7 +5942,7 @@ Kit.sim({
       g.label('time', cx[2], r.y + lh * 0.5, { anchor: 'w', color: 'muted', size: 12 });
       const dash = '—';
       const rows = [
-        { name: "Station's log", color: 'ink', a: 'x = ' + fM(p.pos) + ' m', b: 't = ' + fUs(p.time * 1000) + ' μs' },
+        { name: "Station's log", color: 'ink', a: 'x = ' + fM(p.pos) + ' m', b: 't = ' + fUs(p.time) + ' μs' },
         { name: "Ship's log", color: 'primary', a: 'x′ = ' + (logged ? fM(q.logXShipM) + ' m' : dash), b: 't′ = ' + (logged ? fUs(q.logTShipUs) + ' μs' : dash) }
       ];
       if (tu.galileo !== false) rows.push({ name: "Galileo's rule", color: 'neutral', a: logged ? fM(q.galileoXm) + ' m' : dash, b: logged ? fUs(q.galileoTUs) + ' μs' : dash });
@@ -6556,7 +6556,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets the ship to 60% of c and the flash to 720 m at 2.00 μs, then runs.", scene: {"speed":60,"pos":720,"time":0.002,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-scene"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the ship to 60% of c and the flash to 720 m at 2.00 μs, then runs.", scene: {"speed":60,"pos":720,"time":2,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-scene"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"ship ruler","label":"The ship's own ruler"},null,{"target":"scene","region":"ship clock beside the star","label":"The ship's clock at the flash"},{"target":"scene","region":"clock lag arrow","label":"The forward clock's lag"},null,{"target":"scene","region":"firecracker","label":"The firecracker"},{"target":"scene","region":"ship clocks","label":"Out of step, forward ones behind"},{"target":"scene","region":"ship ruler","label":"Rulers now match"}];</script>
 <script>
@@ -7724,32 +7724,32 @@ html[data-theme="light"] .ps-chip.lzc-a, body.light-theme .ps-chip.lzc-a{border-
   window.__psShow = {
     setup: {
       msg: 'The ship at <b>60% of c</b>, the firecracker at <b>720 m</b>, set to flash at <b>2.00 \u03bcs</b>.',
-      scene: {"speed":60,"pos":720,"time":0.002},
+      scene: {"speed":60,"pos":720,"time":2},
       run() { view('scene'); }
     },
     ruler: {
       msg: '<b>60% of c</b>, a flash at <b>720 m</b> and <b>2.00 \u03bcs</b>: the run stops at the flash.',
-      scene: {"speed":60,"pos":720,"time":0.002,"launch":true},
+      scene: {"speed":60,"pos":720,"time":2,"launch":true},
       run() { view('scene'); }
     },
     clocks: {
       msg: 'The same flash: station time runs while the blue ship clocks run slow and out of step.',
-      scene: {"speed":60,"pos":720,"time":0.002,"launch":true},
+      scene: {"speed":60,"pos":720,"time":2,"launch":true},
       run() { view('scene'); }
     },
     forward: {
       msg: 'The flash moved to <b>1200 m</b>, still at <b>2.00 \u03bcs</b> station time, ship at <b>60% of c</b>.',
-      scene: {"speed":60,"pos":1200,"time":0.002,"launch":true},
+      scene: {"speed":60,"pos":1200,"time":2,"launch":true},
       run() { view('scene'); }
     },
     slow: {
       msg: 'Ship speed <b>0</b>, a flash at <b>720 m</b> and <b>2.00 \u03bcs</b>.',
-      scene: {"speed":0,"pos":720,"time":0.002,"launch":true},
+      scene: {"speed":0,"pos":720,"time":2,"launch":true},
       run() { view('scene'); }
     },
     fast: {
       msg: 'The ship at <b>90% of c</b>, a flash at <b>720 m</b> and <b>2.00 \u03bcs</b>.',
-      scene: {"speed":90,"pos":720,"time":0.002,"launch":true},
+      scene: {"speed":90,"pos":720,"time":2,"launch":true},
       run() { view('scene'); }
     }
   };

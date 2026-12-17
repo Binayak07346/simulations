@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A top view of the river round the pier. Thin grey streamlines are drawn at equal steps of the stream function ψ, one for every 0.5 m of upstream width. The dividing streamline is in colour. Tracer particles drift with the water, and lines of dye are released at the upstream edge. Dots mark the stagnation points. Green arrows show the water speed upstream and at the pier's top and bottom. The graph card shows the water speed on the pier's surface against the angle from downstream.</dd>
-  <dt>Controls</dt><dd>River speed sets the open river's speed, 0.5 to 2.0 m/s. Pier radius goes from 0.5 to 1.5 m. Circulation strength goes from −2.0 to 2.0 m²/s, and a positive value is a counter-clockwise swirl. Changing any of them starts the run again, paused. ▶ Play lets the water flow.</dd>
+  <dt>Controls</dt><dd>River speed sets the open river's speed, 0.5 to 2.0 m/s. Pier radius goes from 0.5 to 1.5 m. Vortex strength κ goes from −2.0 to 2.0 m²/s, and a positive value is a counter-clockwise swirl. Changing any of them starts the run again, paused. ▶ Play lets the water flow.</dd>
   <dt>Measured</dt><dd>Every speed comes from the exact velocity dw/dz of the complex potential. Tracers and dye are moved by a Runge–Kutta integration of that same velocity and kept outside the pier.</dd>
 </dl></div>
     </div>
@@ -1899,7 +1899,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>River speed</b></td><td>The speed v∞ of the open river far upstream.</td><td>0.5–2.0 m/s<br><small>opens at 1.0 m/s</small></td><td><button type="button" class="ps-loc" data-locate="#box-riverSpeed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Pier radius</b></td><td>The pier's radius a.</td><td>0.5–1.5 m<br><small>opens at 1.0 m</small></td><td><button type="button" class="ps-loc" data-locate="#box-pierRadius" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Circulation strength</b></td><td>A swirl κ round the pier: positive is counter-clockwise, negative clockwise.</td><td>−2.0 to 2.0 m²/s<br><small>opens at 0.0 m²/s</small></td><td><button type="button" class="ps-loc" data-locate="#box-circulation" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Vortex strength κ</b></td><td>A swirl κ round the pier (its circulation is Γ = 2πκ): positive is counter-clockwise, negative clockwise.</td><td>−2.0 to 2.0 m²/s<br><small>opens at 0.0 m²/s</small></td><td><button type="button" class="ps-loc" data-locate="#box-circulation" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Lets the water flow, or freezes the tracers and dye.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>Plays the motion faster or slower on screen. Every speed the sim reports stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>↻ Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
@@ -1911,7 +1911,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <section class="ps-sec" data-short="Streamlines map the flow">
 <div class="ps-h"><span class="ps-no">03</span><h3>Streamlines map the flow: crowded lines mean fast water</h3></div>
 <p class="ps-p">With z = x + iy measured from the pier's centre, one function, the complex potential, describes the whole flow:</p>
-<div class="board"><p class="fl-eq">w = v<sub>∞</sub>(z + a²/z) − iκ ln(z/a)</p><div class="cap">κ is the circulation strength. At the default κ = 0 only the first term is left.</div></div>
+<div class="board"><p class="fl-eq">w = v<sub>∞</sub>(z + a²/z) − iκ ln(z/a)</p><div class="cap">κ is the vortex strength. At the default κ = 0 only the first term is left.</div></div>
 <p class="ps-p">Its imaginary part ψ = Im w is the stream function: water moves along lines of constant ψ, the streamlines. The pier's circle is the streamline ψ = 0, so no water crosses it. The difference in ψ between two streamlines is the water passing between them each second, per metre of depth.</p>
 <p class="ps-p">The grey lines are drawn at equal steps of ψ, 0.5 m apart upstream, so every gap carries the same water. Right beside the pier the first gap is only 0.28 m wide, so the same water must move faster there.</p>
 <div class="fig f1">
@@ -1999,7 +1999,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 06 · A SWIRL ============ -->
 <section class="ps-sec" data-short="A swirl splits the side speeds">
 <div class="ps-h"><span class="ps-no">06</span><h3>A swirl splits the side speeds and moves the stagnation points</h3></div>
-<p class="ps-p">A circulation κ adds the swirl term −iκ ln(z/a) to w; positive κ turns counter-clockwise. The pier's circle stays the streamline ψ = 0, so the same pier allows many different ideal flows. On its surface the speed is now</p>
+<p class="ps-p">A vortex strength κ adds the swirl term −iκ ln(z/a) to w; positive κ turns counter-clockwise. The pier's circle stays the streamline ψ = 0, so the same pier allows many different ideal flows. On its surface the speed is now</p>
 <div class="board"><p class="fl-eq">|v| = |2v<sub>∞</sub> sin θ − κ/a|</p><div class="cap">On r = a, θ from downstream. With a swirl the radius matters, through κ/a.</div></div>
 <ul class="pts">
 <li>For positive κ the swirl runs against the river on top and with it below: |2v∞ − κ/a| on top, 2v∞ + κ/a below. At κ = 1.0 m²/s with the default river and pier: 1.00 m/s and 3.00 m/s. Negative κ mirrors this.</li>
@@ -2068,8 +2068,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Set the circulation to 1.0 m²/s and check both side readouts against 2v∞ ∓ κ/a.</li>
-<li>With the river at 0.5 m/s and the pier at 1.0 m, raise the circulation in steps of 0.1 and note where the two dots meet.</li>
+<li>Set the vortex strength κ to 1.0 m²/s and check both side readouts against 2v∞ ∓ κ/a.</li>
+<li>With the river at 0.5 m/s and the pier at 1.0 m, raise the vortex strength κ in steps of 0.1 and note where the two dots meet.</li>
 <li>Drag the pier radius from end to end and watch the label at the pier's top.</li>
 </ul>
 </section>
@@ -2142,8 +2142,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="control-range"><span id="p-pierRadius-min">0.5</span><span id="p-pierRadius-max">1.5</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-circulation">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Circulation strength</span><span class="slider-val" id="p-circulation-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-circulation" min="-2" max="2" step="0.1" value="0" aria-label="Circulation strength"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Vortex strength κ</span><span class="slider-val" id="p-circulation-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-circulation" min="-2" max="2" step="0.1" value="0" aria-label="Vortex strength κ"></div>
   <div class="control-range"><span id="p-circulation-min">-2</span><span id="p-circulation-max">2</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
@@ -5674,7 +5674,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Flow Past a Cylinder","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"riverSpeed","type":"slider","label":"River speed","quantity":"speed","min":0.5,"max":2,"step":0.1,"default":1,"decimals":1,"unit":"m/s","help":"Sets the speed of the open river far upstream, 0.5 to 2.0 m/s.","group":"The river","info":"Sets how fast the open river flows","domId":"p-riverSpeed"},{"id":"pierRadius","type":"slider","label":"Pier radius","quantity":"radius","min":0.5,"max":1.5,"step":0.1,"default":1,"decimals":1,"unit":"m","help":"Sets the radius of the round pier, 0.5 to 1.5 m.","group":"The pier","info":"Makes the pier bigger or smaller","domId":"p-pierRadius"},{"id":"circulation","type":"slider","label":"Circulation strength","quantity":"circulation","min":-2,"max":2,"step":0.1,"default":0,"decimals":1,"unit":"m²/s","help":"Adds a swirl round the pier: positive is counter-clockwise, negative clockwise.","group":"The pier","info":"Adds a swirl of strength κ round the pier","domId":"p-circulation"}],"readouts":[{"id":"vtop","label":"Speed past the top","key":"vTop","decimals":2,"unit":"m/s","highlight":true,"from":2,"domId":"ro-vtop","rowId":"row-vtop"},{"id":"vbottom","label":"Speed past the bottom","key":"vBottom","decimals":2,"unit":"m/s","from":2,"domId":"ro-vbottom","rowId":"row-vbottom"},{"id":"stag","label":"Stagnation points","key":"stagState","from":7,"domId":"ro-stag","rowId":"row-stag"}],"buttons":[],"keys":{},"canvases":[{"id":"river","aspect":null},{"id":"speedplot","aspect":null}],"stage":[],"steps":[{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"restart":true,"pause":true},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"restart":true,"pause":true},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"play":true,"focus":"river","try":["play"]},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0}},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"restart":true,"pause":true},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"play":true,"try":["pierRadius"]},{"set":{"riverSpeed":1,"pierRadius":1.5,"circulation":0},"play":true},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"restart":true,"play":true,"try":["circulation"]}],"audit":null,"tutor":[{"id":"hideSpeeds","type":"toggle","default":false,"what":"Hides the speed labels at the pier's top and bottom and the curve on the speed graph"}],"keep":{"canvas":"speedplot","readouts":["vtop"]},"parts":[{"name":"river","label":"river","what":"Top view of a stretch of river from a bridge, with water flowing left to right past the pier."},{"name":"dividing streamline","label":"dividing streamline","what":"The coloured psi equals zero streamline that splits at the pier's front and rejoins behind it."},{"name":"streamlines","label":"streamlines","what":"Thin lines the water follows, drawn at equal steps of stream function; closer lines mean faster water."},{"name":"dye line","label":"dye line","what":"A straight band of dye released across the river upstream, carried and bent by the flow."},{"name":"pier","label":"pier","what":"The solid grey round bridge pier the water flows around; its outline is itself a streamline."},{"name":"front stagnation point","label":"front stagnation point","what":"Dot on the pier where the oncoming water comes to rest, labelled zero metres per second."},{"name":"back stagnation point","label":"back stagnation point","what":"Dot on the pier's downstream side where the water is momentarily at rest, labelled zero speed."},{"name":"river speed arrow","label":"river speed arrow","what":"Upstream arrow labelling the speed of the open river far from the pier, v infinity."},{"name":"speed at the top","label":"speed at the top","what":"Arrow and label giving the water speed just past the top of the pier."},{"name":"speed at the bottom","label":"speed at the bottom","what":"Arrow and label giving the water speed just past the bottom of the pier."},{"name":"speed graph","label":"speed graph","what":"Inset plotting water speed on the pier's surface against angle from downstream, with a dashed river-speed line."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"riverSpeed","meaning":"speed of the open river upstream","unit":"m/s"},{"key":"vTop","meaning":"water speed past the top of the pier","unit":"m/s"},{"key":"vBottom","meaning":"water speed past the bottom of the pier","unit":"m/s"},{"key":"topOverRiver","meaning":"top speed as a multiple of river speed","unit":""},{"key":"bottomOverRiver","meaning":"bottom speed as a multiple of river speed","unit":""},{"key":"stagState","meaning":"description of where the stagnation points are","unit":""},{"key":"stagOnSurface","meaning":"whether the stagnation points lie on the pier's surface","unit":""},{"key":"stagMerged","meaning":"whether the two stagnation points have merged","unit":""},{"key":"stagFrontDeg","meaning":"angle of the front stagnation point from downstream","unit":"°"},{"key":"stagBackDeg","meaning":"angle of the back stagnation point from downstream","unit":"°"},{"key":"stagGapDeg","meaning":"angle between the two stagnation points","unit":"°"},{"key":"stagDistance","meaning":"distance of stagnation points from the pier's centre","unit":"m"},{"key":"mergeCirculation","meaning":"circulation at which the stagnation points merge","unit":"m²/s"},{"key":"disturbance5mPct","meaning":"pier's disturbance to the flow 5 m away, as percent of river speed","unit":"%"},{"key":"dyeReleased","meaning":"number of dye lines released","unit":""},{"key":"dyeAtPier","meaning":"whether a dye line has reached the pier","unit":""},{"key":"tracersPassed","meaning":"number of tracer particles that have passed the pier","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Flow Past a Cylinder","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"riverSpeed","type":"slider","label":"River speed","quantity":"speed","min":0.5,"max":2,"step":0.1,"default":1,"decimals":1,"unit":"m/s","help":"Sets the speed of the open river far upstream, 0.5 to 2.0 m/s.","group":"The river","info":"Sets how fast the open river flows","domId":"p-riverSpeed"},{"id":"pierRadius","type":"slider","label":"Pier radius","quantity":"radius","min":0.5,"max":1.5,"step":0.1,"default":1,"decimals":1,"unit":"m","help":"Sets the radius of the round pier, 0.5 to 1.5 m.","group":"The pier","info":"Makes the pier bigger or smaller","domId":"p-pierRadius"},{"id":"circulation","type":"slider","label":"Vortex strength κ","quantity":"circulation","min":-2,"max":2,"step":0.1,"default":0,"decimals":1,"unit":"m²/s","help":"Adds a swirl round the pier: positive is counter-clockwise, negative clockwise.","group":"The pier","info":"Adds a swirl of strength κ round the pier","domId":"p-circulation"}],"readouts":[{"id":"vtop","label":"Speed past the top","key":"vTop","decimals":2,"unit":"m/s","highlight":true,"from":2,"domId":"ro-vtop","rowId":"row-vtop"},{"id":"vbottom","label":"Speed past the bottom","key":"vBottom","decimals":2,"unit":"m/s","from":2,"domId":"ro-vbottom","rowId":"row-vbottom"},{"id":"stag","label":"Stagnation points","key":"stagState","from":7,"domId":"ro-stag","rowId":"row-stag"}],"buttons":[],"keys":{},"canvases":[{"id":"river","aspect":null},{"id":"speedplot","aspect":null}],"stage":[],"steps":[{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"restart":true,"pause":true},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"restart":true,"pause":true},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"play":true,"focus":"river","try":["play"]},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0}},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"restart":true,"pause":true},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"play":true,"try":["pierRadius"]},{"set":{"riverSpeed":1,"pierRadius":1.5,"circulation":0},"play":true},{"set":{"riverSpeed":1,"pierRadius":1,"circulation":0},"restart":true,"play":true,"try":["circulation"]}],"audit":null,"tutor":[{"id":"hideSpeeds","type":"toggle","default":false,"what":"Hides the speed labels at the pier's top and bottom and the curve on the speed graph"}],"keep":{"canvas":"speedplot","readouts":["vtop"]},"parts":[{"name":"river","label":"river","what":"Top view of a stretch of river from a bridge, with water flowing left to right past the pier."},{"name":"dividing streamline","label":"dividing streamline","what":"The coloured psi equals zero streamline that splits at the pier's front and rejoins behind it."},{"name":"streamlines","label":"streamlines","what":"Thin lines the water follows, drawn at equal steps of stream function; closer lines mean faster water."},{"name":"dye line","label":"dye line","what":"A straight band of dye released across the river upstream, carried and bent by the flow."},{"name":"pier","label":"pier","what":"The solid grey round bridge pier the water flows around; its outline is itself a streamline."},{"name":"front stagnation point","label":"front stagnation point","what":"Dot on the pier where the oncoming water comes to rest, labelled zero metres per second."},{"name":"back stagnation point","label":"back stagnation point","what":"Dot on the pier's downstream side where the water is momentarily at rest, labelled zero speed."},{"name":"river speed arrow","label":"river speed arrow","what":"Upstream arrow labelling the speed of the open river far from the pier, v infinity."},{"name":"speed at the top","label":"speed at the top","what":"Arrow and label giving the water speed just past the top of the pier."},{"name":"speed at the bottom","label":"speed at the bottom","what":"Arrow and label giving the water speed just past the bottom of the pier."},{"name":"speed graph","label":"speed graph","what":"Inset plotting water speed on the pier's surface against angle from downstream, with a dashed river-speed line."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"riverSpeed","meaning":"speed of the open river upstream","unit":"m/s"},{"key":"vTop","meaning":"water speed past the top of the pier","unit":"m/s"},{"key":"vBottom","meaning":"water speed past the bottom of the pier","unit":"m/s"},{"key":"topOverRiver","meaning":"top speed as a multiple of river speed","unit":""},{"key":"bottomOverRiver","meaning":"bottom speed as a multiple of river speed","unit":""},{"key":"stagState","meaning":"description of where the stagnation points are","unit":""},{"key":"stagOnSurface","meaning":"whether the stagnation points lie on the pier's surface","unit":""},{"key":"stagMerged","meaning":"whether the two stagnation points have merged","unit":""},{"key":"stagFrontDeg","meaning":"angle of the front stagnation point from downstream","unit":"°"},{"key":"stagBackDeg","meaning":"angle of the back stagnation point from downstream","unit":"°"},{"key":"stagGapDeg","meaning":"angle between the two stagnation points","unit":"°"},{"key":"stagDistance","meaning":"distance of stagnation points from the pier's centre","unit":"m"},{"key":"mergeCirculation","meaning":"vortex strength κ at which the stagnation points merge","unit":"m²/s"},{"key":"disturbance5mPct","meaning":"pier's disturbance to the flow 5 m away, as percent of river speed","unit":"%"},{"key":"dyeReleased","meaning":"number of dye lines released","unit":""},{"key":"dyeAtPier","meaning":"whether a dye line has reached the pier","unit":""},{"key":"tracersPassed","meaning":"number of tracer particles that have passed the pier","unit":""}]};
 // Ideal flow past a round pier: w(z) = v∞(z + a²/z) − iκ ln(z/a), z from the pier's centre, river along +x.
 // Velocity u − iv = dw/dz = v∞(1 − a²/z²) − iκ/z ; stream function ψ = v∞(y − a²y/r²) − κ ln(r/a) (ψ = 0 on r = a).
 const TS = 2;                         // simulated seconds per platform second (silent display rate)
@@ -6001,12 +6001,11 @@ Kit.sim({
       // the graph card is a light card: give it an opaque light paper so it never reads as a dark (transparent) canvas
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const peak = 2 * F.v + Math.abs(F.k) / F.a;
-      let ymax = 10; for (const L of [2.5, 5, 10]) if (peak * 1.1 <= L) { ymax = L; break; }
-      const step = ymax / 5;
+      const ymax = 5, step = 1;            // one fixed speed scale (m/s) for every setting; faster stretches are capped and marked
       const v = g.view({ x0: -180, x1: 180, y0: 0, y1: ymax }, g.inset(null, 14, 16, 46, 62));
       g.axes(v, {
         x: { labels: [-180, -90, 0, 90, 180], format: (x) => (x < 0 ? '−' + Math.abs(x) : String(x)) + '°', title: 'angle from downstream (°)', grid: 90 },
-        y: { step, labels: step, grid: step, decimals: ymax === 2.5 ? 1 : 0, title: 'water speed (m/s)' }
+        y: { step, labels: step, grid: step, decimals: 0, title: 'water speed (m/s)' }
       });
       g.region('speed graph', v.rect);
       // the open river's speed, dashed reference
@@ -6028,11 +6027,26 @@ Kit.sim({
         if (g.drewKept) g.drewKept(v.rect);
       }
       if (!speedsHidden(kit)) {
-        g.plot(v, (x) => surfSpeed(x, F), { color: 'good', width: 2.5, samplesPerPx: 2 });
-        g.dot(v.x(90), v.y(surfSpeed(90, F)), 5, 'good');
-        g.dot(v.x(-90), v.y(surfSpeed(-90, F)), 5, 'good');
-        g.label('top', v.x(90) + 8, v.y(surfSpeed(90, F)) - 4, { size: 12, color: 'inkMid', anchor: 'sw', avoid: true });
-        g.label('bottom', v.x(-90) + 8, v.y(surfSpeed(-90, F)) - 4, { size: 12, color: 'inkMid', anchor: 'sw', avoid: true });
+        g.plot(v, (x) => Math.min(ymax, surfSpeed(x, F)), { color: 'good', width: 2.5, samplesPerPx: 2 });
+        if (peak > ymax) {                  // the capped stretch: a zig-zag along the top edge, off the scale
+          const ctx = g.ctx, yT = v.y(ymax); ctx.save(); ctx.strokeStyle = g.rgba('good', 1); ctx.lineWidth = 1.8; ctx.lineJoin = 'round';
+          let x0 = null;
+          for (let x = -180; x <= 180.01; x += 0.5) {
+            const over = surfSpeed(x, F) > ymax;
+            if (over && x0 === null) x0 = x;
+            if ((!over || x >= 180) && x0 !== null) {
+              const X0 = v.x(x0), X1 = v.x(over ? x : x - 0.5); ctx.beginPath(); ctx.moveTo(X0, yT);
+              for (let X = X0 + 3, k = 0; X < X1; X += 3, k++) ctx.lineTo(X, yT + (k % 2 ? 0 : -4));
+              ctx.lineTo(X1, yT); ctx.stroke(); x0 = null;
+            }
+          }
+          ctx.restore();
+        }
+        const yDot = (th) => v.y(Math.min(ymax, surfSpeed(th, F))), cut = (th) => surfSpeed(th, F) > ymax;
+        g.dot(v.x(90), yDot(90), 5, 'good');
+        g.dot(v.x(-90), yDot(-90), 5, 'good');
+        g.label('top', v.x(90) + 8, yDot(90) + (cut(90) ? 6 : -4), { size: 12, color: 'inkMid', anchor: cut(90) ? 'nw' : 'sw', avoid: true });
+        g.label('bottom', v.x(-90) + 8, yDot(-90) + (cut(-90) ? 6 : -4), { size: 12, color: 'inkMid', anchor: cut(-90) ? 'nw' : 'sw', avoid: true });
       }
       g.pickArea('angle', v.rect, { view: v, axis: 'x', snap: 15, accept: [-180, 180] });
     }
@@ -6422,7 +6436,7 @@ const cgSteps = [
   {
     sel: "#box-circulation",
     mode: "hide",
-    title: "Circulation strength",
+    title: "Vortex strength κ",
     text: "Adds a swirl round the pier: positive is counter-clockwise, negative clockwise."
   },
   {
