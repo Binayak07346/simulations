@@ -2045,7 +2045,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>400 g/m</td><td>5.0 m/s</td><td>12.6 mJ/m</td><td>2.00 kg/s</td><td>63.2 mW</td></tr>
 </tbody>
 </table>
-<p class="ps-note">At A = 2.0 cm and f = 2.0 Hz. The strip and the graph rescale with each setting, so compare runs by their labelled values.</p>
+<p class="ps-note">At A = 2.0 cm and f = 2.0 Hz. The strip (0 to 20 mJ/m) and the graph (0 to 200 mW) keep one scale for every setting; anything above the top is cut flat under a zig-zag.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run a light string, μ = 25 g/m. <span class="ps-watch">Watch for: Wave speed 20.0 m/s, twice the default, but Average power only 15.8 mW, half of 31.6 mW.</span></div><button type="button" class="shell-btn seesim" data-show="light" data-live="Wave speed=#ro-speed|Average power=#ro-pavg">▶ Show me in the sim</button></div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Halve the frequency to 1.0 Hz and double the amplitude to 4.0 cm. <span class="ps-watch">Watch for: Average power still 31.6 mW, while the pulses on the graph come half as often.</span></div><button type="button" class="shell-btn seesim" data-show="trade" data-live="Average power=#ro-pavg|Wave speed=#ro-speed">▶ Show me in the sim</button></div>
 </section>
@@ -5700,6 +5700,17 @@ const SLOW = 1;          // string seconds per sim second at 1x: the speed pill 
 const WIN = 2;           // the graph's rolling window (s of string time)
 const XA = 2;            // where the wave-speed arrow picks up a hump (m)
 const PAL = { card: { dark: '#f7f9fc', light: '#f7f9fc' } };   // the graph card's own light ground (a light card in every setting)
+const U_TOP = 20;        // mJ/m at the energy strip's top tick: one scale for every setting (default peak 6.3 mJ/m)
+const P_TOP = 200;       // mW at the power graph's top tick: one scale for every setting (default peak 63 mW)
+const V_REF = 0.3;       // m/s drawn as the full arrow length in the meter card (default peak 0.25 m/s)
+const F_REF = 0.3;       // N drawn as the full arrow length in the meter card (default peak 0.25 N)
+// a small zig-zag over a stretch that runs off the top of its scale
+function zigzag(g, xa, xb, y, color) {
+  const pts = []; let up = true;
+  for (let x = xa; x < xb; x += 4) { pts.push([x, y + (up ? -3 : 3)]); up = !up; }
+  pts.push([xb, y + (up ? -3 : 3)]);
+  g.path(pts, { color: color || 'ink', width: 1.5 });
+}
 
 function phys(p) {
   const A = p.amp / 100, f = p.freq, mu = p.mu / 1000, w = 2 * Math.PI * f;
@@ -5800,23 +5811,29 @@ Kit.sim({
       const Hs = avail * 0.24, yS = top0 + Hs, gapH = avail * 0.09, hU = avail * 0.43;
       const yU0 = top0 + avail, yUt = yU0 - hU;
       const G = 0.92 * Hs / AMAX;                       // px per metre of sideways displacement
-      // mJ/m at the strip's top: sized for this run's peak in 1-2-5 steps, so the humps always fill 35-87% of the strip
-      const uScale = ladder(1.15 * ph.uPeak * 1000);
-      const uY = (uMJ) => yU0 - hU * uMJ / uScale;
+      // mJ/m at the strip's top tick: one fixed scale for every setting; a hump above it is cut flat and marked
+      const uScale = U_TOP, hTop = hU * 0.86;
+      const uY = (uMJ) => yU0 - hTop * Math.min(uMJ, uScale) / uScale;
 
       // ---- the energy strip (same x axis as the string)
       g.region('energy strip', { x: X0 - 48, y: yUt - 18, w: X15 - X0 + 48, h: hU + 18 });
       if (t > 0) {
-        const pts = [], ptsK = [], n = Math.max(80, Math.ceil((X15 - X0) / 2));
+        const pts = [], ptsK = [], cut = [], n = Math.max(80, Math.ceil((X15 - X0) / 2));
         for (let i = 0; i <= n; i++) {
           const x = L_SHOW * i / n, m = pointAt(ph, x, t);
-          pts.push([X(x), uY(m.u * 1000)]); ptsK.push([X(x), uY(m.K * 1000)]);
+          pts.push([X(x), uY(m.u * 1000)]); ptsK.push([X(x), uY(m.K * 1000)]); cut.push(m.u * 1000 > uScale);
         }
         ctx.save(); ctx.globalAlpha = 0.85;
         g.polygon([[X0, yU0]].concat(pts, [[X15, yU0]]), { fill: 'series2' });
         g.polygon([[X0, yU0]].concat(ptsK, [[X15, yU0]]), { fill: 'series1' });
         ctx.restore();
         g.path(pts, { color: 'series2', width: 1.5 });
+        for (let i = 0; i <= n; i++) {           // each stretch above the top tick: a zig-zag just over its flat top
+          if (!cut[i]) continue;
+          let j = i; while (j < n && cut[j + 1]) j++;
+          zigzag(g, pts[i][0], Math.max(pts[j][0], pts[i][0] + 4), uY(uScale) - 7, 'ink');
+          i = j;
+        }
       }
       // its scale (mJ/m) and baseline
       g.line(X0, yUt, X0, yU0, { color: 'axis', width: 1 });
@@ -5875,7 +5892,7 @@ Kit.sim({
       let nh = Math.floor((vt - XA) / half); if (!(nh > 0)) nh = 0;
       const xh = vt - nh * half;
       const aLen = Math.max(22, Math.min(96, ph.v * 4.8));
-      const yA = uY(ph.uPeak * 1000) - 14;
+      const yA = uY(ph.uPeak * 1000) - (ph.uPeak * 1000 > uScale ? 21 : 14);
       const showA = t > 0 && xh > 0.15 && xh <= L_SHOW;
       const ax = showA ? X(xh) : X(XA);
       g.region('wave speed arrow', { x: ax - aLen / 2 - 4, y: yA - 10, w: aLen + 8, h: 20 });
@@ -5907,9 +5924,18 @@ Kit.sim({
       g.circle(pcx, pcy, 7, { color: 'ink' });
       g.dot(pcx, pcy, 3, 'ink');
       const Lmax = ch * 0.36;
-      const vS = ladder(1.15 * ph.w * ph.A), fS = ladder(1.15 * ph.Z * ph.w * ph.A);
-      g.arrow(pcx + 22, pcy, pcx + 22, pcy - Lmax * mp.vel / vS, { color: 'good', width: 3, head: 10 });
-      g.arrow(pcx - 22, pcy, pcx - 22, pcy - Lmax * mp.F / fS, { color: 'bad', width: 3, head: 10 });
+      // one fixed scale each (V_REF, F_REF drawn Lmax long); longer arrows stop at 1.06 Lmax with a double-bar break
+      const capArrow = (ax0, val, ref, col) => {
+        const raw = Lmax * val / ref, Lc = Lmax * 1.06, len = Math.max(-Lc, Math.min(Lc, raw));
+        g.arrow(ax0, pcy, ax0, pcy - len, { color: col, width: 3, head: 10 });
+        if (Math.abs(raw) > Lc) {
+          const ym = pcy - len * 0.45;
+          g.line(ax0 - 7, ym + 1, ax0 + 7, ym - 3, { color: 'ink', width: 1.5 });
+          g.line(ax0 - 7, ym + 5, ax0 + 7, ym + 1, { color: 'ink', width: 1.5 });
+        }
+      };
+      capArrow(pcx + 22, mp.vel, V_REF, 'good');
+      capArrow(pcx - 22, mp.F, F_REF, 'bad');
       g.label('power meter', cx0 + 12, cy0 + 15, { anchor: 'w', size: 13, color: 'ink' });
       g.label('P = ' + sig(mp.P * 1000) + ' mW', cx0 + 12, cy0 + ch - 15, { anchor: 'w', size: 12, font: 'mono', color: 'ink' });
       g.region('meter card', { x: cx0, y: cy0, w: cw, h: ch });
@@ -5929,12 +5955,11 @@ Kit.sim({
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the card's light ground, so the canvas is never left transparent or dark
       const ph = phys(p);
       const kept = kit.kept && kit.kept.p ? phys(kit.kept.p) : null;
-      // sized for this run's peak in 1-2-5 steps, so the trace always fills 35-87% of the height; a kept run always fits
-      const peak = Math.max(ph.pPeak, kept ? kept.pPeak : 0) * 1000;
-      const L = ladder(1.15 * peak);
+      // one fixed scale for every setting (and the kept run); power above the top tick is cut flat and marked
+      const L = P_TOP, capP = (y) => Math.min(y, L);
       const x0 = Math.max(0, s.t - WIN), x1 = x0 + WIN;
       const r = g.inset(null, 14, 16, 46, 62);
-      const v = g.view({ x0, x1, y0: -0.15 * L, y1: L }, r);
+      const v = g.view({ x0, x1, y0: -0.15 * L, y1: 1.12 * L }, r);
       g.axes(v, {
         x: { step: 0.5, labels: 0.5, decimals: 1, title: 'time (s)' },
         y: { labels: [0, L / 2, L], format: (y) => tick(y), title: 'power (mW)', grid: L / 2 },
@@ -5943,7 +5968,7 @@ Kit.sim({
       g.region('power trace', v.rect);
 
       // the average for these settings
-      const yAvg = v.y(ph.pAvg * 1000);
+      const yAvg = v.y(capP(ph.pAvg * 1000));
       g.line(v.x(x0), yAvg, v.x(x1), yAvg, { color: 'neutral', width: 1.5, dash: [6, 5] });
       g.label('average', v.x(x0) + 4, yAvg - 3, { anchor: 'sw', size: 12, color: 'muted', backing: true });
       g.region('average power line', { x: v.rect.x, y: yAvg - 7, w: v.rect.w, h: 14 });
@@ -5952,18 +5977,27 @@ Kit.sim({
       if (kept) {
         const shift = 5 / Math.max(1e-6, v.x(x0 + 1) - v.x(x0));
         const st = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}, { x0, x1, samplesPerPx: 2 });
-        g.plot(v, (tt) => powerAtMeter(kept, tt - shift), st);
+        g.plot(v, (tt) => capP(powerAtMeter(kept, tt - shift)), st);
         if (g.drewKept) g.drewKept(v.rect);
       }
 
       // this run, generated as it goes
       if (s.t > 0) {
-        g.plot(v, (tt) => powerAtMeter(ph, tt), { x0, x1: s.t, color: 'primary', width: 2.5, samplesPerPx: 3 });
-        if (s.t >= ph.tau && ph.tau >= x0) {
-          g.dot(v.x(ph.tau), v.y(ph.pPeak * 1000), 5, 'primary');
-          g.label('wave arrives', v.x(ph.tau) - 8, v.y(ph.pPeak * 1000), { anchor: 'e', size: 12, color: 'primary', backing: true });
+        g.plot(v, (tt) => capP(powerAtMeter(ph, tt)), { x0, x1: s.t, color: 'primary', width: 2.5, samplesPerPx: 3 });
+        if (ph.pPeak * 1000 > L) {               // each stretch above the top tick: a zig-zag just over its flat top
+          const n = Math.max(2, Math.ceil(v.x(s.t) - v.x(x0)));
+          let a = null;
+          for (let i = 0; i <= n; i++) {
+            const tt = x0 + (s.t - x0) * i / n, over = powerAtMeter(ph, tt) > L;
+            if (over && a === null) a = v.x(tt);
+            if (a !== null && (!over || i === n)) { zigzag(g, a, Math.max(v.x(tt), a + 4), v.y(L) - 7, 'primary'); a = null; }
+          }
         }
-        g.dot(v.x(s.t), v.y(q.powerNowMW), 4.5, 'primary', true);
+        if (s.t >= ph.tau && ph.tau >= x0) {
+          g.dot(v.x(ph.tau), v.y(capP(ph.pPeak * 1000)), 5, 'primary');
+          g.label('wave arrives', v.x(ph.tau) - 8, v.y(capP(ph.pPeak * 1000)), { anchor: 'e', size: 12, color: 'primary', backing: true });
+        }
+        g.dot(v.x(s.t), v.y(capP(q.powerNowMW)), 4.5, 'primary', true);
       }
     },
   },

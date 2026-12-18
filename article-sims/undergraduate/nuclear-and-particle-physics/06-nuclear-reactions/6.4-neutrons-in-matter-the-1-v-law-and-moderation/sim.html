@@ -2024,8 +2024,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><b>Carbon:</b> about 115 small bites average out. The spread is about 6.5 collisions, about 6% of the average. Next to its average, hydrogen's spread is about four times carbon's.</li>
 </ul>
 <p class="ps-note">The readout's ln(E<sub>i</sub>/E<sub>f</sub>)/ξ is the textbook average. Many runs average about one collision more (about 19 in hydrogen, 116 in carbon), because the last collision usually takes the neutron past 0.025 eV, not exactly onto it.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>50 neutrons in hydrogen. <span class="ps-watch">Watch for: the staircases reaching the dashed thermal line at widely different collision numbers.</span></div><button type="button" class="shell-btn seesim" data-show="crowdH" data-live="Collisions so far=#ro-count|Average count expected=#ro-avgcount">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>50 neutrons in carbon. <span class="ps-watch">Watch for: the staircases reaching the thermal line close together, near their average.</span></div><button type="button" class="shell-btn seesim" data-show="crowdC" data-live="Collisions so far=#ro-count|Average count expected=#ro-avgcount">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>50 neutrons in hydrogen. <span class="ps-watch">Watch for: the staircases reaching the dashed thermal line at widely different collision numbers, some after two or three times as many as others.</span></div><button type="button" class="shell-btn seesim" data-show="crowdH" data-live="Collisions so far=#ro-count|Average count expected=#ro-avgcount">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>50 neutrons in carbon. <span class="ps-watch">Watch for: the staircases reaching the thermal line close together, all within about 20 collisions of their average.</span></div><button type="button" class="shell-btn seesim" data-show="crowdC" data-live="Collisions so far=#ro-count|Average count expected=#ro-avgcount">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · WHERE IT MATTERS ============ -->
@@ -5672,6 +5672,7 @@ const YTH = Math.log10(ETH), Y0 = Math.log10(E0), YLO = -2.3, YHI = 6.75;
 const KAP = Math.log(4) / LNR, NORM = (Math.exp(KAP * LNR) - 1) / (KAP * LNR), DMEAN = 1.15;   // drawn speed falls 4x from 2 MeV to thermal
 const NAMES = { 1: 'hydrogen', 2: 'deuterium', 12: 'carbon', 16: 'oxygen', 238: 'uranium' };
 const PAL = { card: { light: '#f6f8fb', dark: '#eef2f7' } };   // the graph card's light paper, in every theme
+const XMAX = 200;   // the ladder's collisions axis, the same for every nucleus mass (longer ladders run off its right edge)
 
 // THE physics, in one place: r, ξ, the average count and the ladder's axis for nucleus mass A (u)
 function phys(A) {
@@ -5778,6 +5779,7 @@ const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
 function stairs(v, Es, count, wpx) {
   const ly = (E) => v.y(Math.max(YLO, Math.log10(Math.max(E, 1e-9))));
+  count = Math.min(count, XMAX + 1);
   const st = Math.max(1, Math.ceil(count / Math.max(50, wpx)));
   const pts = [[v.x(0), ly(Es[0])]];
   let prev = 0;
@@ -5959,25 +5961,25 @@ Kit.sim({
       const A = Math.round(p.mass), K = phys(A), T = kit.tutor || {};
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the card's light paper
       const rect = g.inset(null, 16, 20, 50, 66);
-      const v = g.view({ x0: 0, x1: K.xMax, y0: YLO, y1: YHI }, rect);
+      const v = g.view({ x0: 0, x1: XMAX, y0: YLO, y1: YHI }, rect);
       const fy = (y) => (y === 6 ? '1 MeV' : y === 3 ? '1 keV' : y === 0 ? '1 eV' : y === -2 ? '10 meV' : '');
       let tstp = 1;
-      for (const e of [1, 10, 100, 1000, 10000]) { const hit = [1, 2, 2.5, 5].find((m) => K.xMax / (m * e) <= 4.5); if (hit) { tstp = hit * e; break; } }
-      const xt = []; for (let k = 0; k * tstp <= K.xMax + 1e-9; k++) xt.push(k * tstp);
+      for (const e of [1, 10, 100, 1000, 10000]) { const hit = [1, 2, 2.5, 5].find((m) => XMAX / (m * e) <= 4.5); if (hit) { tstp = hit * e; break; } }
+      const xt = []; for (let k = 0; k * tstp <= XMAX + 1e-9; k++) xt.push(k * tstp);
       g.axes(v, { x: { labels: xt, step: tstp, decimals: 0, title: 'collisions so far' },
                   y: { labels: [6, 3, 0, -2], format: fy, title: 'neutron energy' }, frame: 'box' });
       g.region('energy ladder', v.rect);
-      g.pickArea('collision count', v.rect, { view: v, axis: 'x', snap: 1, accept: [0, K.xMax] });
+      g.pickArea('collision count', v.rect, { view: v, axis: 'x', snap: 1, accept: [0, XMAX] });
 
       // the thermal energy
-      g.line(v.x(0), v.y(YTH), v.x(K.xMax), v.y(YTH), { color: 'neutral', width: 1.5, dash: [6, 5] });
-      g.label('thermal 0.025 eV', v.x(K.xMax) - 4, v.y(YTH) + 4, { size: 12, anchor: 'ne', color: 'muted' });
-      g.region('thermal line', { x: v.x(0), y: v.y(YTH) - 6, w: v.x(K.xMax) - v.x(0), h: 12 });
+      g.line(v.x(0), v.y(YTH), v.x(XMAX), v.y(YTH), { color: 'neutral', width: 1.5, dash: [6, 5] });
+      g.label('thermal 0.025 eV', v.x(XMAX) - 4, v.y(YTH) + 4, { size: 12, anchor: 'ne', color: 'muted' });
+      g.region('thermal line', { x: v.x(0), y: v.y(YTH) - 6, w: v.x(XMAX) - v.x(0), h: 12 });
 
       // the average slope: ξ per collision (hidden while a prediction is open)
       const hideForPredict = !kit.free && (kit.step === 1 || kit.step === 2);
       if (T.averageLine !== false && !hideForPredict) {
-        const xe = Math.min(K.nPred, K.xMax), ye = Y0 - (Y0 - YTH) * xe / K.nPred;
+        const xe = Math.min(K.nPred, XMAX), ye = Y0 - (Y0 - YTH) * xe / K.nPred;
         g.line(v.x(0), v.y(Y0), v.x(xe), v.y(ye), { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 });
         g.label('average', v.x(xe * 0.62) + 6, v.y(Y0 - (Y0 - YTH) * xe * 0.62 / K.nPred) + 6, { size: 12, anchor: 'nw', color: 'muted', backing: true });
         g.region('average slope line', { x: v.x(0), y: v.y(Y0) - 4, w: Math.max(8, v.x(xe) - v.x(0)), h: v.y(ye) - v.y(Y0) + 8 });
@@ -6002,12 +6004,25 @@ Kit.sim({
       }
       ctx.restore();
 
+      // a break mark (gap and double slash) where a line runs past the axis end
+      const exits = [];
+      for (const n of s.ns) if (s.t >= n.rel && n.count > XMAX) exits.push(v.y(Math.max(YLO, Math.log10(Math.max(n.Es[XMAX], 1e-9)))));
+      if (T.averageLine !== false && !hideForPredict && K.nPred > XMAX) exits.push(v.y(Y0 - (Y0 - YTH) * XMAX / K.nPred));
+      const marks = [];
+      for (const y of exits) if (!marks.some((m) => Math.abs(m - y) < 14)) marks.push(y);
+      const bx = v.x(XMAX);
+      for (const y of marks) {
+        g.rect(bx - 6, y - 8, 12, 16, { fill: PAL.card });
+        g.line(bx - 6, y + 6, bx - 1, y - 6, { color: 'ink', width: 1.5 });
+        g.line(bx + 1, y + 6, bx + 6, y - 6, { color: 'ink', width: 1.5 });
+      }
+
       // the current rung and, for one neutron, the thermal event on the trace
       const fn = s.ns[q.follow] || s.ns[0];
-      const cx = v.x(Math.min(fn.count, K.xMax)), cy = v.y(clamp(Math.log10(Math.max(fn.E, 1e-9)), YLO, YHI));
+      const cx = v.x(Math.min(fn.count, XMAX)), cy = v.y(clamp(Math.log10(Math.max(fn.E, 1e-9)), YLO, YHI));
       g.dot(cx, cy, 5, 'primary', true);
       g.region('current rung', { x: cx - 8, y: cy - 8, w: 16, h: 16 });
-      if (N === 1 && fn.thermal && fn.countTh <= K.xMax) {
+      if (N === 1 && fn.thermal && fn.countTh <= XMAX) {
         g.dot(v.x(fn.countTh), v.y(YTH), 5, 'primary', true);
         g.label('thermal', v.x(fn.countTh), v.y(YTH) - 8, { size: 12, anchor: 's', color: 'primary', backing: true });
       }

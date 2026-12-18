@@ -5824,7 +5824,7 @@ Kit.sim({
       g.region('outer circle', { x: ox - rc, y: oy - rc, w: 2 * rc, h: 2 * rc });
 
       const p1x = v.x(q.z1x), p1y = v.y(q.z1y), px = v.x(q.zx), py = v.y(q.zy);
-      const a1 = phys(p, s.t).a1, a2 = phys(p, s.t).a2;
+      const a1 = phys(p, s.t).a1, a2 = phys(p, s.t).a2, th = phys(p, s.t).theta;
 
       // projection of the resultant onto the real axis: the displacement x
       g.line(px, py, px, oy, { color: 'neutral', width: 1, dash: [6, 5] });
@@ -5839,11 +5839,11 @@ Kit.sim({
       const ext = v.len(0.7);
       g.line(p1x, p1y, p1x + ext * Math.cos(a1), p1y - ext * Math.sin(a1), { color: 'neutral', width: 1, dash: [3, 4] });
       const ra = v.len(0.38);
-      g.angle(p1x, p1y, ra, -a1, -a2, { color: 'inkMid', width: 1.8 });
+      // θ swept counterclockwise from phasor 1's direction to phasor 2, through the full 0 to 2π the graph plots
+      g.arc(p1x, p1y, ra, -a1, -a1 - th, { color: 'inkMid', width: 1.8, ccw: true });
       // the θ label: on the arc's bisector, or off to the side of the shafts when the arrows nearly line up
-      const dTh = Math.atan2(Math.sin(a2 - a1), Math.cos(a2 - a1));
-      const small = Math.abs(dTh) < 0.3;
-      const la = small ? a1 + Math.PI / 2 : a1 + dTh / 2, lr = small ? ra + 18 : ra + 12;
+      const small = th < 0.3 || th > TWO_PI - 0.3;
+      const la = small ? a1 + Math.PI / 2 : a1 + th / 2, lr = small ? ra + 18 : ra + 12;
       g.label('θ', p1x + lr * Math.cos(la), p1y - lr * Math.sin(la), { anchor: 'c', size: 13, color: 'inkMid', backing: true });
       const rr = ra + 30;
       g.region('angle between arrows', { x: p1x - rr, y: p1y - rr, w: 2 * rr, h: 2 * rr });

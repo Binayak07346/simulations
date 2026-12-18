@@ -5861,9 +5861,9 @@ Kit.sim({
             const X = v.x(dx + a * L), Y = v.y(dy + b * L);
             if (Math.hypot(X - cx, Y - cy) > Rw + rD) continue;
             g.ball(X, Y, rD, { color: 'series1', shadow: false });
-            if (a === 0 && b === 0 && s.lit[j] >= 0) {
-              const age = s.t - s.lit[j];
-              if (age >= 0 && age < FADE) lit.push([X, Y, 1 - age / FADE]);
+            if (a === 0 && b === 0) {
+              const rj = Math.hypot(dx, dy);   // lit only while its centre is inside the ring in this picture
+              if (rj >= rIn && rj < rOut) lit.push([X, Y, 1]);
             }
           }
         }
@@ -5876,7 +5876,7 @@ Kit.sim({
       g.circle(cx, cy, rMid * ppn, { color: 'primary', width: Math.max(3, (rOut - rIn) * ppn), alpha: 0.9 });
       g.region('counting ring', { x: cx - rOut * ppn - 4, y: cy - rOut * ppn - 4, w: 2 * rOut * ppn + 8, h: 2 * rOut * ppn + 8 });
 
-      // disks whose centres just crossed the ring, clipped to the same window as the sheet
+      // disks whose centres are inside the ring now, clipped to the same window as the sheet
       ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, Rw, 0, 2 * Math.PI); ctx.clip();
       for (const [X, Y, al] of lit) {
         ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, al));

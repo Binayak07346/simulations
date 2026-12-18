@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A flat slice, 94 cm across, through the space around a fixed point charge. Purple lines are the radial field lines, and the thick blue arrow is the force q₀E on the test charge, which flips with the sign of q₀. Teal dashed circles are equipotentials at ±25, ±50, ±100, ±200 and ±400 V, each with its voltage. The solid teal circle passes through the test charge, and a corner mark shows the field line crossing it. A cm ruler runs along the test charge's line. The bar on the right splits the test charge's energy into potential energy q<sub>0</sub>V (amber) and kinetic energy (green). The dashed line on the bar marks their sum. The graph card plots V and E against distance, with a dot at the test charge.</dd>
-  <dt>Controls</dt><dd>Source charge sets the fixed charge, from −5 to +5 nC. Probe distance sets where the test charge starts, from 5 to 40 cm. Test charge sets its charge, from −2 to +2 nC. Changing any of them returns the run to its start, paused. ▶ Play releases the test charge from rest. The run stops at the 45 cm edge, or 1 cm from the source.</dd>
+  <dt>Controls</dt><dd>Source charge sets the fixed charge, from −5 to +5 nC. Probe distance sets where the test charge starts, from 5 to 40 cm. Test charge sets its charge, from −2 to +2 nC. Changing any of them returns the run to its start, paused. ▶ Play releases the test charge from rest. The run stops at the 45 cm edge, or when the test charge touches the source (centres 3.3 cm apart).</dd>
   <dt>Measured</dt><dd>V, E, U = q<sub>0</sub>V and the kinetic energy are all taken at the test charge's current place, with 1/(4πε<sub>0</sub>) = 8.99×10⁹ N·m²/C². The test charge has an assumed mass of 6 mg and no weight. Its motion is integrated in time (RK4), and E<sub>k</sub> + q<sub>0</sub>V stays fixed.</dd>
 </dl></div>
     </div>
@@ -1915,7 +1915,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td><b>Speed</b></td><td>Plays the motion faster or slower on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>↻ Reset</b></td><td>Returns every control to its starting value.</td><td>top bar</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Moving any slider returns the run to its start, paused. Fixed: 1/(4πε₀) = 8.99×10⁹ N·m²/C²; the test charge has a mass of 6 mg and no weight; a run ends at the 45 cm edge or 1 cm from the source.</p>
+<p class="ps-note">Moving any slider returns the run to its start, paused. Fixed: 1/(4πε₀) = 8.99×10⁹ N·m²/C²; the test charge has a mass of 6 mg and no weight; the source ball has a radius of 2 cm and the test ball 1.3 cm; a run ends at the 45 cm edge or when the two balls touch, 3.3 cm apart.</p>
 </section>
 
 <!-- ============ 03 · 1/r AGAINST 1/r² ============ -->
@@ -2005,7 +2005,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">06</span><h3>A released charge trades U for kinetic energy</h3></div>
 <p class="ps-p">Released from rest, the test charge feels the force q₀E along its radial line. Energy is conserved: E<sub>k</sub> + q₀V stays at its starting value, the dashed line on the energy bar. So the charge always moves the way its U falls.</p>
 <p class="ps-p">A +1 nC charge released 10 cm from +1 nC is pushed outward, toward lower V. At the 45 cm edge its U has dropped from 89.9 nJ to 20.0 nJ, and E<sub>k</sub> is 69.9 nJ.</p>
-<p class="ps-p">A −1 nC charge is pulled inward, toward higher V. Its U = q₀V is negative, and a higher V makes it more negative. It ends 1 cm from the source with U ≈ −899 nJ and E<sub>k</sub> ≈ 809 nJ: the sum is still −89.9 nJ.</p>
+<p class="ps-p">A −1 nC charge is pulled inward, toward higher V. Its U = q₀V is negative, and a higher V makes it more negative. It ends touching the source, 3.3 cm from its centre, with U ≈ −272.4 nJ and E<sub>k</sub> ≈ 182.5 nJ: the sum is still −89.9 nJ.</p>
 <div class="fig f3">
 <svg viewBox="0 0 300 175" role="img" aria-label="Energy bars for a positive test charge: at release all potential energy, 89.9 nanojoules; at the 45 cm edge 20.0 nanojoules potential and 69.9 nanojoules kinetic, under the same dashed total line">
 <rect x="70" y="40.1" width="36" height="107.9" class="pf-am" fill="#c97a00"/>
@@ -5671,7 +5671,8 @@ window.__SIM_MANIFEST = {"title":"Point Charge Potential Map","time":{"mode":"co
 // Physics of one fixed point charge, in ONE place used by derive() and both painters (SI inside, display units out).
 const KC = 8.99e9;                       // 1/(4πε0), N·m²/C²
 const MASS = 6e-6;                       // kg: the test charge's assumed mass (6 mg); no weight, no drag
-const R_EDGE = 0.45, R_STOP = 0.01;      // m: the run ends at the view's edge or 1 cm from the source
+const SRC_RAD = 0.02, TC_RAD = 0.013;   // m: the radii of the two charged balls as drawn
+const R_EDGE = 0.45, R_STOP = SRC_RAD + TC_RAD;   // m: the run ends at the view's edge or when the two balls touch (centres 3.3 cm apart)
 const H = 0.47;                          // m: half-width of the mapped square
 const LEVELS = [25, 50, 100, 200, 400];  // V: equipotentials drawn, with the source's sign
 let RUN_ENDS = 0;                        // sim-level counter: runs that reached their end (no run resets it)
@@ -5801,7 +5802,9 @@ Kit.sim({
       const L = (m) => v.len(m), X0 = v.x(0), Y0 = v.y(0);
       const sq = { x: v.x(-H), y: v.y(H), w: L(2 * H), h: L(2 * H) };
       const sgn = Math.sign(p.q);
-      const srcR = Math.max(L(0.02), 16), tcR = Math.max(L(0.013), 12);
+      const srcR0 = Math.max(L(SRC_RAD), 16), tcR0 = Math.max(L(TC_RAD), 12);
+      const fitK = Math.min(1, L(s.r) / (srcR0 + tcR0));  // the two balls never overlap: at the stop they just touch
+      const srcR = srcR0 * fitK, tcR = tcR0 * fitK;
       const showLevels = !T.hideLevels && (kit.free || kit.step !== 1);
       const cx = v.x(s.r), cy = Y0;
 

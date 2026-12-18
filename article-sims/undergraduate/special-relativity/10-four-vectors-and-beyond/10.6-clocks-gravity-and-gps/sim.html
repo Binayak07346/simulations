@@ -5844,8 +5844,9 @@ Kit.sim({
       g.reserve(colL, y, colW, hC);
       T('gain so far', colL + 10, y + 13);
       const pTop = y + 46, pBot = y + hC - 32, pH = pBot - pTop;
-      // one scale for both bars, set by this radius: a full day's larger term fills 85% of its half of the card
-      const mDay = Math.max(1, Math.abs(q.heightPerDay), Math.abs(q.speedPerDay));
+      // one fixed scale for both bars at every radius: the largest full-day term the slider allows (the height gain at the
+      // widest orbit) fills 85% of its half of the card
+      const mDay = Math.max(Math.abs(phys(R_MAX).heightPerDay), Math.abs(phys(R_MIN).speedPerDay));
       const per = (pH / 2) * 0.85 / mDay, y0 = pTop + pH / 2;
       const b1 = colL + colW * 0.3, b2 = colL + colW * 0.7, bw = colW * 0.28;
       g.line(colL + 10, y0, colL + colW - 10, y0, { color: ink, width: 1.5 });

@@ -5869,8 +5869,8 @@ Kit.sim({
       g.path(vase, { color: 'inkMid', width: 1.5 });
       g.region('electron sea', { x: cx - W, y: top, w: 2 * W, h: H });
 
-      // occupied states per energy: g(E) f(E), mirrored about the centre
-      const Etop = Math.min(EMAX, rv > 0 && kT > 0 ? EF + 9 * kT : EF);
+      // occupied states per energy: g(E) f(E), measured from the sea's left edge (how full each energy is)
+      const Etop = Math.min(EMAX, rv > 0 && kT > 0 ? EF + 4 * kT : EF);
       let Es = [];
       for (let k = 0; k <= 200; k++) { Es.push(Etop * k / 200); Es.push(Etop * (k / 200) * (k / 200)); }
       if (kT > 0 && rv > 0) for (let k = -90; k <= 90; k++) { const E = EF + k * 0.1 * kT; if (E >= 0 && E <= Etop) Es.push(E); }
@@ -5878,24 +5878,23 @@ Kit.sim({
       if (EF <= Etop) Es.push(EF);
       Es.sort((a, b) => a - b);
       Es = Es.filter((E, k) => k === 0 || E - Es[k - 1] > 1e-9);
-      const occL = Es.map((E) => [cx - half(E) * fd(E), v.y(E)]);
-      const occR = Es.map((E) => [cx + half(E) * fd(E), v.y(E)]).reverse();
-      const outline = occL.concat(occR);
-      fillPts(ctx, outline, g.rgba('primary', 0.08));
+      const fillX = (E, f) => cx - half(E) + 2 * half(E) * f;
+      const edgeL = Es.map((E) => [cx - half(E), v.y(E)]);
+      const prof = Es.map((E) => [fillX(E, fd(E)), v.y(E)]);
+      fillPts(ctx, edgeL.concat(prof.slice().reverse()), g.rgba('primary', 0.08));
+      const outline = edgeL.filter((pt, k) => Es[k] <= EF).reverse().concat(prof);
 
       // the slivers warming moved: holes just below E_F, electrons just above
       if (rv > 0 && kT > 0) {
-        const Elo = Math.max(0, EF - 8 * kT), Ehi = Math.min(EMAX, EF + 8 * kT), M = 80;
+        const Elo = Math.max(0, EF - 4 * kT), Ehi = Math.min(EMAX, EF + 4 * kT), M = 80;
         const below = [], above = [];
         for (let k = 0; k <= M; k++) { below.push(Elo + (EF - Elo) * k / M); above.push(EF + (Ehi - EF) * k / M); }
         const col = g.rgba('series2', 0.42 * rv);
-        for (const sg of [-1, 1]) {
-          const poly = below.map((E) => [cx + sg * half(E), v.y(E)])
-            .concat(below.slice().reverse().map((E) => [cx + sg * half(E) * fFD(E, EF, kT), v.y(E)]));
-          fillPts(ctx, poly, col);
-        }
-        const exc = above.map((E) => [cx - half(E) * fFD(E, EF, kT), v.y(E)])
-          .concat(above.slice().reverse().map((E) => [cx + half(E) * fFD(E, EF, kT), v.y(E)]));
+        const holes = below.map((E) => [cx + half(E), v.y(E)])
+          .concat(below.slice().reverse().map((E) => [fillX(E, fFD(E, EF, kT)), v.y(E)]));
+        fillPts(ctx, holes, col);
+        const exc = above.map((E) => [cx - half(E), v.y(E)])
+          .concat(above.slice().reverse().map((E) => [fillX(E, fFD(E, EF, kT)), v.y(E)]));
         fillPts(ctx, exc, col);
       }
 

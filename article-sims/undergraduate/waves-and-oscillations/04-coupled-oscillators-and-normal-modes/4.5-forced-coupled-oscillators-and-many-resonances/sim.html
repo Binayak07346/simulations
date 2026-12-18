@@ -5912,8 +5912,8 @@ Kit.sim({
       }
 
       k2.mat.paint(g.ctx, 'steel', { x: b1[0] - r - 5, y: b1[1] - r * 0.32, w: 7, h: r * 0.64 }, { shape: 'rect', axis: 'v' });   // the magnet the coil pushes
-      // the forces on bob 1, on one scale: the push F0 cos ωt and the spring's pull k(x2 − x1)
-      const span = 0.8 * (P2 - P1 - 2 * r), fLen = Math.max(16, Math.min(Math.max(56, Lpx * 0.17), span / rmax(p.k, p.b))), maxLen = Math.max(fLen * 1.5, span);
+      // the forces on bob 1, on one fixed scale for every setting: F0 is always 56 px; the push F0 cos ωt and the spring's pull k(x2 − x1)
+      const span = 0.8 * (P2 - P1 - 2 * r), fLen = 56, maxLen = Math.max(fLen * 1.5, Math.min(span, fLen * 2.2));
       const yA = b1[1] - r - 8, yB = b1[1] - r - 22;   // above the bob, clear of the spring's coils
       const arr = (len, y, role) => {
         if (Math.abs(len) < 1.5) return;
@@ -5926,7 +5926,7 @@ Kit.sim({
       if (p.k > 0) {
         const pl = Math.max(-maxLen, Math.min(maxLen, q.springPullN / F0 * fLen));
         arr(pl, yB, 'secondary');
-        if (Math.abs(q.springPullN / F0 * fLen) > maxLen) {   // capped (only at the lightest damping): a break mark says so
+        if (Math.abs(q.springPullN / F0 * fLen) > maxLen) {   // a pull longer than the fixed maximum is capped: a break mark says so
           const xe = b1[0] + pl - Math.sign(pl) * 18;
           g.line(xe - 4, yB + 6, xe + 2, yB - 6, { color: 'ink', width: 1.5 });
           g.line(xe + 1, yB + 6, xe + 7, yB - 6, { color: 'ink', width: 1.5 });

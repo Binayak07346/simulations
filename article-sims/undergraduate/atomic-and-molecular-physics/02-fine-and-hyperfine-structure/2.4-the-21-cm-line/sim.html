@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The galaxy's disk seen from above against dark space: the galactic center, the Sun 8 kpc from it with its velocity arrow, hydrogen clouds on circular orbits out to 15 kpc, green orbital velocity arrows at 3, 6, 9, 12 and 15 kpc showing the rotation law, and the line of sight leaving the Sun at the angle from the center's direction. The view turns with the Sun, so the Sun stays below the center and the clouds drift by at their speed relative to it. A dashed circle touches the line at the tangent point. On Play a scan point sweeps out along the line, with the local gas velocity arrow (green) and its part along the line (cyan); the swept line and the clouds on it are tinted red where the gas recedes and blue where it approaches. The graph card records the 21 cm profile: intensity against velocity along the line, with the frequency shift in kHz along the top.</dd>
+  <dt>On screen</dt><dd>The galaxy's disk seen from above against dark space: the galactic center, the Sun 8 kpc from it with its velocity arrow, hydrogen clouds on circular orbits out to 15 kpc, green orbital velocity arrows at 3, 6, 9, 12 and 15 kpc showing the rotation law, and the line of sight leaving the Sun at the angle from the center's direction. The view turns with the Sun, so the Sun stays below the center and the clouds drift by at their speed relative to it. A dashed circle touches the line at the tangent point. On Play a scan point sweeps out along the line, with the local gas velocity arrow (green) and its velocity along the line relative to the Sun (cyan, toward the Sun when the gas approaches); the swept line and the clouds on it are tinted red where the gas recedes and blue where it approaches. The graph card records the 21 cm profile: intensity against velocity along the line, with the frequency shift in kHz along the top.</dd>
   <dt>Controls</dt><dd>Angle swings the line of sight from 15° to 90° away from the direction of the center. Rotation law picks how the orbit speed depends on radius: flat (220 km/s everywhere), Keplerian (all the mass at the center) or a rigid wheel. Changing either starts the run again, paused. ▶ Play moves the scan point out along the line until it leaves the gas at 15 kpc.</dd>
   <dt>Measured</dt><dd>Velocity along the line is the gas velocity's part along the line minus the Sun's own part, v<sub>r</sub> = R<sub>sun</sub> sin l (v<sub>rot</sub>/R − v<sub>sun</sub>/R<sub>sun</sub>), positive when the gas recedes. Intensity is the path length of uniform gas per km/s of velocity, smoothed by a 2.5 km/s line width. Frequency shift is −f<sub>0</sub> v<sub>r</sub>/c with f<sub>0</sub> = 1420.4 MHz, about 4.74 kHz per km/s. R<sub>sun</sub> = 8 kpc, v<sub>sun</sub> = 220 km/s.</dd>
 </dl></div>
@@ -1952,7 +1952,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <text x="118" y="92" font-size="9" fill="#2f9e5c" class="h21-grt" text-anchor="end">v rot (R)</text>
 <text x="134" y="80" font-size="9" fill="#1a9bb0" class="h21-cyt" text-anchor="end">along the line</text>
 </svg>
-<div class="cap">At 30°: a cloud at distance d along the line, on an orbit of radius R. Green: orbital velocities; cyan: the cloud's part along the line.</div>
+<div class="cap">At 30°: a cloud at distance d along the line, on an orbit of radius R. Green: orbital velocities; cyan: the cloud's own part along the line, before the Sun's part is taken off.</div>
 </div>
 <ul class="pts">
 <li>R<sub>⊙</sub> sin l is how close the line comes to the center. Divided by R, it is the share of the cloud's speed that points along the line.</li>
@@ -1960,7 +1960,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li>Gas next to the Sun turns with it, so its v<sub>r</sub> is close to 0.</li>
 <li>At distance d along the line, R² = R<sub>⊙</sub>² + d² − 2R<sub>⊙</sub>d cos l.</li>
 </ul>
-<p class="ps-note">The cyan arrow is the gas's own part along the line; the readout then takes off the Sun's part, v<sub>⊙</sub> sin l.</p>
+<p class="ps-note">In the sim the cyan arrow at the scan point is v<sub>r</sub> itself: the gas's part along the line with the Sun's part, v<sub>⊙</sub> sin l, taken off, the same value as the readout.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sweep the line at 30° with flat rotation. <span class="ps-watch">Watch for: Velocity along the line starting at 0 km/s beside the Sun, and climbing as the Scan point's orbit shrinks below 8 kpc.</span></div><button type="button" class="shell-btn seesim" data-show="start" data-live="Velocity along the line=#ro-vr|Scan point's orbit=#ro-rg">▶ Show me in the sim</button></div>
 </section>
 
@@ -5717,7 +5717,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Hydrogen Line Rotation Profile","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"angle","type":"slider","label":"Angle","quantity":"angle","min":15,"max":90,"step":1,"default":30,"decimals":0,"unit":"°","help":"Swings the line of sight away from the direction of the galactic center.","group":"The line of sight","info":"Turns the beam away from the center's direction","domId":"p-angle"},{"id":"law","type":"segmented","label":"Rotation law","default":"flat","options":[{"value":"flat","label":"Flat"},{"value":"kepler","label":"Keplerian"},{"value":"rigid","label":"Rigid wheel"}],"help":"Chooses how orbit speed depends on radius: flat, Keplerian or a rigid wheel.","group":"The galaxy","info":"Sets how orbit speed changes with radius","domId":"p-law"}],"readouts":[{"id":"vr","label":"Velocity along the line","key":"vrScan","decimals":0,"unit":"km/s","highlight":true,"domId":"ro-vr","rowId":"row-vr"},{"id":"rg","label":"Scan point's orbit","key":"RScan","decimals":1,"unit":"kpc","domId":"ro-rg","rowId":"row-rg"},{"id":"peak","label":"Highest velocity so far","key":"vrPeak","decimals":0,"unit":"km/s","from":2,"domId":"ro-peak","rowId":"row-peak"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"profile","aspect":null}],"stage":[],"steps":[{"set":{"angle":30,"law":"flat"},"restart":true,"pause":true},{"set":{"angle":30,"law":"flat"},"restart":true,"pause":true},{"set":{"angle":30,"law":"flat"},"try":["play"]},{"set":{"angle":30,"law":"flat"},"play":true},{"set":{"angle":30,"law":"flat"},"restart":true,"pause":true},{"set":{"angle":30,"law":"flat"},"try":["law","play"]},{"set":{"angle":30,"law":"rigid"},"play":true},{"set":{"angle":30,"law":"flat"},"restart":true,"pause":true,"try":["angle"]}],"audit":null,"tutor":[{"id":"edgeLabel","type":"toggle","default":false,"what":"writes the edge velocity at the tangent point before the scan reaches it"},{"id":"hideTangent","type":"toggle","default":false,"what":"hides the tangent circle, the tangent point and its label"},{"id":"fullProfile","type":"toggle","default":false,"what":"draws the whole profile faintly, dashed, before the scan records it"}],"keep":{"canvas":"profile","readouts":["peak"]},"parts":[{"name":"gas disk","label":"gas disk","what":"The galaxy's disk seen from above, with hydrogen gas clouds drawn as dots on circular orbits."},{"name":"Sun's orbit","label":"Sun's orbit","what":"The circle the Sun travels around the galactic center, 8 kiloparsecs out."},{"name":"orbit speed arrows","label":"orbit speed arrows","what":"Arrows showing how fast gas orbits at different distances from the center under the chosen rotation law."},{"name":"galactic center","label":"galactic center","what":"The center of the galaxy, the point all the gas and the Sun orbit around."},{"name":"tangent circle","label":"tangent circle","what":"Dashed circle centered on the galactic center that just touches the line of sight at the tangent point."},{"name":"line of sight","label":"line of sight","what":"The radio telescope's beam from the Sun through the disk, tinted red where gas recedes and blue where it approaches."},{"name":"longitude angle","label":"longitude angle","what":"The galactic longitude of the line of sight, measured from the direction toward the galactic center."},{"name":"Sun","label":"Sun","what":"Our Sun, the observer's position, orbiting the galactic center along with the gas."},{"name":"Sun's velocity arrow","label":"Sun's velocity","what":"Arrow showing the Sun's own orbital velocity around the galactic center."},{"name":"tangent point","label":"tangent point","what":"The point on the line of sight closest to the galactic center, where gas moves straight along the line."},{"name":"velocity along the beam","label":"velocity along beam","what":"The part of the local gas velocity pointing along the line of sight, which causes the Doppler shift."},{"name":"gas velocity arrow","label":"gas velocity arrow","what":"Arrow showing the orbital velocity of the gas at the scan point's position."},{"name":"scan point","label":"scan point","what":"Bright marker sweeping outward from the Sun along the line of sight, sampling the gas there."},{"name":"profile graph","label":"21 cm profile","what":"Graph of received hydrogen line intensity against line-of-sight velocity, built up as the scan proceeds."},{"name":"right edge of the profile","label":"profile edge","what":"The sharp high-velocity edge of the profile, produced by gas piling up near the tangent point."},{"name":"current velocity dot","label":"current velocity dot","what":"Dot on the profile marking the line-of-sight velocity of gas at the scan point right now."}],"state":[{"key":"angleDeg","meaning":"galactic longitude of the line of sight","unit":"°"},{"key":"law","meaning":"chosen rotation law (flat, Keplerian or rigid wheel)","unit":""},{"key":"dScan","meaning":"scan point's distance from the Sun along the line","unit":"kpc"},{"key":"RScan","meaning":"scan point's distance from the galactic center","unit":"kpc"},{"key":"vrScan","meaning":"line-of-sight velocity of gas at the scan point, relative to the Sun","unit":"km/s"},{"key":"dfScan","meaning":"21 cm frequency shift of gas at the scan point","unit":"kHz"},{"key":"gasSpeed","meaning":"orbital speed of gas at the scan point","unit":"km/s"},{"key":"gasAlong","meaning":"component of the gas velocity along the line of sight","unit":"km/s"},{"key":"sunAlong","meaning":"component of the Sun's velocity along the line of sight","unit":"km/s"},{"key":"vrPeak","meaning":"highest line-of-sight velocity reached so far in the scan","unit":"km/s"},{"key":"vrLow","meaning":"lowest line-of-sight velocity reached so far in the scan","unit":"km/s"},{"key":"edgeVelocity","meaning":"velocity of the profile's sharp edge, the tangent-point velocity","unit":"km/s"},{"key":"tangentR","meaning":"tangent point's distance from the galactic center","unit":"kpc"},{"key":"tangentDist","meaning":"tangent point's distance from the Sun along the line","unit":"kpc"},{"key":"zeroCrossDist","meaning":"distance along the line where velocity returns to zero at the Sun's orbit","unit":"kpc"},{"key":"lineLength","meaning":"length of the line of sight through the gas disk","unit":"kpc"},{"key":"scanFraction","meaning":"fraction of the line of sight scanned so far","unit":""},{"key":"passedTangent","meaning":"whether the scan point has passed the tangent point","unit":""},{"key":"passedZero","meaning":"whether the scan point has passed the zero-velocity crossing","unit":""},{"key":"scanDone","meaning":"whether the current scan has finished","unit":""},{"key":"scansCompleted","meaning":"number of completed scans","unit":""},{"key":"galaxyMyr","meaning":"elapsed galactic time shown","unit":"Myr"}]};
+window.__SIM_MANIFEST = {"title":"Hydrogen Line Rotation Profile","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"angle","type":"slider","label":"Angle","quantity":"angle","min":15,"max":90,"step":1,"default":30,"decimals":0,"unit":"°","help":"Swings the line of sight away from the direction of the galactic center.","group":"The line of sight","info":"Turns the beam away from the center's direction","domId":"p-angle"},{"id":"law","type":"segmented","label":"Rotation law","default":"flat","options":[{"value":"flat","label":"Flat"},{"value":"kepler","label":"Keplerian"},{"value":"rigid","label":"Rigid wheel"}],"help":"Chooses how orbit speed depends on radius: flat, Keplerian or a rigid wheel.","group":"The galaxy","info":"Sets how orbit speed changes with radius","domId":"p-law"}],"readouts":[{"id":"vr","label":"Velocity along the line","key":"vrScan","decimals":0,"unit":"km/s","highlight":true,"domId":"ro-vr","rowId":"row-vr"},{"id":"rg","label":"Scan point's orbit","key":"RScan","decimals":1,"unit":"kpc","domId":"ro-rg","rowId":"row-rg"},{"id":"peak","label":"Highest velocity so far","key":"vrPeak","decimals":0,"unit":"km/s","from":2,"domId":"ro-peak","rowId":"row-peak"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"profile","aspect":null}],"stage":[],"steps":[{"set":{"angle":30,"law":"flat"},"restart":true,"pause":true},{"set":{"angle":30,"law":"flat"},"restart":true,"pause":true},{"set":{"angle":30,"law":"flat"},"try":["play"]},{"set":{"angle":30,"law":"flat"},"play":true},{"set":{"angle":30,"law":"flat"},"restart":true,"pause":true},{"set":{"angle":30,"law":"flat"},"try":["law","play"]},{"set":{"angle":30,"law":"rigid"},"play":true},{"set":{"angle":30,"law":"flat"},"restart":true,"pause":true,"try":["angle"]}],"audit":null,"tutor":[{"id":"edgeLabel","type":"toggle","default":false,"what":"writes the edge velocity at the tangent point before the scan reaches it"},{"id":"hideTangent","type":"toggle","default":false,"what":"hides the tangent circle, the tangent point and its label"},{"id":"fullProfile","type":"toggle","default":false,"what":"draws the whole profile faintly, dashed, before the scan records it"}],"keep":{"canvas":"profile","readouts":["peak"]},"parts":[{"name":"gas disk","label":"gas disk","what":"The galaxy's disk seen from above, with hydrogen gas clouds drawn as dots on circular orbits."},{"name":"Sun's orbit","label":"Sun's orbit","what":"The circle the Sun travels around the galactic center, 8 kiloparsecs out."},{"name":"orbit speed arrows","label":"orbit speed arrows","what":"Arrows showing how fast gas orbits at different distances from the center under the chosen rotation law."},{"name":"galactic center","label":"galactic center","what":"The center of the galaxy, the point all the gas and the Sun orbit around."},{"name":"tangent circle","label":"tangent circle","what":"Dashed circle centered on the galactic center that just touches the line of sight at the tangent point."},{"name":"line of sight","label":"line of sight","what":"The radio telescope's beam from the Sun through the disk, tinted red where gas recedes and blue where it approaches."},{"name":"longitude angle","label":"longitude angle","what":"The galactic longitude of the line of sight, measured from the direction toward the galactic center."},{"name":"Sun","label":"Sun","what":"Our Sun, the observer's position, orbiting the galactic center along with the gas."},{"name":"Sun's velocity arrow","label":"Sun's velocity","what":"Arrow showing the Sun's own orbital velocity around the galactic center."},{"name":"tangent point","label":"tangent point","what":"The point on the line of sight closest to the galactic center, where gas moves straight along the line."},{"name":"velocity along the beam","label":"velocity along beam","what":"The gas velocity along the line of sight relative to the Sun (the gas's part minus the Sun's part), which causes the Doppler shift."},{"name":"gas velocity arrow","label":"gas velocity arrow","what":"Arrow showing the orbital velocity of the gas at the scan point's position."},{"name":"scan point","label":"scan point","what":"Bright marker sweeping outward from the Sun along the line of sight, sampling the gas there."},{"name":"profile graph","label":"21 cm profile","what":"Graph of received hydrogen line intensity against line-of-sight velocity, built up as the scan proceeds."},{"name":"right edge of the profile","label":"profile edge","what":"The sharp high-velocity edge of the profile, produced by gas piling up near the tangent point."},{"name":"current velocity dot","label":"current velocity dot","what":"Dot on the profile marking the line-of-sight velocity of gas at the scan point right now."}],"state":[{"key":"angleDeg","meaning":"galactic longitude of the line of sight","unit":"°"},{"key":"law","meaning":"chosen rotation law (flat, Keplerian or rigid wheel)","unit":""},{"key":"dScan","meaning":"scan point's distance from the Sun along the line","unit":"kpc"},{"key":"RScan","meaning":"scan point's distance from the galactic center","unit":"kpc"},{"key":"vrScan","meaning":"line-of-sight velocity of gas at the scan point, relative to the Sun","unit":"km/s"},{"key":"dfScan","meaning":"21 cm frequency shift of gas at the scan point","unit":"kHz"},{"key":"gasSpeed","meaning":"orbital speed of gas at the scan point","unit":"km/s"},{"key":"gasAlong","meaning":"component of the gas velocity along the line of sight","unit":"km/s"},{"key":"sunAlong","meaning":"component of the Sun's velocity along the line of sight","unit":"km/s"},{"key":"vrPeak","meaning":"highest line-of-sight velocity reached so far in the scan","unit":"km/s"},{"key":"vrLow","meaning":"lowest line-of-sight velocity reached so far in the scan","unit":"km/s"},{"key":"edgeVelocity","meaning":"velocity of the profile's sharp edge, the tangent-point velocity","unit":"km/s"},{"key":"tangentR","meaning":"tangent point's distance from the galactic center","unit":"kpc"},{"key":"tangentDist","meaning":"tangent point's distance from the Sun along the line","unit":"kpc"},{"key":"zeroCrossDist","meaning":"distance along the line where velocity returns to zero at the Sun's orbit","unit":"kpc"},{"key":"lineLength","meaning":"length of the line of sight through the gas disk","unit":"kpc"},{"key":"scanFraction","meaning":"fraction of the line of sight scanned so far","unit":""},{"key":"passedTangent","meaning":"whether the scan point has passed the tangent point","unit":""},{"key":"passedZero","meaning":"whether the scan point has passed the zero-velocity crossing","unit":""},{"key":"scanDone","meaning":"whether the current scan has finished","unit":""},{"key":"scansCompleted","meaning":"number of completed scans","unit":""},{"key":"galaxyMyr","meaning":"elapsed galactic time shown","unit":"Myr"}]};
 // 21 cm profile along one line of sight through a disk of gas on circular orbits.
 // Frame: kpc, galactic center at the origin, Sun at (0, -R0), y up; the disk turns clockwise (seen from the north
 // galactic pole) and the line of sight leaves the Sun at longitude l, measured from the Sun->center direction.
@@ -5795,24 +5795,24 @@ function Iat(bins, vLo, v) {
   return bins[k] * (1 - f) + bins[k + 1] * f;
 }
 
-// Graph axes from the extremes of the Angle control, per rotation law.
+// Graph axes from the extremes of the Angle control over the flat and Keplerian laws: ONE fixed scale for every law,
+// so profiles compare in place. The rigid wheel's single spike at 0 km/s rises above it and is clipped with a break mark.
 const ENV = {};
 function env(law) {
-  if (ENV[law]) return ENV[law];
-  const vl = law === 'rigid' ? 'flat' : law;
+  if (ENV.all) return ENV.all;
   let lo = 0, hi = 0;
-  for (let a = 15; a <= 90; a += 5) {
+  for (const vl of ['flat', 'kepler']) for (let a = 15; a <= 90; a += 5) {
     const G = geo(a, vl);
     for (let i = 0; i <= 400; i++) { const v = vrAt(vl, G, G.dMax * i / 400); lo = Math.min(lo, v); hi = Math.max(hi, v); }
   }
   const vLo = Math.floor(lo * 1.12 / 10) * 10, vHi = Math.ceil(hi * 1.12 / 10) * 10;
   let yMax = 0;
-  for (let a = 15; a <= 90; a += 5) {
-    const b = profileBins(law, a, 1e9, vLo, vHi);
+  for (const vl of ['flat', 'kepler']) for (let a = 15; a <= 90; a += 5) {
+    const b = profileBins(vl, a, 1e9, vLo, vHi);
     for (let k = 0; k < b.length; k++) yMax = Math.max(yMax, b[k]);
   }
-  ENV[law] = { vLo, vHi, yMax: yMax * 1.15 };
-  return ENV[law];
+  ENV.all = { vLo, vHi, yMax: yMax * 1.15 };
+  return ENV.all;
 }
 function niceStep(span, n) {
   const raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
@@ -6008,16 +6008,18 @@ Kit.sim({
         k2.callout(g, txt, 'tangent point', { side });
       }
 
-      // the scan point with the gas velocity and its part along the line
+      // the scan point with the gas velocity and its velocity along the line relative to the Sun
+      // (the gas's part minus the Sun's part: the v_r of the readout and the tint, toward the Sun when negative)
       const M = [G.ux * s.dScan, -R0 + G.uy * s.dScan], R = Rat(G, s.dScan), vg = vrot(law, R);
       const gvx = vg * M[1] / R, gvy = -vg * M[0] / R;          // clockwise orbit, inertial velocity
-      const along = vg * R0 * G.sl / R;
+      const along = vrAt(law, G, s.dScan);
       const cxe = Mx + G.ux * along * kv, cye = My - G.uy * along * kv;
-      g.arrow(Mx, My, cxe, cye, { color: PAL.comp, width: 4, head: 11 });
-      g.region('velocity along the beam', box(Mx, My, cxe, cye, 8));
       const gxe = Mx + gvx * kv, gye = My - gvy * kv;
       g.arrow(Mx, My, gxe, gye, { color: PAL.vel, width: 3, head: 10 });
       g.region('gas velocity arrow', box(Mx, My, gxe, gye, 8));
+      g.arrow(Mx, My, cxe, cye, { color: 'rgba(6,12,28,0.9)', width: 8, head: 15 });   // a dark outline: it lies on the tinted line
+      g.arrow(Mx, My, cxe, cye, { color: PAL.comp, width: 4, head: 11 });   // on top: near the tangent point both lie along the line
+      g.region('velocity along the beam', box(Mx, My, cxe, cye, 8));
       g.circle(Mx, My, 8, { color: PAL.marker, width: 2 });
       g.dot(Mx, My, 3.5, PAL.marker);
       g.region('scan point', { x: Mx - 13, y: My - 13, w: 26, h: 26 });
@@ -6029,7 +6031,7 @@ Kit.sim({
         ...(s.dScan > 0 ? [{ text: 'receding gas', color: PAL.recede, mark: 'swatch' },
           { text: 'approaching gas', color: PAL.approach, mark: 'swatch' }] : []),
         { text: 'orbital velocity', color: PAL.vel, mark: 'arrow' },
-        { text: 'part along the line', color: PAL.comp, mark: 'arrow' },
+        { text: 'velocity along line, relative to Sun', color: PAL.comp, mark: 'arrow' },
       ]);
     },
 
@@ -6058,10 +6060,22 @@ Kit.sim({
 
       const clampY = (y) => Math.min(E.yMax, y);
       const curve = (bins) => { const pts = []; for (let k = 0; k < bins.length; k++) pts.push([v.x(E.vLo + k), v.y(clampY(bins[k]))]); return pts; };
+      // a stretch clipped at the top of the card: a gap with a double bar across it (the curve goes on above)
+      const clipMarks = (bins, col) => {
+        for (let k = 0; k < bins.length; k++) {
+          if (!(bins[k] > E.yMax)) continue;
+          let j = k; while (j + 1 < bins.length && bins[j + 1] > E.yMax) j++;
+          const xm = v.x(E.vLo + (k + j) / 2), ym = v.y(E.yMax) + 14;
+          g.rect(xm - 9, ym - 4, 18, 8, { fill: PAL.card });
+          for (const o of [-4, 4]) g.line(xm - 8, ym + o + 3, xm + 8, ym + o - 3, { color: col, width: 2 });
+          k = j;
+        }
+      };
 
       if (T.fullProfile) {
         const full = profileBins(p.law, p.angle, 1e9, E.vLo, E.vHi);
         g.path(curve(full), { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 });
+        clipMarks(full, 'neutral');
       }
       const kept = kit.kept;
       if (kept && kept.p && kept.s) {
@@ -6080,10 +6094,12 @@ Kit.sim({
         if (E.vLo < 0) g.area(v, f, { x0: E.vLo, x1: 0, fill: 'blue', alpha: 0.22 });
         g.area(v, f, { x0: 0, x1: E.vHi, fill: 'bad', alpha: 0.18 });
         g.path(curve(bins), { color: 'primary', width: 2.5 });
+        clipMarks(bins, 'primary');
         if (s.passedT) {
           const ex = v.x(G.vmax), ey = v.y(f(G.vmax));
           g.dot(ex, ey, 5, 'primary', true);
-          g.label(`edge ${G.vmax.toFixed(0)} km/s`, ex - 8, ey - 6, { anchor: 'se', size: 12, color: 'ink', backing: true });
+          const lft = ex < rect.x + rect.w * 0.5;   // the profile lies left of its edge: an edge in the left half is labelled on its empty right
+          g.label(`edge ${G.vmax.toFixed(0)} km/s`, lft ? ex + 12 : ex - 8, Math.max(ey - 6, rect.y + 22), { anchor: lft ? 'sw' : 'se', size: 12, color: 'ink', backing: true });
         }
         const dx = v.x(q.vrScan), dy = v.y(f(q.vrScan));
         g.dot(dx, dy, 5, 'primary', true);

@@ -5739,8 +5739,9 @@ Kit.sim({
       const v = k2.fit(g, [{ x0: -0.8, x1: 6.1, y0: -1.3, y1: 1.1 }], { fill: 0.94 });
       const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
       const H = st.h, top = st.y, ppm = v.len(1);
-      const AMAX = 0.21 * H;            // px for the largest amplitude, 5 cm (heights drawn stretched)
-      const ys = AMAX / 0.05;           // px per metre of height
+      const LAY = 0.21 * H;             // px, the layout band around the rope (bench parts, close-up card, bracket)
+      const ys = 2.5 * ppm;             // px per metre of height: heights stretched only 2.5 times, so the ribbon still moves slower than the crest on screen
+      const AMAX = 0.05 * ys;           // px for the largest amplitude, 5 cm
       const Y0 = top + 0.37 * H;        // rope's rest level
       const floorY = top + 0.76 * H;    // bench top
       k2.setting(g, 'lab', { floorY });
@@ -5763,7 +5764,7 @@ Kit.sim({
 
       // the vibrator: a painted box on the bench, a steel drive shaft, a brass clamp on the rope's end
       const yEnd = Y0 - yAt(P, 0, t) * ys;
-      const bx = X(-0.32), bw = X(0.32) - bx, byTop = Y0 + AMAX + 16;
+      const bx = X(-0.32), bw = X(0.32) - bx, byTop = Y0 + LAY + 16;
       const bh = floorY - byTop;
       k2.mat.paint(g.ctx, 'painted', { x: bx, y: byTop, w: bw, h: bh }, { shape: 'round', color: 'neutral' });
       k2.mat.paint(g.ctx, 'aluminium', { x: bx + bw * 0.16, y: byTop + bh * 0.2, w: bw * 0.68, h: bh * 0.32 }, { shape: 'round' });
@@ -5793,8 +5794,8 @@ Kit.sim({
       g.polygon([[xr - 1, yr + 3], [xr - 8, yr + 22], [xr - 2, yr + 21]], { fill: PAL.ribbon, color: PAL.ribbon });
       g.polygon([[xr + 1, yr + 3], [xr + 7, yr + 20], [xr + 2, yr + 22]], { fill: PAL.ribbon, color: PAL.ribbon });
       g.circle(xr, yr, 5.5, { fill: PAL.ribbon, color: PAL.ribbon, fillAlpha: 1 });
-      g.label('ribbon', xr + 8, Y0 + AMAX + 20, { anchor: 'w', color: PAL.ribbon, size: 13 });
-      g.region('ribbon', { x: xr - 14, y: Y0 - AMAX - 8, w: 64, h: 2 * AMAX + 40 });
+      g.label('ribbon', xr - 10, Y0 + AMAX + 32, { anchor: 'e', color: PAL.ribbon, size: 13 });
+      g.region('ribbon', { x: xr - 60, y: Y0 - AMAX - 8, w: 110, h: 2 * AMAX + 50 });
       const vScale = 0.042 * st.w;      // px per m/s: ONE scale for both velocities in the scene (the crest speed's arrow below uses it too)
       const vl = q.ribbonVel * vScale, ax = xr + 12;
       if (Math.abs(vl) > 1.5) g.arrow(ax, yr, ax, yr - vl, { color: 'good', width: 3, head: Math.min(10, Math.max(5, 0.45 * Math.abs(vl))) });
@@ -5802,7 +5803,7 @@ Kit.sim({
 
       // a still close-up of the ribbon on the bare wall below the rope: its height and velocity on fixed scales, with the values
       const cw = Math.max(180, Math.min(0.2 * st.w, 220)), chh = Math.max(84, 0.18 * H - 24);
-      const cx0 = X(2.5), cy0 = Y0 + AMAX + 12;
+      const cx0 = X(2.5), cy0 = Y0 + LAY + 12;
       g.line(cx0, cy0 + 10, xr + 4, yr + 10, { color: 'muted', width: 1, dash: [2, 4] });
       g.rect(cx0, cy0, cw, chh, { fill: PAL.paper, color: 'axis', radius: 10 });
       const colX = cx0 + 0.16 * cw, hh = (chh - 20) / 2 - 10, cm = cy0 + (chh - 20) / 2 + 4;
@@ -5830,7 +5831,7 @@ Kit.sim({
       if (hasCrest) g.label('v = ' + kit.fmt(P.v, 2, 'm/s'), Xc + 11 + aLen + 6, Yc - 14, { anchor: 'w', color: 'series2', size: 13, backing: true });
 
       // one wavelength, from the driven end, once the wave covers it
-      const yB = Y0 - AMAX - 24, XL = X(Math.min(P.lam, xEnd));
+      const yB = Y0 - AMAX - 56, XL = X(Math.min(P.lam, xEnd));
       if (tut.bracket !== false && t > 0 && q.frontX >= P.lam) {
         const mid = (X0 + XL) / 2;
         g.line(X0, yB + 6, X0, Y0, { color: 'neutral', width: 1, dash: [6, 5] });

@@ -5676,13 +5676,10 @@ function phys(u0, v) {
   return { up, gp, E, cB, inv: E * E - cB * cB, labE: g0, labCB: g0 * u0 };
 }
 
-// graph's value axis: from what the observer slider's ends reach at this plate velocity (1.15x, whole numbers)
+// graph's value axis: ONE fixed range for every plate velocity, so a field sits at the same height whatever the sliders say.
+// It holds everything the sliders reach: E' up to 9.53 (plates 90% of c, you -90% of c), cB' down to -2.06 (plates at rest, you +90% of c).
 function graphRange(u0) {
-  const lo = phys(u0, -0.9), hi = phys(u0, 0.9);
-  const yMax = Math.ceil(1.15 * Math.max(lo.E, hi.E));
-  const cMin = Math.min(lo.cB, hi.cB, 0);
-  const yMin = Math.min(-1, Math.floor(1.15 * cMin));
-  return { yMin, yMax };
+  return { yMin: -3, yMax: 10 };
 }
 
 // across runs: the observer velocities visited at this plate velocity, and the smallest E met (since: step)
@@ -5861,7 +5858,7 @@ Kit.sim({
       const rect = g.inset(null, 12, 14, 46, 62);
       const u0 = p.plate / 100, R = graphRange(u0);
       const v = g.view({ x0: -90, x1: 90, y0: R.yMin, y1: R.yMax }, rect);
-      const span = R.yMax - R.yMin, ystep = span <= 7 ? 1 : 2;
+      const ystep = 2;
       g.axes(v, {
         x: { step: 30, labels: 30, title: 'your velocity (% of c)', decimals: 0 },
         y: { step: ystep, labels: ystep, title: 'field (η_0/ε_0)', decimals: 0 },

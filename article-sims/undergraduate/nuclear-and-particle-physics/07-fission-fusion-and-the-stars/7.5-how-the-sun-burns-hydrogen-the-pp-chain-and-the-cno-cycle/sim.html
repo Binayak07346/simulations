@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A patch of hot plasma at a star's centre, full of protons. Left: the pp chain at work: p + p → d with a positron and a neutrino, d + p → ³He, and two ³He → ⁴He + 2p. Right: one catalyst nucleus stepping round the CNO ring ¹²C → ¹³N → ¹³C → ¹⁴N → ¹⁵O → ¹⁵N → ¹²C. It gives off a neutrino at each of the two beta decays and a helium-4 at the end; the thick arc is the slowest step, ¹⁴N + p. Each half glows with its route's power. Each side shows its share of the power, how its rate depends on temperature and the helium-4 it has made. The graph card shows each route's power per kilogram against core temperature on a log scale, with the Sun's centre dotted.</dd>
   <dt>Controls</dt><dd>Core temperature, 8 to 30 million K. A change starts the run again, paused. ▶ Play runs the reactions with time hugely compressed.</dd>
-  <dt>Measured</dt><dd>Power per kilogram ε<sub>pp</sub> = ε<sub>0</sub>(T/T<sub>0</sub>)<sup>4</sup> and ε<sub>CNO</sub> = 0.136 ε<sub>0</sub>(T/T<sub>0</sub>)<sup>20</sup>, with T<sub>0</sub> = 16 million K (the Sun's centre) and ε<sub>0</sub> = 1.6 × 10<sup>-3</sup> W/kg. Each share is ε<sub>i</sub>/(ε<sub>pp</sub> + ε<sub>CNO</sub>). Fusions are drawn as random events, at a rate that follows each route's power but levels off near the top of the range so that the fast ring can still be followed. The shares and the graph give the true numbers.</dd>
+  <dt>Measured</dt><dd>Power per kilogram ε<sub>pp</sub> = ε<sub>0</sub>(T/T<sub>0</sub>)<sup>4</sup> and ε<sub>CNO</sub> = 0.136 ε<sub>0</sub>(T/T<sub>0</sub>)<sup>20</sup>, with T<sub>0</sub> = 16 million K (the Sun's centre) and ε<sub>0</sub> = 1.6 × 10<sup>-3</sup> W/kg. Each share is ε<sub>i</sub>/(ε<sub>pp</sub> + ε<sub>CNO</sub>). Fusions are drawn as random events, at rates in the same ratio as the two routes' powers; near the top of the range both are slowed by the same factor so that the fast ring can still be followed. The shares and the graph give the true numbers.</dd>
 </dl></div>
     </div>
   </div>
@@ -5661,7 +5661,7 @@ window.__SIM_MANIFEST = {"title":"Proton-Proton Chain vs CNO","time":{"mode":"co
 // Physics: local power laws in core temperature, set to the Sun's centre (T0 = 1.6e7 K):
 //   eps_pp = EPS0 (T/T0)^4,  eps_CNO = 0.136 EPS0 (T/T0)^20   (W/kg)
 // Fusions are drawn as Poisson events at a display rate proportional to each route's power,
-// eased to a ceiling (CAP) at the top of the range so the fast ring can still be followed.
+// both slowed by one common factor near the top of the range (CAP) so the fast ring can still be followed.
 const T0 = 1.6e7, EPS0 = 1.6e-3, K_CNO = 0.136, NU_PP = 4, NU_CNO = 20;
 const R0 = 0.4, CAP = 4, EPS_GLOW = 2e-3;
 const NAMES = ['¹²C', '¹³N', '¹³C', '¹⁴N', '¹⁵O', '¹⁵N'];
@@ -5682,7 +5682,8 @@ function phys(T) {
   const Rpp = R0 * Math.pow(t, NU_PP), Rc = R0 * K_CNO * Math.pow(t, NU_CNO);
   return {
     epsPP, epsCNO, sPP: epsPP / tot, sCNO: epsCNO / tot,
-    Dpp: Rpp / (1 + Rpp / CAP), Dc: Rc / (1 + Rc / CAP), jitter: Math.sqrt(t)
+    // one common slow-down for both routes (set by the faster one), so the drawn fusions keep the true ratio of powers
+    Dpp: Rpp / (1 + Math.max(Rpp, Rc) / CAP), Dc: Rc / (1 + Math.max(Rpp, Rc) / CAP), jitter: Math.sqrt(t)
   };
 }
 const lgPP = (Tmk) => Math.log10(phys(Tmk * 1e6).epsPP);

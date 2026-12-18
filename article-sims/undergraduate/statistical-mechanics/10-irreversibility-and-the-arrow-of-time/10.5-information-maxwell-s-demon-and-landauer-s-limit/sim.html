@@ -5867,7 +5867,7 @@ Kit.sim({
       const tut = kit.tutor || {};
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // light card ground, never a dark or transparent canvas
       const r = g.inset(null, 14, 16, 46, 62);
-      const yTop = Math.round(s.ymax * 100);
+      const yTop = 50;   // one fixed range (0-50 %) for every erasure time; taller bars are capped with a break mark
       const v = g.view({ x0: WMIN, x1: WMAX, y0: 0, y1: yTop }, r);
       const step = yTop >= 40 ? 10 : yTop >= 20 ? 5 : 2, yl = [];
       for (let y = 0; y <= yTop + 1e-9; y += step) yl.push(y);
@@ -5899,6 +5899,10 @@ Kit.sim({
           const sh = Math.min(yTop, 100 * c / s.n), x0 = v.x(WMIN + i * BW) + 0.6, x1 = v.x(WMIN + (i + 1) * BW) - 0.6;
           const below = showBelow && (WMIN + (i + 0.5) * BW) < LN2;
           g.rect(x0, v.y(sh), Math.max(1, x1 - x0), v.y(0) - v.y(sh), { fill: below ? 'series3' : 'series1' });
+          if (100 * c / s.n > yTop) {   // capped bar: a small zig-zag break just below the top
+            const zy = v.y(yTop) + 7, za = x0 - 4, zb = x1 + 4, zm = (zb - za) / 4;
+            g.path([[za, zy], [za + zm, zy - 3], [za + 2 * zm, zy + 3], [za + 3 * zm, zy - 3], [zb, zy]], { color: 'ink', width: 1.5 });
+          }
         }
       }
 
