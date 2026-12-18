@@ -1,22 +1,25 @@
 {
  "intro": [
   "This simulation shows an electron flying through a copper wire, bouncing off vibrating ions and a foreign atom.",
-  "Do more foreign atoms in a wire change how often an electron hits the vibrating ions?"
+  "Does adding foreign atoms to a wire change how much its vibrating ions add to its resistance?"
  ],
  "settle": {
   "use": [
    "rho0",
-   "play"
+   "temperature"
   ],
   "look": [
    {
-    "part": "collision tallies"
+    "part": "vibration part"
    },
    {
-    "readout": "tally"
+    "part": "impurity part"
+   },
+   {
+    "part": "resistivity graph"
    }
   ],
-  "note": "Raising the residual resistivity makes the purple impurity tally climb faster while the orange vibration tally keeps climbing at the same rate, because the two scattering rates simply add."
+  "note": "Raising the residual resistivity grows only the purple impurity part while the orange vibration part stays the same at each temperature, so the graph's curve shifts up without changing shape."
  },
  "tour": [
   {
@@ -24,8 +27,14 @@
    "short": "Wire"
   },
   {
-   "say": "Here is the copper wire's grid of ions, a foreign atom, and the one bright electron that flies between them.",
+   "say": "Here is a single electron moving through the grid of copper ions, with a foreign atom among them.",
    "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "part": "electron"
+     }
+    },
     {
      "kind": "spot",
      "at": {
@@ -37,21 +46,53 @@
      "at": {
       "part": "foreign atom"
      }
+    }
+   ]
+  },
+  {
+   "chapter": "The controls",
+   "short": "Controls"
+  },
+  {
+   "say": "This slider sets the temperature, which changes how hard the copper ions jiggle.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "ctl": "temperature"
+     }
     },
     {
      "kind": "spot",
      "at": {
-      "part": "electron"
+      "part": "copper ions"
      }
     }
    ]
   },
   {
-   "chapter": "The bar and graph",
+   "say": "This slider sets how strongly impurities like this foreign atom scatter the electron, at any temperature.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "ctl": "rho0"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "foreign atom"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "The resistivity",
    "short": "Resistivity"
   },
   {
-   "say": "This bar adds up the wire's resistivity: this purple part from foreign atoms, and this orange part from vibrating ions.",
+   "say": "This bar adds two parts of the resistivity: the purple part from impurities and the orange part from vibrations.",
    "marks": [
     {
      "kind": "spot",
@@ -74,7 +115,7 @@
    ]
   },
   {
-   "say": "This graph plots resistivity against temperature, and this dot marks the wire's present temperature.",
+   "say": "This graph shows resistivity against temperature, and this dot marks your wire.",
    "marks": [
     {
      "kind": "spot",
@@ -91,55 +132,7 @@
    ]
   },
   {
-   "chapter": "The controls",
-   "short": "Controls"
-  },
-  {
-   "say": "This slider sets the wire's temperature, which changes how strongly these ions jiggle, and so the size of this orange part.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "temperature"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "copper ions"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "vibration part"
-     }
-    }
-   ]
-  },
-  {
-   "say": "This slider sets the residual resistivity: how much foreign atoms and flaws add, shown by this purple part.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "rho0"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "impurity part"
-     }
-    }
-   ]
-  },
-  {
-   "chapter": "The collisions",
-   "short": "Collisions"
-  },
-  {
-   "say": "When you press Play, the electron flies and scatters, and these tallies count each kind of collision.",
+   "say": "When you press Play, the electron bounces through the grid while the wire keeps count of each kind of collision.",
    "marks": [
     {
      "kind": "spot",
@@ -150,24 +143,18 @@
     {
      "kind": "spot",
      "at": {
-      "part": "electron"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "collision tallies"
+      "part": "copper ions"
      }
     }
    ]
   },
   {
-   "say": "Watch how fast the orange tally climbs, with few foreign atoms and with many.",
+   "say": "Watch whether the orange part of the bar changes as you change the impurities.",
    "marks": [
     {
      "kind": "spot",
      "at": {
-      "part": "collision tallies"
+      "part": "vibration part"
      }
     }
    ]
@@ -177,7 +164,7 @@
    "short": "Readouts"
   },
   {
-   "say": "The readouts give the resistivity, the mean free path drawn by this line, and the two tallies added together.",
+   "say": "The readouts give the wire's resistivity, the average distance the electron travels between collisions, and the collisions counted.",
    "marks": [
     {
      "kind": "spot",
@@ -194,19 +181,13 @@
     {
      "kind": "spot",
      "at": {
-      "part": "mean free path"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
       "readout": "tally"
      }
     }
    ]
   },
   {
-   "say": "Press Play whenever you're ready, then try other temperatures and amounts of foreign atoms. If anything puzzles you, just ask me.",
+   "say": "Press Play whenever you're ready, then try other temperatures and amounts of impurity. If anything puzzles you, just ask me.",
    "marks": [
     {
      "kind": "spot",
@@ -241,102 +222,102 @@
    {
     "n": 2,
     "part": "intro",
-    "text": "Do more foreign atoms in a wire change how often an electron hits the vibrating ions?",
-    "file": "voice/02-intro-3790eb64308d599e6d247f24e13b79c0ec712cc5.mp3",
-    "timing": "voice/02-intro-3790eb64308d599e6d247f24e13b79c0ec712cc5.timing.json",
-    "seconds": 5.44,
-    "key": "3790eb64308d599e6d247f24e13b79c0ec712cc5",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/02-intro-3790eb64308d599e6d247f24e13b79c0ec712cc5.mp3"
+    "text": "Does adding foreign atoms to a wire change how much its vibrating ions add to its resistance?",
+    "file": "voice/02-intro-9f7038d477323958f0a048326eca2b0d6a0d4aad.mp3",
+    "timing": "voice/02-intro-9f7038d477323958f0a048326eca2b0d6a0d4aad.timing.json",
+    "seconds": 5.84,
+    "key": "9f7038d477323958f0a048326eca2b0d6a0d4aad",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/02-intro-9f7038d477323958f0a048326eca2b0d6a0d4aad.mp3"
    },
    {
     "n": 3,
     "part": "tour",
-    "text": "Here is the copper wire's grid of ions, a foreign atom, and the one bright electron that flies between them.",
-    "file": "voice/03-tour-21642b4f9ea278ea4b12d205fa4b4f52f6132f50.mp3",
-    "timing": "voice/03-tour-21642b4f9ea278ea4b12d205fa4b4f52f6132f50.timing.json",
-    "seconds": 6.48,
-    "key": "21642b4f9ea278ea4b12d205fa4b4f52f6132f50",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/03-tour-21642b4f9ea278ea4b12d205fa4b4f52f6132f50.mp3"
+    "text": "Here is a single electron moving through the grid of copper ions, with a foreign atom among them.",
+    "file": "voice/03-tour-05527e3733dd3a24c2b3e7c906c18a00c7e0bb1a.mp3",
+    "timing": "voice/03-tour-05527e3733dd3a24c2b3e7c906c18a00c7e0bb1a.timing.json",
+    "seconds": 5.6,
+    "key": "05527e3733dd3a24c2b3e7c906c18a00c7e0bb1a",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/03-tour-05527e3733dd3a24c2b3e7c906c18a00c7e0bb1a.mp3"
    },
    {
     "n": 4,
     "part": "tour",
-    "text": "This bar adds up the wire's resistivity: this purple part from foreign atoms, and this orange part from vibrating ions.",
-    "file": "voice/04-tour-484aeda8780b402a358848c8716c05f4ce07423b.mp3",
-    "timing": "voice/04-tour-484aeda8780b402a358848c8716c05f4ce07423b.timing.json",
-    "seconds": 7.84,
-    "key": "484aeda8780b402a358848c8716c05f4ce07423b",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/04-tour-484aeda8780b402a358848c8716c05f4ce07423b.mp3"
+    "text": "This slider sets the temperature, which changes how hard the copper ions jiggle.",
+    "file": "voice/04-tour-5a630fa5cc1be19a5d082ab778818f68899cb063.mp3",
+    "timing": "voice/04-tour-5a630fa5cc1be19a5d082ab778818f68899cb063.timing.json",
+    "seconds": 4.8,
+    "key": "5a630fa5cc1be19a5d082ab778818f68899cb063",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/04-tour-5a630fa5cc1be19a5d082ab778818f68899cb063.mp3"
    },
    {
     "n": 5,
     "part": "tour",
-    "text": "This graph plots resistivity against temperature, and this dot marks the wire's present temperature.",
-    "file": "voice/05-tour-51ea4b34d0385efb54eb53a6de98ed96d158d671.mp3",
-    "timing": "voice/05-tour-51ea4b34d0385efb54eb53a6de98ed96d158d671.timing.json",
-    "seconds": 5.92,
-    "key": "51ea4b34d0385efb54eb53a6de98ed96d158d671",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/05-tour-51ea4b34d0385efb54eb53a6de98ed96d158d671.mp3"
+    "text": "This slider sets how strongly impurities like this foreign atom scatter the electron, at any temperature.",
+    "file": "voice/05-tour-89356b8b74523b7249ea06b143e5ab11b226b0d2.mp3",
+    "timing": "voice/05-tour-89356b8b74523b7249ea06b143e5ab11b226b0d2.timing.json",
+    "seconds": 6.4,
+    "key": "89356b8b74523b7249ea06b143e5ab11b226b0d2",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/05-tour-89356b8b74523b7249ea06b143e5ab11b226b0d2.mp3"
    },
    {
     "n": 6,
     "part": "tour",
-    "text": "This slider sets the wire's temperature, which changes how strongly these ions jiggle, and so the size of this orange part.",
-    "file": "voice/06-tour-ba479cda7878129097771d96cb6b01884efd3dc5.mp3",
-    "timing": "voice/06-tour-ba479cda7878129097771d96cb6b01884efd3dc5.timing.json",
-    "seconds": 7.52,
-    "key": "ba479cda7878129097771d96cb6b01884efd3dc5",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/06-tour-ba479cda7878129097771d96cb6b01884efd3dc5.mp3"
+    "text": "This bar adds two parts of the resistivity: the purple part from impurities and the orange part from vibrations.",
+    "file": "voice/06-tour-964a3a34abd3750ca5235dbb285dc4f7d01b7b28.mp3",
+    "timing": "voice/06-tour-964a3a34abd3750ca5235dbb285dc4f7d01b7b28.timing.json",
+    "seconds": 7.04,
+    "key": "964a3a34abd3750ca5235dbb285dc4f7d01b7b28",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/06-tour-964a3a34abd3750ca5235dbb285dc4f7d01b7b28.mp3"
    },
    {
     "n": 7,
     "part": "tour",
-    "text": "This slider sets the residual resistivity: how much foreign atoms and flaws add, shown by this purple part.",
-    "file": "voice/07-tour-d2ecab0250adc75c24f7eddc6d0ed09a63a43c97.mp3",
-    "timing": "voice/07-tour-d2ecab0250adc75c24f7eddc6d0ed09a63a43c97.timing.json",
-    "seconds": 6.96,
-    "key": "d2ecab0250adc75c24f7eddc6d0ed09a63a43c97",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/07-tour-d2ecab0250adc75c24f7eddc6d0ed09a63a43c97.mp3"
+    "text": "This graph shows resistivity against temperature, and this dot marks your wire.",
+    "file": "voice/07-tour-24e0450486166bf65a7b17bfb3709ae72b598821.mp3",
+    "timing": "voice/07-tour-24e0450486166bf65a7b17bfb3709ae72b598821.timing.json",
+    "seconds": 4.96,
+    "key": "24e0450486166bf65a7b17bfb3709ae72b598821",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/07-tour-24e0450486166bf65a7b17bfb3709ae72b598821.mp3"
    },
    {
     "n": 8,
     "part": "tour",
-    "text": "When you press Play, the electron flies and scatters, and these tallies count each kind of collision.",
-    "file": "voice/08-tour-dbc674aa2f44a033a85ce82e321dda4d2e9b6ab6.mp3",
-    "timing": "voice/08-tour-dbc674aa2f44a033a85ce82e321dda4d2e9b6ab6.timing.json",
-    "seconds": 6.08,
-    "key": "dbc674aa2f44a033a85ce82e321dda4d2e9b6ab6",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/08-tour-dbc674aa2f44a033a85ce82e321dda4d2e9b6ab6.mp3"
+    "text": "When you press Play, the electron bounces through the grid while the wire keeps count of each kind of collision.",
+    "file": "voice/08-tour-91e51e3e860f274fa4d1ac097a101c3973d8e179.mp3",
+    "timing": "voice/08-tour-91e51e3e860f274fa4d1ac097a101c3973d8e179.timing.json",
+    "seconds": 6.24,
+    "key": "91e51e3e860f274fa4d1ac097a101c3973d8e179",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/08-tour-91e51e3e860f274fa4d1ac097a101c3973d8e179.mp3"
    },
    {
     "n": 9,
     "part": "tour",
-    "text": "Watch how fast the orange tally climbs, with few foreign atoms and with many.",
-    "file": "voice/09-tour-44ebc8335a146418c2313bcf97a5243917ef075e.mp3",
-    "timing": "voice/09-tour-44ebc8335a146418c2313bcf97a5243917ef075e.timing.json",
-    "seconds": 5.04,
-    "key": "44ebc8335a146418c2313bcf97a5243917ef075e",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/09-tour-44ebc8335a146418c2313bcf97a5243917ef075e.mp3"
+    "text": "Watch whether the orange part of the bar changes as you change the impurities.",
+    "file": "voice/09-tour-b74e155d026eaaba6f33db9ee008efe266bea4a2.mp3",
+    "timing": "voice/09-tour-b74e155d026eaaba6f33db9ee008efe266bea4a2.timing.json",
+    "seconds": 4.4,
+    "key": "b74e155d026eaaba6f33db9ee008efe266bea4a2",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/09-tour-b74e155d026eaaba6f33db9ee008efe266bea4a2.mp3"
    },
    {
     "n": 10,
     "part": "tour",
-    "text": "The readouts give the resistivity, the mean free path drawn by this line, and the two tallies added together.",
-    "file": "voice/10-tour-b13f7b77a635ee5c6bdb233c3d15072c28e3ee95.mp3",
-    "timing": "voice/10-tour-b13f7b77a635ee5c6bdb233c3d15072c28e3ee95.timing.json",
-    "seconds": 6.72,
-    "key": "b13f7b77a635ee5c6bdb233c3d15072c28e3ee95",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/10-tour-b13f7b77a635ee5c6bdb233c3d15072c28e3ee95.mp3"
+    "text": "The readouts give the wire's resistivity, the average distance the electron travels between collisions, and the collisions counted.",
+    "file": "voice/10-tour-1bf7bc98aa2561edd931913f4f6bc83fd49ac701.mp3",
+    "timing": "voice/10-tour-1bf7bc98aa2561edd931913f4f6bc83fd49ac701.timing.json",
+    "seconds": 7.44,
+    "key": "1bf7bc98aa2561edd931913f4f6bc83fd49ac701",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/10-tour-1bf7bc98aa2561edd931913f4f6bc83fd49ac701.mp3"
    },
    {
     "n": 11,
     "part": "tour",
-    "text": "Press Play whenever you're ready, then try other temperatures and amounts of foreign atoms. If anything puzzles you, just ask me.",
-    "file": "voice/11-tour-0bb2c67ea42a5a87458ad37872ad360ec3647ae6.mp3",
-    "timing": "voice/11-tour-0bb2c67ea42a5a87458ad37872ad360ec3647ae6.timing.json",
-    "seconds": 7.28,
-    "key": "0bb2c67ea42a5a87458ad37872ad360ec3647ae6",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/11-tour-0bb2c67ea42a5a87458ad37872ad360ec3647ae6.mp3"
+    "text": "Press Play whenever you're ready, then try other temperatures and amounts of impurity. If anything puzzles you, just ask me.",
+    "file": "voice/11-tour-450b3e541400abcf6ffbd28f52b1bc7a28d10c43.mp3",
+    "timing": "voice/11-tour-450b3e541400abcf6ffbd28f52b1bc7a28d10c43.timing.json",
+    "seconds": 6.88,
+    "key": "450b3e541400abcf6ffbd28f52b1bc7a28d10c43",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/07-electron-dynamics-in-bands/7.5-scattering-and-electrical-conductivity/voice/11-tour-450b3e541400abcf6ffbd28f52b1bc7a28d10c43.mp3"
    }
   ]
  }
