@@ -37,7 +37,7 @@ build's own article.
 | QuantSim classical mechanics (graduate); its old gallery page (`../Fermi_QuantSim_Mechanics_sims/`) is retired and forwards here; its sim files stay so old links work | 20 | 9–10 Dec |
 | Da Vinci lab demo sims (one is the swing's alternative version; Escape Velocity dropped, it was made for a modern physics course) | 8 | 4–9 Dec |
 | Sim builder farm run, one-call design planner, HS and UG courses | 15 | 12 Dec |
-| Farm, stage's sim pipeline after the merge (PR #1759), free play: HS and UG articles, then UG Mechanics in course order; replaces the run above where both built an article | 966 | 12–13 Dec |
+| Farm, stage's sim pipeline after the merge (PR #1759), free play: HS and UG articles, then UG Mechanics in course order; replaces the run above where both built an article | 967 | 12–13 Dec |
 
 Not filed: builds from the older planner (11 Dec day batch, 11 Dec farm test, November pilots), which are below the bar and
 will be rebuilt.
