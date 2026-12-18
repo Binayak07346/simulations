@@ -5849,13 +5849,13 @@ Kit.sim({
       g.region('energy ladder', R(3.6, Y[0] - 0.7, W_D - 0.2, Y[18] + 0.7));
 
       // the periodic table outline, lit up to the current element
-      const cpx = v.len(C), showSym = cpx >= 26;          // two-letter symbols only where a cell is wide enough to hold them apart
+      const cpx = v.len(C), symSize = Math.max(6, Math.min(12, cpx * 0.41));   // owner 18 Dec: every cell names its element, text sized to the cell
       for (let z = 1; z <= 118; z++) {
         const c = cellOf(z), b = R(c.x0 + 0.03 * C, c.top - C + 0.03 * C, c.x0 + 0.97 * C, c.top - 0.03 * C);
         const lit = z <= Z, now = z === Z;
         g.rect(b.x, b.y, b.w, b.h, { fill: now ? g.rgba('primary', 0.55) : lit ? g.rgba('primary', 0.18) : g.rgba('neutral', 0.07),
                                      color: now ? 'primary' : g.rgba('neutral', 0.45), width: now ? 2.5 : 1, radius: 2 });
-        if (showSym) g.label(SYM[z], b.x + b.w / 2, b.y + b.h / 2, { size: 12, anchor: 'c', color: lit ? 'ink' : 'muted', avoid: false });
+        g.label(SYM[z], b.x + b.w / 2, b.y + b.h / 2, { size: symSize, anchor: 'c', color: lit ? 'ink' : 'muted', avoid: false, backing: false });
         if (now) g.region('current element cell', b);
       }
       // where the f strip belongs: between the second and third columns of rows 6 and 7
