@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>An n-type silicon bar 12 mm long with copper end contacts, wired to a battery that sets the field E along the bar (violet arrows, length proportional to E). A brass point contact at x = 0 injects the holes; a steel probe contact sits a distance d downstream; a millimetre ruler lies under the bar. After Play the holes are open teal dots that random-walk with a bias along E and vanish as they recombine. Above the bar, on the same x axis, the teal curve is the excess hole density Δp(x); a faint grey copy marks it at the moment the peak passes the probe. A still label gives the cloud's drift speed, its width σ<sub>x</sub> and the share of holes left. The graph card is the probe signal against time, with the previous run as a faint dashed trace.</dd>
-  <dt>Controls</dt><dd>Electric field (0 to 20000 V/m) sets the battery's field along the bar. Time (0.002 to 0.050 ms) is the holes' recombination lifetime τ<sub>r</sub>. Distance (2.0 to 8.0 mm) moves the probe away from the injection contact. Any change returns the run to t = 0 and waits for ▶ Play.</dd>
+  <dt>Controls</dt><dd>Electric field (0 to 20000 V/m) sets the battery's field along the bar. Hole lifetime (2 to 50 μs) is the holes' recombination lifetime τ<sub>r</sub>. Distance (2.0 to 8.0 mm) moves the probe away from the injection contact. Any change returns the run to t = 0 and waits for ▶ Play.</dd>
   <dt>Measured</dt><dd>All values come from the exact solution Δp(x,t) = N₀ e<sup>−t/τ<sub>r</sub></sup> e<sup>−(x−μ<sub>hEt</sub>)²/4D<sub>ht</sub></sup>/√(4πD<sub>ht</sub>) with μ<sub>h</sub> = 0.045 m²/(V s) and D<sub>h</sub> = μ<sub>h</sub> k<sub>B</sub>T/e (T = 300 K). When the peak passes the probe the arrival time t gives μ<sub>h</sub> = d/(Et), the width gives D<sub>h</sub> = σ<sub>x</sub>²/(2t), and their ratio is shown in mV. If fewer than 1% of the holes survive the trip, the pulse is reported as too faint to measure.</dd>
 </dl></div>
     </div>
@@ -1907,7 +1907,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip ps-box"></i><b>Cloud label</b>: drift speed, width σ<sub>x</sub> and the share of holes left. It freezes when the peak reaches the probe.</li>
 <li><i class="ps-chip ps-dash hs-c-gr"></i><b>Graph card</b>: the probe signal against time, with an arrival mark and a 2σ<sub>t</sub> width bar. The previous run is the faint dashed trace.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the opening settings: 10000 V/m, lifetime 0.010 ms, probe at 5.0 mm. <span class="ps-watch">Watch for: the teal dots leaving the injector and sliding toward the probe, while the curve above them widens and sinks.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the opening settings: 10000 V/m, lifetime 10 μs, probe at 5.0 mm. <span class="ps-watch">Watch for: the teal dots leaving the injector and sliding toward the probe, while the curve above them widens and sinks.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 02 · THE CONTROLS ============ -->
@@ -1916,7 +1916,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Electric field</b></td><td>The battery's field along the bar, which pushes the holes toward the probe.</td><td>0 V/m to 20000 V/m<br><small>opens at 10000 V/m</small></td><td><button type="button" class="ps-loc" data-locate="#box-field" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Time</b></td><td>The holes' recombination lifetime τ<sub>r</sub>. This is how long a hole survives on average, not how long the run lasts.</td><td>0.002 ms to 0.050 ms<br><small>opens at 0.010 ms</small></td><td><button type="button" class="ps-loc" data-locate="#box-lifetime" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Hole lifetime</b></td><td>The holes' recombination lifetime τ<sub>r</sub>. This is how long a hole survives on average, not how long the run lasts.</td><td>2 μs to 50 μs<br><small>opens at 10 μs</small></td><td><button type="button" class="ps-loc" data-locate="#box-lifetime" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Distance</b></td><td>Moves the probe along the bar. The distance d is measured from the injector.</td><td>2.0 mm to 8.0 mm<br><small>opens at 5.0 mm</small></td><td><button type="button" class="ps-loc" data-locate="#box-distance" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Peak arrival and Diffusion over mobility. Both fill in once the peak passes the probe.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Starts or freezes the run. A run stops by itself once the pulse has gone by.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
@@ -2019,15 +2019,15 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 06 · THE LIFETIME ============ -->
 <section class="ps-sec" data-short="The lifetime">
 <div class="ps-h"><span class="ps-no">06</span><h3>The lifetime sets how many holes arrive</h3></div>
-<p class="ps-p">Every hole has the same chance of recombining in each microsecond, whatever its speed. After a trip lasting t, a fraction e<sup>−t/τ<sub>r</sub></sup> is left. So τ<sub>r</sub> (the Time slider) controls how much of the pulse arrives, and nothing else: the drift speed and the width stay the same.</p>
+<p class="ps-p">Every hole has the same chance of recombining in each microsecond, whatever its speed. After a trip lasting t, a fraction e<sup>−t/τ<sub>r</sub></sup> is left. So τ<sub>r</sub> (the Hole lifetime slider) controls how much of the pulse arrives, and nothing else: the drift speed and the width stay the same.</p>
 <table class="ps-num"><thead><tr><th>lifetime τ<sub>r</sub></th><th>holes left at the probe<br><small>opening field and distance, t = 11.1 μs</small></th></tr></thead><tbody>
-<tr><td>0.002 ms</td><td>0.4% (too faint)</td></tr>
-<tr><td>0.005 ms</td><td>11%</td></tr>
-<tr><td>0.010 ms</td><td>33%</td></tr>
-<tr><td>0.050 ms</td><td>80%</td></tr>
+<tr><td>2 μs</td><td>0.4% (too faint)</td></tr>
+<tr><td>5 μs</td><td>11%</td></tr>
+<tr><td>10 μs</td><td>33%</td></tr>
+<tr><td>50 μs</td><td>80%</td></tr>
 </tbody></table>
 <p class="ps-p">If fewer than 1% of the holes survive, the sim reports the pulse as too faint to measure. That happens when the trip lasts longer than about 4.6 τ<sub>r</sub>. At the opening field and distance, only the shortest lifetime crosses that line.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the shortest lifetime, 0.002 ms, keeps the opening field and distance, and runs it. <span class="ps-watch">Watch for: dots vanishing on the way while the drift stays 450 m/s and σ<sub>x</sub> still freezes at 0.161 mm; the label ends at &lt;1% left, and the probe reads pulse too faint.</span></div><button type="button" class="shell-btn seesim" data-show="short" data-live="Peak arrival=#ro-arrival">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the shortest lifetime, 2 μs, keeps the opening field and distance, and runs it. <span class="ps-watch">Watch for: dots vanishing on the way while the drift stays 450 m/s and σ<sub>x</sub> still freezes at 0.161 mm; the label ends at &lt;1% left, and the probe reads pulse too faint.</span></div><button type="button" class="shell-btn seesim" data-show="short" data-live="Peak arrival=#ro-arrival">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · ONE TRACE ============ -->
@@ -2094,7 +2094,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
 <li>At the opening lifetime and distance, lower the field one step at a time until the probe reads pulse too faint.</li>
-<li>Run the opening settings, then change the lifetime to 0.005 ms and compare the new trace with the faint one.</li>
+<li>Run the opening settings, then change the lifetime to 5 μs and compare the new trace with the faint one.</li>
 <li>Set the probe to 2.0 mm, then 8.0 mm, and compare the widths the label freezes at.</li>
 </ul>
 </section>
@@ -2162,9 +2162,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="control-range"><span id="p-field-min">0</span><span id="p-field-max">20000</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-lifetime">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Time</span><span class="slider-val" id="p-lifetime-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-lifetime" min="0.002" max="0.05" step="0.001" value="0.01" aria-label="Time"></div>
-  <div class="control-range"><span id="p-lifetime-min">0.002</span><span id="p-lifetime-max">0.05</span></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Hole lifetime</span><span class="slider-val" id="p-lifetime-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-lifetime" min="2" max="50" step="1" value="10" aria-label="Hole lifetime"></div>
+  <div class="control-range"><span id="p-lifetime-min">2</span><span id="p-lifetime-max">50</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-distance">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Distance</span><span class="slider-val" id="p-distance-val">—</span></div>
@@ -5712,7 +5712,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Haynes–Shockley Experiment","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"field","type":"slider","label":"Electric field","quantity":"electric field","min":0,"max":20000,"step":500,"default":10000,"decimals":0,"unit":"V/m","group":"The battery","info":"Sets the field pushing along the bar","help":"Sets the field along the bar, 0 to 20000 V/m; the run returns to t = 0.","domId":"p-field"},{"id":"lifetime","type":"slider","label":"Time","quantity":"time","min":0.002,"max":0.05,"step":0.001,"default":0.01,"decimals":3,"unit":"ms","group":"The holes","info":"Sets how long a hole survives","help":"Sets the holes' recombination lifetime, 0.002 to 0.050 ms.","domId":"p-lifetime"},{"id":"distance","type":"slider","label":"Distance","quantity":"distance","min":2,"max":8,"step":0.1,"default":5,"decimals":1,"unit":"mm","group":"The probe","info":"Moves the probe along the bar","help":"Moves the probe 2.0 to 8.0 mm from the injection contact.","domId":"p-distance"}],"readouts":[{"id":"arrival","label":"Peak arrival","key":"arrivalUs","decimals":1,"unit":"μs","from":0,"domId":"ro-arrival","rowId":"row-arrival"},{"id":"ratio","label":"Diffusion over mobility","key":"ratioMv","decimals":2,"unit":"mV","highlight":true,"from":0,"domId":"ro-ratio","rowId":"row-ratio"},{"id":"mobility","label":"Mobility from arrival","key":"mobility","decimals":3,"unit":"m²/(V s)","from":7,"domId":"ro-mobility","rowId":"row-mobility"},{"id":"diffusion","label":"Diffusion coefficient","key":"diffusionCm2","decimals":1,"unit":"cm²/s","from":7,"domId":"ro-diffusion","rowId":"row-diffusion"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"scope","aspect":null}],"stage":[],"steps":[{"set":{"field":10000,"lifetime":0.01,"distance":5},"restart":true,"pause":true,"try":["play"]},{"set":{"field":10000,"lifetime":0.01,"distance":5}},{"set":{"field":10000,"lifetime":0.01,"distance":5},"try":["field","play"]},{"set":{}},{"set":{"field":10000,"lifetime":0.01,"distance":5},"restart":true,"pause":true},{"set":{"field":10000,"lifetime":0.01,"distance":5},"try":["field","play"]},{"set":{},"try":["lifetime"]},{"set":{"field":10000,"lifetime":0.01,"distance":5},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"hideReadback","type":"toggle","default":false,"what":"hides the D_h/μ_h read-back drawn above the probe"}],"keep":{"canvas":"scope","readouts":["arrival"]},"parts":[{"name":"ruler","label":"ruler","what":"A millimetre scale along the bottom of the bar for reading positions measured from the injection contact."},{"name":"battery","label":"battery","what":"The battery wired across the bar's ends; it sets up the electric field along the silicon."},{"name":"silicon bar","label":"silicon bar","what":"The n-type silicon bar, about 10 mm long, where the injected holes drift, spread and recombine."},{"name":"electric field","label":"electric field","what":"Shows the uniform electric field along the bar, pointing left to right, which biases holes rightward."},{"name":"hole cloud","label":"hole cloud","what":"Open dots standing for injected holes, each jittering randomly with a slight rightward drift bias."},{"name":"injection contact","label":"injection contact","what":"The contact on top of the bar at x = 0 where the pulse of holes is injected."},{"name":"probe contact","label":"probe contact","what":"The contact downstream at distance d that senses the local hole density as the pulse passes."},{"name":"hole density curve","label":"hole density curve","what":"The excess hole density Δp along the bar, a Gaussian that shifts, broadens and loses area."},{"name":"cloud values","label":"cloud labels","what":"Labels following the cloud with its drift speed, current width and percentage of holes surviving."},{"name":"read back","label":"read back","what":"Values worked out from the arrival: mobility, diffusion coefficient, and their ratio compared with kT/e."},{"name":"probe signal trace","label":"probe signal","what":"Oscilloscope trace of hole density at the probe against time, with the previous run shown faintly."},{"name":"arrival mark","label":"arrival mark","what":"Marker on the oscilloscope trace showing when the pulse peak reaches the probe."}],"state":[{"key":"tUs","meaning":"elapsed time since injection","unit":"μs"},{"key":"driftSpeed","meaning":"hole drift speed μ_h E","unit":"m/s"},{"key":"widthMm","meaning":"pulse width σ_x recorded at arrival","unit":"mm"},{"key":"holesLeftPct","meaning":"percentage of holes surviving at arrival","unit":"%"},{"key":"cloudCentreMm","meaning":"current position of the cloud's peak","unit":"mm"},{"key":"cloudWidthNowMm","meaning":"current cloud width σ_x","unit":"mm"},{"key":"holesLeftNowPct","meaning":"percentage of holes surviving now","unit":"%"},{"key":"probeSignalPct","meaning":"hole density signal at the probe","unit":"%"},{"key":"arrived","meaning":"whether the pulse peak has reached the probe","unit":""},{"key":"faint","meaning":"whether the pulse has faded too much to register","unit":""},{"key":"runEnded","meaning":"whether the current run has finished","unit":""},{"key":"arrivals","meaning":"number of pulse arrivals recorded","unit":""},{"key":"dotsLeft","meaning":"number of hole dots still present","unit":""},{"key":"recombined","meaning":"number of hole dots lost to recombination","unit":""},{"key":"collected","meaning":"number of hole dots collected at the probe","unit":""},{"key":"arrivalUs","meaning":"measured peak arrival time","unit":"μs"},{"key":"mobility","meaning":"hole mobility from arrival, d/(E t)","unit":"m²/(V s)"},{"key":"diffusionCm2","meaning":"hole diffusion coefficient from the width","unit":"cm²/s"},{"key":"ratioMv","meaning":"diffusion over mobility, compared with kT/e","unit":"mV"},{"key":"emfV","meaning":"battery voltage across the bar","unit":"V"},{"key":"fieldVm","meaning":"electric field along the bar","unit":"V/m"},{"key":"lifetimeUs","meaning":"hole recombination lifetime","unit":"μs"},{"key":"probeMm","meaning":"probe distance from the injection contact","unit":"mm"}]};
+window.__SIM_MANIFEST = {"title":"Haynes–Shockley Experiment","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"field","type":"slider","label":"Electric field","quantity":"electric field","min":0,"max":20000,"step":500,"default":10000,"decimals":0,"unit":"V/m","group":"The battery","info":"Sets the field pushing along the bar","help":"Sets the field along the bar, 0 to 20000 V/m; the run returns to t = 0.","domId":"p-field"},{"id":"lifetime","type":"slider","label":"Hole lifetime","quantity":"time","min":2,"max":50,"step":1,"default":10,"decimals":0,"unit":"μs","group":"The holes","info":"Sets how long a hole survives","help":"Sets the holes' recombination lifetime, 2 to 50 μs.","domId":"p-lifetime"},{"id":"distance","type":"slider","label":"Distance","quantity":"distance","min":2,"max":8,"step":0.1,"default":5,"decimals":1,"unit":"mm","group":"The probe","info":"Moves the probe along the bar","help":"Moves the probe 2.0 to 8.0 mm from the injection contact.","domId":"p-distance"}],"readouts":[{"id":"arrival","label":"Peak arrival","key":"arrivalUs","decimals":1,"unit":"μs","from":0,"domId":"ro-arrival","rowId":"row-arrival"},{"id":"ratio","label":"Diffusion over mobility","key":"ratioMv","decimals":2,"unit":"mV","highlight":true,"from":0,"domId":"ro-ratio","rowId":"row-ratio"},{"id":"mobility","label":"Mobility from arrival","key":"mobility","decimals":3,"unit":"m²/(V s)","from":7,"domId":"ro-mobility","rowId":"row-mobility"},{"id":"diffusion","label":"Diffusion coefficient","key":"diffusionCm2","decimals":1,"unit":"cm²/s","from":7,"domId":"ro-diffusion","rowId":"row-diffusion"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"scope","aspect":null}],"stage":[],"steps":[{"set":{"field":10000,"lifetime":10,"distance":5},"restart":true,"pause":true,"try":["play"]},{"set":{"field":10000,"lifetime":10,"distance":5}},{"set":{"field":10000,"lifetime":10,"distance":5},"try":["field","play"]},{"set":{}},{"set":{"field":10000,"lifetime":10,"distance":5},"restart":true,"pause":true},{"set":{"field":10000,"lifetime":10,"distance":5},"try":["field","play"]},{"set":{},"try":["lifetime"]},{"set":{"field":10000,"lifetime":10,"distance":5},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"hideReadback","type":"toggle","default":false,"what":"hides the D_h/μ_h read-back drawn above the probe"}],"keep":{"canvas":"scope","readouts":["arrival"]},"parts":[{"name":"ruler","label":"ruler","what":"A millimetre scale along the bottom of the bar for reading positions measured from the injection contact."},{"name":"battery","label":"battery","what":"The battery wired across the bar's ends; it sets up the electric field along the silicon."},{"name":"silicon bar","label":"silicon bar","what":"The n-type silicon bar, about 10 mm long, where the injected holes drift, spread and recombine."},{"name":"electric field","label":"electric field","what":"Shows the uniform electric field along the bar, pointing left to right, which biases holes rightward."},{"name":"hole cloud","label":"hole cloud","what":"Open dots standing for injected holes, each jittering randomly with a slight rightward drift bias."},{"name":"injection contact","label":"injection contact","what":"The contact on top of the bar at x = 0 where the pulse of holes is injected."},{"name":"probe contact","label":"probe contact","what":"The contact downstream at distance d that senses the local hole density as the pulse passes."},{"name":"hole density curve","label":"hole density curve","what":"The excess hole density Δp along the bar, a Gaussian that shifts, broadens and loses area."},{"name":"cloud values","label":"cloud labels","what":"Labels following the cloud with its drift speed, current width and percentage of holes surviving."},{"name":"read back","label":"read back","what":"Values worked out from the arrival: mobility, diffusion coefficient, and their ratio compared with kT/e."},{"name":"probe signal trace","label":"probe signal","what":"Oscilloscope trace of hole density at the probe against time, with the previous run shown faintly."},{"name":"arrival mark","label":"arrival mark","what":"Marker on the oscilloscope trace showing when the pulse peak reaches the probe."}],"state":[{"key":"tUs","meaning":"elapsed time since injection","unit":"μs"},{"key":"driftSpeed","meaning":"hole drift speed μ_h E","unit":"m/s"},{"key":"widthMm","meaning":"pulse width σ_x recorded at arrival","unit":"mm"},{"key":"holesLeftPct","meaning":"percentage of holes surviving at arrival","unit":"%"},{"key":"cloudCentreMm","meaning":"current position of the cloud's peak","unit":"mm"},{"key":"cloudWidthNowMm","meaning":"current cloud width σ_x","unit":"mm"},{"key":"holesLeftNowPct","meaning":"percentage of holes surviving now","unit":"%"},{"key":"probeSignalPct","meaning":"hole density signal at the probe","unit":"%"},{"key":"arrived","meaning":"whether the pulse peak has reached the probe","unit":""},{"key":"faint","meaning":"whether the pulse has faded too much to register","unit":""},{"key":"runEnded","meaning":"whether the current run has finished","unit":""},{"key":"arrivals","meaning":"number of pulse arrivals recorded","unit":""},{"key":"dotsLeft","meaning":"number of hole dots still present","unit":""},{"key":"recombined","meaning":"number of hole dots lost to recombination","unit":""},{"key":"collected","meaning":"number of hole dots collected at the probe","unit":""},{"key":"arrivalUs","meaning":"measured peak arrival time","unit":"μs"},{"key":"mobility","meaning":"hole mobility from arrival, d/(E t)","unit":"m²/(V s)"},{"key":"diffusionCm2","meaning":"hole diffusion coefficient from the width","unit":"cm²/s"},{"key":"ratioMv","meaning":"diffusion over mobility, compared with kT/e","unit":"mV"},{"key":"emfV","meaning":"battery voltage across the bar","unit":"V"},{"key":"fieldVm","meaning":"electric field along the bar","unit":"V/m"},{"key":"lifetimeUs","meaning":"hole recombination lifetime","unit":"μs"},{"key":"probeMm","meaning":"probe distance from the injection contact","unit":"mm"}]};
 // Haynes–Shockley: 1D drift–diffusion–recombination of an instantaneous point injection of holes.
 // Units inside: x in mm, t in μs, so speeds in mm/μs (= 1000 m/s) and D in mm²/μs (= m²/s).
 const MU = 0.045;               // hole mobility, m²/(V s)
@@ -5745,7 +5745,7 @@ function dens(r, x) {
   const z = (x - r.xPeak) / r.sigma;
   return r.surv / (SQ2PI * r.sigma) * Math.exp(-0.5 * z * z);
 }
-const par = (p) => ({ E: p.field, tau: p.lifetime * 1000, d: p.distance });
+const par = (p) => ({ E: p.field, tau: p.lifetime, d: p.distance });
 function tEnd(P) {
   const r = phys(P.E, P.tau, P.d, 0);
   if (!isFinite(r.tArr)) return T_ZERO;
@@ -6414,8 +6414,8 @@ const cgSteps = [
   {
     sel: "#box-lifetime",
     mode: "hide",
-    title: "Time",
-    text: "Sets the holes' recombination lifetime, 0.002 to 0.050 ms."
+    title: "Hole lifetime",
+    text: "Sets the holes' recombination lifetime, 2 to 50 μs."
   },
   {
     sel: "#box-distance",
@@ -6628,7 +6628,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets the field to 20000 V/m with the default lifetime and probe distance, and runs it.", scene: {"field":20000,"lifetime":0.01,"distance":5,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the field to 20000 V/m with the default lifetime and probe distance, and runs it.", scene: {"field":20000,"lifetime":10,"distance":5,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"silicon bar","label":"n-type silicon bar"},null,{"target":"scope","region":"probe signal trace","label":"compare with the faint trace"},{"target":"scope","region":"probe signal trace","label":"the faster run's pulse"},null,{"target":"scene","region":"hole density curve","label":"the density curve"},{"target":"scene","region":"hole density curve","label":"centre, width and area"},{"target":"scene","region":"read back","label":"the ratio Dh/μh"}];</script>
 <script>
@@ -7792,33 +7792,33 @@ html[data-theme="light"] .ps-chip.hs-c-gr, body.light-theme .ps-chip.hs-c-gr{bor
   /* See-it map: each scene fixes all three controls on purpose */
   window.__psShow = {
     setup: {
-      msg: 'The opening settings: <b>10000 V/m</b>, lifetime <b>0.010 ms</b>, probe at <b>5.0 mm</b>.',
-      scene: { field: 10000, lifetime: 0.01, distance: 5, launch: true },
+      msg: 'The opening settings: <b>10000 V/m</b>, lifetime <b>10 μs</b>, probe at <b>5.0 mm</b>.',
+      scene: { field: 10000, lifetime: 10, distance: 5, launch: true },
       run: function(){ view('all'); }
     },
     spread: {
-      msg: 'The probe moved to <b>8.0 mm</b>; field 10000 V/m, lifetime 0.010 ms.',
-      scene: { field: 10000, lifetime: 0.01, distance: 8, launch: true },
+      msg: 'The probe moved to <b>8.0 mm</b>; field 10000 V/m, lifetime 10 μs.',
+      scene: { field: 10000, lifetime: 10, distance: 8, launch: true },
       run: function(){ view('panel-scene'); }
     },
     double: {
-      msg: 'The field doubled to <b>20000 V/m</b>; lifetime 0.010 ms, probe at 5.0 mm.',
-      scene: { field: 20000, lifetime: 0.01, distance: 5, launch: true },
+      msg: 'The field doubled to <b>20000 V/m</b>; lifetime 10 μs, probe at 5.0 mm.',
+      scene: { field: 20000, lifetime: 10, distance: 5, launch: true },
       run: function(){ view('all'); }
     },
     nofield: {
-      msg: 'The field at <b>0 V/m</b>; lifetime 0.010 ms, probe at 5.0 mm.',
-      scene: { field: 0, lifetime: 0.01, distance: 5, launch: true },
+      msg: 'The field at <b>0 V/m</b>; lifetime 10 μs, probe at 5.0 mm.',
+      scene: { field: 0, lifetime: 10, distance: 5, launch: true },
       run: function(){ view('panel-scene'); }
     },
     short: {
-      msg: 'The shortest lifetime, <b>0.002 ms</b>; field 10000 V/m, probe at 5.0 mm.',
-      scene: { field: 10000, lifetime: 0.002, distance: 5, launch: true },
+      msg: 'The shortest lifetime, <b>2 μs</b>; field 10000 V/m, probe at 5.0 mm.',
+      scene: { field: 10000, lifetime: 2, distance: 5, launch: true },
       run: function(){ view('panel-scene'); }
     },
     trace: {
-      msg: 'A different run: <b>5000 V/m</b>, probe at <b>3.0 mm</b>, lifetime 0.010 ms.',
-      scene: { field: 5000, lifetime: 0.01, distance: 3, launch: true },
+      msg: 'A different run: <b>5000 V/m</b>, probe at <b>3.0 mm</b>, lifetime 10 μs.',
+      scene: { field: 5000, lifetime: 10, distance: 3, launch: true },
       run: function(){ view('all'); }
     }
   };
@@ -7829,8 +7829,8 @@ html[data-theme="light"] .ps-chip.hs-c-gr, body.light-theme .ps-chip.hs-c-gr{bor
     if (!p || typeof p.field !== 'number' || typeof p.lifetime !== 'number' || typeof p.distance !== 'number')
       return 'Your snapshot when you saved this: <b>settings not available</b>.';
     var MU = 0.045, KT_E = 0.025852, DH = MU * KT_E;
-    var E = p.field, tau = p.lifetime * 1000, d = p.distance;
-    var head = 'Your snapshot when you saved this: <b>E = ' + E + ' V/m</b>, <b>τ<sub>r</sub> = ' + p.lifetime.toFixed(3) + ' ms</b>, <b>d = ' + d.toFixed(1) + ' mm</b>';
+    var E = p.field, tau = p.lifetime, d = p.distance;
+    var head = 'Your snapshot when you saved this: <b>E = ' + E + ' V/m</b>, <b>τ<sub>r</sub> = ' + p.lifetime.toFixed(0) + ' μs</b>, <b>d = ' + d.toFixed(1) + ' mm</b>';
     if (!(E > 0)) return head + ': no drift, so the cloud never leaves the injector.';
     var v = MU * E * 1e-3, t = d / v;
     if (t > 60) return head + ': the run ends at 60 μs before the peak reaches the probe.';

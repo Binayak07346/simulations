@@ -5735,7 +5735,10 @@ function drawHand(g, hx, hy, hs) {
 
 Kit.sim({
   state(p) {
-    const Tp = 1 / p.freq, Tr = clamp(3 * Tp, 0.8, 1.5);
+    // the smooth start lasts about 2.5 / |f - ceiling| (at most 6 s), so it puts almost nothing into the slow zigzags
+    // just below the ceiling, which would otherwise linger on the far beads long after the start-up
+    const Tp = 1 / p.freq, gap = Math.abs(p.freq - phys(p.freq, p.mass).fmax);
+    const Tr = Math.max(clamp(3 * Tp, 0.8, 1.5), Math.min(6, 2.5 / Math.max(gap, 1e-6)));
     return {
       t: 0, y: new Float64Array(NTOT + 1), v: new Float64Array(NTOT + 1), acc: new Float64Array(NTOT + 1),
       Tr, tSettle: Tr + clamp(2 * Tp, 0.6, 2.0),

@@ -5901,9 +5901,11 @@ Kit.sim({
       if (s.exited) g.circle(exX, exY, re, { fill: 'neutral', fillAlpha: 0.35, color: g.rgba('neutral', 0.35) });
       const ux = st.vx / P.v, uy = st.vy / P.v;
       const Lv = big * 0.2 * P.v / VMAX;
-      const va = g.arrow(ex, ey, ex + Lv * ux, ey - Lv * uy, { color: 'good', width: 3, head: 10 });
-      const vEnd = [ex + Lv * ux, ey - Lv * uy];
-      g.region('velocity arrow', { x: Math.min(ex, vEnd[0]) - 6, y: Math.min(ey, vEnd[1]) - 6, w: Math.abs(vEnd[0] - ex) + 12, h: Math.abs(vEnd[1] - ey) + 12 });
+      if (!s.ended && st.zone !== 'end') {
+        const va = g.arrow(ex, ey, ex + Lv * ux, ey - Lv * uy, { color: 'good', width: 3, head: 10 });
+        const vEnd = [ex + Lv * ux, ey - Lv * uy];
+        g.region('velocity arrow', { x: Math.min(ex, vEnd[0]) - 6, y: Math.min(ey, vEnd[1]) - 6, w: Math.abs(vEnd[0] - ex) + 12, h: Math.abs(vEnd[1] - ey) + 12 });
+      } else g.region('velocity arrow', { x: ex - 12, y: ey - 12, w: 24, h: 24 });
       if (st.zone === 'field' && P.aB > 0) {
         const fx = P.sg * (-uy), fy = P.sg * ux, LF = big * 0.2 * P.F / FMAX;
         const fEnd = [ex + LF * fx, ey - LF * fy];

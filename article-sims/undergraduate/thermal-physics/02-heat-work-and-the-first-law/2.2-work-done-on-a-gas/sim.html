@@ -5914,7 +5914,13 @@ Kit.sim({
       g.arrow(hx + len, ya, hx, ya, { color: 'bad', width: 4, head: 12 });
       const fl = { x: X(0.155), y: Y(yc + rb + 0.035) };
       g.line(fl.x + 30, fl.y + 8, hx + len * 0.5, ya - 3, { color: 'neutral', width: 1, dash: [2, 3] });
-      g.label('push PA = ' + kit.fmt(r.F, 0, 'N'), fl.x, fl.y, { size: 13, anchor: 'w', color: 'bad', backing: true });
+      g.label('rod push PA = ' + kit.fmt(r.F, 0, 'N'), fl.x, fl.y, { size: 13, anchor: 'w', color: 'bad', backing: true });
+      // the gas's own push on the piston: from its gas face outward, below the rod, the same length (equal and opposite)
+      const yg = Y(yc - 0.03), gx0 = X(xp) + 1;
+      g.arrow(gx0, yg, gx0 + len, yg, { color: 'blue', width: 4, head: 12 });
+      const gl = { x: X(xE + 0.03), y: Y(yc - 0.062) };
+      g.line(gl.x - 4, gl.y - 6, gx0 + len * 0.5, yg + 3, { color: 'neutral', width: 1, dash: [2, 3] });
+      g.label('gas push PA = ' + kit.fmt(r.F, 0, 'N'), gl.x, gl.y, { size: 13, anchor: 'w', color: 'blue', backing: true });
 
       // the work done on the gas so far, and each leg's share on a two-leg route
       const role = workRole(p.vFinal);

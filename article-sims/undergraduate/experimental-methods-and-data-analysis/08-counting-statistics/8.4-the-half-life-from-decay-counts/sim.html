@@ -5934,9 +5934,14 @@ Kit.sim({
       k2.mat.paint(ctx, 'brass', { x: inX - 0.6 * cm, y: sy - 0.8 * cm, w: 1.2 * cm, h: 0.9 * cm }, { shape: 'rect' });
       const lx = sx + 2 * cm, ly = sy + 2 * cm, lw = sw - 4 * cm, lh = 6.5 * cm;
       g.rect(lx, ly, lw, lh, { fill: PAL.lcd, color: PAL.lcdEdge, radius: 4 });
-      const big = Math.max(16, Math.min(lh * 0.6, lw * 0.13));
-      g.label(String(q.scalerCount).padStart(4, '0'), lx + lw * 0.38, ly + lh * 0.52, { size: big, font: 'mono', color: PAL.digit, anchor: 'c', avoid: false });
-      g.label(Math.floor(q.tLab + 1e-6) + '/' + (s.nInt * DT) + ' s', lx + lw * 0.95, ly + lh * 0.52, { size: Math.max(12, lh * 0.22), font: 'mono', color: PAL.digit, anchor: 'e', avoid: false });
+      // fixed widths: the time box is sized for its longest text (stop/stop s) and the count gets the room left, so they never overlap
+      const tPx = Math.max(12, lh * 0.22), tEnd = s.nInt * DT + '/' + s.nInt * DT + ' s';
+      const tW = g.measure(tEnd, tPx, { font: 'mono' }).w + 6, cRoom = lw * 0.92 - tW - 8;
+      let big = Math.max(16, Math.min(lh * 0.6, lw * 0.13));
+      const cW = g.measure('0000', big, { font: 'mono' }).w + 6;
+      if (cW > cRoom) big = Math.max(12, big * cRoom / cW);
+      g.label(String(q.scalerCount).padStart(4, '0'), lx + lw * 0.04, ly + lh * 0.52, { size: big, font: 'mono', color: PAL.digit, anchor: 'w', avoid: false });
+      g.label(Math.floor(q.tLab + 1e-6) + '/' + (s.nInt * DT) + ' s', lx + lw * 0.96, ly + lh * 0.52, { size: tPx, font: 'mono', color: PAL.digit, anchor: 'e', avoid: false });
       g.region('count display', { x: lx, y: ly, w: lw, h: lh });
       const row = ly + lh + (sy + sh - 1 * cm - ly - lh) / 2;
       g.circle(lx + 1.2 * cm, row, Math.max(4, 0.7 * cm), { fill: 'warning', fillAlpha: 0.2 + 0.8 * s.flash, color: 'inkMid' });

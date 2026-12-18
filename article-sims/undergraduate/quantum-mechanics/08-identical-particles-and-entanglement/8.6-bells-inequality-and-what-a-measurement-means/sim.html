@@ -5739,7 +5739,7 @@ window.__SIM_MANIFEST = {"title":"CHSH Bell Test","time":{"mode":"continuous","t
 // Instruction cards: hidden λ uniform; A = sign cos(a − λ), B = −sign cos(b − λ)  ->  C = −(1 − Δ/90°).
 // S_B = C(a1,b1) − C(a1,b2) + C(a2,b1) + C(a2,b2).
 const NMAX = 3000, RATE = 200, SLOW = 5, GAP = 0.6, T0 = 0.15, FLY_SLOW = 0.4, FLY_FAST = 0.25, COUNT_SLOW = 0.58;
-const DEG = Math.PI / 180, AX_A = [0, 90];
+const DEG = Math.PI / 180, AX_A = [0, 90], PHI = (Math.sqrt(5) - 1) / 2;
 const PAL = { card: { dark: '#f7f9fc', light: '#f7f9fc' } };   // the graph card is a light card in every theme
 let history = [];     // measured S_B of earlier runs (sim level, cleared on reset)
 let runsDone = 0;     // runs that reached their last pair (since: step)
@@ -5766,7 +5766,7 @@ function makePair(s, p, i) {
   const a = AX_A[ai], b = bAxis(p.bobAngle, bi);
   let A, B;
   if (p.source === 'cards') {
-    const lam = rnd(s) * 360;
+    const k = 2 * ai + bi, lam = (((s.kc[k]++ + 0.5) * PHI) % 1) * 360;   // hidden angles spread evenly over each pairing's cards
     A = Math.cos((a - lam) * DEG) >= 0 ? 1 : -1;
     B = Math.cos((b - lam) * DEG) >= 0 ? -1 : 1;
   } else {
@@ -5818,7 +5818,7 @@ Kit.sim({
     if (reason === 'reset' || reason === 'boot') history = [];
     return {
       t: 0, seed: (20261216 + Math.round(p.bobAngle) * 977 + (p.source === 'cards' ? 31337 : 0)) | 0,
-      emitted: 0, flying: [], n: [0, 0, 0, 0], sum: [0, 0, 0, 0],
+      emitted: 0, flying: [], n: [0, 0, 0, 0], sum: [0, 0, 0, 0], kc: [0, 0, 0, 0],
       cntA: [0, 0], cntB: [0, 0], clickA: [-9, -9], clickB: [-9, -9], lastSet: null, ended: false,
     };
   },
@@ -6089,8 +6089,8 @@ Kit.sim({
       const r = g.inset(null, 12, 16, 46, 62);
       const v = g.view({ x0: 0, x1: 180, y0: -3.4, y1: 3.4 }, r);
       const ctx = g.ctx, T = kit.tutor || {};
-      const showS = T.theory === 'show' || (T.theory !== 'hide' && ((!kit.free && kit.step >= 3) || measured('singlet', p, q)));
-      const showC = T.theory === 'show' || (T.theory !== 'hide' && ((!kit.free && kit.step >= 6) || measured('cards', p, q)));
+      const showS = T.theory === 'show' || (T.theory !== 'hide' && (p.source !== 'cards' || (!kit.free && kit.step >= 3) || measured('singlet', p, q)));
+      const showC = T.theory === 'show' || (T.theory !== 'hide' && (p.source === 'cards' || (!kit.free && kit.step >= 6) || measured('cards', p, q)));
       ctx.save(); ctx.fillStyle = g.rgba('reference', 0.14);
       ctx.fillRect(v.x(0), v.y(2), v.x(180) - v.x(0), v.y(-2) - v.y(2)); ctx.restore();
       g.axes(v, { x: { labels: [0, 45, 90, 135, 180], grid: 45, title: "Bob's axis angle (°)", decimals: 0 },

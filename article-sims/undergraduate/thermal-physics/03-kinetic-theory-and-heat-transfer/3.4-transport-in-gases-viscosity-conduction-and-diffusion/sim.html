@@ -2005,14 +2005,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <line x1="286" y1="38" x2="286" y2="118"/><line x1="282" y1="38" x2="290" y2="38"/><line x1="282" y1="118" x2="290" y2="118"/>
 </g>
 <text x="75" y="136" font-size="9" text-anchor="middle" fill="currentColor">crossings ×1.00</text>
-<text x="75" y="150" font-size="9" text-anchor="middle" fill="currentColor">hop 45 nm · gap ×1.00</text>
+<text x="75" y="150" font-size="9" text-anchor="middle" fill="currentColor">hop ±45 nm · gap ×1.00</text>
 <text x="225" y="136" font-size="9" text-anchor="middle" fill="currentColor">crossings ×0.50</text>
-<text x="225" y="150" font-size="9" text-anchor="middle" fill="currentColor">hop 90 nm · gap ×2.00</text>
+<text x="225" y="150" font-size="9" text-anchor="middle" fill="currentColor">hop ±90 nm · gap ×2.00</text>
 </svg>
 <div class="cap">Half the crossers, each from twice as far with twice the difference: 0.5 × 2 = 1, so the flow through the plane is unchanged.</div>
 </div>
 <p class="ps-p">This holds while the gap is many free paths wide: even at 0.5 atm it is about 9. Only when ℓ approaches the gap does the drag fall, a range the sim does not reach.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The sheared gas at 0.5 atm and 300 K. <span class="ps-watch">Watch for: the labels at the plane reading crossings ×0.50, hop 90 nm and speed gap ×2.00, while the η label stays at ×1.00.</span></div><button type="button" class="shell-btn seesim" data-show="halfp" data-live="Crossings each way=#ro-cross|Average hop height=#ro-hop">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The sheared gas at 0.5 atm and 300 K. <span class="ps-watch">Watch for: the labels at the plane reading crossings ×0.50, hop ±90 nm and speed gap ×2.00, while the η label stays at ×1.00.</span></div><button type="button" class="shell-btn seesim" data-show="halfp" data-live="Crossings each way=#ro-cross|Average hop height=#ro-hop">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 06 · DIFFUSION GROWS ============ -->
@@ -5886,7 +5886,7 @@ Kit.sim({
       const drawDot = (d) => {
         const px = v.x(d.x), py = v.y(d.y), col = colOf(d.c, d.tag);
         g.circle(px, py, R, { fill: col, color: col });
-        if (mode === 'flow') g.line(px + R, py, px + R + 2 + 9 * d.c, py, { color: col, width: 1.4 });
+        if (mode === 'flow') g.line(px - R, py, px - R - 2 - 9 * d.c, py, { color: col, width: 1.4 });
       };
       for (const d of s.dots) {
         if (d.x < xa || d.x > xb) continue;
@@ -5905,7 +5905,7 @@ Kit.sim({
       const crossWord = mode === 'number' ? 'tagged crossings ×' : 'crossings ×';
       const gapWord = mode === 'flow' ? 'speed gap ×' : mode === 'heat' ? 'energy gap ×' : 'tagged gap ×';
       g.label(crossWord + q.crossRatio.toFixed(2), bx - 12, yPl - 32, { size: 13, color: 'ink', anchor: 'e', backing: true, font: 'mono' });
-      g.label('hop ' + Math.round(q.hopNm) + ' nm', bx - 12, yPl, { size: 13, color: 'ink', anchor: 'e', backing: true, font: 'mono' });
+      g.label('hop ±' + Math.round(q.hopNm) + ' nm', bx - 12, yPl, { size: 13, color: 'ink', anchor: 'e', backing: true, font: 'mono' });
       g.label(gapWord + q.gapRatio.toFixed(2), bx - 12, yPl + 32, { size: 13, color: 'ink', anchor: 'e', backing: true, font: 'mono' });
       g.region('crossing count', { x: bx - 190, y: yPl - 44, w: 180, h: 24 });
       g.region('hop bracket', { x: bx - 120, y: yPl - Math.max(hopPx, 12) - 2, w: 128, h: 2 * Math.max(hopPx, 12) + 4 });

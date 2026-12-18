@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A lab stool on a freely turning bearing with a steel bar at shoulder height; the two blue dumbbells slide along it. The rider is not drawn: the stool, bar and rider's body together make up I<sub>0</sub> = 1.0 kg·m². Red arrows on the dumbbells show the inward pull of the rider's hands, which slides them in and holds them on their circles. A dashed line marks the axis of spin, the teal arrow on it is the angular momentum L, and fading blue trails follow the dumbbells. The graph card shows how many times its dumbbells-out value (at 0.80 m) the moment of inertia, the spin and the spin kinetic energy each are now.</dd>
+  <dt>On screen</dt><dd>A lab stool on a freely turning bearing with a steel bar at shoulder height; the two blue dumbbells slide along it. A rider sits on the stool, feet off the floor, gripping a dumbbell in each hand; the stool, bar and rider's body together make up I<sub>0</sub> = 1.0 kg·m². Red arrows at the rider's hands show their inward pull on the dumbbells, which slides them in and holds them on their circles. A dashed line marks the axis of spin, the teal arrow on it is the angular momentum L, and fading blue trails follow the dumbbells. The graph card shows how many times its dumbbells-out value (at 0.80 m) the moment of inertia, the spin and the spin kinetic energy each are now.</dd>
   <dt>Controls</dt><dd>Dumbbell distance from axis slides both dumbbells along the bar, 0.20 to 0.80 m, and can be moved while the stool turns. Mass of each dumbbell, 0 to 5.0 kg, restarts the run with the angular momentum that gives 1.0 turn a second with the dumbbells at 0.80 m. ▶ Play starts the stool turning.</dd>
   <dt>Measured</dt><dd>Each dumbbell is a point mass, so I = I<sub>0</sub> + 2mr². The angular momentum L = Iω is fixed by the start of the run; the spin is ω = L/I and the spin kinetic energy is K = L²/2I.</dd>
 </dl></div>
@@ -9546,7 +9546,8 @@ const TS = 0.5;                                         // display clock: physic
 const RATE = 1.2;                                       // how fast the dumbbells slide to a new distance (m per clock second)
 const TRAIL = 0.12;                                     // physical seconds of path kept behind each dumbbell
 const PULL_MAX = 0.13, PULL_K = 0.0009, PULL_DZ = 0.02, SLEEVE = 0.03;   // pull arrows: longest (m), m per N, height on the sleeve, sleeve half-length (m)
-const BAR = 1.0, ARROW_Z = 1.06, AX_TOP = 1.45, L_PER = 0.0065;   // m above the floor; arrow metres per kg·m²/s
+const BAR = 1.0, ARROW_Z = 1.235, AX_TOP = 1.56, L_PER = 0.0065;   // m above the floor; arrow metres per kg·m²/s
+const BODY_Y = 0.175, SHOULDER_X = 0.16, SHOULDER_Z = 0.99, HAND_Y = 0.045, ARM_SEG = 0.33;   // the rider (m): torso behind the post, hands on the handles
 const ROWS = ['energy', 'spin', 'inertia'];        // bar rows, bottom to top
 const X_MAX = 6;                                         // ratio axis: 1.15 × the largest speed-up (5.29 at 5 kg)
 const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' } };   // the graph card is a light card in every setting
@@ -9672,6 +9673,30 @@ Kit.sim({
           seat.add(put(cylAlong(k3, 0.19, 0.06, 'z'), cushion, 0, 0, Z + 0.515));
           seat.add(put(cylAlong(k3, 0.022, 0.43, 'z'), steel, 0, 0, Z + 0.755));
           seat.add(put(centre(k3.geo.box(0.07, 0.07, 0.06)), black, 0, 0, Z + BAR));
+          // the rider, seated behind the post and facing it, feet off the floor: turns with the seat
+          const shirt = k3.mat('fabric', { tint: 'purple' }), trousers = k3.mat('fabric', { tint: 'navy' });
+          const skin = k3.mat('card', { tint: 'tan' }), hair = k3.mat('fabric', { tint: 'brown' }), shoe = k3.mat('rubber');
+          const oval = (r, h, mat, x, y, z, sy) => { const m = put(cylAlong(k3, r, h, 'z'), mat, x, y, z); m.scale.y = sy; return m; };
+          seat.add(oval(0.15, 0.16, trousers, 0, BODY_Y - 0.01, Z + 0.625, 0.62));            // hips
+          seat.add(oval(0.15, 0.36, shirt, 0, BODY_Y, Z + 0.82, 0.45));                        // torso
+          seat.add(put(new THREE.SphereGeometry(0.06, 16, 12), shirt, SHOULDER_X, BODY_Y, Z + SHOULDER_Z));
+          seat.add(put(new THREE.SphereGeometry(0.06, 16, 12), shirt, -SHOULDER_X, BODY_Y, Z + SHOULDER_Z));
+          seat.add(put(cylAlong(k3, 0.04, 0.08, 'z'), skin, 0, BODY_Y, Z + 1.03));             // neck
+          seat.add(put(new THREE.SphereGeometry(0.08, 20, 16), skin, 0, BODY_Y, Z + 1.125));     // head
+          const cap = put(new THREE.SphereGeometry(0.084, 20, 10, 0, 2 * Math.PI, 0, 0.5 * Math.PI), hair, 0, BODY_Y + 0.01, Z + 1.135);
+          cap.rotation.x = Math.PI / 2; seat.add(cap);
+          for (const sx of [1, -1]) {
+            const hip = [sx * 0.08, BODY_Y - 0.02, Z + 0.61], knee = [sx * 0.1, -0.24, Z + 0.6], ankle = [sx * 0.11, -0.2, Z + 0.3];
+            const limb = (a, b, r, mat) => {
+              const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), len = d.length();
+              const m = put(new THREE.CylinderGeometry(r, r, len, 14), mat, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+              m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m;
+            };
+            seat.add(limb(hip, knee, 0.06, trousers));
+            seat.add(put(new THREE.SphereGeometry(0.06, 14, 10), trousers, knee[0], knee[1], knee[2]));
+            seat.add(limb(knee, ankle, 0.045, trousers));
+            seat.add(put(centre(k3.geo.box(0.08, 0.2, 0.06)), shoe, ankle[0], ankle[1] - 0.05, ankle[2] - 0.03));
+          }
           k3.add(seat, { id: 'seat' });
 
           // the bar the dumbbells slide on, at shoulder height
@@ -9679,6 +9704,16 @@ Kit.sim({
           bar.add(put(cylAlong(k3, 0.013, 1.8, 'x'), polished, 0, 0, Z + BAR));
           bar.add(put(cylAlong(k3, 0.022, 0.025, 'x'), rubber, 0.89, 0, Z + BAR));
           bar.add(put(cylAlong(k3, 0.022, 0.025, 'x'), rubber, -0.89, 0, Z + BAR));
+          // the rider's arms: upper arm, elbow, forearm and a fist on each dumbbell's handle, posed every frame
+          const arms = [];
+          for (const sx of [1, -1]) {
+            const upper = put(new THREE.CylinderGeometry(0.037, 0.037, 1, 14), shirt, 0, 0, 0);
+            const fore = put(new THREE.CylinderGeometry(0.03, 0.03, 1, 14), skin, 0, 0, 0);
+            const elbow = put(new THREE.SphereGeometry(0.036, 14, 10), shirt, 0, 0, 0);
+            const fist = put(new THREE.SphereGeometry(0.034, 14, 10), skin, 0, 0, 0);
+            bar.add(upper); bar.add(fore); bar.add(elbow); bar.add(fist);
+            arms.push({ sx, upper, fore, elbow, fist });
+          }
           k3.add(bar, { id: 'arm-bar' });
 
           // the dumbbells: a sleeve on the bar, a handle across it, two plates
@@ -9702,7 +9737,7 @@ Kit.sim({
 
           const trails = [];
           for (let i = 0; i < 12; i++) trails.push(k3.line('series1'));
-          return { Z, stool, seat, bar, dumbs, dA, dB, plates, handles, trails,
+          return { Z, stool, seat, bar, dumbs, dA, dB, plates, handles, trails, arms, V3: THREE.Vector3,
                    axis: k3.line('neutral', { dashed: true }), Larrow: k3.arrow('primary'),
                    pullA: k3.arrow('bad'), pullB: k3.arrow('bad') };
         },
@@ -9710,6 +9745,15 @@ Kit.sim({
           const th = s.theta, r = s.r;
           o.seat.rotation.z = th; o.bar.rotation.z = th; o.dumbs.rotation.z = th;
           o.dA.position.x = r; o.dB.position.x = -r;
+          const V = o.V3, yUp = new V(0, 1, 0);
+          const seg = (m, a, b) => { const d = new V().subVectors(b, a), len = Math.max(1e-4, d.length()); m.position.addVectors(a, b).multiplyScalar(0.5); m.scale.set(1, len, 1); m.quaternion.setFromUnitVectors(yUp, d.divideScalar(len)); };
+          for (const A of o.arms) {
+            const S = new V(A.sx * SHOULDER_X, BODY_Y, o.Z + SHOULDER_Z), H = new V(A.sx * r, HAND_Y, o.Z + BAR);
+            const u = new V().subVectors(H, S), d = Math.min(u.length(), 2 * ARM_SEG - 1e-4); u.normalize();
+            const pref = new V(A.sx * 0.35, 0.25, -1), perp = pref.sub(u.clone().multiplyScalar(pref.dot(u))).normalize();   // elbow bends down and out
+            const E = S.clone().addScaledVector(u, d / 2).addScaledVector(perp, Math.sqrt(Math.max(0, ARM_SEG * ARM_SEG - d * d / 4)));
+            seg(A.upper, S, E); seg(A.fore, E, H); A.elbow.position.copy(E); A.fist.position.copy(H);
+          }
           const show = p.mass > 0.001, sr = Math.sqrt(Math.max(p.mass, 0.05) / 2);   // plate size follows the mass
           for (const pl of o.plates) { pl.visible = show; pl.scale.set(sr, 1, sr); }
           for (const h of o.handles) h.visible = show;
@@ -9717,9 +9761,10 @@ Kit.sim({
           o.Larrow.set([0, 0, o.Z + ARROW_Z], [0, 0, q.angMom * L_PER]);
           // the rider's hands: an inward pull on each dumbbell (it slides them in and holds them on their circles)
           const pc = Math.cos(th), ps = Math.sin(th), zp = o.Z + BAR + PULL_DZ, op = show ? 1 : 0;
-          const plen = pullLen(p.mass, r), r0 = r - SLEEVE;   // from the sleeve's inner face, to scale with m ω² r
-          o.pullA.set([r0 * pc, r0 * ps, zp], [-plen * pc, -plen * ps, 0], op);
-          o.pullB.set([-r0 * pc, -r0 * ps, zp], [plen * pc, plen * ps, 0], op);
+          const plen = pullLen(p.mass, r), r0 = r - SLEEVE;   // from the hand on the handle, to scale with m ω² r
+          const hx = -HAND_Y * ps, hy = HAND_Y * pc;            // the hands sit HAND_Y behind the bar, on the rider's side
+          o.pullA.set([r0 * pc + hx, r0 * ps + hy, zp], [-plen * pc, -plen * ps, 0], op);
+          o.pullB.set([-r0 * pc + hx, -r0 * ps + hy, zp], [plen * pc, plen * ps, 0], op);
           const N = 6;
           const draw = (pts, base) => {
             const n = pts.length;
@@ -9770,22 +9815,11 @@ Kit.sim({
         const pc = Math.cos(s.theta), ps = Math.sin(s.theta), zp = Z + BAR + PULL_DZ;
         let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
         for (const sg of [1, -1]) for (const d of [s.r, Math.max(0, s.r - SLEEVE - pullLen(p.mass, s.r))]) {
-          const P = v.project(sg * d * pc, sg * d * ps, zp);
+          const P = v.project(sg * d * pc - HAND_Y * ps, sg * d * ps + HAND_Y * pc, zp);
           bx0 = Math.min(bx0, P.x); bx1 = Math.max(bx1, P.x); by0 = Math.min(by0, P.y); by1 = Math.max(by1, P.y);
         }
         const rP = Number.isFinite(bx0) ? inCanvas(g, { x: bx0 - 8, y: by0 - 8, w: bx1 - bx0 + 16, h: by1 - by0 + 16 }) : null;
         if (rP) g.region('pull of hands', rP);
-        // a still label in free space front-left of the bar, a dotted leader to the pull arrow on its side of the screen
-        const Pl = v.project(-0.5, -0.5, Z + BAR + 0.32);
-        if (!Pl.behind) {
-          let best = null;
-          for (const sg of [1, -1]) {
-            const Pt = v.project(sg * (s.r - 0.06) * pc, sg * (s.r - 0.06) * ps, zp);
-            if (!Pt.behind && (!best || Pt.x < best.x)) best = Pt;
-          }
-          if (best) g.line(Pl.x, Pl.y + 9, best.x, best.y, { color: 'neutral', width: 1, dash: [2, 4], alpha: 0.8 });
-          g.label('hands pull in', Pl.x, Pl.y, { color: 'bad', anchor: 'c', size: 12, backing: true });
-        }
       }
 
       // spin and moment of inertia, beside the stool's base

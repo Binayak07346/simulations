@@ -5675,7 +5675,7 @@ window.__SIM_MANIFEST = {"title":"Sticky Collision","time":{"mode":"continuous",
 // Energies in units of mc², momenta as p·c in units of mc², masses in units of m, speeds in units of c.
 const C_DISP = 0.8;                         // display: c covers 0.8 world units per second of run time
 const T_SQUASH = 0.25, T_SLIDE = 0.5, T_TURN = 0.5, T_POST = 1.6;
-const E_LADDER = [2.5, 3.2, 4, 5, 6.4, 8, 10, 12.5, 16, 20, 25];
+const E_FULL = 6.8;   // energy bars: one fixed scale for every speed and frame; the full height is 6.8 mc² (lab total 6.4 mc² at 95% of c)
 // the graph card is a light card in every setting: its own opaque pale ground, never the scene's
 const PAL = { card: { dark: '#f3f5f8', light: '#f3f5f8' } };
 
@@ -5772,15 +5772,26 @@ Kit.sim({
       if (Math.abs(ldA - cA) > 4) g.line(cA, trackY + 20, ldA, trackY + 1, { color: 'neutral', width: 1, dash: [2, 3] });
       if (Math.abs(ldB - cB) > 4) g.line(cB, trackY + 20, ldB, trackY + 1, { color: 'neutral', width: 1, dash: [2, 3] });
 
-      // energy bars, in units of mc², on one scale for this run: the total energy nearly fills the height
+      // energy bars, in units of mc², on one fixed scale for every speed and both frames; a bar taller than the full height
+      // (only in ball A's frame at high speed) is cut at the top with a break mark
       const yBase = trackY - 2 * r - 30, yTop = st.y + 145;
-      const need = ph.Etot * 1.06;
-      const Emax = E_LADDER.find((e) => e >= need) || E_LADDER[E_LADDER.length - 1];
-      const k = Math.max(10, yBase - yTop) / Emax;
+      const k = Math.max(10, yBase - yTop) / E_FULL;
+      const yCap = yBase - E_FULL * k;
+      const hE = (base, e) => Math.max(0, Math.min(e * k, base - yCap));
       const bw = Math.max(34, 0.06 * big);
       const stack = (x, base, rest, ke) => {
         g.rect(x - bw / 2, base - rest * k, bw, rest * k, { fill: 'neutral', fillAlpha: 0.45, color: 'inkMid' });
-        if (ke * k > 0.3) g.rect(x - bw / 2, base - (rest + ke) * k, bw, ke * k, { fill: 'primary', color: 'inkMid' });
+        const yT = base - hE(base, rest + ke), yR = base - rest * k;
+        if (yR - yT > 0.3) g.rect(x - bw / 2, yT, bw, yR - yT, { fill: 'primary', color: 'inkMid' });
+        if (base - (rest + ke) * k < yCap - 0.5) {
+          // break mark: a pale zig-zag gap across the cut bar
+          const yb = yT + 12, x0 = x - bw / 2 - 5, x1 = x + bw / 2 + 5, n = 6, dx = (x1 - x0) / n;
+          const zz = (y0) => Array.from({ length: n + 1 }, (_, i) => [x0 + i * dx, y0 + (i % 2 ? -3 : 3)]);
+          const up = zz(yb), dn = zz(yb + 6);
+          g.polygon(up.concat(dn.slice().reverse()), { fill: 'bg' });
+          g.path(up, { color: 'inkMid', width: 1.5 });
+          g.path(dn, { color: 'inkMid', width: 1.5 });
+        }
       };
       const tAfter = s.t - tm.tc;
       const eS = ease(clamp01(tAfter / T_SLIDE)), eT = ease(clamp01((tAfter - T_SLIDE) / T_TURN));
@@ -5807,9 +5818,9 @@ Kit.sim({
         stack(cL, yBase, ph.Mc2, ph.Elump - ph.Mc2);
         ctx.restore();
       }
-      g.region('ball A energy bar', { x: xBarA - bw / 2, y: yBase - ph.EA * k, w: bw, h: ph.EA * k });
-      g.region('ball B energy bar', { x: xBarB - bw / 2, y: baseB - ph.EB * k, w: bw, h: ph.EB * k });
-      g.region('lump energy bar', { x: cL - bw / 2, y: yBase - ph.Etot * k, w: bw, h: ph.Etot * k });
+      g.region('ball A energy bar', { x: xBarA - bw / 2, y: yBase - hE(yBase, ph.EA), w: bw, h: hE(yBase, ph.EA) });
+      g.region('ball B energy bar', { x: xBarB - bw / 2, y: baseB - hE(baseB, ph.EB), w: bw, h: hE(baseB, ph.EB) });
+      g.region('lump energy bar', { x: cL - bw / 2, y: yBase - hE(yBase, ph.Etot), w: bw, h: hE(yBase, ph.Etot) });
       g.region('extra mass', { x: cL - bw / 2, y: yBase - ph.Mc2 * k - 4, w: bw + 14, h: Math.max(8, (ph.Mc2 - 2) * k + 8) });
 
       // the lump's mass and its excess over 2m, written where the lump's bar stands
@@ -5819,7 +5830,7 @@ Kit.sim({
         g.line(xr + 5, y2, xr + 5, yM, { color: 'ink', width: 1.5 });
         g.line(xr + 2, yM, xr + 8, yM, { color: 'ink', width: 1.5 });
         g.label('M = ' + kit.fmt(ph.Mc2, 2, 'm'), xr + 12, yM - 6, { size: 13, color: 'ink', anchor: 'sw', avoid: true });
-        g.label('M − 2m = ' + kit.fmt(ph.Mc2 - 2, 2, 'm'), xr + 12, (yM + y2) / 2 + 8, { size: 13, color: 'primary', anchor: 'w', avoid: true });
+        g.label('M − 2m = ' + kit.fmt(ph.Mc2 - 2, 2, 'm'), xr + 12, y2 - yM > 44 ? (yM + y2) / 2 + 8 : y2 + 12, { size: 13, color: 'primary', anchor: 'w', avoid: true });
       }
 
       // the balls, or the lump once they meet

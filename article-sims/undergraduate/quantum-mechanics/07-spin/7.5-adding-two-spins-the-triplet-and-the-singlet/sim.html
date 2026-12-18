@@ -9939,11 +9939,12 @@ Kit.sim({
       // where the magnets point now
       g.line(v.x(p.angle), v.y(0), v.x(p.angle), v.y(115), { color: 'neutral', width: 1, dash: [6, 5] });
 
-      // the predicted curves: staged in the inquiry, and bound to the tutor's 'curves' setting
+      // the predicted curve of the chosen source, always; the other two sources' curves are staged in the inquiry
+      // and bound to the tutor's 'curves' setting
       const tutorOn = !!(kit.tutor && kit.tutor.curves === true);
-      const showCurves = tutorOn || (!kit.free && (kit.step || 0) >= 6);
-      if (showCurves) {
-        const order = ['singlet', 'triplet', 'coin'].sort((a, b) => (a === p.source ? 1 : 0) - (b === p.source ? 1 : 0));
+      const showAll = tutorOn || (!kit.free && (kit.step || 0) >= 6);
+      {
+        const order = (showAll ? ['singlet', 'triplet', 'coin'] : [p.source]).sort((a, b) => (a === p.source ? 1 : 0) - (b === p.source ? 1 : 0));
         for (const src of order) {
           const chosen = src === p.source;
           const st = { color: chosen ? 'primary' : 'neutral', width: chosen ? 2.5 : 1.5, x0: 0, x1: 90, samplesPerPx: 2 };
@@ -9952,6 +9953,7 @@ Kit.sim({
         }
         const names = [['singlet', 'from singlet source', 3], ['coin', 'from coin-toss source', 53], ['triplet', 'from triplet middle-state source', 102]];
         for (const nm of names) {
+          if (!showAll && nm[0] !== p.source) continue;
           g.label(nm[1], v.x(88), v.y(nm[2]), { size: 12, anchor: 'se', color: nm[0] === p.source ? 'primary' : 'muted' });
         }
       }

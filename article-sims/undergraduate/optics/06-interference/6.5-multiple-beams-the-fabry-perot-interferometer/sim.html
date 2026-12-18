@@ -5700,7 +5700,8 @@ function phys(d, R, Apct) {
   return {
     R, A, T, delta, s2, D, sqrtT: Math.sqrt(T), cosd: Math.cos(delta), sind: Math.sin(delta),
     fwd: T / D, bwd: R * T / D, trans, refl, absorbed: Math.max(0, 1 - trans - refl),
-    finesse: Math.PI * Math.sqrt(R) / (1 - R), order: m, offNm,
+    // finesse exists only when the curve falls to half its peak: F = 4R/(1-R)^2 >= 1 (R >= 0.172)
+    finesse: 4 * R >= (1 - R) * (1 - R) ? Math.PI * Math.sqrt(R) / (1 - R) : null, order: m, offNm,
     peakT: T * T / ((1 - R) * (1 - R)), naive: T * T,
   };
 }

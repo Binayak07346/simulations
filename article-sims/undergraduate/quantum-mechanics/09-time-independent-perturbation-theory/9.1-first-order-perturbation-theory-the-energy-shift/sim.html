@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The well: walls at 0 and 1 nm, the floor, and the shaded bump, whose height grows with U<sub>0</sub> up to the 2 eV mark on the right wall. A faint band rises from the bump. Three rows, bottom to top, show the clouds |ψ<sub>n</sub>|² of levels 1, 2 and 3. The part of each cloud over the bump is filled, the dotted line is an even spread (1/a, where a = 1 nm is the box width), and the thin dark outline is the exact cloud with the bump present. At each row's right, a bar shows that level's exact rise. All three bars share one eV scale, and its top value is written beside the top bar. On each bar, a dashed mark gives the first-order value U<sub>0</sub> P<sub>n</sub> and a dotted mark gives the even-spread value U<sub>0</sub> × width. The graph card plots level 1's rise against bump height from 0 to 2 eV, for the bump's current place and width: the dashed line is U<sub>0</sub> P<sub>1</sub>, the solid curve is the exact rise up to the current height, and a ring and a dot mark the current height.</dd>
+  <dt>On screen</dt><dd>The well: walls at 0 and 1 nm, the floor, and the shaded bump, whose height grows with U<sub>0</sub> up to the 2 eV mark on the right wall. A faint band rises from the bump. Three rows, bottom to top, show the clouds |ψ<sub>n</sub>|² of levels 1, 2 and 3. The part of each cloud over the bump is filled, the dotted line is an even spread (1/a, where a = 1 nm is the box width), and the thin dark outline is the exact cloud with the bump present. At each row's right, a bar shows that level's exact rise. All three bars share one fixed eV scale for every setting, marked 0.01, 0.1 and 1 eV beside the top bar: each mark is ten times the one below it. On each bar, a dashed mark gives the first-order value U<sub>0</sub> P<sub>n</sub> and a dotted mark gives the even-spread value U<sub>0</sub> × width. The graph card plots level 1's rise against bump height from 0 to 2 eV, for the bump's current place and width: the dashed line is U<sub>0</sub> P<sub>1</sub>, the solid curve is the exact rise up to the current height, and a ring and a dot mark the current height.</dd>
   <dt>Controls</dt><dd>Bump position: 0.05 to 0.95 nm from the left wall. Bump height: 0 to 2 eV. Bump width: 0.05 to 1.00 nm; any part of the bump that would reach past a wall is cut off there. ▶ Play slides the bump steadily from wall to wall and back, starting from where it is. Each frame shows the stationary states for that bump position.</dd>
   <dt>Measured</dt><dd>P<sub>n</sub> is the closed-form integral of |ψ<sub>n</sub>|² over the bump. The exact rises come from diagonalising the Hamiltonian in the lowest 40 box states; the graph's curves use 24. Both are well converged at these heights. The box is 1 nm wide, so the unperturbed ground energy is E<sub>1</sub><sup>0</sup> ≈ 0.376 eV.</dd>
 </dl></div>
@@ -1893,7 +1893,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip bb-c0" style="border-color:#0e7490"></i><b>Shaded bump and band</b>: the bump of height U₀, and a faint band rising from it.</li>
 <li><i class="ps-chip bb-c1" style="border-color:#0b5a98"></i><i class="ps-chip bb-c2" style="border-color:#c97a00"></i><i class="ps-chip bb-c3" style="border-color:#00825a"></i><b>Blue, amber, green rows</b>: the clouds |ψ<sub>n</sub>|² of levels 1, 2, 3; the part over the bump is filled, with its chance P beside it.</li>
 <li><i class="ps-chip" style="border-color:currentColor"></i><b>Thin dark outline</b>: the exact cloud with the bump present.</li>
-<li><i class="ps-chip ps-box"></i><b>Bar at each row's end</b>: that level's exact rise, on one shared eV scale.</li>
+<li><i class="ps-chip ps-box"></i><b>Bar at each row's end</b>: that level's exact rise, on one fixed shared eV scale whose marks go up tenfold (0.01, 0.1, 1 eV).</li>
 <li><i class="ps-chip ps-dash" style="border-color:currentColor"></i><b>Dashed marks and lines</b>: the first-order value U₀P<sub>n</sub>, on each bar and on the graph.</li>
 <li><i class="ps-chip ps-dash bb-cg" style="border-color:#5b6b80"></i><b>Dotted lines</b>: an even spread, 1/a in each row and U₀ × width on each bar.</li>
 <li><i class="ps-chip ps-box"></i><b>Graph card</b>: rise against bump height, 0 to 2 eV; solid curves are exact, dots mark the current height.</li>
@@ -5871,7 +5871,8 @@ Kit.sim({
       g.line(X2, T - 6, X2, Fy - hb, { color: 'primary', width: 1, alpha: 0.35 });
       g.region('bump band', { x: X1, y: T - 6, w: Math.max(bw, 6), h: Fy - T + 6 });
 
-      const top = gaugeTop(p.energy, p.width);
+      // the rise bars: ONE fixed scale for every setting, 0.001 to 2 eV, each tick ten times the one below
+      const BAR_LO = 0.001, BAR_HI = 2, frac = (E) => (E > BAR_LO ? Math.min(1, Math.log10(E / BAR_LO) / Math.log10(BAR_HI / BAR_LO)) : 0);
       const gx = bx1 + 96, gw = 30;
       for (let n = 1; n <= 3; n++) {
         const i = n - 1, col = COLS[i];
@@ -5897,14 +5898,14 @@ Kit.sim({
         if (tu.bars !== false) {
           const base = v.y(0), gH = rr.h * 0.82;
           g.rect(gx, base - gH, gw, gH, { fill: g.rgba('neutral', 0.10), color: 'neutral', radius: 3 });
-          const hh = Math.min(1, Math.max(0, r.rise[i] / top)) * gH;
+          const hh = frac(r.rise[i]) * gH;
           if (hh > 0.5) g.rect(gx, base - hh, gw, hh, { fill: col, radius: 2 });
-          if (r.rise[i] > top) g.polygon([[gx + 4, base - gH + 6], [gx + gw / 2, base - gH - 2], [gx + gw - 4, base - gH + 6]], { fill: 'ink' });
-          const yF = base - Math.min(1, r.first[i] / top) * gH, yE = base - Math.min(1, r.even / top) * gH;
+          if (r.rise[i] > BAR_HI) g.polygon([[gx + 4, base - gH + 6], [gx + gw / 2, base - gH - 2], [gx + gw - 4, base - gH + 6]], { fill: 'ink' });
+          const yF = base - frac(r.first[i]) * gH, yE = base - frac(r.even) * gH;
           g.line(gx - 7, yE, gx + gw + 7, yE, { color: 'neutral', width: 1.6, dash: [2, 3] });
           g.line(gx - 7, yF, gx + gw + 7, yF, { color: 'ink', width: 2, dash: [5, 3] });
-          for (const fr of [0.5, 1]) g.line(gx + gw, base - fr * gH, gx + gw + 6, base - fr * gH, { color: 'inkMid', width: 1 });
-          if (n === 3) g.label(String(top) + ' eV', gx + gw + 10, base - gH, { anchor: 'w', color: 'muted', size: 12, font: 'mono' });
+          for (const tv of [0.01, 0.1, 1]) g.line(gx + gw, base - frac(tv) * gH, gx + gw + 6, base - frac(tv) * gH, { color: 'inkMid', width: 1 });
+          if (n === 3) for (const tv of [0.01, 0.1, 1]) g.label(tv === 1 ? '1 eV' : String(tv), gx + gw + 10, base - frac(tv) * gH, { anchor: 'w', color: 'muted', size: 12, font: 'mono' });
           g.label(r.rise[i].toFixed(3) + ' eV', gx + gw + 10, base - 8, { anchor: 'w', color: col, size: 12, font: 'mono', avoid: true });
           g.region('level ' + n + ' rise bar', { x: gx - 8, y: base - gH - 8, w: gw + 16 + 74, h: gH + 12 });
           if (n === 1) {

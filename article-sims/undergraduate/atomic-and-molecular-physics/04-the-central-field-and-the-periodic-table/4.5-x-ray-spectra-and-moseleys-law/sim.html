@@ -5973,8 +5973,9 @@ Kit.sim({
       // where the current target stands
       g.line(v.x(Z), v.y(16), v.x(Z), v.y(60), { color: 'neutral', width: 1, dash: [3, 4], alpha: 0.7 });
       g.region('Z minus one line', { x: v.x(19), y: v.y(57), w: v.x(58) - v.x(19), h: v.y(18) - v.y(57) });
-      if (T.lawLine || (!kit.free && kit.step >= 6)) {
-        g.plot(v, (z) => z - 1, { x0: 18, x1: 58, color: 'neutral', width: 1.5, dash: [6, 5] });
+      {
+        const lawOn = T.lawLine || (!kit.free && kit.step >= 6);
+        g.plot(v, (z) => z - 1, { x0: 18, x1: 58, color: 'neutral', width: lawOn ? 2.5 : 1.5, dash: [6, 5] });
         g.label('Z − 1', v.x(50), v.y(46), { anchor: 'nw', size: 12, color: 'muted' });
       }
       for (const key of Object.keys(tried)) {

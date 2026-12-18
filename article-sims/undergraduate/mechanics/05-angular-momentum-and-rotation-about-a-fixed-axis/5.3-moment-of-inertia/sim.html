@@ -1861,20 +1861,20 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <path d="M280,72 A110,110 0 0,1 260.1,135.1" fill="none" class="ms-bl-s" stroke="#0b5a98" stroke-width="2.2" marker-end="url(#ms0-arr)"/>
 <line x1="180" y1="72" x2="180" y2="150" stroke="currentColor" stroke-width="1" opacity=".55"/>
 <circle cx="170" cy="72" r="10" fill="#b8913a"/>
-<rect x="70" y="66" width="160" height="12" rx="2" class="ms-tl-f" fill="#0e7490"/>
+<rect x="110" y="66" width="160" height="12" rx="2" class="ms-tl-f" fill="#0e7490"/>
 <rect x="162" y="63" width="16" height="18" rx="3" fill="#9aa4b1"/>
 <circle cx="170" cy="72" r="4.5" fill="#cfd6de" stroke="#3a4450" stroke-width="1.2"/>
 <circle cx="170" cy="72" r="1.4" fill="#3a4450"/>
-<circle cx="150" cy="72" r="3.5" fill="currentColor"/>
-<line x1="150" y1="58" x2="170" y2="58" class="ms-am-s" stroke="#c97a00" stroke-width="2"/>
-<line x1="150" y1="54" x2="150" y2="62" class="ms-am-s" stroke="#c97a00" stroke-width="1.6"/>
+<circle cx="190" cy="72" r="3.5" fill="currentColor"/>
+<line x1="170" y1="58" x2="190" y2="58" class="ms-am-s" stroke="#c97a00" stroke-width="2"/>
+<line x1="190" y1="54" x2="190" y2="62" class="ms-am-s" stroke="#c97a00" stroke-width="1.6"/>
 <line x1="170" y1="54" x2="170" y2="62" class="ms-am-s" stroke="#c97a00" stroke-width="1.6"/>
-<text x="160" y="50" font-size="11" font-style="italic" text-anchor="middle" class="ms-am-f" fill="#c97a00">d</text>
+<text x="180" y="50" font-size="11" font-style="italic" text-anchor="middle" class="ms-am-f" fill="#c97a00">d</text>
 <rect x="174" y="143" width="12" height="14" rx="3" fill="#9aa4b1"/>
 <circle cx="180" cy="166" r="7" fill="#b8913a"/>
-<line x1="140" y1="89" x2="149" y2="77" stroke="currentColor" stroke-width=".8" opacity=".6"/>
-<text x="146" y="99" font-size="9.5" text-anchor="end" fill="currentColor">center of mass</text>
-<text x="186" y="99" font-size="9.5" fill="currentColor">axis ⊙</text>
+<line x1="200" y1="89" x2="191" y2="77" stroke="currentColor" stroke-width=".8" opacity=".6"/>
+<text x="194" y="99" font-size="9.5" fill="currentColor">center of mass</text>
+<text x="164" y="99" font-size="9.5" text-anchor="end" fill="currentColor">axis ⊙</text>
 <text x="285" y="64" font-size="9" text-anchor="middle" class="ms-nt-f" fill="#5b6b80">start</text>
 <text x="250" y="121" font-size="9.5" text-anchor="end" class="ms-bl-f" fill="#0b5a98">angle turned</text>
 <text x="192" y="170" font-size="9" fill="currentColor" opacity=".8">pulley and weight</text>
@@ -5758,7 +5758,7 @@ Kit.sim({
       const rd = Math.max(v.len(0.025), 0.95 * w); // drum radius
       const rs = Math.max(v.len(0.01), 7);        // spindle radius
       const d = q.dEff, L = p.length, phi = q.thetaRad;
-      const uA = -d - L / 2;                      // the stick runs from uA to uA + L along itself (m)
+      const uA = d - L / 2;                       // the stick runs from uA to uA + L along itself (m): its long arm toward the start line
       const R = (d + L / 2) * k + 4;
       const arcR = R + 14;
       const maxTurns = q.thetaEndRad / (2 * Math.PI);
@@ -5838,14 +5838,14 @@ Kit.sim({
       // the distance d from the center of mass to the axis, along the stick
       const off = -(w / 2 + 8);
       if (d > 0.004) {
-        const a = P(0, off), b = P(-d, off);
+        const a = P(0, off), b = P(d, off);
         g.line(a[0], a[1], b[0], b[1], { color: 'series2', width: 2.5 });
-        for (const u of [0, -d]) { const t0 = P(u, off + 5), t1 = P(u, off - 5); g.line(t0[0], t0[1], t1[0], t1[1], { color: 'series2', width: 2 }); }
+        for (const u of [0, d]) { const t0 = P(u, off + 5), t1 = P(u, off - 5); g.line(t0[0], t0[1], t1[0], t1[1], { color: 'series2', width: 2 }); }
         g.region('axis distance', { x: Math.min(a[0], b[0]) - 8, y: Math.min(a[1], b[1]) - 8, w: Math.abs(a[0] - b[0]) + 16, h: Math.abs(a[1] - b[1]) + 16 });
       } else {
         g.region('axis distance', { x: X0 - 10, y: Y0 - 10, w: 20, h: 20 });
       }
-      const cm = P(-d, 0);
+      const cm = P(d, 0);
       g.dot(cm[0], cm[1], 5, 'ink', true);
       g.region('center of mass', { x: cm[0] - 8, y: cm[1] - 8, w: 16, h: 16 });
       // still values in a column just outside the swept circle (its place set by the settings only), so the stick never covers them

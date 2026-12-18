@@ -5734,7 +5734,9 @@ window.__SIM_MANIFEST = {"title":"Drift Tube Linac","time":{"mode":"continuous",
 // coasting at constant speed inside each tube. The whole run is solved exactly, gap by gap (no integrator needed).
 const Q = 1.602176634e-19, MP = 1.67262192369e-27, NT = 6, NS_PER_S = 75, RULER_M = 6;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const PAL = { card: { dark: '#f4f6f9', light: '#f4f6f9' } };   // the graph card's light ground, in every setting
+const PAL = { card: { dark: '#f4f6f9', light: '#f4f6f9' } };
+// one fixed view (m) for every setting: the source, the longest row the controls allow (5 MHz, 150 kV: 5.81 m), the 6 m ruler
+const VIEW_X0 = -0.62, VIEW_X1 = 6.5;   // the graph card's light ground, in every setting
 
 // tube lengths (m) and gap positions X[k-1] (m) for the settings; gap 1 at x = 0
 function layout(freqMHz, kV, mode) {
@@ -5830,15 +5832,14 @@ Kit.sim({
   paint: {
     linac(g, s, p, q, kit) {
       const k2 = kit.k2, r = s.run, lay = r.lay, X = lay.X, L = lay.L, tu = kit.tutor || {};
-      // the view fits the matched row at THESE settings, so the row spans the stage; the ruler carries the metres.
-      // Equal tubes keep the same scale, so they compare directly with matched ones.
-      const R = layout(p.freq, p.vgap, 'matched').X[NT];
-      const v = k2.fit(g, [{ x0: -0.17 * R, x1: 1.13 * R, y0: -0.25 * R, y1: 0.15 * R }], { fill: 0.94 });
+      // one fixed scale at every setting: the row shrinks as the frequency rises and grows with the gap voltage
+      const R = X[NT];
+      const v = k2.fit(g, [{ x0: VIEW_X0, x1: VIEW_X1, y0: -1.5, y1: 0.5 }], { fill: 0.98 });
       const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
       const ppm = v.len(1);
       const bottomY = Math.min(st.y + st.h, g.h) - 14, topY = Math.max(st.y, 0) + 10;   // everything stays clear of the canvas edges
       const span = bottomY - topY;
-      const Ro = clamp(st.h * 0.1, 22, 90), rb = Ro * 0.45;
+      const Ro = clamp(st.h * 0.07, 22, 64), rb = Ro * 0.45;
       const genH = clamp(st.h * 0.14, 40, 120), genW = genH * 2.2;
       // one compact stack: energy tags, the tubes, short stems to two bus wires, the ruler, the length rows, the generator on the floor
       const rulerH = 24, lineGap = 19, stackH = 52 + 2 * Ro + 28 + 12 + rulerH + 84 + 26 + genH;
@@ -5851,15 +5852,15 @@ Kit.sim({
       k2.setting(g, 'hall', { floorY });
       const ctx = g.ctx;
 
-      const gapPx = clamp(0.34 * ppm * L[0], 14, 26);   // the gap drawn wider than life, so its field arrows fit inside it
+      const gapPx = Math.min(clamp(0.34 * ppm * L[0], 16, 26), 0.6 * ppm * L[0]);   // the gap drawn wider than life, so its field arrows fit inside it
       const tubeBox = (j) => j === 0
-        ? { x0: v.x(-0.065 * R), x1: v.x(0) - gapPx / 2 }
+        ? { x0: v.x(-0.17), x1: v.x(0) - gapPx / 2 }
         : { x0: v.x(X[j - 1]) + gapPx / 2, x1: v.x(X[j]) - gapPx / 2 };
       const cxOf = (j) => { const b = tubeBox(j); return (b.x0 + b.x1) / 2; };
       const wt = 2 * Math.PI * lay.f * s.t * 1e-9, cw = Math.cos(wt);
 
       // exit beam pipe, joined to the end of tube 6, cut open
-      const pX0 = v.x(X[NT]), pX1 = v.x(1.1 * R), pr = rb + 5;
+      const pX0 = v.x(X[NT]), pX1 = v.x(R + 0.3), pr = rb + 5;
       if (pX1 > pX0 + 2) {
         k2.mat.paint(ctx, 'steel', { x: pX0, y: axisY - pr, w: pX1 - pX0, h: 5 }, { shape: 'rect', axis: 'h' });
         k2.mat.paint(ctx, 'steel', { x: pX0, y: axisY + pr - 5, w: pX1 - pX0, h: 5 }, { shape: 'rect', axis: 'h' });
@@ -5874,8 +5875,8 @@ Kit.sim({
         k2.mat.paint(ctx, 'steel', { x: cx - 3, y: axisY + Ro - 2, w: 6, h: yb - (axisY + Ro) + 2 }, { shape: 'rect', axis: 'v' });
       }
       // bus wires and the drops to the generator's terminals
-      const termB = v.x(R) + 30, termA = termB + 16, genX = termA + 22 - genW;   // the generator stands under the row's far end; its drops pass the ruler's end
-      const srcCx = (v.x(-0.155 * R) + v.x(-0.075 * R)) / 2;
+      const termB = v.x(RULER_M) + 30, termA = termB + 16, genX = termA + 22 - genW;   // the generator stands under the row's far end; its drops pass the ruler's end
+      const srcCx = (v.x(-0.58) + v.x(-0.3)) / 2;
       const aL = Math.min(srcCx, termA), aR = Math.max(cxOf(6), termA);
       const bL = Math.min(cxOf(1), termB), bR = Math.max(cxOf(5), termB);
       k2.part.wire(g, { points: [[aL, busA], [aR, busA]], width: 4 });
@@ -5904,7 +5905,7 @@ Kit.sim({
       g.region('RF generator', genBox);
 
       // the proton source: a steel housing on a pedestal, ending in its electrode (wired like an even tube)
-      const sx0 = v.x(-0.155 * R), sx1 = v.x(-0.075 * R), srcBox = { x: sx0, y: axisY - 1.1 * Ro, w: sx1 - sx0, h: 2.2 * Ro };
+      const sx0 = v.x(-0.58), sx1 = v.x(-0.3), srcBox = { x: sx0, y: axisY - 1.1 * Ro, w: sx1 - sx0, h: 2.2 * Ro };
       k2.mat.paint(ctx, 'steel', { x: srcCx - 3, y: axisY + 1.1 * Ro - 2, w: 6, h: Math.max(4, busA - (axisY + 1.1 * Ro) + 2) }, { shape: 'rect', axis: 'v' });
       g.dot(srcCx, busA, 3.5, 'inkMid');
       k2.mat.paint(ctx, 'steel', srcBox, { shape: 'round', axis: 'h' });
@@ -5919,8 +5920,8 @@ Kit.sim({
         g.rect(b.x0, axisY - rb, w, 2 * rb, { fill: g.rgba('ink', 0.14) });
         g.line(b.x0, axisY - rb, b.x1, axisY - rb, { color: 'inkMid', width: 1 });
         g.line(b.x0, axisY + rb, b.x1, axisY + rb, { color: 'inkMid', width: 1 });
-        if (Math.abs(phi) > 0.25 && w > 16) {                 // + or − on the upper wall
-          const cx = b.x0 + w / 2, cy = axisY - (Ro + rb) / 2, h = clamp(Ro * 0.1, 4.5, 7);
+        if (Math.abs(phi) > 0.25 && w > 10) {                 // + or − on the upper wall
+          const cx = b.x0 + w / 2, cy = axisY - (Ro + rb) / 2, h = Math.min(clamp(Ro * 0.1, 4.5, 7), (w - 4) / 2);
           g.line(cx - h, cy, cx + h, cy, { color: 'ink', width: 2 });
           if (phi > 0) g.line(cx, cy - h, cx, cy + h, { color: 'ink', width: 2 });
         }
@@ -5929,7 +5930,7 @@ Kit.sim({
       g.region('proton source', { x: sx0, y: srcBox.y, w: tubeBox(0).x1 - sx0, h: srcBox.h });
 
       // the field in each gap: two slender arrows, length ∝ |field|, bold when it points forward
-      const A = Math.max(8, gapPx - 4), tagTop = axisY - Ro - 52;   // the arrows stay inside the gap: no field inside a tube
+      const A = gapPx >= 12 ? gapPx - 4 : Math.max(4, gapPx - 2), tagTop = axisY - Ro - 52;   // the arrows stay inside the gap: no field inside a tube
       for (let k = 1; k <= NT; k++) {
         const xg = v.x(X[k - 1]), F = Math.cos(wt - (k - 1) * Math.PI), len = A * Math.abs(F), dir = F >= 0 ? 1 : -1;
         g.rect(xg - gapPx / 2, axisY - Ro, gapPx, 2 * Ro, { fill: g.rgba('secondary', 0.06) });
@@ -5941,7 +5942,7 @@ Kit.sim({
       }
 
       // the metre ruler under the row, and short guides from each gap down to it
-      const rx0 = v.x(0), rx1 = v.x(R), nTick = Math.floor(R * 10 + 1e-6), lastM = Math.floor(R + 1e-6);
+      const rx0 = v.x(0), rx1 = v.x(RULER_M), nTick = RULER_M * 10, lastM = RULER_M;
       for (let k = 0; k <= NT; k++) { const xg = v.x(X[k]); g.line(xg, axisY + Ro + 1, xg, rulerTop, { color: 'neutral', width: 1, dash: [3, 3] }); }
       k2.mat.paint(ctx, 'pine', { x: rx0 - 8, y: rulerTop, w: rx1 - rx0 + 16, h: rulerH }, { shape: 'rect', axis: 'h' });
       for (let i = 0; i <= nTick; i++) {
@@ -5962,19 +5963,19 @@ Kit.sim({
       }
       // the energy each gap gave, tagged above it once crossed
       for (let k = 1; k <= q.gapsCrossed; k++) {
-        const xg = v.x(X[k - 1]), ly = axisY - Ro - 10 - (k % 2 ? 18 : 0);
+        const xg = v.x(X[k - 1]), ly = axisY - Ro - 10 - (2 - (k - 1) % 3) * 18;   // three heights, so short tubes keep every tag
         g.line(xg, ly + 1, xg, axisY - Ro - 1, { color: 'primary', width: 1, dash: [2, 3] });   // a short leader down to its gap
         g.label(gainText(r.gain[k - 1]), xg, ly, { size: 12, anchor: 's', color: 'primary', font: 'mono', backing: true });
       }
 
       // the proton, drawn larger than life
-      const px = v.x(q.positionM), rP = clamp(rb * 0.55, 7, 15);
+      const px = v.x(q.positionM), rP = clamp(rb * 0.4, 6, 11);
       g.ball(px, axisY, rP, { color: 'primary', shadow: false });
       const pBox = { x: px - rP - 3, y: axisY - rP - 3, w: 2 * rP + 6, h: 2 * rP + 6 };
       g.region('proton', pBox);
 
       // names for the still parts, the one key, and the close-up for the moving proton
-      const bore = { x: v.x(-0.07 * R), y: axisY - Ro, w: v.x(1.1 * R) - v.x(-0.07 * R), h: 2 * Ro };
+      const bore = { x: v.x(-0.17), y: axisY - Ro, w: pX1 - v.x(-0.17), h: 2 * Ro };
       k2.callout(g, 'proton source', srcBox, { side: 'n', avoid: [bore] });
       k2.callout(g, 'RF generator', genBox, { side: 'w', avoid: [bore] });
       const t6 = tubeBox(NT);

@@ -1913,7 +1913,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">The drifting electrons make a current I = λv<sub>d</sub> to the right, and with it a magnetic field B = μ₀I/(2πs) at q's distance s: out of the page above the wire, into it below. q moves left at v<sub>d</sub>, so this field pushes it away from the wire:</p>
 <div class="board"><p class="mr-eq">F = q v<sub>d</sub> B = (qλ / 2πε₀s) · v<sub>d</sub>²/c² = (qλ / 2πε₀s) · β²</p><div class="cap">Using μ₀ε₀ = 1/c², with β = v<sub>d</sub>/c.</div></div>
 <p class="ps-p">In the sim's force unit, qλ/(2πε₀s), the lab force is simply β². At the opening 225 000 km/s, β = 0.75 and the force label reads 0.56.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The lab frame at 225 000 km/s. <span class="ps-watch">Watch for: the label F = q·v_d·B = 0.56, and the red arrow pointing away from the wire.</span></div><button type="button" class="shell-btn seesim" data-show="lab" data-live="Lorentz factor=#ro-gamma|Lab push ratio=#ro-forceLab">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The lab frame at 225 000 km/s. <span class="ps-watch">Watch for: the label F = q·v_d·B = 0.56 qλ/(2πε₀s), and the red arrow pointing away from the wire.</span></div><button type="button" class="shell-btn seesim" data-show="lab" data-live="Lorentz factor=#ro-gamma|Lab push ratio=#ro-forceLab">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · THE WIRE TURNS POSITIVE ============ -->
@@ -1962,7 +1962,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">A sideways force is not the same in both frames. A sideways force on a charge at rest in S′ is measured in the lab as γ times smaller:</p>
 <div class="board"><p class="mr-eq">F = F′/γ = (qλ / 2πε₀s) · β² = q v<sub>d</sub> B</p><div class="cap">The electric push in S′, seen from the lab, is exactly the lab's magnetic push.</div></div>
 <p class="ps-p">At 225 000 km/s, F′ = 0.85 and F = F′/γ = 0.56. The arrow keeps its direction, but it is γ times longer in the charge's frame, because it shows the force in the frame you view. The Lab push ratio readout does not change when you switch frames.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The charge's frame at the top speed, 270 000 km/s. <span class="ps-watch">Watch for: the label F' = qE' = 1.87, so F = F'/γ = 0.81, with the Lab push ratio at 0.81 too.</span></div><button type="button" class="shell-btn seesim" data-show="push" data-live="Lab push ratio=#ro-forceLab|Lorentz factor=#ro-gamma">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The charge's frame at the top speed, 270 000 km/s. <span class="ps-watch">Watch for: the label F' = qE' = 1.87 qλ/(2πε₀s), so F = F'/γ = 0.81 qλ/(2πε₀s), with the Lab push ratio at 0.81 too.</span></div><button type="button" class="shell-btn seesim" data-show="push" data-live="Lab push ratio=#ro-forceLab|Lorentz factor=#ro-gamma">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 06 · DRIFT SPEED ============ -->
@@ -5888,15 +5888,18 @@ Kit.sim({
 
       const who = (P.sgn > 0 ? '+' : MINUS) + 'q';
       const l1 = (P.lab ? 'magnetic push on ' : 'electric push on ') + who;
-      const l2 = P.lab ? 'F = q·v_d·B = ' + P.Flab.toFixed(2)
-                       : "F' = qE' = " + P.Frest.toFixed(2) + ", so F = F'/γ = " + P.Flab.toFixed(2);
+      const FU = ' qλ/(2πε₀s)';   // the unit the forces are measured in
+      const l2 = P.lab ? 'F = q·v_d·B = ' + P.Flab.toFixed(2) + FU
+                       : "F' = qE' = " + P.Frest.toFixed(2) + FU;
+      const l3 = P.lab ? '' : "so F = F'/γ = " + P.Flab.toFixed(2) + FU;
       const fx = v.x(-0.8), fy = v.y(5.9);
       g.label(l1, fx, fy, { anchor: 'e', size: 13, color: 'bad', backing: true });
       g.label(l2, fx, fy + 20, { anchor: 'e', size: 13, color: 'ink', backing: true, font: 'mono' });
+      if (l3) g.label(l3, fx, fy + 40, { anchor: 'e', size: 13, color: 'ink', backing: true, font: 'mono' });
       // a still leader: to q where it rests (charge's frame), or down to the height of the path q sweeps (lab)
       if (P.lab) g.line(fx + 4, fy + 30, qX - rq * 0.75, qY - rq * 0.65, { color: 'neutral', width: 1, dash: [2, 3] });
-      else g.line(fx + 4, fy + 22, qX - rq * 0.75, qY - rq * 0.65, { color: 'neutral', width: 1, dash: [2, 3] });
-      g.region('force label', { x: fx - 340, y: fy - 12, w: 344, h: 46 });
+      else g.line(fx + 4, fy + 42, qX - rq * 0.75, qY - rq * 0.65, { color: 'neutral', width: 1, dash: [2, 3] });
+      g.region('force label', { x: fx - 340, y: fy - 12, w: 344, h: l3 ? 66 : 46 });
 
       g.key([
         { text: P.lab ? 'magnetic field' : 'electric field', color: 'secondary', mark: P.lab ? 'dot' : 'arrow' },

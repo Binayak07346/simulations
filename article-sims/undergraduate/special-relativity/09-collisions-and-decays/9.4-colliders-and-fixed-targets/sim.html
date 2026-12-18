@@ -5836,7 +5836,7 @@ Kit.sim({
         g.region(F ? 'fixed target center of momentum' : 'collider center of momentum', { x: mx - mr - 2, y: Y - mr - 2, w: 2 * mr + 4, h: 2 * mr + 4 });
         if (open(2)) {
           const x0 = v.x(-L.beta * C * T_IN);   // the marker's place at the start of the run: the label stays still
-          k2.callout(g, F ? `v_cm ${L.beta.toFixed(3)}c` : 'v_cm 0', { x: x0 - mr, y: Y - mr, w: 2 * mr, h: 2 * mr }, { side: 's' });
+          k2.callout(g, F ? `v_cm ${L.beta.toFixed(L.beta < 0.999 ? 3 : Math.min(12, Math.floor(-Math.log10(1 - L.beta)) + 2))}c` : 'v_cm 0', { x: x0 - mr, y: Y - mr, w: 2 * mr, h: 2 * mr }, { side: 's' });
         }
 
         // the fragments: each flies at c along its lab direction, carrying its lab momentum arrow

@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>The circular field of view of a microscope, 40 µm across, looking into a thin cell of still liquid with 30 plastic beads. The teal bead is followed: its trail, a dot every 30 s, a line from its start and a dashed circle for the expected spread at this setting. Grey beads leave faint trails. The graph card shows the beads' mean square spread along one axis against time.</dd>
   <dt>Controls</dt><dd>Bead radius 0.10 to 2.00 µm, temperature 0 to 100 °C and viscosity 0.5 to 5.0 mPa·s (water is about 1.0 at 20 °C; the viscosity stays at its set value when the temperature changes). Any change returns the clock to 0 and waits for ▶ Play. New random run gives the beads a fresh set of random kicks.</dd>
-  <dt>Measured</dt><dd>The distance strayed is the teal bead's straight-line distance from its start. The mean square is averaged over all 30 beads and both axes of the view, then halved to give one axis, and sampled every 4 s. The expected spread is the rms distance in the plane of view for this setting.</dd>
+  <dt>Measured</dt><dd>The distance strayed is the teal bead's straight-line distance from its start. The mean square is averaged over all the beads and both axes of the view, then halved to give one axis, and sampled every 4 s. The expected spread is the rms distance in the plane of view for this setting.</dd>
 </dl></div>
     </div>
   </div>
@@ -1850,7 +1850,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 01 · AT A GLANCE ============ -->
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">Specks in a still liquid never sit still: each one wanders on its own, kicked by the molecules around it. This sim follows 30 beads under a microscope and measures how fast they spread.</p>
+<p class="lede">Specks in a still liquid never sit still: each one wanders on its own, kicked by the molecules around it. This sim follows up to 30 beads under a microscope and measures how fast they spread.</p>
 <div class="ps-glance">
 <div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the distance a bead strays depends on the time elapsed.</li><li>How the mean square spread of many beads depends on time.</li><li>How temperature, viscosity and bead radius set the diffusion coefficient.</li><li>Why a bead's mass does not appear in its wandering.</li></ul></div>
 <div class="fig f0">
@@ -1890,7 +1890,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip bm-c-ink"></i><b>Dark line</b>: the straight distance from the teal bead's start to where it is now.</li>
 <li><i class="ps-chip ps-dash bm-c-amber"></i><b>Dashed circle</b>: the expected spread for this setting, centred on the teal bead's start.</li>
 <li><i class="ps-chip ps-box"></i><b>Readings</b> beside the view: D, the time, the distance strayed and the expected spread.</li>
-<li><i class="ps-chip ps-box"></i><b>Mean square spread vs time</b> (graph card): dots for the average of 30 beads, a dashed line for the expected 2Dt.</li>
+<li><i class="ps-chip ps-box"></i><b>Mean square spread vs time</b> (graph card): dots for the average of all the beads, a dashed line for the expected 2Dt.</li>
 </ul>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Plays a run at your current settings.<span class="ps-watch">Watch for: the teal bead's trail and the dashed circle growing around its start.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
@@ -1909,7 +1909,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td><b>Speed</b></td><td>How fast the run plays on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Fixed: 30 beads, a 120 s run. The viscosity stays at its set value when you heat the liquid, although real water thins as it warms.</p>
+<p class="ps-note">Fixed: 30 beads up to a 1.00 µm radius, fewer for larger beads (8 at 2.00 µm) so they never crowd; beads that touch push apart instead of passing through one another; a 120 s run. The viscosity stays at its set value when you heat the liquid, although real water thins as it warms.</p>
 </section>
 
 <!-- ============ 03 · RANDOM KICKS ============ -->
@@ -1954,7 +1954,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">The steps cancel on average, but their squares are never negative, and for independent steps they simply add up. Averaged over many beads, the mean square displacement grows in proportion to the time:</p>
 <div class="board"><div class="ps-eq" data-tex="\langle x^2\rangle = 2\mathcal D t,\qquad \langle r^2\rangle = 4\mathcal D t" data-display></div><div class="cap">Along one axis, and in the plane of view (⟨r²⟩ = ⟨x²⟩ + ⟨y²⟩).</div></div>
 <p class="ps-p">So the distance grows only as √t: four times the time gives about twice the distance. At the opening setting the expected spread in the plane, √(4Dt), is 7.2 µm at 30 s and 14.4 µm at 120 s. It is the radius of the dashed circle.</p>
-<p class="ps-p">The graph card adds a dot every 4 s: the squared displacement averaged over all 30 beads and both axes. The dots scatter about the dashed line 2Dt, whose slope is 2D. One bead's own distance strays much more widely around √(4Dt); only the average is predictable.</p>
+<p class="ps-p">The graph card adds a dot every 4 s: the squared displacement averaged over all the beads and both axes. The dots scatter about the dashed line 2Dt, whose slope is 2D. One bead's own distance strays much more widely around √(4Dt); only the average is predictable.</p>
 <div class="fig f2">
 <svg viewBox="0 0 300 178" role="img" aria-label="Sketch at the opening setting: left, the mean square along one axis rises in a straight line to 103 square micrometres at 120 s; right, the expected spread rises ever more slowly, 7.2 micrometres at 30 s and 14.4 at 120 s">
 <line x1="30" y1="150" x2="140" y2="150" stroke="currentColor" stroke-width="1"/>
@@ -5686,7 +5686,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Brownian Motion","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"radius","type":"slider","label":"Bead radius","quantity":"radius","min":0.1,"max":2,"step":0.05,"default":0.5,"decimals":2,"unit":"µm","help":"Sets every bead's radius, 0.10 to 2.00 µm; the clock returns to 0.","group":"The beads","info":"Sets the size of every bead","domId":"p-radius"},{"id":"temperature","type":"slider","label":"Temperature of the liquid","quantity":"temperature","min":0,"max":100,"step":1,"default":20,"decimals":0,"unit":"°C","help":"Sets how warm the liquid is, 0 to 100 °C; the clock returns to 0.","group":"The liquid","info":"Sets how warm the liquid is","domId":"p-temperature"},{"id":"viscosity","type":"slider","label":"Viscosity of the liquid","quantity":"viscosity","min":0.5,"max":5,"step":0.1,"default":1,"decimals":1,"unit":"mPa·s","help":"Sets the liquid's thickness; water is 1.0 at 20 °C; stays fixed when heated.","group":"The liquid","info":"Sets how thick the liquid is","domId":"p-viscosity"}],"readouts":[{"id":"dcoef","label":"Diffusion coefficient","key":"D","decimals":3,"unit":"µm²/s","highlight":true,"domId":"ro-dcoef","rowId":"row-dcoef"},{"id":"dist","label":"Distance strayed","key":"dist","decimals":1,"unit":"µm","domId":"ro-dist","rowId":"row-dist"},{"id":"rmsall","label":"Typical spread of all beads","key":"rmsAll","decimals":1,"unit":"µm","from":2,"domId":"ro-rmsall","rowId":"row-rmsall"},{"id":"msd","label":"Mean square along one axis","key":"msd","decimals":1,"unit":"µm²","from":3,"domId":"ro-msd","rowId":"row-msd"}],"buttons":[{"id":"newRun","label":"New random run","action":"newRun","when":"always","help":"Gives the beads a fresh set of random kicks and returns the clock to 0.","where":"sidebar","domId":"btn-newRun"}],"keys":{},"canvases":[{"id":"field","aspect":null},{"id":"msd","aspect":null}],"stage":[],"steps":[{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true,"try":["play"]},{"set":{}},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true,"try":["radius"]},{"set":{}},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true,"try":["temperature","viscosity"]}],"audit":null,"tutor":[{"id":"expected","type":"toggle","default":true,"what":"shows the dashed expected-spread circle, its label and the expected 2Dt line on the graph"}],"keep":{"canvas":"msd","readouts":["dcoef"]},"parts":[{"name":"field of view","label":"field of view","what":"The circular microscope view, about 40 µm across, looking into still water with the beads scattered in it."},{"name":"watched bead","label":"highlighted bead","what":"The one bead drawn in a strong colour, whose random walk is followed and measured closely."},{"name":"a neighbouring bead","label":"neighbouring bead","what":"One of about 30 identical beads drawn to scale, each jittering independently as molecules kick it."},{"name":"watched bead trail","label":"bead's trail","what":"Bright path the highlighted bead has taken, with a dot every 30 s, as Perrin marked his beads."},{"name":"starting point","label":"starting point","what":"Where the highlighted bead began at time zero, the point all its displacement is measured from."},{"name":"expected spread circle","label":"dashed circle","what":"Dashed circle around the start with radius √(4Dt), the expected rms distance in the plane."},{"name":"distance line","label":"distance line","what":"Straight line from the highlighted bead's start to where it is now, labelled with the actual distance."},{"name":"scale bar","label":"scale bar","what":"A 10 µm bar giving the true size of distances in the microscope view."},{"name":"readings","label":"readings","what":"Labels beside the highlighted bead giving D, the expected rms displacement so far, and the elapsed time."},{"name":"mean square graph","label":"mean square graph","what":"Inset plotting mean square displacement along one axis, averaged over all beads, against time as dots."},{"name":"expected line","label":"2Dt line","what":"Straight line on the graph showing the Einstein prediction 2Dt; its slope is twice D."}],"state":[{"key":"t","meaning":"elapsed time on the clock","unit":"s"},{"key":"D","meaning":"diffusion coefficient from k_BT/(6πηr)","unit":"µm²/s"},{"key":"dist","meaning":"highlighted bead's current distance from its start","unit":"µm"},{"key":"rmsExp","meaning":"expected rms displacement in the plane, √(4Dt)","unit":"µm"},{"key":"msd","meaning":"measured mean square displacement along one axis, all beads","unit":"µm²"},{"key":"msdExpected","meaning":"predicted mean square displacement along one axis, 2Dt","unit":"µm²"},{"key":"msdRatio","meaning":"measured over predicted mean square displacement","unit":""},{"key":"Dmeasured","meaning":"diffusion coefficient estimated from the beads' spread","unit":"µm²/s"},{"key":"rmsAll","meaning":"measured rms displacement in the plane over all beads","unit":"µm"},{"key":"dist30","meaning":"highlighted bead's distance from start at 30 s","unit":"µm"},{"key":"dist120","meaning":"highlighted bead's distance from start at 120 s","unit":"µm"},{"key":"rmsAll30","meaning":"rms displacement of all beads at 30 s","unit":"µm"},{"key":"rmsAll120","meaning":"rms displacement of all beads at 120 s","unit":"µm"},{"key":"spreadRatio","meaning":"all-bead rms spread at 120 s over that at 30 s","unit":""},{"key":"distRatio","meaning":"highlighted bead's distance at 120 s over that at 30 s","unit":""},{"key":"marksMade","meaning":"number of 30-second dots marked on the trail","unit":""},{"key":"samples","meaning":"number of points plotted on the graph","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"tempK","meaning":"liquid temperature in kelvin","unit":"K"},{"key":"frictionNkgPerS","meaning":"Stokes drag coefficient 6πηr of one bead","unit":"10⁻⁹ kg/s"},{"key":"beadMassPg","meaning":"mass of one bead","unit":"pg"},{"key":"memoryNs","meaning":"time for a bead's velocity to relax, mass over drag","unit":"ns"},{"key":"slopeExpected","meaning":"slope of the 2Dt line, equal to 2D","unit":"µm²/s"}]};
+window.__SIM_MANIFEST = {"title":"Brownian Motion","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"radius","type":"slider","label":"Bead radius","quantity":"radius","min":0.1,"max":2,"step":0.05,"default":0.5,"decimals":2,"unit":"µm","help":"Sets every bead's radius, 0.10 to 2.00 µm; the clock returns to 0.","group":"The beads","info":"Sets the size of every bead","domId":"p-radius"},{"id":"temperature","type":"slider","label":"Temperature of the liquid","quantity":"temperature","min":0,"max":100,"step":1,"default":20,"decimals":0,"unit":"°C","help":"Sets how warm the liquid is, 0 to 100 °C; the clock returns to 0.","group":"The liquid","info":"Sets how warm the liquid is","domId":"p-temperature"},{"id":"viscosity","type":"slider","label":"Viscosity of the liquid","quantity":"viscosity","min":0.5,"max":5,"step":0.1,"default":1,"decimals":1,"unit":"mPa·s","help":"Sets the liquid's thickness; water is 1.0 at 20 °C; stays fixed when heated.","group":"The liquid","info":"Sets how thick the liquid is","domId":"p-viscosity"}],"readouts":[{"id":"dcoef","label":"Diffusion coefficient","key":"D","decimals":3,"unit":"µm²/s","highlight":true,"domId":"ro-dcoef","rowId":"row-dcoef"},{"id":"dist","label":"Distance strayed","key":"dist","decimals":1,"unit":"µm","domId":"ro-dist","rowId":"row-dist"},{"id":"rmsall","label":"Typical spread of all beads","key":"rmsAll","decimals":1,"unit":"µm","from":2,"domId":"ro-rmsall","rowId":"row-rmsall"},{"id":"msd","label":"Mean square along one axis","key":"msd","decimals":1,"unit":"µm²","from":3,"domId":"ro-msd","rowId":"row-msd"}],"buttons":[{"id":"newRun","label":"New random run","action":"newRun","when":"always","help":"Gives the beads a fresh set of random kicks and returns the clock to 0.","where":"sidebar","domId":"btn-newRun"}],"keys":{},"canvases":[{"id":"field","aspect":null},{"id":"msd","aspect":null}],"stage":[],"steps":[{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true,"try":["play"]},{"set":{}},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true,"try":["radius"]},{"set":{}},{"set":{"radius":0.5,"temperature":20,"viscosity":1},"restart":true,"pause":true,"try":["temperature","viscosity"]}],"audit":null,"tutor":[{"id":"expected","type":"toggle","default":true,"what":"shows the dashed expected-spread circle, its label and the expected 2Dt line on the graph"}],"keep":{"canvas":"msd","readouts":["dcoef"]},"parts":[{"name":"field of view","label":"field of view","what":"The circular microscope view, about 40 µm across, looking into still water with the beads scattered in it."},{"name":"watched bead","label":"highlighted bead","what":"The one bead drawn in a strong colour, whose random walk is followed and measured closely."},{"name":"a neighbouring bead","label":"neighbouring bead","what":"One of up to 30 identical beads drawn to scale, each jittering as molecules kick it; two that touch push apart."},{"name":"watched bead trail","label":"bead's trail","what":"Bright path the highlighted bead has taken, with a dot every 30 s, as Perrin marked his beads."},{"name":"starting point","label":"starting point","what":"Where the highlighted bead began at time zero, the point all its displacement is measured from."},{"name":"expected spread circle","label":"dashed circle","what":"Dashed circle around the start with radius √(4Dt), the expected rms distance in the plane."},{"name":"distance line","label":"distance line","what":"Straight line from the highlighted bead's start to where it is now, labelled with the actual distance."},{"name":"scale bar","label":"scale bar","what":"A 10 µm bar giving the true size of distances in the microscope view."},{"name":"readings","label":"readings","what":"Labels beside the highlighted bead giving D, the expected rms displacement so far, and the elapsed time."},{"name":"mean square graph","label":"mean square graph","what":"Inset plotting mean square displacement along one axis, averaged over all beads, against time as dots."},{"name":"expected line","label":"2Dt line","what":"Straight line on the graph showing the Einstein prediction 2Dt; its slope is twice D."}],"state":[{"key":"t","meaning":"elapsed time on the clock","unit":"s"},{"key":"D","meaning":"diffusion coefficient from k_BT/(6πηr)","unit":"µm²/s"},{"key":"dist","meaning":"highlighted bead's current distance from its start","unit":"µm"},{"key":"rmsExp","meaning":"expected rms displacement in the plane, √(4Dt)","unit":"µm"},{"key":"msd","meaning":"measured mean square displacement along one axis, all beads","unit":"µm²"},{"key":"msdExpected","meaning":"predicted mean square displacement along one axis, 2Dt","unit":"µm²"},{"key":"msdRatio","meaning":"measured over predicted mean square displacement","unit":""},{"key":"Dmeasured","meaning":"diffusion coefficient estimated from the beads' spread","unit":"µm²/s"},{"key":"rmsAll","meaning":"measured rms displacement in the plane over all beads","unit":"µm"},{"key":"dist30","meaning":"highlighted bead's distance from start at 30 s","unit":"µm"},{"key":"dist120","meaning":"highlighted bead's distance from start at 120 s","unit":"µm"},{"key":"rmsAll30","meaning":"rms displacement of all beads at 30 s","unit":"µm"},{"key":"rmsAll120","meaning":"rms displacement of all beads at 120 s","unit":"µm"},{"key":"spreadRatio","meaning":"all-bead rms spread at 120 s over that at 30 s","unit":""},{"key":"distRatio","meaning":"highlighted bead's distance at 120 s over that at 30 s","unit":""},{"key":"marksMade","meaning":"number of 30-second dots marked on the trail","unit":""},{"key":"samples","meaning":"number of points plotted on the graph","unit":""},{"key":"ended","meaning":"whether the run has finished","unit":""},{"key":"tempK","meaning":"liquid temperature in kelvin","unit":"K"},{"key":"frictionNkgPerS","meaning":"Stokes drag coefficient 6πηr of one bead","unit":"10⁻⁹ kg/s"},{"key":"beadMassPg","meaning":"mass of one bead","unit":"pg"},{"key":"memoryNs","meaning":"time for a bead's velocity to relax, mass over drag","unit":"ns"},{"key":"slopeExpected","meaning":"slope of the 2Dt line, equal to 2D","unit":"µm²/s"}]};
 // Overdamped Brownian motion (Einstein–Smoluchowski). D = k_B T / (6 π η r); each step dx = sqrt(2 D h) * N(0,1) per axis.
 // Units on screen: µm, s. Sim time runs TS seconds per screen second (10 s per second at the page's 0.5× speed).
 const KB = 1.380649e-23, RHO = 1050;            // J/K; polystyrene bead density kg/m³ (mass is published only: it never enters D)
@@ -5720,6 +5720,20 @@ function phys(p) {
   const m = RHO * 4 / 3 * Math.PI * r * r * r;       // kg
   return { TK, gamma, D: Dsi * 1e12, massPg: m * 1e15, memoryNs: m / gamma * 1e9 };
 }
+const nBeads = (r) => Math.min(N, Math.round(N / (r * r)));   // 30 beads up to r = 1 µm, fewer above (8 at 2 µm) so the field never crowds
+function separate(s, r) {   // hard beads: two that touch are pushed apart along their line of centres, never through one another
+  const n = s.x.length, d = 2 * r, d2 = d * d;
+  for (let pass = 0; pass < 6; pass++) {
+    let moved = false;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const dx = s.x[j] - s.x[i], dy = s.y[j] - s.y[i], q = dx * dx + dy * dy;
+      if (q >= d2) continue;
+      const dd = Math.sqrt(q), h = (d - dd) / 2, ux = dd > 0 ? dx / dd : 1, uy = dd > 0 ? dy / dd : 0;
+      s.x[i] -= ux * h; s.y[i] -= uy * h; s.x[j] += ux * h; s.y[j] += uy * h; moved = true;
+    }
+    if (!moved) break;
+  }
+}
 const yMaxFor = (D) => { const need = 1.2 * 2 * D * T_END; for (const r of RUNGS) if (r >= need) return r; return RUNGS[RUNGS.length - 1]; };
 
 function layout(seed, sep0) {
@@ -5741,7 +5755,7 @@ function layout(seed, sep0) {
 }
 
 function makeState(p) {
-  const L = layout(SEED, Math.max(4.6, 2 * p.radius + 1.5));
+  const L = layout(SEED, Math.max(4.6, 2 * p.radius + 1.5)).slice(0, nBeads(p.radius));
   return {
     t: 0, n: 0, acc: 0, rs: (SEED * 2654435761) | 0, spare: null,
     x: L.map((a) => a[0]), y: L.map((a) => a[1]), x0: L.map((a) => a[0]), y0: L.map((a) => a[1]),
@@ -5753,8 +5767,9 @@ function makeState(p) {
 }
 function msdNow(s) {   // mean square along one axis, averaged over all beads and both axes (µm²)
   let sum = 0;
-  for (let i = 0; i < N; i++) sum += (s.x[i] - s.x0[i]) ** 2 + (s.y[i] - s.y0[i]) ** 2;
-  return sum / (2 * N);
+  const n = s.x.length;
+  for (let i = 0; i < n; i++) sum += (s.x[i] - s.x0[i]) ** 2 + (s.y[i] - s.y0[i]) ** 2;
+  return sum / (2 * n);
 }
 const distHL = (s) => Math.hypot(s.x[0] - s.x0[0], s.y[0] - s.y0[0]);
 const rmsAll = (s) => Math.sqrt(2 * msdNow(s));
@@ -5768,9 +5783,10 @@ Kit.sim({
     const a = Math.sqrt(2 * phys(p).D * H);
     while (s.acc >= H - 1e-9) {
       s.acc -= H;
-      for (let i = 0; i < N; i++) { s.x[i] += a * gauss(s); s.y[i] += a * gauss(s); }
+      for (let i = 0; i < s.x.length; i++) { s.x[i] += a * gauss(s); s.y[i] += a * gauss(s); }
+      separate(s, p.radius);
       s.n += 1; s.t = s.n * H;
-      if (s.n % TRAIL_EVERY === 0) for (let i = 1; i < N; i++) s.tr[i].push(s.x[i], s.y[i]);
+      if (s.n % TRAIL_EVERY === 0) for (let i = 1; i < s.x.length; i++) s.tr[i].push(s.x[i], s.y[i]);
       if (s.n % HL_EVERY === 0) { s.hx.push(s.x[0]); s.hy.push(s.y[0]); }
       if (s.n % MSD_EVERY === 0) { s.msdT.push(s.t); s.msdV.push(msdNow(s)); }
       if (s.n % MARK_EVERY === 0) {
@@ -5832,7 +5848,7 @@ Kit.sim({
       ctx.save();
       ctx.beginPath(); ctx.arc(cx, cy, R - 1, 0, Math.PI * 2); ctx.clip();
       // faint trails of the other beads
-      for (let i = 1; i < N; i++) {
+      for (let i = 1; i < s.x.length; i++) {
         const tr = s.tr[i];
         if (tr.length < 4) continue;
         const pts = [];
@@ -5852,7 +5868,7 @@ Kit.sim({
       g.line(sx - 3, sy, sx + 3, sy, { color: 'primary', width: 1.5 });
       g.line(sx, sy - 3, sx, sy + 3, { color: 'primary', width: 1.5 });
       // the beads, solid discs to scale (with a smallest drawn size)
-      for (let i = 1; i < N; i++) {
+      for (let i = 1; i < s.x.length; i++) {
         g.ball(v.x(s.x[i]), v.y(s.y[i]), rb, { color: 'neutral', shadow: false });
         g.circle(v.x(s.x[i]), v.y(s.y[i]), rb, { color: 'inkMid', width: 1 });
       }
@@ -5959,7 +5975,7 @@ Kit.sim({
       if (showExp && s.t > 0) {
         const x0 = v.rect.x + 10, y0 = v.rect.y + 12;
         g.dot(x0 + 6, y0, 3.5, 'primary');
-        g.label('average of 30 beads', x0 + 18, y0, { anchor: 'w', size: 12, color: 'inkMid' });
+        g.label('average of ' + s.x.length + ' beads', x0 + 18, y0, { anchor: 'w', size: 12, color: 'inkMid' });
         g.line(x0, y0 + 18, x0 + 12, y0 + 18, { color: 'reference', width: 2, dash: [6, 5] });
         g.label('expected, 2Dt', x0 + 18, y0 + 18, { anchor: 'w', size: 12, color: 'inkMid' });
       }

@@ -10687,7 +10687,7 @@ Kit.sim({
       const ys = ymax <= 1 ? 0.25 : ymax <= 2 ? 0.5 : ymax <= 6 ? 1 : 2;
       const yl = []; for (let y = 0; y <= ymax + 1e-9; y += ys) yl.push(+y.toFixed(2));
       g.axes(v, { x: { labels: [0, 1, 2, 3], grid: 0.5, title: 'drain voltage (V)', decimals: 0 },
-                  y: { labels: yl, grid: ys, title: 'drain current (mA)' } });
+                  y: { labels: yl, grid: ys, title: 'drain current (mA)', decimals: ys < 0.5 ? 2 : undefined } });
       g.region('drain current graph', v.rect);
       const cur = phys(p.gateVoltage, 0, p.oxideThickness);
       const clampY = (y) => Math.min(ymax, Math.max(0, y));

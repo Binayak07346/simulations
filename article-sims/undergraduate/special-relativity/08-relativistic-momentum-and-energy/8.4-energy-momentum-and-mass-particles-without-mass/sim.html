@@ -5912,12 +5912,14 @@ Kit.sim({
 
     triangle(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const rect = g.inset(null, 14, 16, 46, 62);
+      const rect = g.inset(null, 46, 16, 46, 62);     // the values sit in rows above the plot
       const E = q.EMeV, m = q.mc2MeV, pc = q.pcMeV;
       const rungs = [1150, 2300, 4600, 11500];
       const Emax = rungs.find((R) => R >= E * 1.05) || 11500;
       const tick = Emax <= 1150 ? 250 : Emax <= 2300 ? 500 : Emax <= 4600 ? 1000 : 2500;
-      const v = g.view({ x0: 0, x1: Emax, y0: 0, y1: 1100 }, rect, { equal: true });
+      // one scale both ways (the triangle's true shape); the vertical range fills the card's height
+      const Ymax = Math.max(1100, Emax * rect.h / rect.w);
+      const v = g.view({ x0: 0, x1: Emax, y0: 0, y1: Ymax }, rect, { equal: true });
       g.axes(v, { x: { step: tick, labels: tick, grid: tick, decimals: 0, title: 'momentum × c (MeV)' },
                   y: { step: tick, labels: tick, grid: tick, decimals: 0, title: 'rest energy (MeV)' } });
       g.region('energy triangle', v.rect);
@@ -5942,17 +5944,47 @@ Kit.sim({
       const aHyp = Math.atan2(cy - oy, cx - ox);
       if (m > 0) g.angle(ox, oy, 30, aHyp, 0, { label: 'θ', minAngle: 0.08, color: 'inkMid' });
 
-      // values beside their sides
-      if (m > 0) {
-        const mx = (ox + cx) / 2, my = (oy + cy) / 2;
-        g.label('E = ' + fmtMeV(E) + ' MeV', mx - 6, my - 6, { anchor: 'se', color: 'primary', backing: true, avoid: true });
-        g.label('mc² = ' + fmtMeV(m) + ' MeV', cx + 8, Math.min((oy + cy) / 2, oy - 12), { anchor: 'w', color: 'series3', backing: true, avoid: true });
-        g.label('pc = ' + fmtMeV(pc) + ' MeV', (ox + cx) / 2, oy + 4, { anchor: 'n', color: 'series1', backing: true, avoid: true });
-        g.label('u/c = cos θ = ' + q.betaText, v.rect.x + v.rect.w - 6, v.rect.y + 6, { anchor: 'ne', color: 'ink', backing: true, avoid: true });
-      } else {
-        g.label('E = pc = ' + fmtMeV(E) + ' MeV', (ox + cx) / 2, oy - 6, { anchor: 's', color: 'primary', backing: true, avoid: true });
-        g.label('mc² = 0', cx, oy - 26, { anchor: 'se', color: 'series3', backing: true, avoid: true });
+      // a short rest-energy leg: a magnified view of the corner (same shape, one scale both ways), joined to the stretch it shows
+      const legPx = oy - cy, R = v.rect;
+      if (m > 0 && legPx < 40) {
+        const iw = Math.min(R.w * 0.6, 190), ih = Math.min(R.h - legPx - 34, iw * 0.62);
+        if (ih > 50) {
+          const ix = R.x + R.w - iw - 4, iy = R.y + 4, s2 = ih / (1.45 * m);
+          const xl = Math.max(0, pc - 0.78 * iw / s2), xr = xl + iw / s2, yb = -0.15 * m, yt = yb + ih / s2;
+          const zx = (x) => ix + (x - xl) * s2, zy = (y) => iy + ih - (y - yb) * s2;
+          let bx0 = v.x(xl), bx1 = v.x(xr), by0 = v.y(yt), by1 = v.y(yb);
+          if (bx1 - bx0 < 10) { const c0 = (bx0 + bx1) / 2; bx0 = c0 - 5; bx1 = c0 + 5; }
+          if (by1 - by0 < 10) { by0 = by1 - 10; }
+          g.rect(bx0, by0, bx1 - bx0, by1 - by0, { color: 'inkMid', width: 1, dash: [3, 2] });
+          g.line(bx0, by0, ix, iy + ih, { color: 'inkMid', width: 1, dash: [3, 3], alpha: 0.7 });
+          g.line(bx1, by0, ix + iw, iy + ih, { color: 'inkMid', width: 1, dash: [3, 3], alpha: 0.7 });
+          g.rect(ix, iy, iw, ih, { fill: PAL.card, color: 'inkMid', width: 1 });
+          g.clip({ x: ix, y: iy, w: iw, h: ih }, () => {
+            g.line(zx(pc), zy(0), ix + iw, zy(0), { color: 'axis', width: 1.2 });
+            g.line(zx(xl), zy(0), zx(pc), zy(0), { color: 'series1', width: 3 });
+            g.line(zx(pc), zy(0), zx(pc), zy(m), { color: 'series3', width: 3 });
+            g.line(zx(xl), zy(m * xl / pc), zx(pc), zy(m), { color: 'primary', width: 3 });
+            g.path([[zx(pc) - 8, zy(0)], [zx(pc) - 8, zy(0) - 8], [zx(pc), zy(0) - 8]], { color: 'inkMid', width: 1 });
+          });
+          g.label('×' + Math.round(s2 / v.sx), ix + 4, iy + 3, { anchor: 'nw', color: 'inkMid', avoid: false });
+        }
       }
+
+      // the values in rows above the plot, clear of the drawing: the first row from the left, the second from the right
+      const items = m > 0
+        ? [['E = ' + fmtMeV(E) + ' MeV', 'primary'], ['pc = ' + fmtMeV(pc) + ' MeV', 'series1'], ['mc² = ' + fmtMeV(m) + ' MeV', 'series3'], ['u/c = cos θ = ' + q.betaText, 'ink']]
+        : [['E = pc = ' + fmtMeV(E) + ' MeV', 'primary'], ['mc² = 0', 'series3']];
+      const wOf = (t) => g.measure(t, 12, { font: 'sans' }).w + 6, gap = 12;
+      const row1 = [], row2 = [];
+      let used = 10;
+      items.forEach((it, i) => {
+        const w = wOf(it[0]);
+        if ((items.length < 4 || i < 3) && row2.length === 0 && used + w <= g.w - 8) { row1.push(it); used += w + gap; } else row2.push(it);
+      });
+      let x = 10;
+      for (const it of row1) { g.label(it[0], x, 4, { anchor: 'nw', color: it[1], avoid: false }); x += wOf(it[0]) + gap; }
+      x = g.w - 8;
+      for (const it of row2.slice().reverse()) { g.label(it[0], x, 24, { anchor: 'ne', color: it[1], avoid: false }); x -= wOf(it[0]) + gap; }
     },
   },
 });</script>

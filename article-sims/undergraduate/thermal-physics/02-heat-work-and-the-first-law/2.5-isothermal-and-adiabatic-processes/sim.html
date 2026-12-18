@@ -5853,7 +5853,7 @@ Kit.sim({
 
       // the pressure gauge on the closed end
       g.path([[X(-1.2), Y(15.5)], [X(-3), Y(15.5)], [X(-3), Y(29.5)], [X(5), Y(29.5)], [X(5), Y(32)]], { color: k2.mat.stroke('brass'), width: Math.max(4, L(0.7)), cap: 'round' });
-      const ax = pAxis(p.ratio), gcx = X(5), gcy = Y(37), GR = L(5.2);
+      const ax = pAxis(20), gcx = X(5), gcy = Y(37), GR = L(5.2);   // one fixed dial, 0 to 80 atm, for every ratio
       k2.mat.paint(ctx, 'brass', { x: gcx - GR, y: gcy - GR, w: 2 * GR, h: 2 * GR }, { shape: 'circle' });
       k2.mat.paint(ctx, 'ceramic', { x: gcx - 0.86 * GR, y: gcy - 0.86 * GR, w: 1.72 * GR, h: 1.72 * GR }, { shape: 'circle' });
       const a0 = 0.75 * Math.PI, sweep = 1.5 * Math.PI, nMin = Math.round(ax.max / ax.step) * 2;
@@ -5861,8 +5861,8 @@ Kit.sim({
         const a = a0 + sweep * i / nMin, r0 = i % 2 ? 0.7 : 0.62;
         g.line(gcx + r0 * GR * Math.cos(a), gcy + r0 * GR * Math.sin(a), gcx + 0.8 * GR * Math.cos(a), gcy + 0.8 * GR * Math.sin(a), { color: 'inkMid', width: i % 2 ? 1 : 1.6 });
       }
-      g.label('0', gcx + 0.38 * GR * Math.cos(a0 - 0.4), gcy + 0.38 * GR * Math.sin(a0 - 0.4), { size: 12, anchor: 'c', font: 'mono', color: 'inkMid' });
-      g.label(String(ax.max), gcx + 0.38 * GR * Math.cos(a0 + sweep + 0.4), gcy + 0.38 * GR * Math.sin(a0 + sweep + 0.4), { size: 12, anchor: 'c', font: 'mono', color: 'inkMid' });
+      g.label('0', gcx + 0.5 * GR * Math.cos(a0 - 0.22), gcy + 0.5 * GR * Math.sin(a0 - 0.22), { size: 12, anchor: 'c', font: 'mono', color: 'inkMid' });
+      g.label(String(ax.max), gcx + 0.5 * GR * Math.cos(a0 + sweep + 0.22), gcy + 0.5 * GR * Math.sin(a0 + sweep + 0.22), { size: 12, anchor: 'c', font: 'mono', color: 'inkMid' });
       const an = a0 + sweep * Math.min(1, st.Patm / ax.max);
       g.line(gcx, gcy, gcx + 0.76 * GR * Math.cos(an), gcy + 0.76 * GR * Math.sin(an), { color: 'ink', width: 2.5, cap: 'round' });
       g.dot(gcx, gcy, 3.5, 'ink');
