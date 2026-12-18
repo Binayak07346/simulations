@@ -5928,11 +5928,12 @@ Kit.sim({
       const keptColor = ks.color || 'neutral', keptAlpha = ks.alpha != null ? ks.alpha : 0.5;
       const marks = T.armsOutMarks !== false;
       const showWork = T.energyNote === true || (!kit.free && kit.step >= 6);
+      const fm = phys(8, R_OUT);   // one full scale per bar for every mass: the 8 kg end of the mass slider
       const rows = [
-        { key: 'I', name: 'Moment of inertia', unit: 'kg m^2', dec: 2, role: 'series1', max: f.Iout * 1.15, mark: f.Iout, region: 'moment of inertia bar' },
-        { key: 'omega', name: 'Spin rate', unit: 'rad/s', dec: 2, role: 'primary', max: f.omegaIn * 1.15, mark: W_OUT, region: 'spin rate bar' },
-        { key: 'L', name: 'Angular momentum', unit: 'kg m^2/s', dec: 1, role: 'series2', max: f.L * 1.4, mark: f.L, region: 'angular momentum bar' },
-        { key: 'K', name: 'Kinetic energy', unit: 'J', dec: 1, role: 'series3', max: f.Kin * 1.15, mark: f.Kout, region: 'kinetic energy bar' },
+        { key: 'I', name: 'Moment of inertia', unit: 'kg m^2', dec: 2, role: 'series1', max: fm.Iout * 1.15, mark: f.Iout, region: 'moment of inertia bar' },
+        { key: 'omega', name: 'Spin rate', unit: 'rad/s', dec: 2, role: 'primary', max: fm.omegaIn * 1.15, mark: W_OUT, region: 'spin rate bar' },
+        { key: 'L', name: 'Angular momentum', unit: 'kg m^2/s', dec: 1, role: 'series2', max: fm.L * 1.4, mark: f.L, region: 'angular momentum bar' },
+        { key: 'K', name: 'Kinetic energy', unit: 'J', dec: 1, role: 'series3', max: fm.Kin * 1.15, mark: f.Kout, region: 'kinetic energy bar' },
       ];
       let kb = null;
       rows.forEach((r, i) => {

@@ -5744,6 +5744,32 @@ function leftEdge(f, zTop, hi) { let a = 1e-5, b = zTop; if (f(b) > hi) return b
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const DOTS = (() => { const rnd = mulberry32(7), out = []; for (let i = 0; i < 60; i++) { const a = rnd() * 2 * Math.PI, f = 0.6 + 0.8 * rnd(); out.push({ u: rnd(), w: rnd(), cu: Math.cos(a) * f, cw: Math.sin(a) * f }); } return out; })();
 const tri = (x) => { const m = ((x % 2) + 2) % 2; return m < 1 ? m : 2 - m; };
+// the graph's one vertical range for every setting (J); curves leaving it are clipped and marked at the edge
+const F_LO = -35, F_HI = 35;
+// small outward triangle on the plot's edge where a curve or dot leaves the range
+function edgeMark(g, x, y, up, color) { const d = up ? 1 : -1; g.polygon([[x - 5, y + 8 * d], [x + 5, y + 8 * d], [x, y]], { fill: color }); }
+function clipMarks(g, v, f, z0, z1, color) {
+  const n = 400; let prev = null, pz = z0;
+  for (let i = 0; i <= n; i++) {
+    const z = z0 + (z1 - z0) * i / n, y = f(z), side = y > F_HI ? 1 : y < F_LO ? -1 : 0;
+    if (prev !== null && side !== prev) {
+      const out = side !== 0 ? side : prev, lim = out > 0 ? F_HI : F_LO, ya = f(pz);
+      const zc = Math.abs(y - ya) > 1e-9 ? pz + (z - pz) * (lim - ya) / (y - ya) : z;
+      edgeMark(g, v.x(zc), v.y(lim), out > 0, color);
+    }
+    prev = side; pz = z;
+  }
+}
+// a pressure arrow on one fixed scale, from the piston's middle; short of room its tail slides back along the piston
+// (up to slack px), and only one still too long is cut with a double-bar break mark; returns its [tail, head] y
+function pressureArrow(g, x, yc, dir, len, room, slack, maxLen) {
+  let L = Math.min(len, maxLen), cut = len > maxLen;
+  if (L > room + slack) { L = room + slack; cut = true; }
+  const y0 = yc - dir * Math.max(0, L - room), y1 = y0 + dir * L;
+  g.arrow(x, y0, x, y1, { color: 'bad', width: 3, head: 10 });
+  if (cut) { const ym = y0 + dir * L * 0.45; for (const o of [-3, 3]) g.line(x - 8, ym + o + 3, x + 8, ym + o - 3, { color: 'ink', width: 2 }); }
+  return [y0, y1];
+}
 
 Kit.sim({
   state(p) {
@@ -5835,11 +5861,23 @@ Kit.sim({
       g.line(xL + 1, yPt + ph * 0.28, xR - 1, yPt + ph * 0.28, { color: 'ink', width: 2, alpha: 0.55 });
       g.line(xL + 1, yPt + ph * 0.72, xR - 1, yPt + ph * 0.72, { color: 'ink', width: 2, alpha: 0.55 });
       g.region('piston', { x: xL, y: yPt, w: W, h: ph });
+      // two pins through the cylinder wall hold the piston until it is released
+      const holdPins = () => {
+        if (s.t > 0) return;
+        const pinH = Math.max(7, ph * 0.24), py = yPt + ph / 2 - pinH / 2, inL = W * 0.1;
+        for (const [x0, x1] of [[xL - wall - 4, xL + inL], [xR - inL, xR + wall + 12]]) {
+          k2.mat.paint(ctx, 'steel', { x: x0, y: py, w: x1 - x0, h: pinH }, { shape: 'rect' });
+          g.path([[x0, py], [x1, py], [x1, py + pinH], [x0, py + pinH], [x0, py]], { color: 'ink', width: 1.2 });
+        }
+        const kx = xR + wall + 12;   // the pull ring of the right pin
+        g.circle(kx + 6, py + pinH / 2, 6, { color: 'ink', width: 2 });
+      };
 
       // glass walls in front, the end cap on top
       k2.mat.paint(ctx, 'glass', { x: xL - wall, y: yTop, w: wall, h: yF - yTop }, { shape: 'rect' });
       k2.mat.paint(ctx, 'glass', { x: xR, y: yTop, w: wall, h: yF - yTop }, { shape: 'rect' });
       k2.mat.paint(ctx, 'steel', { x: xL - wall - 6, y: yTop - capH, w: W + 2 * wall + 12, h: capH }, { shape: 'rect' });
+      holdPins();
       g.region('glass cylinder', { x: xL - wall - 6, y: yTop - capH, w: W + 2 * wall + 12, h: yF - yTop + capH });
       g.region('vacuum', { x: xL, y: yTop, w: W, h: Math.max(4, yPt - yTop) });
 
@@ -5865,12 +5903,12 @@ Kit.sim({
       g.region('resting height mark', { x: xr0 - 120, y: yr - 11, w: rw + 132, h: 22 });
 
       // forces on the piston, as pressures (same area): weight per area down, gas pressure up
-      const Lw = Math.max(v.len(0.06), 34), Lg = Math.min(Lw * q.gasPressureKPa / q.weightPressureKPa, Lw * 3.5);
+      const kPa = Math.max(v.len(0.0064), 3.6), Lmax = v.len(0.3);   // one scale for every setting: px per kPa
       const yc = (yPb + yPt) / 2, xw = cx - W * 0.18, xg = cx + W * 0.18;
-      g.arrow(xw, yc, xw, yc + Lw, { color: 'bad', width: 3, head: 10 });
-      g.arrow(xg, yc, xg, yc - Lg, { color: 'bad', width: 3, head: 10 });
-      g.region('weight arrow', { x: xw - 8, y: yc, w: 16, h: Lw });
-      g.region('gas pressure arrow', { x: xg - 8, y: yc - Lg, w: 16, h: Lg });
+      const [w0, w1] = pressureArrow(g, xw, yc, 1, kPa * q.weightPressureKPa, yF - yc - 2, ph / 2 - 1, Lmax);
+      const [g0, g1] = pressureArrow(g, xg, yc, -1, kPa * q.gasPressureKPa, yc - yTop - 2, ph / 2 - 1, Lmax);
+      g.region('weight arrow', { x: xw - 8, y: w0, w: 16, h: w1 - w0 });
+      g.region('gas pressure arrow', { x: xg - 8, y: g1, w: 16, h: g0 - g1 });
 
       // heat through the wall: in while the gas expands, out while it is squeezed
       const zA = 0.5 * Math.min(z0, q.zRest), yA = v.y(zA);
@@ -5897,9 +5935,9 @@ Kit.sim({
       // the vacuum named inside itself, just under the cap, while there is room for the word
       if (yPt - yTop > 30) g.label('vacuum', cx, yTop + 8, { anchor: 'n', size: 13, color: 'inkMid' });
       g.label('gas pressure ' + kit.fmt(q.gasPressureKPa, 1, 'kPa'), xl, yGas, { anchor: 'w', size: 13, color: 'bad' });
-      lead(xl - 4, yGas, xg + 5, yc - Lg / 2);
+      lead(xl - 4, yGas, xg + 5, (g0 + g1) / 2);
       g.label('weight per area ' + kit.fmt(q.weightPressureKPa, 1, 'kPa'), xl, yWt, { anchor: 'w', size: 13, color: 'bad' });
-      lead(xl - 4, yWt, xw + 5, yc + Lw / 2);
+      lead(xl - 4, yWt, xw + 5, (w0 + w1) / 2);
     },
 
     fz(g, s, p, q, kit) {
@@ -5908,10 +5946,9 @@ Kit.sim({
       const r = g.inset(null, 14, 16, 46, 62);
       const M = p.mass, T = p.temperature, z0 = p.startHeight, W = M * G, zR = q.zRest;
       const fF = (z) => dFof(M, T, z0, z), fE = (z) => W * (z - z0);
-      let lo = Math.min(fF(zR), -W * z0, 0), hi = Math.max(fF(H_CYL), fE(Math.min(Z_MAX, zR * 1.3 + 0.02)), 0);
-      const pad = 0.12 * (hi - lo); lo -= pad; hi += pad;
+      const lo = F_LO, hi = F_HI;
       const v = g.view({ x0: 0, x1: H_CYL, y0: lo, y1: hi }, r);
-      const step = niceStep((hi - lo) / 5);
+      const step = 10;
       g.axes(v, { x: { step: 0.1, labels: 0.1, title: 'height z (m)', decimals: 1 },
                   y: { step, labels: step, title: 'change since release (J)', decimals: step < 1 ? 1 : 0 }, frame: 'box' });
       g.region('free energy graph', v.rect);
@@ -5933,26 +5970,49 @@ Kit.sim({
       const zL = leftEdge(fF, zR, hi);
       if (showF) g.plot(v, fF, { x0: zL, x1: H_CYL, color: 'primary', width: 2.5, samplesPerPx: 2 });
       ctx.restore();
+      clipMarks(g, v, fE, 0, H_CYL, 'reference');
+      if (showF) clipMarks(g, v, fF, Math.min(0.001, zL * 0.5), H_CYL, 'primary');
+      const cy = (y) => Math.min(v.y(lo), Math.max(v.y(hi), y));
       if (kp && g.drewKept) g.drewKept(r);
 
-      g.region('energy line', { x: v.x(0), y: v.y(fE(zE)), w: Math.max(6, v.x(zE) - v.x(0)), h: Math.max(6, v.y(fE(0)) - v.y(fE(zE))) });
-      g.region('free energy curve', { x: v.x(zL), y: v.y(hi), w: v.x(H_CYL) - v.x(zL), h: Math.max(6, v.y(fF(zR)) - v.y(hi)) });
-      if (showF) g.label('total free energy', v.x(0.78), v.y(fF(0.78)) - 8, { anchor: 'se', size: 12, color: 'primary', avoid: true });
-      g.label('piston\'s energy', v.x(0.03), v.y(fE(0.03)) + 8, { anchor: 'nw', size: 12, color: 'reference', avoid: true });
+      g.region('energy line', { x: v.x(0), y: cy(v.y(fE(zE))), w: Math.max(6, v.x(zE) - v.x(0)), h: Math.max(6, cy(v.y(fE(0))) - cy(v.y(fE(zE)))) });
+      g.region('free energy curve', { x: v.x(zL), y: v.y(hi), w: v.x(H_CYL) - v.x(zL), h: Math.max(6, cy(v.y(fF(zR))) - v.y(hi)) });
+      // the labels sit where their curves are inside the range
+      let zFl = 0.78;
+      if (fF(zFl) > hi - 0.12 * (hi - lo)) { let a = zR, b = zFl; for (let i = 0; i < 40; i++) { const m = 0.5 * (a + b); if (fF(m) > hi - 0.12 * (hi - lo)) b = m; else a = m; } zFl = a; }
+      if (showF) {
+        if (zFl < 0.78) g.label('total free energy', v.x(zFl) + 8, v.y(fF(zFl)) + 4, { anchor: 'nw', size: 12, color: 'primary', avoid: true });
+        else g.label('total free energy', v.x(zFl), v.y(fF(zFl)) - 8, { anchor: 'se', size: 12, color: 'primary', avoid: true });
+      }
+      const zEl = Math.max(0.03, z0 + (lo + 0.1 * (hi - lo)) / W), yEl = fE(zEl);
+      let lx = v.x(zEl), ly = v.y(yEl) + 8, anc = 'nw';
+      if (lx + 104 > r.x + r.w) {   // no room right of the line: name it on its left, clear of the free energy curve
+        let zl = zEl;
+        if (showF && fF(zR) < yEl && fF(H_CYL) > yEl) { let a = zR, b = H_CYL; for (let i = 0; i < 40; i++) { const m = 0.5 * (a + b); if (fF(m) > yEl) b = m; else a = m; } zl = Math.min(zl, a); }
+        lx = v.x(zl) - 8; ly = v.y(yEl); anc = 'e';
+      }
+      g.label('piston\'s energy', lx, ly, { anchor: anc, size: 12, color: 'reference', avoid: true });
 
       // the minimum of F, once the piston has settled there (or when the lesson shows it)
       const mx = v.x(zR), my = v.y(fF(zR));
+      const minIn = fF(zR) >= lo;
       if (!tut.hideF && (s.settled || tut.restMark)) {
-        g.circle(mx, my, 7, { color: 'primary', width: 2 });
-        g.label('minimum', mx, my + 10, { anchor: 'n', size: 12, color: 'primary', avoid: true });
+        if (minIn) g.circle(mx, my, 7, { color: 'primary', width: 2 });
+        g.label('minimum', mx, minIn ? my + 10 : v.y(lo) - 12, { anchor: minIn ? 'n' : 's', size: 12, color: 'primary', avoid: true });
       }
-      g.region('free energy minimum', { x: mx - 12, y: my - 12, w: 24, h: 34 });
+      const myc = minIn ? my : v.y(lo) - 6;
+      g.region('free energy minimum', { x: mx - 12, y: myc - 12, w: 24, h: 34 });
 
       // the piston's state on both curves, in step with the scene
       const zx = v.x(Math.min(H_CYL, s.z));
-      g.dot(zx, v.y(fE(s.z)), 5, 'reference', true);
-      if (!tut.hideF) g.dot(zx, v.y(fF(s.z)), 5, 'primary', true);
-      const ya = Math.min(v.y(fE(s.z)), v.y(fF(s.z))), yb = Math.max(v.y(fE(s.z)), v.y(fF(s.z)));
+      const dotAt = (val, color) => {
+        if (val > hi) edgeMark(g, zx, v.y(hi), true, color);
+        else if (val < lo) edgeMark(g, zx, v.y(lo), false, color);
+        else g.dot(zx, v.y(val), 5, color, true);
+      };
+      dotAt(fE(s.z), 'reference');
+      if (!tut.hideF) dotAt(fF(s.z), 'primary');
+      const ya = Math.min(cy(v.y(fE(s.z))), cy(v.y(fF(s.z)))), yb = Math.max(cy(v.y(fE(s.z))), cy(v.y(fF(s.z))));
       g.region('piston on the graph', { x: zx - 8, y: ya - 8, w: 16, h: yb - ya + 16 });
     }
   }

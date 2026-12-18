@@ -1902,7 +1902,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><span class="ps-chip spx-c-hit" style="border-color:#0e7490"></span><b>Teal bars</b> (graph card): the share of dots in each 0.25 mm strip across the face, in % per mm.</li>
 <li><span class="ps-chip spx-c-amb" style="border-color:#c97a00"></span><b>Amber curve</b>: the wave’s irradiance across the face, scaled to the same share.</li>
 <li><span class="ps-chip ps-dash spx-c-grey" style="border-color:#5b6b80"></span><b>Dashed grey line</b>: the bars of a kept exposure, for comparison.</li>
-<li><span class="ps-chip ps-box"></span><b>Label at the laser and Readouts</b>: photons leaving the filter each second, photons landed so far, exposure time, photons landing each second.</li>
+<li><span class="ps-chip ps-box"></span><b>Label at the filter and Readouts</b>: photons leaving the filter each second, photons landed so far, exposure time, photons landing each second.</li>
 </ul>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Starts an exposure at the opening settings: 10% power, both arms open.<span class="ps-watch">Watch for: single flashes, each leaving one teal dot on the face.</span></div><button type="button" class="shell-btn seesim" data-show="setup" data-live="Photons landed=#ro-landed|Exposure time=#ro-exposure">▶ Show me in the sim</button></div>
 </section>
@@ -1928,7 +1928,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">03</span><h3>One photon at a time, hundreds of kilometres apart</h3></div>
 <p class="ps-p">Light of wavelength λ = 633 nm comes in photons of energy hν = hc/λ ≈ 3.14 × 10⁻¹⁹ J. A beam of power P therefore carries</p>
 <div class="board"><p class="spx-eq"><i>N</i> = <i>P</i> / <i>hν</i></p><div class="cap">Photons leaving the filter each second: about 3200 for every femtowatt.</div></div>
-<p class="ps-p">The power slider runs from 1% to 100% of 1 fW, so N runs from about 32 to about 3200 per second. At the opening 10%, N ≈ 319 per second (the label at the laser rounds it to 320).</p>
+<p class="ps-p">The power slider runs from 1% to 100% of 1 fW, so N runs from about 32 to about 3200 per second. At the opening 10%, N ≈ 319 per second (the label at the filter rounds it to 320).</p>
 <div class="fig f1">
 <svg viewBox="0 0 300 108" role="img" aria-label="Two photons on a beam line, about 940 kilometres apart, with a tabletop instrument far too small to see at this scale">
 <line x1="20" y1="62" x2="290" y2="62" class="spx-bs" stroke="#e11d48" stroke-width="1.4" opacity=".5"/>
@@ -1946,7 +1946,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">Not to scale. At the opening power the photons are spread so thinly that one is almost always alone in the instrument.</div>
 </div>
 <p class="ps-p">Along the beam they are then on average c/N ≈ 940 km apart, or about 3 ms apart in time, while light crosses a metre of path in about 3 ns. Arrivals are random in time, so two photons inside together is rare, not impossible. Power sets only how fast dots arrive, never where they land.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Dims the beam to 1% with both arms open and starts the exposure.<span class="ps-watch">Watch for: the label at the laser reading 32 photons/s, and flashes arriving one by one at scattered spots.</span></div><button type="button" class="shell-btn seesim" data-show="dim" data-live="Photons landed=#ro-landed|Exposure time=#ro-exposure">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Dims the beam to 1% with both arms open and starts the exposure.<span class="ps-watch">Watch for: the label at the filter reading 32 photons/s, and flashes arriving one by one at scattered spots.</span></div><button type="button" class="shell-btn seesim" data-show="dim" data-live="Photons landed=#ro-landed|Exposure time=#ro-exposure">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · THE WAVE SETS THE ODDS ============ -->
@@ -5715,6 +5715,7 @@ function phys(p) {
 }
 function irr(ph, x) { return ph.open ? 0.5 * (1 - Math.cos(2 * Math.PI * x / ph.Lam)) : 0.25; }
 function density(ph, x) { return 100 * irr(ph, x) / ph.Z; }      // % of dots per mm
+let RUN_NO = 0;                                                     // counts exposures, so each run gets its own seed
 function rand(s) {                                                  // mulberry32, seeded per run
   let t = (s.rs = (s.rs + 0x6D2B79F5) | 0);
   t = Math.imul(t ^ (t >>> 15), t | 1);
@@ -5734,7 +5735,7 @@ function histPath(v, hist, landed) {
 Kit.sim({
   state(p, kit) {
     const ph = phys(p);
-    const s = { t: 0, emitted: 0, landed: 0, nDark: 0, ended: false, rs: SEED,
+    const s = { t: 0, emitted: 0, landed: 0, nDark: 0, ended: false, rs: (SEED + Math.imul(RUN_NO++, 0x9E3779B9)) | 0,
       xs: [], ys: [], ts: [], hist: new Array(NBIN).fill(0), nextEmit: 0 };
     s.nextEmit = -Math.log(1 - rand(s)) / ph.N;
     if (!isFinite(s.nextEmit)) s.nextEmit = 0;
@@ -5949,7 +5950,7 @@ Kit.sim({
       g.pickArea('face', sr, { view: vf, axis: 'x', snap: SNAP, accept: [-10, 10] });
 
       // still labels beside still parts
-      k2.callout(g, sig2(ph.N) + ' photons/s', 'laser', { side: 'n' });
+      k2.callout(g, sig2(ph.N) + ' photons/s', 'filter', { side: 'n' });
       k2.callout(g, 'splitter', 'beam splitter', { side: 'nw' });
       k2.callout(g, 'mirror 1', 'mirror 1', { side: 's' });
       k2.callout(g, 'mirror 2', 'mirror 2', { side: 'w' });

@@ -5925,7 +5925,11 @@ Kit.sim({
         g.arrow(cxC - dir * L / 2, cy, cxC + dir * L / 2, cy, { color: 'good', width: 6, head: 16 });
       }
       if (s.t > 0) {
-        const txt = s.settled ? 'equal slopes: no net flow'
+        // "equal slopes" only while the two temperatures shown agree; after the first crossing, the honest
+        // word for the jitter is fluctuating about the equal-slope (most probable) share
+        const sameT = Math.round(q.T1K) === Math.round(q.T2K);
+        const txt = sameT ? 'equal slopes: no net flow'
+          : s.settled ? `fluctuating about the equal-slope share, ${s.qEq} units`
           : `hot to cold, +${Math.abs(q.dInvT).toFixed(2)} k_B per unit`;
         g.label(txt, cxC, ly, { anchor: 'n', backing: true, size: 13 });
       }
@@ -5967,15 +5971,17 @@ Kit.sim({
       const tangent = (x, m, role, name, tag) => {
         const X = v.x(x), Y = v.y(role === 'series1' ? f1(x) : f2(x));
         if (x <= 0) { g.region(name, clipR({ x: X - 8, y: Y - 8, w: 16, h: 16 })); return; }
-        let dx = sxu, dy = -m * syu;
-        const n = Math.hypot(dx, dy); dx /= n; dy /= n;
-        const L = 40;
+        const y0 = role === 'series1' ? f1(x) : f2(x);
+        let ta = Math.max(-20, -x), tb = Math.min(20, Q_TOTAL - x);           // 20 units either side, inside 0..100
+        if (m > 0) { ta = Math.max(ta, -y0 / m); tb = Math.min(tb, (Y_MAX - y0) / m); }   // and inside 0..Y_MAX
+        const xa = v.x(x + ta), ya = v.y(y0 + m * ta), xb = v.x(x + tb), yb = v.y(y0 + m * tb);
         ctx.save();
         ctx.beginPath(); ctx.rect(v.rect.x, v.rect.y, v.rect.w, v.rect.h); ctx.clip();
-        g.line(X - dx * L, Y - dy * L, X + dx * L, Y + dy * L, { color: role, width: 1.5 });
+        g.line(xa, ya, xb, yb, { color: PAL.card, width: 6 });
+        g.line(xa, ya, xb, yb, { color: role, width: 3.2, dash: [0.1, 5.5] });
         ctx.restore();
-        g.region(name, clipR({ x: Math.min(X - dx * L, X + dx * L) - 4, y: Math.min(Y - dy * L, Y + dy * L) - 4,
-          w: Math.abs(2 * dx * L) + 8, h: Math.abs(2 * dy * L) + 8 }));
+        g.region(name, clipR({ x: Math.min(xa, xb) - 4, y: Math.min(ya, yb) - 4,
+          w: Math.abs(xb - xa) + 8, h: Math.abs(yb - ya) + 8 }));
       };
       tangent(q.q1, q.slope1, 'series1', 'tangent on solid 1 curve', 'slope 1/T_1');
       tangent(q.q2, q.slope2, 'series2', 'tangent on solid 2 curve', 'slope 1/T_2');

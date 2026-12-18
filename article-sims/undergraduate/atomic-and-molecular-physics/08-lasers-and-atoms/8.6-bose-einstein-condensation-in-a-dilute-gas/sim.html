@@ -1898,7 +1898,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Temperature</b></td><td>How hot the trapped gas is. It sets the spread of the atoms’ speeds.</td><td>50–1200 nK<br><small>opens at 400 nK (the slider shows kelvin: 0.00000040 K)</small></td><td><button type="button" class="ps-loc" data-locate="#box-temperature" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Temperature</b></td><td>How hot the trapped gas is. It sets the spread of the atoms’ speeds.</td><td>50–1200 nK<br><small>opens at 400 nK</small></td><td><button type="button" class="ps-loc" data-locate="#box-temperature" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Number of particles</b></td><td>How many rubidium-87 atoms share the trap, N.</td><td>100 000 – 10 000 000, in steps of 100 000<br><small>opens at 1 000 000</small></td><td><button type="button" class="ps-loc" data-locate="#box-atoms" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Trap frequency</b></td><td>How tightly the coils hold the atoms, ω/2π.</td><td>50–200 Hz<br><small>opens at 100 Hz</small></td><td><button type="button" class="ps-loc" data-locate="#box-trapFreq" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Critical temperature (nK), Ratio to critical (T/T<sub>c</sub>), Share in lowest state (N<sub>0</sub>/N) and Atoms in lowest state.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
@@ -2086,8 +2086,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-temperature">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Temperature</span><span class="slider-val" id="p-temperature-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-temperature" min="5e-8" max="0.0000012" step="1e-8" value="4e-7" aria-label="Temperature"></div>
-  <div class="control-range"><span id="p-temperature-min">5e-8</span><span id="p-temperature-max">0.0000012</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-temperature" min="50" max="1200" step="10" value="400" aria-label="Temperature"></div>
+  <div class="control-range"><span id="p-temperature-min">50</span><span id="p-temperature-max">1200</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-atoms">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Number of particles</span><span class="slider-val" id="p-atoms-val">—</span></div>
@@ -5628,7 +5628,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Bose-Einstein Condensation","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"temperature","type":"slider","label":"Temperature","quantity":"temperature","min":5e-8,"max":0.0000012,"step":1e-8,"default":4e-7,"decimals":8,"unit":"K","help":"Sets how hot the trapped cloud is, 50 to 1200 nK.","group":"The cloud","info":"Sets the spread of the atoms' speeds","domId":"p-temperature"},{"id":"atoms","type":"slider","label":"Number of particles","quantity":"number of particles","min":100000,"max":10000000,"step":100000,"default":1000000,"decimals":0,"unit":"","help":"Sets how many rubidium-87 atoms share the trap.","group":"The cloud","info":"Loads more or fewer atoms, N","domId":"p-atoms"},{"id":"trapFreq","type":"slider","label":"Trap frequency","quantity":"frequency","min":50,"max":200,"step":5,"default":100,"decimals":0,"unit":"Hz","help":"Sets how tightly the coils hold the atoms, ω/2π.","group":"The trap","info":"Squeezes or loosens the trap, ω/2π","domId":"p-trapFreq"}],"readouts":[{"id":"tc","label":"Critical temperature","key":"TcNK","decimals":0,"unit":"nK","from":3,"domId":"ro-tc","rowId":"row-tc"},{"id":"share","label":"Share in lowest state","key":"fraction","decimals":2,"unit":"","highlight":true,"from":3,"domId":"ro-share","rowId":"row-share"},{"id":"ratio","label":"Ratio to critical","key":"ratio","decimals":2,"unit":"","from":3,"domId":"ro-ratio","rowId":"row-ratio"},{"id":"n0","label":"Atoms in lowest state","key":"n0Text","from":6,"domId":"ro-n0","rowId":"row-n0"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"fraction","aspect":null}],"stage":[],"steps":[{"set":{"temperature":4e-7,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true},{"set":{"temperature":7e-7,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true},{"set":{"temperature":7e-7,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true,"try":["play","temperature"]},{"set":{"temperature":4e-7,"atoms":1000000,"trapFreq":100},"restart":true,"play":true},{"set":{"temperature":4e-7,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true},{"set":{"temperature":4e-7,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true,"try":["play","atoms"]},{"set":{"temperature":4e-7,"atoms":100000,"trapFreq":100},"restart":true,"play":true},{"set":{"temperature":4e-7,"atoms":1000000,"trapFreq":200},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"theory","type":"toggle","default":true,"what":"the curve 1 − (T/T_c)^3 on the share graph"},{"id":"marks","type":"toggle","default":true,"what":"the width brackets and the share label on the taken profile"}],"keep":{"canvas":"fraction","readouts":["share"]},"parts":[{"name":"left coil","label":"left coil","what":"One of the magnet coils whose field forms the harmonic trap holding the atoms until it switches off."},{"name":"right coil","label":"right coil","what":"The matching magnet coil on the other side, together making the harmonic magnetic trap for the atoms."},{"name":"glass cell","label":"glass cell","what":"The glass vacuum cell where the rubidium-87 atoms are trapped, released and imaged."},{"name":"camera image","label":"camera image","what":"False-colour absorption picture of the cloud from the side: dark background, bright where atoms are dense."},{"name":"atom cloud","label":"atom cloud","what":"The gas of rubidium-87 atoms, small while trapped, then spreading apart after the trap is switched off."},{"name":"density profile","label":"density profile","what":"Graph beneath the image showing atom density across the cloud's centre, with thermal and condensate parts coloured separately."},{"name":"position scale","label":"position scale","what":"Axis under the profile giving position across the cloud in micrometres, aligned with the image above."},{"name":"central spike","label":"central spike","what":"The narrow tall peak of condensate atoms in the trap's lowest state, which barely spread after release."},{"name":"thermal hill","label":"thermal hill","what":"The broad smooth Gaussian hump of thermal atoms in excited trap states, spreading quickly after release."},{"name":"share graph","label":"share graph","what":"Inset graph of the condensate fraction against T over T_c, zero above one with a kink at one."},{"name":"this setting","label":"this setting","what":"Dot on the share graph marking the current temperature ratio and condensate fraction."}],"state":[{"key":"TcNK","meaning":"critical temperature for condensation","unit":"nK"},{"key":"ratio","meaning":"temperature divided by critical temperature","unit":""},{"key":"fraction","meaning":"share of atoms in the lowest state, N0/N","unit":""},{"key":"n0","meaning":"number of atoms in the lowest state (condensate)","unit":""},{"key":"n0Text","meaning":"condensate atom number as displayed text","unit":""},{"key":"nThermal","meaning":"number of thermal atoms in excited states","unit":""},{"key":"condensed","meaning":"whether a condensate is present (below T_c)","unit":""},{"key":"temperatureNK","meaning":"temperature of the trapped gas","unit":"nK"},{"key":"flightMs","meaning":"time of flight since the trap switched off","unit":"ms"},{"key":"released","meaning":"whether the trap has been switched off and the cloud released","unit":""},{"key":"imaged","meaning":"whether the camera image has been recorded","unit":""},{"key":"ended","meaning":"whether the flight has finished","unit":""},{"key":"hillWidthUm","meaning":"current width of the thermal cloud","unit":"µm"},{"key":"spikeWidthUm","meaning":"current width of the condensate spike","unit":"µm"},{"key":"finalHillWidthUm","meaning":"thermal cloud width at the end of the flight","unit":"µm"},{"key":"finalSpikeWidthUm","meaning":"condensate width at the end of the flight","unit":"µm"},{"key":"thermalSpeedMmS","meaning":"spreading speed of the thermal atoms","unit":"mm/s"},{"key":"spikeOverHill","meaning":"height of the condensate peak relative to the thermal hill","unit":""},{"key":"imagesTaken","meaning":"number of camera images taken","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Bose-Einstein Condensation","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"temperature","type":"slider","label":"Temperature","quantity":"temperature","min":50,"max":1200,"step":10,"default":400,"decimals":0,"unit":"nK","help":"Sets how hot the trapped cloud is, 50 to 1200 nK.","group":"The cloud","info":"Sets the spread of the atoms' speeds","domId":"p-temperature"},{"id":"atoms","type":"slider","label":"Number of particles","quantity":"number of particles","min":100000,"max":10000000,"step":100000,"default":1000000,"decimals":0,"unit":"","help":"Sets how many rubidium-87 atoms share the trap.","group":"The cloud","info":"Loads more or fewer atoms, N","domId":"p-atoms"},{"id":"trapFreq","type":"slider","label":"Trap frequency","quantity":"frequency","min":50,"max":200,"step":5,"default":100,"decimals":0,"unit":"Hz","help":"Sets how tightly the coils hold the atoms, ω/2π.","group":"The trap","info":"Squeezes or loosens the trap, ω/2π","domId":"p-trapFreq"}],"readouts":[{"id":"tc","label":"Critical temperature","key":"TcNK","decimals":0,"unit":"nK","from":3,"domId":"ro-tc","rowId":"row-tc"},{"id":"share","label":"Share in lowest state","key":"fraction","decimals":2,"unit":"","highlight":true,"from":3,"domId":"ro-share","rowId":"row-share"},{"id":"ratio","label":"Ratio to critical","key":"ratio","decimals":2,"unit":"","from":3,"domId":"ro-ratio","rowId":"row-ratio"},{"id":"n0","label":"Atoms in lowest state","key":"n0Text","from":6,"domId":"ro-n0","rowId":"row-n0"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"fraction","aspect":null}],"stage":[],"steps":[{"set":{"temperature":400,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true},{"set":{"temperature":700,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true},{"set":{"temperature":700,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true,"try":["play","temperature"]},{"set":{"temperature":400,"atoms":1000000,"trapFreq":100},"restart":true,"play":true},{"set":{"temperature":400,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true},{"set":{"temperature":400,"atoms":1000000,"trapFreq":100},"restart":true,"pause":true,"try":["play","atoms"]},{"set":{"temperature":400,"atoms":100000,"trapFreq":100},"restart":true,"play":true},{"set":{"temperature":400,"atoms":1000000,"trapFreq":200},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"theory","type":"toggle","default":true,"what":"the curve 1 − (T/T_c)^3 on the share graph"},{"id":"marks","type":"toggle","default":true,"what":"the width brackets and the share label on the taken profile"}],"keep":{"canvas":"fraction","readouts":["share"]},"parts":[{"name":"left coil","label":"left coil","what":"One of the magnet coils whose field forms the harmonic trap holding the atoms until it switches off."},{"name":"right coil","label":"right coil","what":"The matching magnet coil on the other side, together making the harmonic magnetic trap for the atoms."},{"name":"glass cell","label":"glass cell","what":"The glass vacuum cell where the rubidium-87 atoms are trapped, released and imaged."},{"name":"camera image","label":"camera image","what":"False-colour absorption picture of the cloud from the side: dark background, bright where atoms are dense."},{"name":"atom cloud","label":"atom cloud","what":"The gas of rubidium-87 atoms, small while trapped, then spreading apart after the trap is switched off."},{"name":"density profile","label":"density profile","what":"Graph beneath the image showing atom density across the cloud's centre, with thermal and condensate parts coloured separately."},{"name":"position scale","label":"position scale","what":"Axis under the profile giving position across the cloud in micrometres, aligned with the image above."},{"name":"central spike","label":"central spike","what":"The narrow tall peak of condensate atoms in the trap's lowest state, which barely spread after release."},{"name":"thermal hill","label":"thermal hill","what":"The broad smooth Gaussian hump of thermal atoms in excited trap states, spreading quickly after release."},{"name":"share graph","label":"share graph","what":"Inset graph of the condensate fraction against T over T_c, zero above one with a kink at one."},{"name":"this setting","label":"this setting","what":"Dot on the share graph marking the current temperature ratio and condensate fraction."}],"state":[{"key":"TcNK","meaning":"critical temperature for condensation","unit":"nK"},{"key":"ratio","meaning":"temperature divided by critical temperature","unit":""},{"key":"fraction","meaning":"share of atoms in the lowest state, N0/N","unit":""},{"key":"n0","meaning":"number of atoms in the lowest state (condensate)","unit":""},{"key":"n0Text","meaning":"condensate atom number as displayed text","unit":""},{"key":"nThermal","meaning":"number of thermal atoms in excited states","unit":""},{"key":"condensed","meaning":"whether a condensate is present (below T_c)","unit":""},{"key":"temperatureNK","meaning":"temperature of the trapped gas","unit":"nK"},{"key":"flightMs","meaning":"time of flight since the trap switched off","unit":"ms"},{"key":"released","meaning":"whether the trap has been switched off and the cloud released","unit":""},{"key":"imaged","meaning":"whether the camera image has been recorded","unit":""},{"key":"ended","meaning":"whether the flight has finished","unit":""},{"key":"hillWidthUm","meaning":"current width of the thermal cloud","unit":"µm"},{"key":"spikeWidthUm","meaning":"current width of the condensate spike","unit":"µm"},{"key":"finalHillWidthUm","meaning":"thermal cloud width at the end of the flight","unit":"µm"},{"key":"finalSpikeWidthUm","meaning":"condensate width at the end of the flight","unit":"µm"},{"key":"thermalSpeedMmS","meaning":"spreading speed of the thermal atoms","unit":"mm/s"},{"key":"spikeOverHill","meaning":"height of the condensate peak relative to the thermal hill","unit":""},{"key":"imagesTaken","meaning":"number of camera images taken","unit":""}]};
 // Ideal Bose gas in an isotropic harmonic trap, released for 6 ms and imaged in absorption.
 // ONE physics function feeds derive() and both painters.
 const HBAR = 1.054571817e-34, KB = 1.380649e-23, M_RB = 86.909180527 * 1.66053906660e-27;
@@ -5659,7 +5659,8 @@ function phys(TK, N, fHz, tMs) {
                    + (N0 > 0 ? N0 / (2 * Math.PI * s0 * s0) * Math.exp(-r * r / (2 * s0 * s0)) : 0);
   const thLin = (x) => Nth / (SQ2PI * sTh) * Math.exp(-x * x / (2 * sTh * sTh));
   const becLin = (x) => (N0 > 0 ? N0 / (SQ2PI * s0) * Math.exp(-x * x / (2 * s0 * s0)) : 0);
-  return { Tc, TcNK: Tc * 1e9, ratio, frac, N0, Nth, sTh, s0, nRef, col, thLin, becLin,
+  const lineRef = N / (SQ2PI * sC);                                  // the profile's reference: the hill's peak at T_c after the flight
+  return { Tc, TcNK: Tc * 1e9, ratio, frac, N0, Nth, sTh, s0, nRef, lineRef, col, thLin, becLin,
            vThMmS: Math.sqrt(KB * TK / M_RB) * 1e3, grow };
 }
 
@@ -5729,7 +5730,7 @@ Kit.sim({
     if (s.tau >= END_TAU) {
       s.tMs = TF_MS; s.imaged = true; s.ended = true;
       IMAGES += 1;
-      const F = phys(p.temperature, p.atoms, p.trapFreq, TF_MS);
+      const F = phys(p.temperature * 1e-9, p.atoms, p.trapFreq, TF_MS);
       SHOTS.push({ ratio: F.ratio, frac: F.frac });
       if (SHOTS.length > 12) SHOTS.shift();
       kit.pause();                                   // the picture is taken: the run is over
@@ -5739,11 +5740,11 @@ Kit.sim({
   onParam(id, v, s, p, kit) { return 'restart'; },
 
   derive(s, p) {
-    const P = phys(p.temperature, p.atoms, p.trapFreq, s.tMs);
-    const F = phys(p.temperature, p.atoms, p.trapFreq, TF_MS);
+    const P = phys(p.temperature * 1e-9, p.atoms, p.trapFreq, s.tMs);
+    const F = phys(p.temperature * 1e-9, p.atoms, p.trapFreq, TF_MS);
     return {
       TcNK: P.TcNK, ratio: P.ratio, fraction: P.frac, n0: P.N0, n0Text: sci(P.N0), nThermal: P.Nth,
-      condensed: P.frac > 0, temperatureNK: p.temperature * 1e9,
+      condensed: P.frac > 0, temperatureNK: p.temperature,
       flightMs: s.tMs, released: s.released, imaged: s.imaged, ended: s.ended,
       hillWidthUm: P.sTh, spikeWidthUm: P.s0,
       finalHillWidthUm: F.sTh, finalSpikeWidthUm: F.s0,
@@ -5757,8 +5758,8 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx;
       const tut = kit.tutor || {};
-      const P = phys(p.temperature, p.atoms, p.trapFreq, s.tMs);
-      const F = phys(p.temperature, p.atoms, p.trapFreq, TF_MS);
+      const P = phys(p.temperature * 1e-9, p.atoms, p.trapFreq, s.tMs);
+      const F = phys(p.temperature * 1e-9, p.atoms, p.trapFreq, TF_MS);
       const yProfTop = -(IH + GAP), yProfBot = -(IH + GAP + PH), yFloor = yProfBot - 58;
       const v = k2.fit(g, [{ x0: -400, x1: 420, y0: yFloor - 14, y1: IH + 80 }], { fill: 0.96 });
       k2.setting(g, 'lab', { floorY: v.y(yFloor) });
@@ -5801,7 +5802,7 @@ Kit.sim({
       // the profile: the image summed over its height, lined up with the image
       const pr = R(-IW, yProfBot, IW, yProfTop);
       const peak = F.thLin(0) + F.becLin(0);
-      const ymax = niceUp(1.15 * peak);
+      const ymax = niceUp(6 * F.lineRef);   // one scale per atom number and trap frequency, as the picture's colours: temperature changes only the curve
       const vP = g.view({ x0: -IW, x1: IW, y0: 0, y1: ymax }, pr);
       const shot = s.imaged;
       g.axes(vP, {
@@ -5838,6 +5839,20 @@ Kit.sim({
         g.series(vP, xs, xs.map(P.thLin), { color: 'series2', width: 2 });
         g.series(vP, xs, xs.map(tot), { color: 'ink', width: 2.5 });
         ctx.restore();
+        const over = xs.filter((x) => tot(x) > ymax);
+        if (over.length) {
+          const xm = (vP.x(over[0]) + vP.x(over[over.length - 1])) / 2;
+          const hb = Math.max(9, (vP.x(over[over.length - 1]) - vP.x(over[0])) / 2 + 6), yb = pr.y + 9;
+          const zig = (dy) => { const z = []; for (let i = 0; i <= 4; i++) z.push([xm - hb + i * hb / 2, yb + dy + (i % 2 ? -2.5 : 2.5)]); return z; };
+          const a = zig(-3), b = zig(3);
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(a[0][0], a[0][1]);
+          for (const pt of a) ctx.lineTo(pt[0], pt[1]);
+          for (let i = b.length - 1; i >= 0; i--) ctx.lineTo(b[i][0], b[i][1]);
+          ctx.closePath(); ctx.fillStyle = '#f6f3ee'; ctx.fill();
+          ctx.restore();
+          for (const z of [a, b]) for (let i = 1; i < z.length; i++) g.line(z[i - 1][0], z[i - 1][1], z[i][0], z[i][1], { color: 'ink', width: 1.5 });
+        }
       }
 
       if (shot) {
@@ -5846,10 +5861,10 @@ Kit.sim({
           const yh = vP.y(F.thLin(F.sTh));
           const hx = Math.min(F.sTh, IW);
           bracket(g, vP.x(-hx), vP.x(hx), yh, 'series2');
-          g.label('hill ±' + um(F.sTh), vP.x(hx) + 6, yh, { anchor: 'w', color: 'series2', backing: true, avoid: true });
+          g.label('hill ±' + um(F.sTh), vP.x(hx) + 6, yh - 3, { anchor: 'sw', color: 'series2', backing: true, avoid: true });
           if (F.N0 > 0) {
-            g.label('condensate ' + pct(F.frac), vP.x(0), vP.y(peak) - 8, { anchor: 's', color: 'primary', backing: true, avoid: true });
-            const ys = vP.y(F.thLin(0) + F.becLin(F.s0));
+            g.label('condensate ' + pct(F.frac), vP.x(0), Math.max(vP.y(peak), pr.y) - 8, { anchor: 's', color: 'primary', backing: true, avoid: true });
+            const ys = Math.max(vP.y(F.thLin(0) + F.becLin(F.s0)), pr.y + 22);
             const x1 = Math.max(vP.x(F.s0), vP.x(0) + 3), x0 = Math.min(vP.x(-F.s0), vP.x(0) - 3);
             bracket(g, x0, x1, ys, 'primary');
             g.label('spike ±' + um(F.s0), x1 + 8, ys, { anchor: 'w', color: 'primary', backing: true, avoid: true });
@@ -6484,7 +6499,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Cools a million atoms to 300 nK and releases them.", scene: {"temperature":3e-7,"atoms":1000000,"trapFreq":100,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-main"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Cools a million atoms to 300 nK and releases them.", scene: {"temperature":300,"atoms":1000000,"trapFreq":100,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-main"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"camera image","label":"the camera's picture"},null,{"target":"scene","region":"density profile","label":"watch the middle"},{"target":"scene","region":"central spike","label":"the condensate"},null,{"target":"scene","region":"central spike","label":"the spike"},{"target":"scene","region":"thermal hill","label":"only a hill"},{"target":"scene","region":"central spike","label":"the condensate"}];</script>
 <script>
@@ -7633,25 +7648,25 @@ html[data-theme="light"] .bec-am-t, body.light-theme .bec-am-t{fill:#b45309;}
   /* See-it map: every scene fixes all three controls on purpose, so the numbers in each Watch-for hold. */
   window.__psShow = {
     "setup":   { msg: "A million atoms at <b>400 nK</b> in a <b>100 Hz</b> trap, released.",
-                 scene: {"temperature":4e-7,"atoms":1000000,"trapFreq":100,"launch":true},
+                 scene: {"temperature":400,"atoms":1000000,"trapFreq":100,"launch":true},
                  run() { view("panel-main"); } },
     "fewer":   { msg: "Ten times fewer atoms: <b>100 000</b> at 400 nK in a 100 Hz trap, released.",
-                 scene: {"temperature":4e-7,"atoms":100000,"trapFreq":100,"launch":true},
+                 scene: {"temperature":400,"atoms":100000,"trapFreq":100,"launch":true},
                  run() { view("panel-main"); } },
     "tighter": { msg: "A million atoms at 400 nK in a tighter <b>200 Hz</b> trap, released.",
-                 scene: {"temperature":4e-7,"atoms":1000000,"trapFreq":200,"launch":true},
+                 scene: {"temperature":400,"atoms":1000000,"trapFreq":200,"launch":true},
                  run() { view("panel-main"); } },
     "share":   { msg: "A million atoms cooled to <b>300 nK</b> and released; the share graph is open.",
-                 scene: {"temperature":3e-7,"atoms":1000000,"trapFreq":100,"launch":true},
+                 scene: {"temperature":300,"atoms":1000000,"trapFreq":100,"launch":true},
                  run() { view("panel-share"); } },
     "warm":    { msg: "A million atoms at <b>500 nK</b>, just above T<sub>c</sub> = 451 nK, released.",
-                 scene: {"temperature":5e-7,"atoms":1000000,"trapFreq":100,"launch":true},
+                 scene: {"temperature":500,"atoms":1000000,"trapFreq":100,"launch":true},
                  run() { view("panel-main"); } },
     "narrow":  { msg: "The opening settings: <b>400 nK</b>, a million atoms, <b>100 Hz</b>, released.",
-                 scene: {"temperature":4e-7,"atoms":1000000,"trapFreq":100,"launch":true},
+                 scene: {"temperature":400,"atoms":1000000,"trapFreq":100,"launch":true},
                  run() { view("panel-main"); } },
     "cold":    { msg: "The same million atoms in the 100 Hz trap, cooled to <b>100 nK</b> and released.",
-                 scene: {"temperature":1e-7,"atoms":1000000,"trapFreq":100,"launch":true},
+                 scene: {"temperature":100,"atoms":1000000,"trapFreq":100,"launch":true},
                  run() { view("panel-main"); } }
   };
 })();

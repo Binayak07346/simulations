@@ -5663,6 +5663,7 @@ const MARKS = [1, 4, 16];
 const SIG_MAX = 21;      // graph's spread axis: 1.15 x the extreme (D = 2e-9, w = 20 mm, 20 h: 17.9 mm)
 const XR = 44;           // half-width of the profile view, mm
 const K_ABS = 0.7;       // Beer-Lambert depth: opacity = 1 - 10^(-K u), u in g/L
+const U_MAX = 2.2;       // the profile's concentration axis top, g/L: one scale for every setting
 
 function erf(x) {
   const sg = x < 0 ? -1 : 1; x = Math.abs(x);
@@ -5689,7 +5690,7 @@ function phys(Dsi, w, tH) {
   const u0 = w > 0 ? M / w : Infinity;
   const peak = conc(0, tH, Dsi, w);
   const p1h = conc(0, 1, Dsi, w);
-  const ymax = 1.15 * Math.min(u0, 1.25 * p1h);          // the profile's axis, from the settings
+  const ymax = U_MAX;                                    // the profile's axis, the same for every setting
   return { D, sig0sq, twoDt, sig2, sigma: Math.sqrt(sig2), u0, peak, p1h, ymax,
            rate: sig2 > 0 ? D / Math.sqrt(sig2) : Infinity };   // d(sigma)/dt = D/sigma, mm/h
 }
@@ -5840,7 +5841,7 @@ Kit.sim({
       // the profiles left behind at 1 h, 4 h, 16 h (only once the run has reached them)
       const o16 = Math.min(XR, 3 * sigmaAt(D, w, 16));
       g.region('earlier outlines', { x: pv.x(-o16), y: pv.y(Math.min(ymax, r.p1h)), w: pv.x(o16) - pv.x(-o16), h: pv.y(0) - pv.y(Math.min(ymax, r.p1h)) });
-      const cap = (u) => Math.min(u, ymax * 3);
+      const cap = (u) => Math.min(u, ymax);
       ctx.save(); ctx.beginPath(); ctx.rect(pr.x - 2, pr.y - 3, pr.w + 4, pr.h + 3); ctx.clip();
       if (tu.outlines !== false) {
         for (const m of s.marks) {
@@ -5890,7 +5891,14 @@ Kit.sim({
       const lx = pv.x(-13), ly = pr.y + 8;
       const ptxt = isFinite(r.peak) ? 'peak = ' + fracText(r.peak / r.p1h) + ' × 1 h peak' : 'peak → ∞';
       g.line(lx + 2, ly + 9, P[0] - 3, P[1], { color: 'neutral', width: 1, dash: [2, 3] });
-      g.dot(P[0], P[1], 4, 'primary');
+      const outCut = tu.outlines !== false && s.marks.some((m) => conc(0, m, D, w) > ymax);
+      const liveCut = isFinite(r.peak) && r.peak > ymax;
+      if (liveCut || outCut) {
+        // break mark: the curve runs on above the axis top here
+        const bx = pv.x(0), by = pv.y(ymax);
+        for (const dx of [-4, 4]) g.line(bx + dx - 4, by + 7, bx + dx + 4, by - 7, { color: 'ink', width: 2 });
+      }
+      if (!liveCut) g.dot(P[0], P[1], 4, 'primary');
       g.label(ptxt, lx, ly, { size: 13, anchor: 'ne', color: 'ink', backing: true });
       g.region('profile peak', { x: P[0] - 12, y: P[1] - 12, w: 24, h: 24 });
 
@@ -5939,6 +5947,8 @@ Kit.sim({
         g.label('steady speed', v.x(tEnd), v.y(s0 + k * tEnd), { size: 12, anchor: tEnd < T_END ? 'w' : 'sw', color: 'muted' });
       }
 
+      // the whole run's curve for the current settings, faint; the run so far drawn over it
+      g.plot(v, (t) => sigmaAt(D, w, t), { x0: 0, x1: T_END, color: 'series2', width: 2, alpha: 0.4, dash: [6, 4], samplesPerPx: 2 });
       // this run's curve, drawn as the run makes it
       if (s.t > 0) g.plot(v, (t) => sigmaAt(D, w, t), { x0: 0, x1: s.t, color: 'series2', width: 2.5, samplesPerPx: 2 });
       for (const m of s.marks) {

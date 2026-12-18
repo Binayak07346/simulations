@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A water tank 40 cm deep along the beam, seen from the side, with the beam pipe at its left wall and a depth ruler along the bottom. The track glows in proportion to the energy lost per cm at each depth, and the energy left is written above the track at each 5 cm depth as the pulse passes. When the range is short, a close-up of the first few millimetres or centimetres opens over the tank. The graph under the controls shows the energy lost per cm against depth, with the previous run as a faint grey curve.</dd>
   <dt>Controls</dt><dd>Particle chooses a proton, a deuteron or an alpha particle. Kinetic energy sets each particle's energy as it leaves the pipe, from 20 to 1000 MeV. Changing either sets up a fresh pulse in the pipe; ▶ Play fires it, slowed so the eye can follow.</dd>
-  <dt>Measured</dt><dd>Stopping power from the Bethe–Bloch formula for water (I<sub>ex</sub> = 75 eV, no density correction) above 2 MeV per nucleon, with tabulated values below that. Depths come from the integrated range R = ∫dK/S. The glow and the graph show the loss per cm averaged over the pulse, whose stopping depths are scattered by 1% of the range. The readout 'One particle near its end' and the 'last mm' label are for a single particle over its last millimetre, so they sit above the pulse-averaged Bragg peak on the graph.</dd>
+  <dt>Measured</dt><dd>Stopping power from the Bethe–Bloch formula for water (I<sub>ex</sub> = 75 eV, no density correction) above 2 MeV per nucleon, with tabulated values below that. Depths come from the integrated range R = ∫dK/S. The glow and the graph show the loss per cm averaged over the pulse, whose stopping depths are scattered by 1% of the range. The readout 'One particle near its end' and the tank's 'one proton, last mm' label (one deuteron or one alpha for those beams) are for a single particle over its last millimetre, so they sit above the pulse-averaged Bragg peak on the graph.</dd>
 </dl></div>
     </div>
   </div>
@@ -5985,7 +5985,7 @@ Kit.sim({
         g.line(xR + hs, yB + bw + 3, xR + hs, yB + bw + 11, { color: PAL.particle, width: 1.5 });
         g.label('± ' + fmtLen(run.sig), xR + hs + 6, yB + bw + 7, { anchor: 'w', size: 12, backing: true });
         g.label('R = ' + fmtLen(run.Rm), xR + 6, (yB + bw + ry) / 2 + 8, { anchor: 'w', size: 13, backing: true });
-        const lastTxt = run.rl === 0.1 ? 'last mm ' : 'last ' + fmtLen(run.rl) + ' ';
+        const lastTxt = 'one ' + pt.one + ', ' + (run.rl === 0.1 ? 'last mm: ' : 'last ' + fmtLen(run.rl) + ': ');
         k2.callout(g, lastTxt + fmtS(run.lastLoss) + ' MeV/cm', { x: v.x(Math.max(0, run.Rm - run.rl / 2)), y: yB - bw }, { side: 'ne', avoid });
       }
       if (run.exits && (ref.out || ref.x >= L)) {

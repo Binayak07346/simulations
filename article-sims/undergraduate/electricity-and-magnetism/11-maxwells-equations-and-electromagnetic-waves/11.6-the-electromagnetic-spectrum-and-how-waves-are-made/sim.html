@@ -5849,15 +5849,28 @@ Kit.sim({
       // the sideways field on the shell: E⊥ ∝ a sinθ / r, along +x's part across the line of sight
       let ab = null;
       if (ph.shell && tut.sideArrows !== false && ph.rMid >= 6) {
-        const Lfull = Math.min(72, 44 * (ph.aCm / A_DEF) * (30 / ph.rMid));
+        // one fixed scale for every setting: the arrow at right angles is 54 px at the opening settings and a mid-shell radius
+        // of 86 cm, growing as the square root of a/r so the whole 40-fold range of decelerations stays readable; each arrow
+        // is that times sinφ; above 66 px (or 0.8 of the gap between arrows) it is cut short with a double-bar break mark
+        const Lfull = 54 * Math.sqrt((ph.aCm / A_DEF) * (86 / ph.rMid));
+        const LCAP = Math.min(66, 0.8 * 2 * Math.PI * v.len(ph.rMid) / N_LINES);
         const cx0 = ph.xb / 2;
-        for (let k = 0; k < N_LINES; k++) {
+        for (let k = 0; k < N_LINES && LCAP >= 12; k++) {
           const phi = 2 * Math.PI * (k + 0.5) / N_LINES, c = Math.cos(phi), sn = Math.sin(phi);
           const ux = 1 - c * c, uy = -c * sn;            // physics frame, |u| = |sinφ|
           const P = [v.x(cx0 + ph.rMid * c), v.y(ph.rMid * sn)];
-          const hx = 0.5 * Lfull * ux, hy = -0.5 * Lfull * uy;   // screen y points down
-          if (Math.hypot(hx, hy) < 1) continue;
-          g.arrow(P[0] - hx, P[1] - hy, P[0] + hx, P[1] + hy, { color: 'primary', width: 3, head: 10 });
+          const sA = Math.abs(sn), L = Lfull * sA, Ld = Math.min(L, LCAP);
+          const ex = ux / sA, ey = -uy / sA;             // unit direction on screen (y points down)
+          const hx = 0.5 * Ld * ex, hy = 0.5 * Ld * ey;
+          if (Ld < 1) continue;
+          g.arrow(P[0] - hx, P[1] - hy, P[0] + hx, P[1] + hy, { color: 'primary', width: 3, head: 10, headFrac: 0.45 });
+          if (L > LCAP) {                                // break mark: two slanted bars across the shaft, behind the head
+            const nx = -ey, ny = ex, bx = P[0] - 0.12 * Ld * ex, by = P[1] - 0.12 * Ld * ey;
+            for (const o of [-2.5, 2.5]) {
+              const qx = bx + o * ex, qy = by + o * ey, dx = 6 * nx + 3 * ex, dy = 6 * ny + 3 * ey;
+              g.line(qx - dx, qy - dy, qx + dx, qy + dy, { color: 'primary', width: 2 });
+            }
+          }
           const bx0 = Math.min(P[0] - hx, P[0] + hx) - 6, by0 = Math.min(P[1] - hy, P[1] + hy) - 6;
           const bx1 = Math.max(P[0] - hx, P[0] + hx) + 6, by1 = Math.max(P[1] - hy, P[1] + hy) + 6;
           ab = ab ? { x0: Math.min(ab.x0, bx0), y0: Math.min(ab.y0, by0), x1: Math.max(ab.x1, bx1), y1: Math.max(ab.y1, by1) } : { x0: bx0, y0: by0, x1: bx1, y1: by1 };

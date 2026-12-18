@@ -2068,7 +2068,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>The stops stay at 273 K and 373 K, and boiling still needs 6.8 times the heat of melting: the ratio L<sub>v</sub>/L<sub>f</sub> has no mass in it.</li>
 <li>At a fixed power each time doubles too: at 1000 W, 2.0 kg takes 11.1 min to melt and 75.3 min to boil.</li>
-<li>The graph’s heat axis stretches to fit the run, so read its numbers, or keep a 1 kg run first; the two runs then share one axis.</li>
+<li>The graph’s heat axis runs from 0 to 6500 kJ for every mass, so 2.0 kg draws flat stretches twice as long as 1.0 kg.</li>
 </ul>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Puts 2.0 kg of ice on the 1000 W burner. <span class="ps-watch">Watch for: the melting tag reading 668 kJ · 11.1 min, twice the 334 kJ of 1 kg.</span></div><button type="button" class="shell-btn seesim" data-show="mass">▶ Show me in the sim</button></div>
 </section>
@@ -5962,12 +5962,11 @@ Kit.sim({
     graph(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the card's own light ground, never transparent
       const rect = g.inset(null, 14, 16, 46, 62);
-      // the heat axis follows the mass (runs differ 4-fold): 1.15 x the whole run at this mass, or the kept run's if larger;
-      // fixed through a run, so the curve fills the card at every setting
+      // one fixed heat axis for every mass: 0 to 6500 kJ holds the largest run (2.0 kg x 3054 kJ/kg = 6108 kJ),
+      // so a bigger mass draws visibly longer flat stretches
       const kept = kit.kept;
-      const mAx = Math.max(p.mass, kept && kept.p && kept.p.mass ? kept.p.mass : 0);
-      const QX = 1.15 * mAx * QKG;
-      const xStep = QX > 5000 ? 2000 : QX > 2400 ? 1000 : 500, xLabels = [];
+      const QX = 6500;
+      const xStep = 1000, xLabels = [];
       for (let x = 0; x <= QX; x += xStep) xLabels.push(x);
       const v = g.view({ x0: 0, x1: QX, y0: 250, y1: 380 }, rect);
       g.axes(v, { x: { labels: xLabels, grid: xStep / 2, title: 'heat added (kJ)' },
@@ -5988,7 +5987,7 @@ Kit.sim({
       const mx = [r.b[1] / 1000, r.b[2] / 1000], bx = [r.b[3] / 1000, r.b[4] / 1000];
       g.region('melting stretch', { x: v.x(mx[0]) - 3, y: v.y(TM) - 6, w: Math.max(8, v.x(mx[1]) - v.x(mx[0]) + 6), h: 12 });
       g.region('boiling stretch', { x: v.x(bx[0]) - 3, y: v.y(TB) - 6, w: Math.max(8, v.x(bx[1]) - v.x(bx[0]) + 6), h: 12 });
-      if (q.stagesDone >= 2) g.label('m L_f', v.x((mx[0] + mx[1]) / 2), v.y(TM) + 6, { anchor: 'n', size: 13, color: 'primary' });
+      if (q.stagesDone >= 2) g.label('m L_f', Math.max(v.x((mx[0] + mx[1]) / 2), v.rect.x + 22), v.y(TM) + 6, { anchor: 'n', size: 13, color: 'primary' });
       if (q.stagesDone >= 4) g.label('m L_v', v.x((bx[0] + bx[1]) / 2), v.y(TB) + 6, { anchor: 'n', size: 13, color: 'primary' });
     },
   },

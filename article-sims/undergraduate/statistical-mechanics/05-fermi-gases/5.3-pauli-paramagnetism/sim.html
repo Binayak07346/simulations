@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The spin halves of a free-electron Fermi sea drawn back to back on a vertical energy axis. The left half holds the moments against B (amber dots) and the right half the moments along B (blue dots). Each half is a √ε band, and its fill follows the Fermi–Dirac occupation. When the field is on, purple arrows show B, a dimension marks the 2μ<sub>B</sub> B offset between the band bottoms, a dashed line marks the common level μ, and a teal sliver shows the states the flipped electrons filled. Underneath, a salt twin: 100 free spins in the same field and bath. The graph card plots polarization against T/T<sub>F</sub> at the current field.</dd>
+  <dt>On screen</dt><dd>The spin halves of a free-electron Fermi sea drawn back to back on a vertical energy axis. The left half holds the moments against B (amber dots) and the right half the moments along B (blue dots). Each half is a √ε band, and its fill follows the Fermi–Dirac occupation. When the field is on, purple arrows show B, a dimension marks the 2μ<sub>B</sub> B offset between the band bottoms, a dashed line marks the common level μ, and, while the sea is cold (up to 20 % of T<sub>F</sub>), a teal sliver shows the states the flipped electrons filled. Underneath, a salt twin: 100 free spins in the same field and bath. The graph card plots polarization against T/T<sub>F</sub> at the current field.</dd>
   <dt>Controls</dt><dd>Field energy sets μ<sub>B</sub> B as a percentage of the Fermi energy ε<sub>F</sub>, from 0 to 90 %. Changing it restarts the run with the field off. Temperature sets k<sub>B</sub>T as a percentage of the Fermi temperature T<sub>F</sub>, from 0 to 100 %. If the field is already on, changing it acts on the running samples. ▶ Play switches the field on, and the halves slide apart and the flips follow.</dd>
   <dt>Measured</dt><dd>Polarization P = (n<sub>↑</sub> − n<sub>↓</sub>)/n. The sea's value is the Fermi–Dirac equilibrium of a √ε band, with μ solved at fixed electron number. While the flips run, it rises in step with them. The salt twin's value is the mean of independent spins relaxing toward tanh(μ<sub>B</sub> B/k<sub>B</sub>T). The 100 dots are a sample of the sea whose counts follow these occupations. The field strength is B = (field energy) / μ<sub>B</sub> for copper's Fermi energy, ε<sub>F</sub> = 7.0 eV.</dd>
 </dl></div>
@@ -5925,7 +5925,8 @@ Kit.sim({
       }
 
       // the flipped sliver: along states from the old top (kinetic ε_F) up to the new top
-      if (q.flipsDone > 0 && bNow > 0) {
+      const degen = tau <= 0.2;   // the zero-temperature sliver and count hold only in a degenerate sea
+      if (degen && q.flipsDone > 0 && bNow > 0) {
         const lo = 1 - bNow, hi = Math.pow(1 + q.seaP, 2 / 3) - bNow, pts = [[X0, Y(lo)]];
         for (let i = 0; i <= 24; i++) { const E = lo + (hi - lo) * i / 24; pts.push([X0 + wpx(E + bNow), Y(E)]); }
         pts.push([X0, Y(hi)]);
@@ -5995,7 +5996,7 @@ Kit.sim({
 
       // values beside what they describe
       if (!tu.hideValues) g.label('sea P = ' + kit.fmt(q.seaP, 2), X0, rect.y - 12, { anchor: 's', size: 14, color: 'primary', font: 'mono' });
-      if (q.settled && q.flipsDone > 0) k2.callout(g, 'flipped: ½g(ε_F) μ_B B', sliverBox, { side: 'e', color: 'primary' });
+      if (degen && q.settled && q.flipsDone > 0) k2.callout(g, 'flipped: ½g(ε_F) μ_B B', sliverBox, { side: 'e', color: 'primary' });
 
       // the salt twin: 100 free spins in a crystal slab
       const slab = { x: st.x + 130, y: rowTop, w: Math.max(120, st.w - pad - 52 - 130), h: rowH };

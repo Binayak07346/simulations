@@ -1889,7 +1889,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip ca-c-r" style="border-color:#ef4444"></i><i class="ps-chip ca-c-b" style="border-color:#3b82f6"></i><i class="ps-chip ca-c-g" style="border-color:#22c55e"></i><b>Red, blue, green cones</b>: each colour's rim rays closing to its own crossing point on the axis. Green only when sent.</li>
 <li><i class="ps-chip ps-box"></i><b>Dots and labels</b>: each colour's focal length, with the gap f<sub>C</sub> − f<sub>F</sub> bracketed.</li>
 <li><i class="ps-chip ps-box"></i><b>Screen</b>: stands where the spot is smallest, labelled with its width b.</li>
-<li><i class="ps-chip ps-box"></i><b>Ruler</b>: distance from the lens in mm. It rescales for the achromat.</li>
+<li><i class="ps-chip ps-box"></i><b>Ruler</b>: distance from the lens in mm, 97 to 102 mm for every lens.</li>
 <li><i class="ps-chip ca-c-p" style="border-color:#0e7490"></i><b>Focal length vs colour</b>: f against wavelength for the chosen lens.</li>
 </ul>
 <div class="ps-try">
@@ -2028,7 +2028,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">The achromat: a biconvex crown part cemented to a weaker, diverging flint part.</div>
 </div>
-<p class="ps-p">In the sim red and blue now cross the axis at one point, 100.046 mm from the lens. The ruler rescales to 99.8–100.3 mm to keep such small distances visible.</p>
+<p class="ps-p">In the sim red and blue now cross the axis at one point, 100.046 mm from the lens. On the same 97–102 mm ruler as the single lenses, the crown lens's 1.55 mm gap closes to one point.</p>
 <div class="ps-try">
 <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Switch to the achromat. <span class="ps-watch">Watch for: the red cone drawn dashed over the blue one, crossing at f<sub>C</sub> = f<sub>F</sub> = 100.046 mm.</span></div>
 <button class="shell-btn seesim" data-show="achromat" data-live="Red to blue focus gap=#ro-gap">▶ Show me in the sim</button>
@@ -2048,13 +2048,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>yellow (d)</td><td>587.6 nm</td><td>100.000 mm</td></tr>
 <tr><td>red (C)</td><td>656.3 nm</td><td>100.046 mm</td></tr>
 </tbody></table>
-<p class="ps-p">Green focuses 0.055 mm short of the shared focus, about 28 times less than the crown lens's 1.55 mm gap. On the graph the achromat's focal length is lowest near 552 nm. Its vertical scale spans only 0.1 mm, against 3.4 mm for a single lens.</p>
+<p class="ps-p">Green focuses 0.055 mm short of the shared focus, about 28 times less than the crown lens's 1.55 mm gap. On the graph, drawn on the same 97.8–101.2 mm scale as the single lenses, the achromat's curve is almost flat at 100 mm: its dip, lowest near 552 nm, is only 0.055 mm deep.</p>
 <div class="ps-try">
 <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Send red, green and blue through the achromat. <span class="ps-watch">Watch for: the green dot just short of the shared focus, and the bracket “green short by 0.055 mm”.</span></div>
 <button class="shell-btn seesim" data-show="green" data-live="Green focus short of red=#ro-green">▶ Show me in the sim</button>
 </div>
 <div class="ps-try">
-<div class="ps-try-txt"><span class="ps-try-tag">See it</span>Open the focal length graph for the achromat. <span class="ps-watch">Watch for: a curve that dips in the middle, with the red and blue dots at the same height.</span></div>
+<div class="ps-try-txt"><span class="ps-try-tag">See it</span>Open the focal length graph for the achromat. <span class="ps-watch">Watch for: an almost flat curve at 100 mm, with the red and blue dots at the same height and the green dot only slightly lower.</span></div>
 <button class="shell-btn seesim" data-show="graph">▶ Show me in the sim</button>
 </div>
 </section>
@@ -5703,7 +5703,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Chromatic Aberration","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"lens","type":"segmented","label":"Lens","options":[{"value":"crown","label":"Crown lens"},{"value":"flint","label":"Flint lens"},{"value":"achromat","label":"Achromat"}],"default":"crown","group":"The lens","info":"Swaps the glass or cements two glasses","help":"Single crown lens, single flint lens, or a crown and flint achromat; all 100 mm.","domId":"p-lens"},{"id":"aperture","type":"slider","label":"Aperture diameter","quantity":"diameter","min":5,"max":30,"step":1,"default":20,"decimals":0,"unit":"mm","group":"The beam","info":"Opens or closes the stop before the lens","help":"Sets how wide the beam through the lens is, 5 to 30 mm.","domId":"p-aperture"},{"id":"colours","type":"segmented","label":"Colours sent","options":[{"value":"rb","label":"Red and blue"},{"value":"rgb","label":"Red, green, blue"}],"default":"rb","group":"The beam","info":"Adds a green cone to the traced light","help":"Traces red and blue light, or green light as well.","domId":"p-colours"}],"readouts":[{"id":"gap","label":"Red to blue focus gap","key":"gapMm","decimals":2,"unit":"mm","highlight":true,"from":3,"domId":"ro-gap","rowId":"row-gap"},{"id":"spot","label":"Smallest spot width","key":"spotMm","decimals":3,"unit":"mm","from":3,"domId":"ro-spot","rowId":"row-spot"},{"id":"green","label":"Green focus short of red","key":"greenRead","decimals":3,"unit":"mm","from":7,"domId":"ro-green","rowId":"row-green"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"lens":"crown","aperture":20,"colours":"rb"},"restart":true,"pause":true},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"restart":true,"pause":true},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"try":["play"]},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"play":true},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"pause":true},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"pause":true,"try":["lens","play"]},{"set":{"lens":"achromat","aperture":20,"colours":"rb"},"play":true},{"set":{"lens":"achromat","aperture":20,"colours":"rb"},"pause":true,"try":["colours","play"]}],"audit":null,"tutor":[{"id":"values","type":"toggle","default":true,"what":"Writes the focal lengths, the focus gap and the spot width on the scene"}],"keep":{"canvas":"graph","readouts":["gap"]},"parts":[{"name":"optical bench","label":"optical bench","what":"The long rail seen side-on that holds the aperture stop, lens and screen in a line."},{"name":"distance ruler","label":"distance ruler","what":"Millimetre scale under the focus region marking distance from the lens; its ticks rescale to keep small gaps visible."},{"name":"lens","label":"lens","what":"The glass lens in cross-section: one crown or flint lens, or a crown part cemented to a flint part."},{"name":"white beam","label":"white beam","what":"Parallel white light arriving from the left, standing for a distant source sending all colours together."},{"name":"aperture stop","label":"aperture stop","what":"The opening in front of the lens that sets how wide the beam passing through it is."},{"name":"focus region","label":"focus region","what":"Stretched view near the focus where each colour's cone of rim rays converges to its own axis crossing."},{"name":"red focus","label":"red focus","what":"Dot on the axis where red light crosses, labelled with the lens's focal length for red."},{"name":"blue focus","label":"blue focus","what":"Dot on the axis where blue light crosses, labelled with the lens's focal length for blue."},{"name":"focus gap","label":"focus gap","what":"Bracket between the red and blue focus dots showing how far apart along the axis the colours focus."},{"name":"screen","label":"screen","what":"Small white screen placed where the light spot is smallest, labelled with that spot's width."},{"name":"focal length graph","label":"focal length graph","what":"Inset plotting focal length against wavelength from blue to red for the chosen lens, with dots for colours sent."}],"state":[{"key":"t","meaning":"time since Play was pressed","unit":"s"},{"key":"lightAtLens","meaning":"whether the beam has reached the lens","unit":""},{"key":"conesDrawn","meaning":"whether the colour cones are fully drawn","unit":""},{"key":"runEnded","meaning":"whether the current run has finished","unit":""},{"key":"runsDone","meaning":"number of runs completed","unit":""},{"key":"lensType","meaning":"chosen lens: crown, flint or achromat","unit":""},{"key":"apertureMm","meaning":"aperture diameter of the beam","unit":"mm"},{"key":"greenSent","meaning":"whether green light is sent too","unit":""},{"key":"focusRedMm","meaning":"focal length for red light","unit":"mm"},{"key":"focusBlueMm","meaning":"focal length for blue light","unit":"mm"},{"key":"focusGreenMm","meaning":"focal length for green light","unit":"mm"},{"key":"focusYellowMm","meaning":"focal length for yellow light (nominal)","unit":"mm"},{"key":"gapMm","meaning":"distance between red and blue foci","unit":"mm"},{"key":"spotMm","meaning":"width of the smallest light spot","unit":"mm"},{"key":"spotAtMm","meaning":"distance of the smallest spot from the lens","unit":"mm"},{"key":"greenShiftMm","meaning":"how far the green focus lies short of the red focus","unit":"mm"},{"key":"greenRead","meaning":"displayed green focus shift, or 'not sent'","unit":"mm"},{"key":"rimSpreadMrad","meaning":"angle between red and blue rim rays leaving the lens","unit":"mrad"},{"key":"redBlueMeet","meaning":"whether red and blue focus at the same point","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Chromatic Aberration","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"lens","type":"segmented","label":"Lens","options":[{"value":"crown","label":"Crown lens"},{"value":"flint","label":"Flint lens"},{"value":"achromat","label":"Achromat"}],"default":"crown","group":"The lens","info":"Swaps the glass or cements two glasses","help":"Single crown lens, single flint lens, or a crown and flint achromat; all 100 mm.","domId":"p-lens"},{"id":"aperture","type":"slider","label":"Aperture diameter","quantity":"diameter","min":5,"max":30,"step":1,"default":20,"decimals":0,"unit":"mm","group":"The beam","info":"Opens or closes the stop before the lens","help":"Sets how wide the beam through the lens is, 5 to 30 mm.","domId":"p-aperture"},{"id":"colours","type":"segmented","label":"Colours sent","options":[{"value":"rb","label":"Red and blue"},{"value":"rgb","label":"Red, green, blue"}],"default":"rb","group":"The beam","info":"Adds a green cone to the traced light","help":"Traces red and blue light, or green light as well.","domId":"p-colours"}],"readouts":[{"id":"gap","label":"Red to blue focus gap","key":"gapMm","decimals":2,"unit":"mm","highlight":true,"from":3,"domId":"ro-gap","rowId":"row-gap"},{"id":"spot","label":"Smallest spot width","key":"spotMm","decimals":3,"unit":"mm","from":3,"domId":"ro-spot","rowId":"row-spot"},{"id":"green","label":"Green focus short of red","key":"greenRead","decimals":3,"unit":"mm","from":7,"domId":"ro-green","rowId":"row-green"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"lens":"crown","aperture":20,"colours":"rb"},"restart":true,"pause":true},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"restart":true,"pause":true},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"try":["play"]},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"play":true},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"pause":true},{"set":{"lens":"crown","aperture":20,"colours":"rb"},"pause":true,"try":["lens","play"]},{"set":{"lens":"achromat","aperture":20,"colours":"rb"},"play":true},{"set":{"lens":"achromat","aperture":20,"colours":"rb"},"pause":true,"try":["colours","play"]}],"audit":null,"tutor":[{"id":"values","type":"toggle","default":true,"what":"Writes the focal lengths, the focus gap and the spot width on the scene"}],"keep":{"canvas":"graph","readouts":["gap"]},"parts":[{"name":"optical bench","label":"optical bench","what":"The long rail seen side-on that holds the aperture stop, lens and screen in a line."},{"name":"distance ruler","label":"distance ruler","what":"Millimetre scale under the focus region marking distance from the lens; the same 97 to 102 mm range for every lens."},{"name":"lens","label":"lens","what":"The glass lens in cross-section: one crown or flint lens, or a crown part cemented to a flint part."},{"name":"white beam","label":"white beam","what":"Parallel white light arriving from the left, standing for a distant source sending all colours together."},{"name":"aperture stop","label":"aperture stop","what":"The opening in front of the lens that sets how wide the beam passing through it is."},{"name":"focus region","label":"focus region","what":"Stretched view near the focus where each colour's cone of rim rays converges to its own axis crossing."},{"name":"red focus","label":"red focus","what":"Dot on the axis where red light crosses, labelled with the lens's focal length for red."},{"name":"blue focus","label":"blue focus","what":"Dot on the axis where blue light crosses, labelled with the lens's focal length for blue."},{"name":"focus gap","label":"focus gap","what":"Bracket between the red and blue focus dots showing how far apart along the axis the colours focus."},{"name":"screen","label":"screen","what":"Small white screen placed where the light spot is smallest, labelled with that spot's width."},{"name":"focal length graph","label":"focal length graph","what":"Inset plotting focal length against wavelength from blue to red for the chosen lens, with dots for colours sent."}],"state":[{"key":"t","meaning":"time since Play was pressed","unit":"s"},{"key":"lightAtLens","meaning":"whether the beam has reached the lens","unit":""},{"key":"conesDrawn","meaning":"whether the colour cones are fully drawn","unit":""},{"key":"runEnded","meaning":"whether the current run has finished","unit":""},{"key":"runsDone","meaning":"number of runs completed","unit":""},{"key":"lensType","meaning":"chosen lens: crown, flint or achromat","unit":""},{"key":"apertureMm","meaning":"aperture diameter of the beam","unit":"mm"},{"key":"greenSent","meaning":"whether green light is sent too","unit":""},{"key":"focusRedMm","meaning":"focal length for red light","unit":"mm"},{"key":"focusBlueMm","meaning":"focal length for blue light","unit":"mm"},{"key":"focusGreenMm","meaning":"focal length for green light","unit":"mm"},{"key":"focusYellowMm","meaning":"focal length for yellow light (nominal)","unit":"mm"},{"key":"gapMm","meaning":"distance between red and blue foci","unit":"mm"},{"key":"spotMm","meaning":"width of the smallest light spot","unit":"mm"},{"key":"spotAtMm","meaning":"distance of the smallest spot from the lens","unit":"mm"},{"key":"greenShiftMm","meaning":"how far the green focus lies short of the red focus","unit":"mm"},{"key":"greenRead","meaning":"displayed green focus shift, or 'not sent'","unit":"mm"},{"key":"rimSpreadMrad","meaning":"angle between red and blue rim rays leaving the lens","unit":"mrad"},{"key":"redBlueMeet","meaning":"whether red and blue focus at the same point","unit":""}]};
 // Chromatic aberration of a thin lens and the crown-flint achromat (thin lenses in contact, paraxial rays, no diffraction).
 // ONE physics site: focal(lens, nm) from each glass's n(λ); phys() gives every quantity derive() and the painters use.
 const PAL = {
@@ -5759,10 +5759,9 @@ function phys(lens, D, colours) {
   };
 }
 
-// The magnified focus window along the axis, one per lens class; its height fits the widest cone at the largest aperture
+// The magnified focus window along the axis, the same for every lens; its height fits the widest cone at the largest aperture
 const WIN = {
-  single:   { z0: 97, z1: 102, major: 1, minor: 0.1, dec: 0, lenses: ['crown', 'flint'] },
-  achromat: { z0: 99.8, z1: 100.3, major: 0.1, minor: 0.02, dec: 1, lenses: ['achromat'] },
+  single:   { z0: 97, z1: 102, major: 1, minor: 0.1, dec: 0, lenses: ['crown', 'flint', 'achromat'] },
 };
 for (const k of Object.keys(WIN)) {
   const w = WIN[k]; let m = 0;
@@ -5771,10 +5770,9 @@ for (const k of Object.keys(WIN)) {
   }
   w.Ymm = (DMAX / 2) * m * 1.04;
 }
-const winOf = (lens) => (lens === 'achromat' ? WIN.achromat : WIN.single);
+const winOf = () => WIN.single;
 const GRAPH = {
   single:   { y0: 97.8, y1: 101.2, labels: [98, 99, 100, 101], grid: 0.5, dec: 0 },
-  achromat: { y0: 99.97, y1: 100.07, labels: [99.98, 100, 100.02, 100.04, 100.06], grid: 0.02, dec: 2 },
 };
 
 // Lens cross-sections (mm, about the thin-lens plane): faces as circular arcs, real radii
@@ -5882,6 +5880,7 @@ Kit.sim({
         if (major) g.label(z.toFixed(W.dec), x, sy0 + 12, { anchor: 'n', size: 12, color: PAL.scaleInk, font: 'mono' });
       }
       g.label('mm', sx0 + 4, sy0 + 12, { anchor: 'nw', size: 12, color: PAL.scaleInk, font: 'mono' });
+      for (const dx of [-4, 4]) g.line(sx0 - 14 + dx - 3, railY + railH - 5, sx0 - 14 + dx + 3, railY + 5, { color: PAL.scaleInk, width: 1.5 });
       g.region('distance ruler', { x: sx0, y: sy0, w: sx1 - sx0, h: sh });
 
       // carriers, then the lens in glass cross-section
@@ -5904,7 +5903,7 @@ Kit.sim({
 
       // the optical axis, with a break where the bench is not drawn to scale
       g.line(x0, axisY, xW1 + 12, axisY, { color: 'neutral', width: 1, dash: [6, 5], alpha: 0.7 });
-      for (const dx of [-4, 4]) g.line(xW0 + dx - 3, axisY + Hwin + 6, xW0 + dx + 3, axisY - Hwin - 6, { color: 'neutral', width: 1.5 });
+      for (const dx of [-4, 4]) g.line(xW0 + dx - 3, axisY + 8, xW0 + dx + 3, axisY - 8, { color: 'neutral', width: 1.5 });
 
       // the light: drawn up to the front that advances on Play (nothing before the first Play)
       const u = Math.min(1, s.t / T_FRONT), xEnd = xW1 + 14;
@@ -5922,15 +5921,23 @@ Kit.sim({
         g.line(x0, axisY, xLens, axisY, { color: PAL.white, width: 1, alpha: 0.55 });
         // after the lens: each colour converges to its own crossing point and spreads beyond it
         const ray = (f, y) => [[xLens, axisY - y * s1], [xW0, v.y(y * (1 - W.z0 / f))], [xW1, v.y(y * (1 - W.z1 / f))]];
-        for (const [ca, cb] of [[0, xW0 - 7], [xW0 + 7, g.w]]) { ctx.save(); ctx.beginPath(); ctx.rect(ca, 0, cb - ca, g.h); ctx.clip();
+        // the drawing scale changes at the break: the rays fade out before it and back in after it, so no bend is drawn there
+        const xb = Math.round(xW0), GAP = 10, FADE = 36, NF = 9, bw2 = FADE / NF;
+        const bands = [[0, xb - GAP - FADE, 1], [xb + GAP + FADE, g.w, 1]];
+        for (let i = 0; i < NF; i++) {
+          const k = (i + 0.5) / NF;
+          bands.push([xb - GAP - FADE + i * bw2, xb - GAP - FADE + (i + 1) * bw2, 1 - k]);
+          bands.push([xb + GAP + i * bw2, xb + GAP + (i + 1) * bw2, k]);
+        }
+        for (const [ca, cb, k] of bands) { ctx.save(); ctx.beginPath(); ctx.rect(ca, 0, cb - ca, g.h); ctx.clip();
         for (const c of r.sent) {
           const f = r.f[c], T = ray(f, D / 2), B = ray(f, -D / 2), Fp = [v.x(f), axisY];
-          g.polygon([T[0], T[1], Fp, T[2], B[2], Fp, B[1], B[0]], { fill: PAL[c], fillAlpha: 0.13 });
-          const st2 = { color: PAL[c], width: 2.5 };
+          g.polygon([T[0], T[1], Fp, T[2], B[2], Fp, B[1], B[0]], { fill: PAL[c], fillAlpha: 0.13 * k });
+          const st2 = { color: PAL[c], width: 2.5, alpha: k };
           if (c === 'red' && r.coincide) st2.dash = [8, 8];
           g.path(T, st2); g.path(B, st2);
-          g.path(ray(f, D / 4), { color: PAL[c], width: 1, alpha: 0.55 });
-          g.path(ray(f, -D / 4), { color: PAL[c], width: 1, alpha: 0.55 });
+          g.path(ray(f, D / 4), { color: PAL[c], width: 1, alpha: 0.55 * k });
+          g.path(ray(f, -D / 4), { color: PAL[c], width: 1, alpha: 0.55 * k });
         }
         ctx.restore(); }
         ctx.restore();
@@ -6006,15 +6013,15 @@ Kit.sim({
 
     graph(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });                // a light card ground, never the transparent or dark default
-      const A = p.lens === 'achromat' ? GRAPH.achromat : GRAPH.single;
-      const v = g.view({ x0: 470, x1: 670, y0: A.y0, y1: A.y1 }, g.inset(null, 16, 18, 46, p.lens === 'achromat' ? 78 : 66));
+      const A = GRAPH.single;
+      const v = g.view({ x0: 470, x1: 670, y0: A.y0, y1: A.y1 }, g.inset(null, 16, 18, 46, 66));
       g.axes(v, {
         x: { labels: [500, 550, 600, 650], grid: 50, title: 'wavelength (nm)', decimals: 0 },
         y: { labels: A.labels, grid: A.grid, title: 'focal length (mm)', decimals: A.dec },
       });
       g.region('focal length graph', v.rect);
       const kp = kit.kept && kit.kept.p;
-      if (kp && kp.lens && (kp.lens === 'achromat') === (p.lens === 'achromat')) {
+      if (kp && kp.lens) {
         g.plot(v, (nm) => focal(kp.lens, nm),
           Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}, { x0: LAM.F, x1: LAM.C }));
         if (g.drewKept) g.drewKept(v.rect);

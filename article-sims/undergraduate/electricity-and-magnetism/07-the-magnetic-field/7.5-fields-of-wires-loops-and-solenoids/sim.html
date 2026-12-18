@@ -1887,7 +1887,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
 <li><i class="ps-chip sl-c-vi" style="border-color:#6d28d9"></i><b>Violet lines</b>: field lines in the slice, brighter where the field is stronger; chevrons move along the field, faster where it is stronger.</li>
-<li><i class="ps-chip sl-c-cu" style="border-color:#b87333"></i><b>Copper turns</b>: ⊙ current toward you on the top row, ⊗ current away on the bottom row, one turn every 5 mm.</li>
+<li><i class="ps-chip sl-c-cu" style="border-color:#b87333"></i><b>Copper turns</b>: once the current is on, ⊙ current toward you on the top row, ⊗ current away on the bottom row, one turn every 5 mm.</li>
+<li><i class="ps-chip ps-box"></i><b>Power supply</b> (on the bench, left): wired to the coil’s two ends; it reads 0.0 A with its switch off until ▶ Play, then 5.0 A.</li>
 <li><i class="ps-chip sl-c-te" style="border-color:#0e7490"></i><b>Hall probe</b>: its tip reads the field along the axis; the label beside it gives mT and the share of μ<sub>0</sub>nI.</li>
 <li><i class="ps-chip sl-c-te" style="border-color:#0e7490"></i><b>Teal curve and dot</b> (graph card): the field on the axis against position, and the probe’s place on it. Ticks mark the coil’s ends.</li>
 <li><i class="ps-chip ps-dash sl-c-ne" style="border-color:#5b6b80"></i><b>Dashed line</b> (graph card): the long-coil value μ<sub>0</sub>nI = 1.26 mT.</li>
@@ -5912,6 +5913,7 @@ Kit.sim({
 
       // the copper turns: ⊙ top row (current toward you), ⊗ bottom row (current away)
       for (const zk of c.zs) for (const yy of [yT, yB]) k2.mat.paint(ctx, 'copper', { x: v.x(zk) - rw, y: yy - rw, w: 2 * rw, h: 2 * rw }, { shape: 'circle' });
+      if (q.on) {   // ⊙/⊗ only while the supply drives the current
       ctx.save();
       ctx.fillStyle = g.rgba('ink', 0.9); ctx.beginPath();
       const dr = Math.max(1, rw * 0.3);
@@ -5921,6 +5923,7 @@ Kit.sim({
       const dx = rw * 0.55;
       for (const zk of c.zs) { const x = v.x(zk); ctx.moveTo(x - dx, yB - dx); ctx.lineTo(x + dx, yB + dx); ctx.moveTo(x + dx, yB - dx); ctx.lineTo(x - dx, yB + dx); }
       ctx.stroke(); ctx.restore();
+      }
       const coilBox = { x: v.x(-half) - rw - 2, y: yT - rw - 2, w: v.len(c.len) + 2 * rw + 4, h: yB - yT + 2 * rw + 4 };
       g.region('copper coil', coilBox);
       g.region('top row of turns', { x: v.x(-half) - rw - 1, y: yT - rw - 1, w: v.len(c.len) + 2 * rw + 2, h: 2 * rw + 2 });
@@ -5935,6 +5938,42 @@ Kit.sim({
       k2.mat.paint(ctx, 'plastic', { x: tipX - 5.5, y: Y0 - 4.5, w: 11, h: 9 }, { shape: 'round', color: 'primary' });
       g.region('Hall probe', { x: tipX - 6, y: Y0 - 8, w: Math.max(20, st.x + st.w - tipX + 6), h: 16 });
       g.region('probe tip', { x: tipX - 9, y: Y0 - 9, w: 18, h: 18 });
+
+      // the DC supply on the bench left of the coil, its leads to the first and last turn: off (0.0 A) until Play closes its switch
+      {
+        const pw = Math.max(96, v.len(7.2)), ph = Math.max(64, v.len(4.7));
+        const px = Math.max(st.x + 6, v.x(-26) - 4 - pw), py = floorY - ph;
+        const tpY = py + 0.74 * ph, tpP = px + 0.64 * pw, tpN = px + 0.86 * pw;
+        const xa = v.x(c.zs[0]), xb = v.x(c.zs[c.N - 1]), yl = yB + rw, yr = floorY - 3;
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#c0392b'; ctx.beginPath();   // + lead to the left end turn
+        ctx.moveTo(tpP, tpY); ctx.quadraticCurveTo(tpP, yl, xa, yl); ctx.stroke();
+        ctx.strokeStyle = '#2b2f36'; ctx.beginPath();   // − lead along the bench to the right end turn
+        ctx.moveTo(tpN, tpY); ctx.quadraticCurveTo(tpN, yr, tpN + 10, yr);
+        const xr = c.len >= 8 ? xb : Math.max(xb, v.x(0) + sw / 2 + 6);   // rise clear of a lone centre stand
+        ctx.lineTo(Math.max(tpN + 10, xr - 10), yr); ctx.quadraticCurveTo(xr, yr, xr, yr - 10); ctx.lineTo(xr, yl); ctx.lineTo(xb, yl); ctx.stroke();
+        ctx.fillStyle = '#dfe3e8'; ctx.strokeStyle = g.rgba('ink', 0.6); ctx.lineWidth = 1.2;   // the case
+        ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 5); ctx.fill(); ctx.stroke();
+        const dX = px + 0.08 * pw, dY = py + 0.12 * ph, dW = 0.6 * pw, dH = 0.38 * ph;   // the ammeter display
+        ctx.fillStyle = '#1e2a24'; ctx.beginPath(); ctx.roundRect(dX, dY, dW, dH, 3); ctx.fill();
+        const fs = Math.round(Math.min(0.26 * ph, dW / 3.4));
+        ctx.font = `bold ${fs}px ui-monospace, Menlo, Consolas, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = q.on ? '#7dff9a' : '#6f8277';
+        ctx.fillText(`${(q.on ? CURRENT : 0).toFixed(1)} A`, dX + dW / 2, dY + dH / 2 + 1);
+        ctx.beginPath(); ctx.arc(px + 0.84 * pw, dY + dH / 2, 4, 0, 2 * Math.PI);   // the 'on' lamp
+        ctx.fillStyle = q.on ? '#2ecc55' : '#5d646d'; ctx.fill(); ctx.strokeStyle = g.rgba('ink', 0.5); ctx.lineWidth = 1; ctx.stroke();
+        const sX = px + 0.17 * pw, sW = 10, sH = 14;   // the switch: lever up = on
+        ctx.fillStyle = '#3a4048'; ctx.fillRect(sX - sW / 2, tpY - sH / 2, sW, sH);
+        ctx.fillStyle = q.on ? '#2ecc55' : '#b9c0c8';
+        ctx.fillRect(sX - sW / 2 + 1.5, q.on ? tpY - sH / 2 + 1.5 : tpY + 0.5, sW - 3, sH / 2 - 2);
+        ctx.font = `bold ${Math.max(9, Math.round(0.17 * ph))}px system-ui, sans-serif`; ctx.textAlign = 'left';
+        ctx.fillStyle = g.rgba('ink', 0.85); ctx.fillText(q.on ? 'ON' : 'OFF', sX + sW / 2 + 3, tpY + 1);
+        for (const [tx, col] of [[tpP, '#c0392b'], [tpN, '#2b2f36']]) {   // + and − terminals
+          ctx.beginPath(); ctx.arc(tx, tpY, 4.5, 0, 2 * Math.PI); ctx.fillStyle = col; ctx.fill();
+          ctx.strokeStyle = g.rgba('ink', 0.7); ctx.lineWidth = 1; ctx.stroke();
+        }
+        ctx.restore();
+      }
 
       // the probe's reading, under the rule at the foot of the probe's drop line (no field line reaches below the bench)
       const ly = Math.min(g.h - 24, ry + rh + 8);
@@ -5957,7 +5996,7 @@ Kit.sim({
 
       g.key([
         { text: 'field line', color: 'secondary', mark: 'arrow' },
-        { text: 'turns: ⊙ toward you, ⊗ away', color: 'warm', mark: 'swatch' }
+        { text: q.on ? 'turns: ⊙ toward you, ⊗ away' : 'turns: no current', color: 'warm', mark: 'swatch' }
       ]);
     },
 

@@ -5766,14 +5766,21 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const PAL = { card: { dark: '#f3f5f8', light: '#f5f7fa' } };
 
 Kit.sim({
-  state(p, kit) { return { t: 0, ended: false, endPeak: 0 }; },
+  state(p, kit) { return { t: 0, ended: false, endPeak: 0, endCur: 0, endLast: 0 }; },
 
   advance(s, p, dt, kit) {
     if (s.ended) { kit.pause(); return; }
     const t1 = Math.min(T_END, s.t + dt * RATE);
     if (p.rightEnd === 'free') {
-      for (let t = s.t; t <= t1; t += 0.02) s.endPeak = Math.max(s.endPeak, Math.abs(uAt(p.startPos, 'free', t, L)));
-      s.endPeak = Math.max(s.endPeak, Math.abs(uAt(p.startPos, 'free', t1, L)));
+      // endCur: the signed extreme of the end's present swing; endLast: the latest full peak (about +-10 mm), with its sign
+      const track = (t) => {
+        const u = uAt(p.startPos, 'free', t, L);
+        s.endPeak = Math.max(s.endPeak, Math.abs(u));
+        if (Math.abs(u) < 0.05) s.endCur = 0; else if (Math.abs(u) > Math.abs(s.endCur)) s.endCur = u;
+        if (Math.abs(s.endCur) > 9.5) s.endLast = s.endCur;
+      };
+      for (let t = s.t; t <= t1; t += 0.02) track(t);
+      track(t1);
     }
     s.t = t1;
     if (s.t >= T_END) { s.ended = true; kit.pause(); }
@@ -5936,8 +5943,15 @@ Kit.sim({
       g.reserve(tx, ty, tw, th);
 
       // the right end's name, still, beside it
-      const endText = free ? (q.endPeakMm > 9.5 ? kit.fmt(q.endPeakMm, 0, 'mm') + ' = 2 × 5 mm' : 'free end') : 'fixed end';
-      k2.callout(g, endText, 'right end', { side: 'ne' });
+      // after a pulse reaches the ring: a mark on the rod at the end's latest peak, labelled with its signed height
+      if (free && Math.abs(s.endLast) > 9.5) {
+        const pk = Math.round(s.endLast), my = hy(pk), mx = v.x(L), mw = Math.max(10, v.len(0.016));
+        g.line(mx - mw, my, mx + mw, my, { color: 'ink', width: 2.5 });
+        const pkText = 'peak ' + (pk > 0 ? '+' : '−') + kit.fmt(Math.abs(pk), 0, 'mm') + (pk > 0 ? ' = 2 × 5 mm' : ' = 2 × (−5 mm)');
+        k2.callout(g, pkText, { x: mx + mw, y: my }, { side: 'e' });
+      } else {
+        k2.callout(g, free ? 'free end' : 'fixed end', 'right end', { side: 'ne' });
+      }
 
       // pick: the student points at a spot along the string
       if (g.pickArea) g.pickArea('meeting point', { x: v.x(0), y: v.y(0.36), w: v.x(L) - v.x(0), h: v.y(-0.36) - v.y(0.36) },

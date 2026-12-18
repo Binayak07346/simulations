@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>The chain of spins as red (up) and blue (down) arrows on a heat-bath strip. A tick above the chain marks each domain wall, a pair of neighbours that disagree. Under the chain are the wall count, the measured mean domain length and the endless-chain prediction, then a bracket showing the correlation length ξ. At the right end is the magnetization bar with its running-average line. Violet arrows above the chain show the field when it is on. The graph card shows the endless chain's magnetization against field at this temperature, with a cross at this chain's measured average.</dd>
   <dt>Controls</dt><dd>Temperature sets the bath from 4 K to 40 K (k<sub>B</sub>T from 0.4 J to 4 J, with J = k<sub>B</sub> × 10 K); changing it starts a fresh chain with every spin up. Chain length picks 20, 60, 120 or 240 spins and also starts afresh. Magnetic field, from −7.5 T to +7.5 T, pushes every spin toward its direction. It acts on the chain as it stands, with no restart. ▶ Play runs heat-bath Monte Carlo.</dd>
-  <dt>Measured</dt><dd>Walls are counted every frame. The mean domain length is N − 1 divided by the wall count, averaged over roughly the last 150 sweeps. The average magnetization is the mean spin per site, averaged in the same way. Each prediction is the exact endless-chain result from the transfer matrix at the current temperature and field.</dd>
+  <dt>Measured</dt><dd>Walls are counted every frame. The mean domain length is N divided by the number of domains (walls + 1), with the wall count averaged over roughly the last 150 sweeps. The average magnetization is the mean spin per site, averaged in the same way. Each prediction is the exact endless-chain result from the transfer matrix at the current temperature and field.</dd>
 </dl></div>
     </div>
   </div>
@@ -2032,10 +2032,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>4 K</td><td>0.4J</td><td>149</td><td>0.4</td></tr>
 </tbody>
 </table>
-<p class="ps-p">Cooling stretches the domains exponentially, yet the spacing stays finite at every T &gt; 0. In Readouts, Mean domain size is this chain’s N − 1 divided by its wall count, averaged over roughly the last 150 sweeps; Predicted domain size is the endless-chain value, which also includes any field.</p>
+<p class="ps-p">Cooling stretches the domains exponentially, yet the spacing stays finite at every T &gt; 0. In Readouts, Mean domain size is this chain’s N spins divided by its number of domains (walls + 1), with the wall count averaged over roughly the last 150 sweeps, so it never exceeds the chain; Predicted domain size is the endless-chain value, which also includes any field. The chain’s two ends cut its end domains short, so the measured size sits below the prediction, by little on a chain many domains long and by a lot on one only a few domains long.</p>
 <div class="ps-key" id="ps-now"><b>At the opening settings</b> (10.0 K, 60 spins, 0.0 T): walls about <b>8.4 links apart</b>, and about <b>7.0 walls</b> expected on this chain.</div>
 <div class="ps-try">
-<div class="ps-try-txt"><span class="ps-try-tag">See it</span>A 120-spin chain at 10 K, with the readouts beside it. <span class="ps-watch">Watch for: Mean domain size settling close to Predicted domain size, 8.4.</span></div>
+<div class="ps-try-txt"><span class="ps-try-tag">See it</span>A 120-spin chain at 10 K, with the readouts beside it. <span class="ps-watch">Watch for: Mean domain size settling near 7.9, a little below Predicted domain size, 8.4, because the chain’s ends cut its end domains short.</span></div>
 <button class="shell-btn seesim" data-show="spacing" data-live="Domain walls now=#ro-walls|Mean domain size=#ro-meanDomain|Predicted domain size=#ro-predicted">▶ Show me in the sim</button>
 </div>
 </section>
@@ -2135,7 +2135,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>At 5 K, switch between 20 and 240 spins and note how often Domain walls now reads 0.</li>
 <li>At 10 K, set the field to +3 T, wait for the amber line to settle, then return it to 0 T.</li>
-<li>Set 15 K and compare Mean domain size with Predicted domain size (4.8).</li>
+<li>Set 15 K and compare Mean domain size (about 4.5 on 60 spins) with Predicted domain size (4.8).</li>
 </ul>
 </section>
 
@@ -5837,7 +5837,7 @@ Kit.sim({
     let meanDomain = '—', meanDomainNum = 0;
     if (s.wDen > 0) {
       const avgW = s.wNum / s.wDen;
-      const L = avgW > 0 ? (N - 1) / avgW : Infinity;
+      const L = N / (avgW + 1);   // N spins shared by walls + 1 domains: never more than the chain
       if (L > 999) meanDomain = '> 999'; else { meanDomain = L; meanDomainNum = L; }
     }
     const magAvg = s.mDen > 0 ? s.mNum / s.mDen : c.sum / N;

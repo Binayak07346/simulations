@@ -1899,7 +1899,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><span class="ps-chip ps-k-wave"></span><b>Blue waves</b>: three standing-wave modes of the box.</li>
 <li><span class="ps-chip ps-k-ph"></span><b>Round dots</b>: the photons each drawn mode holds.</li>
 <li><span class="ps-chip ps-dash ps-k-out"></span><b>Dashed square</b>: the box at its starting size, labelled “start”; the “now” label to the right of the box gives the present temperature.</li>
-<li><span class="ps-chip ps-k-bar"></span><b>Teal bars</b>: the share of photons in each frequency band now.</li>
+<li><span class="ps-chip ps-k-bar"></span><b>Teal bars</b>: the share of photons in each frequency band now; with one side only, purple bars for the half of the light travelling along the stretch (within 60° of it) beside teal bars for the half travelling across it, each a share of its own half.</li>
 <li><span class="ps-chip ps-dash ps-k-ghost"></span><b>Dashed steps</b>: the bars at the start.</li>
 <li><span class="ps-chip ps-k-fit"></span><b>Orange curve</b>: the best-fitting blackbody, with its label; it turns dashed when none fits.</li>
 <li><span class="ps-chip ps-k-adi"></span><b>Blue line</b>: the light adiabat P ∝ V<sup>−4/3</sup>; the flat dashed line is the isotherm, the dot the light’s state now.</li>
@@ -2026,7 +2026,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li>Modes across it (μ = 0), like the upright wave, keep their frequency.</li>
 <li>Slanted modes fall by factors in between.</li>
 </ul>
-<p class="ps-p">Photons that started in one direction stay blackbody, but at their own temperature T·g(μ), anywhere from T/a<sub>s</sub> to T. The bars hold the sum of all of them, a blend that no single Planck curve matches, and mirror walls cannot mix it back into equilibrium. As soon as the wall moves, the fit label reads “no single temperature fits” and the readout “none fits”. The photon count stays fixed, while the pressure on the right wall falls below the light adiabat.</p>
+<p class="ps-p">Photons that started in one direction stay blackbody, but at their own temperature T·g(μ), anywhere from T/a<sub>s</sub> to T. The bars hold the sum of all of them, a blend that no single Planck curve matches, and mirror walls cannot mix it back into equilibrium. The bars split in two colours: the purple half, light travelling along the stretch, slides to lower frequency, while the teal half, travelling across it, hardly moves, so the fitted curve lies between them and matches neither. As soon as the wall moves, the fit label reads “no single temperature fits” and the readout “none fits”. The photon count stays fixed, while the pressure on the right wall falls below the light adiabat.</p>
 <div class="fig f4">
 <svg viewBox="0 0 300 165" role="img" aria-label="A box stretched to twice its width with its height fixed: the lying waves are twice as long, the upright wave is unchanged, and a dashed square marks the starting size">
 <defs><marker id="f4-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
@@ -5737,6 +5737,16 @@ function shares(ax, ap) {
   return out;
 }
 const START_SH = shares(1, 1);
+// one side only: the bars of each half of the light, each as a share of its own photons (half the photons in each)
+function halfShares(ax, ap, along) {
+  const out = new Float64Array(NB), k0 = along ? NMU / 2 : 0, k1 = along ? NMU : NMU / 2;
+  for (let k = k0; k < k1; k++) {
+    const mu = (k + 0.5) / NMU, g = Math.sqrt(mu * mu / (ax * ax) + (1 - mu * mu) / (ap * ap));
+    for (let b = 0; b < NB; b++) out[b] += cdf((b + 1) * DX / g) - cdf(b * DX / g);
+  }
+  for (let b = 0; b < NB; b++) out[b] /= (k1 - k0);
+  return out;
+}
 function sse(sh, r) { let e = 0; for (let b = 0; b < NB; b++) { const d = sh[b] - (cdf((b + 1) * DX / r) - cdf(b * DX / r)); e += d * d; } return e; }
 // least-squares blackbody: temperature ratio r = T_fit / T0
 function fitBB(sh) {
@@ -5811,6 +5821,7 @@ function phys(p, t) {
     vt3: tDef ? V0 * k.V * Tnow * Tnow * Tnow : 0, vt3Start: V0 * T0 * T0 * T0, tDef,
     glow: 0.12 + 0.88 * Math.pow(lb, 0.8), rgb: bbRGB(Tcol), Tcol,
     uX: uInt(p.stretch, t), uY: k.uni ? uInt(p.stretch, t) : t,
+    shAlong: k.uni ? null : halfShares(k.ax, k.ap, true), shAcross: k.uni ? null : halfShares(k.ax, k.ap, false),
   };
   memoKey = key;
   return memoVal;
@@ -5823,6 +5834,7 @@ function yTopFor(p) {
   for (const f of [0.25, 0.5, 0.75, 1]) {
     const a = 1 + (p.stretch - 1) * f, sh = shares(a, p.stretchType === 'one' ? 1 : a);
     for (let b = 0; b < NB; b++) m = Math.max(m, sh[b]);
+    if (p.stretchType === 'one') for (const hs of [halfShares(a, 1, true), halfShares(a, 1, false)]) for (let b = 0; b < NB; b++) m = Math.max(m, hs[b]);
   }
   return (yTopMemo[key] = 1.15 * 100 * m);
 }
@@ -5991,11 +6003,25 @@ Kit.sim({
                   y: { step: ys, labels: ys, title: 'share of photons (%)', decimals: ys < 1 ? 1 : 0 } });
       // the bars now
       let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity;
+      const split = !!r.shAlong;
       for (let b = 0; b < NB; b++) {
-        const h = 100 * r.sh[b]; if (h < 0.02) continue;
-        const xa = v.x(b * DX * nuT), xb = v.x((b + 1) * DX * nuT), yy = v.y(Math.min(h, yTop));
-        g.rect(xa + 0.5, yy, Math.max(1, xb - xa - 1), v.y(0) - yy, { fill: g.rgba('primary', 0.78) });
-        bx0 = Math.min(bx0, xa); bx1 = Math.max(bx1, xb); by0 = Math.min(by0, yy);
+        const xa = v.x(b * DX * nuT), xb = v.x((b + 1) * DX * nuT);
+        const parts = split ? [[r.shAlong[b], 'series5', xa, (xa + xb) / 2], [r.shAcross[b], 'primary', (xa + xb) / 2, xb]]
+          : [[r.sh[b], 'primary', xa, xb]];
+        for (const [sv, col, x0, x1] of parts) {
+          const h = 100 * sv; if (h < 0.02) continue;
+          const yy = v.y(Math.min(h, yTop));
+          g.rect(x0 + 0.5, yy, Math.max(1, x1 - x0 - (split ? 0.5 : 1)), v.y(0) - yy, { fill: g.rgba(col, split ? 0.85 : 0.78) });
+          bx0 = Math.min(bx0, xa); bx1 = Math.max(bx1, xb); by0 = Math.min(by0, yy);
+        }
+      }
+      if (split) {
+        // which colour is which half of the light, under the fit label in the low tail of the spectrum
+        const kx = v.rect.x + v.rect.w - 6, ky = v.rect.y + 32;
+        [['light along the stretch', 'series5'], ['light across it', 'primary']].forEach(([tx, col], i) => {
+          g.rect(kx - 10, ky + 18 * i + 3, 10, 10, { fill: g.rgba(col, 0.85) });
+          g.label(tx, kx - 15, ky + 18 * i, { anchor: 'ne', backing: true, size: 12, color: col });
+        });
       }
       g.region('photon bars', isFinite(bx0) ? { x: bx0, y: by0, w: bx1 - bx0, h: v.y(0) - by0 } : v.rect);
       // the starting bars, as a dashed outline

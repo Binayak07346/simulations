@@ -5908,13 +5908,16 @@ Kit.sim({
 
       // ── the two variance terms, stacked ──
       const colX = X0 + 0.73 * W, colW = Math.max(28, 0.035 * W), colH = Math.max(60, Math.min(0.34 * H, benchY - 8 - (tby + tbH + 44))), colBase = benchY - 8;
-      const vmax = 3 * q.sigmaMin * q.sigmaMin;
+      const vmax = 0.0105;   // one fixed height scale (s^-2) for every slider setting; taller totals are capped with an arrow
       const hg = Math.min(colH, q.gTerm / vmax * colH), hb = Math.min(colH - hg, q.bTerm / vmax * colH);
       k2.mat.paint(ctx, 'painted', { x: colX - colW, y: benchY - 8, w: colW * 2, h: 8 }, { shape: 'rect', color: 'neutral' });
       k2.mat.paint(ctx, 'glass', { x: colX - colW / 2 - 3, y: colBase - colH - 3, w: colW + 6, h: colH + 3 }, { shape: 'rect' });
       if (hg > 0) g.rect(colX - colW / 2, colBase - hg, colW, hg, { fill: 'series1' });
       if (hb > 0) g.rect(colX - colW / 2, colBase - hg - hb, colW, hb, { fill: 'series2' });
-      if (q.gTerm + q.bTerm > vmax) g.arrow(colX, colBase - colH + 4, colX, colBase - colH - 20, { color: 'ink', width: 2.5 });
+      if (q.gTerm + q.bTerm > vmax) {
+        g.arrow(colX, colBase - colH + 12, colX, colBase - colH - 8, { color: 'ink', width: 2.5 });
+        for (const dy of [22, 28]) g.line(colX - colW / 2 - 4, colBase - colH + dy + 4, colX + colW / 2 + 4, colBase - colH + dy - 4, { color: 'ink', width: 2 });
+      }
       const gy = colBase - Math.max(hg, 2) / 2, by = Math.min(colBase - hg - Math.max(hb, 2) / 2, gy - 18);
       g.label('gross ' + fmtTerm(q.gTerm), colX + colW / 2 + 10, gy, { anchor: 'w', size: 13, color: 'ink', avoid: true });
       g.label('background ' + fmtTerm(q.bTerm), colX + colW / 2 + 10, Math.max(colBase - colH, by), { anchor: 'w', size: 13, color: 'ink', avoid: true });

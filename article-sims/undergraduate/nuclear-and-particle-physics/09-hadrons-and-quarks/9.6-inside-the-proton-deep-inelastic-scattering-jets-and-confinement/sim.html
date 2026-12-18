@@ -2031,6 +2031,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li>the <b>Δ bump</b> at 1.23 GeV/c², with two smaller bumps near 1.52 and 1.68 GeV/c²;</li>
 <li>a smooth <b>continuum</b> that starts at the pion threshold, 1.08 GeV/c².</li>
 </ul>
+<p class="ps-p">The peaks shrink as the kick grows: each is scaled by the proton's form factor squared, (1 + Q²/0.71)<sup>−4</sup> with Q² in (GeV/c)², which falls about 670 times from Q² = 1 to 8 (GeV/c)², while the continuum keeps its level. A peak too tall for the card is cut off with a double-slash break.</p>
 <p class="ps-p">The axis runs a little past the heaviest debris this beam and angle allow, reached at E′ = 1 GeV: 5.34 GeV/c² at the opening settings. The dot marks your setting and moves as you change E′.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Open the graph card at the opening settings. <span class="ps-watch">Watch for: the dot on the flat continuum near 3.5 on the axis, well past the elastic peak and the Δ bump.</span></div><button type="button" class="shell-btn seesim" data-show="rate" data-live="Debris rest energy=#ro-w">▶ Show me in the sim</button></div>
 </section>
@@ -2039,7 +2040,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">08</span><h3>Where it matters</h3></div>
 <ul class="pts">
-<li><b>SLAC–MIT, 1967–73.</b> Electrons from SLAC's 20 GeV linear accelerator were caught by spectrometers like this arm. The inelastic rate fell far more slowly with Q² than the elastic rate: the first evidence of point-like quarks inside the proton (Nobel Prize, 1990). The sim's graph is schematic and does not model this.</li>
+<li><b>SLAC–MIT, 1967–73.</b> Electrons from SLAC's 20 GeV linear accelerator were caught by spectrometers like this arm. The inelastic rate fell far more slowly with Q² than the elastic rate: the first evidence of point-like quarks inside the proton (Nobel Prize, 1990). The sim's schematic graph shows this: raise the beam energy or the angle and the elastic peak sinks below the continuum.</li>
 <li><b>HERA at DESY</b> (1992–2007) collided 27.5 GeV electrons or positrons with protons of up to 920 GeV, reaching far smaller x and larger Q², to map how quarks and gluons share the proton's momentum.</li>
 <li><b>Jefferson Lab's</b> 12 GeV electron beam measures the quarks' shares at large x, where one quark carries most of the proton's momentum.</li>
 </ul>
@@ -5707,11 +5708,25 @@ function phys(E, thDeg, eOut) {
   return { eMax, Ep, nu, Q2, W, x, resFm, phi, beta, type, hadrons, spreadDeg, Wmax: Math.sqrt(Math.max(MP * MP, WmaxSq)) };
 }
 
-// the schematic count rate against debris mass: elastic peak, Δ and two higher bumps, a smooth continuum
+// the schematic count rate against debris mass: elastic peak, Δ and two higher bumps, a smooth continuum.
+// The peaks fall as the proton's form factor squared, G² = (1 + Q²/0.71)⁻⁴ (dipole fit, Q² in (GeV/c)²), each at its own Q² for
+// this beam and angle; the deep inelastic continuum keeps its level. A peak taller than PEAK_TOP is capped there and marked broken.
 const gauss = (w, m, sg) => Math.exp(-0.5 * ((w - m) / sg) * ((w - m) / sg));
-function rateOf(w) {
-  const cont = w > W_PI ? 0.3 * (1 - Math.exp(-(w - W_PI) / 0.3)) : 0;
-  return gauss(w, MP, 0.03) + 0.5 * gauss(w, M_DELTA, 0.055) + 0.28 * gauss(w, 1.52, 0.05) + 0.26 * gauss(w, 1.68, 0.05) + cont;
+const LAM2 = 0.71, A_PEAK = 4000, PEAK_TOP = 0.9;
+const PEAKS = [[MP, 1, 0.03], [M_DELTA, 0.5, 0.055], [1.52, 0.28, 0.05], [1.68, 0.26, 0.05]];   // mass, strength, width
+const contOf = (w) => w > W_PI ? 0.3 * (1 - Math.exp(-(w - W_PI) / 0.3)) : 0;
+function q2AtW(w, E, thDeg) {                           // fixed beam and angle: the Q² of electrons leaving debris of mass w
+  const s2 = Math.pow(Math.sin(thDeg * D2R / 2), 2);
+  const nu = (w * w - MP * MP + 4 * E * E * s2) / (2 * MP + 4 * E * s2);
+  return Math.max(0, 4 * E * (E - nu) * s2);
+}
+function rateModel(E, thDeg) {
+  const pk = PEAKS.map(([m, a, sg]) => {
+    const full = a * A_PEAK * Math.pow(1 + q2AtW(m, E, thDeg) / LAM2, -4), room = PEAK_TOP - contOf(m);
+    return { m, sg, h: Math.min(full, room), cut: full > room };
+  });
+  const f = (w) => { let r = contOf(w); for (const k of pk) r += k.h * gauss(w, k.m, k.sg); return r; };
+  return { f, pk };
 }
 
 // ---- scene geometry in proton radii (1 unit = 0.84 fm round the proton; beam line and arm share the display scale) ----
@@ -5973,16 +5988,31 @@ Kit.sim({
       const Wtop = Math.max(2.5, Math.ceil(q.Wmax * 1.1 * 2) / 2);     // follows this beam and angle; fixed during a run
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });                       // a light card ground, never the dark backdrop
       const v = g.view({ x0: 0.8, x1: Wtop, y0: 0, y1: 1.15 }, g.inset(null, 12, 14, 46, 62));
+      const model = rateModel(p.beamEnergy, p.angle), rateOf = model.f;   // this beam and angle
       const step = Wtop > 4 ? 1 : 0.5;
       g.axes(v, { x: { step, labels: step, decimals: step < 1 ? 1 : 0, title: 'debris mass (GeV/c²)' },
                   y: { labels: false, title: 'electron count rate' }, frame: 'box' });
       g.area(v, rateOf, { fill: 'series1', alpha: 0.12, x0: 0.8, x1: Wtop });
       g.plot(v, rateOf, { color: 'series1', width: 2.5, x0: 0.8, x1: Wtop, samplesPerPx: 4 });
       g.region('count rate plot', v.rect);
+      for (const k of model.pk) {                       // a peak too tall for the card: a double-slash break near its top
+        if (!k.cut) continue;
+        const bx = v.x(k.m), by = v.y(PEAK_TOP) + 12;
+        g.rect(bx - 4, by - 4, 8, 8, { fill: PAL.card });
+        g.line(bx - 4, by - 2, bx + 4, by - 6, { color: 'ink', width: 1.5 });
+        g.line(bx - 4, by + 6, bx + 4, by + 2, { color: 'ink', width: 1.5 });
+      }
       const ex = v.x(MP), ey = v.y(rateOf(MP)), dx = v.x(M_DELTA), dy = v.y(rateOf(M_DELTA));
-      g.label('elastic', ex + 6, ey + 2, { anchor: 'w', size: 12, color: 'inkMid' });
       g.label('Δ', dx, dy - 4, { anchor: 's', size: 13, color: 'inkMid' });
-      g.region('elastic peak', { x: ex - 8, y: ey - 4, w: 16, h: v.y(0) - ey + 4 });
+      const tw = 46, x08 = v.x(0.8), pxPerW = (v.x(Wtop) - x08) / (Wtop - 0.8);
+      let top = v.y(0);                                 // the elastic label sits above the curve and the Δ label it would cross
+      for (let px = ex + 4; px <= ex + 8 + tw; px += 1) top = Math.min(top, v.y(rateOf(0.8 + (px - x08) / pxPerW)));
+      if (dx - 6 <= ex + 8 + tw) top = Math.min(top, dy - 18);
+      const ly = Math.max(v.rect.y + 8, Math.min(ey + 2, top - 9));
+      if (ly < ey - 14) g.line(ex + 5, ly + 4, ex + 1, ey - 3, { color: 'inkMid', width: 1, dash: [2, 2] });
+      g.label('elastic', ex + 6, ly, { anchor: 'w', size: 12, color: 'inkMid' });
+      const eTop = Math.min(ey, v.y(0) - 14);
+      g.region('elastic peak', { x: ex - 8, y: eTop - 4, w: 16, h: v.y(0) - eTop + 4 });
       g.region('delta bump', { x: dx - 10, y: dy - 22, w: 20, h: v.y(0) - dy + 22 });
       if (g.pickArea) g.pickArea('mass', v.rect, { view: v, axis: 'x', snap: 0.05 });
 
