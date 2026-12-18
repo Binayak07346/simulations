@@ -5948,11 +5948,25 @@ Kit.sim({
     trace(g, s, p, q, kit) {
       const tut = kit.tutor || {};
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the card's own light ground
-      const yr = yRange(q.shiftQ), top = Math.max(0.05, 0.2 * yr), tk = TICK[yr];
-      const dec = yr <= 0.3 ? 2 : yr <= 2.5 ? 1 : 0;
+      // one fixed fringe axis for every setting (+0.3 to -1.8 fringe); deeper dips are clipped at the bottom edge and marked
+      const yr = 1.8, top = 0.3, yLo = -yr;
       const v = g.view({ x0: 0, x1: 360, y0: -yr, y1: top }, g.inset(null, 14, 16, 46, 62));
       g.axes(v, { x: { labels: [0, 90, 180, 270, 360], grid: 45, title: 'table angle (°)', decimals: 0 },
-                  y: { step: tk, labels: tk, grid: tk, title: 'fringe position (fringes)', decimals: dec } });
+                  y: { step: 0.2, labels: 0.4, grid: 0.2, title: 'fringe position (fringes)', decimals: 1 } });
+      // a zig-zag break along the bottom edge over each stretch of a curve that runs below the axis
+      const breaks = (fn, a, b, color, alpha) => {
+        const yb = v.y(yLo), runs = []; let r0 = null;
+        for (let t = a; t <= b + 1e-9; t += 0.5) {
+          const under = fn(t) < yLo;
+          if (under && r0 === null) r0 = t;
+          if ((!under || t + 0.5 > b + 1e-9) && r0 !== null) { runs.push([r0, under ? t : t - 0.5]); r0 = null; }
+        }
+        for (const [u0, u1] of runs) {
+          const X0 = v.x(u0), X1 = Math.max(v.x(u1), X0 + 8);
+          let x = X0, up = true;
+          while (x < X1 - 1e-6) { const nx = Math.min(X1, x + 4); g.line(x, yb - (up ? 0 : 6), nx, yb - (up ? 6 : 0), { color, width: 2, alpha }); x = nx; up = !up; }
+        }
+      };
       g.region('fringe graph', v.rect);
 
       // the observed limit: a band of ±0.02 fringe
@@ -5968,27 +5982,55 @@ Kit.sim({
       if (K && K.p && K.s && K.s.visited) {
         const kf = (t) => phys(K.p.windSpeed, K.p.armLength, t).fringeNow;
         const ks = kit.keptStyle || { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 };
-        for (const [a, b] of runsOf(K.s.visited)) g.plot(v, kf, Object.assign({}, ks, { x0: Math.min(a, 359.5), x1: Math.min(360, Math.max(b, a + 0.5)) }));
+        for (const [a, b] of runsOf(K.s.visited)) { g.plot(v, kf, Object.assign({}, ks, { x0: Math.min(a, 359.5), x1: Math.min(360, Math.max(b, a + 0.5)) })); breaks(kf, a, b, ks.color || 'neutral', ks.alpha ?? 0.6); }
         if (g.drewKept) g.drewKept(v.rect);
       }
 
       const f = (t) => phys(p.windSpeed, p.armLength, t).fringeNow;
-      if (tut.fullCurve || (!kit.free && kit.step === 7)) g.plot(v, f, { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6, x0: 0, x1: 360 });
+      if (tut.fullCurve || (!kit.free && kit.step === 7)) { g.plot(v, f, { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6, x0: 0, x1: 360 }); breaks(f, 0, 360, 'neutral', 0.6); }
       // the prediction, generated over the angles this run has swept
-      for (const [a, b] of runsOf(s.visited)) g.plot(v, f, { color: 'primary', width: 2.5, x0: Math.min(a, 359.5), x1: Math.min(360, Math.max(b, a + 0.5)) });
+      for (const [a, b] of runsOf(s.visited)) { g.plot(v, f, { color: 'primary', width: 2.5, x0: Math.min(a, 359.5), x1: Math.min(360, Math.max(b, a + 0.5)) }); breaks(f, a, b, 'primary', 1); }
 
+      // a label's spot: the first candidate inside the plot that the curve (over the whole turn) does not cross
+      const spot = (text, cands) => {
+        const R = v.rect, bw = text.length * 6.5 + 4, bh = 17;
+        const boxOf = ([x, y, a]) => a === 'n' ? { x: x - bw / 2, y, w: bw, h: bh } : a === 's' ? { x: x - bw / 2, y: y - bh, w: bw, h: bh }
+          : a === 'w' ? { x, y: y - bh / 2, w: bw, h: bh } : { x: x - bw, y: y - bh / 2, w: bw, h: bh };
+        const fit = ([x, y, a]) => [x, a === 'n' ? Math.min(Math.max(y, R.y), R.y + R.h - bh) : a === 's' ? Math.min(Math.max(y, R.y + bh), R.y + R.h)
+          : Math.min(Math.max(y, R.y + bh / 2), R.y + R.h - bh / 2), a];
+        const clear = (b) => {
+          if (b.x < R.x + 2 || b.x + b.w > R.x + R.w - 2 || b.y < R.y || b.y + b.h > R.y + R.h) return false;
+          let prev = null;
+          for (let X = b.x - 3; X <= b.x + b.w + 3; X += 2) {
+            const Y = v.y(Math.max(yLo, f((X - R.x) / v.sx)));
+            const lo = prev === null ? Y : Math.min(prev, Y), hi = prev === null ? Y : Math.max(prev, Y);
+            if (hi >= b.y - 3 && lo <= b.y + b.h + 3) return false;
+            prev = Y;
+          }
+          return true;
+        };
+        return cands.map(fit).find((c) => clear(boxOf(c))) || null;
+      };
       // name the curve: a still label in its colour, low in the middle, clear of the curve's dips at 90° and 270°
-      g.label('ether prediction', v.x(180), v.y(-0.97 * yr), { anchor: 's', size: 12, color: 'primary', avoid: true });
+      // (on large shifts, whose dips fill the bottom, it moves up over a dip, or else to the strip above the band, where the curve never goes)
+      const ep = spot('ether prediction', [[v.x(180), v.y(-0.97 * yr), 's'], [v.x(270), v.y(-0.45), 'n'], [v.x(90), v.y(-0.45), 'n'], [v.x(270), v.y(-0.9), 'n']])
+        || [v.x(250), v.y(OBS) - 4, 's'];
+      g.label('ether prediction', ep[0], ep[1], { anchor: ep[2], size: 12, color: 'primary', avoid: true });
 
       // the event: the full shift at a quarter turn, kept on the trace
       if (q.shiftQ > 1e-3) {
         const qa = s.visited[90] ? 90 : (s.visited[270] ? 270 : null);
         if (qa !== null) {
-          g.dot(v.x(qa), v.y(-q.shiftQ), 5, 'primary');
-          g.label('quarter turn', v.x(qa), v.y(-q.shiftQ) + 8, { anchor: 'n', size: 12, color: 'primary', avoid: true });
+          const qClip = -q.shiftQ < yLo, qY = v.y(Math.max(yLo, -q.shiftQ));
+          g.dot(v.x(qa), qY, 5, 'primary');
+          const QX = v.x(qa), sd = qa === 90 ? 1 : -1, sa = qa === 90 ? 'w' : 'e';
+          const ia = qa === 90 ? 'e' : 'w';
+          const qt = spot('quarter turn', [[QX, qY + 8, 'n'], [QX, qY - 10, 's'], [QX + sd * 12, qY, sa], [QX + sd * 18, qY - 10, sa], [QX + sd * 26, qY - 16, sa],
+                                           [QX - sd * 12, qY, ia], [QX - sd * 18, qY - 10, ia], [QX, qY - 24, 's'], [QX + sd * 36, qY - 24, sa]]);
+          if (qt) g.label('quarter turn', qt[0], qt[1], { anchor: qt[2], size: 12, color: 'primary', avoid: true });
         }
       }
-      const X = v.x(q.angleDeg), Y = v.y(q.fringeNow);
+      const X = v.x(q.angleDeg), Y = v.y(Math.max(yLo, q.fringeNow));
       g.dot(X, Y, 5, 'primary', true);
       g.region('current angle dot', { x: X - 10, y: Y - 10, w: 20, h: 20 });
     }

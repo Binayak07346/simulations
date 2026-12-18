@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A crystal of N atoms on a copper heat bath. Each atom glows more strongly the more quanta hν it holds, and a spark runs up from the bath and a ring flashes when it takes a quantum (orange), or a spark runs down when it gives one back (blue). Beside the crystal, a glass gauge shows the total energy E. The gauge runs from 0 to twice the expected mean energy, or to 6 hν when the crystal is very cold. A dashed line marks the running mean U and a shaded band marks ±σ<sub>E</sub>, both built from the record; their values are in the Readouts. The graph card plots heat capacity per oscillator against T/θ<sub>E</sub>, with Einstein's curve and one dot for each run.</dd>
   <dt>Controls</dt><dd>Number of oscillators sets N, from 10 to 2000. Bath temperature sets T, from 30 K to 900 K, for a model solid whose Einstein temperature θ<sub>E</sub> = hν/k<sub>B</sub> is 300 K. Changing either control starts a new run, paused at its start. ▶ Play runs the exchange of quanta.</dd>
-  <dt>Measured</dt><dd>Each Monte Carlo step picks a random atom and tries to add or remove one quantum (Metropolis rule). One sweep is N attempts. After a 10-sweep warm-up, every step's total energy goes into the record. U and σ<sub>E</sub> come from the record, and C<sub>V</sub> = σ<sub>E</sub>²/(k<sub>B</sub>T²). A run records 1200 sweeps. The measured values carry statistical error that shrinks as the record grows.</dd>
+  <dt>Measured</dt><dd>Each Monte Carlo step picks a random atom and lets it settle with the bath: its new number of quanta n is drawn with the Boltzmann chance, and it takes in or gives back the difference one quantum at a time (heat-bath rule). One sweep is N steps. After a 10-sweep warm-up, every step's total energy goes into the record. U and σ<sub>E</sub> come from the record, and C<sub>V</sub> = σ<sub>E</sub>²/(k<sub>B</sub>T²). A run records 1200 sweeps. The measured values carry statistical error that shrinks as the record grows.</dd>
 </dl></div>
     </div>
   </div>
@@ -1856,7 +1856,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li>How the spread of the energy depends on the bath temperature.</li>
 <li>How the spread in hν, and the spread as a share of the mean, depend on the number of oscillators.</li>
 <li>How a heat capacity can be read from the energy's noise alone.</li>
-<li>How a simple rule for trading single quanta keeps the crystal at the bath's temperature.</li>
+<li>How a simple rule for trading quanta with the bath keeps the crystal at the bath's temperature.</li>
 </ul></div>
 <div class="fig f0">
 <svg viewBox="0 0 300 190" role="img" aria-label="A grid of atoms on a copper heat bath, some glowing orange, one with an orange ring and one with a blue ring, and a glass energy gauge beside the crystal with a level, a dashed mean line and a shaded band">
@@ -1936,7 +1936,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td><b>Speed</b></td><td>How fast the run plays on screen. The physics is unchanged.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Fixed: θ<sub>E</sub> = hν/k<sub>B</sub> = 300 K. Energies count quanta hν above the lowest level. A run warms up for 10 sweeps, then records 1200 sweeps; one sweep is N attempted exchanges.</p>
+<p class="ps-note">Fixed: θ<sub>E</sub> = hν/k<sub>B</sub> = 300 K. Energies count quanta hν above the lowest level. A run warms up for 10 sweeps, then records 1200 sweeps; one sweep is N exchange steps.</p>
 </section>
 
 <!-- ============ 03 · THE ENERGY NEVER SETTLES ============ -->
@@ -1963,15 +1963,15 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <circle cx="70" cy="74" r="6" class="es-warm" fill="#f59e0b"/>
   <path d="M80,70 C96,64 96,56 82,52" fill="none" class="es-warm-s" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#es1-up)"/>
   <path d="M60,78 C44,86 44,96 58,100" fill="none" class="es-blue-s" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#es1-dn)"/>
-  <text x="150" y="50" font-size="10" class="es-warm-t" fill="#f59e0b">step up: +1 quantum</text>
-  <text x="150" y="63" font-size="10" class="es-warm-t" fill="#f59e0b">accepted with chance e<tspan font-size="7.5" dy="-4">−x</tspan></text>
-  <text x="150" y="100" font-size="10" class="es-blue-t" fill="#60a5fa">step down: −1 quantum</text>
-  <text x="150" y="113" font-size="10" class="es-blue-t" fill="#60a5fa">accepted whenever n &gt; 0</text>
+  <text x="150" y="50" font-size="10" class="es-warm-t" fill="#f59e0b">step up: quanta taken in</text>
+  <text x="150" y="63" font-size="10" class="es-warm-t" fill="#f59e0b">when the new n is higher</text>
+  <text x="150" y="100" font-size="10" class="es-blue-t" fill="#60a5fa">step down: quanta back</text>
+  <text x="150" y="113" font-size="10" class="es-blue-t" fill="#60a5fa">when the new n is lower</text>
   <text x="150" y="140" font-size="10" fill="currentColor">x = hν/(k<tspan font-size="7" dy="2">B</tspan><tspan dy="-2">T) = θ</tspan><tspan font-size="7" dy="2">E</tspan><tspan dy="-2">/T</tspan></text>
 </svg>
-<div class="cap">One atom's ladder, rungs hν apart. Each step tries one rung up or one rung down, with equal odds.</div>
+<div class="cap">One atom's ladder, rungs hν apart. Each step puts the atom on a fresh rung; the quanta between its old and new rungs pass one at a time.</div>
 </div>
-<p class="ps-p">Each Monte Carlo step picks a random atom. A step down is accepted whenever the atom holds a quantum. A step up costs hν, so it is accepted with chance e<sup>−x</sup>, where x = θ<sub>E</sub>/T. This rule leaves each atom holding n quanta with the Boltzmann probability:</p>
+<p class="ps-p">Each Monte Carlo step picks a random atom and lets it settle with the bath. Each rung up costs hν, so each is e<sup>−x</sup> times as likely as the one below it, where x = θ<sub>E</sub>/T: the atom lands on rung n with the Boltzmann probability, and takes in or gives back the quanta that differ:</p>
 <div class="board"><div class="ps-eqn"><i>P</i>(<i>n</i>) ∝ e<sup>−<i>nx</i></sup></div><div class="cap">The chance an atom holds n quanta in a bath at T.</div></div>
 <p class="ps-p">So the total E = hν·Σn keeps jumping about its mean U. The steps are not real time: the display is slowed so single exchanges can be followed. After a 10-sweep warm-up, E is recorded after every step.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run 50 oscillators at 300 K and keep your eyes on the gauge. <span class="ps-watch">Watch for: the cyan level jumping up and down around the dashed line, never coming to rest.</span></div><button type="button" class="shell-btn seesim" data-show="jitter">▶ Show me in the sim</button></div>
@@ -1983,7 +1983,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">For any system in equilibrium with a bath, the spread of its energy is set by its heat capacity:</p>
 <div class="board"><div class="ps-eqn">σ<sub><i>E</i></sub><sup>2</sup> = <i>k</i><sub>B</sub><i>T</i><sup>2</sup><i>C</i><sub><i>V</i></sub></div><div class="cap">True for any system in a bath, large or small.</div></div>
 <p class="ps-p">Why: with β = 1/(k<sub>B</sub>T), the mean energy is U = −∂ln Z/∂β, and one more derivative gives ∂U/∂β = −σ<sub>E</sub><sup>2</sup>. Since C<sub>V</sub> = ∂U/∂T = −k<sub>B</sub>β<sup>2</sup>∂U/∂β, the result follows. Nothing assumes independent parts or a large system.</p>
-<p class="ps-p">Read backwards, C<sub>V</sub> = σ<sub>E</sub><sup>2</sup>/(k<sub>B</sub>T<sup>2</sup>). The sim never heats the crystal, yet it finds a heat capacity from the noise alone: the Heat capacity ratio readout, and the dot on the graph once 100 sweeps are recorded. Einstein's model predicts, per oscillator:</p>
+<p class="ps-p">Read backwards, C<sub>V</sub> = σ<sub>E</sub><sup>2</sup>/(k<sub>B</sub>T<sup>2</sup>). The sim never heats the crystal, yet it finds a heat capacity from the noise alone: the Heat capacity ratio readout, and the dot on the graph once 300 sweeps are recorded. Einstein's model predicts, per oscillator:</p>
 <div class="board"><div class="ps-eqn"><i>C</i><sub><i>V</i></sub>/(<i>Nk</i><sub>B</sub>) = <i>x</i><sup>2</sup>e<sup><i>x</i></sup>/(e<sup><i>x</i></sup> − 1)<sup>2</sup>, &nbsp; <i>x</i> = θ<sub><i>E</i></sub>/<i>T</i></div><div class="cap">Einstein's curve: 0.92 at T = θ<sub>E</sub> = 300 K.</div></div>
 <div class="fig f2">
 <svg viewBox="0 0 300 165" role="img" aria-label="Einstein's heat capacity per oscillator against T over theta E, rising from near zero to close to 1, with points marked 0.17 at 60 K and 0.92 at 300 K">
@@ -2026,7 +2026,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>60 K</td><td>0.2</td><td>0.17</td><td>0.41</td><td>0.6</td></tr>
 </tbody>
 </table>
-<p class="ps-p">At 60 K one quantum costs hν = 5 k<sub>B</sub>T, so a step up succeeds with chance e<sup>−5</sup> ≈ 0.007. Nearly every atom sits on its lowest rung, exchanges are about 55 times rarer than at 300 K, and the crystal can barely take up heat. Its energy barely wanders: the noise and the heat capacity are one property.</p>
+<p class="ps-p">At 60 K one quantum costs hν = 5 k<sub>B</sub>T, so an atom settling with the bath comes away holding a quantum with chance e<sup>−5</sup> ≈ 0.007. Nearly every atom sits on its lowest rung, quanta pass about 60 times less often than at 300 K, and the crystal can barely take up heat. Its energy barely wanders: the noise and the heat capacity are one property.</p>
 <p class="ps-p">At 900 K a quantum is only a third of k<sub>B</sub>T, and the classical result returns.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Cool the bath to 60 K, with 50 oscillators. <span class="ps-watch">Watch for: nearly every atom dark, rings only now and then, and Spread in quanta settling near 0.6 (it is about 6.8 at 300 K).</span></div><button type="button" class="shell-btn seesim" data-show="cold" data-live="Heat capacity ratio=#ro-cv|Spread in quanta=#ro-spread">▶ Show me in the sim</button></div>
 </section>
@@ -5714,15 +5714,15 @@ window.Kit = (function () {
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
 window.__SIM_MANIFEST = {"title":"Einstein Solid Fluctuations","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"oscillators","type":"slider","label":"Number of oscillators","quantity":"number","min":10,"max":2000,"step":10,"default":50,"decimals":0,"unit":"","help":"Sets how many atoms (oscillators) the crystal holds, 10 to 2000.","group":"The crystal","info":"Sets how many atoms the crystal holds","domId":"p-oscillators"},{"id":"bathT","type":"slider","label":"Bath temperature","quantity":"temperature","min":30,"max":900,"step":10,"default":300,"decimals":0,"unit":"K","help":"Sets the bath temperature; the Einstein temperature of this solid is 300 K.","group":"The bath","info":"Sets how hot the bath is","domId":"p-bathT"}],"readouts":[{"id":"cv","label":"Heat capacity ratio","key":"cvMeasured","decimals":2,"unit":"","highlight":true,"domId":"ro-cv","rowId":"row-cv"},{"id":"spread","label":"Spread in quanta","key":"sigmaE","decimals":1,"unit":"","domId":"ro-spread","rowId":"row-spread"},{"id":"ratio","label":"Spread vs classical spread","key":"ratio","decimals":2,"unit":"","from":2,"domId":"ro-ratio","rowId":"row-ratio"},{"id":"rel","label":"Spread as share of mean","key":"relSpread","decimals":3,"unit":"","from":5,"domId":"ro-rel","rowId":"row-rel"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"oscillators":50,"bathT":300},"restart":true,"pause":true},{"set":{"oscillators":50,"bathT":300},"restart":true,"pause":true},{"set":{"oscillators":50,"bathT":300},"play":true,"try":["bathT"]},{"set":{}},{"set":{"oscillators":50,"bathT":300},"restart":true,"pause":true},{"set":{"oscillators":50,"bathT":300},"play":true,"try":["oscillators"]},{"set":{}},{"set":{}}],"audit":null,"tutor":[{"id":"hideCurve","type":"toggle","default":false,"what":"hides Einstein's heat-capacity curve on the graph"}],"keep":{"canvas":"scene","readouts":["spread","cv"]},"parts":[{"name":"heat bath","label":"heat bath","what":"The large block under the crystal, labelled with its temperature; it trades energy quanta with the crystal and stays at that temperature."},{"name":"crystal","label":"crystal","what":"A grid of atoms, one cell per oscillator, sitting on the bath; its total energy is the system's energy E."},{"name":"one atom","label":"an atom","what":"A single oscillator cell that glows brighter the more energy quanta hν it currently holds."},{"name":"energy gauge","label":"energy gauge","what":"A tall column beside the crystal showing its total energy, scaled from zero to twice the mean energy."},{"name":"gauge level","label":"gauge level","what":"The moving level in the gauge, marking the crystal's total energy E at this instant."},{"name":"spread band","label":"spread band","what":"The shaded band of plus and minus one standard deviation σ_E around the mean, built from the recorded energies."},{"name":"running mean","label":"running mean","what":"The dashed line on the gauge marking the running average energy U of the record so far."},{"name":"heat capacity graph","label":"heat capacity graph","what":"Inset graph of heat capacity per oscillator, in units of k_B, against temperature over the Einstein temperature."},{"name":"Einstein curve","label":"Einstein curve","what":"The line on the inset showing Einstein's predicted heat capacity per oscillator at each temperature."},{"name":"measured dot","label":"measured dot","what":"A dot on the inset giving the heat capacity calculated from the measured energy noise of a run."},{"name":"temperature marker","label":"temperature marker","what":"A marker on the inset's temperature axis showing where the current bath temperature sits relative to the Einstein temperature."}],"state":[{"key":"energyNow","meaning":"crystal's total energy right now","unit":"hν"},{"key":"top","meaning":"top of the energy gauge, twice the expected mean energy","unit":"hν"},{"key":"measuredReady","meaning":"whether enough record exists for measured values","unit":""},{"key":"meanU","meaning":"measured running mean energy U","unit":"hν"},{"key":"sigmaE","meaning":"measured energy spread σ_E","unit":"hν"},{"key":"relSpread","meaning":"measured spread as a share of mean energy, σ_E/U","unit":""},{"key":"ratio","meaning":"measured spread over classical spread, σ_E/(k_B·T·√N)","unit":""},{"key":"cvMeasured","meaning":"heat capacity per oscillator from the noise, in units of k_B","unit":""},{"key":"recordSweeps","meaning":"number of sweeps recorded so far","unit":""},{"key":"settled","meaning":"whether the measured values have settled","unit":""},{"key":"runEnded","meaning":"whether the current run has finished","unit":""},{"key":"quantaIn","meaning":"count of quanta passed from bath into crystal","unit":""},{"key":"quantaOut","meaning":"count of quanta passed from crystal back to bath","unit":""},{"key":"exchanges","meaning":"total count of quantum exchanges with the bath","unit":""},{"key":"litShare","meaning":"fraction of atoms holding at least one quantum","unit":""},{"key":"meanExpected","meaning":"exact Einstein-model mean energy U","unit":"hν"},{"key":"sigmaExpected","meaning":"exact Einstein-model energy spread σ_E","unit":"hν"},{"key":"relExpected","meaning":"exact relative spread σ_E/U","unit":""},{"key":"cvEinstein","meaning":"Einstein heat capacity per oscillator, in units of k_B","unit":""},{"key":"ratioExpected","meaning":"exact ratio σ_E/(k_B·T·√N)","unit":""},{"key":"tOverThetaE","meaning":"bath temperature over Einstein temperature","unit":""},{"key":"oscillators","meaning":"number of oscillators in the crystal","unit":""},{"key":"bathTemperature","meaning":"bath temperature","unit":"K"},{"key":"dotsKept","meaning":"number of measured dots kept on the inset","unit":""},{"key":"kept","meaning":"whether this run's dot has been kept on the inset","unit":""}]};
-// Einstein solid in a heat bath: N independent oscillators (levels n·hν), Metropolis exchange of single quanta
-// with a bath at T. θ_E = hν/k_B = 300 K. Energies in units of hν, heat capacity in units of k_B.
+// Einstein solid in a heat bath: N independent oscillators (levels n·hν); each step one atom settles with the bath at T
+// (heat-bath rule: its n is drawn afresh from P(n) ∝ e^{-nx}, the difference passing one quantum at a time). θ_E = hν/k_B = 300 K. Energies in units of hν, heat capacity in units of k_B.
 const THETA = 300;            // Einstein temperature (K)
 const RATE = 40;              // Monte Carlo sweeps per simulated second (display pace; MC steps are not real time)
 const WARM = 10;              // warm-up sweeps before the record starts
 const RUN_SWEEPS = 1200;      // one run's record length (sweeps)
 const SETTLE = 300;           // record sweeps after which the result has roughly settled
-const DOT_FROM = 100;         // record sweeps before a run puts its dot on the graph
-const SPARK_LIFE = 0.2, SPARK_MAX = 24;
+const DOT_FROM = SETTLE;      // record sweeps before a run puts its dot on the graph (many correlation times)
+const SPARK_LIFE = 0.2, SPARK_MAX = 24, SPARK_GAP = 0.05;   // quanta of one step leave 0.05 s apart
 const PAL = { slab: { dark: '#1b2433', light: '#263244' }, card: { dark: '#f4f6f9', light: '#f4f6f9' } };
 let RUN = 0;
 const DOTS = [];              // one dot per run (kept across runs): { run, tau, cv }
@@ -5777,12 +5777,12 @@ Kit.sim({
     const k = Math.floor(s.acc); s.acc -= k;
     for (let j = 0; j < k; j++) {
       const i = Math.floor(rand(s) * N);
-      if (rand(s) < 0.5) {                                     // try to add one quantum
-        if (rand(s) < pUp) { s.n[i]++; s.E++; s.quantaIn++; s.sparks.push({ i, up: true, t: s.t }); }
-      } else if (s.n[i] > 0) {                                  // try to remove one quantum
-        s.n[i]--; s.E--; s.quantaOut++; s.sparks.push({ i, up: false, t: s.t });
-      }
-      if (s.sparks.length > SPARK_MAX) s.sparks.shift();
+      let nNew = 0; while (nNew < 200 && rand(s) < pUp) nNew++;     // the atom settles with the bath: P(n) ∝ e^{-nx}
+      const d = nNew - s.n[i], up = d > 0;
+      for (let j = 0; j < Math.abs(d); j++) s.sparks.push({ i, up, t: s.t + j * SPARK_GAP });   // one spark per quantum
+      if (up) s.quantaIn += d; else s.quantaOut -= d;
+      s.n[i] = nNew; s.E += d;
+      while (s.sparks.length > SPARK_MAX) s.sparks.shift();
       s.steps++;
       if (s.steps > WARM * N) { s.rec++; s.sumE += s.E; s.sumE2 += s.E * s.E; }
     }
@@ -5854,7 +5854,7 @@ Kit.sim({
       g.region('one atom', { x: c0[0] - cell / 2, y: c0[1] - cell / 2, w: cell, h: cell });
       // sparks: a ring at each atom that has just taken (orange) or given back (blue) one quantum
       for (const sp of s.sparks) {
-        const age = s.t - sp.t; if (age > SPARK_LIFE || sp.i >= s.N) continue;
+        const age = s.t - sp.t; if (age < 0 || age > SPARK_LIFE || sp.i >= s.N) continue;
         const f = age / SPARK_LIFE, c = centre(sp.i);
         // the quantum itself, travelling between the bath's top face and the atom (up: taken in, down: given back)
         const yB = slab.y + slab.h, yS = sp.up ? yB + (c[1] - yB) * f : c[1] + (yB - c[1]) * f;

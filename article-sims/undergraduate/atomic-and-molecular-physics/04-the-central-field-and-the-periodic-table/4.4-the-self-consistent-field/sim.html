@@ -5778,7 +5778,7 @@ function runClock(s, dt, kit) {
   const A = RUNS[s.start], L1 = A.K * ROUND + HOLD;
   if (!s.phase2 && s.t >= L1) {
     const replay = !(kit.tutor && kit.tutor.replay === false);
-    if (replay) s.phase2 = true;
+    if (replay) { s.phase2 = true; if (kit && kit.setQuiet) kit.setQuiet('start', s.other); }
     else { s.t = L1; s.ended = true; kit.pause(); return; }
   }
   if (s.phase2) {

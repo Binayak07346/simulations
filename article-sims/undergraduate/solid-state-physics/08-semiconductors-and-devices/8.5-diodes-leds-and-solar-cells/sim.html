@@ -5882,8 +5882,8 @@ Kit.sim({
       }
       ctx.restore();
 
-      g.label('p side · holes ○', X(-3.5), top - 8, { anchor: 's', size: 14, color: 'ink' });
-      g.label('n side · electrons ●', X(3.5), top - 8, { anchor: 's', size: 14, color: 'ink' });
+      g.label('p side', X(-3.5), top - 8, { anchor: 's', size: 14, color: 'ink' });
+      g.label('n side', X(3.5), top - 8, { anchor: 's', size: 14, color: 'ink' });
 
       // the lamp hanging above, its light falling on the junction
       const hoodTop = Y(3.8), hoodBot = Y(LAMP_Y);
@@ -5959,12 +5959,15 @@ Kit.sim({
       g.label('light part ' + fmtA(-ph.IL), X(-1.1), Y(-1.72), { anchor: 'n', size: 13, color: 'warm', backing: true });
       g.label('diode part ' + fmtA(ph.Id), X(1.1), Y(-1.72), { anchor: 'n', size: 13, color: 'primary', backing: true });
 
-      g.key([
+      const kb = g.key([
         { text: 'diode current', color: 'primary', mark: 'dot' },
         { text: 'light-made pairs', color: 'warm', mark: 'dot' },
+        { text: 'electron (filled)', color: 'ink', mark: 'dot' },
+        { text: 'hole (open)', color: 'bg', mark: 'dot' },
         { text: 'junction field', color: 'secondary', mark: 'arrow' },
         { text: 'current direction', color: 'good', mark: 'arrow' }
       ]);
+      if (kb) g.circle(kb.x + 20, kb.y + 15 + 3 * 18, 5, { color: 'ink', width: 2 });   // the hole row's open ring
 
       // named parts
       g.region('junction', { x: X(-4.9), y: top - 26, w: 9.8 * u, h: hgt + 26 });

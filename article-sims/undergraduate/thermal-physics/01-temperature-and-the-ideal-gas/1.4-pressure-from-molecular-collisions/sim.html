@@ -2034,7 +2034,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">At v and at 2v: spikes twice as tall and twice as close; the teal average is four times higher.</div>
 </div>
-<p class="ps-note">The graph’s force axis and the teal arrow’s scale resize with the settings. Compare the numbers and the spike spacing, not heights on screen.</p>
+<p class="ps-note">The graph’s force axis (0 to 80 × 10⁻¹⁹ N) and the teal arrow keep one scale for every setting, so heights and lengths can be compared; a force beyond 80 × 10⁻¹⁹ N is cut at the edge with a break mark.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>One molecule at 1000 m/s in the 10 cm box. <span class="ps-watch">Watch for: longer kick arrows, spikes about 0.35 ms apart (twice as close as at 500 m/s), and Average force near 1.55, four times 0.39.</span></div><button type="button" class="shell-btn seesim" data-show="fast" data-live="Average force=#ro-favg">▶ Show me in the sim</button></div>
 </section>
 
@@ -5739,6 +5739,7 @@ const WIN = 4;                 // ms: the graph's rolling window
 const BIN = 0.02;              // ms: spike width on the graph (display only; the area is the impulse)
 const FLASH = 0.08;            // ms: how long a hit's flash and kick arrow show
 const U = 1e-19;               // N: force unit of the readouts
+const F_TOP = 80;              // 1e-19 N: top of the force graph and longest average-force arrow, the same for every setting
 const PAL = { card: { dark: '#f6f8fb', light: '#f8fafc' } };   // the graph card's light ground, in every theme
 
 function mulberry(seed) {
@@ -5794,7 +5795,7 @@ function build(p) {
   for (const m of mols) { const h = 2 * M * m.av / (BIN * 1e-3) / U; hMax = Math.max(hMax, h); h2 += h * h; rate += m.av / (2 * L); }
   const lam = rate * BIN * 1e-3, hRms = Math.sqrt(h2 / N);
   const peak = Math.max(hMax, fPred + 3 * Math.sqrt(lam) * hRms);
-  return { t: 0, N, L, vr, mols, fPred, yMax: niceUp(1.15 * peak), fScale: niceUp(1.4 * fPred), rtTyp: 2 * L / (vr / Math.sqrt(3)) * 1e3 };
+  return { t: 0, N, L, vr, mols, fPred, yMax: F_TOP, fScale: F_TOP / 1.25, rtTyp: 2 * L / (vr / Math.sqrt(3)) * 1e3 };
 }
 
 function spikes(s, t0, t1) {
@@ -5818,6 +5819,25 @@ function bounces(p0, vel, W, tA, tB, out) {
 }
 const tickFmt = (y) => (y === 0 ? '0' : String(+(+y).toPrecision(3)));
 const keptStyle = (kit) => Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
+function breakMark(g, x, y, h) {
+  g.line(x - h / 2, y + h, x + h / 2, y - h, { color: '#ffffff', width: 7 });
+  g.line(x - h / 2 - 3, y + h, x + h / 2 - 3, y - h, { color: '#334155', width: 1.8 });
+  g.line(x - h / 2 + 3, y + h, x + h / 2 + 3, y - h, { color: '#334155', width: 1.8 });
+}
+function zigTop(g, xa, xb, y, col) {
+  if (xb - xa < 6) { const c = (xa + xb) / 2; xa = c - 3; xb = c + 3; }
+  const pts = []; for (let x = xa, k = 0; x <= xb + 0.01; x += 3, k++) pts.push([Math.min(x, xb), y + (k % 2 ? 4 : 0)]);
+  g.path(pts, { color: '#ffffff', width: 4 }); g.path(pts, { color: col, width: 1.8 });
+}
+function clipRuns(xs, over, gap) {
+  const runs = []; let a = null, b = null;
+  for (let i = 0; i < xs.length; i++) {
+    if (!over[i]) continue;
+    if (a !== null && xs[i][0] - b <= gap) b = xs[i][1]; else { if (a !== null) runs.push([a, b]); a = xs[i][0]; b = xs[i][1]; }
+  }
+  if (a !== null) runs.push([a, b]);
+  return runs;
+}
 const formulaOn = (kit) => { const tu = kit.tutor || {}; return tu.formula !== false && (kit.free || kit.step >= 6); };
 
 Kit.sim({
@@ -5910,10 +5930,11 @@ Kit.sim({
       const kickBox = g.region('kick arrows', { x: XRp + wt, y: YT, w: v.len(0.035), h: YB - YT });
       k2.callout(g, 'kick 2mv_x', { x: kickBox.x, y: YT, w: kickBox.w, h: 12 }, { side: 'ne' });
 
-      // the running-average force: a thick arrow on the wall, on its own scale
+      // the running-average force: a thick arrow on the wall, one fixed scale for every setting (beyond F_TOP: cut, with a break mark)
       const FA = v.len(0.065), ym = (YT + YB) / 2;
       const len = Math.min(1.25, q.fAvg / s.fScale) * FA;
       if (len > 1) g.arrow(xOut, ym, xOut + len, ym, { color: 'primary', width: 6, head: 16 });
+      if (q.fAvg / s.fScale > 1.25) breakMark(g, xOut + len - 40, ym, 9);
       if (formulaOn(kit)) {
         const lp = Math.min(1.25, s.fPred / s.fScale) * FA;
         g.line(xOut + lp, ym - 14, xOut + lp, ym + 14, { color: 'neutral', width: 2, dash: [4, 3] });
@@ -5922,6 +5943,7 @@ Kit.sim({
       if (kq && isFinite(kq.fAvg)) {
         const kl = Math.min(1.25, kq.fAvg / s.fScale) * FA, yk = ym - 26;
         if (kl > 1) g.arrow(xOut, yk, xOut + kl, yk, Object.assign({}, keptStyle(kit), { width: 3 }));
+        if (kq.fAvg / s.fScale > 1.25) breakMark(g, xOut + kl - 34, yk, 6);
         g.drewKept({ x: xOut, y: yk - 8, w: Math.max(kl, 20) + 14, h: 16 });
       }
       g.label('F_{avg} = ' + kit.fmt(q.fAvg, 1) + ' ×10⁻¹⁹ N', xOut + 6, ym + 16, { anchor: 'nw', backing: true, size: 13 });
@@ -5975,6 +5997,12 @@ Kit.sim({
         g.polygon(pts, { fill: g.rgba('bad', 0.18) });
         g.path(pts, { color: 'bad', width: 1.5 });
         g.plot(v, (tm) => Math.min(runAvg(s, tm), s.yMax * 1.05), { x0: Math.max(t0, 1e-6), x1: s.t, color: 'primary', width: 2.5, samplesPerPx: 1 });
+        const yTop = v.rect.y + 1, sx = [], so = [];
+        for (let i = 0; i < sp.vals.length; i++) { sx.push([v.x(Math.max(t0, (sp.b0 + i) * BIN)), v.x(Math.min(s.t, (sp.b0 + i + 1) * BIN))]); so.push(sp.vals[i] > s.yMax); }
+        for (const r of clipRuns(sx, so, 4)) zigTop(g, r[0], r[1], yTop, '#be123c');
+        const ax = [], ao = [], xa0 = v.x(Math.max(t0, 1e-6)), xa1 = v.x(s.t);
+        for (let x = xa0; x < xa1; x += 2) { ax.push([x, Math.min(x + 2, xa1)]); ao.push(runAvg(s, Math.max(1e-6, t0 + (x + 1 - v.rect.x) / v.rect.w * WIN)) > s.yMax); }
+        for (const r of clipRuns(ax, ao, 2)) zigTop(g, r[0], r[1], yTop + 7, '#0e7490');
         g.dot(v.x(s.t), v.y(Math.min(q.fAvg, s.yMax)), 4.5, 'primary', true);
       }
       ctx.restore();

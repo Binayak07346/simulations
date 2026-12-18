@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A sealed glass cell of xenon at its critical density, one single phase, on an optical table in a dark room. A lamp on the left sends a narrow white beam through it, and the glow along the beam takes the colour and brightness of the light scattered at 90°. Around the cell, the pattern of scattered light, scaled to its forward reach. A detector on an arm pivots round the cell at the scattering angle θ, and its meter shows red (630 nm) and blue (450 nm) readings on a log scale with their ratio. A round magnifier shows 2 μm of the fluid as a density map (stronger colour is denser), with a bar of length ξ beside a bar of length 1/q for red light at the detector angle. The graph card plots ξ against the temperature above T<sub>c</sub> on log-log axes, with 1/q for red light dashed.</dd>
+  <dt>On screen</dt><dd>A sealed glass cell of xenon at its critical density, one single phase, on an optical table in a dark room. A lamp on the left sends a narrow white beam through it, and the glow along the beam takes the colour and brightness of the light scattered at 90°. Around the cell, the pattern of scattered light on one fixed log scale: its reach each way grows by the same step for every tenfold rise in the light scattered that way. A detector on an arm pivots round the cell at the scattering angle θ, and its meter shows red (630 nm) and blue (450 nm) readings on a log scale with their ratio. A round magnifier shows 2 μm of the fluid as a density map (stronger colour is denser), with a bar of length ξ beside a bar of length 1/q for red light at the detector angle. The graph card plots ξ against the temperature above T<sub>c</sub> on log-log axes, with 1/q for red light dashed.</dd>
   <dt>Controls</dt><dd>Temperature above critical point: 0.003 to 10 K; ▶ Play cools the cell from where it stands down to 0.003 K, evenly in the logarithm of the temperature, and the slider follows. Detector angle: 10° to 170°, measured from the forward direction of the beam.</dd>
   <dt>Measured</dt><dd>ξ = 0.18 nm · t<sub>r</sub><sup>−0.63</sup>, t<sub>r</sub> = (T − T<sub>c</sub>)/T<sub>c</sub>, T<sub>c</sub> = 290 K. S(0) grows as ξ², 16 at 10 K. q = (4π/λ) sin(θ/2), with the refractive index taken as 1. Each colour's reading is S(q)/λ⁴, relative to red at 90° and 10 K; the blue to red ratio is their quotient. Single scattering only, with the light polarised perpendicular to the scattering plane.</dd>
 </dl></div>
@@ -1896,7 +1896,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <ul class="ps-keys">
     <li><i class="ps-chip crit-chip-xi" style="border-color:#0e7490"></i><b>Magnifier and teal bar</b>: 2 μm of fluid as a density map (stronger colour is denser), and a bar as long as ξ.</li>
     <li><i class="ps-chip ps-dash crit-chip-red" style="border-color:#c8322b"></i><b>Red bar and dashed red line</b>: 1/q for red light (630 nm) at the detector angle, under the magnifier and on the graph.</li>
-    <li><i class="ps-chip crit-chip-sky" style="border-color:#8fc3ff"></i><b>Glow and outline round the cell</b>: the glow is the light scattered at 90°; the outline's shape shows how the scattered light shares out between directions, not how bright it is.</li>
+    <li><i class="ps-chip crit-chip-sky" style="border-color:#8fc3ff"></i><b>Glow and outline round the cell</b>: the glow is the light scattered at 90°; the outline's reach in each direction grows with the logarithm of the light scattered that way, on one scale for every temperature.</li>
     <li><i class="ps-chip crit-chip-blue" style="border-color:#2563eb"></i><b>Detector meter</b>: red and blue readings on a log scale, relative to red at 90° and 10 K, and their ratio blue/red.</li>
     <li><i class="ps-chip ps-box"></i><b>Graph and readouts</b>: ξ against the temperature above T<sub>c</sub>, both on log scales; S(0) is printed beside the cell.</li>
   </ul>
@@ -2021,7 +2021,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <tbody><tr><td>red at detector</td><td>≈ 10 400</td><td>≈ 1 930</td><td>≈ 1 060</td></tr></tbody>
   </table>
   <p class="ps-note">Relative to red at 90° and 10 K. At 10 K all three read 1.0.</p>
-  <p class="ps-p">The outline round the cell shows the same change: nearly round at 10 K, a narrowing forward cone near T<sub>c</sub>. At 3 mK, red light keeps qξ &lt; 1 only within about 23° of the forward beam.</p>
+  <p class="ps-p">The outline round the cell shows the same change: small and round at 10 K; near T<sub>c</sub> it grows in every direction and reaches farthest forward. At 3 mK, red light keeps qξ &lt; 1 only within about 23° of the forward beam.</p>
   <div class="ps-try">
     <div class="ps-try-txt"><span class="ps-try-tag">See it</span>Cools from 10 K with the detector at 90°, on the graph. <span class="ps-watch">Watch for: the teal ξ curve meeting the dashed red 1/q line a little to the right of the 0.01 K mark.</span></div>
     <button class="shell-btn seesim" data-show="cross" data-live="Correlation length=#ro-xi|Length red light probes=#ro-probe">▶ Show me in the sim</button>
@@ -5742,7 +5742,8 @@ function phys(T, deg) {
   return { xi, S0: S10 * (xi / XI10) ** 2, invQr: 1 / qr, invQb: 1 / qb, qxi: qr * xi, Ir, Ib, ratio: Ib / Ir,
            crossT: TC * Math.pow(qr * XI0, 1 / NU) };
 }
-const pattern = (T, deg) => (inten(T, LR, deg) + inten(T, LB, deg)) / (inten(T, LR, 0) + inten(T, LB, 0));
+const LOBE_R0 = 7, LOBE_DEC = 3.8;   // the pattern's reach: 7 units for the light at 10 K, plus 3.8 units per factor of 10 more light
+const lobeReach = (T, deg) => LOBE_R0 + LOBE_DEC * Math.max(0, Math.log10((inten(T, LR, deg) + inten(T, LB, deg)) / (1 + RATIO0)));
 
 // colour helpers for the light itself (a physical colour, the same in both themes)
 const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -5873,11 +5874,11 @@ Kit.sim({
       k2.mat.paint(ctx, 'painted', stop, { shape: 'round', color: 'inkMid' });
       g.region('beam stop', stop);
 
-      // ── the scattered light's pattern round the cell (scaled to its forward reach)
-      const RL = 18 * U, lobePts = [];
+      // ── the scattered light's pattern round the cell, on one fixed log scale for every temperature
+      const lobePts = [];
       for (let i = 0; i <= 240; i++) {
         const phi = (i / 240) * 2 * Math.PI, th = Math.acos(Math.cos(phi)) * 180 / Math.PI;
-        const r = RL * pattern(s.T, th);
+        const r = U * lobeReach(s.T, th);
         lobePts.push([cx + r * Math.cos(phi), cy - r * Math.sin(phi)]);
       }
       let lx0 = 1e9, lx1 = -1e9, ly0 = 1e9, ly1 = -1e9;
@@ -5927,6 +5928,12 @@ Kit.sim({
       g.line(inner.x, cy, inner.x + inner.w, cy, { color: glowHex, width: 2, alpha: 0.6 + 0.4 * bright });
       g.region('beam glow', { x: inner.x, y: cy - Math.max(hh, 6), w: inner.w, h: 2 * Math.max(hh, 6) });
       g.region('xenon cell', cell);
+      if (showLobe) {
+        ctx.save();
+        ctx.beginPath(); lobePts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath();
+        ctx.lineWidth = 2; ctx.strokeStyle = rgbaOf(glowHex, 0.85); ctx.stroke();
+        ctx.restore();
+      }
       // where the magnifier looks
       g.circle(cx, cy, 2 * U, { color: PAL.chalk, dash: [2, 3] });
 
@@ -6012,7 +6019,7 @@ Kit.sim({
       k2.callout(g, 'detector', 'detector', { side: 'n' });
       k2.callout(g, '2 μm of fluid', 'magnifier', { side: 'n' });
       k2.callout(g, 'detector reading', 'detector meter', { side: 's' });
-      if (showLobe) k2.callout(g, 'scattered light', { x: cx + RL - 2, y: cy - 2, w: 4, h: 4 }, { side: 'se' });
+      if (showLobe) k2.callout(g, 'scattered light', { x: lobePts[0][0] - 2, y: cy - 2, w: 4, h: 4 }, { side: 'se' });
     },
 
     track(g, s, p, q, kit) {

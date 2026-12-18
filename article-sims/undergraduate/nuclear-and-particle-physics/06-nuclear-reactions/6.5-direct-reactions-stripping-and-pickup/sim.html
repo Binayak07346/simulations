@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A top view of the round steel scattering chamber. On the left, the beam pipe enters through a port in its wall. In the centre is the oxygen-16 nucleus, drawn magnified, with a dashed capture circle at R = 5 fm. The proton counter sits on its arm over a degree scale. At lower left, the momentum triangle is drawn to scale: ħk<sub>d</sub> along the beam, ħk<sub>p</sub> along the arm, and ħq closing it. Blue dots are protons and amber dots are neutrons. A label beside the nucleus compares qR with the value the orbit needs. The graph card plots the measured hits per 1000 deuterons at each angle, and q against the counter angle.</dd>
+  <dt>On screen</dt><dd>A top view of the round steel scattering chamber. On the left, the beam pipe enters through a port in its wall. In the centre is the oxygen-16 nucleus, drawn magnified, with a dashed capture circle at R = 5 fm. The proton counter sits on its arm over a degree scale. At lower left, the momentum triangle is drawn to scale in wave numbers (fm⁻¹): k<sub>d</sub> along the beam, k<sub>p</sub> along the arm, and q closing it. Blue dots are protons and amber dots are neutrons. A label beside the nucleus compares qR with the value the orbit needs. The graph card plots the measured hits per 1000 deuterons at each angle, and q against the counter angle.</dd>
   <dt>Controls</dt><dd>Kinetic energy sets the deuteron beam energy, from 6 to 15 MeV. Oxygen-17 level fed picks the ground state 5/2⁺ (l = 2) or the 0.87 MeV level 1/2⁺ (l = 0). Changing either one starts a fresh run and clears the graph's points. Counter angle swings the arm from 0° to 90° from the beam and leaves the beam running. ▶ Play sends the deuterons in.</dd>
   <dt>Measured</dt><dd>q comes from q² = k<sub>d</sub>² + k<sub>p</sub>² − 2k<sub>dk</sub><sub>p</sub> cos θ, with the proton energy from non-relativistic two-body kinematics (recoil included). Hits per 1000 deuterons are counted at the current angle over every run at these settings, and the graph shows them with Poisson error bars. The pattern is a plane-wave model: only its shape is meaningful.</dd>
 </dl></div>
@@ -1887,9 +1887,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><span class="ps-chip dsr-ck"></span><b>Grey arrow</b> ħk<sub>d</sub>, the deuteron's momentum along the beam</li>
-<li><span class="ps-chip dsr-cp" style="border-color:#0b5a98"></span><b>Blue dots and arrow</b> protons, and their momentum ħk<sub>p</sub> along the counter arm</li>
-<li><span class="ps-chip dsr-cq" style="border-color:#0e7490"></span><b>Teal arrow</b> ħq, the momentum left with the nucleus, closing the triangle</li>
+<li><span class="ps-chip dsr-ck"></span><b>Grey arrow</b> k<sub>d</sub>, the deuteron's wave number (momentum ħk<sub>d</sub>) along the beam</li>
+<li><span class="ps-chip dsr-cp" style="border-color:#0b5a98"></span><b>Blue dots and arrow</b> protons, and their wave number k<sub>p</sub> (momentum ħk<sub>p</sub>) along the counter arm</li>
+<li><span class="ps-chip dsr-cq" style="border-color:#0e7490"></span><b>Teal arrow</b> q, the wave number (momentum ħq) left with the nucleus, closing the triangle</li>
 <li><span class="ps-chip dsr-cn" style="border-color:#c97a00"></span><b>Amber dots</b> neutrons: in the deuteron, then left on the capture circle</li>
 <li><span class="ps-chip ps-dash dsr-cm" style="border-color:#5b6b80"></span><b>Dashed circle</b> the capture radius R = 5 fm</li>
 <li><span class="ps-chip ps-box"></span><b>qR label</b> beside the nucleus: qR against the value the orbit needs</li>
@@ -1949,7 +1949,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">The momentum triangle, to scale for 15 MeV deuterons. At 0° it flattens, and ħq is the piece left over along the beam.</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Put the counter on the beam line at 0°. <span class="ps-watch">Watch for: the teal ħq arrow, short but still a piece of the beam line, labelled 0.30 fm⁻¹.</span></div><button type="button" class="shell-btn seesim" data-show="straight" data-live="Transferred wave number=#ro-q">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Put the counter on the beam line at 0°. <span class="ps-watch">Watch for: the teal q arrow, short but still a piece of the beam line, labelled 0.30 fm⁻¹.</span></div><button type="button" class="shell-btn seesim" data-show="straight" data-live="Transferred wave number=#ro-q">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · SWINGING THE COUNTER ============ -->
@@ -5985,9 +5985,9 @@ Kit.sim({
       g.arrow(A.x, A.y, B.x, B.y, { color: 'inkMid', width: 3.5, head: 12 });
       g.arrow(A.x, A.y, C.x, C.y, { color: 'series1', width: 3.5, head: 12 });
       g.arrow(C.x, C.y, B.x, B.y, { color: 'primary', width: 4.5, head: 13 });
-      g.label('ħk_d', (A.x + B.x) / 2, A.y + 10, { size: 13, color: 'inkMid', anchor: 'n', backing: true });
-      sideTag(g, 'ħk_p', A, C, B, 'series1');
-      sideTag(g, 'ħq = ' + q.q.toFixed(2) + ' fm⁻¹', C, B, A, 'primary');
+      g.label('k_d', (A.x + B.x) / 2, A.y + 10, { size: 13, color: 'inkMid', anchor: 'n', backing: true });
+      sideTag(g, 'k_p', A, C, B, 'series1');
+      sideTag(g, 'q = ' + q.q.toFixed(2) + ' fm⁻¹', C, B, A, 'primary');
       g.region('deuteron momentum side', rbox([A, B], 10));
       g.region('proton momentum side', rbox([A, C], 10));
       g.region('momentum transfer side', rbox([C, B], 10));

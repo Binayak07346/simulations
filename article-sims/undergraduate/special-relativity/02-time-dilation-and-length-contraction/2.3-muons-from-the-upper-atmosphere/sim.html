@@ -5852,15 +5852,19 @@ Kit.sim({
         g.region(name, { x: x - 8, y: yTop, w: 70, h: yS - yTop + 12 });
         if (!showBars) return;
         ctx.save(); ctx.globalAlpha = fadeIn;
+        const tag = (y) => {
+          g.label('decay length', x + 9, y - 15, { anchor: 'w', size: 11, color: role, backing: true });
+          g.label(lenText(L), x + 9, y, { anchor: 'w', size: 12, color: role, backing: true, font: 'mono' });
+        };
         if (L < Hm) {
           const yEnd = yh(Hm - L);
           g.line(x, yTop, x, yEnd, { color: role, width: 5, cap: 'butt', alpha: 0.75 });
           g.line(x - 6, yEnd, x + 6, yEnd, { color: role, width: 2 });
-          g.label(lenText(L), x + 9, yEnd, { anchor: 'w', size: 12, color: role, backing: true, font: 'mono' });
+          tag(Math.min(yEnd, (yTop + yS) / 2));
         } else {
           g.line(x, yTop, x, yS - 18, { color: role, width: 5, cap: 'butt', alpha: 0.75 });
           g.arrow(x, yS - 30, x, yS - 4, { color: role, width: 3, head: 11 });
-          g.label(lenText(L), x + 9, yS - 36, { anchor: 'w', size: 12, color: role, backing: true, font: 'mono' });
+          tag((yTop + yS) / 2);
         }
         ctx.restore();
       };

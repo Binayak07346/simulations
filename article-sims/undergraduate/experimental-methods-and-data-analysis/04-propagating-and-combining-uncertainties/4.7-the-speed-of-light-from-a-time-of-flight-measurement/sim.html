@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>Top half: an oscilloscope screen, 0 to 120 ns after the reference pulse. Each shot draws the reference pulse at 0 and a return pulse, with a dashed cursor at its mean delay, five ticks for the five readings, the delay and the one-position speed 2d/t in grey. After both shots a bracket marks the change in delay Δt with a thin band for its uncertainty, and the strip under the screen shows c = 2L/Δt. Bottom half: the bench seen from above, with the pulsed source, the beam splitter, the reference and return photodiodes, their cables to the scope, and the mirror on a track with a metre tape. The graph card: delay against mirror position.</dd>
-  <dt>Controls</dt><dd>Length moves the far mirror stop, 0.6 to 8.0 m from the source end of the track. The near stop stays at 0.500 m. Time sets the fixed delay t<sub>0</sub> of the cables, diodes and electronics, 0 to 6.0 × 10<sup>-8</sup> s. ▶ Play fires a pulse with the mirror at the near stop. The mirror is then slid by hand to the far stop and a second pulse is fired. The light is shown in slow motion.</dd>
+  <dt>Controls</dt><dd>Far mirror position d₂ moves the far mirror stop, 0.6 to 8.0 m from the source end of the track. The near stop stays at 0.500 m. Fixed delay t<sub>0</sub> sets the delay of the cables, diodes and electronics, 0 to 60 ns. ▶ Play fires a pulse with the mirror at the near stop. The mirror is then slid by hand to the far stop and a second pulse is fired. The light is shown in slow motion.</dd>
   <dt>Measured</dt><dd>Each delay is the mean of five readings. Each reading scatters by 0.3 ns and is rounded to the scope's 0.1 ns, so each mean is uncertain by about 0.13 ns and Δt = t<sub>2</sub> − t<sub>1</sub> by about 0.19 ns. L = d<sub>2</sub> − d<sub>1</sub> comes from the tape, whose uncertainty is neglected. c = 2L/Δt with σ<sub>c</sub>/c = σ<sub>Δt</sub>/Δt.</dd>
 </dl></div>
     </div>
@@ -1909,8 +1909,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Press <b>⌖</b> on a row to see where that control sits in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Length</b></td><td>The far mirror stop d₂, measured from the track's zero at the source end.</td><td>0.60 m to 8.00 m<br><small>opens at 2.50 m</small></td><td><button type="button" class="ps-loc" data-locate="#box-farStop" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Time</b></td><td>The fixed delay t₀ of the cables, diodes and electronics.</td><td>0 to 6.0×10⁻⁸ s<br><small>opens at 4.1×10⁻⁸ s (41 ns)</small></td><td><button type="button" class="ps-loc" data-locate="#box-fixedDelay" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Far mirror position d₂</b></td><td>The far mirror stop d₂, measured from the track's zero at the source end.</td><td>0.60 m to 8.00 m<br><small>opens at 2.50 m</small></td><td><button type="button" class="ps-loc" data-locate="#box-farStop" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Fixed delay t₀</b></td><td>The fixed delay t₀ of the cables, diodes and electronics.</td><td>0 to 60 ns<br><small>opens at 41 ns</small></td><td><button type="button" class="ps-loc" data-locate="#box-fixedDelay" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Live values: Speed of light result, Change in delay.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Fires a pulse at the near stop, slides the mirror to the far stop, fires again, then stops. Moving a slider starts a fresh run, paused.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the run plays on screen. The light is already in slow motion; the delays on the scope do not change.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -1927,7 +1927,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">At the defaults t₀ = 41 ns, while the round trip takes 3.3 ns to the near stop (0.500 m) and 16.7 ns to the far stop (2.50 m). The delays are about 44.3 ns and 57.7 ns, and 2d/t gives about 0.23 and 0.87 ×10⁸ m/s: two different answers, both far below c ≈ 3.00 ×10⁸ m/s.</p>
 <div class="ps-key"><b>Key idea.</b> 2d/t = c / (1 + c t₀/2d). It falls short of c by a different factor at each position, and equals c only when t₀ = 0.</div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Both shots on the default bench. <span class="ps-watch">Watch for: the grey 2d/t beside each cursor, about 0.23 and then about 0.87 ×10⁸ m/s.</span></div><button type="button" class="shell-btn seesim" data-show="flight">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The same run with Time set to 0. <span class="ps-watch">Watch for: both grey 2d/t values now close to 3 ×10⁸ m/s.</span></div><button type="button" class="shell-btn seesim" data-show="zero">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The same run with the fixed delay set to 0. <span class="ps-watch">Watch for: both grey 2d/t values now close to 3 ×10⁸ m/s.</span></div><button type="button" class="shell-btn seesim" data-show="zero">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · THE CHANGE IN DELAY ============ -->
@@ -1957,8 +1957,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">Each delay is the same fixed part (grey) plus the round trip. Only the round trip changes between the shots, so Δt is light alone. Drawn to scale for the defaults.</div>
 </div>
-<p class="ps-p">Each metre of mirror position adds 2/c ≈ 6.67 ns. At the defaults L = 2.000 m, so Δt comes out near 13.3 ns, and the strip under the scope reads about (3.00 ± 0.04) ×10⁸ m/s. Time slides both return pulses together and leaves Δt alone: a new run changes it only by the scatter of the new readings.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Time raised to 60 ns, far stop at 2.50 m. <span class="ps-watch">Watch for: both return pulses further right, yet Δt still near 13.3 ns and c still near 3.00.</span></div><button type="button" class="shell-btn seesim" data-show="cancel" data-live="Change in delay=#ro-dt|Speed of light result=#ro-result">▶ Show me in the sim</button></div>
+<p class="ps-p">Each metre of mirror position adds 2/c ≈ 6.67 ns. At the defaults L = 2.000 m, so Δt comes out near 13.3 ns, and the strip under the scope reads about (3.00 ± 0.04) ×10⁸ m/s. The fixed delay slides both return pulses together and leaves Δt alone: a new run changes it only by the scatter of the new readings.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Fixed delay raised to 60 ns, far stop at 2.50 m. <span class="ps-watch">Watch for: both return pulses further right, yet Δt still near 13.3 ns and c still near 3.00.</span></div><button type="button" class="shell-btn seesim" data-show="cancel" data-live="Change in delay=#ro-dt|Speed of light result=#ro-result">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · A LONGER MOVE ============ -->
@@ -1990,7 +1990,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>8.00 m</td><td>7.500 m</td><td>50.0 ns</td><td>0.01</td><td>0.38%</td></tr>
 </tbody></table>
 <p class="ps-note">Computed with the scatter-free Δt. The sim's ± uses the measured Δt, so at 0.6 m both the result and its ± jump a lot from run to run.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Far stop at 8.00 m, Time at 41 ns. <span class="ps-watch">Watch for: after the long second trip, a wide teal bracket near 50 ns and ± 0.01 in the result.</span></div><button type="button" class="shell-btn seesim" data-show="long" data-live="Change in delay=#ro-dt|Speed of light result=#ro-result">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Far stop at 8.00 m, fixed delay at 41 ns. <span class="ps-watch">Watch for: after the long second trip, a wide teal bracket near 50 ns and ± 0.01 in the result.</span></div><button type="button" class="shell-btn seesim" data-show="long" data-live="Change in delay=#ro-dt|Speed of light result=#ro-result">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 06 · SLOPE AND INTERCEPT ============ -->
@@ -2000,7 +2000,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li><b>Slope 2/c ≈ 6.67 ns per metre.</b> The slope through two points is Δt/L, so reading c from it is the same difference method.</li>
 <li><b>Intercept t₀.</b> Run back to d = 0 (dashed), the line meets the delay axis at about the fixed delay.</li>
-<li>Time slides the line up or down without tilting it. Length moves the far point out along it.</li>
+<li>The fixed delay slides the line up or down without tilting it. The far mirror position moves the far point out along it.</li>
 </ul>
 <div class="fig f3">
 <svg viewBox="0 0 300 166" role="img" aria-label="Delay against mirror position: two parallel lines, one starting at 41 nanoseconds and one through the origin">
@@ -2019,13 +2019,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <circle cx="40" cy="99" r="2.6" fill="none" class="lt-prs" stroke="#0e7490" stroke-width="1.4"/>
 <text x="46" y="116" font-size="9" class="lt-pr" fill="#0e7490">intercept t₀</text>
 <text x="150" y="92" font-size="9" fill="currentColor">same slope 2/c</text>
-<text x="255" y="38" font-size="9" text-anchor="end" class="lt-pr" fill="#0e7490">Time = 41 ns</text>
-<text x="258" y="96" font-size="9" class="lt-gr" fill="#5b6b80">Time = 0</text>
+<text x="255" y="38" font-size="9" text-anchor="end" class="lt-pr" fill="#0e7490">t₀ = 41 ns</text>
+<text x="258" y="96" font-size="9" class="lt-gr" fill="#5b6b80">t₀ = 0</text>
 </svg>
-<div class="cap">Drawn for the defaults (teal, through the blue near point and amber far point) and for Time = 0 (grey): the same slope, shifted by t₀.</div>
+<div class="cap">Drawn for the defaults (teal, through the blue near point and amber far point) and for fixed delay t₀ = 0 (grey): the same slope, shifted by t₀.</div>
 </div>
 <p class="ps-p">Each point's error bar is ±0.13 ns, the uncertainty of a five-reading mean: far shorter than the dot on this 0 to 125 ns axis.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The graph card, with Time at 60 ns. <span class="ps-watch">Watch for: after the second shot, the dashed line meeting the delay axis near 60 ns.</span></div><button type="button" class="shell-btn seesim" data-show="graph">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The graph card, with the fixed delay at 60 ns. <span class="ps-watch">Watch for: after the second shot, the dashed line meeting the delay axis near 60 ns.</span></div><button type="button" class="shell-btn seesim" data-show="graph">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · WHERE IT MATTERS ============ -->
@@ -2064,7 +2064,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Set Time to 0 and compare each grey 2d/t with the result.</li>
+<li>Set the fixed delay to 0 and compare each grey 2d/t with the result.</li>
 <li>Run at 0.60 m a few times and note how far the result jumps.</li>
 <li>Run at 2.50 m and at 8.00 m and compare the ± on c.</li>
 </ul>
@@ -2128,14 +2128,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-farStop">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Length</span><span class="slider-val" id="p-farStop-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-farStop" min="0.6" max="8" step="0.05" value="2.5" aria-label="Length"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Far mirror position d₂</span><span class="slider-val" id="p-farStop-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-farStop" min="0.6" max="8" step="0.05" value="2.5" aria-label="Far mirror position d₂"></div>
   <div class="control-range"><span id="p-farStop-min">0.6</span><span id="p-farStop-max">8</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-fixedDelay">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Time</span><span class="slider-val" id="p-fixedDelay-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-fixedDelay" min="0" max="6e-8" step="1e-9" value="4.1e-8" aria-label="Time"></div>
-  <div class="control-range"><span id="p-fixedDelay-min">0</span><span id="p-fixedDelay-max">6e-8</span></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Fixed delay t₀</span><span class="slider-val" id="p-fixedDelay-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-fixedDelay" min="0" max="60" step="1" value="41" aria-label="Fixed delay t₀"></div>
+  <div class="control-range"><span id="p-fixedDelay-min">0</span><span id="p-fixedDelay-max">60</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
@@ -5678,7 +5678,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Speed of Light Timing","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"farStop","type":"slider","label":"Length","quantity":"length","min":0.6,"max":8,"step":0.05,"default":2.5,"decimals":2,"unit":"m","help":"Sets the far mirror stop, 0.6 to 8.0 m from the track's zero.","group":"The mirror","info":"Moves the far stop along the track","domId":"p-farStop"},{"id":"fixedDelay","type":"slider","label":"Time","quantity":"time","min":0,"max":6e-8,"step":1e-9,"default":4.1e-8,"decimals":9,"unit":"s","help":"Sets the fixed delay of the cables, diodes and electronics, 0 to 60 ns.","group":"The electronics","info":"Sets the delay added by cables and diodes","domId":"p-fixedDelay"}],"readouts":[{"id":"result","label":"Speed of light result","key":"resultText","highlight":true,"domId":"ro-result","rowId":"row-result"},{"id":"dt","label":"Change in delay","key":"dtShown","decimals":2,"unit":"ns","domId":"ro-dt","rowId":"row-dt"},{"id":"farAlone","label":"Far mirror alone gives","key":"farAloneShown","decimals":2,"unit":"×10^8 m/s","from":2,"domId":"ro-farAlone","rowId":"row-farAlone"},{"id":"move","label":"Mirror move","key":"mirrorMoveM","decimals":3,"unit":"m","from":5,"domId":"ro-move","rowId":"row-move"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"farStop":2.5,"fixedDelay":4.1e-8},"restart":true,"pause":true},{"set":{"farStop":2.5,"fixedDelay":4.1e-8},"restart":true,"pause":true},{"set":{"farStop":2.5,"fixedDelay":4.1e-8},"try":["play"]},{"set":{}},{"set":{"farStop":2.5,"fixedDelay":4.1e-8},"restart":true,"pause":true},{"set":{"farStop":2.5,"fixedDelay":4.1e-8},"restart":true,"pause":true,"try":["play","farStop"]},{"set":{}},{"set":{},"try":["fixedDelay"]}],"audit":null,"keep":{"canvas":"graph","readouts":["result"]},"parts":[{"name":"result display","label":"result readout","what":"Text beside the scope giving the measured speed of light, c = 2L/Δt, with its uncertainty."},{"name":"oscilloscope screen","label":"oscilloscope screen","what":"The large scope trace with a 0 to 120 ns time axis, showing when each light pulse arrives."},{"name":"reference pulse","label":"reference pulse","what":"The scope blip from light split off at the beam splitter, marking when the pulse left."},{"name":"near return pulse","label":"near return pulse","what":"The scope blip from light returning off the mirror at the near stop; its cursor marks delay t1."},{"name":"far return pulse","label":"far return pulse","what":"The scope blip from light returning off the mirror at the far stop; its cursor marks delay t2."},{"name":"change in delay","label":"change in delay","what":"Bracket between the two return pulses showing Δt = t2 − t1, with a thin uncertainty band."},{"name":"signal cable","label":"signal cable","what":"Cable carrying diode signals to the scope, part of the fixed electronic delay t0 added to every reading."},{"name":"track","label":"track","what":"The rail with a tape scale along which the mirror sits, measured from the source end."},{"name":"near stop","label":"near stop","what":"The fixed mirror position d1, half a metre from the source along the track."},{"name":"far stop","label":"far stop","what":"The second mirror position d2 on the track, set by the Length slider."},{"name":"mirror","label":"mirror","what":"The mirror on the track that reflects the light pulse back toward the return diode."},{"name":"mirror move","label":"mirror move","what":"Bracket on the track showing the distance L = d2 − d1 the mirror is moved."},{"name":"pulsed source","label":"pulsed source","what":"The light source that sends out short bright pulses toward the beam splitter and mirror."},{"name":"beam splitter","label":"beam splitter","what":"Partly reflecting glass that sends a faint part of each pulse to the reference diode."},{"name":"reference diode","label":"reference diode","what":"Photodiode that detects the split-off light, giving the scope its starting reference pulse."},{"name":"return diode","label":"return diode","what":"Photodiode that detects the light coming back from the mirror, producing the return pulses."},{"name":"light pulse","label":"light pulse","what":"The bright pulse of light, drawn in slow motion, travelling to the mirror and back."},{"name":"delay graph","label":"delay graph","what":"Inset graph of scope delay t in nanoseconds against mirror position d in metres."},{"name":"near point","label":"near point","what":"Graph point with error bar for the delay measured with the mirror at the near stop."},{"name":"far point","label":"far point","what":"Graph point with error bar for the delay measured with the mirror at the far stop."},{"name":"intercept","label":"intercept","what":"Where the dashed line meets the delay axis, standing for the fixed delay t0 at zero distance."},{"name":"slope line","label":"slope line","what":"Straight line through the two measured points; its slope equals 2/c."}],"state":[{"key":"mirrorMoveM","meaning":"mirror move L = d2 − d1","unit":"m"},{"key":"fixedDelayNs","meaning":"fixed electronic delay t0","unit":"ns"},{"key":"d2m","meaning":"far mirror stop position d2","unit":"m"},{"key":"expectedDtNs","meaning":"expected change in delay 2L/c without scatter","unit":"ns"},{"key":"dtShown","meaning":"measured change in delay Δt as displayed","unit":"ns"},{"key":"resultText","meaning":"displayed speed of light result with uncertainty","unit":""},{"key":"farAloneShown","meaning":"single-position speed 2d2/t2 from the far mirror alone","unit":"10^8 m/s"},{"key":"nearMeasured","meaning":"whether the near-stop delay has been measured","unit":""},{"key":"farMeasured","meaning":"whether the far-stop delay has been measured","unit":""},{"key":"runEnded","meaning":"whether the measurement run has finished","unit":""},{"key":"shotsDone","meaning":"number of light pulses fired so far","unit":""},{"key":"mirrorD","meaning":"current mirror position on the track","unit":"m"}]};
+window.__SIM_MANIFEST = {"title":"Speed of Light Timing","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"farStop","type":"slider","label":"Far mirror position d₂","quantity":"length","min":0.6,"max":8,"step":0.05,"default":2.5,"decimals":2,"unit":"m","help":"Sets the far mirror stop, 0.6 to 8.0 m from the track's zero.","group":"The mirror","info":"Moves the far stop along the track","domId":"p-farStop"},{"id":"fixedDelay","type":"slider","label":"Fixed delay t₀","quantity":"time","min":0,"max":60,"step":1,"default":41,"decimals":0,"unit":"ns","help":"Sets the fixed delay of the cables, diodes and electronics, 0 to 60 ns.","group":"The electronics","info":"Sets the delay added by cables and diodes","domId":"p-fixedDelay"}],"readouts":[{"id":"result","label":"Speed of light result","key":"resultText","highlight":true,"domId":"ro-result","rowId":"row-result"},{"id":"dt","label":"Change in delay","key":"dtShown","decimals":2,"unit":"ns","domId":"ro-dt","rowId":"row-dt"},{"id":"farAlone","label":"Far mirror alone gives","key":"farAloneShown","decimals":2,"unit":"×10^8 m/s","from":2,"domId":"ro-farAlone","rowId":"row-farAlone"},{"id":"move","label":"Mirror move","key":"mirrorMoveM","decimals":3,"unit":"m","from":5,"domId":"ro-move","rowId":"row-move"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"farStop":2.5,"fixedDelay":41},"restart":true,"pause":true},{"set":{"farStop":2.5,"fixedDelay":41},"restart":true,"pause":true},{"set":{"farStop":2.5,"fixedDelay":41},"try":["play"]},{"set":{}},{"set":{"farStop":2.5,"fixedDelay":41},"restart":true,"pause":true},{"set":{"farStop":2.5,"fixedDelay":41},"restart":true,"pause":true,"try":["play","farStop"]},{"set":{}},{"set":{},"try":["fixedDelay"]}],"audit":null,"keep":{"canvas":"graph","readouts":["result"]},"parts":[{"name":"result display","label":"result readout","what":"Text beside the scope giving the measured speed of light, c = 2L/Δt, with its uncertainty."},{"name":"oscilloscope screen","label":"oscilloscope screen","what":"The large scope trace with a 0 to 120 ns time axis, showing when each light pulse arrives."},{"name":"reference pulse","label":"reference pulse","what":"The scope blip from light split off at the beam splitter, marking when the pulse left."},{"name":"near return pulse","label":"near return pulse","what":"The scope blip from light returning off the mirror at the near stop; its cursor marks delay t1."},{"name":"far return pulse","label":"far return pulse","what":"The scope blip from light returning off the mirror at the far stop; its cursor marks delay t2."},{"name":"change in delay","label":"change in delay","what":"Bracket between the two return pulses showing Δt = t2 − t1, with a thin uncertainty band."},{"name":"signal cable","label":"signal cable","what":"Cable carrying diode signals to the scope, part of the fixed electronic delay t0 added to every reading."},{"name":"track","label":"track","what":"The rail with a tape scale along which the mirror sits, measured from the source end."},{"name":"near stop","label":"near stop","what":"The fixed mirror position d1, half a metre from the source along the track."},{"name":"far stop","label":"far stop","what":"The second mirror position d2 on the track, set by the Far mirror position slider."},{"name":"mirror","label":"mirror","what":"The mirror on the track that reflects the light pulse back toward the return diode."},{"name":"mirror move","label":"mirror move","what":"Bracket on the track showing the distance L = d2 − d1 the mirror is moved."},{"name":"pulsed source","label":"pulsed source","what":"The light source that sends out short bright pulses toward the beam splitter and mirror."},{"name":"beam splitter","label":"beam splitter","what":"Partly reflecting glass that sends a faint part of each pulse to the reference diode."},{"name":"reference diode","label":"reference diode","what":"Photodiode that detects the split-off light, giving the scope its starting reference pulse."},{"name":"return diode","label":"return diode","what":"Photodiode that detects the light coming back from the mirror, producing the return pulses."},{"name":"light pulse","label":"light pulse","what":"The bright pulse of light, drawn in slow motion, travelling to the mirror and back."},{"name":"delay graph","label":"delay graph","what":"Inset graph of scope delay t in nanoseconds against mirror position d in metres."},{"name":"near point","label":"near point","what":"Graph point with error bar for the delay measured with the mirror at the near stop."},{"name":"far point","label":"far point","what":"Graph point with error bar for the delay measured with the mirror at the far stop."},{"name":"intercept","label":"intercept","what":"Where the dashed line meets the delay axis, standing for the fixed delay t0 at zero distance."},{"name":"slope line","label":"slope line","what":"Straight line through the two measured points; its slope equals 2/c."}],"state":[{"key":"mirrorMoveM","meaning":"mirror move L = d2 − d1","unit":"m"},{"key":"fixedDelayNs","meaning":"fixed electronic delay t0","unit":"ns"},{"key":"d2m","meaning":"far mirror stop position d2","unit":"m"},{"key":"expectedDtNs","meaning":"expected change in delay 2L/c without scatter","unit":"ns"},{"key":"dtShown","meaning":"measured change in delay Δt as displayed","unit":"ns"},{"key":"resultText","meaning":"displayed speed of light result with uncertainty","unit":""},{"key":"farAloneShown","meaning":"single-position speed 2d2/t2 from the far mirror alone","unit":"10^8 m/s"},{"key":"nearMeasured","meaning":"whether the near-stop delay has been measured","unit":""},{"key":"farMeasured","meaning":"whether the far-stop delay has been measured","unit":""},{"key":"runEnded","meaning":"whether the measurement run has finished","unit":""},{"key":"shotsDone","meaning":"number of light pulses fired so far","unit":""},{"key":"mirrorD","meaning":"current mirror position on the track","unit":"m"}]};
 // Time-of-flight measurement of c: delay t(d) = t0 + 2d/c, five readings per mirror position.
 const C = 0.299792458;                 // speed of light, m per ns
 const D1 = 0.5, D_MAX = 8.0;           // near stop (m), largest far stop (m)
@@ -5728,7 +5728,7 @@ let RUN_NO = 0;   // each new run draws new readings; Reset replays the same one
 Kit.sim({
   state(p, kit, reason) {
     if (reason === 'restart' || reason === 'free') RUN_NO++;
-    const t0 = p.fixedDelay * 1e9, ph = phys(p.farStop, t0);
+    const t0 = p.fixedDelay, ph = phys(p.farStop, t0);
     const r = rng(1013904223 + RUN_NO * 7919 + Math.round(p.farStop * 100) * 131 + Math.round(t0 * 10) * 17);
     const read = (mu) => Array.from({ length: N_READ }, () => Math.round((mu + SIG_READ * gauss(r)) * 10) / 10);
     const r1 = read(ph.tNear), r2 = read(ph.tFar);
@@ -5772,12 +5772,12 @@ Kit.sim({
 
   formatParam(id, v) {
     if (id === 'farStop') return v.toFixed(2) + ' m';
-    if (id === 'fixedDelay') return v < 1e-12 ? '0 s' : (v * 1e8).toFixed(1) + '×10⁻⁸ s';
+    if (id === 'fixedDelay') return v.toFixed(0) + ' ns';
     return undefined;
   },
 
   derive(s, p) {
-    const t0 = p.fixedDelay * 1e9, ph = phys(p.farStop, t0);
+    const t0 = p.fixedDelay, ph = phys(p.farStop, t0);
     const res = s.far ? result(ph.L, s.t1m, s.t2m) : null;
     const cNear = s.near ? speedFrom(D1, s.t1m) : null, cFar = s.far ? speedFrom(p.farStop, s.t2m) : null;
     let resultText = '—';
@@ -5811,7 +5811,7 @@ Kit.sim({
       const X0 = st.x + Math.max(230, st.w * 0.2), XR = st.x + st.w - 36;
       const ppm = (XR - X0) / (D_MAX + 0.5);          // one scale over the whole Length range
       const X = (d) => X0 + d * ppm;
-      const t0 = p.fixedDelay * 1e9, ph = phys(p.farStop, t0), d2 = p.farStop;
+      const t0 = p.fixedDelay, ph = phys(p.farStop, t0), d2 = p.farStop;
 
       // ── the oscilloscope, standing at the back of the bench
       const sx0 = st.x + 70, sx1 = st.x + st.w - 24, sy0 = st.y + Math.round(Math.min(90, st.h * 0.1)), sy1 = floorY + 2;
@@ -5991,7 +5991,7 @@ Kit.sim({
       g.axes(v, { x: { step: 1, labels: [0, 2, 4, 6, 8], title: 'mirror position (m)', grid: 1 },
                   y: { step: 20, labels: [0, 20, 40, 60, 80, 100, 120], title: 'delay (ns)', grid: 20 } });
       g.region('delay graph', v.rect);
-      const t0 = p.fixedDelay * 1e9, ph = phys(p.farStop, t0);
+      const t0 = p.fixedDelay, ph = phys(p.farStop, t0);
       const spot = (d, t, name) => g.region(name, { x: v.x(d) - 9, y: v.y(t) - 9, w: 18, h: 18 });
       spot(D1, ph.tNear, 'near point');
       spot(p.farStop, ph.tFar, 'far point');
@@ -6400,13 +6400,13 @@ const cgSteps = [
   {
     sel: "#box-farStop",
     mode: "hide",
-    title: "Length",
+    title: "Far mirror position d₂",
     text: "Sets the far mirror stop, 0.6 to 8.0 m from the track's zero."
   },
   {
     sel: "#box-fixedDelay",
     mode: "hide",
-    title: "Time",
+    title: "Fixed delay t₀",
     text: "Sets the fixed delay of the cables, diodes and electronics, 0 to 60 ns."
   },
   {
@@ -6614,7 +6614,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Runs both shots on the default bench, mirror moved from 0.5 m to 2.5 m.", scene: {"farStop":2.5,"fixedDelay":4.1e-8,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-bench"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Runs both shots on the default bench, mirror moved from 0.5 m to 2.5 m.", scene: {"farStop":2.5,"fixedDelay":41,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-bench"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"oscilloscope screen","label":"delay read here"},null,{"target":"scene","region":"near return pulse","label":"first return pulse"},{"target":"scene","region":"change in delay","label":"the change in delay"},null,{"target":"scene","region":"far stop","label":"far stop"},{"target":"scene","region":"change in delay","label":"same band, longer Δt"},{"target":"graph","region":"slope line","label":"slope = 2/c"}];</script>
 <script>
@@ -7769,17 +7769,17 @@ html[data-theme="light"] .lt-grs, body.light-theme .lt-grs{stroke:#5b6b80;}
   /* Each See-it fixes both controls on purpose: the scene resets every control first. */
   window.__psShow = {
     setup: { msg: 'The default bench: near stop 0.500 m, far stop 2.50 m, fixed delay 41 ns. Both shots run once.',
-             scene: { farStop: 2.5, fixedDelay: 4.1e-8, launch: true }, run() { view('bench'); } },
+             scene: { farStop: 2.5, fixedDelay: 41, launch: true }, run() { view('bench'); } },
     flight: { msg: 'Both shots on the default bench, with a fixed delay of 41 ns.',
-             scene: { farStop: 2.5, fixedDelay: 4.1e-8, launch: true }, run() { view('bench'); } },
-    zero: { msg: 'Time set to 0: no fixed delay. Far stop at 2.50 m.',
+             scene: { farStop: 2.5, fixedDelay: 41, launch: true }, run() { view('bench'); } },
+    zero: { msg: 'Fixed delay set to 0 ns: no fixed delay. Far stop at 2.50 m.',
              scene: { farStop: 2.5, fixedDelay: 0, launch: true }, run() { view('bench'); } },
-    cancel: { msg: 'Time set to 60 ns, far stop at 2.50 m. Compare Δt with the 41 ns run.',
-             scene: { farStop: 2.5, fixedDelay: 6e-8, launch: true }, run() { view('bench'); } },
+    cancel: { msg: 'Fixed delay set to 60 ns, far stop at 2.50 m. Compare Δt with the 41 ns run.',
+             scene: { farStop: 2.5, fixedDelay: 60, launch: true }, run() { view('bench'); } },
     long: { msg: 'Far stop at 8.00 m (a 7.5 m move), fixed delay 41 ns.',
-             scene: { farStop: 8, fixedDelay: 4.1e-8, launch: true }, run() { view('bench'); } },
-    graph: { msg: 'The delay graph, with Time set to 60 ns and the far stop at 2.50 m.',
-             scene: { farStop: 2.5, fixedDelay: 6e-8, launch: true }, run() { view('graph'); } }
+             scene: { farStop: 8, fixedDelay: 41, launch: true }, run() { view('bench'); } },
+    graph: { msg: 'The delay graph, with the fixed delay set to 60 ns and the far stop at 2.50 m.',
+             scene: { farStop: 2.5, fixedDelay: 60, launch: true }, run() { view('graph'); } }
   };
 })();
 </script>

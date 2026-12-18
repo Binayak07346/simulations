@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A lab rig: a motor crank (a Scotch yoke) moves a rod that holds the far end of a coil spring 1 cm to and fro; the spring pulls a block on a track with a cm scale, and an oil damper joins the block to a fixed post. Under the track a chart recorder scrolls paper: the grey drive-end trace on top, the blue block trace below on the same cm scale, with the dashed settled motion under the block trace. The card under the controls shows the forces at the instant the drive force peaks: spring, damping and inertia arrows head to tail, closing on the drive force.</dd>
+  <dt>On screen</dt><dd>A lab rig: a motor crank (a Scotch yoke) moves a rod that holds the far end of a coil spring 1 cm to and fro; the spring pulls a block on a track with a cm scale, and an oil damper joins the block to a fixed post. Under the track a chart recorder scrolls paper: the grey drive-end trace on top, the blue block trace below on the same cm scale, with the dashed settled motion under the block trace. The card under the controls shows the force phasors at the instant the drive force peaks: the kx, bv and ma arrows (the terms of the equation, not forces pulling the block sideways) head to tail, closing on F<sub>0</sub>.</dd>
   <dt>Controls</dt><dd>Driving frequency (0.2 to 2.5 Hz) sets how fast the crank turns. Quality factor (2 to 10) sets the oil damping: a higher value means weaker damping. Changing either starts the block again from rest and pauses. Start from rest puts the block back at rest and clears the paper.</dd>
   <dt>Measured</dt><dd>The block's swing is half its peak-to-peak travel over the last drive cycle, from the motion computed from rest. Start-up ringing is the size of the free motion still left, e<sup>−γt/2</sup> times its starting size. The lag is the settled phase lag δ, from tan δ = γω/(ω<sub>0</sub>² − ω²) with 0 ≤ δ ≤ π.</dd>
 </dl></div>
@@ -2175,7 +2175,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 <div class="plot-box" id="panel-forces" data-place="float">
-  <div class="plot-title">Forces when the drive peaks<span class="plot-inline">kA, bωA, mω²A close on F<sub>0</sub></span></div>
+  <div class="plot-title">Force phasors when the drive peaks<span class="plot-inline">kA, bωA, mω²A close on F<sub>0</sub></span></div>
   <div class="kit-stage" id="stage-triangle"><canvas id="triangle"></canvas></div>
 </div>
 
@@ -2200,7 +2200,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-main">Crank, spring, block and chart recorder</option><option value="panel-forces">Forces when the drive peaks</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-main">Crank, spring, block and chart recorder</option><option value="panel-forces">Force phasors when the drive peaks</option></select>
 </div>
 <div class="ctrl-box kit-actions" id="box-actions" data-no-reset>
   <div class="kit-actions-row"><button type="button" class="shell-btn kit-btn" id="btn-fromRest">Start from rest</button></div>
@@ -6000,7 +6000,7 @@ Kit.sim({
 
       g.arrow(O[0], O[1], F[0], F[1], { color: 'ink', width: 3, head: 10 });
       g.region('drive force arrow', box(O, F));
-      lab('drive F_0', O, F, 'ink');
+      lab('F_0', O, F, 'ink');
       if (!show) return;
       const A1 = S(P1), A2 = S(P2);
       g.arrow(O[0], O[1], A1[0], A1[1], { color: 'series3', width: 3, head: 10 });
@@ -6009,9 +6009,9 @@ Kit.sim({
       g.region('spring force arrow', box(O, A1));
       g.region('damping force arrow', box(A1, A2));
       g.region('inertia arrow', box(A2, F));
-      lab('spring', O, A1, 'series3');
-      lab('damping', A1, A2, 'series2');
-      lab('inertia', A2, F, 'secondary');
+      lab('kx', O, A1, 'series3');
+      lab('bv', A1, A2, 'series2');
+      lab('ma', A2, F, 'secondary');
       if (d > 0.03) {
         const rr = Math.min(30, 0.4 * Math.hypot(F[0] - O[0], F[1] - O[1]) + 12);
         g.angle(O[0], O[1], rr, 0, d, { label: 'δ', color: 'inkMid' });

@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A one-litre glass flask, walls held at the set temperature, with a pinhole in its thin steel right wall. Hydrogen molecules are small blue dots and oxygen molecules larger red dots. They fly straight between wall hits and never hit each other. Any molecule whose path reaches the hole flies across the evacuated chamber and sticks to the cold copper collector, with a small puff. The counts inside and escaped are written above the flask and the chamber. The graph card shows the fraction of each gas still inside against time, with a dashed line at 1/e.</dd>
   <dt>Controls</dt><dd>Gas in the flask: hydrogen, oxygen or half and half. Hole area: 0.05 to 0.4 mm². Temperature of the walls: 150 to 600 K. Changing any control starts the run again from t = 0, paused. ▶ Play opens the hole.</dd>
-  <dt>Measured</dt><dd>The counts are the drawn molecules inside and escaped. The fractions are of the starting number. 'Hydrogen leaks faster by' is ln(fraction of H₂ left) ÷ ln(fraction of O₂ left), shown once both gases have lost some molecules. The time constants by the pinhole are τ = 4V/(A⟨v⟩) with V = 1 litre.</dd>
+  <dt>Measured</dt><dd>The counts are the drawn molecules inside and escaped. The fractions are of the starting number. 'Hydrogen leaks faster by' is oxygen’s time constant ÷ hydrogen’s, τ(O₂)/τ(H₂), shown when both gases are in the flask. The time constants by the pinhole are τ = 4V/(A⟨v⟩) with V = 1 litre.</dd>
 </dl></div>
     </div>
   </div>
@@ -1904,7 +1904,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td><b>Gas in the flask</b></td><td>Fills the flask with hydrogen, oxygen, or an equal mix of both.</td><td>hydrogen / oxygen / half and half<br><small>opens on half and half</small></td><td><button type="button" class="ps-loc" data-locate="#box-gas" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Hole area</b></td><td>The pinhole’s area A. A wider hole lets both gases out sooner.</td><td>0.05 mm² to 0.40 mm²<br><small>opens at 0.10 mm²</small></td><td><button type="button" class="ps-loc" data-locate="#box-area" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Temperature</b></td><td>The temperature T the walls hold the gas at, which sets how fast the molecules move.</td><td>150 K to 600 K<br><small>opens at 300 K</small></td><td><button type="button" class="ps-loc" data-locate="#box-temp" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Hydrogen left in flask and Oxygen left in flask (% of the starting number), Time since opening, and Hydrogen leaks faster by (ln of hydrogen’s fraction left ÷ ln of oxygen’s, once both have lost some).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Hydrogen left in flask and Oxygen left in flask (% of the starting number), Time since opening, and Hydrogen leaks faster by (oxygen’s τ ÷ hydrogen’s τ, when both gases are in the flask).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Opens the hole and runs the leak, or freezes it so you can read the counts.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>Plays the run faster or slower on screen. The time constants stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>↻ Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
@@ -1979,9 +1979,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">The formula’s curves at the opening settings, up to the end of the run at 108 s. The sim’s curves scatter around them.</div>
 </div>
-<p class="ps-p">For two such curves, ln(fraction of H₂ left) ÷ ln(fraction of O₂ left) equals τ(O₂)/τ(H₂). That is the readout “Hydrogen leaks faster by”, so it hovers near 4, wobbling with the random escapes of 200 molecules of each.</p>
+<p class="ps-p">For two such curves, ln(fraction of H₂ left) ÷ ln(fraction of O₂ left) equals τ(O₂)/τ(H₂). The readout “Hydrogen leaks faster by” gives τ(O₂)/τ(H₂), 4.0 at every setting; the sim’s two curves, with only 200 molecules of each, scatter around this ratio.</p>
 <p class="ps-note">The sim uses 2 u and 32 u; with the true masses, 2.016 u and 32.00 u, the factor is 3.98.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The half-and-half mix at the opening settings, with the graph in view. <span class="ps-watch">Watch for: the blue curve reaching 1/e near 22 s while the red is still near 0.8, and “faster by” hovering near 4.</span></div><button type="button" class="shell-btn seesim" data-show="race" data-live="Hydrogen=#ro-hpct|Oxygen=#ro-opct|Faster by=#ro-leak">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The half-and-half mix at the opening settings, with the graph in view. <span class="ps-watch">Watch for: the blue curve reaching 1/e near 22 s while the red is still near 0.8, and “faster by” reading 4.0.</span></div><button type="button" class="shell-btn seesim" data-show="race" data-live="Hydrogen=#ro-hpct|Oxygen=#ro-opct|Faster by=#ro-leak">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · HOLE AND TEMPERATURE ============ -->
@@ -2002,7 +2002,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>0.10 mm²</td><td>150 K</td><td>32 s</td><td>127 s</td></tr>
 </tbody></table>
 <div class="ps-key" id="ps-tau"><b>At the opening settings</b> (hole 0.10 mm², 300 K): τ = <b>22 s</b> for hydrogen, <b>90 s</b> for oxygen.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The mix through a 0.40 mm² hole. <span class="ps-watch">Watch for: the whole run ending at t ≈ 27 s, about 5 s on screen at 1×, while “faster by” stays close to 4.</span></div><button type="button" class="shell-btn seesim" data-show="wide" data-live="Faster by=#ro-leak|Time=#ro-time">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The mix through a 0.40 mm² hole. <span class="ps-watch">Watch for: the whole run ending at t ≈ 27 s, about 5 s on screen at 1×, while “faster by” stays at 4.0.</span></div><button type="button" class="shell-btn seesim" data-show="wide" data-live="Faster by=#ro-leak|Time=#ro-time">▶ Show me in the sim</button></div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The mix at 600 K, with the graph in view. <span class="ps-watch">Watch for: the blue τ mark arriving near t = 16 s instead of 22 s.</span></div><button type="button" class="shell-btn seesim" data-show="hot" data-live="Time=#ro-time|Faster by=#ro-leak">▶ Show me in the sim</button></div>
 </section>
 
@@ -5846,7 +5846,7 @@ Kit.sim({
       hasHydrogen: s.n0[0] > 0, hasOxygen: s.n0[1] > 0,
       tauH: f.tauH, tauO: f.tauO, tauRatio: f.tauO / f.tauH,
       vMeanH: f.vH, vMeanO: f.vO,
-      leakText: s.leak == null ? (both ? '—' : 'needs both gases') : s.leak,
+      leakText: both ? f.tauO / f.tauH : 'needs both gases',
       leakRatio: s.leak == null ? 0 : s.leak,
       leakMeasured: s.leak != null,
       hReachedE: s.tauM[0] > 0, oReachedE: s.tauM[1] > 0,

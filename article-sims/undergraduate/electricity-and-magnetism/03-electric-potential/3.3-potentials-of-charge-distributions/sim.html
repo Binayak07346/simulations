@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The plane around two point charges 4 cm apart, shaded by potential (red positive, blue negative, pale near zero), with thin equipotential lines at ±150, ±400 and ±1000 V and the V = 0 line dashed; a centimetre scale; the probe point P with its distance lines r<sub>1</sub> and r<sub>2</sub> and the potential written as a signed sum; at P the field of each charge (thin purple arrows, tip to tail) and their sum (bold purple arrow) with its size |E|; a teal test charge released at P on Play. The graph card shows the left and right terms of V at P and their sum as bars.</dd>
+  <dt>On screen</dt><dd>The plane around two point charges 4 cm apart, shaded by potential (red positive, blue negative, pale near zero), with thin equipotential lines at ±150, ±400 and ±1000 V and the V = 0 line dashed; a centimetre scale; the probe point P with its distance lines r<sub>1</sub> and r<sub>2</sub> and the potential written as a signed sum; at P the field of each charge (thin purple arrows, tip to tail, or both from P when too long to fit) and their sum (bold purple arrow) with its size |E|; a teal test charge released at P on Play. The graph card shows the left and right terms of V at P and their sum as bars.</dd>
   <dt>Controls</dt><dd>Left charge sets q<sub>1</sub> from −2 to +2 nC (the right charge stays +1 nC). Probe distance from midpoint slides P out from the midpoint, 0 to 10 cm. Probe angle from axis swings P round the midpoint: 0° toward the right charge, 90° on the bisecting line, 180° toward the left charge. Changing any control puts the test charge back at P and pauses; ▶ Play releases it.</dd>
   <dt>Measured</dt><dd>V and |E| at P come from the exact sums for point charges in vacuum, k = 8.99 × 10⁹ N·m²/C², with V = 0 at infinity. The test charge is taken as too small to disturb the field; released from rest, it speeds up under the force of the field (its acceleration is proportional to E), so where the field lines curve it swings off them. Its run ends when it reaches a charge, leaves the view, or after 12 s.</dd>
 </dl></div>
@@ -1889,7 +1889,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><span class="ps-chip apk-pos" style="border-color:#d9534f"></span><b>Red shading</b>: the potential is positive; deeper red is higher.</li>
 <li><span class="ps-chip apk-neg" style="border-color:#3f7fd0"></span><b>Blue shading</b>: the potential is negative.</li>
 <li><span class="ps-chip ps-dash apk-ink" style="border-color:#0f172a"></span><b>Dashed line</b>: where V = 0 (only when the charges have opposite signs).</li>
-<li><span class="ps-chip apk-pu" style="border-color:#6d28d9"></span><b>Purple arrows at P</b>: thin, each charge’s field, tip to tail; bold, their sum, labelled |E|.</li>
+<li><span class="ps-chip apk-pu" style="border-color:#6d28d9"></span><b>Purple arrows at P</b>: thin, each charge’s field, tip to tail (both from P when too long to fit); bold, their sum, labelled |E|; one scale at every setting, and two short bars across an arrow mean it is longer than drawn.</li>
 <li><span class="ps-chip apk-te" style="border-color:#0e7490"></span><b>Teal ball</b>: the test charge, released from rest at P on Play, with its trail.</li>
 <li><span class="ps-chip ps-box"></span><b>Label beside P and the bar card</b>: V written as left term + right term, and the same terms as bars.</li>
 </ul>
@@ -5717,7 +5717,7 @@ const XL = -2, XR = 2, QR = 1;            // cm, cm, nC
 const ACC = 0.2;                          // the test charge's acceleration: cm/s² per kV/m (a = (q/m) E; it has inertia)
 const T_END = 12;                         // s: the run's end if the test charge has not stopped
 const V0 = 250;                           // V: shading scale (u = V / (|V| + V0))
-const E_SCALE = 0.45, E_MAXLEN = 4;       // cm of arrow per kV/m; the longest arrow is capped at 4 cm (one scale for all three)
+const E_PX = 10, E_MAXPX = 240;           // px of arrow per kV/m at every setting (one scale for all three); longer arrows are cut at 240 px with a break mark
 const YB = 1000;                          // V: the bar chart's range
 const BOX = { x0: -12, x1: 12, y0: -6, y1: 11.5 };   // cm: the region the charges, every probe position and the drift reach
 const LEVELS = [-1000, -400, -150, 0, 150, 400, 1000];
@@ -5996,18 +5996,57 @@ Kit.sim({
       let FG = null;
       if (!hideField && !f.sing) {
         const E1 = [f.a.Ex / 1000, f.a.Ey / 1000], E2 = [f.b.Ex / 1000, f.b.Ey / 1000], En = [f.Ex / 1000, f.Ey / 1000];
-        const m = Math.max(Math.hypot(...E1), Math.hypot(...E2), Math.hypot(...En), 1e-9);
-        let sc = E_SCALE * S; if (m * sc > E_MAXLEN * S) sc = E_MAXLEN * S / m;
-        const A = [Px + E1[0] * sc, Py - E1[1] * sc];
+        // one fixed scale at every setting; an arrow never runs into a charge or off the card
+        const sc = E_PX;
+        const discs = [[q1, c1], [QR, c2]].map(([qq, c]) => ({ x: c[0], y: c[1], r: Math.max(8, discR(qq) * S) + 2 }));
+        const ex0 = st0.x + 6, ex1 = st0.x + st0.w - 6, ey0 = st0.y + 6, ey1 = st0.y + st0.h - 6;
+        const segHits = (a, b) => discs.some((d) => { const vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((d.x - a[0]) * vx + (d.y - a[1]) * vy) / l2)); return Math.hypot(a[0] + t * vx - d.x, a[1] + t * vy - d.y) < d.r; });
+        const inCard = (pt) => pt[0] >= ex0 && pt[0] <= ex1 && pt[1] >= ey0 && pt[1] <= ey1;
+        let A = [Px + E1[0] * sc, Py - E1[1] * sc];
         let off = [0, 0];
         const d1 = Math.hypot(...E1), d2 = Math.hypot(...E2);
         if (d1 > 0 && d2 > 0 && (E1[0] * E2[0] + E1[1] * E2[1]) / (d1 * d2) < -0.985) off = [-E1[1] / d1 * 7, -E1[0] / d1 * 7];
-        const B = [A[0] + off[0] + E2[0] * sc, A[1] + off[1] - E2[1] * sc];
+        let B = [A[0] + off[0] + E2[0] * sc, A[1] + off[1] - E2[1] * sc];
+        let Bn = [Px + En[0] * sc, Py - En[1] * sc];
         const thin = g.rgba('secondary', 0.6);
-        g.arrow(Px, Py, A[0], A[1], { color: thin, width: 2, head: 9 });
-        g.arrow(A[0] + off[0], A[1] + off[1], B[0], B[1], { color: thin, width: 2, head: 9 });
-        const Bn = [Px + En[0] * sc, Py - En[1] * sc];
-        g.arrow(Px, Py, Bn[0], Bn[1], { color: 'secondary', width: 3.5, head: 12 });
+        const fits = Math.max(d1, d2, Math.hypot(...En)) * sc <= E_MAXPX && [A, B, Bn].every(inCard)
+          && !segHits([Px, Py], A) && !segHits([A[0] + off[0], A[1] + off[1]], B) && !segHits([Px, Py], Bn);
+        if (fits) {
+          // tip to tail at the fixed scale
+          g.arrow(Px, Py, A[0], A[1], { color: thin, width: 2, head: 9 });
+          g.arrow(A[0] + off[0], A[1] + off[1], B[0], B[1], { color: thin, width: 2, head: 9 });
+          g.arrow(Px, Py, Bn[0], Bn[1], { color: 'secondary', width: 3.5, head: 12 });
+        } else {
+          // too long to draw tip to tail: each arrow from P at the same scale, cut short with a break mark (two bars)
+          // at 240 px, or before a charge or the card's edge
+          const room = (ux, uy) => {
+            let t = Infinity;
+            for (const d of discs) {
+              const wx = d.x - Px, wy = d.y - Py, w = Math.hypot(wx, wy);
+              if (w < d.r) return 0;
+              const tp = wx * ux + wy * uy, h2 = w * w - tp * tp;
+              if (tp > 0 && h2 < d.r * d.r) t = Math.min(t, tp - Math.sqrt(d.r * d.r - h2));
+            }
+            if (ux > 1e-9) t = Math.min(t, (ex1 - Px) / ux); else if (ux < -1e-9) t = Math.min(t, (ex0 - Px) / ux);
+            if (uy > 1e-9) t = Math.min(t, (ey1 - Py) / uy); else if (uy < -1e-9) t = Math.min(t, (ey0 - Py) / uy);
+            return Math.max(0, t);
+          };
+          const cut = (E, col, width, head) => {
+            const F = Math.hypot(E[0], E[1]) * sc; if (F < 1) return [Px, Py];
+            const ux = E[0] * sc / F, uy = -E[1] * sc / F, L = Math.min(F, E_MAXPX, room(ux, uy));
+            const at = (dd) => [Px + ux * dd, Py + uy * dd], tip = at(L);
+            if (L < 14) return [Px, Py];   // no room outside P's ring
+            if (L >= F - 0.5) { g.arrow(Px, Py, tip[0], tip[1], { color: col, width, head }); return tip; }
+            const sb = Math.max(13, (13 + L - head) / 2), a0 = at(sb - 2), a1 = at(sb + 2);
+            g.line(Px, Py, a0[0], a0[1], { color: col, width });
+            g.arrow(a1[0], a1[1], tip[0], tip[1], { color: col, width, head });
+            const bx = 6 * (0.5 * ux - 0.866 * uy), by = 6 * (0.866 * ux + 0.5 * uy);
+            for (const mk of [a0, a1]) g.line(mk[0] - bx, mk[1] - by, mk[0] + bx, mk[1] + by, { color: col, width: 2 });
+            return tip;
+          };
+          A = cut(E1, thin, 2, 9); off = [Px - A[0], Py - A[1]]; B = cut(E2, thin, 2, 9);
+          Bn = cut(En, 'secondary', 3.5, 12);
+        }
         const xs = [Px, A[0], B[0], Bn[0]], ys = [Py, A[1], B[1], Bn[1]];
         g.region('field of each charge', { x: Math.min(...xs) - 10, y: Math.min(...ys) - 10, w: Math.max(...xs) - Math.min(...xs) + 20, h: Math.max(...ys) - Math.min(...ys) + 20 });
         g.region('net field arrow', { x: Math.min(Px, Bn[0]) - 16, y: Math.min(Py, Bn[1]) - 16, w: Math.abs(Bn[0] - Px) + 32, h: Math.abs(Bn[1] - Py) + 32 });

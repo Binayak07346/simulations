@@ -2014,7 +2014,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>Muon</td><td>74</td><td>0.014 nm</td><td>1.9 × 10⁻¹⁹</td></tr>
 <tr><td>Proton</td><td>220</td><td>0.0046 nm</td><td>1.9 × 10⁻⁵⁷</td></tr>
 </tbody></table>
-<p class="ps-p">A heavier particle also has a far shorter wavelength outside: 0.017 nm for the proton against 0.708 nm for the electron. The graph card rescales for each particle; for the proton its log axis reaches 10⁻⁶⁰⁰.</p>
+<p class="ps-p">A heavier particle also has a far shorter wavelength outside: 0.017 nm for the proton against 0.708 nm for the electron. The graph card keeps one log axis, from 1 down to 10⁻⁶⁰, for every particle and energy, so switching to a heavier particle drops the curve and its dot; below 10⁻⁶⁰ the curve runs along the bottom edge with small down arrows.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Send 3 eV protons at the default wall. <span class="ps-watch">Watch for: the came back counter climbing while got through stays at 0, and the T label in powers of ten.</span></div><button type="button" class="shell-btn seesim" data-show="proton" data-live="Chance of getting through=#ro-trans|Got through=#ro-count">▶ Show me in the sim</button></div>
 </section>
 
@@ -2050,7 +2050,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">T against thickness for 4.5 eV electrons, drawn on a linear scale (the graph card uses a log scale).</div>
 </div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Send 4.5 eV electrons at a 0.87 nm wall. <span class="ps-watch">Watch for: the dot on the graph card sitting on top of a bump, where T reaches 1.</span></div><button type="button" class="shell-btn seesim" data-show="above" data-live="Chance of getting through=#ro-trans">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Send 4.5 eV electrons at a 0.87 nm wall. <span class="ps-watch">Watch for: the chance of getting through reading 1.00, with the dot on the graph card's top line, T = 1.</span></div><button type="button" class="shell-btn seesim" data-show="above" data-live="Chance of getting through=#ro-trans">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 08 · WHERE IT MATTERS ============ -->
@@ -5780,13 +5780,11 @@ function rand(s) {
   t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
-// the graph's log axis: per particle from the energy extreme (0.5 eV, 1.5 nm); above the top, the bumps' range
+// the graph's log axis: ONE fixed range, 1 down to 10⁻⁶⁰, for every particle and energy (the proton at the default wall,
+// about 10⁻⁵⁷, stays on the card); a curve below the floor runs along it, marked with small down chevrons
+const T_FLOOR = -60;
 function gAxis(p) {
-  if (p.energy > U0 + 1e-9) {
-    return { lo: -1.2, hi: 0.08, ticks: [-1, Math.log10(0.3), 0], fmt: (v) => String(Number(Math.pow(10, v).toPrecision(1))) };
-  }
-  const lo = { electron: -14, muon: -200, proton: -600 }[p.particle] || -14;
-  const step = { electron: 2, muon: 50, proton: 100 }[p.particle] || 2;
+  const lo = T_FLOOR, step = 10;
   const ticks = []; for (let v = 0; v >= lo - 1e-9; v -= step) ticks.push(v);
   return { lo, hi: -lo * 0.06, ticks, fmt: (v) => (Math.abs(v) < 1e-9 ? '1' : '10' + sup(Math.round(v))) };
 }
@@ -5991,8 +5989,22 @@ Kit.sim({
         g.plot(v, (b) => Math.max(ax.lo, lnT(kp.energy, b, kmr) / Math.LN10) + dy, Object.assign({}, ks, { x0: 0, x1: 1.5, samplesPerPx: 2 }));
         if (g.drewKept) g.drewKept(v.rect);
       }
-      if (!hideCurve) g.plot(v, f, { x0: 0, x1: 1.5, color: 'primary', width: 2.5, samplesPerPx: spp });
-      const X = v.x(p.length), Y = v.y(f(p.length));
+      // where the curve falls below the floor (T only falls with thickness below the top): bisect for that thickness
+      let bc = 1.5;
+      if (lnT(p.energy, 1.5, mr) / Math.LN10 < ax.lo) {
+        let a = 0, z = 1.5;
+        for (let i = 0; i < 50; i++) { const m = (a + z) / 2; if (lnT(p.energy, m, mr) / Math.LN10 < ax.lo) z = m; else a = m; }
+        bc = (a + z) / 2;
+      }
+      if (!hideCurve) {
+        if (bc > 0.002) g.plot(v, f, { x0: 0, x1: bc, color: 'primary', width: 2.5, samplesPerPx: spp });
+        if (bc < 1.5) {                       // the clipped stretch: dashed along the floor, with down chevrons
+          const yF = v.y(ax.lo) - 3, xc0 = v.x(bc), xc1 = v.x(1.5);
+          g.line(xc0, yF, xc1, yF, { color: 'primary', width: 2, dash: [4, 4] });
+          for (let xk = xc0 + 6; xk <= xc1 - 2; xk += 16) g.path([[xk - 4, yF - 9], [xk, yF - 4], [xk + 4, yF - 9]], { color: 'primary', width: 1.5 });
+        }
+      }
+      const X = v.x(p.length), Y = v.y(f(p.length)) - (p.length > bc ? 3 : 0);
       if (!cover) g.dot(X, Y, 5, 'primary', true);
       g.region('current thickness', { x: X - 9, y: Y - 9, w: 18, h: 18 });
     },

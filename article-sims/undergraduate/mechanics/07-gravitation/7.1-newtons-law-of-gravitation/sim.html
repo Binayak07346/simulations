@@ -5686,6 +5686,7 @@ const G = 6.674e-11;                                  // N m^2 / kg^2
 const R_OF = (m) => 0.15 * Math.cbrt(m / 100);        // drawn radius (m): grows with mass; contact uses it
 const F_REF = G * 100 * 20 / 1;                       // the pull at the defaults (N): sets the arrow scale
 const ARROW_AT_REF = 0.22;                            // arrow length (m of the view) for F_REF
+const ARROW_MAX = 0.36;                               // longest arrow drawn (m of the view), the same for every setting
 const PAL = { mark: { dark: '#dbe4f0', light: '#dbe4f0' },        // light marks on the dark space ground
               card: { dark: '#151b26', light: '#f7f9fc' } };      // the graph card's own ground
 // three significant figures as a plain decimal
@@ -5813,12 +5814,16 @@ Kit.sim({
       g.region('left sphere', { x: X1 - R1, y: cy - R1, w: 2 * R1, h: 2 * R1 });
       g.region('right sphere', { x: X2 - R2, y: cy - R2, w: 2 * R2, h: 2 * R2 });
 
-      // the pulls: one length for both, to scale with F; capped at the other centre when too long
-      // each arrow stops short of the midpoint and of the other sphere's surface, so the two never overlap
+      // the pulls: one length for both, to scale with F; ONE fixed longest length for every setting and the whole
+      // run (a longer pull is drawn at that length with a break mark), so an arrow never shortens as the pull grows.
+      // Each arrow runs on its own lane just above both spheres (above the largest sphere allowed), tied to its
+      // sphere's centre, so the closing gap never cuts it short and the two never cross each other or a sphere.
       const want = ARROW_AT_REF * q.F / F_REF;
-      const cap = Math.max(0.02, Math.min(q.r / 2, q.r - q.R1, q.r - q.R2) - 6 / v.len(1));
+      const cap = ARROW_MAX;
       const clamped = want > cap, L = Math.min(want, cap), Lpx = v.len(L);
-      const yL = cy, yR = cy;
+      const yL = v.y(0.22), yR = v.y(0.27);
+      g.line(X1, cy - R1, X1, yL, { color: PAL.mark, width: 1, dash: [2, 3], alpha: 0.8 });
+      g.line(X2, cy - R2, X2, yR, { color: PAL.mark, width: 1, dash: [2, 3], alpha: 0.8 });
       const drawPull = (x0, y, dir) => {
         const x1 = x0 + dir * Lpx;
         if (Lpx > 10) g.line(x0, y, x1 - dir * 8, y, { color: PAL.mark, width: 7, alpha: 0.5, cap: 'round' });

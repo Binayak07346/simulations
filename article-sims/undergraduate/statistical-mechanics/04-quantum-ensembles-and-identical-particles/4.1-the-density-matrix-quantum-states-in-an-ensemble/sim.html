@@ -5869,8 +5869,22 @@ Kit.sim({
       }
       k2.mat.paint(ctx, 'enamel-wire', B(34, 5.5, 52, 13), RH);
       k2.mat.paint(ctx, 'enamel-wire', B(34, 35, 52, 42.5), RH);
-      k2.mat.paint(ctx, 'steel', B(35, 13, 51, YB - 1.6), RH);
-      k2.mat.paint(ctx, 'steel', B(35, YB + 1.6, 51, 35), RH);
+      // the pole pieces seen end-on (like the screen: x right, z up) on a round mount that turns with the dial:
+      // knife-edge pole toward +n (the up spot), grooved pole toward −n (the down spot)
+      k2.mat.paint(ctx, 'iron', B(33, 13, 53, 35), R);
+      const pcx = v.x(43), pcy = v.y(YB), pR = v.len(9.2), bR = pR * 0.86;
+      k2.mat.paint(ctx, 'steel', { x: pcx - pR, y: pcy - pR, w: 2 * pR, h: 2 * pR }, { shape: 'circle' });
+      ctx.save();
+      ctx.beginPath(); ctx.arc(pcx, pcy, bR, 0, 2 * Math.PI); ctx.fillStyle = '#e8ecf0'; ctx.fill(); ctx.clip();
+      ctx.translate(pcx, pcy); ctx.rotate(p.angle * Math.PI / 180);
+      const pg = ctx.createLinearGradient(-bR, 0, bR, 0);
+      pg.addColorStop(0, '#76818d'); pg.addColorStop(0.5, '#c6cdd5'); pg.addColorStop(1, '#6a7581');
+      ctx.fillStyle = pg; ctx.strokeStyle = '#3b444e'; ctx.lineWidth = 1.5;
+      const kt = bR * 0.2, gp = bR * 0.34, gw = bR * 0.32;
+      ctx.beginPath(); ctx.moveTo(-bR, -bR); ctx.lineTo(bR, -bR); ctx.lineTo(bR, -bR * 0.55); ctx.lineTo(0, -kt); ctx.lineTo(-bR, -bR * 0.55); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-bR, bR); ctx.lineTo(bR, bR); ctx.lineTo(bR, gp); ctx.lineTo(gw, gp); ctx.quadraticCurveTo(0, gp + gw * 1.5, -gw, gp); ctx.lineTo(-bR, gp); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      g.circle(pcx, pcy, bR, { color: 'inkMid', width: 1.5 });
       g.region('analyzer magnet', B(30, 0, 56, 46.5));
 
       // the angle dial on the magnet: needle at θ from straight up (z), turning toward +x

@@ -5749,14 +5749,29 @@ Kit.sim({
       const ppm = v.len(1), Y = v.y(0);
       const geo = k2.setting(g, 'outdoor', { variant: 'road', floorY: Y }) || {};
 
-      // roadside posts, in the road's frame: they slide back as the car goes forward
-      const postH = 1.0 * ppm, postW = Math.max(6, 0.1 * ppm);
+      // the road's centre dashes, in the road's frame: they slide back as the car goes forward
+      if (geo.roadTop != null && geo.roadBottom != null) {
+        const rT = geo.roadTop, rB = geo.roadBottom, cY = rT + (rB - rT) * 0.42;
+        const rg = ctx.createLinearGradient(0, rT, 0, rB); rg.addColorStop(0, '#8d9296'); rg.addColorStop(1, '#6f757a');
+        ctx.save(); ctx.fillStyle = rg; ctx.fillRect(0, cY - 2.5, g.w, 5);
+        ctx.fillStyle = 'rgba(250,250,240,0.85)';
+        const DASH_GAP = 3, DASH_LEN = 1.5, dspan = g.w / ppm + 2;
+        for (let k = Math.floor((q.distance - dspan) / DASH_GAP); k <= Math.ceil((q.distance + dspan) / DASH_GAP); k++) {
+          const X0 = v.x(k * DASH_GAP - q.distance);
+          if (X0 + DASH_LEN * ppm < 0 || X0 > g.w) continue;
+          ctx.fillRect(X0, cY - 1.2, DASH_LEN * ppm, 2.4);
+        }
+        ctx.restore();
+      }
+
+      // roadside posts, in the road's frame: they slide back as the car goes forward; tall enough to show above the car
+      const postH = 1.8 * ppm, postW = Math.max(6, 0.1 * ppm);
       const baseY = (geo.roadTop != null && geo.roadTop < Y - 4) ? geo.roadTop : Y - 0.4 * ppm;
       const span = g.w / ppm + 2;
       ctx.save();
       if (carView) ctx.globalAlpha = 0.3;
       for (let k = Math.floor((q.distance - span) / POST_GAP); k <= Math.ceil((q.distance + span) / POST_GAP); k++) {
-        const X = v.x(k * POST_GAP - q.distance);
+        const X = v.x(k * POST_GAP + POST_GAP / 2 - q.distance);
         if (X < -20 || X > g.w + 20) continue;
         k2.mat.paint(ctx, 'painted', { x: X - postW / 2, y: baseY - postH, w: postW, h: postH }, { shape: 'round', r: 2, color: 'neutral', axis: 'v' });
       }

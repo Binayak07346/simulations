@@ -5724,7 +5724,7 @@ const F0K = 1;          // shaker stroke F0/k = 1 cm
 const TS = 2;           // sim seconds per screen second at 1x (real time at the page's 0.5x)
 const WIN = 20;         // chart strip: the last 20 s
 const GWIN = 12;        // graph card window (s)
-const X0_MAX = 5;       // starting-displacement range (cm), sets the chart's one scale
+const Y_FIX = 10;       // the one displacement scale (cm, half-height) of the chart, the mass and the graph card, for every setting
 const LADDER = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50];
 const PAL = { paper: { dark: '#1e2732', light: '#f6f0de' }, card: { dark: '#f6f5f0', light: '#fbfaf6' } };
 
@@ -5744,24 +5744,29 @@ const xSS = (r, t) => r.Ac * Math.cos(r.w * t) + r.As * Math.sin(r.w * t);
 const xTR = (r, t) => Math.exp(-r.g * t / 2) * (r.C1 * Math.cos(r.wd * t) + r.C2 * Math.sin(r.wd * t));
 const xAt = (r, t) => xSS(r, t) + xTR(r, t);
 
-// The chart's vertical half-range: the largest |x| any start in [-5, 5] cm reaches at this f and Q (x is linear in x0).
-function chartScale(f, Q) {
-  const ra = phys(f, Q, 0), g = ra.g, wd = ra.wd;
-  const Tend = Math.min(150, Math.max(20, 12 / g));
-  let peak = 0;
-  for (let t = 0; t <= Tend; t += 0.02) {
-    const xb = Math.exp(-g * t / 2) * (Math.cos(wd * t) + (g / 2) / wd * Math.sin(wd * t));
-    peak = Math.max(peak, Math.abs(xAt(ra, t)) + X0_MAX * Math.abs(xb));
+// A stretch of a curve beyond the fixed scale is clipped at the edge and marked there by a zig-zag break (teeth point into the band).
+// pts: [[X px, value cm], ...] in increasing X; yTop / yBot: the pixel rows of +lim / -lim.
+function markClipped(g, pts, lim, yTop, yBot, color) {
+  let run = null;
+  const zig = (x0, x1, Y, sg) => {
+    if (x1 - x0 < 8) { const c = (x0 + x1) / 2; x0 = c - 4; x1 = c + 4; }
+    const n = Math.max(2, Math.round((x1 - x0) / 5)), zz = [];
+    for (let i = 0; i <= n; i++) zz.push([x0 + (x1 - x0) * i / n, Y + (i % 2 ? sg * 5 : 0)]);
+    g.path(zz, { color, width: 2 });
+  };
+  const flush = () => { if (run) zig(run.x0, run.x1, run.sg > 0 ? yTop : yBot, run.sg); run = null; };
+  for (const [X, val] of pts) {
+    const sg = val > lim ? 1 : val < -lim ? -1 : 0;
+    if (sg && run && run.sg === sg) run.x1 = X;
+    else { flush(); if (sg) run = { x0: X, x1: X, sg }; }
   }
-  return niceUp(1.12 * Math.max(peak, ra.A, 1));
+  flush();
 }
 
 Kit.sim({
   state(p) {
-    const r = phys(p.driveFreq, p.q, p.x0);
-    const trAmp = Math.hypot(r.C1, r.C2);
     return {
-      t: 0, yMax: chartScale(p.driveFreq, p.q), yG: niceUp(1.12 * Math.max(r.A, trAmp, 0.5)),
+      t: 0, yMax: Y_FIX, yG: Y_FIX,
       peak: Math.abs(p.x0), peaks: 0, xp1: p.x0, xp2: p.x0,
     };
   },
@@ -5884,30 +5889,35 @@ Kit.sim({
 
       // the steady swing ±A
       if (T.steadyLines !== false) {
-        for (const sg of [1, -1]) g.line(vr.x, v.y(sg * r.A), vr.x + vr.w, v.y(sg * r.A), { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.85 });
-        g.label('±' + kit.fmt(r.A, 1, 'cm'), vr.x + 6, v.y(r.A) - 3, { anchor: 'sw', size: 13, color: 'inkMid', backing: true });
+        if (r.A <= s.yMax) for (const sg of [1, -1]) g.line(vr.x, v.y(sg * r.A), vr.x + vr.w, v.y(sg * r.A), { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.85 });
+        g.label('±' + kit.fmt(r.A, 1, 'cm'), vr.x + 6, v.y(Math.min(r.A, s.yMax)) - 3, { anchor: 'sw', size: 13, color: 'inkMid', backing: true });
       }
-      g.region('steady swing lines', { x: vr.x, y: v.y(r.A) - 18, w: vr.w, h: v.y(-r.A) - v.y(r.A) + 22 });
+      const Ad = Math.min(r.A, s.yMax);
+      g.region('steady swing lines', { x: vr.x, y: v.y(Ad) - 18, w: vr.w, h: v.y(-Ad) - v.y(Ad) + 22 });
 
       // traces (clipped to the chart band)
       ctx.save(); ctx.beginPath(); ctx.rect(vr.x, vr.y - 2, vr.w + 2, vr.h + 4); ctx.clip();
       const t0 = Math.max(0, s.t - WIN);
       const kept = kit.kept && kit.kept.p ? kit.kept : null;
+      const clipped = [];
       if (kept) {
         const rk = phys(kept.p.driveFreq, kept.p.q, kept.p.x0);
         if (s.t > 0) {
-          const N = Math.min(3000, Math.ceil((s.t - t0) / 0.01)) + 1, pts = [];
-          for (let i = 0; i < N; i++) { const tau = t0 + (s.t - t0) * i / (N - 1); pts.push([v.x(tau - s.t), v.y(xAt(rk, tau)) + 3]); }
+          const N = Math.min(3000, Math.ceil((s.t - t0) / 0.01)) + 1, pts = [], vals = [];
+          for (let i = 0; i < N; i++) { const tau = t0 + (s.t - t0) * i / (N - 1), xx = xAt(rk, tau); pts.push([v.x(tau - s.t), v.y(xx) + 3]); vals.push([v.x(tau - s.t), xx]); }
           const ks = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
           g.path(pts, ks);
+          clipped.push([vals, ks.color || 'neutral']);
         }
       }
       if (s.t > 0) {
-        const N = Math.min(3000, Math.ceil((s.t - t0) / 0.01)) + 1, pts = [];
-        for (let i = 0; i < N; i++) { const tau = t0 + (s.t - t0) * i / (N - 1); pts.push([v.x(tau - s.t), v.y(xAt(r, tau))]); }
+        const N = Math.min(3000, Math.ceil((s.t - t0) / 0.01)) + 1, pts = [], vals = [];
+        for (let i = 0; i < N; i++) { const tau = t0 + (s.t - t0) * i / (N - 1), xx = xAt(r, tau); pts.push([v.x(tau - s.t), v.y(xx)]); vals.push([v.x(tau - s.t), xx]); }
         g.path(pts, { color: 'primary', width: 2.5 });
+        clipped.push([vals, 'primary']);
       }
       ctx.restore();
+      for (const [vals, col] of clipped) markClipped(g, vals, s.yMax, vr.y, vr.y + vr.h, col);
       if (kept) {
         g.label('kept run', vr.x + 6, vr.y + vr.h - 4, { anchor: 'sw', size: 12, color: 'muted', backing: true });
         g.drewKept(vr);
@@ -5942,12 +5952,18 @@ Kit.sim({
       k2.callout(g, 'shaker', 'shaker', { side: 'w' });
 
       // ---- spring, mass, pen
-      const massCY = Yc - q.x * ppc, massTop = massCY - mh / 2;
+      const xDraw = clamp(q.x, -s.yMax, s.yMax), offScale = Math.abs(q.x) > s.yMax;
+      const massCY = Yc - xDraw * ppc, massTop = massCY - mh / 2;
       const sp = k2.part.spring(g, { a: [xM, rodTip + 3], b: [xM, massTop - 3], turns: 12, radius: clamp(mw * 0.2, 8, 13), wire: 2, material: 'steel' });
       g.circle(xM, rodTip + 1, 3, { color: 'inkMid' });
       g.region('spring', sp && sp.bbox ? sp.bbox : { x: xM - 14, y: rodTip, w: 28, h: massTop - rodTip });
       k2.mat.paint(ctx, 'steel', { x: xPen + 5, y: massCY - 2.5, w: xM - mw / 2 - xPen - 3, h: 5 }, { shape: 'rect', axis: 'h' });
       g.polygon([[xPen, massCY], [xPen + 8, massCY - 4], [xPen + 8, massCY + 4]], { fill: 'ink' });
+      if (offScale) {     // a break in the pen arm: the mass is further out than the chart's scale
+        const bx = (xPen + 8 + xM - mw / 2) / 2;
+        g.rect(bx - 4, massCY - 4, 8, 8, { fill: PAL.paper });
+        for (const d of [-3, 3]) g.line(bx + d - 3, massCY + 7, bx + d + 3, massCY - 7, { color: 'ink', width: 2 });
+      }
       g.region('pen', { x: xPen - 2, y: massCY - 9, w: xM - mw / 2 - xPen + 2, h: 18 });
       k2.mat.paint(ctx, 'painted', { x: xM - mw / 2, y: massTop, w: mw, h: mh }, { shape: 'round', color: 'primary' });
       g.region('mass', { x: xM - mw / 2, y: massTop, w: mw, h: mh });
@@ -6004,6 +6020,10 @@ Kit.sim({
         g.dot(v.x(s.t), v.y(q.xSteady), 4.5, 'series1', true);
         g.dot(v.x(s.t), v.y(q.xTransient), 4.5, 'series2', true);
         ctx.restore();
+        const N = Math.max(2, Math.ceil(vr.w * (s.t - w0) / GWIN)) + 1, ss = [], tr = [];
+        for (let i = 0; i < N; i++) { const tau = w0 + (s.t - w0) * i / (N - 1); ss.push([v.x(tau), xSS(r, tau)]); tr.push([v.x(tau), xTR(r, tau)]); }
+        markClipped(g, ss, s.yG, vr.y, vr.y + vr.h, 'series1');
+        markClipped(g, tr, s.yG, vr.y, vr.y + vr.h, 'series2');
       }
       g.key([{ text: 'steady swing', color: 'series1', mark: 'line' }, { text: 'fading transient', color: 'series2', mark: 'line' }]);
     },

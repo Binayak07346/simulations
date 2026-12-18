@@ -5956,8 +5956,8 @@ Kit.sim({
       const gb = (gm && gm.bbox) || { x: gx - gmSize / 2, y: floorY - gmSize * 0.4, w: gmSize, h: gmSize * 0.4 };
       g.region('GM tube', gb);
 
-      const A0 = phys(s.n0, s.tHalf, 0).activity;
-      const mMax = Math.max(5, niceCeil(1.25 * A0));
+      // one fixed dial for every setting: 0 to 400 Bq covers the largest starting activity (1000 nuclei, T½ 2 s: about 347 Bq)
+      const mMax = 400;
       const ms = Math.max(90, Math.min(st.h * 0.22, st.w * 0.17));
       const mx = Math.max(gb.x + gb.w + ms * 0.8, st.x + st.w - ms * 0.75 - 24);
       const meter = k2.part.meter(g, { style: 'real', x: mx, y: floorY, size: ms, value: Math.min(q.activity, mMax * 1.05), min: 0, max: mMax, unit: 'Bq' });

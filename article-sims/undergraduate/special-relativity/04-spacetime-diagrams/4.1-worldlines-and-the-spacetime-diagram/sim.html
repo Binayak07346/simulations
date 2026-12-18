@@ -5792,11 +5792,12 @@ Kit.sim({
       const eqOn = !!(kit.tutor && kit.tutor.leanLabel) || (!kit.free && kit.step >= 3);
       const leanOn = kit.free || kit.step >= 2;
       const R = Math.min(Math.max(28, vd.len(200)), 0.9 * vd.len(ct * Math.hypot(1, beta)));
-      g.region('lean angle', { x: vd.x(-200), y: vd.y(230), w: vd.x(720) - vd.x(-200), h: vd.y(0) - vd.y(230) });
+      const lside = beta < 0 ? -1 : 1;   // the lean's value sits on the side the tram's worldline leans to
+      g.region('lean angle', { x: lside < 0 ? vd.x(-720) : vd.x(-200), y: vd.y(230), w: vd.x(720) - vd.x(-200), h: vd.y(0) - vd.y(230) });
       if (leanOn && live) {
         if (Math.abs(beta) > 0.004 && R >= 10) g.angle(vd.x(0), vd.y(0), R, -Math.PI / 2, Math.atan2(-1, beta), { label: 'α', color: 'primary', minAngle: 0.01 });
         g.label('α = ' + kit.fmt(r.alphaDeg, 1) + '°' + (eqOn ? ', tan α = u/c = ' + kit.fmt(r.tanAlpha, 3) : ''),
-          vd.x(170), vd.y(70), { size: 13, color: 'primary', anchor: 'w', backing: true });
+          vd.x(170 * lside), vd.y(lside < 0 ? 40 : 70), { size: 13, color: 'primary', anchor: lside < 0 ? 'e' : 'w', backing: true });
       }
       if (live) {
         g.label('at rest, α = 0', vd.x(POST_X - 30), vd.y(120), { size: 13, color: 'inkMid', anchor: 'e', backing: true });

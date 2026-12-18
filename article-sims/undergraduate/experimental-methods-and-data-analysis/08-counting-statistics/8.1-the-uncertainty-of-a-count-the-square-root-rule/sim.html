@@ -5740,12 +5740,12 @@ function niceUp(x) {
   for (let k = 0; k < 9; k++) for (const m of [1, 2, 5]) { const c = m * Math.pow(10, k); if (c >= x - 1e-9) return c; }
   return 1e9;
 }
-// the count axis frames the expected pile at these settings
+// the count axis runs from 0 to twice the expected count (one fixed scale relative to the expected count),
+// so a larger expected count visibly narrows the pile; only below about 24 counts does it stretch to hold the pile
 function axisRange(mu) {
   const sg = Math.sqrt(mu);
-  let lo = Math.max(0, Math.floor(mu - 4.2 * sg - 1)), hi = Math.ceil(mu + 4.5 * sg + 2);
-  if (hi - lo < 8) hi = lo + 8;
-  const bin = (hi - lo + 1) > 100 ? niceUp((hi - lo) / 60) : 1;
+  let lo = 0, hi = Math.ceil(Math.max(2 * mu, mu + 4.5 * sg + 2, 8));
+  const bin = (hi - lo + 1) > 120 ? niceUp((hi - lo + 1) / 120) : 1;
   lo = Math.floor(lo / bin) * bin;
   hi = Math.ceil((hi + 1) / bin) * bin - 1;
   return { lo, hi, bin };

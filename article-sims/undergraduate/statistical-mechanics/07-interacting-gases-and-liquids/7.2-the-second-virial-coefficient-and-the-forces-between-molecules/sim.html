@@ -5949,10 +5949,10 @@ Kit.sim({
     lobes(g, s, p, q, kit) {
       const tu = kit.tutor || {};
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const ymin = ladder(q.Tstar);
+      const ymin = -6;   // one fixed scale for every setting; a deeper well runs off the bottom and is marked with a break
       const r = g.inset(null, 12, 14, 46, 62);
       const v = g.view({ x0: 0, x1: 3, y0: ymin, y1: 3.2 }, r);
-      g.axes(v, { x: { labels: [0, 1, 2, 3], step: 0.5, title: 'separation r/σ_{LJ}' }, y: { labels: 5, title: 'integrand of B_2/b_0' } });
+      g.axes(v, { x: { labels: [0, 1, 2, 3], step: 0.5, title: 'separation r/σ_{LJ}' }, y: { labels: [-4, -2, 0, 2], step: 1, decimals: 0, title: 'integrand of B_2/b_0' } });
       const Ts = q.Tstar, F = (x) => integrand(x, Ts);
       g.area(v, F, { x0: 0, x1: 1, fill: 'positive', alpha: 0.3, base: 0 });
       g.area(v, F, { x0: 1, x1: 3, fill: 'negative', alpha: 0.3, base: 0 });
@@ -5968,9 +5968,20 @@ Kit.sim({
       // the lobes' places
       let fmin = 0, xmin = 1.12, fmax = 0;
       for (let i = 0; i <= 300; i++) { const x = i / 100, fx = F(x); if (fx < fmin) { fmin = fx; xmin = x; } if (x < 1 && fx > fmax) fmax = fx; }
+      // the stretch of the well lobe below the scale's bottom: a zig-zag break mark across it at the bottom edge
+      let ca = null, cb = null;
+      for (let i = 0; i <= 600; i++) { const x = 1 + i / 600; if (F(x) < ymin) { if (ca === null) ca = x; cb = x; } }
+      if (ca !== null) {
+        const xa = v.x(ca) - 3, xb = v.x(cb) + 3, yb = v.y(ymin) - 5, zz = [];
+        const nz = Math.max(2, Math.ceil((xb - xa) / 4));
+        for (let k = 0; k <= nz; k++) zz.push([xa + (xb - xa) * k / nz, yb + (k % 2 ? -4 : 4)]);
+        g.rect(xa - 1, yb - 6, xb - xa + 2, 12, { fill: PAL.card });
+        g.path(zz, { color: 'negative', width: 2 });
+      }
+      fmin = Math.max(fmin, ymin);
       if (tu.lobeNumbers !== false) {
         g.label('core ' + kit.fmt(q.coreLobe, 2, '', { signed: true }), v.x(0.42), v.y(Math.min(2.9, fmax + 0.35 * (3.2 - ymin) * 0.12 + 0.4)), { size: 13, color: 'positive', anchor: 'c', backing: true });
-        g.label('well ' + kit.fmt(q.wellLobe, 2, '', { signed: true }), v.x(1.75), v.y(fmin * 0.7), { size: 13, color: 'negative', anchor: 'w', backing: true });
+        g.label('well ' + kit.fmt(q.wellLobe, 2, '', { signed: true }), v.x(1.75), Math.min(Math.max(v.y(fmin * 0.7), v.y(fmin) + 14), v.y(ymin) - 42), { size: 13, color: 'negative', anchor: 'w', backing: true });
         g.label('sum B_2/b_0 = ' + kit.fmt(q.B2star, 2, '', { signed: true }), v.x(3) - 4, v.y(ymin) - 4, { size: 13, color: 'ink', anchor: 'se', backing: true });
       }
       g.region('integrand plot', v.rect);

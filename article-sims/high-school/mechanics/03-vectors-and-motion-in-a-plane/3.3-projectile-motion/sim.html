@@ -5849,7 +5849,8 @@ Kit.sim({
       k2.setting(g, 'outdoor', { floorY: Y, variant: 'field' });
       const st = v.stage || { x: 0, y: 0, w: g.w, h: g.h };
       const big = Math.min(st.w, st.h);
-      const r = clamp(big * 0.022, 10, 19);          // the ball, larger than life
+      const rL = clamp(big * 0.022, 10, 19);         // layout size (platform, scale)
+      const r = Math.min(rL, Math.max(8, v.len(0.12)));   // the ball: a 0.24 m ball on the metre scale, at least 8 px
       const yc = (y) => v.y(y) - r;                  // the ball's centre for height y (it rests on the surface)
       const K = big * 0.2 / 25;                      // px per m/s, one scale for every arrow
       const X0 = v.x(0);
@@ -5869,7 +5870,7 @@ Kit.sim({
       g.region('distance tape', tapeRect);
 
       // the launch platform
-      const Wp = Math.max(v.len(2.2), r * 3.4);
+      const Wp = Math.max(v.len(2.2), rL * 3.4);
       if (h > 0) {
         const blk = k2.part.block(g, { x: X0 - Wp / 2, y: Y, width: Wp, height: Y - v.y(h), material: 'oak' });   // wholly behind the launch point: nothing solid at x > 0
         g.region('launch platform', blk.bbox);
@@ -5878,7 +5879,7 @@ Kit.sim({
       // the height scale up the left
       const ys = niceStep(box.y1 / 6);
       let topVal = Math.floor(box.y1 * 0.9 / ys) * ys; if (topVal < ys) topVal = ys;
-      const PX = X0 - (h > 0 ? Math.max(Wp, r) : r) - 26;
+      const PX = X0 - (h > 0 ? Math.max(Wp, rL) : rL) - 26;
       const postTop = v.y(topVal) - 8;               // the scale reads from the ground: its 0 on the grass, the platform top on its height
       const postRect = { x: PX - 8, y: postTop, w: 16, h: Y - postTop };
       k2.mat.paint(g.ctx, 'ceramic', postRect, { shape: 'rect' });
