@@ -6001,6 +6001,7 @@ Kit.sim({
       const along = (ua, ub, off) => { const pts = []; for (let k = 0; k <= 60; k++) { const u = ua + (ub - ua) * k / 60; pts.push([X(u), yE(step * fOf(u, d)) - off]); } return pts; };
       const pc = along(0.5, -0.5, o1), ps = along(-0.5, 0.5, o2);
       if (wc > 0) flowArrow(g, pc, wc, 'good');
+      else if (q.climbA > 0) flowArrow(g, pc, 1, 'good');   // a flow too small for the thickness scale: a hairline on its own path, so its label has its own arrow
       if (ws > 0) flowArrow(g, ps, ws, 'good');
       const showVals = tu.flowValues !== false && (kit.free || typeof kit.step !== 'number' || kit.step < 0 || kit.step >= 2);
       const cTxt = showVals ? 'I_s e^{eV/kT} = ' + fmtI(q.climbA) : 'climbing';

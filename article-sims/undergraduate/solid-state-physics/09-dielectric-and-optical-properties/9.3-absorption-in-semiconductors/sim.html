@@ -5709,7 +5709,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Absorption in Semiconductors","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"lambda","type":"slider","label":"Wavelength","quantity":"wavelength","min":500,"max":1200,"step":1,"default":800,"decimals":0,"unit":"nm","group":"The light","info":"Sets the photon energy of both beams","help":"Sets the vacuum wavelength of both beams, 500 to 1200 nm; the photon energy is shown above the lasers.","domId":"p-lambda"},{"id":"thickness","type":"slider","label":"Slab thickness","quantity":"thickness","min":1,"max":500,"step":0.5,"default":30,"decimals":1,"unit":"µm","group":"The slabs","info":"Sets how deep both slabs are","help":"Sets both slabs' thickness, measured from the entry face, 1 to 500 µm.","domId":"p-thickness"}],"readouts":[{"id":"absSi","label":"Absorbed in silicon","key":"absorbedSiPct","decimals":1,"unit":"%","highlight":true,"from":2,"domId":"ro-absSi","rowId":"row-absSi"},{"id":"absGa","label":"Absorbed in gallium arsenide","key":"absorbedGaAsPct","decimals":1,"unit":"%","from":2,"domId":"ro-absGa","rowId":"row-absGa"},{"id":"aSi","label":"Silicon absorption coefficient","key":"alphaSiText","from":3,"domId":"ro-aSi","rowId":"row-aSi"},{"id":"aGa","label":"Gallium arsenide absorption coefficient","key":"alphaGaAsText","from":3,"domId":"ro-aGa","rowId":"row-aGa"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"alpha","aspect":null}],"stage":[],"steps":[{"set":{"lambda":800,"thickness":30},"restart":true,"pause":true},{"set":{"lambda":800,"thickness":30},"restart":true,"pause":true},{"set":{"lambda":800,"thickness":30},"restart":true,"pause":true,"focus":"scene","try":["play"]},{"set":{"lambda":800,"thickness":30}},{"set":{"lambda":800,"thickness":30},"restart":true,"pause":true},{"set":{"lambda":800,"thickness":30},"play":true,"focus":"scene","try":["lambda"]},{"set":{"lambda":1000,"thickness":30},"play":true},{"set":{"lambda":800,"thickness":30},"play":true,"try":["thickness"]}],"audit":null,"tutor":[{"id":"hideAlphaMarks","type":"toggle","default":false,"what":"Hides the α curves and the current-energy dots on the graph, keeping only the photon-energy line"}],"keep":{"canvas":"scene","readouts":["absSi","absGa"]},"parts":[{"name":"photon energy","label":"photon energy","what":"Text above the lasers giving the energy of each photon in electronvolts, set by the chosen wavelength."},{"name":"silicon slab","label":"silicon slab","what":"Cross-section of the silicon layer, an indirect-gap semiconductor with a 1.12 eV band gap, where the beam fades."},{"name":"laser for silicon","label":"silicon laser","what":"The light source sending a single-wavelength beam into the silicon slab's left face."},{"name":"pairs in silicon","label":"pairs in silicon","what":"Dots marking electron–hole pairs created where silicon absorbs photons; illustrative markers, not counted photons."},{"name":"1/e depth in silicon","label":"silicon 1/e depth","what":"Vertical tick at depth 1/α in silicon, where the beam has dropped to about 37 percent of its starting intensity."},{"name":"light leaving silicon","label":"light leaving silicon","what":"The dimmer beam exiting silicon's right face, labelled with the fraction of light transmitted through the slab."},{"name":"gallium arsenide slab","label":"gallium arsenide slab","what":"Cross-section of the gallium arsenide layer, a direct-gap semiconductor with a 1.42 eV band gap."},{"name":"laser for gallium arsenide","label":"gallium arsenide laser","what":"The light source sending the same single-wavelength beam into the gallium arsenide slab's left face."},{"name":"pairs in gallium arsenide","label":"pairs in gallium arsenide","what":"Dots marking electron–hole pairs created where gallium arsenide absorbs photons; illustrative, not counted photons."},{"name":"1/e depth in gallium arsenide","label":"gallium arsenide 1/e depth","what":"Vertical tick at depth 1/α in gallium arsenide, where the beam has dropped to about 37 percent intensity."},{"name":"light leaving gallium arsenide","label":"light leaving gallium arsenide","what":"The beam exiting gallium arsenide's right face, labelled with the fraction of light transmitted through the slab."},{"name":"depth scale","label":"depth scale","what":"Ruler in micrometres along the bottom measuring depth from the entry face; it rescales with slab thickness."},{"name":"absorption graph","label":"absorption graph","what":"Inset plotting absorption coefficient α on a log scale against photon energy from 1.0 to 2.5 eV."},{"name":"silicon curve","label":"silicon curve","what":"Silicon's absorption coefficient versus photon energy, rising gently from about 1.06 eV because absorption needs phonon help."},{"name":"gallium arsenide curve","label":"gallium arsenide curve","what":"Gallium arsenide's absorption coefficient versus photon energy, rising steeply from its 1.42 eV direct gap."},{"name":"photon energy line","label":"photon energy line","what":"Vertical line on the graph at the current photon energy, with a dot on each material's curve."}],"state":[{"key":"t","meaning":"elapsed animation time","unit":"s"},{"key":"photonEV","meaning":"photon energy of the beam","unit":"eV"},{"key":"alphaSi","meaning":"absorption coefficient in silicon","unit":"m^-1"},{"key":"alphaGaAs","meaning":"absorption coefficient in gallium arsenide","unit":"m^-1"},{"key":"alphaSiText","meaning":"silicon absorption coefficient as displayed text","unit":""},{"key":"alphaGaAsText","meaning":"gallium arsenide absorption coefficient as displayed text","unit":""},{"key":"depthSiUm","meaning":"1/e penetration depth in silicon","unit":"µm"},{"key":"depthGaAsUm","meaning":"1/e penetration depth in gallium arsenide","unit":"µm"},{"key":"thickness90SiUm","meaning":"silicon thickness that absorbs 90% of light","unit":"µm"},{"key":"thickness90GaAsUm","meaning":"gallium arsenide thickness that absorbs 90% of light","unit":"µm"},{"key":"transSiPct","meaning":"percent of light transmitted through silicon","unit":"%"},{"key":"transGaAsPct","meaning":"percent of light transmitted through gallium arsenide","unit":"%"},{"key":"absorbedSiPct","meaning":"percent of light absorbed in silicon","unit":"%"},{"key":"absorbedGaAsPct","meaning":"percent of light absorbed in gallium arsenide","unit":"%"},{"key":"transparentSi","meaning":"whether silicon is transparent (photon energy below its threshold)","unit":""},{"key":"transparentGaAs","meaning":"whether gallium arsenide is transparent (photon energy below its gap)","unit":""},{"key":"infrared","meaning":"whether the beam is infrared (beyond 750 nm)","unit":""},{"key":"beamOn","meaning":"whether the beams are shining","unit":""},{"key":"beamThrough","meaning":"whether the light has reached the slabs' far faces","unit":""},{"key":"pairsSi","meaning":"number of pair dots shown in silicon","unit":""},{"key":"pairsGaAs","meaning":"number of pair dots shown in gallium arsenide","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Absorption in Semiconductors","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"lambda","type":"slider","label":"Wavelength","quantity":"wavelength","min":500,"max":1200,"step":1,"default":800,"decimals":0,"unit":"nm","group":"The light","info":"Sets the photon energy of both beams","help":"Sets the vacuum wavelength of both beams, 500 to 1200 nm; the photon energy is shown above the lasers.","domId":"p-lambda"},{"id":"thickness","type":"slider","label":"Slab thickness","quantity":"thickness","min":1,"max":500,"step":0.5,"default":30,"decimals":1,"unit":"µm","group":"The slabs","info":"Sets how deep both slabs are","help":"Sets both slabs' thickness, measured from the entry face, 1 to 500 µm.","domId":"p-thickness"}],"readouts":[{"id":"absSi","label":"Absorbed in silicon","key":"absorbedSiPct","decimals":1,"unit":"%","highlight":true,"from":2,"domId":"ro-absSi","rowId":"row-absSi"},{"id":"absGa","label":"Absorbed in gallium arsenide","key":"absorbedGaAsPct","decimals":1,"unit":"%","from":2,"domId":"ro-absGa","rowId":"row-absGa"},{"id":"aSi","label":"Silicon absorption coefficient","key":"alphaSiText","from":3,"domId":"ro-aSi","rowId":"row-aSi"},{"id":"aGa","label":"Gallium arsenide absorption coefficient","key":"alphaGaAsText","from":3,"domId":"ro-aGa","rowId":"row-aGa"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"alpha","aspect":null}],"stage":[],"steps":[{"set":{"lambda":800,"thickness":30},"restart":true,"pause":true},{"set":{"lambda":800,"thickness":30},"restart":true,"pause":true},{"set":{"lambda":800,"thickness":30},"restart":true,"pause":true,"focus":"scene","try":["play"]},{"set":{"lambda":800,"thickness":30}},{"set":{"lambda":800,"thickness":30},"restart":true,"pause":true},{"set":{"lambda":800,"thickness":30},"play":true,"focus":"scene","try":["lambda"]},{"set":{"lambda":1000,"thickness":30},"play":true},{"set":{"lambda":800,"thickness":30},"play":true,"try":["thickness"]}],"audit":null,"tutor":[{"id":"hideAlphaMarks","type":"toggle","default":false,"what":"Hides the α curves and the current-energy dots on the graph, keeping only the photon-energy line"}],"keep":{"canvas":"scene","readouts":["absSi","absGa"]},"parts":[{"name":"photon energy","label":"photon energy","what":"Text above the lasers giving the energy of each photon in electronvolts, set by the chosen wavelength."},{"name":"silicon slab","label":"silicon slab","what":"Cross-section of the silicon layer, an indirect-gap semiconductor with a 1.12 eV band gap, where the beam fades."},{"name":"laser for silicon","label":"silicon laser","what":"The light source sending a single-wavelength beam into the silicon slab's left face."},{"name":"pairs in silicon","label":"pairs in silicon","what":"Dots marking electron–hole pairs created where silicon absorbs photons; illustrative markers, not counted photons."},{"name":"1/e depth in silicon","label":"silicon 1/e depth","what":"Vertical tick at depth 1/α in silicon, where the beam has dropped to about 37 percent of its starting intensity."},{"name":"light leaving silicon","label":"light leaving silicon","what":"The dimmer beam exiting silicon's right face, labelled with the fraction of light transmitted through the slab."},{"name":"gallium arsenide slab","label":"gallium arsenide slab","what":"Cross-section of the gallium arsenide layer, a direct-gap semiconductor with a 1.42 eV band gap."},{"name":"laser for gallium arsenide","label":"gallium arsenide laser","what":"The light source sending the same single-wavelength beam into the gallium arsenide slab's left face."},{"name":"pairs in gallium arsenide","label":"pairs in gallium arsenide","what":"Dots marking electron–hole pairs created where gallium arsenide absorbs photons; illustrative, not counted photons."},{"name":"1/e depth in gallium arsenide","label":"gallium arsenide 1/e depth","what":"Vertical tick at depth 1/α in gallium arsenide, where the beam has dropped to about 37 percent intensity."},{"name":"light leaving gallium arsenide","label":"light leaving gallium arsenide","what":"The beam exiting gallium arsenide's right face, labelled with the fraction of light transmitted through the slab."},{"name":"depth scale","label":"depth scale","what":"Fixed ruler in micrometres along the bottom measuring depth from the entry face, 0 to 500 µm on a logarithmic scale; a thicker slab is drawn longer."},{"name":"absorption graph","label":"absorption graph","what":"Inset plotting absorption coefficient α on a log scale against photon energy from 1.0 to 2.5 eV."},{"name":"silicon curve","label":"silicon curve","what":"Silicon's absorption coefficient versus photon energy, rising gently from about 1.06 eV because absorption needs phonon help."},{"name":"gallium arsenide curve","label":"gallium arsenide curve","what":"Gallium arsenide's absorption coefficient versus photon energy, rising steeply from its 1.42 eV direct gap."},{"name":"photon energy line","label":"photon energy line","what":"Vertical line on the graph at the current photon energy, with a dot on each material's curve."}],"state":[{"key":"t","meaning":"elapsed animation time","unit":"s"},{"key":"photonEV","meaning":"photon energy of the beam","unit":"eV"},{"key":"alphaSi","meaning":"absorption coefficient in silicon","unit":"m^-1"},{"key":"alphaGaAs","meaning":"absorption coefficient in gallium arsenide","unit":"m^-1"},{"key":"alphaSiText","meaning":"silicon absorption coefficient as displayed text","unit":""},{"key":"alphaGaAsText","meaning":"gallium arsenide absorption coefficient as displayed text","unit":""},{"key":"depthSiUm","meaning":"1/e penetration depth in silicon","unit":"µm"},{"key":"depthGaAsUm","meaning":"1/e penetration depth in gallium arsenide","unit":"µm"},{"key":"thickness90SiUm","meaning":"silicon thickness that absorbs 90% of light","unit":"µm"},{"key":"thickness90GaAsUm","meaning":"gallium arsenide thickness that absorbs 90% of light","unit":"µm"},{"key":"transSiPct","meaning":"percent of light transmitted through silicon","unit":"%"},{"key":"transGaAsPct","meaning":"percent of light transmitted through gallium arsenide","unit":"%"},{"key":"absorbedSiPct","meaning":"percent of light absorbed in silicon","unit":"%"},{"key":"absorbedGaAsPct","meaning":"percent of light absorbed in gallium arsenide","unit":"%"},{"key":"transparentSi","meaning":"whether silicon is transparent (photon energy below its threshold)","unit":""},{"key":"transparentGaAs","meaning":"whether gallium arsenide is transparent (photon energy below its gap)","unit":""},{"key":"infrared","meaning":"whether the beam is infrared (beyond 750 nm)","unit":""},{"key":"beamOn","meaning":"whether the beams are shining","unit":""},{"key":"beamThrough","meaning":"whether the light has reached the slabs' far faces","unit":""},{"key":"pairsSi","meaning":"number of pair dots shown in silicon","unit":""},{"key":"pairsGaAs","meaning":"number of pair dots shown in gallium arsenide","unit":""}]};
 // Light absorption in silicon (indirect gap) and gallium arsenide (direct gap).
 // The physics lives in phys(): photon energy, the two fitted absorption coefficients, transmission e^(-αd), 1/α and ln10/α.
 const HC = 1239.8;                          // eV·nm: photon energy = HC / λ0
@@ -5804,13 +5804,17 @@ function spawn(s, key, alpha, T, dUm, reach, dt) {
   while (s.acc[key] >= 1) {
     s.acc[key] -= 1;
     const x = -Math.log(1 - rnd(s) * A) / aUm, y = rnd(s) * 2 - 1;
-    if (x / dUm > reach) continue;                     // the light has not got that far yet
+    if (dmap(x) > reach) continue;                     // the light has not got that far yet
     list.push([x, y, s.t]);
     if (key === 'si') s.pairsSi++; else s.pairsGa++;
   }
   while (list.length > CAP) list.shift();
 }
 function frontAt(t) { return X_SRC + (X_END - X_SRC) * Math.min(1, t / T_FRONT); }
+// one fixed depth axis for every thickness: 0 at the entry face, 500 µm at world x = 1, logarithmic above about 0.1 µm
+const D0 = 0.1, DMAX = 500, DSPAN = Math.log10(1 + DMAX / D0);
+function dmap(um) { return Math.log10(1 + Math.max(0, um) / D0) / DSPAN; }       // depth in µm -> fraction of the axis
+function dinv(u) { return D0 * (Math.pow(10, Math.max(0, u) * DSPAN) - 1); }    // fraction of the axis -> depth in µm
 
 function band(ctx, x0, x1, cy, bh, col, a) {
   if (x1 <= x0 || a <= 0.003) return;
@@ -5918,7 +5922,8 @@ Kit.sim({
       g.reserve(0, g.h - 112, 112, 112);                    // the tutor's corner
 
       const P = phys(p.lambda, p.thickness), d = p.thickness;
-      const L = v.x(0), R = v.x(1), W = R - L, bh = v.len(0.16);
+      const L = v.x(0), R0 = v.x(1), W = R0 - L, bh = v.len(0.16);
+      const R = L + dmap(d) * W, Ws = R - L;                 // the slab's back face at the set thickness on the fixed axis
       const lit = s.t > 0, done = s.t >= T_FRONT;
       const front = frontAt(s.t);
       const col = beamColor(p.lambda), lzX = v.x(-0.22), lzSize = v.len(0.24);
@@ -5933,11 +5938,11 @@ Kit.sim({
         const yT = v.y(sl.top), yB = v.y(sl.bot), H = yB - yT, cy = (yT + yB) / 2;
 
         // the slab in cross-section
-        k2.mat.paint(ctx, sl.mat, { x: L, y: yT, w: W, h: H }, { shape: 'rect', axis: 'h' });
-        g.rect(L, yT, W, H, { fill: PAL[sl.key], fillAlpha: 0.6 });
-        g.rect(L, yT, W, H, { color: 'inkMid', radius: 2 });
+        k2.mat.paint(ctx, sl.mat, { x: L, y: yT, w: Ws, h: H }, { shape: 'rect', axis: 'h' });
+        g.rect(L, yT, Ws, H, { fill: PAL[sl.key], fillAlpha: 0.6 });
+        g.rect(L, yT, Ws, H, { color: 'inkMid', radius: 2 });
         g.line(L + 2, yT + 1.5, R - 2, yT + 1.5, { color: PAL.sheen, width: 1.5 });
-        g.region(sl.name + ' slab', { x: L, y: yT, w: W, h: H });
+        g.region(sl.name + ' slab', { x: L, y: yT, w: Ws, h: H });
         g.label(sl.tag, lzX, yT, { anchor: 's', color: sl.role });
 
         // its laser
@@ -5948,13 +5953,13 @@ Kit.sim({
         // the beam: full in air, e^(−αx) in the slab (column averages, exact for sub-pixel decay), e^(−αd) out
         if (lit) {
           band(ctx, v.x(X_SRC), Math.min(v.x(front), L), cy, bh, col, 0.9);
-          const reach = Math.min(front, 1);
+          const reach = Math.min(front, dmap(d));
           if (reach > 0) {
             const aUm = a * 1e-6, xEnd = L + reach * W;
             ctx.save();
             ctx.fillStyle = col;
             for (let x = L; x < xEnd; x += 2) {
-              const w = Math.min(2, xEnd - x), u0 = (x - L) / W * d, u1 = (x + w - L) / W * d;
+              const w = Math.min(2, xEnd - x), u0 = dinv((x - L) / W), u1 = dinv((x + w - L) / W);
               const I = aUm > 0 ? (Math.exp(-aUm * u0) - Math.exp(-aUm * u1)) / (aUm * (u1 - u0)) : 1;
               if (I < 0.004) break;
               ctx.globalAlpha = 0.9 * I * 0.22; ctx.fillRect(x, cy - bh * 0.8, w, bh * 1.6);
@@ -5962,22 +5967,22 @@ Kit.sim({
             }
             ctx.restore();
           }
-          if (front > 1) band(ctx, R, v.x(Math.min(front, X_END)), cy, bh, col, 0.9 * T);
+          if (v.x(front) > R) band(ctx, R, v.x(Math.min(front, X_END)), cy, bh, col, 0.9 * T);
         }
 
         // electron–hole pairs where photons were absorbed (fade with age)
         for (const dot of s.dots[sl.key]) {
-          const px = L + dot[0] / d * W;
+          const px = L + dmap(dot[0]) * W;
           if (px > R) continue;
           const al = Math.max(0, 1 - (s.t - dot[2]) / LIFE), py = cy + dot[1] * bh * 0.5;
           if (al <= 0.02) continue;
           g.circle(px - 2.2, py, 2.4, { fill: PAL.pair, fillAlpha: al, color: PAL.pairEdge, alpha: al });
           g.circle(px + 2.4, py, 2.2, { color: PAL.pair, alpha: al, width: 2 });
         }
-        g.region('pairs in ' + sl.name, { x: L, y: cy - bh / 2, w: W, h: bh });
+        g.region('pairs in ' + sl.name, { x: L, y: cy - bh / 2, w: Ws, h: bh });
 
         // the 1/e depth and the light that gets through, once the beam has crossed
-        const Lum = a > 0 ? 1e6 / a : Infinity, xd = Lum / d, tx = xd <= 1 ? L + xd * W : R;
+        const Lum = a > 0 ? 1e6 / a : Infinity, xd = Lum / d, tx = xd <= 1 ? L + dmap(Lum) * W : R;
         if (done && a > 0) {
           if (xd <= 1) {
             g.line(tx, yT, tx, yB, { color: PAL.tick, width: 2, dash: [6, 5] });
@@ -5996,16 +6001,19 @@ Kit.sim({
       }
 
       // the depth scale, measured from the entry face
-      const ry = v.y(-0.58), st = niceStep(d);
-      g.line(L, ry, R, ry, { color: 'inkMid', width: 1.5 });
-      for (let k = 0; k * st <= d + 1e-9; k++) {
-        const x = L + (k * st) / d * W;
+      const ry = v.y(-0.58);
+      g.line(L, ry, R0, ry, { color: 'inkMid', width: 1.5 });
+      for (const t of [0, 0.1, 1, 10, 100, 500]) {
+        const x = L + dmap(t) * W;
         g.line(x, ry, x, ry + 7, { color: 'inkMid', width: 1.5 });
-        g.label(st < 1 ? (k * st).toFixed(1) : String(Math.round(k * st)), x, ry + 10, { anchor: 'n', color: 'inkMid', font: 'mono' });
-        const xm = L + ((k + 0.5) * st) / d * W;
-        if ((k + 0.5) * st < d) g.line(xm, ry, xm, ry + 4, { color: 'inkMid', width: 1 });
+        g.label(String(t), x, ry + 10, { anchor: 'n', color: 'inkMid', font: 'mono' });
       }
-      g.line(R, ry, R, ry + 7, { color: 'inkMid', width: 1.5 });
+      for (const dec of [0.1, 1, 10, 100]) for (let m = 2; m <= 9; m++) {
+        if (m * dec >= DMAX) break;
+        const x = L + dmap(m * dec) * W;
+        g.line(x, ry, x, ry + 4, { color: 'inkMid', width: 1 });
+      }
+      g.line(R, ry - 5, R, ry + 5, { color: 'primary', width: 2 });   // where the slabs end
       g.label('depth (µm)', L - 10, ry + 3, { anchor: 'e', color: 'inkMid' });
       g.region('depth scale', { x: L - 95, y: ry - 6, w: W + 105, h: 34 });
 

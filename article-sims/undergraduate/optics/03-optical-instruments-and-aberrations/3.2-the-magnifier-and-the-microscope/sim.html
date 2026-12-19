@@ -6096,7 +6096,8 @@ Kit.sim({
       g.region('angle at the eye', arcBox);
       if (u >= U_P) {
         g.angle(P, Yax, rA, Math.PI, a1, { color: 'primary' });
-        if (tut.angleValue !== false) k2.callout(g, 'α′ = ' + fmtS(ph.alphaP * 1000) + ' mrad', arcBox, { side: 'n' });
+        const aM = (Math.PI + a1) / 2, ax = P + rA * Math.cos(aM), ay = Yax + rA * Math.sin(aM), up = ay < Yax;   // middle of the arc
+        if (tut.angleValue !== false) k2.callout(g, 'α′ = ' + fmtS(ph.alphaP * 1000) + ' mrad', { x: ax - 3, y: ay - 3, w: 6, h: 6 }, { side: up ? 's' : 'n', avoid: [{ x: 0, y: up ? 0 : Yax, w: g.w, h: up ? Yax : g.h - Yax }, { x: Xo - 15, y: Yax, w: 30, h: g.h }] });
       }
       if (imgLabel && u >= U_P && magBox) k2.callout(g, imgLabel, magBox, { side: 's' });
 

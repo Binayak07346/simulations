@@ -5813,6 +5813,13 @@ function sideOffset(O, T, px) {
   if (l < 1) return [0, 0];
   return [-dy / l * px, dx / l * px];
 }
+// the scattered arrow B->T moved aside by up to px when it runs along the background O->B, to the side away from the sum arrow
+function besideOffset(O, B, T, px) {
+  const bx = B[0] - O[0], by = B[1] - O[1], sx = T[0] - B[0], sy = T[1] - B[1], lb = Math.hypot(bx, by), ls = Math.hypot(sx, sy);
+  if (lb < 1 || ls < 1) return [0, 0];
+  const o = sideOffset(B, T, px * Math.pow(Math.abs(bx * sx + by * sy) / (lb * ls), 6)), so = sideOffset(O, T, 1);
+  return o[0] * so[0] + o[1] * so[1] > 0 ? [-o[0], -o[1]] : o;
+}
 
 Kit.sim({
   state(p, kit) { return { t: 0, formed: false }; },
@@ -6017,7 +6024,10 @@ Kit.sim({
         if (circR > 0.01) g.circle(O[0], O[1], L(K * circR), { color: g.rgba('neutral', 0.55 * alpha), dash: [6, 5] });
         g.dot(O[0], O[1], 2.5, 'inkMid');
         if (Math.hypot(B[0], B[1]) > 0.01) g.arrow(O[0], O[1], Bt[0], Bt[1], { color: g.rgba('series3', alpha), width: 3, head: 10 });
-        if (Math.hypot(S[0], S[1]) > 0.005) g.arrow(Bt[0], Bt[1], St[0], St[1], { color: g.rgba('series2', alpha), width: 3, head: 10 });
+        if (Math.hypot(S[0], S[1]) > 0.005) {
+          const so = besideOffset(O, Bt, St, 6);
+          g.arrow(Bt[0] + so[0], Bt[1] + so[1], St[0] + so[0], St[1] + so[1], { color: g.rgba('series2', alpha), width: 3, head: 10, headFrac: 0.45 });
+        }
         if (withSum) {
           const off = sideOffset(O, St, 6);
           g.arrow(O[0] + off[0], O[1] + off[1], St[0] + off[0], St[1] + off[1], { color: g.rgba('primary', alpha), width: 3, head: 10 });
@@ -6062,26 +6072,50 @@ Kit.sim({
       }
 
       if (tr > 0.005) g.arrow(O[0], O[1], B[0], B[1], { color: 'series3', width: 3, head: 10 });
-      // plain names beside each arrow, offset to one side of its middle
-      const tag = (txt, P0, P1, role, side) => {
-        const dx = P1[0] - P0[0], dy = P1[1] - P0[1], l = Math.hypot(dx, dy);
-        if (l < 14) return;
-        g.label(txt, (P0[0] + P1[0]) / 2 - dy / l * 16 * side, (P0[1] + P1[1]) / 2 + dx / l * 16 * side, { size: 12, color: role, backing: true, avoid: true });
+      // keep an arrow's path clear of the names and numbers placed after it
+      const keepClear = (P0, P1) => {
+        const n = Math.max(1, Math.ceil(Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) / 6));
+        for (let i = 0; i <= n; i++) g.reserve(P0[0] + (P1[0] - P0[0]) * i / n - 5, P0[1] + (P1[1] - P0[1]) * i / n - 5, 10, 10);
       };
-      if (tr > 0.005) tag('background', O, B, 'series3', -1);
+      // plain names beside each arrow, set off its middle on the side facing away from the point 'away' (the other arrows; when
+      // that point lies on the arrow's line, the side of 'pref') and anchored away from the arrow
+      const tag = (txt, P0, P1, role, away, pref, min) => {
+        const dx = P1[0] - P0[0], dy = P1[1] - P0[1], l = Math.hypot(dx, dy);
+        if (l < (min || 14)) return;
+        let nx = -dy / l, ny = dx / l;
+        const da = nx * (away[0] - P0[0]) + ny * (away[1] - P0[1]);
+        if (Math.abs(da) > 3 ? da > 0 : nx * pref[0] + ny * pref[1] < 0) { nx = -nx; ny = -ny; }
+        const tw = g.measure(txt, 12).w + 6, th = 18, mx = (P0[0] + P1[0]) / 2, my = (P0[1] + P1[1]) / 2, R0 = v.rect;
+        const fits = (ux, uy) => {         // the name's box on that side lies inside the card, above the axis numbers
+          const x = mx + ux * 9, y = my + uy * 9, side = Math.abs(uy) < 0.6;
+          const x0 = side ? (ux > 0 ? x : x - tw) : x - tw / 2, y0 = side ? y - th / 2 : (uy > 0 ? y : y - th);
+          return x0 >= 2 && x0 + tw <= g.w - 2 && y0 >= 2 && y0 + th <= R0.y + R0.h;
+        };
+        if (!fits(nx, ny) && fits(-nx, -ny)) { nx = -nx; ny = -ny; }
+        const anchor = Math.abs(ny) < 0.6 ? (nx > 0 ? 'w' : 'e') : (ny > 0 ? 'n' : 's');
+        g.label(txt, mx + nx * 9, my + ny * 9, { size: 12, color: role, backing: true, avoid: true, anchor });
+      };
+      if (tr > 0.005) keepClear(O, B);
+      g.reserve(v.rect.x - 4, v.rect.y + v.rect.h + 1, v.rect.w + 8, 20);      // and the row of axis numbers under the plot
+      const off = sideOffset(O, A, 5);
+      if (tr > 0.005) tag('background', O, B, 'series3', A, [-off[0], -off[1]]);
       g.region('background arrow', boxOf(O, B));
       if (a > 0.01) {
-        if (r.sLen > 0.005) g.arrow(B[0], B[1], A[0], A[1], { color: g.rgba('series2', a), width: 3, head: 10 });
-        const off = sideOffset(O, A, 5);
+        const so = besideOffset(O, B, A, 11), Bs = [B[0] + so[0], B[1] + so[1]], As = [A[0] + so[0], A[1] + so[1]];
+        if (r.sLen > 0.005) g.arrow(Bs[0], Bs[1], As[0], As[1], { color: g.rgba('series2', a), width: 3, head: 10, headFrac: 0.5 });
         g.arrow(O[0] + off[0], O[1] + off[1], A[0] + off[0], A[1] + off[1], { color: g.rgba('primary', a), width: 3, head: 10 });
+        if (r.sLen > 0.005) keepClear(Bs, As);
+        keepClear([O[0] + off[0], O[1] + off[1]], [A[0] + off[0], A[1] + off[1]]);
         if (a > 0.5) {
-          if (r.sLen > 0.005) tag('scattered', B, A, 'series2', -1);
-          tag('sum', O, A, 'primary', 1);
+          if (r.sLen > 0.005) tag('scattered', Bs, As, 'series2', O, so, 6);
+          tag('sum', O, A, 'primary', B, off);
         }
         if (r.ang !== null) {
           const aB = Math.atan2(B[1] - O[1], B[0] - O[0]), aS = Math.atan2(A[1] - B[1], A[0] - B[0]);
-          g.line(B[0], B[1], B[0] + 24 * Math.cos(aB), B[1] + 24 * Math.sin(aB), { color: 'neutral', width: 1, dash: [3, 3] });
-          g.angle(B[0], B[1], 15, aB, aS, { label: Math.round(r.ang) + '°', color: 'inkMid' });
+          g.line(Bs[0], Bs[1], Bs[0] + 24 * Math.cos(aB), Bs[1] + 24 * Math.sin(aB), { color: 'neutral', width: 1, dash: [3, 3] });
+          const rArc = 15 - 7 * Math.hypot(so[0], so[1]) / 11;      // smaller when the arrows run side by side, so the arc keeps off the background arrow
+          g.reserve(Bs[0] - rArc - 2, Bs[1] - rArc - 2, 2 * rArc + 4, 2 * rArc + 4);
+          g.angle(Bs[0], Bs[1], rArc, aB, aS, { label: Math.round(r.ang) + '°', color: 'inkMid' });
         }
         if (q.imageFormed && kit.tutor.values !== false) {
           const dx = A[0] - O[0], dy = A[1] - O[1], l = Math.hypot(dx, dy) || 1;
@@ -6089,7 +6123,8 @@ Kit.sim({
                   { anchor: dx >= 0 ? 'w' : 'e', size: 13, backing: true, avoid: true });
         }
       }
-      g.region('scattered arrow', boxOf(B, A));
+      const soR = besideOffset(O, B, A, 11);
+      g.region('scattered arrow', boxOf([B[0] + soR[0], B[1] + soR[1]], [A[0] + soR[0], A[1] + soR[1]]));
       g.region('sum arrow', boxOf(O, A));
     }
   }

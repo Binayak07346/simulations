@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A sealed glass cell of water 100 µm tall, seen from the side, with 300 polystyrene beads drawn larger than life. On the left is a height scale in µm. On the right is the energy it costs a bead to sit at each height, m<sub>eff</sub>·g·z, in units of k<sub>B</sub>T. Dashed amber lines mark the scale height z<sub>0</sub> and 2z<sub>0</sub> and 3z<sub>0</sub>, where the crowd should have thinned to 1/e, 1/e² and 1/e³ of its density at the floor. The graph card shows the running-average count of beads in each 10 µm slice, under the predicted curve ∝ e<sup>−z/z<sub>0</sub></sup>.</dd>
   <dt>Controls</dt><dd>Water temperature (275 to 370 K) sets how hard the water kicks. Bead diameter (0.6 to 1.4 µm) sets each bead's volume and so its effective mass. Bead density excess (0 to 10% of water's density) sets how much denser than water the plastic is. Before the first Play a change resets the beads to an even spread. After that the crowd carries on from where it is and eases into its new shape when you press ▶ Play.</dd>
-  <dt>Measured</dt><dd>The scale height comes from z<sub>0</sub> = k<sub>B</sub>T/((ρ<sub>b</sub> − ρ<sub>w</sub>)V<sub>b</sub> g). The scale height from counts matches the beads' running-average height to an exponential crowd in a 100 µm cell, and shows once the crowd has settled. Time in the cell is the water's own time. On screen it is sped up, so about an hour of settling takes a few seconds.</dd>
+  <dt>Measured</dt><dd>The scale height comes from z<sub>0</sub> = k<sub>B</sub>T/((ρ<sub>b</sub> − ρ<sub>w</sub>)V<sub>b</sub> g). The scale height from counts matches the beads' running-average height to an exponential crowd in a 100 µm cell, and shows once the crowd has settled. Time in the cell is the water's own time. On screen it is sped up, so about two hours of settling takes a few seconds.</dd>
 </dl></div>
     </div>
   </div>
@@ -2046,7 +2046,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <li>There are more beads below than above, so random wandering carries more beads <b>up</b> than down.</li>
   <li>In the exponential crowd these two flows cancel at every height, because D/z<sub>0</sub> = v. The drag γ cancels out: it sets how fast the crowd forms, not its shape.</li>
 </ul>
-<p class="ps-p">At the defaults the sim marks the crowd settled after about 58 minutes of cell time, a couple of seconds on screen at 1×. Only then does <b>Scale height from counts</b> appear. It finds the z<sub>0</sub> whose exponential crowd, cut off at the 100 µm ceiling, has the beads' running-average height (15.9 µm for z<sub>0</sub> = 16.1 µm). After any change it waits to settle again.</p>
+<p class="ps-p">At the defaults the sim marks the crowd settled after about 114 minutes of cell time, under 5 seconds on screen at 1×. Only then does <b>Scale height from counts</b> appear. It finds the z<sub>0</sub> whose exponential crowd, cut off at the 100 µm ceiling, has the beads' running-average height, averaged from the moment the crowd settled (15.9 µm for z<sub>0</sub> = 16.1 µm). After any change it waits to settle again.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Open the chart at your settings. <span class="ps-watch">Watch for: the bars relaxing from flat onto the amber curve, then Scale height from counts appearing close to Scale height.</span></div><button type="button" class="shell-btn seesim" data-show="chart" data-live="Scale height=#ro-z0|Scale height from counts=#ro-z0m">▶ Show me in the sim</button></div>
 </section>
 
@@ -5741,7 +5741,8 @@ function phys(T, dUm, excessPct) {
   const lam = D * (Math.PI * Math.PI / (H * H) + (isFinite(z0) ? 1 / (4 * z0 * z0) : 0));  // slowest relaxation rate
   return { z0, D, vDrift, meff, kT, tauRelax: 1 / lam };
 }
-const settleTime = (ph) => Math.max(3 * ph.tauRelax, 1500);
+// a crowd starting evenly spread needs about (4.2 + 0.27·H/z0) relaxation times to come within 2% of its settled mean height
+const settleTime = (ph) => Math.max((4.2 + 0.27 * (isFinite(ph.z0) ? H / ph.z0 : 0)) * ph.tauRelax, 1500);
 // expected fraction of beads in slice i for an exponential crowd in [0, H]
 function sliceFrac(i, z0) {
   if (!isFinite(z0)) return 1 / NS;
@@ -5821,7 +5822,7 @@ Kit.sim({
     let m = 0; for (const z of s.z) m += z; m /= N;
     s.zMean += (1 - Math.exp(-simDt / 600)) * (m - s.zMean);
     s.t += simDt; s.since += simDt;
-    if (!s.settled && s.since >= settleTime(ph)) { s.settled = true; s.settleCount++; }
+    if (!s.settled && s.since >= settleTime(ph)) { s.settled = true; s.settleCount++; s.zMean = m; }   // the average counts only the settled crowd
   },
 
   onParam(id, v, s, p, kit, prev, source) {

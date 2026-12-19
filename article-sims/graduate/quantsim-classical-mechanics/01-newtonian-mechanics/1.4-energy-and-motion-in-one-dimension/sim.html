@@ -1963,9 +1963,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
 <style id="gx-css">
-/* The glass layout (X50): the goldens' liquid-glass layer (tp-eval/glass-ui/inner, 7 Dec) folded into the shell; html.gx.
-   No top bar; the sidebar is a floating glass card with the title at its top and Play / reset / speed at its foot; the
-   stage runs full-bleed behind it; the graph inset is a glass card; full screen sits at the stage's bottom-right.
+/* The glass layout (X50; layout v2, X63): the goldens' liquid-glass layer (tp-eval/glass-ui/inner, 7 Dec) folded into the shell; html.gx.
+   No top bar; the right column is a floating glass sidebar (the title, then Play / reset / speed, then flat grouped controls,
+   Readouts folded at the bottom) and, under it, the graph as its own glass card (the first floating panel, data-what="graph";
+   ⤢ docks it along the stage's bottom, the eye folds it to its title bar). The stage is everything left of that column; the scene
+   runs full-bleed behind it; full screen sits at the stage's bottom-right.
    VT's panel-layer names are SimKit's own here: .kit-group, .kit-i, .kit-pop, .kit-inset-btn, .kit-inset-max, .kit-docked.
    The old bars are this page's own 62 px header (the goldens' 104 px = the lab player's tabs + their header). */
 @layer fermi.contrast {
@@ -1996,11 +1998,12 @@ html.gx body .shell-aside .shell-panel-head{padding:2px 4px 9px !important;backg
 html.gx body .shell-aside :is(.shell-panel-head h3,.aside-zone-head h3){color:var(--g-ink-2) !important;font:700 11px/1.2 var(--g-font) !important;letter-spacing:.14em !important;text-transform:uppercase !important;}
 html.gx body .shell-aside .shell-caret{color:var(--g-ink-3) !important;}
 html.gx body .shell-aside .shell-panel-body{padding:0 !important;color:var(--g-ink-2) !important;}
-/* each control group: its own nested glass card */
-html.gx body .shell-aside .ctrl-box{background-color:var(--g-card) !important;background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 80%) !important;
-  border:1px solid var(--g-card-edge) !important;border-radius:13px !important;box-shadow:var(--g-card-rim) !important;padding:12px 14px !important;}
-html.gx body .shell-aside .ctrl-box + .ctrl-box{margin-top:9px !important;}
-html.gx body .shell-aside .ctrl-box.kit-changing{border-color:rgba(54,94,224,.6) !important;box-shadow:var(--g-card-rim),0 0 0 1px rgba(54,94,224,.35),0 0 16px rgba(54,94,224,.22) !important;}
+/* the controls are flat (layout v2): no nested cards; a thin divider between controls; a group heading is a section head */
+html.gx body .shell-aside .ctrl-box:not(.kit-try){background:none !important;background-image:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;}
+html.gx body .shell-aside .ctrl-box{padding:11px 4px 12px !important;margin-bottom:0 !important;}
+html.gx body .shell-aside .ctrl-box + .ctrl-box{margin-top:0 !important;border-top:1px solid rgba(15,30,60,.09) !important;}
+html.gx body .shell-aside .ctrl-box.kit-changing:not(.kit-try){background:rgba(54,94,224,.07) !important;border-radius:10px !important;}
+html.gx body .shell-aside #aside-controls{gap:0 !important;row-gap:0 !important;}
 html.gx body .shell-aside .ctrl-box-label{color:var(--g-ink) !important;font:650 13px/1.3 var(--g-font) !important;}
 html.gx body .shell-aside .slider-val{color:var(--g-acc) !important;font-family:var(--g-mono) !important;font-weight:700 !important;}
 html.gx body .shell-aside .control-range,html.gx body .shell-aside .control-range span{color:var(--g-ink-3) !important;}
@@ -2015,8 +2018,11 @@ html.gx body .shell-aside .kit-seg-btn:focus-visible{outline:2px solid var(--g-a
 /* View select */
 html.gx body .shell-aside .shell-select{background-color:rgba(255,255,255,.66) !important;border:1px solid rgba(255,255,255,.9) !important;color:var(--g-ink) !important;border-radius:9px !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(15,30,60,.18) !important;color-scheme:light !important;font-family:var(--g-font) !important;font-weight:600 !important;}
-/* Losses slider: hairline track, lit fill to the thumb (--gx-p from the script), white thumb with an accent ring */
-html.gx body .shell-aside input[type=range]{-webkit-appearance:none !important;appearance:none !important;accent-color:var(--g-acc) !important;height:20px !important;background:transparent !important;cursor:pointer;}
+/* Losses slider: hairline track, lit fill to the thumb (--gx-p from the script), white thumb with an accent ring.
+   No mask (owner, 11 Dec: "the slider's circle has a glow on its top and bottom"): fermi-sim.css masks every range input to its own
+   box (round track ends), which cut the thumb's ring and shadow flat at the 20 px box's top and bottom; this track rounds its own ends. */
+html.gx body .shell-aside input[type=range]{-webkit-appearance:none !important;appearance:none !important;accent-color:var(--g-acc) !important;height:20px !important;background:transparent !important;cursor:pointer;
+  -webkit-mask:none !important;mask:none !important;}
 html.gx body .shell-aside input[type=range]::-webkit-slider-runnable-track{height:5px !important;border-radius:5px !important;border:0 !important;
   background:linear-gradient(90deg,#5b82f2,#2a4ccc) 0 0/var(--gx-p,50%) 100% no-repeat,rgba(15,30,60,.13) !important;box-shadow:inset 0 1px 1px rgba(15,30,60,.12) !important;}
 html.gx body .shell-aside input[type=range]::-webkit-slider-thumb{-webkit-appearance:none !important;width:18px !important;height:18px !important;margin-top:-6.5px !important;border-radius:50% !important;
@@ -2033,6 +2039,7 @@ html.gx body .shell-aside .stat-value{color:var(--g-ink) !important;font-family:
 
 /* --gx-stage: the old stage's height; --gx-dock: the share of it the enlarged graph takes (so the scene above it keeps its old size) */
 html.gx{--gx-old:62px;--gx-stage:calc(100vh - var(--gx-old));--gx-dock:.42;--gx-dock-h:calc(var(--gx-stage) * var(--gx-dock));--gx-m:12px;--gx-w:340px;--gx-r:20px;
+  --gx-sg-h:clamp(240px,34vh,340px);--gx-sg-gap:10px;--gx-sg-fold:40px;
   --gx-glass:linear-gradient(165deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.18) 34%,rgba(255,255,255,0) 60%),rgba(248,250,254,.64);}
 html.gx body .gx-glass{display:none;}
 /* ---------- no header row: kept in the DOM at zero height ---------- */
@@ -2041,10 +2048,10 @@ html.gx body .shell-header{height:0 !important;min-height:0 !important;max-heigh
 /* "Teach me" (#ask-euler) is not shown (owner, 9 Dec): hidden with the header, never removed (the tutor wiring still finds it) */
 html.gx body #ask-euler{visibility:hidden !important;pointer-events:none !important;}
 /* ---------- side by side ---------- */
-#gx-bleed{display:none;}
+.gx-bleed{display:none;}
 @media (min-width:1001px){
   html.gx body{overflow:hidden !important;}
-  html.gx body #gx-bleed{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;}
+  html.gx body .gx-bleed{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;}
   html.gx body #shell{background:transparent !important;grid-template-columns:minmax(0,1fr) calc(var(--gx-w) + var(--gx-m)) !important;}
   html.gx body #shell.shell-max{grid-template-columns:minmax(0,1fr) !important;}
   html.gx body .shell-hero{position:relative !important;z-index:1;background:transparent !important;}
@@ -2060,6 +2067,8 @@ html.gx body #ask-euler{visibility:hidden !important;pointer-events:none !import
   html.gx body .shell-aside > .gx-in{position:absolute;inset:0;border-radius:inherit;overflow:hidden;}
   html.gx body .gx-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
     scrollbar-width:thin;scrollbar-color:rgba(15,30,60,.22) transparent;}
+  /* a row cut by the scroll edge fades out, so it reads as more below, never as clipped */
+  html.gx body .gx-scroll{padding-bottom:24px !important;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);}
 }
 html.gx body .gx-in{display:flex;flex-direction:column;min-height:0;}
 html.gx body .gx-scroll{padding:4px 14px 14px !important;}
@@ -2072,7 +2081,7 @@ html.gx body .gx-modes > .shell-btn.active{background-color:var(--g-play-b) !imp
 html.gx body .gx-title{flex:none !important;min-width:0 !important;display:block !important;visibility:visible !important;margin:0 !important;padding:15px 18px 10px !important;max-width:none !important;
   color:var(--g-ink) !important;font:700 18px/1.25 var(--g-font) !important;letter-spacing:-.01em !important;white-space:normal !important;overflow:visible !important;
   background:none !important;border:0 !important;text-align:left !important;-webkit-line-clamp:unset !important;}
-/* ---------- the pinned run row ---------- */
+/* ---------- the run row: under the title on a wide window (glass.js puts it there), sticky at the foot when stacked ---------- */
 html.gx body .gx-foot{flex:none;visibility:visible !important;display:flex;align-items:center;gap:8px;padding:12px 14px 14px;
   border-top:1px solid rgba(15,30,60,.07) !important;background:none !important;}
 html.gx body .gx-foot > *{visibility:visible !important;margin:0 !important;}
@@ -2086,12 +2095,16 @@ html.gx body .gx-foot #shell-play{flex:1 1 auto;min-width:0;padding:0 14px !impo
 html.gx body .gx-foot #shell-play:hover{background-image:linear-gradient(180deg,#4a6fe8,#2f52d2) !important;}
 html.gx body .gx-foot #shell-play:disabled{opacity:.55;cursor:default;}
 html.gx body .gx-foot #shell-reset{flex:none;width:44px !important;min-width:44px !important;padding:0 !important;}
+/* the speaker (MANIFEST "sound", simkit.js soundButton): Reset's size; lit while on */
+html.gx body .gx-foot .kit-sound{flex:none;width:44px !important;min-width:44px !important;padding:0 !important;}
+html.gx body .gx-foot .kit-sound.on{color:var(--g-acc) !important;}
 html.gx body .gx-foot #shell-speed{flex:none;width:74px !important;padding:0 24px 0 12px !important;color-scheme:light !important;
   -webkit-appearance:none;appearance:none;display:block;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23334155' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
   background-repeat:no-repeat !important;background-position:right 9px center !important;background-size:12px !important;}
 html.gx body :is(.gx-foot,.shell-aside) :is(button,select):focus-visible,html.gx body #shell-fullscreen:focus-visible,html.gx body .kit-inset-btn:focus-visible{outline:2px solid var(--g-acc) !important;outline-offset:2px !important;}
 #shell.no-transport .gx-foot #shell-speed{display:none !important;}
+@media (min-width:1001px){html.gx body .gx-in > .gx-foot{border-top:0 !important;border-bottom:1px solid rgba(15,30,60,.08) !important;padding:2px 14px 12px;}}
 /* panel hidden: the same Play and Reset, as a small pill over the scene */
 html.gx body > .gx-foot{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2800;padding:7px;gap:7px;border-radius:19px;border:1px solid rgba(255,255,255,.82) !important;
   background:var(--gx-glass) !important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--g-rim),var(--g-shadow);}
@@ -2104,13 +2117,17 @@ html.gx body #shell-fullscreen{position:absolute !important;right:14px;bottom:14
 html.gx body #shell-fullscreen[hidden]{display:none !important;}
 html.gx body .shell-hero:has(#kit-hero.kit-docked) #shell-fullscreen{bottom:calc(var(--gx-dock-h) + 14px);right:46px;}
 /* ---------- cards in the panel: small deltas on the shared set ---------- */
-html.gx body .shell-aside .kit-group{color:var(--g-ink-2) !important;font:700 11px/1.2 var(--g-font) !important;letter-spacing:.13em !important;}
+html.gx body .shell-aside .kit-group{display:block;margin:16px 0 0 !important;padding:12px 4px 2px !important;border-top:1px solid rgba(15,30,60,.14);
+  color:var(--g-ink-2) !important;font:700 11px/1.2 var(--g-font) !important;letter-spacing:.13em !important;}
+html.gx body .shell-aside .shell-panel-body > .kit-group:first-child{margin-top:0 !important;padding-top:4px !important;border-top:0;}
 html.gx body .shell-aside .kit-pop{background:rgba(255,255,255,.72) !important;border:1px solid rgba(255,255,255,.9) !important;color:var(--g-ink-2) !important;}
 html.gx body .shell-aside .kit-i{color:var(--g-ink-3) !important;background:transparent !important;box-shadow:none !important;border:0 !important;}
-html.gx body .shell-aside #panel-readouts > .shell-panel-head{padding:12px 14px !important;border:1px solid var(--g-card-edge) !important;border-radius:13px !important;background-color:var(--g-card) !important;
-  box-shadow:var(--g-card-rim) !important;margin:0 0 9px !important;cursor:pointer;}
-html.gx body .shell-aside #panel-readouts.collapsed > .shell-panel-head{margin-bottom:0 !important;}
-html.gx body .shell-aside #panel-readouts > .shell-panel-head:hover{background-color:rgba(255,255,255,.8) !important;}
+/* Readouts: its own section at the bottom, folded */
+html.gx body .shell-aside #panel-readouts{margin-top:10px !important;}
+html.gx body .shell-aside #panel-readouts > .shell-panel-head{padding:14px 4px 6px !important;border:0 !important;border-top:1px solid rgba(15,30,60,.14) !important;border-radius:0 !important;
+  background:none !important;background-image:none !important;box-shadow:none !important;margin:0 !important;cursor:pointer;}
+html.gx body .shell-aside #panel-readouts > .shell-panel-head:hover{background:none !important;}
+html.gx body .shell-aside #panel-readouts > .shell-panel-body{padding:0 4px !important;}
 html.gx body .shell-aside .shell-caret{font-size:15px !important;line-height:1 !important;color:var(--g-ink-2) !important;}
 html.gx body .shell-aside :is(.stat-label,.stat-label *){color:var(--g-ink) !important;}
 html.gx body .shell-aside .stat-label{font-size:13px !important;line-height:1.3 !important;}
@@ -2122,12 +2139,30 @@ html.gx body #sb-hide-tab{background-color:rgba(247,250,255,.7) !important;backg
   box-shadow:inset 1px 1px 0 #fff,0 0 0 .5px rgba(15,30,60,.14),-5px 0 14px rgba(20,40,70,.12) !important;}
 html.gx body #sb-hide-tab,html.gx body #sb-hide-tab *{color:var(--g-ink) !important;}
 html.gx body #sb-hide-tab:hover{background-color:rgba(255,255,255,.94) !important;}
-/* ---------- graph card ---------- */
+/* ---------- graph card (layout v2): the graph is its own glass card under the sidebar, the column's width ----------
+   It stays in #kit-hero (every reader of the page finds it where it always was) and is placed in the right column with position:fixed;
+   the sidebar is shortened by its height (the HIDE tab follows the sidebar's box). Folded (the eye): its title bar, the sidebar grows
+   back. Docked (⤢): along the stage's bottom (.kit-inset-max, below). Panel hidden: the same card at the column's top. A second chart
+   (data-what="chart", the runtime's roleInsets: a floating panel that draws axes) is a card over the stage's top-right corner, clear of
+   the HIDE tab (22 px proud of the sidebar) and, with the panel hidden, left of the graph card; it has the same head, ⤢ and eye. A
+   floating card that draws no axes (a close-up view, data-what="view") keeps the stage's top-left corner. */
 html.gx body #kit-hero:not(.kit-one) > .plot-box[data-place="float"]{border:1px solid rgba(255,255,255,.85) !important;
   background:linear-gradient(165deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),rgba(250,252,255,.74) !important;
   -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);}
 @media (min-width:1001px){
   html.gx body #kit-hero:not(.kit-one) > .plot-box[data-place="float"]:not(.kit-inset-max){top:12px !important;right:14px !important;border-radius:16px !important;box-shadow:var(--g-rim),var(--g-shadow) !important;}
+  html.gx body #kit-hero:not(.kit-one) > .plot-box[data-what="graph"]:not(.kit-inset-max){position:fixed !important;left:auto !important;right:var(--gx-m) !important;top:auto !important;bottom:var(--gx-m) !important;
+    width:var(--gx-w) !important;height:var(--gx-sg-h) !important;z-index:3;box-sizing:border-box;
+    background:linear-gradient(165deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),rgba(248,250,254,.8) !important;
+    -webkit-backdrop-filter:blur(24px) saturate(105%) brightness(1.06);backdrop-filter:blur(24px) saturate(105%) brightness(1.06);}
+  html.gx body #kit-hero:not(.kit-one) > .plot-box[data-what="graph"].kit-inset-hidden:not(.kit-inset-max){height:var(--gx-sg-fold) !important;}
+  html.gx body #shell.shell-max #kit-hero:not(.kit-one) > .plot-box[data-what="graph"]:not(.kit-inset-max){top:var(--gx-m) !important;bottom:auto !important;right:calc(var(--gx-m) + 24px) !important;}   /* clear of the OPEN tab */
+  html.gx body #kit-hero:not(.kit-one) > .plot-box[data-what="graph"] .kit-inset-head{min-height:38px;padding:6px 8px 2px 14px;}
+  html.gx body #shell:not(.shell-max):has(#kit-hero:not(.kit-one) > .plot-box[data-what="graph"]:not(.kit-inset-max)) .shell-aside{margin-bottom:calc(var(--gx-m) + var(--gx-sg-gap) + var(--gx-sg-h)) !important;}
+  html.gx body #shell:not(.shell-max):has(#kit-hero:not(.kit-one) > .plot-box[data-what="graph"].kit-inset-hidden:not(.kit-inset-max)) .shell-aside{margin-bottom:calc(var(--gx-m) + var(--gx-sg-gap) + var(--gx-sg-fold)) !important;}
+  html.gx body #kit-hero:not(.kit-one) > .plot-box[data-what="chart"]:not(.kit-inset-max){right:36px !important;}
+  html.gx body #shell.shell-max #kit-hero:not(.kit-one) > .plot-box[data-what="chart"]:not(.kit-inset-max){right:calc(var(--gx-m) + 24px) !important;}
+  html.gx body #shell.shell-max #kit-hero:not(.kit-one):has(> .plot-box[data-what="graph"]:not(.kit-inset-max)) > .plot-box[data-what="chart"]:not(.kit-inset-max){right:calc(var(--gx-m) + 36px + var(--gx-w)) !important;}
   html.gx body #kit-hero:not(.kit-one) > .plot-box[data-place="float"].kit-inset-max{height:calc(var(--gx-dock-h) - 12px) !important;flex:0 0 calc(var(--gx-dock-h) - 12px) !important;margin:0 14px 12px 12px !important;border:1px solid rgba(255,255,255,.85) !important;border-radius:18px !important;box-shadow:var(--g-rim),var(--g-shadow) !important;
     background:linear-gradient(165deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),rgba(250,252,255,.84) !important;}
 }
@@ -2152,9 +2187,10 @@ html.gx body :is(#kit-hero > .plot-box[data-place="float"] > .legend,#kit-hero >
 }
 </style>
 <script id="gx-js">
-/* Glass layout (X50; the goldens' tp-eval/glass-ui/inner/glass.js, folded into the shell). Moves the existing title and run controls into the sidebar (same nodes, ids and handlers) and
-   keeps the scene going behind it: G.three asks __gx.ext() how far the window reaches beyond the scene's canvas, renders the
-   scene that much wider with the same framing, and __gx.paint() puts the part outside the canvas on #gx-bleed. */
+/* Glass layout (X50; layout v2, X63; the goldens' tp-eval/glass-ui/inner/glass.js, folded into the shell). Moves the existing title and run controls into the sidebar (same nodes, ids and handlers):
+   on a wide window the run row sits under the title, stacked it sticks to the foot. The graph card under the sidebar is CSS (glass.css "graph card"):
+   it stays in #kit-hero. The stage is the window left of the right column (__gx.ref), and the scene keeps going behind the column: G.three asks __gx.ext() how far the window reaches beyond the scene's canvas, renders the
+   scene that much wider with the same framing, and __gx.paint() puts the part outside the canvas on .gx-bleed. */
 (function () {
   'use strict';
   var d = document, H = d.documentElement, $ = function (i) { return d.getElementById(i); };
@@ -2172,7 +2208,7 @@ html.gx body :is(#kit-hero > .plot-box[data-place="float"] > .legend,#kit-hero >
      goldens' lab player has its tabs there); an article build has none and no row */
   var modes = mk('gx-modes'); ['btn-gi', 'btn-cg'].forEach(function (i) { var b = $(i); if (b) modes.appendChild(b); });
   /* a page may lack some of the run row (a timeless sim has no speed, no Play): whatever is there moves */
-  [play, reset, speed].forEach(function (e) { if (e) foot.appendChild(e); }); if (modes.children.length) inn.append(title, modes, scroll, foot); else inn.append(title, scroll, foot); var glass = mk('gx-glass'); glass.setAttribute('aria-hidden', 'true'); aside.append(glass, inn);
+  [play, reset, speed].forEach(function (e) { if (e) foot.appendChild(e); }); if (modes.children.length) inn.append(title, modes, scroll); else inn.append(title, scroll); var glass = mk('gx-glass'); glass.setAttribute('aria-hidden', 'true'); aside.append(glass, inn);
   if (reset) reset.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4.2 7.2A6.6 6.6 0 1 1 3.4 10.6M4 3.4v4h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if (reset) { reset.setAttribute('aria-label', 'Reset'); reset.title = 'Reset'; }
   if (speed) { speed.setAttribute('aria-label', 'Speed'); speed.title = 'Speed'; }
@@ -2183,26 +2219,39 @@ html.gx body :is(#kit-hero > .plot-box[data-place="float"] > .legend,#kit-hero >
   function bars() { var up = 0; try { up = window.frameElement ? window.frameElement.getBoundingClientRect().top : 0; } catch (e) { /* another origin */ } var v = Math.max(0, OLD_BARS - up) + 'px'; if (H.style.getPropertyValue('--gx-old') !== v) { H.style.setProperty('--gx-old', v); H.style.setProperty('--gx-strip', Math.max(0, OLD_BARS - up) + 'px'); } }
   bars(); addEventListener('resize', bars);
 
-  /* the panel hidden (#shell.shell-max): the run row becomes the pill */
+  var wide = matchMedia('(min-width:1001px)');
+  /* the run row: under the title on a wide window (layout v2), at the card's end when stacked (sticky at the window's foot);
+     the panel hidden (#shell.shell-max): the pill over the scene */
   function dock() {
-    var off = shell.classList.contains('shell-max'), home = off ? d.body : inn;
-    if (foot.parentNode !== home) { var f = d.activeElement; home.appendChild(foot); if (f && foot.contains(f)) f.focus({ preventScroll: true }); }
+    var off = shell.classList.contains('shell-max');
+    if (off ? foot.parentNode === d.body : wide.matches ? title.nextElementSibling === foot : inn.lastElementChild === foot) return;
+    var f = d.activeElement;
+    if (off) d.body.appendChild(foot); else if (wide.matches) title.after(foot); else inn.appendChild(foot);
+    if (f && foot.contains(f)) f.focus({ preventScroll: true });
   }
-  new MutationObserver(dock).observe(shell, { attributes: true, attributeFilter: ['class'] }); dock();
+  new MutationObserver(dock).observe(shell, { attributes: true, attributeFilter: ['class'] }); if (wide.addEventListener) wide.addEventListener('change', dock); dock();
 
   /* the scene behind the panel */
-  var bleed = d.createElement('canvas'); bleed.id = 'gx-bleed'; bleed.setAttribute('aria-hidden', 'true'); d.body.insertBefore(bleed, d.body.firstChild);
-  var bx = bleed.getContext('2d'), wide = matchMedia('(min-width:1001px)');
-  /* THE DEFAULT VIEW. Every scene is framed exactly as before the glass layout: on the old stage (the window less the old column, 300 to 340 px, on the
-     right and the header, 62 px, on top), at the same place in the window. The canvas is larger; what it adds is only more scene around.
-     ref(g): that stage in the canvas's own px. null on a phone, where the canvas keeps its old size by CSS. */
+  var bleed = d.createElement('canvas'); bleed.className = 'gx-bleed'; bleed.setAttribute('aria-hidden', 'true');   /* a class, no id: a tutor's page scan (the stage player's readPage) offers only id'd panes, so the backdrop is never a pane */ d.body.insertBefore(bleed, d.body.firstChild);
+  var bx = bleed.getContext('2d');
+  /* the right column's left edge in the window: the sidebar while it shows, and the graph card while it stands in the column (glass.css:
+     fixed, not docked, not folded; with the panel hidden it is the column on its own). innerWidth when the column is empty. */
+  function colLeft() {
+    var x = innerWidth, g = d.querySelector('#kit-hero:not(.kit-one) > .plot-box[data-what="graph"]');
+    if (!shell.classList.contains('shell-max')) x = Math.min(x, aside.getBoundingClientRect().left);
+    if (g && !g.classList.contains('kit-inset-max') && !g.classList.contains('kit-inset-hidden') && getComputedStyle(g).position === 'fixed') x = Math.min(x, g.getBoundingClientRect().left);
+    return x;
+  }
+  /* THE DEFAULT VIEW (layout v2, X63). A scene is framed on the stage: the window left of the right column (the sidebar and the graph
+     card under it), below the old header (62 px), at the same place in the window. The canvas may be larger; what it adds is only more
+     scene around (behind the column, on .gx-bleed). ref(g): that stage in the canvas's own px. null on a phone, where the canvas keeps
+     its old size by CSS. The one keep-clear rule: nothing else (no corner inset) is fitted around. */
   window.__gx = {
     ref: function (el, w, h) {
       if (!wide.matches || !el || el.id !== 'scene' || !el.isConnected) return null;
       var r = el.getBoundingClientRect(), up = 0; try { up = window.frameElement ? window.frameElement.getBoundingClientRect().top : 0; } catch (e) { /* another origin */ }
-      var y = Math.max(0, OLD_BARS - up - r.top), x = -r.left, W = innerWidth - (shell.classList.contains('shell-max') ? 0 : Math.max(300, Math.min(340, innerWidth * 0.25)));
-      W = Math.min(W, r.right);      /* never past the canvas (the glass column is 12 px wider than the old one): parts stay on it (X50) */
-      return h - y < 60 ? null : { x: x, y: y, w: W, h: h - y };
+      var y = Math.max(0, OLD_BARS - up - r.top), x = -r.left, W = Math.min(colLeft(), r.right);      /* never past the canvas: parts stay on it (X50) */
+      return h - y < 60 || W - r.left < 60 ? null : { x: x, y: y, w: W, h: h - y };
     },
     /* rect: the part of the canvas the scene is framed in. On a phone a sim may frame it below a card: then the picture fills the canvas. */
     ext: function (el, rect) {
@@ -2251,8 +2300,9 @@ html.gx body :is(#kit-hero > .plot-box[data-place="float"] > .legend,#kit-hero >
     var hd = ev.isTrusted && ev.target.closest && ev.target.closest('#panel-readouts > .shell-panel-head'); if (!hd) return;   /* the tutor's own clicks do not move the page */
     setTimeout(function () {
       var p = $('panel-readouts'); if (!p || p.classList.contains('collapsed')) return;
-      var r = p.getBoundingClientRect(), f = foot.getBoundingClientRect(), box = wide.matches ? scroll : (d.scrollingElement || H);
-      var top = wide.matches ? scroll.getBoundingClientRect().top : 0, dy = Math.min(r.bottom + 12 - f.top, r.top - top - 8);
+      var r = p.getBoundingClientRect(), box = wide.matches ? scroll : (d.scrollingElement || H);
+      var end = wide.matches ? scroll.getBoundingClientRect().bottom : foot.getBoundingClientRect().top;     /* wide: the scroller's foot (the run row is at the top) */
+      var top = wide.matches ? scroll.getBoundingClientRect().top : 0, dy = Math.min(r.bottom + 12 - end, r.top - top - 8);
       if (dy > 1) box.scrollBy({ top: dy, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
     }, 60);
   });
@@ -4610,7 +4660,7 @@ window.Kit = (function () {
     const box = el.closest('.plot-box'), c = el.getBoundingClientRect(), out = [];
     const over = [...(box ? box.querySelectorAll(':scope > .plot-title, :scope > .legend') : []), ...document.querySelectorAll('#kit-hero > .plot-box[data-place="float"]')];
     for (const o of over) {
-      if (o.contains(el) || getComputedStyle(o).position !== 'absolute') continue;
+      if (o.contains(el) || !['absolute', 'fixed'].includes(getComputedStyle(o).position)) continue;      // fixed: the graph card in the column
       const r = o.getBoundingClientRect(), x0 = Math.max(r.left, c.left), y0 = Math.max(r.top, c.top), x1 = Math.min(r.right, c.right), y1 = Math.min(r.bottom, c.bottom);
       if (x1 > x0 && y1 > y0) out.push({ what: o.classList.contains('plot-title') ? 'title' : o.classList.contains('legend') ? 'legend' : 'panel', x: x0 - c.left, y: y0 - c.top, w: x1 - x0, h: y1 - y0 });
     }
@@ -5207,7 +5257,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"The Pendulum at Any Angle","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"angle","type":"slider","label":"Release angle","min":5,"max":179,"step":1,"default":90,"decimals":0,"unit":"°","help":"Sets where the bob starts, 5° to 179° from the bottom.","group":"The release","info":"Sets how far out the bob starts","domId":"p-angle"},{"id":"push","type":"slider","label":"Push at release","min":0,"max":8,"step":0.05,"default":0,"decimals":2,"unit":"m/s","help":"Gives the bob a starting speed toward the bottom, 0 to 8 m/s.","group":"The release","info":"Gives the bob a starting speed downhill","domId":"p-push"}],"readouts":[{"id":"period","label":"Period","key":"periodS","decimals":3,"unit":"s","from":2,"domId":"ro-period","rowId":"row-period"},{"id":"ratio","label":"Period ÷ small-swing period","key":"ratio","decimals":3,"highlight":true,"from":2,"domId":"ro-ratio","rowId":"row-ratio"},{"id":"vb","label":"Speed at the bottom","key":"vBottom","decimals":2,"unit":"m/s","from":5,"domId":"ro-vb","rowId":"row-vb"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"energy","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"angle":90,"push":0},"restart":true,"pause":true},{"set":{"angle":10,"push":0},"restart":true,"pause":true},{"set":{"angle":10,"push":0},"play":true,"try":["angle"]},{"set":{"angle":170,"push":0},"play":true},{"set":{"angle":90,"push":0},"restart":true,"pause":true},{"set":{"angle":90,"push":0},"play":true,"try":["push"]},{"set":{"angle":90,"push":6},"play":true},{"set":{"angle":150,"push":0},"play":true}],"audit":null,"tutor":[{"id":"smallSwingWave","type":"toggle","default":false,"what":"draws the textbook small-swing motion, dashed, on the angle graph"}],"keep":{"canvas":"graph","readouts":["period","ratio"]}};
+window.__SIM_MANIFEST = {"title":"The Pendulum at Any Angle","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"angle","type":"slider","label":"Release angle","min":5,"max":179,"step":1,"default":90,"decimals":0,"unit":"°","help":"Sets where the bob starts, 5° to 179° from the bottom.","group":"The release","info":"Sets how far out the bob starts","domId":"p-angle"},{"id":"push","type":"slider","label":"Push at release","min":0,"max":8,"step":0.05,"default":0,"decimals":2,"unit":"m/s","help":"Gives the bob a starting speed toward the bottom, 0 to 8 m/s.","group":"The release","info":"Gives the bob a starting speed downhill","domId":"p-push"}],"readouts":[{"id":"period","label":"Period","key":"periodS","decimals":3,"unit":"s","from":2,"domId":"ro-period","rowId":"row-period"},{"id":"ratio","label":"Period ÷ small-swing period","key":"ratio","decimals":3,"highlight":true,"from":2,"domId":"ro-ratio","rowId":"row-ratio"},{"id":"vb","label":"Speed at the bottom","key":"vBottom","decimals":2,"unit":"m/s","from":5,"domId":"ro-vb","rowId":"row-vb"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"energy","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"angle":90,"push":0},"restart":true,"pause":true},{"set":{"angle":10,"push":0},"restart":true,"pause":true},{"set":{"angle":10,"push":0},"play":true,"try":["angle"]},{"set":{"angle":170,"push":0},"play":true},{"set":{"angle":90,"push":0},"restart":true,"pause":true},{"set":{"angle":90,"push":0},"play":true,"try":["push"]},{"set":{"angle":90,"push":6},"play":true},{"set":{"angle":150,"push":0},"play":true}],"audit":null,"tutor":[{"id":"smallSwingWave","type":"toggle","default":false,"what":"draws the textbook small-swing motion, dashed, on the angle graph"}],"parts":[{"name":"pivot","label":"pivot","what":"The fixed axle at the top that the rigid rod swings around."},{"name":"rod","label":"rod","what":"The light rigid rod joining pivot and bob; it pushes or pulls, so the bob can go over the top."},{"name":"bob","label":"bob","what":"The swinging mass; its height above the bottom sets its potential energy."},{"name":"bob path","label":"bob's circle","what":"The circle, as wide as the rod is long, that the bob must travel along."},{"name":"1 m scale","label":"one metre scale","what":"A scale bar showing one metre in the pendulum picture."},{"name":"valley curve","label":"potential energy curve","what":"Potential energy per kilogram against angle from the bottom: a valley, lowest with the bob at the bottom."},{"name":"rims","label":"rim level","what":"The dashed level of the valley's rims: the potential energy with the bob straight above the pivot."},{"name":"total energy line","label":"total energy line","what":"The constant total energy per kilogram; where it meets the valley walls, the bob stops and turns."},{"name":"turning point left","label":"left turning point","what":"Where the total energy line meets the left valley wall: the largest angle on that side."},{"name":"turning point right","label":"right turning point","what":"Where the total energy line meets the right valley wall: the largest angle on that side."},{"name":"energy dot","label":"energy dot","what":"Rides the valley curve at the bob's present angle; its gap below the total energy line is kinetic energy."},{"name":"angle-time graph","label":"angle against time graph","what":"The bob's angle from the bottom plotted against time as it swings."}],"keep":{"canvas":"graph","readouts":["period","ratio"]}};
 // The pendulum on a light rigid rod: θ'' = −(g/l) sin θ, no friction. Energies per kilogram.
 const G = 9.80665, L = 1, GL = G * L;                       // SI; GL = g l (J/kg)
 const TAU0 = 2 * Math.PI * Math.sqrt(L / G);                 // small-swing period, 2.0064 s

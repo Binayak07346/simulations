@@ -2011,8 +2011,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">06</span><h3>In a field the reading holds below 3.72 K</h3></div>
 <p class="ps-p">In a field B<sub>a</sub>, the rod cools as normal tin straight past 3.72 K until its state reaches the curve at T<sub>b</sub>. There both phases coexist. Each joule now drawn out turns more tin superconducting instead of cooling the rod, so the reading stays at T<sub>b</sub>. The superconducting share grows as</p>
 <div class="board"><div class="ps-eqt">f = (heat removed since reaching T<sub>b</sub>) / L, &nbsp; so the hold lasts L/P</div><div class="cap">Heat and L per unit volume; P is the steady cooling power.</div></div>
-<p class="ps-p">At 15 mT the rod holds at 2.67 K while 380 J/m³ leaves: 38 s on the chart's time axis at the default 10 W/m³. In the cut-away, teal superconducting tin grows up the rod from its lower end, and the field lines are pushed out of the part that has turned. Once the whole rod is superconducting the reading falls again, more slowly at first: at 2.67 K, C<sub>s</sub> = 737 J/(K m³) against C<sub>n</sub> = 578 J/(K m³).</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Cool the rod in 15 mT with the cryostat in view. <span class="ps-watch">Watch for: teal tin filling the rod from the bottom up while the purple lines leave it, and the Rod's phase passing through normal + superconducting.</span></div><button type="button" class="shell-btn seesim" data-show="hold" data-live="Thermometer reading=#ro-temp|Rod's phase=#ro-phase">▶ Show me in the sim</button></div>
+<p class="ps-p">At 15 mT the rod holds at 2.67 K while 380 J/m³ leaves: 38 s on the chart's time axis at the default 10 W/m³. In the cut-away, teal superconducting tin grows down the rod from its top end, next to the heat link, and the field lines are pushed out of the part that has turned, bending around it. Once the whole rod is superconducting the reading falls again, more slowly at first: at 2.67 K, C<sub>s</sub> = 737 J/(K m³) against C<sub>n</sub> = 578 J/(K m³).</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Cool the rod in 15 mT with the cryostat in view. <span class="ps-watch">Watch for: teal tin filling the rod from the top down while the purple lines bend out around it, and the Rod's phase passing through normal + superconducting.</span></div><button type="button" class="shell-btn seesim" data-show="hold" data-live="Thermometer reading=#ro-temp|Rod's phase=#ro-phase">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · STRONGER FIELDS ============ -->
@@ -5823,31 +5823,30 @@ Kit.sim({
       for (let y = 8.6; y <= 33.85; y += 0.96) for (const sx of [-1, 1]) paint('copper', B(sx * 4.45 - rT, y - rT, sx * 4.45 + rT, y + rT), { shape: 'circle' });
       g.region('solenoid', B(-5.85, 7.4, 5.85, 34.9));
 
-      // the tin rod; superconducting tin grows up from its lower end
-      const ROD_R = 2.0, Z0 = 10, LROD = 22, f = q.superFraction, zf = Z0 + f * LROD;
+      // the tin rod; superconducting tin grows down from its top end, where the heat link draws heat out
+      const ROD_R = 2.0, Z0 = 10, LROD = 22, f = q.superFraction, ZT = Z0 + LROD, zf = ZT - f * LROD;
       paint('painted', B(-ROD_R, Z0, ROD_R, Z0 + LROD), { axis: 'h', color: 'inkMid' });
       if (f > 0) {
-        const b = B(-ROD_R, Z0, ROD_R, zf);
+        const b = B(-ROD_R, zf, ROD_R, ZT);
         g.rect(b.x, b.y, b.w, b.h, { fill: g.rgba('primary', 0.85) });
-        if (f < 1) g.line(b.x, b.y, b.x + b.w, b.y, { color: 'primary', width: 3 });
+        if (f < 1) g.line(b.x, b.y + b.h, b.x + b.w, b.y + b.h, { color: 'primary', width: 3 });
       }
       const rodBox = B(-ROD_R, Z0, ROD_R, Z0 + LROD);
       g.rect(rodBox.x, rodBox.y, rodBox.w, rodBox.h, { color: 'ink' });
       g.region('tin rod', rodBox);
 
-      // field lines: density set by the applied field. The solenoid is current-driven, so the gap keeps B_a;
-      // lines are absent where tin is superconducting (expelled flux leaves the coil, not squeezed into the gap)
+      // field lines: density set by the applied field. Lines never end: where tin is superconducting the flux is
+      // pushed out of it, so each line bends out into the gap beside that part and rejoins its place beyond it
       const RIN = 3.65, n = p.field > 0 ? Math.max(2, Math.round(p.field / 2.5)) : 0;
-      const inSC = (u, z) => f > 0 && Math.abs(u) < ROD_R + 0.15 && z > Z0 - 0.3 && z < zf + 0.3;
+      const GA = ROD_R + 0.3, GB = 3.55;                                             // the gap the lines pass through
+      const bend = (z) => f > 0 ? smooth(zf - 2.5, zf, z) * (1 - smooth(ZT, ZT + 3, z)) : 0;
+      const xAt = (u, z) => u + bend(z) * (Math.sign(u) * (GA + Math.abs(u) / RIN * (GB - GA)) - u);
       const fl = { color: 'secondary', width: 1.8 };
       for (let i = 0; i < n; i++) {
-        const u = -RIN + (i + 0.5) * 2 * RIN / n; let pts = [];
-        for (let z = 7; z <= 35.41; z += 0.2) {
-          if (inSC(u, z)) { if (pts.length > 1) g.path(pts, fl); pts = []; }
-          else pts.push([v.x(u), v.y(z)]);
-        }
-        if (pts.length > 1) g.path(pts, fl);
-        if (!inSC(u, 26.4) && !inSC(u, 28)) g.arrow(v.x(u), v.y(26.4), v.x(u), v.y(28), { color: 'secondary', width: 1.8, head: 8 });
+        const u = -RIN + (i + 0.5) * 2 * RIN / n, pts = [];
+        for (let z = 7; z <= 35.41; z += 0.2) pts.push([v.x(xAt(u, z)), v.y(z)]);
+        g.path(pts, fl);
+        g.arrow(v.x(xAt(u, 26.4)), v.y(26.4), v.x(xAt(u, 28)), v.y(28), { color: 'secondary', width: 1.8, head: 8 });
       }
       g.region('field lines', B(-RIN, 7, RIN, 35.4));
 

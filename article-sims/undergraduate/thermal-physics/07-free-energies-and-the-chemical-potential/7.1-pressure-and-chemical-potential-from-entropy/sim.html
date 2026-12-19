@@ -5968,14 +5968,25 @@ Kit.sim({
       }
       g.region('cylinder', R(-0.016, yL0 - 0.004, L + 0.016, yL1 + 0.004));
 
-      // each gas's push on the piston, both arrows on one scale that fits the free space beside the piston
+      // each gas's push on the piston, both arrows on one fixed scale in every state (100 kPa = 2.4 cm of the drawing,
+      // so every resting piston's 100 kPa fits); a push too long for the gas beside the piston is cut at the cylinder's
+      // end and marked with a double-bar break
       const cy = v.y(yIn0 + BORE / 2);
       if (piston) {
-        const room = Math.max(0, Math.min(wx0 - bore.x, bore.x + bore.w - wx1) - 10);
-        const kA = Math.min(v.len(0.11) / 150, room / Math.max(q.P1kPa, q.P2kPa, 1));   // one scale for both, never clipped
-        const l1 = kA * q.P1kPa, l2 = kA * q.P2kPa;
+        const kA = v.len(0.024) / 100;
+        const room1 = Math.max(0, wx0 - 3 - bore.x - 6), room2 = Math.max(0, bore.x + bore.w - 6 - wx1 - 3);
+        const t1 = kA * q.P1kPa, t2 = kA * q.P2kPa, l1 = Math.min(t1, room1), l2 = Math.min(t2, room2);
+        const brk = (X) => {   // two slanted bars across the shaft with a light gap between them
+          ctx.save(); ctx.beginPath();
+          ctx.moveTo(X - 6, cy + 9); ctx.lineTo(X + 1, cy - 9); ctx.lineTo(X + 7, cy - 9); ctx.lineTo(X, cy + 9); ctx.closePath();
+          ctx.fillStyle = '#eef1f4'; ctx.fill(); ctx.restore();
+          g.line(X - 6, cy + 9, X + 1, cy - 9, { color: 'bad', width: 2 });
+          g.line(X, cy + 9, X + 7, cy - 9, { color: 'bad', width: 2 });
+        };
         g.arrow(wx0 - 3 - l1, cy, wx0 - 3, cy, { color: 'bad', width: 4, head: 13 });
         g.arrow(wx1 + 3 + l2, cy, wx1 + 3, cy, { color: 'bad', width: 4, head: 13 });
+        if (t1 > l1 + 0.5 && l1 > 4) brk(wx0 - 3 - l1 + Math.min(10, l1 * 0.3));
+        if (t2 > l2 + 0.5 && l2 > 4) brk(wx1 + 3 + l2 - Math.min(10, l2 * 0.3));
         g.region('pressure arrows', { x: wx0 - 3 - l1, y: cy - 11, w: l1 + l2 + wallRect.w + 6, h: 22 });
       }
 

@@ -1882,7 +1882,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <text x="10" y="142" font-size="10.5" fill="currentColor" opacity=".85">air, n₁ = 1.00</text>
 <text x="228" y="140" font-size="10.5" fill="currentColor" opacity=".85">glass, n₂</text>
 </svg>
-<div class="cap">The rod’s curved end, its vertex V and centre of curvature C, and the object in the air. Heights are drawn enlarged, as in the sim.</div>
+<div class="cap">The rod’s curved end, its vertex V and centre of curvature C, and the object in the air. Heights are drawn enlarged here; the sim draws heights and lengths at one scale.</div>
 </div>
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
@@ -1890,6 +1890,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip rs-c-ray"></i><b>Teal lines</b>: light rays from the arrow’s tip, bending at the curved face.</li>
 <li><i class="ps-chip ps-dash rs-c-ray"></i><b>Dashed teal lines</b>: refracted rays traced back into the air, when they spread apart.</li>
 <li><i class="ps-chip ps-dash rs-c-nrm"></i><b>Short dashed grey lines</b>: the normal to the face where each ray meets it, pointing at C.</li>
+<li><i class="ps-chip ps-box"></i><b>Close-up cards</b>: the curved face, and the image once it forms, magnified with heights and lengths alike, so each ray can be seen bending toward its normal.</li>
 <li><i class="ps-chip rs-c-obj"></i><b>Amber arrow</b>: the object, 1.2 cm tall, standing in the air.</li>
 <li><i class="ps-chip rs-c-img"></i><b>Blue arrow</b>: the image, solid when real, dashed when virtual, labelled with s<sub>i</sub> and m<sub>T</sub>.</li>
 <li><i class="ps-chip ps-box"></i><b>F<sub>o</sub> and F<sub>i</sub></b>: dots on the axis with their distances from V. The ruler reads centimetres from V.</li>
@@ -5871,132 +5872,215 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx, tr = q.tr, o = tr.o, R = p.radius, n2 = p.index, so = p.objectDist;
       const tut = kit.tutor || {};
-      // the stage left free by the glass column, then a paraxial view: heights enlarged over lengths
+      // the stage left free by the glass column; heights and lengths are drawn at ONE scale (px per cm), so the face is a
+      // true arc about C and every normal meets it at a right angle
       let st = null;
       try { const vf = k2.fit(g, [{ x0: X0, x1: X1, y0: -45, y1: 45 }], { fill: 0.96 }); st = vf && vf.stage; } catch (e) { st = null; }
       if (!st || !(st.w > 120) || !(st.h > 120)) st = { x: 0, y: 0, w: g.w, h: g.h };
-      const stX = Math.max(0, st.x), stR = Math.min(st.x + st.w, g.w), stW = stR - stX;
-      // the rod fills the stage's height: a little room above it for tall images, the ruler just below, centred as one block
-      const rodPx = Math.max(46, Math.min(st.h * 0.33, stW * 0.3, (st.h - 60) / 2.3));
-      const sy = rodPx / ROD, Yv = ROD * 1.25;
-      const span = Yv * sy + rodPx + 48;
-      const axisY = Math.max(0, st.y) + Math.max(8, (st.h - span) * 0.3) + Yv * sy;
-      const rect = { x: stX + 34, y: axisY - Yv * sy, w: Math.max(120, stW - 78), h: 2 * Yv * sy };
+      const stX = Math.max(0, st.x), stR = Math.min(st.x + st.w, g.w), stW = stR - stX, stTop = Math.max(0, st.y);
+      const benchW = Math.max(120, stW - 78);
+      const sx = benchW / (X1 - X0), Yv = ROD * 1.25;
+      // the close-ups: the same picture magnified M times, still one scale both ways (the face above the bench, the image below)
+      const TITLE = 26, GAP = 60, GAP2 = 34, LROW = 24, rulerH = 30;
+      const benchH = 2 * Yv * sx + LROW + rulerH;
+      const M = clamp(Math.floor(Math.min(4, (st.h - 24 - benchH - GAP - GAP2 - 2 * TITLE) / (4 * Yv) / sx)), 2, 4), s2 = M * sx;
+      const cardH = TITLE + 2 * Yv * s2;
+      const block = 2 * cardH + GAP + GAP2 + benchH;
+      const cardY = stTop + Math.max(8, (st.h - block) * 0.45);
+      const axisY = cardY + cardH + GAP + Yv * sx;
+      const rect = { x: stX + 34, y: axisY - Yv * sx, w: benchW, h: 2 * Yv * sx };
       const v = g.view({ x0: X0, x1: X1, y0: -Yv, y1: Yv }, rect);
-      const P = (pt) => [v.x(pt[0]), v.y(pt[1])];
       const rodTop = v.y(ROD), rodBot = v.y(-ROD), xV = v.x(0), xRight = v.x(X1);
-      const rulerY = rodBot + 18, rulerH = 30;
+      const labY = rect.y + rect.h + 4, rulerY = rect.y + rect.h + LROW;
       k2.setting(g, 'studio', { floorY: Math.min(g.h - 6, rulerY + rulerH + 70) });
-
-      // the glass rod: a true spherical end over |y| <= ROD, running on to the right
-      const face = [];
-      for (let i = 0; i <= 48; i++) { const y = ROD - 2 * ROD * i / 48; face.push([v.x(sag(y, R)), v.y(y)]); }
       const xEnd = Math.min(g.w - 22, stR - 14, xRight + 18);
-      g.shadow((xV + xEnd) / 2, rodBot + 7, Math.max(20, (xEnd - xV) / 2 - 10), 5);
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(face[0][0], face[0][1]); ctx.lineTo(xEnd, rodTop); ctx.lineTo(xEnd, rodBot); ctx.lineTo(face[48][0], face[48][1]);
-      for (let i = 47; i >= 0; i--) ctx.lineTo(face[i][0], face[i][1]);
-      ctx.closePath();
-      let fill = null;
-      try { fill = k2.mat.fill(ctx, 'refractive-glass', { x: xV, y: rodTop, w: xEnd - xV, h: rodBot - rodTop }, { axis: 'v' }); } catch (e) { fill = null; }
-      ctx.fillStyle = fill || g.rgba('blue', 0.14); ctx.fill();
-      ctx.fillStyle = g.rgba('blue', 0.1); ctx.fill();
-      let sc = null; try { sc = k2.mat.stroke('refractive-glass'); } catch (e) { sc = null; }
-      ctx.strokeStyle = sc || g.rgba('inkMid', 0.7); ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.restore();
-      g.path(face, { color: 'inkMid', width: 2.2 });
+      const d = s.done ? Infinity : s.d;
+
+      // the glass rod in a view: a true spherical end over |y| <= ROD, running on to xEndPx
+      const glass = (vw, xEndPx) => {
+        const face = [];
+        for (let i = 0; i <= 48; i++) { const y = ROD - 2 * ROD * i / 48; face.push([vw.x(sag(y, R)), vw.y(y)]); }
+        const top = vw.y(ROD), bot = vw.y(-ROD), x0 = vw.x(0);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(face[0][0], face[0][1]); ctx.lineTo(xEndPx, top); ctx.lineTo(xEndPx, bot); ctx.lineTo(face[48][0], face[48][1]);
+        for (let i = 47; i >= 0; i--) ctx.lineTo(face[i][0], face[i][1]);
+        ctx.closePath();
+        let fill = null;
+        try { fill = k2.mat.fill(ctx, 'refractive-glass', { x: x0, y: top, w: Math.max(1, xEndPx - x0), h: bot - top }, { axis: 'v' }); } catch (e) { fill = null; }
+        ctx.fillStyle = fill || g.rgba('blue', 0.14); ctx.fill();
+        ctx.fillStyle = g.rgba('blue', 0.1); ctx.fill();
+        let sc = null; try { sc = k2.mat.stroke('refractive-glass'); } catch (e) { sc = null; }
+        ctx.strokeStyle = sc || g.rgba('inkMid', 0.7); ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.restore();
+        g.path(face, { color: 'inkMid', width: 2.2 });
+      };
+      // the light in a view: normals (radii from C), back-traces, then the rays themselves, grown from the tip at c/n
+      const light = (vw, clip, xEndPx, nOut, nIn, dotR) => {
+        if (!s.lit) return;
+        const Pv = (pt) => [vw.x(pt[0]), vw.y(pt[1])], Cv = [vw.x(R), vw.y(0)];
+        ctx.save(); ctx.beginPath(); ctx.rect(clip.x, clip.y, xEndPx - clip.x, clip.h); ctx.clip();
+        tr.rays.forEach((r) => {
+          if (d < r.L1) return;
+          const f = Math.min(1, (d - r.L1) / FADE), Hp = Pv(r.H);
+          if (r.kind === 'edge') {
+            let nx = Cv[0] - Hp[0], ny = Cv[1] - Hp[1]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+            g.line(Hp[0] - nOut * nx, Hp[1] - nOut * ny, Hp[0] + nIn * nx, Hp[1] + nIn * ny, { color: g.rgba('neutral', 0.85 * f), width: 1, dash: [6, 5] });
+          }
+          if (o.virtual) { const Ip = Pv(tr.I); g.line(Hp[0], Hp[1], Ip[0], Ip[1], { color: g.rgba('primary', 0.7 * f), width: 1.5, dash: [6, 5] }); }
+        });
+        for (const r of tr.rays) {
+          const a = Math.min(d, r.L1);
+          const pts = [Pv(tr.T), Pv([tr.T[0] + r.din[0] * a, tr.T[1] + r.din[1] * a])];
+          let front = pts[1];
+          if (d > r.L1) {
+            const b = Math.min((d - r.L1) / n2, r.Lg);
+            front = Pv([r.H[0] + r.dout[0] * b, r.H[1] + r.dout[1] * b]);
+            pts.push(front);
+          }
+          g.path(pts, { color: 'primary', width: 2.5, cap: 'round' });
+          if (!s.done && d < r.total) g.dot(front[0], front[1], dotR, 'primary');
+        }
+        ctx.restore();
+      };
+      // an arrow only a few pixels tall (true height on the bench): a white halo, a short shaft and a small head
+      const smallArrow = (x, y0, y1, col) => {
+        const dir = y1 < y0 ? -1 : 1, len = Math.abs(y1 - y0), hl = Math.min(6, len * 0.6), yb = y1 - dir * hl;
+        g.line(x, y0, x, y1, { color: 'rgba(255,255,255,0.92)', width: 8, cap: 'round' });
+        g.line(x, y0, x, yb, { color: col, width: 2.5 });
+        g.polygon([[x, y1], [x - 4, yb], [x + 4, yb]], { fill: col });
+        g.dot(x, y0, 2, col);
+      };
+      // the object arrow, true height
+      const objArrow = (vw) => {
+        const x = vw.x(-so), y0 = vw.y(0), y1 = vw.y(H_OBJ);
+        if (y0 - y1 < 20) { smallArrow(x, y0, y1, g.rgba('series2', 1)); return; }
+        g.arrow(x, y0, x, y1, { color: 'series2', width: 4, head: 13 });
+        g.dot(x, y0, 3, 'series2');
+      };
+      // the image arrow where the rays cross, true height, clipped at the view's edge
+      const imgArrow = (vw, ia) => {
+        const ix = vw.x(o.si), y0 = vw.y(0), lim = Yv * 0.96, yTip = clamp(o.yi, -lim, lim), clipped = yTip !== o.yi, ty = vw.y(yTip);
+        if (ia > 0) {
+          const col = g.rgba('series1', ia);
+          if (Math.abs(ty - y0) < 20) smallArrow(ix, y0, ty, col);
+          else if (o.real && !clipped) g.arrow(ix, y0, ix, ty, { color: col, width: 4, head: 13 });
+          else {
+            const L = clipped ? 0 : head(g, ix, y0, ix, ty, col);
+            const tyEnd = ty + (ty < y0 ? L : -L) * 0.9;
+            g.line(ix, y0, ix, tyEnd, { color: col, width: 4, dash: o.virtual ? [7, 5] : undefined });
+          }
+        }
+        return { ix, ty };
+      };
+      // a close-up card: the window [xc0, xc0 + cd.w / s2] cm of the bench, M times larger, one scale both ways
+      const closeUp = (cd, xc0, title) => {
+        const r2 = { x: cd.x, y: cd.y + TITLE, w: cd.w, h: 2 * Yv * s2 }, xc1 = xc0 + cd.w / s2;
+        const vw = g.view({ x0: xc0, x1: xc1, y0: -Yv, y1: Yv }, r2), ax = vw.y(0);
+        g.rect(cd.x, cd.y, cd.w, cd.h, { fill: 'rgba(255,255,255,0.86)', color: g.rgba('inkMid', 0.45), radius: 8 });
+        g.label(title, cd.x + 10, cd.y + TITLE / 2 + 1, { size: 13, color: 'inkMid', anchor: 'w' });
+        ctx.save(); ctx.beginPath(); ctx.rect(r2.x, r2.y, r2.w, r2.h); ctx.clip();
+        glass(vw, r2.x + r2.w + 4);
+        g.line(r2.x, ax, r2.x + r2.w, ax, { color: 'neutral', width: 1, dash: [6, 5] });
+        light(vw, r2, r2.x + r2.w, 60, 110, 4);
+        if (-so >= xc0 && -so <= xc1) objArrow(vw);
+        if (!o.inf && tr.inView && o.si >= xc0 && o.si <= xc1) imgArrow(vw, q.imageAlpha);
+        if (R >= xc0 && R <= xc1 - 0.5) {
+          g.dot(vw.x(R), ax, 4, 'neutral');
+          g.label('C', vw.x(R), ax - 8, { size: 13, color: 'ink', anchor: 's', backing: true, avoid: true });
+        }
+        if (xc0 <= -0.5 && xc1 >= 0) g.label('V', vw.x(0) - 6, ax + 6, { size: 13, color: 'ink', anchor: 'ne', backing: true, avoid: true });
+        if (tut.foci !== false && isFinite(o.fo)) {
+          if (-o.fo >= xc0 + 0.5 && -o.fo <= xc1) { g.dot(vw.x(-o.fo), ax, 4.5, 'ink', true); g.label('F_o', vw.x(-o.fo), ax + 9, { size: 13, color: 'ink', anchor: 'n', backing: true, avoid: true }); }
+          if (o.fi >= xc0 && o.fi <= xc1 - 1) { g.dot(vw.x(o.fi), ax, 4.5, 'ink', true); g.label('F_i', vw.x(o.fi), ax + 9, { size: 13, color: 'ink', anchor: 'n', backing: true, avoid: true }); }
+        }
+        ctx.restore();
+        return xc1;
+      };
+      // a close-up's window on the bench, with guide lines to its card
+      const windowMark = (xc0, xc1, cd, below) => {
+        const wx0 = Math.max(rect.x, v.x(xc0)), wx1 = Math.min(v.x(xc1), xEnd);
+        const yw = below ? rect.y + rect.h : rect.y, yc = below ? cd.y : cd.y + cd.h;
+        g.line(wx0, yw, cd.x + 6, yc, { color: g.rgba('neutral', 0.45), width: 1, dash: [3, 4] });
+        g.line(wx1, yw, cd.x + cd.w - 6, yc, { color: g.rgba('neutral', 0.45), width: 1, dash: [3, 4] });
+        g.rect(wx0, rect.y, wx1 - wx0, rect.h, { color: g.rgba('neutral', 0.6), dash: [3, 4] });
+      };
+
+      // ---- the close-up of the face, above the bench (clear of the key in the top-right corner)
+      const faceCard = { x: rect.x, y: cardY, w: Math.max(200, Math.min(benchW, stR - 190 - rect.x)), h: cardH };
+      const XC0 = -6, XC1 = closeUp(faceCard, XC0, 'Close-up of the curved face, ×' + M);
+      // ---- the close-up of the image, below the ruler, once the rays have formed it
+      const imgOn = !o.inf && tr.inView && q.imageAlpha > 0;
+      let imgCard = null, IC0 = 0, IC1 = 0;
+      if (imgOn) {
+        const wcm = 16, cw = wcm * s2;
+        IC0 = clamp(o.si - wcm / 2, X0, X1 - wcm);
+        const cx = v.x(IC0 + wcm / 2);
+        imgCard = { x: clamp(cx - cw / 2, rect.x, rect.x + benchW - cw), y: rulerY + rulerH + GAP2, w: cw, h: cardH };
+        IC1 = closeUp(imgCard, IC0, 'Close-up of the image, ×' + M);
+      }
+
+      // ---- the bench: the whole set-up at true proportions, with the close-ups' windows marked on it
+      windowMark(XC0, XC1, faceCard, false);
+      if (imgCard) windowMark(IC0, IC1, imgCard, true);
+      g.shadow((xV + xEnd) / 2, rodBot + 5, Math.max(20, (xEnd - xV) / 2 - 10), 4);
+      glass(v, xEnd);
       g.region('glass rod', { x: xV, y: rodTop, w: xRight - xV, h: rodBot - rodTop });
       g.region('curved face', { x: xV - 8, y: rodTop - 4, w: v.x(sag(ROD, R)) - xV + 16, h: rodBot - rodTop + 8 });
 
       // the optical axis
       g.line(rect.x, axisY, xEnd, axisY, { color: 'neutral', width: 1, dash: [6, 5] });
 
-      // the light: normals, back-traces, then the rays themselves, grown from the tip at c/n
-      const d = s.done ? Infinity : s.d;
       const Cp = [v.x(R), axisY];
       const xo = v.x(-so);
       g.region('light rays', { x: xo, y: rodTop, w: xRight - xo, h: rodBot - rodTop });
-      if (s.lit) {
-        ctx.save(); ctx.beginPath(); ctx.rect(rect.x, rect.y, xEnd - rect.x, rect.h); ctx.clip();
-        tr.rays.forEach((r) => {
-          if (d < r.L1) return;
-          const f = Math.min(1, (d - r.L1) / FADE), Hp = P(r.H);
-          if (r.kind === 'edge') {
-            let nx = Cp[0] - Hp[0], ny = Cp[1] - Hp[1]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
-            g.line(Hp[0] - 34 * nx, Hp[1] - 34 * ny, Hp[0] + 52 * nx, Hp[1] + 52 * ny, { color: g.rgba('neutral', 0.85 * f), width: 1, dash: [6, 5] });
-          }
-          if (o.virtual) { const Ip = P(tr.I); g.line(Hp[0], Hp[1], Ip[0], Ip[1], { color: g.rgba('primary', 0.7 * f), width: 1.5, dash: [6, 5] }); }
-        });
-        for (const r of tr.rays) {
-          const a = Math.min(d, r.L1);
-          const pts = [P(tr.T), P([tr.T[0] + r.din[0] * a, tr.T[1] + r.din[1] * a])];
-          let front = pts[1];
-          if (d > r.L1) {
-            const b = Math.min((d - r.L1) / n2, r.Lg);
-            front = P([r.H[0] + r.dout[0] * b, r.H[1] + r.dout[1] * b]);
-            pts.push(front);
-          }
-          g.path(pts, { color: 'primary', width: 2.5, cap: 'round' });
-          if (!s.done && d < r.total) g.dot(front[0], front[1], 3.5, 'primary');
-        }
-        ctx.restore();
-      }
+      light(v, rect, xEnd, 14, 22, 2.5);
       if (o.virtual) {
         const bx = Math.max(rect.x, Math.min(v.x(o.si), xV - 10));
         g.region('back traces', { x: bx, y: rect.y, w: Math.max(10, xV - bx), h: rect.h });
       }
 
       // the object arrow
-      g.arrow(xo, axisY, xo, v.y(H_OBJ), { color: 'series2', width: 4, head: 13 });
-      g.dot(xo, axisY, 3, 'series2');
-      g.region('object arrow', { x: xo - 12, y: v.y(H_OBJ) - 4, w: 24, h: axisY - v.y(H_OBJ) + 8 });
+      objArrow(v);
+      g.label('object', xo, v.y(H_OBJ) - 8, { size: 13, color: 'series2', anchor: 's', backing: true, avoid: true });
+      g.region('object arrow', { x: xo - 12, y: v.y(H_OBJ) - 6, w: 24, h: axisY - v.y(H_OBJ) + 10 });
 
       // V and C
-      g.label('V', xV - 6, axisY + 6, { size: 13, color: 'ink', anchor: 'ne', backing: true });
-      g.region('vertex', { x: xV - 24, y: axisY - 10, w: 32, h: 34 });
-      g.dot(Cp[0], Cp[1], 4, 'neutral');
-      g.label('C', Cp[0], axisY - 9, { size: 13, color: 'ink', anchor: 's', backing: true, avoid: true });
-      g.region('centre of curvature', { x: Cp[0] - 12, y: axisY - 30, w: 24, h: 38 });
+      g.label('V', xV, labY, { size: 13, color: 'ink', anchor: 'n', backing: true, avoid: true });
+      g.region('vertex', { x: xV - 16, y: axisY - 10, w: 32, h: labY + 18 - (axisY - 10) });
+      g.dot(Cp[0], Cp[1], 3, 'neutral');
+      g.label('C', Cp[0], labY, { size: 13, color: 'ink', anchor: 'n', backing: true, avoid: true });
+      g.region('centre of curvature', { x: Cp[0] - 12, y: axisY - 10, w: 24, h: labY + 18 - (axisY - 10) });
 
       // the two focal points
       const showF = tut.foci !== false;
       if (isFinite(o.fo)) {
         const inV = -o.fo >= X0 + 1, x = inV ? v.x(-o.fo) : rect.x + 4;
         if (showF) {
-          if (inV) g.dot(x, axisY, 4.5, 'ink', true);
-          g.label((inV ? '' : '\u2190 ') + 'F_o ' + o.fo.toFixed(1) + ' cm', x, axisY + 10, { size: 13, color: 'ink', anchor: inV ? 'n' : 'nw', backing: true, avoid: true });
+          if (inV) g.dot(x, axisY, 3.5, 'ink', true);
+          g.label((inV ? '' : '← ') + 'F_o ' + o.fo.toFixed(1) + ' cm', x, labY, { size: 13, color: 'ink', anchor: inV ? 'n' : 'nw', backing: true, avoid: true });
         }
-        g.region('object focal point', { x: inV ? x - 42 : x, y: axisY - 8, w: 84, h: 34 });
+        g.region('object focal point', { x: inV ? x - 42 : x, y: axisY - 8, w: 84, h: labY + 18 - (axisY - 8) });
       }
       if (isFinite(o.fi)) {
         const inV = o.fi <= X1 - 1 && v.x(o.fi) <= xEnd - 6, x = inV ? v.x(o.fi) : Math.min(xRight, xEnd) - 6;
         if (showF) {
-          if (inV) g.dot(x, axisY, 4.5, 'ink', true);
-          g.label('F_i ' + o.fi.toFixed(1) + ' cm' + (inV ? '' : ' \u2192'), x, axisY + 10, { size: 13, color: 'ink', anchor: inV ? 'n' : 'ne', backing: true, avoid: true });
+          if (inV) g.dot(x, axisY, 3.5, 'ink', true);
+          g.label('F_i ' + o.fi.toFixed(1) + ' cm' + (inV ? '' : ' →'), x, labY, { size: 13, color: 'ink', anchor: inV ? 'n' : 'ne', backing: true, avoid: true });
         }
-        g.region('image focal point', { x: inV ? x - 42 : x - 84, y: axisY - 8, w: 84, h: 34 });
+        g.region('image focal point', { x: inV ? x - 42 : x - 84, y: axisY - 8, w: 84, h: labY + 18 - (axisY - 8) });
       }
 
       // the image: where the rays cross (or a pointer when it lies beyond the view)
       const ia = q.imageAlpha;
       let imgBox, tagAt, tagAnchor;
       if (!o.inf && tr.inView) {
-        const ix = v.x(o.si), lim = Yv * 0.96, yTip = clamp(o.yi, -lim, lim), clipped = yTip !== o.yi, ty = v.y(yTip);
-        imgBox = { x: ix - 14, y: Math.min(axisY, ty) - 6, w: 28, h: Math.abs(ty - axisY) + 12 };
-        if (ia > 0) {
-          const col = g.rgba('series1', ia);
-          if (o.real && !clipped) g.arrow(ix, axisY, ix, ty, { color: col, width: 4, head: 13 });
-          else {
-            const L = clipped ? 0 : head(g, ix, axisY, ix, ty, col);
-            const tyEnd = ty + (ty < axisY ? L : -L) * 0.9;
-            g.line(ix, axisY, ix, tyEnd, { color: col, width: 4, dash: o.virtual ? [7, 5] : undefined });
-          }
-        }
-        tagAt = [o.real ? ix + 12 : ix - 12, ty]; tagAnchor = o.real ? 'w' : 'e';
+        const im = imgArrow(v, ia);
+        imgBox = { x: im.ix - 14, y: Math.min(axisY, im.ty) - 6, w: 28, h: Math.abs(im.ty - axisY) + 12 };
+        tagAt = [im.ix, rodTop - 6]; tagAnchor = 's';
       } else {
         const right = o.inf || o.real;
-        const yP = right ? axisY - 28 : axisY + 28;
+        const yP = rodTop - 14;
         const xr = Math.min(xRight, xEnd) - 8;
         const xa = right ? xr - 40 : rect.x + 46, xb = right ? xr : rect.x + 6;
         imgBox = { x: Math.min(xa, xb) - 4, y: yP - 10, w: 48, h: 20 };
@@ -6005,7 +6089,7 @@ Kit.sim({
       }
       g.region('image arrow', imgBox);
       if (ia > 0.4 && tut.imageTag !== false) {
-        const txt = o.inf ? 'image at \u221e' : 's_i = ' + sgn(o.si, 1) + ' cm, m_T = ' + sgn(o.m, 2);
+        const txt = o.inf ? 'image at ∞' : 's_i = ' + sgn(o.si, 1) + ' cm, m_T = ' + sgn(o.m, 2);
         g.label(txt, tagAt[0], tagAt[1], { size: 13, color: 'series1', anchor: tagAnchor, backing: true, avoid: true });
       }
 

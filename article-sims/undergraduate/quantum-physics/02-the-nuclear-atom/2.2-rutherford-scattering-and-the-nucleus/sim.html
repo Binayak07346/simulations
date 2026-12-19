@@ -5891,10 +5891,19 @@ Kit.sim({
         g.circle(pp[0], pp[1], rA, { fill: 'primary', fillAlpha: 0.35, color: g.rgba('primary', 0.35) });
       }
       const A = hp[hp.length - 1];
-      // the nucleus's push on your alpha: along r, length ∝ 1/r² (110 px at r = d0)
+      // the nucleus's push on your alpha: along r, length ∝ Z/r² on one fixed scale for every setting
+      // (2400 px per Z/fm², independent of the kinetic energy), capped at 110 px with a double-bar break mark
       const r = Math.max(q.distance, 1e-6), ux = q.alphaX / r, uy = q.alphaY / r;
-      const L = 110 * Math.pow(ph.d0 / r, 2);
+      const Lraw = 2400 * ph.Z / (r * r), LMAX = 110, capped = Lraw > LMAX;
+      const L = Math.min(Lraw, LMAX);
       if (L > 3) g.arrow(A[0], A[1], A[0] + ux * L, A[1] - uy * L, { color: 'bad', width: 3, head: 10 });
+      if (capped) {
+        const nx = -uy, ny = -ux;   // screen normal to the arrow (screen y points down)
+        for (const f of [0.5, 0.58]) {
+          const mx = A[0] + ux * L * f, my = A[1] - uy * L * f;
+          g.line(mx - nx * 7, my - ny * 7, mx + nx * 7, my + ny * 7, { color: 'bad', width: 2 });
+        }
+      }
       g.ball(A[0], A[1], rA, { color: 'primary', shadow: true });
       ctx.restore();
 

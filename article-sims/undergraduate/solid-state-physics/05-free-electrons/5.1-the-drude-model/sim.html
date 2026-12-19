@@ -5704,7 +5704,7 @@ const VTH = 0.075;            // thermal jitter, lattice units per fs (look only
 const KD = 0.025;             // drawn drift speed per u0 of gained velocity, lattice units per fs
 const HS = 0.5;               // fs between history samples
 const FLASH_FS = 5;           // fs a collision ring lasts
-const WIN_TAUS = 12;          // graph time span, in τ
+const WIN_FS = 300;           // graph time span, fs: one fixed axis for every relaxation time
 const SEED = 20261217;
 const YMIN = 0.18, YMAX = NY - 0.18;
 const PAL = { card: { dark: '#f5f7fa', light: '#f7f9fc' } };   // the graph card is light in every setting
@@ -5817,7 +5817,7 @@ Kit.sim({
     const tau = tauOf(p), w = omegaOf(p);
     let rem = dt * RATE;
     while (rem > 1e-9) { const h = Math.min(rem, H_MAX); subStep(s, tau, w, h); rem -= h; }
-    const cutoff = s.t - WIN_TAUS * tau - 20;
+    const cutoff = s.t - WIN_FS - 20;
     trim(s.hist.t, [s.hist.P, s.hist.e], cutoff);
     for (const tg of s.tags) trim(tg.t, [tg.g], cutoff);
     s.flashes = s.flashes.filter((f) => s.t - f.t < FLASH_FS).slice(-80);
@@ -5959,7 +5959,7 @@ Kit.sim({
     trace(g, s, p, q, kit) {
       const tut = kit.tutor || {}, ctx = g.ctx;
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const tau = q.tauFs, W = WIN_TAUS * tau, x1 = Math.max(W, s.t), x0 = x1 - W;
+      const tau = q.tauFs, W = WIN_FS, x1 = Math.max(W, s.t), x0 = x1 - W;
       const ac = p.frequency > 0, yr = ac ? [-2.3, 2.3] : [-0.35, 4.2];
       const v = g.view({ x0, x1, y0: yr[0], y1: yr[1] }, g.inset(null, 44, 16, 46, 62));
       const step = niceStep(W / 6);

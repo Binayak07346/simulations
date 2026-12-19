@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A bare planet in dark space. The yellow bands carry sunlight per square meter, averaged over day and night. The band comes in from the left as S/4. The top part turns back as reflected light, and the rest enters the planet as absorbed light. The red arrows all round are the infrared the planet radiates per square meter. Every band and arrow width is drawn to one scale. The planet shows its temperature and its net power, and its surface whitens as the albedo rises. The graph card plots absorbed sunlight (a flat line) and emitted infrared εσT<sup>4</sup> (a rising curve) against temperature, with a dot at the planet's temperature.</dd>
+  <dt>On screen</dt><dd>A bare planet in dark space. The yellow bands carry sunlight per square meter, averaged over day and night. The band comes in from the left as S/4. The top part turns back as reflected light, and the rest enters the planet as absorbed light. The red arrows all round are the infrared the planet radiates per square meter, shared among the five arrows. Every band width, and the red arrows' widths added together, is drawn to one scale. The planet shows its temperature and its net power, and its surface whitens as the albedo rises. The graph card plots absorbed sunlight (a flat line) and emitted infrared εσT<sup>4</sup> (a rising curve) against temperature, with a dot at the planet's temperature.</dd>
   <dt>Controls</dt><dd>Distance from the Sun sets S = 1361/d<sup>2</sup>. Albedo sets the fraction of sunlight reflected. Emissivity scales the infrared radiated at each temperature. Changing a control does not reset the planet: it keeps its temperature, and the budget is redrawn at once. ▶ Play runs the planet's years. Reset starts again from the starting temperature, 200 K by default.</dd>
   <dt>Measured</dt><dd>Temperature comes from integrating C dT/dt = (1 − α)S/4 − εσT<sup>4</sup>, where C = 2.1 × 10<sup>8</sup> J m<sup>-2</sup> K<sup>-1</sup> is the heat capacity of a 50 m ocean layer. Net power gained is absorbed minus emitted per square meter: positive while the planet warms, negative while it cools.</dd>
 </dl></div>
@@ -1878,7 +1878,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
 <li><span class="ps-chip" style="border-color:#c47f00"></span><b>Yellow bands</b>: sunlight per square meter, averaged over day and night: S/4 in from the left, the part reflected back and the part absorbed.</li>
-<li><span class="ps-chip" style="border-color:#e4513a"></span><b>Red arrows</b>: the infrared the planet radiates per square meter, εσT<sup>4</sup>. Every band and arrow width uses one scale.</li>
+<li><span class="ps-chip" style="border-color:#e4513a"></span><b>Red arrows</b>: the infrared the planet radiates per square meter, εσT<sup>4</sup>, shared among the five arrows. Every band width, and the red arrows' widths added together, uses one scale.</li>
 <li><span class="ps-chip ps-box"></span><b>On the planet</b>: its temperature in K and the net power gained; “equilibrium” appears once it settles. A counter shows the years.</li>
 <li><span class="ps-chip" style="border-color:#c97a00"></span><b>Amber line (graph)</b>: absorbed sunlight (1 − α)S/4, the same at every temperature.</li>
 <li><span class="ps-chip" style="border-color:#c2412d"></span><b>Red curve (graph)</b>: emitted infrared εσT<sup>4</sup> against temperature, with a dot at the planet's temperature.</li>
@@ -5701,7 +5701,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Planet Energy Balance","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"distance","type":"slider","label":"Distance from the Sun","quantity":"distance","min":0.4,"max":2,"step":0.01,"default":1,"decimals":2,"unit":"au","help":"Moves the planet nearer or farther; sunlight falls as 1/d².","group":"The orbit","info":"Sets how much sunlight reaches the planet","domId":"p-distance"},{"id":"albedo","type":"slider","label":"Albedo","quantity":"albedo","min":0,"max":0.9,"step":0.01,"default":0.3,"decimals":2,"unit":"","help":"Sets the fraction of sunlight the surface reflects straight back to space.","group":"The surface","info":"Sets the fraction of sunlight reflected","domId":"p-albedo"},{"id":"emissivity","type":"slider","label":"Emissivity","quantity":"emissivity","min":0.3,"max":1,"step":0.01,"default":1,"decimals":2,"unit":"","help":"Scales the infrared radiated at each temperature, compared with a blackbody.","group":"The surface","info":"Scales infrared radiated at each temperature","domId":"p-emissivity"}],"readouts":[{"id":"temp","label":"Planet temperature","key":"tempK","decimals":1,"unit":"K","highlight":true,"domId":"ro-temp","rowId":"row-temp"},{"id":"net","label":"Net power gained","key":"netWm2","decimals":0,"unit":"W/m²","domId":"ro-net","rowId":"row-net"},{"id":"years","label":"Time elapsed","key":"years","decimals":1,"unit":"yr","from":2,"domId":"ro-years","rowId":"row-years"},{"id":"teq","label":"Balance temperature","key":"teqK","decimals":1,"unit":"K","from":3,"domId":"ro-teq","rowId":"row-teq"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"balance","aspect":null}],"stage":[],"steps":[{"set":{"distance":1,"albedo":0.3,"emissivity":1},"restart":true,"pause":true},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"restart":true,"pause":true},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"try":["play"]},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"play":true},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"pause":true},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"try":["play","emissivity"]},{"set":{"emissivity":0.61},"play":true},{"set":{},"try":["distance"]}],"audit":null,"tutor":[{"id":"fullCurve","type":"toggle","default":false,"what":"draws the whole emitted-infrared curve, crossing included, before the planet gets there"},{"id":"startTemp","type":"slider","default":200,"min":120,"max":450,"what":"the temperature in K each run starts from (below or above the balance)"}],"keep":{"canvas":"balance","readouts":["temp"]},"parts":[{"name":"planet","label":"planet","what":"The bare, airless planet; its glow reddens as it heats and its surface whitens with higher albedo."},{"name":"infrared arrows","label":"infrared arrows","what":"Red arrows leaving all round, scaled in width to the infrared the planet radiates, εσT⁴ per square meter."},{"name":"incoming sunlight","label":"incoming sunlight","what":"Broad yellow arrow from the left, scaled to the sunlight arriving, S/4, averaged over day and night."},{"name":"reflected sunlight","label":"reflected sunlight","what":"Yellow arrow bouncing back left, scaled to the sunlight the surface reflects straight to space, αS/4."},{"name":"absorbed sunlight","label":"absorbed sunlight","what":"Arrow entering the planet, scaled to the sunlight it absorbs and keeps as heat, (1 − α)S/4."},{"name":"planet temperature","label":"planet temperature","what":"Readout on the planet giving its current uniform surface temperature in kelvin."},{"name":"net power","label":"net power","what":"Readout of absorbed sunlight minus emitted infrared per square meter; positive means warming, negative cooling."},{"name":"equilibrium label","label":"equilibrium label","what":"Label that appears on the planet once net power reaches zero, naming the settled balance temperature."},{"name":"year counter","label":"year counter","what":"Counter of simulated time elapsed in years, running about one year per real second on Play."},{"name":"balance graph","label":"balance graph","what":"Inset graph of power per square meter against temperature, comparing absorbed sunlight with emitted infrared."},{"name":"absorbed line","label":"absorbed line","what":"Horizontal line in the inset: absorbed sunlight, which does not depend on the planet's temperature."},{"name":"emitted curve","label":"emitted curve","what":"Rising curve in the inset: emitted infrared εσT⁴, growing steeply as the planet gets hotter."},{"name":"crossing point","label":"crossing point","what":"Where the absorbed line meets the emitted curve: the stable balance temperature where gains equal losses."},{"name":"temperature dot","label":"temperature dot","what":"Dot on the emitted curve at the planet's current temperature, showing its present emission against absorption."}],"state":[{"key":"tempK","meaning":"planet temperature","unit":"K"},{"key":"tempC","meaning":"planet temperature in Celsius","unit":"°C"},{"key":"netWm2","meaning":"net power gained, absorbed minus emitted","unit":"W/m²"},{"key":"years","meaning":"simulated time elapsed","unit":"yr"},{"key":"teqK","meaning":"equilibrium (balance) temperature","unit":"K"},{"key":"solarS","meaning":"sunlight intensity at the planet, S = 1361/d²","unit":"W/m²"},{"key":"sunQuarter","meaning":"incoming sunlight averaged over sphere, S/4","unit":"W/m²"},{"key":"reflected","meaning":"reflected sunlight, αS/4","unit":"W/m²"},{"key":"absorbed","meaning":"absorbed sunlight, (1 − α)S/4","unit":"W/m²"},{"key":"emitted","meaning":"emitted infrared, εσT⁴","unit":"W/m²"},{"key":"emitToAbsorb","meaning":"ratio of emitted infrared to absorbed sunlight","unit":""},{"key":"settled","meaning":"whether the planet has reached balance","unit":""},{"key":"settleYear","meaning":"year at which the planet settled (−1 if not yet)","unit":"yr"},{"key":"warming","meaning":"whether the planet is currently warming","unit":""},{"key":"cooling","meaning":"whether the planet is currently cooling","unit":""},{"key":"startK","meaning":"starting temperature of the run","unit":"K"},{"key":"hottestK","meaning":"highest temperature reached so far","unit":"K"},{"key":"coldestK","meaning":"lowest temperature reached so far","unit":"K"},{"key":"yearsSinceChange","meaning":"simulated time since the last control change","unit":"yr"}]};
+window.__SIM_MANIFEST = {"title":"Planet Energy Balance","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"distance","type":"slider","label":"Distance from the Sun","quantity":"distance","min":0.4,"max":2,"step":0.01,"default":1,"decimals":2,"unit":"au","help":"Moves the planet nearer or farther; sunlight falls as 1/d².","group":"The orbit","info":"Sets how much sunlight reaches the planet","domId":"p-distance"},{"id":"albedo","type":"slider","label":"Albedo","quantity":"albedo","min":0,"max":0.9,"step":0.01,"default":0.3,"decimals":2,"unit":"","help":"Sets the fraction of sunlight the surface reflects straight back to space.","group":"The surface","info":"Sets the fraction of sunlight reflected","domId":"p-albedo"},{"id":"emissivity","type":"slider","label":"Emissivity","quantity":"emissivity","min":0.3,"max":1,"step":0.01,"default":1,"decimals":2,"unit":"","help":"Scales the infrared radiated at each temperature, compared with a blackbody.","group":"The surface","info":"Scales infrared radiated at each temperature","domId":"p-emissivity"}],"readouts":[{"id":"temp","label":"Planet temperature","key":"tempK","decimals":1,"unit":"K","highlight":true,"domId":"ro-temp","rowId":"row-temp"},{"id":"net","label":"Net power gained","key":"netWm2","decimals":0,"unit":"W/m²","domId":"ro-net","rowId":"row-net"},{"id":"years","label":"Time elapsed","key":"years","decimals":1,"unit":"yr","from":2,"domId":"ro-years","rowId":"row-years"},{"id":"teq","label":"Balance temperature","key":"teqK","decimals":1,"unit":"K","from":3,"domId":"ro-teq","rowId":"row-teq"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"balance","aspect":null}],"stage":[],"steps":[{"set":{"distance":1,"albedo":0.3,"emissivity":1},"restart":true,"pause":true},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"restart":true,"pause":true},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"try":["play"]},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"play":true},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"pause":true},{"set":{"distance":1,"albedo":0.3,"emissivity":1},"try":["play","emissivity"]},{"set":{"emissivity":0.61},"play":true},{"set":{},"try":["distance"]}],"audit":null,"tutor":[{"id":"fullCurve","type":"toggle","default":false,"what":"draws the whole emitted-infrared curve, crossing included, before the planet gets there"},{"id":"startTemp","type":"slider","default":200,"min":120,"max":450,"what":"the temperature in K each run starts from (below or above the balance)"}],"keep":{"canvas":"balance","readouts":["temp"]},"parts":[{"name":"planet","label":"planet","what":"The bare, airless planet; its glow reddens as it heats and its surface whitens with higher albedo."},{"name":"infrared arrows","label":"infrared arrows","what":"Red arrows leaving all round; their widths added together are scaled to the infrared the planet radiates, εσT⁴ per square meter."},{"name":"incoming sunlight","label":"incoming sunlight","what":"Broad yellow arrow from the left, scaled to the sunlight arriving, S/4, averaged over day and night."},{"name":"reflected sunlight","label":"reflected sunlight","what":"Yellow arrow bouncing back left, scaled to the sunlight the surface reflects straight to space, αS/4."},{"name":"absorbed sunlight","label":"absorbed sunlight","what":"Arrow entering the planet, scaled to the sunlight it absorbs and keeps as heat, (1 − α)S/4."},{"name":"planet temperature","label":"planet temperature","what":"Readout on the planet giving its current uniform surface temperature in kelvin."},{"name":"net power","label":"net power","what":"Readout of absorbed sunlight minus emitted infrared per square meter; positive means warming, negative cooling."},{"name":"equilibrium label","label":"equilibrium label","what":"Label that appears on the planet once net power reaches zero, naming the settled balance temperature."},{"name":"year counter","label":"year counter","what":"Counter of simulated time elapsed in years, running about one year per real second on Play."},{"name":"balance graph","label":"balance graph","what":"Inset graph of power per square meter against temperature, comparing absorbed sunlight with emitted infrared."},{"name":"absorbed line","label":"absorbed line","what":"Horizontal line in the inset: absorbed sunlight, which does not depend on the planet's temperature."},{"name":"emitted curve","label":"emitted curve","what":"Rising curve in the inset: emitted infrared εσT⁴, growing steeply as the planet gets hotter."},{"name":"crossing point","label":"crossing point","what":"Where the absorbed line meets the emitted curve: the stable balance temperature where gains equal losses."},{"name":"temperature dot","label":"temperature dot","what":"Dot on the emitted curve at the planet's current temperature, showing its present emission against absorption."}],"state":[{"key":"tempK","meaning":"planet temperature","unit":"K"},{"key":"tempC","meaning":"planet temperature in Celsius","unit":"°C"},{"key":"netWm2","meaning":"net power gained, absorbed minus emitted","unit":"W/m²"},{"key":"years","meaning":"simulated time elapsed","unit":"yr"},{"key":"teqK","meaning":"equilibrium (balance) temperature","unit":"K"},{"key":"solarS","meaning":"sunlight intensity at the planet, S = 1361/d²","unit":"W/m²"},{"key":"sunQuarter","meaning":"incoming sunlight averaged over sphere, S/4","unit":"W/m²"},{"key":"reflected","meaning":"reflected sunlight, αS/4","unit":"W/m²"},{"key":"absorbed","meaning":"absorbed sunlight, (1 − α)S/4","unit":"W/m²"},{"key":"emitted","meaning":"emitted infrared, εσT⁴","unit":"W/m²"},{"key":"emitToAbsorb","meaning":"ratio of emitted infrared to absorbed sunlight","unit":""},{"key":"settled","meaning":"whether the planet has reached balance","unit":""},{"key":"settleYear","meaning":"year at which the planet settled (−1 if not yet)","unit":"yr"},{"key":"warming","meaning":"whether the planet is currently warming","unit":""},{"key":"cooling","meaning":"whether the planet is currently cooling","unit":""},{"key":"startK","meaning":"starting temperature of the run","unit":"K"},{"key":"hottestK","meaning":"highest temperature reached so far","unit":"K"},{"key":"coldestK","meaning":"lowest temperature reached so far","unit":"K"},{"key":"yearsSinceChange","meaning":"simulated time since the last control change","unit":"yr"}]};
 // Zero-dimensional energy balance of a bare planet, per square meter, day and night averaged.
 // ONE physics function (phys) feeds advance, derive and both painters.
 const SIGMA = 5.670374419e-8;          // W m^-2 K^-4
@@ -5714,6 +5714,8 @@ const T_LO = 150, T_HI = 425;           // graph temperature axis (K)
 const S4_MAX = S0 / (0.4 * 0.4) / 4;    // the largest S/4 the distance control reaches (W/m²)
 const KW = 1.9 / S4_MAX;                // band width in planet radii per W/m² (one scale for every band)
 const R0 = 0.12;                        // inner radius of the reflected band's turn, planet radii
+const N_IR = 5;                         // infrared arrows: together they carry the emitted power
+const Y_MAX = 600;                      // graph power axis top (W/m²), the same at every setting
 const PAL = {
   sun: { dark: '#f3b93a', light: '#c47f00' },
   ir: { dark: '#ee5a3e', light: '#e4513a' },
@@ -5838,7 +5840,7 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const k2 = kit.k2;
       // band widths in planet radii, one scale for all
-      const wIn = q.sunQuarter * KW, wRef = q.reflected * KW, wIr = q.emitted * KW;
+      const wIn = q.sunQuarter * KW, wRef = q.reflected * KW, wIr = q.emitted * KW / N_IR;
       const xsR = -1 - R0 - wRef - 0.12;
       const yExt = Math.max(2.35, wIn / 2 + 2 * R0 + wRef + 0.6, 2.2 + 0.5 * wIr);
       const v = k2.fit(g, [{ x0: Math.min(-3.5, xsR - 2.2), x1: 3.25, y0: -yExt, y1: yExt }], { fill: 0.94 });
@@ -5869,7 +5871,7 @@ Kit.sim({
       ctx.restore();
       g.region('planet', pl && pl.bbox ? pl.bbox : { x: cx - R, y: cy - R, w: 2 * R, h: 2 * R });
 
-      // infrared leaving all round: each arrow carries εσT^4 per m², on the bands' scale
+      // infrared leaving all round: the five arrows together carry εσT^4 per m², on the bands' scale
       const Lir = 1.1 * R;
       let ix0 = cx, ix1 = cx, iy0 = cy, iy1 = cy;
       // no arrows on the sunlit left: the sunlight band (as wide as the planet at 0.4 au) would cover them
@@ -5929,7 +5931,7 @@ Kit.sim({
       const cctx = g.ctx;
       cctx.save(); cctx.fillStyle = g.rgba('grid', 1); cctx.fillRect(0, 0, g.w, g.h); cctx.restore();
       const rect = g.inset(null, 12, 16, 46, 62);
-      const yMax = yTop(q.sunQuarter);
+      const yMax = Y_MAX;
       const v = g.view({ x0: T_LO, x1: T_HI, y0: 0, y1: yMax }, rect);
       g.axes(v, {
         x: { labels: [150, 200, 250, 300, 350, 400], grid: 50, title: 'temperature (K)', decimals: 0 },
@@ -5950,28 +5952,40 @@ Kit.sim({
       }
 
       // absorbed sunlight: the same at every temperature
-      g.line(v.x(T_LO), v.y(q.absorbed), v.x(T_HI), v.y(q.absorbed), { color: 'series2', width: 2.5 });
-      g.label('absorbed sunlight', v.x(T_HI) - 4, v.y(q.absorbed) + 4, { size: 12, anchor: 'ne', color: 'series2', avoid: true });
-      g.region('absorbed line', { x: v.rect.x, y: v.y(q.absorbed) - 9, w: v.rect.w, h: 18 });
+      const absOff = q.absorbed > yMax, yAbs = v.y(Math.min(q.absorbed, yMax));
+      if (!absOff) {
+        g.line(v.x(T_LO), yAbs, v.x(T_HI), yAbs, { color: 'series2', width: 2.5 });
+        g.label('absorbed sunlight', v.x(T_HI) - 4, yAbs + 4, { size: 12, anchor: 'ne', color: 'series2', avoid: true });
+      } else {
+        // above the axis: drawn dashed on the top edge, with a break mark on the power axis and an arrow up
+        g.line(v.x(T_LO), yAbs, v.x(T_HI), yAbs, { color: 'series2', width: 2.5, dash: [7, 5] });
+        const bx = v.rect.x, by = yAbs + 10;
+        g.line(bx - 6, by + 4, bx + 6, by - 2, { color: 'ink', width: 1.5 });
+        g.line(bx - 6, by + 9, bx + 6, by + 3, { color: 'ink', width: 1.5 });
+        g.arrow(bx + 18, yAbs + 18, bx + 18, yAbs + 2, { color: 'series2', width: 2 });
+        g.label(`absorbed ${kit.fmt(q.absorbed, 0)} W/m²`, bx + 26, yAbs + 4, { size: 12, anchor: 'nw', color: 'series2', backing: true, avoid: true });
+      }
+      g.region('absorbed line', { x: v.rect.x, y: yAbs - 9, w: v.rect.w, h: 18 });
 
-      // emitted infrared: whole curve in free view; otherwise only the stretch the planet has passed through
+      // emitted infrared: the whole curve for the current emissivity always; the stretch the planet has passed through drawn bold
       const tut = kit.tutor || {};
       const full = tut.fullCurve === true;
-      const lo = full ? T_LO : Math.max(T_LO, s.Tmin), hi = full ? Tclip : Math.min(Tclip, s.Tmax);
-      if (hi > lo + 0.05) {
-        g.plot(v, em, { x0: lo, x1: hi, color: PAL.irInk, width: 2.5, samplesPerPx: 2 });
-        if (hi - lo > 20) {
-          const Tl = full ? Tclip * 0.985 : hi;
-          g.label('emitted infrared', v.x(Tl) - 8, v.y(Math.min(yMax, em(Tl))), { size: 12, anchor: 'e', color: PAL.irInk, avoid: true });
-        }
+      if (Tclip > T_LO + 0.05) {
+        g.plot(v, em, { x0: T_LO, x1: Tclip, color: PAL.irInk, width: full ? 2.5 : 1.8, alpha: full ? 1 : 0.6, samplesPerPx: 2 });
+        const Tl = Tclip * 0.985;
+        g.label('emitted infrared', v.x(Tl) - 8, v.y(Math.min(yMax, em(Tl))), { size: 12, anchor: 'e', color: PAL.irInk, avoid: true });
+        // clipped at the top edge: an arrow marks where the curve leaves the graph
+        if (Tclip < T_HI - 0.5) g.arrow(v.x(Tclip) + 9, v.y(yMax) + 14, v.x(Tclip) + 9, v.y(yMax) + 1, { color: PAL.irInk, width: 1.5 });
       }
+      const lo = Math.max(T_LO, s.Tmin), hi = Math.min(Tclip, s.Tmax);
+      if (!full && hi > lo + 0.05) g.plot(v, em, { x0: lo, x1: hi, color: PAL.irInk, width: 3, samplesPerPx: 2 });
       const yTopEm = Math.min(yMax, em(Tclip));
       g.region('emitted curve', { x: v.x(T_LO), y: v.y(yTopEm), w: v.x(Tclip) - v.x(T_LO), h: v.y(em(T_LO)) - v.y(yTopEm) });
 
       // the crossing: named from landing, marked only once the planet reaches it
       const Tc = clamp(q.teqK, T_LO, T_HI), cxp = v.x(Tc), cyp = v.y(Math.min(q.absorbed, yMax));
       g.region('crossing point', { x: cxp - 10, y: cyp - 10, w: 20, h: 20 });
-      if (q.settled && q.teqK >= T_LO && q.teqK <= T_HI) g.label('balance', cxp + 7, cyp + 6, { size: 12, anchor: 'nw', color: 'primary', backing: true });
+      if (q.settled && !absOff && q.teqK >= T_LO && q.teqK <= T_HI) g.label('balance', cxp + 7, cyp + 6, { size: 12, anchor: 'nw', color: 'primary', backing: true });
 
       // the planet's temperature: a dot on the emitted curve
       const Td = clamp(s.T, T_LO, T_HI), yd = Math.min(em(Td), yMax);

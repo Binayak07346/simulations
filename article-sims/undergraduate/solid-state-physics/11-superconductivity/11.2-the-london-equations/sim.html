@@ -5807,7 +5807,8 @@ Kit.sim({
           for (let k = 0; ; k++) {
             const xc = d / 2 - (k + 0.5) * sxNm;
             if (xc <= 0) break;
-            const rho = Math.min(9, 9.5 * Math.abs(f.jFrac(xc)) * r) * pulse;
+            const jRel = Math.abs(f.jFrac(xc)) / Math.max(1e-12, Math.abs(f.jFrac(d / 2)));   // share of the face current, keeps the fall-off when weak
+            const rho = Math.min(9, Math.max(9.5 * Math.abs(f.jFrac(xc)), 4.5 * jRel) * r) * pulse;
             if (rho < 1.2) continue;
             for (const sgn of [-1, 1]) {
               const X = v.x(sgn * xc);

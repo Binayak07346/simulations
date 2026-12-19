@@ -5712,7 +5712,8 @@ const R_W = 30, L_P = 0.1;            // d.c. only: primary winding resistance (
 const SLOW = 60;                      // display seconds per physical second: one a.c. cycle per display second
 const T_ON = 0.3, T_END_DC = 6, WIN = 3;   // display s: switch closes; battery run ends; a.c. window (3 cycles)
 const PHI0 = V0 / (NP * OMEGA);       // a.c. flux amplitude (Wb), about 2.25 mWb
-const PHI_REF = 2.4e-3, EMF_AX = 380; // scales for the flux arrows (Wb) and the emf axis (V)
+const PHI_REF = 2.4e-3, EMF_AX = 200; // scales for the flux arrows (Wb) and the emf axis (V), fixed for every setting
+const I_AX = 5;                       // the current axis (A), fixed for every setting; larger currents are clipped and marked
 const TAU_M = 0.12, TAU_L = 0.5, HEAT_REF = 60;   // meter needle and lamp filament response (display s), lamp heat scale (W)
 const AXES = [0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 3, 5, 10, 20, 30, 50];
 // current arrows: ONE fixed scale for every setting (log, since the currents span 0.01 A to 34 A); I_MAX = largest a.c. peak (400 turns, 20 Ω)
@@ -6018,12 +6019,12 @@ Kit.sim({
       const span = (rg.dc ? rg.tEnd : WIN) / SLOW * 1000, tMs = q.tMs;
       const x1 = rg.dc ? span : Math.max(span, tMs), x0 = x1 - span;
       const toT = (ms) => ms / 1000 * SLOW;
-      const vI = g.view({ x0, x1, y0: -rg.iAx, y1: rg.iAx }, top);
+      const vI = g.view({ x0, x1, y0: -I_AX, y1: I_AX }, top);
       const vE = g.view({ x0, x1, y0: -EMF_AX, y1: EMF_AX }, bot);
       const fI = (y) => (Math.abs(y) < 1e-9 ? '0' : Math.abs(y) >= 1 ? y.toFixed(0) : y.toFixed(2));
       const xs = rg.dc ? 20 : 10;
-      g.axes(vI, { x: { step: xs, labels: false, grid: xs }, y: { labels: [-rg.iAx, 0, rg.iAx], format: fI, title: 'current (A)' }, frame: 'box' });
-      g.axes(vE, { x: { step: xs, labels: xs, grid: xs, title: 'time (ms)', decimals: 0 }, y: { labels: [-300, 0, 300], title: 'emf (V)' }, frame: 'box' });
+      g.axes(vI, { x: { step: xs, labels: false, grid: xs }, y: { labels: [-I_AX, 0, I_AX], format: fI, title: 'current (A)' }, frame: 'box' });
+      g.axes(vE, { x: { step: xs, labels: xs, grid: xs, title: 'time (ms)', decimals: 0 }, y: { labels: [-EMF_AX, 0, EMF_AX], title: 'emf (V)' }, frame: 'box' });
       g.line(vI.x(x0), vI.y(0), vI.x(x1), vI.y(0), { color: 'neutral', width: 1 });
       g.line(vE.x(x0), vE.y(0), vE.x(x1), vE.y(0), { color: 'neutral', width: 1 });
       g.region('primary current trace', top);
@@ -6041,19 +6042,39 @@ Kit.sim({
         }
       }
 
-      // this run, drawn from its own clock up to now
+      // this run, drawn from its own clock up to now; a stretch beyond the fixed axis is clipped at the frame and marked with a zig-zag
+      const clipT = (y, lim) => Math.max(-lim, Math.min(lim, y));
+      const clipMarks = (vw, f, a, b, lim, color) => {
+        const px0 = vw.x(a), px1 = vw.x(b), n = Math.max(2, Math.ceil(px1 - px0));
+        let run = null;
+        const flush = (end) => {
+          if (!run) return;
+          const yE = vw.y(run.sg * lim), dir = run.sg > 0 ? 1 : -1, pts = [];
+          for (let xp = run.x, k = 0; xp <= end; xp += 3, k++) pts.push([xp, yE + dir * (k % 2 ? 5 : 1)]);
+          if (pts.length > 1) g.path(pts, { color, width: 1.5 });
+          run = null;
+        };
+        for (let i = 0; i <= n; i++) {
+          const xp = px0 + (px1 - px0) * i / n, y = f(a + (b - a) * i / n), sg = y > lim ? 1 : y < -lim ? -1 : 0;
+          if (run && sg !== run.sg) flush(xp);
+          if (sg && !run) run = { x: xp, sg };
+        }
+        flush(px1);
+      };
       if (tMs > x0 && tMs > 0) {
         const a = Math.max(x0, 0), b = Math.min(tMs, x1);
-        g.plot(vI, (ms) => inst(p, toT(ms), rg).ip, { x0: a, x1: b, color: 'series1', width: 2.5, samplesPerPx: 2 });
-        g.plot(vE, (ms) => inst(p, toT(ms), rg).es, { x0: a, x1: b, color: 'series2', width: 2.5, samplesPerPx: 2 });
-        g.dot(vI.x(b), vI.y(q.ipNow), 4, 'series1');
-        g.dot(vE.x(b), vE.y(q.emfNow), 4, 'series2');
+        const fIp = (ms) => inst(p, toT(ms), rg).ip, fEs = (ms) => inst(p, toT(ms), rg).es;
+        g.plot(vI, (ms) => clipT(fIp(ms), I_AX), { x0: a, x1: b, color: 'series1', width: 2.5, samplesPerPx: 2 });
+        g.plot(vE, (ms) => clipT(fEs(ms), EMF_AX), { x0: a, x1: b, color: 'series2', width: 2.5, samplesPerPx: 2 });
+        clipMarks(vI, fIp, a, b, I_AX, 'series1');
+        clipMarks(vE, fEs, a, b, EMF_AX, 'series2');
+        g.dot(vI.x(b), vI.y(clipT(q.ipNow, I_AX)), 4, 'series1');
+        g.dot(vE.x(b), vE.y(clipT(q.emfNow, EMF_AX)), 4, 'series2');
       }
-      // the battery's one kick, marked on the trace and kept until the next run
+      // the battery's one kick: its label sits just above the peak of the emf pulse, kept until the next run
       if (rg.dc && s.t > T_ON) {
         const xk = T_ON / SLOW * 1000;
-        g.dot(vE.x(xk), vE.y(rg.kickV), 5, 'series2');
-        g.label('kick', vE.x(xk) + 9, vE.y(rg.kickV), { size: 12, color: 'ink', anchor: 'w' });
+        g.label('kick ' + fV(rg.kickV), vE.x(xk) + 8, vE.y(rg.kickV) - 9, { size: 12, color: 'ink', anchor: 'w', backing: true });
       }
     },
   },

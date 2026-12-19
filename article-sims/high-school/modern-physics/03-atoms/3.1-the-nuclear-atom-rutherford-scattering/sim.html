@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A patch of foil 400 fm by 300 fm around one atom's centre. The nucleus is drawn to scale, radius R = 1.2A<sup>1/3</sup> fm, where A is the mass number. Thirteen alpha particles are aimed 20 fm apart, and each leaves a path behind it. A red arrow on each alpha shows the Coulomb push on it, to scale within a run. Where some paths leave the patch, the turn angle is written beside them. The closest distance r<sub>min</sub> of the middle alpha to the nucleus centre is marked once it is reached. For Thomson's atom, a pink wash of spread-out positive charge with a few electrons replaces the nucleus. The graph card plots each alpha's turn angle against its aim offset.</dd>
+  <dt>On screen</dt><dd>A patch of foil 400 fm by 300 fm around one atom's centre. The nucleus is drawn to scale, radius R = 1.2A<sup>1/3</sup> fm, where A is the mass number. Thirteen alpha particles are aimed 20 fm apart, and each leaves a path behind it. A red arrow on each alpha shows the Coulomb push on it, on one scale for every setting (a push too long to fit is cut by a double bar). At the end of some paths, where they leave the view, the turn angle is written beside them. The closest distance r<sub>min</sub> of the middle alpha to the nucleus centre is marked once it is reached. For Thomson's atom, a pink wash of spread-out positive charge with a few electrons replaces the nucleus. The graph card plots each alpha's turn angle against its aim offset.</dd>
   <dt>Controls</dt><dd>Atom model packs the positive charge into a nucleus or spreads it through the atom. Atomic number sets Z from 47 (silver) to 92 (uranium). Kinetic energy sets each alpha's energy far from the nucleus, from 3 to 12 MeV. Any change returns the volley to the start, paused. ▶ Play fires the volley, slowed so the eye can follow it.</dd>
   <dt>Measured</dt><dd>The paths are the exact Coulomb hyperbolas, with the nucleus held fixed. The turn angle is the angle between an alpha's final direction and its starting direction: tan(θ/2) = r<sub>min</sub>/2b for aim offset b. The head-on closest approach r<sub>min</sub> follows from energy conservation, with ke² = 1.44 MeV fm.</dd>
 </dl></div>
@@ -1888,7 +1888,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
 <li><i class="ps-chip rs-c-al"></i><b>Teal balls and lines</b>: the alpha particles and the paths they leave.</li>
-<li><i class="ps-chip rs-c-fo"></i><b>Red arrows</b>: the Coulomb push on each alpha, to scale within a run.</li>
+<li><i class="ps-chip rs-c-fo"></i><b>Red arrows</b>: the Coulomb push on each alpha, on one scale for every setting.</li>
 <li><i class="ps-chip rs-c-nu"></i><b>Brass ball +Ze</b>: the nucleus, drawn at its true radius R.</li>
 <li><i class="ps-chip rs-c-gp"></i><b>Marked gap r<sub>min</sub></b>: the head-on alpha’s closest approach to the nucleus centre, once it has turned.</li>
 <li><i class="ps-chip ps-box"></i><b>Angles at the edge</b>: six paths’ turn angles, written where each path leaves the patch.</li>
@@ -5728,6 +5728,7 @@ const KCLK = 2000;                     // fm/c of the alpha's time per display s
 const AIMS = Array.from({ length: 13 }, (_, i) => 120 - 20 * i);
 const HEAD = 6;                        // index of the head-on alpha (b = 0)
 const LABELLED = [120, 60, 20, 0, -40, -100];
+const FREF = 7.7 * 7.7 / (2 * 79 * KE2);   // the default run's (gold, 7.7 MeV) head-on peak push, MeV/fm: the arrows' one fixed scale
 const AMASS = [64,65,70,73,75,79,80,84,85,88,89,91,93,96,98,101,103,106,108,112,115,119,122,128,127,131,133,137,139,140,
   141,144,145,150,152,157,159,163,165,167,169,173,175,178,181,184,186,190,192,195,197,201,204,207,209,209,210,222,223,226,227,232,231,238];
 const SYM = ['Cu','Zn','Ga','Ge','As','Se','Br','Kr','Rb','Sr','Y','Zr','Nb','Mo','Tc','Ru','Rh','Pd','Ag','Cd','In','Sn','Sb','Te','I','Xe',
@@ -5874,7 +5875,7 @@ Kit.sim({
       const stg = v.stage || { w: g.w, h: g.h };
       const big = Math.min(stg.w, stg.h);
       const ra = Math.max(6, Math.min(9, big * 0.011));
-      const Lpx = 0.2 * big;
+      const Lpx = 0.12 * big, Lmax = 0.30 * big;   // FREF is drawn Lpx long in every setting; a push longer than Lmax is cut with a break mark
       const patch = { x: v.x(X0), y: v.y(BY), w: v.x(BX) - v.x(X0), h: v.y(-BY) - v.y(BY) };
       g.region('alpha paths', patch);
 
@@ -5907,7 +5908,7 @@ Kit.sim({
         if (pts.length > 1) g.path(pts, { color: 'primary', width: 2.4, alpha: 0.85, cap: 'round' });
       });
 
-      // bodies and the Coulomb push on each (to scale within the run: the head-on peak push = Lpx)
+      // bodies and the Coulomb push on each (one scale for every setting: a push of FREF is Lpx long)
       let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity, headBox = null, forceBox = null;
       S.alphas.forEach((A, i) => {
         const gone = s.t >= A.tFar;
@@ -5920,11 +5921,19 @@ Kit.sim({
         }
         let tip = [X, Y];
         if (S.nuc && !gone) {
-          const r = Math.hypot(pt[0], pt[1]), F = 2 * S.Z * KE2 / (r * r), len = Lpx * F / S.Fpeak;
+          const r = Math.hypot(pt[0], pt[1]), F = 2 * S.Z * KE2 / (r * r), full = Lpx * F / FREF, len = Math.min(full, Lmax);
           const ux = pt[0] / r, uy = -pt[1] / r;
           if (len >= 4) {
             tip = [X + ux * (ra + len), Y + uy * (ra + len)];
             g.arrow(X + ux * ra, Y + uy * ra, tip[0], tip[1], { color: 'bad', width: 3 });
+            if (full > Lmax) {   // longer than drawn: a double-bar break across the shaft
+              const mx = X + ux * (ra + 0.5 * len), my = Y + uy * (ra + 0.5 * len), nx = -uy, ny = ux;
+              g.line(mx - ux * 6, my - uy * 6, mx + ux * 6, my + uy * 6, { color: '#ffffff', width: 7 });
+              for (const o of [-3.5, 3.5]) {
+                const ax = mx + ux * o, ay = my + uy * o;
+                g.line(ax - nx * 8 - ux * 3, ay - ny * 8 - uy * 3, ax + nx * 8 + ux * 3, ay + ny * 8 + uy * 3, { color: 'ink', width: 2 });
+              }
+            }
           }
         }
         if (i === HEAD) {
@@ -5939,15 +5948,24 @@ Kit.sim({
       if (headBox) g.region('head-on alpha', headBox);
       if (forceBox) g.region('force arrow', forceBox);
 
-      // the turn angle, written where a path leaves the patch, once it has
+      // the turn angle, written at the end of its own path (where it leaves the view), once the alpha has got there
+      const sx0 = (stg.x || 0) + 10, sx1 = (stg.x || 0) + stg.w - 10, sy0 = 10, sy1 = (stg.y || 0) + stg.h - 14;
+      const inView = (w) => { const X = v.x(w[0]), Y = v.y(w[1]); return X >= sx0 && X <= sx1 && Y >= sy0 && Y <= sy1; };
       S.alphas.forEach((A, i) => {
         if (!out[i] || LABELLED.indexOf(A.b) < 0) return;
-        const X = v.x(A.exitPt[0]), Y = v.y(A.exitPt[1]);
-        let lx = X + 8, ly = Y - 8, an = 'sw';
-        if (A.edge === 't') { lx = X + 8 * A.dirx; ly = Y + 6; an = A.dirx > 0 ? 'nw' : 'ne'; }
-        else if (A.edge === 'b') { lx = X + 8 * A.dirx; ly = Y - 6; an = A.dirx > 0 ? 'sw' : 'se'; }
-        else if (A.edge === 'r') { lx = X - 6; ly = Y - 6; an = 'se'; }
-        g.label(fmtAng(A.theta), lx, ly, { size: 12, color: 'ink', anchor: an, backing: true, avoid: true, font: 'mono' });
+        const at = (u) => (A.kind === 'l' ? [X0 + (FX - X0) * u, A.b] : A.pos(A.Fs + (A.Ff - A.Fs) * u));
+        const N = 240;
+        let k = N; while (k > 0 && !inView(at(k / N))) k--;
+        let lo = k / N, hi = Math.min(1, (k + 1) / N);
+        if (k < N) for (let j = 0; j < 30; j++) { const m = 0.5 * (lo + hi); if (inView(at(m))) lo = m; else hi = m; }
+        const uNow = A.kind === 'l' ? (posAt(A, s.t)[0] - X0) / (FX - X0) : (fNow(A, s.t) - A.Fs) / (A.Ff - A.Fs);
+        if (uNow < lo - 1e-4) return;
+        // centred on its own path, half a label back from the path's end, so the path runs into its own angle
+        const txt = fmtAng(A.theta), half = 0.5 * (g.measure(txt, 12, { font: 'mono' }).w + 6) + 3;
+        const e = at(lo), X = v.x(e[0]), Y = v.y(e[1]);
+        let u = lo, c = e;
+        for (let j = 0; j < 400 && u > 0; j++) { u = Math.max(0, u - lo / 400); c = at(u); if (Math.hypot(v.x(c[0]) - X, v.y(c[1]) - Y) >= half) break; }
+        g.label(txt, v.x(c[0]), v.y(c[1]), { size: 12, color: 'ink', anchor: 'c', backing: true, avoid: true, font: 'mono' });
       });
 
       // still names beside the parts: the entry column, and the push beside the path the bottom alpha sweeps

@@ -5758,11 +5758,8 @@ function darkList(angDeg, backing) {
   for (let m = 0; (m + off) * per <= 1000 + 1e-6; m++) out.push((m + off) * per);
   return out;
 }
-function yMaxFor(angDeg) {
-  const m = 115 * Math.max(phys(0, angDeg, 'air').Rmax, phys(0, angDeg, 'glass').Rmax);
-  for (const c of [10, 15, 20, 25, 30, 40, 50, 60]) if (m <= c) return c;
-  return 60;
-}
+// One fixed vertical range for every angle and backing: the largest reflectance any setting reaches is 45.6 % (60°, air).
+const Y_MAX = 50;
 
 let darkCrossings = 0;                         // counted across runs (since: step)
 const trail = { key: '', pts: [] };            // thicknesses swept at the current angle and backing
@@ -5850,6 +5847,7 @@ Kit.sim({
       const v = g.view({ x0: bx0, x1: bx1, y0: by0, y1: by1 }, { x: r.x + (r.w - bw * kz) / 2, y: r.y + (r.h - bh * kz) / 2, w: bw * kz, h: bh * kz });
       k2.setting(g, 'studio', { floorY: g.h + 80 });
       const lam = v.len(LAM), Apx = clamp(0.16 * lam, 10, 20);
+      const Ainc = clamp(0.2 * lam, 14, 50);   // one amplitude scale: the incoming field 1 is Ainc px, each reflected wave r times that
       const F = front(s.t), tc = FREQ * s.t, d = p.thickness, tn = P.st / P.ct;
       const A = [0, 0], B = [d * tn, -d], C = [2 * d * tn, 0];
       const dir1 = [P.s1, P.c1], dIn = [P.s1, -P.c1];
@@ -5890,11 +5888,11 @@ Kit.sim({
       ln(A, [far * P.s1, far * P.c1], 'series1');
       ln(A, B, PAL.light); ln(B, C, 'series2');
       ln(C, [C[0] + far * P.s1, C[1] + far * P.c1], 'series2');
-      wave(g, v, inc0, dIn, far, -far, 1, 1, F, tc, Apx, PAL.light);
-      wave(g, v, A, dir1, far, 0, 1, P.r12 * GAIN, F, tc, Apx, 'series1');
-      wave(g, v, A, [P.st, -P.ct], d / P.ct, 0, NF, 1, F, tc, Apx, PAL.light);
-      wave(g, v, B, [P.st, P.ct], d / P.ct, NF * d / P.ct, NF, P.r23 * GAIN, F, tc, Apx, 'series2');
-      wave(g, v, C, dir1, far, P.Lfilm, 1, P.r23 * GAIN, F, tc, Apx, 'series2');
+      wave(g, v, inc0, dIn, far, -far, 1, 1, F, tc, Ainc, PAL.light);
+      wave(g, v, A, dir1, far, 0, 1, P.r12, F, tc, Ainc, 'series1');
+      wave(g, v, A, [P.st, -P.ct], d / P.ct, 0, NF, 1, F, tc, Ainc, PAL.light);
+      wave(g, v, B, [P.st, P.ct], d / P.ct, NF * d / P.ct, NF, P.r23, F, tc, Ainc, 'series2');
+      wave(g, v, C, dir1, far, P.Lfilm, 1, P.r23, F, tc, Ainc, 'series2');
       // line CD
       const cdPx = Math.hypot(sC[0] - sD[0], sC[1] - sD[1]);
       if (cdPx > 2) g.line(sC[0], sC[1], sD[0], sD[1], { color: 'neutral', width: 1, dash: [6, 5] });
@@ -5914,7 +5912,7 @@ Kit.sim({
       g.region('angle of incidence', { x: sA[0] - 70, y: yTop - 70, w: 74, h: 70 });
 
       // still labels beside their parts
-      const ox = 10 + 32 * Math.tan(P.th1) + Apx / P.c1;
+      const ox = 10 + 32 * Math.tan(P.th1) + Ainc / P.c1;
       const aTxt = 'A: r_{12} = ' + sgn(P.r12, 2) + (P.r12 < 0 ? ', reversed' : ', not reversed');
       g.label(aTxt, sA[0] - ox, yTop - 16, { anchor: 'e', color: 'series1', size: 13, backing: true });
       g.region('top face reflection', { x: sA[0] - ox - 200, y: yTop - 30, w: ox + 210, h: 38 });
@@ -5922,7 +5920,7 @@ Kit.sim({
       g.label(bTxt, sB[0], yBot + 8, { anchor: 'n', color: 'series2', size: 13, backing: true });
       g.region('bottom face reflection', { x: sB[0] - 115, y: yBot - 8, w: 230, h: 36 });
       const W = S([-1.6 * LAM * P.s1, 1.6 * LAM * P.c1]);
-      g.label('field 1', W[0] - P.c1 * (Apx + 12), W[1] + P.s1 * (Apx + 12), { anchor: 'e', color: PAL.light, size: 13 });
+      g.label('incoming light', W[0] - P.c1 * (Ainc + 12), W[1] + P.s1 * (Ainc + 12), { anchor: 'e', color: PAL.light, size: 13 });
       const adPx = v.len(P.AD);
       if (cdPx > 18 && adPx > 10) {
         const ux = (sC[0] - sD[0]) / cdPx, uy = (sC[1] - sD[1]) / cdPx, off = Apx + 10;
@@ -5935,7 +5933,7 @@ Kit.sim({
       }
 
       // named parts of the beams (along the tracks they take, from the first frame)
-      g.region('incoming light', boxOf([S([-0.3 * LAM * P.s1, 0.3 * LAM * P.c1]), S([-2.4 * LAM * P.s1, 2.4 * LAM * P.c1])], Apx + 4));
+      g.region('incoming light', boxOf([S([-0.3 * LAM * P.s1, 0.3 * LAM * P.c1]), S([-2.4 * LAM * P.s1, 2.4 * LAM * P.c1])], Ainc + 4));
       g.region('beam 1', boxOf([sA, S([1.6 * LAM * P.s1, 1.6 * LAM * P.c1])], Apx + 4));
       g.region('beam 2', boxOf([sC, S([C[0] + 1.6 * LAM * P.s1, C[1] + 1.6 * LAM * P.c1])], Apx + 4));
       const rtTxt = 'round trip ' + Math.round(P.trip) + ' nm' + ((kit.free || kit.step >= 3) ? ' = ' + P.waves.toFixed(2) + ' λ_0' : '');
@@ -5991,7 +5989,7 @@ Kit.sim({
     graph(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const rect = g.inset(null, 14, 16, 46, 62);
-      const yMax = yMaxFor(p.angle);
+      const yMax = Y_MAX;
       const v = g.view({ x0: 0, x1: 1000, y0: 0, y1: yMax }, rect);
       const step = yMax <= 10 ? 2 : yMax <= 20 ? 5 : 10;
       g.axes(v, { x: { step: 250, labels: 250, title: 'film thickness (nm)', grid: 250, decimals: 0 },

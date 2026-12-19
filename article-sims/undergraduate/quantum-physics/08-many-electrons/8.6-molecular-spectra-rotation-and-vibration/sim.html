@@ -5990,7 +5990,8 @@ Kit.sim({
       const ph = phys(p.temperature, p.bond), B = ph.B;
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const pr = g.inset(null, 30, 16, 46, 62);
-      const v = g.view({ x0: AX0, x1: AX1, y0: 0, y1: 1.36 }, pr);
+      const Y1 = Math.max(1.36, pr.h / Math.max(40, pr.h - 100));   // the tallest line ends 100 px below the plot top
+      const v = g.view({ x0: AX0, x1: AX1, y0: 0, y1: Y1 }, pr);
       g.axes(v, { x: { step: 50, labels: [2500, 2700, 2900, 3100, 3300], title: 'wavenumber (cm⁻¹)', decimals: 0 },
                   y: { labels: false, title: 'absorption (relative)' }, grid: false });
       g.region('spectrum', pr);
@@ -5998,9 +5999,9 @@ Kit.sim({
 
       // the band origin: dashed, where a pure vibration would absorb
       const xo = v.x(NU0);
-      g.line(xo, v.y(0), xo, v.y(1.36), { color: 'neutral', width: 1.5, dash: [6, 5] });
-      g.label('band origin', xo + 4, v.y(1.36), { size: 12, color: 'muted', anchor: 'sw', avoid: true });
-      g.region('band origin', { x: xo - 8, y: v.y(1.36), w: 16, h: v.y(0) - v.y(1.36) });
+      g.line(xo, v.y(0), xo, v.y(Y1), { color: 'neutral', width: 1.5, dash: [6, 5] });
+      g.label('band origin', xo + 4, v.y(Y1), { size: 12, color: 'muted', anchor: 'sw', avoid: true });
+      g.region('band origin', { x: xo - 8, y: v.y(Y1), w: 16, h: v.y(0) - v.y(Y1) });
       g.region('centre gap', { x: v.x(lineP(1, B)) - 3, y: v.y(1.0), w: v.x(lineR(0, B)) - v.x(lineP(1, B)) + 6, h: v.y(0) - v.y(1.0) });
       g.region('R lines', { x: v.x(lineR(0, B)) - 4, y: v.y(1.0), w: v.x(AX1) - v.x(lineR(0, B)) + 4, h: v.y(0) - v.y(1.0) });
       g.region('P lines', { x: v.x(AX0), y: v.y(1.0), w: v.x(lineP(1, B)) - v.x(AX0) + 4, h: v.y(0) - v.y(1.0) });
@@ -6044,42 +6045,57 @@ Kit.sim({
       }
       // the two branches named on their own sides of the origin, once each has a line
       if (kit.free || kit.step >= 2) {
-        if (q.pCount > 0) g.label('P: rotation down', v.x(AX0) + 4, v.y(1.36) + 2, { size: 12, color: 'inkMid', anchor: 'nw', avoid: true });
-        if (q.rCount > 0) g.label('R: rotation up', v.x(AX1) - 4, v.y(1.36) + 2, { size: 12, color: 'primary', anchor: 'ne', avoid: true });
+        if (q.pCount > 0) g.label('P: rotation down', v.x(AX0) + 4, v.y(Y1) + 2, { size: 12, color: 'inkMid', anchor: 'nw', avoid: true });
+        if (q.rCount > 0) g.label('R: rotation up', v.x(AX1) - 4, v.y(Y1) + 2, { size: 12, color: 'primary', anchor: 'ne', avoid: true });
       }
 
-      // line names once the band has built; the tallest marked when the run is over
-      if (q.built) {
-        const k = Math.max(1, Math.ceil(44 / Math.max(1, spacingPx))), yRow = v.y(1.12);
-        const want = (br, J) => (br === 'R' ? J % k === 0 : (J - 1) % k === 0) || (s.ended && br === q.tallestBranch && J === q.tallestJ);
-        for (const br of ['R', 'P']) {
-          const arr = br === 'R' ? s.R : s.P;
-          for (let J = 0; J < arr.length; J++) {
-            if (!(arr[J] > 0) || !want(br, J)) continue;
-            const x = posOf(br, J); if (x < AX0 || x > AX1) continue;
-            const isTop = s.ended && br === q.tallestBranch && J === q.tallestJ;
-            g.label(br + '(' + J + ')', v.x(x), yRow, { size: 12, color: isTop ? 'ink' : (br === 'R' ? 'primary' : 'inkMid'), anchor: 's', avoid: true, font: 'mono' });
-          }
-        }
-      }
       if (s.ended && q.tallestJ >= 0) {
         const X = v.x(posOf(q.tallestBranch, q.tallestJ)), yt = v.y(hOf(q.tallestBranch, q.tallestJ)) - 3;
         g.polygon([[X, yt], [X - 5, yt - 8], [X + 5, yt - 8]], { fill: 'ink' });
       }
 
-      // brackets: 2E_rot between neighbours, 4E_rot across the centre gap
+      // the two gaps measured on the lines themselves: 4E_rot from P(1) to R(0), 2E_rot from R(0) to R(1);
+      // extension lines drop to the lines' tops, arrows point in from outside, the value sits against its mark
       const tut = kit.tutor || {};
+      const xP1 = v.x(lineP(1, B)), xR0 = v.x(lineR(0, B)), xR1 = v.x(lineR(1, B));
+      const top = (br, J) => v.y(hOf(br, J)) - 2;
+      let block = null;                     // where a name's leader would cross the 2E_rot mark or its value
       if (q.built && tut.brackets !== false && (kit.free || kit.step >= 3)) {
-        const yb = v.y(1.28);
-        const bracket = (xa, xb, text) => {
-          const A = v.x(xa), Bx = v.x(xb);
-          g.line(A, yb, Bx, yb, { color: 'inkMid', width: 1.5 });
-          g.line(A, yb - 4, A, yb + 4, { color: 'inkMid', width: 1.5 });
-          g.line(Bx, yb - 4, Bx, yb + 4, { color: 'inkMid', width: 1.5 });
-          g.label(text, (A + Bx) / 2, yb - 3, { size: 12, color: 'ink', anchor: 's', avoid: true });
+        const mark = (a, b, y, ya, yb, la, text, left) => {
+          g.line(a, y - 4, a, ya, { color: 'inkMid', width: 1 });
+          g.line(b, y - 4, b, yb, { color: 'inkMid', width: 1 });
+          g.line(a, y, b, y, { color: 'inkMid', width: 1.5 });
+          g.polygon([[a, y], [a - la, y - 3], [a - la, y + 3]], { fill: 'inkMid' });
+          g.polygon([[b, y], [b + 6, y - 3], [b + 6, y + 3]], { fill: 'inkMid' });
+          return left ? g.label(text, a - la - 2, y, { size: 12, color: 'ink', anchor: 'e', avoid: false })
+                      : g.label(text, b + 8, y, { size: 12, color: 'ink', anchor: 'w', avoid: false });
         };
-        bracket(lineP(1, B), lineR(0, B), '4E_{rot} = ' + kit.fmt(ph.gap, 1, 'cm⁻¹'));
-        if (lineR(5, B) <= AX1) bracket(lineR(4, B), lineR(5, B), '2E_{rot} = ' + kit.fmt(ph.spacing, 1, 'cm⁻¹'));
+        mark(xP1, xR0, pr.y + 32, top('P', 1), top('R', 0), 6, '4E_{rot} = ' + kit.fmt(ph.gap, 1, 'cm⁻¹'), true);
+        const bx = mark(xR0, xR1, pr.y + 74, top('R', 0), top('R', 1), Math.max(2, Math.min(6, xR0 - xP1 - 1)), '2E_{rot} = ' + kit.fmt(ph.spacing, 1, 'cm⁻¹'), false);
+        block = [xR0 - 7, bx.x + bx.w + 3];
+      }
+
+      // line names once the band has built, each against its own line (P names left of it, R names right of it) with a
+      // leader down to the line's top; P(1) and R(0) first, then the tallest when the run is over; names that do not fit are left out
+      if (q.built) {
+        const yN = pr.y + 62, taken = [], seen = {};
+        const cands = [['R', 0], ['P', 1]];
+        if (s.ended && q.tallestJ >= 0) cands.push([q.tallestBranch, q.tallestJ]);
+        for (let J = 1; J <= Math.max(s.R.length, s.P.length); J++) cands.push(['P', J + 1], ['R', J]);
+        for (const [br, J] of cands) {
+          if (seen[br + J]) continue; seen[br + J] = 1;
+          if (!(((br === 'R' ? s.R : s.P)[J] || 0) > 0)) continue;
+          const x = posOf(br, J); if (x < AX0 || x > AX1) continue;
+          const X = v.x(x), name = br + '(' + J + ')', w = g.measure(name, 12, { font: 'mono' }).w + 6;
+          const x0 = br === 'P' ? X + 2 - w : X - 2, x1 = x0 + w;
+          const gapLine = (br === 'R' && J === 0) || (br === 'P' && J === 1);
+          if (x0 < pr.x || x1 > pr.x + pr.w || taken.some(([a, b]) => x1 + (gapLine ? 0 : 3) > a && x0 < b + (gapLine ? 0 : 3))) continue;   // P(1) and R(0) may sit edge to edge
+          if (!gapLine && block && X >= block[0] && X <= block[1]) continue;
+          taken.push([x0, x1]);
+          const isTop = s.ended && br === q.tallestBranch && J === q.tallestJ;
+          g.line(X, yN + 1, X, top(br, J), { color: 'neutral', width: 1, dash: [2, 2] });
+          g.label(name, br === 'P' ? X + 2 : X - 2, yN, { size: 12, color: isTop ? 'ink' : (br === 'R' ? 'primary' : 'inkMid'), anchor: br === 'P' ? 'se' : 'sw', avoid: false, font: 'mono' });
+        }
       }
     },
 

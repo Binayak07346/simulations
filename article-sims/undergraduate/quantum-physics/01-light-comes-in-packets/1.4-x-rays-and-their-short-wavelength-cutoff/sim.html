@@ -5768,16 +5768,12 @@ function phys(V, i, metalId) {
   return { V, i, m, u, k, contRate, lines, lineRate, totalRate: contRate + lineRate, fmax, linesOn };
 }
 
-// display height: 1.15 × the expected tallest molybdenum continuum bar at 2 mA at this voltage, scaled by √(i/2)
-// so the default run fills most of the plot and a doubled current still shows as taller bars
-function yTop(V, i) {
-  const P = phys(V, 2, 'mo'); let mx = 0;
-  for (let b = 0; b < NB; b++) {
-    const lo = Math.max(b * BIN, P.u), hi = (b + 1) * BIN; if (hi <= lo) continue;
-    mx = Math.max(mx, P.k * contF((lo + hi) / 2, P.u) * (hi - lo) * (T_END - TAU_P));
-  }
-  return Math.max(10, 1.15 * mx * Math.sqrt(Math.max(0.2, i || 2) / 2));
-}
+// display height: ONE fixed counts axis for every setting (0 to 500 counts per 4 pm bar), so doubling the current
+// doubles the bars and a higher voltage shows as a taller hump. The tallest expected molybdenum continuum bar is
+// about 87 counts at 30 kV and 1.0 mA, 174 at 2.0 mA and 482 at 50 kV and 2.0 mA; a bar above 500 is cut at the top
+// and marked with a break and an arrow.
+const Y_TOP = 500, Y_STEP = 100;
+function yTop() { return Y_TOP; }
 function niceStep(span) {
   const raw = span / 4, e = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / e;
   return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e;
@@ -6015,7 +6011,7 @@ Kit.sim({
       g.rect(scr.x, scr.y, scr.w, scr.h, { fill: g.rgba('primary', 0.05), radius: 3 });
       g.region('spectrum display', R(60, 0, 118, 74));
       const pr = g.inset(scr, 40, 22, 54, 70);
-      const yMax = yTop(p.voltage, p.current), yStep = niceStep(yMax);
+      const yMax = yTop(), yStep = Y_STEP;
       const pv = g.view({ x0: 0, x1: LMAX, y0: 0, y1: yMax }, pr);
       g.axes(pv, { x: { labels: [0, 40, 80, 120, 160, 200], title: 'wavelength (pm)', grid: 40 },
                    y: { step: yStep, labels: yStep, title: 'counts', grid: yStep, decimals: 0 }, frame: 'box' });
@@ -6043,7 +6039,13 @@ Kit.sim({
         const hc = Math.min(c, yMax), ht = Math.min(c + l, yMax);
         if (hc > 0) g.rect(xl, pv.y(hc), w, pv.y(0) - pv.y(hc), { fill: 'primary' });
         if (ht > hc) g.rect(xl, pv.y(ht), w, pv.y(hc) - pv.y(ht), { fill: 'series2' });
-        if (c + l > yMax) { const xm = xl + w / 2, top = pv.y(yMax); g.polygon([[xm - 4, top - 3], [xm + 4, top - 3], [xm, top - 9]], { fill: l > 0 ? 'series2' : 'primary' }); }
+        if (c + l > yMax) {
+          const xm = xl + w / 2, top = pv.y(yMax);
+          g.polygon([[xm - 4, top - 3], [xm + 4, top - 3], [xm, top - 9]], { fill: l > 0 ? 'series2' : 'primary' });
+          // a break mark: the bar is cut, it goes on above the axis
+          g.line(xl - 1, top + 9, xl + w + 1, top + 6, { color: 'white', width: 1.6 });
+          g.line(xl - 1, top + 13, xl + w + 1, top + 10, { color: 'white', width: 1.6 });
+        }
       }
 
       // the sharp lines, named once they have counts

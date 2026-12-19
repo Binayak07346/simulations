@@ -1790,7 +1790,29 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   background:#fff;color:#0f172a;font:700 13px/1.4 var(--font-nums, ui-monospace, monospace);text-align:right;outline:none;}
 .ctrl-box-head .kit-val-edit:focus{box-shadow:0 0 0 3px rgba(43,94,168,.18);}
 </style>
-<style id="sim-css"></style>
+<style id="sim-css">
+/* Two graph cards under the sidebar (owner's graph rule, 18 Dec): the gap graph is the column's graph card at the foot, the
+   turning-rate strip (the second chart) stands just above it (the gap graph, with its log scale, gets the larger share), and the stage holds the state plane alone. Each card's height in
+   the column: --lz-g (gap), --lz-s (strip); folded, its title bar; enlarged (docked under the stage), nothing. In the glass
+   layer (gx-css's own), so its placement rules meet these on specificity. */
+@layer fermi.contrast {
+@media (min-width:1001px){
+  :root.gx{--lz-t:calc(100vh - 470px);--gx-sg-h:clamp(200px,calc(var(--lz-t) * .56),300px);--lz-sh:clamp(140px,calc(var(--lz-t) - var(--gx-sg-h)),300px);}
+  html.gx body #shell{--lz-g:calc(var(--gx-sg-h) + var(--gx-sg-gap));--lz-s:calc(var(--lz-sh) + var(--gx-sg-gap));}
+  html.gx body #shell:has(#panel-gap.kit-inset-hidden){--lz-g:calc(var(--gx-sg-fold) + var(--gx-sg-gap));}
+  html.gx body #shell:has(#panel-gap.kit-inset-max){--lz-g:0px;}
+  html.gx body #shell:has(#panel-strip.kit-inset-hidden){--lz-s:calc(var(--gx-sg-fold) + var(--gx-sg-gap));}
+  html.gx body #shell:has(#panel-strip.kit-inset-max){--lz-s:0px;}
+  html.gx body #shell:not(.shell-max) #kit-hero:not(.kit-one) > #panel-strip[data-what="chart"]:not(.kit-inset-max){position:fixed !important;left:auto !important;top:auto !important;
+    right:var(--gx-m) !important;bottom:calc(var(--gx-m) + var(--lz-g)) !important;width:var(--gx-w) !important;height:var(--lz-sh) !important;z-index:3;box-sizing:border-box;
+    background:linear-gradient(165deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),rgba(248,250,254,.8) !important;
+    -webkit-backdrop-filter:blur(24px) saturate(105%) brightness(1.06);backdrop-filter:blur(24px) saturate(105%) brightness(1.06);}
+  html.gx body #shell:not(.shell-max) #kit-hero:not(.kit-one) > #panel-strip[data-what="chart"].kit-inset-hidden:not(.kit-inset-max){height:var(--gx-sg-fold) !important;}
+  html.gx body #kit-hero:not(.kit-one) > #panel-strip[data-what="chart"] .kit-inset-head{min-height:38px;padding:6px 8px 2px 14px;}
+  html.gx body #shell:not(.shell-max):has(#kit-hero:not(.kit-one) > #panel-strip[data-what="chart"]) .shell-aside{margin-bottom:calc(var(--gx-m) + var(--lz-g) + var(--lz-s)) !important;}
+}
+}
+</style>
 
 <!-- part: 20-sheet-nav.css -->
 <style>
@@ -1828,7 +1850,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The state plane: z (the bend of the temperature profile) against x (the roll's turning rate), with rings at the steady rolls C_+ and C_- and at rest. Run A is the black dot and run B the orange dot, each drawing the path it has taken; a thin line joins them and the gap d is written above. The strip below draws x against time for both runs, with a dashed line where d first passes 1. The graph card shows d against time on a log scale, the line of steady growth d<sub>0</sub>e<sup>0.906t</sup> dashed, and d = 1 as a dashed level.</dd>
+  <dt>On screen</dt><dd>The state plane: z (the bend of the temperature profile) against x (the roll's turning rate), with rings at the steady rolls C_+ and C_- and at rest. Run A is the black dot and run B the orange dot, each drawing the path it has taken; a thin line joins them and the gap d is written above. The strip card under the controls draws x against time for both runs, with a dashed line where d first passes 1. The graph card below it shows d against time on a log scale, the line of steady growth d<sub>0</sub>e<sup>0.906t</sup> dashed, and d = 1 as a dashed level.</dd>
   <dt>Controls</dt><dd>Starting gap: how far run B starts from run A in z, from 10⁻⁹ to 10⁻², one decade per option. Heating strength: ρ, from 0.5 to 30. Changing either starts the runs again from t = 0 and waits for ▶ Play.</dd>
   <dt>Measured</dt><dd>Both runs are stepped with RK4 at Δt = 0.01 from (−4.903, −3.743, 24.692), run B shifted by the starting gap in z. The distance is √(δx² + δy² + δz²) between the two states; the parting time is when it first passes 1. The forecast ln(1/d<sub>0</sub>)/λ uses λ = 0.906, the growth rate at ρ = 28, and is shown only above ρ<sub>H</sub> = 24.74, where the steady rolls are unstable. All quantities are scaled pure numbers.</dd>
 </dl></div>
@@ -1890,7 +1912,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><span class="ps-chip lz-ka"></span><b>Run A</b> (black dot and trail): its state on the state plane, and its x in the strip below.</li>
+<li><span class="ps-chip lz-ka"></span><b>Run A</b> (black dot and trail): its state on the state plane, and its x in the strip card.</li>
 <li><span class="ps-chip" style="border-color:#c97a00"></span><b>Run B</b> (orange dot and trail): starts a small gap away in z. It is drawn larger, under run A, so at first one dot shows.</li>
 <li><span class="ps-chip" style="border-color:#0e7490"></span><b>Gap d</b> (teal): the line joining the dots, the “gap d” label above the plane, and d against time on the log graph.</li>
 <li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Grey dashed lines</b>: the steady growth d<sub>0</sub>e<sup>0.906t</sup> and the level d = 1 on the gap graph, and the parting moment in the strip.</li>
@@ -2110,11 +2132,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="plot-title">Gap between the runs<span class="plot-inline">d against t, log scale</span></div>
   <div class="kit-stage" id="stage-gap"><canvas id="gap"></canvas></div>
 </div>
-
-<div class="kit-band" id="kit-band" style="height:min(200px, 34%)"><div class="plot-box" id="panel-strip">
+<div class="plot-box" id="panel-strip" data-place="float">
   <div class="plot-title">Turning rate over time<span class="plot-inline">x against t</span></div>
   <div class="kit-stage" id="stage-strip"><canvas id="strip"></canvas></div>
-</div></div>
+</div>
 </div></main>
 
   <aside class="shell-aside">
@@ -5887,7 +5908,7 @@ Kit.sim({
     strip(g, s, p, q, kit) {
       const ph = phys(p);
       const st = stageOf(g, kit, { x0: 0, x1: T_END, y0: -22, y1: 22 });
-      const left = Math.min(130, st.w * 0.14);
+      const left = Math.min(130, Math.max(64, st.w * 0.14));
       const rect = { x: st.x + left, y: st.y + 12, w: Math.max(120, st.w - left - 28), h: Math.max(60, st.h - 12 - 42) };
       const v = g.view({ x0: 0, x1: T_END, y0: -22, y1: 22 }, rect);
       g.axes(v, { x: { labels: [0, 5, 10, 15, 20, 25, 30, 35, 40], grid: 5, title: 'time since start' },
@@ -5903,12 +5924,16 @@ Kit.sim({
       g.dot(v.x(s.t), v.y(Math.max(-22, Math.min(22, q.xA))), 3.5, 'ink');
 
       if (s.parted) {
-        const X = v.x(s.partT), right = s.partT < 28;
+        // the two labels go on the empty side, right of the parting line (the runs are not drawn there yet) whenever they fit
+        const X = v.x(s.partT), fs = rect.w < 400 ? 12 : 13;
+        const tPart = 'runs part t = ' + s.partT.toFixed(1), tFc = 'ln(1/d_0)/λ = ' + ph.predicted.toFixed(1);
+        const tw = Math.max(...[tPart, tFc].map((t) => (g.measure ? g.measure(t, fs).w : t.length * fs * 0.6)));
+        const right = X + 10 + tw <= g.w - 4;
         g.line(X, rect.y, X, rect.y + rect.h, { color: 'neutral', width: 1.2, dash: [6, 5] });
         g.dot(X, v.y(Math.max(-22, Math.min(22, s.partA[0]))), 5, 'ink');
         const ax = right ? X + 6 : X - 6, an = right ? 'nw' : 'ne';
-        g.label('runs part t = ' + s.partT.toFixed(1), ax, rect.y + 4, { anchor: an, size: 13, color: 'ink', backing: true });
-        if (showForecast(kit, ph)) g.label('ln(1/d_0)/λ = ' + ph.predicted.toFixed(1), ax, rect.y + 24, { anchor: an, size: 13, color: 'muted', backing: true });
+        g.label(tPart, ax, rect.y + 4, { anchor: an, size: fs, color: 'ink', backing: true });
+        if (showForecast(kit, ph)) g.label(tFc, ax, rect.y + 6 + fs * 1.5, { anchor: an, size: fs, color: 'muted', backing: true });
         g.region('parting line', { x: right ? X - 8 : X - 178, y: rect.y, w: 186, h: rect.h });
       } else {
         g.region('parting line', rect);                       // where the mark will appear, along the run's track
@@ -5924,7 +5949,7 @@ Kit.sim({
       const rect = g.inset(null, 18, 22, 52, 72);
       const v = g.view({ x0: 0, x1: T_END, y0: -10, y1: 2 }, rect);
       g.axes(v, { x: { labels: [0, 10, 20, 30, 40], grid: 10, title: 'time since start' },
-                  y: { labels: [-10, -8, -6, -4, -2, 0, 2], grid: 2, format: (y) => (Math.abs(y) < 1e-9 ? '1' : pow10Text(Math.round(y))), title: 'gap between runs' },
+                  y: { labels: rect.h < 150 ? [-9, -6, -3, 0] : [-10, -8, -6, -4, -2, 0, 2], grid: rect.h < 150 ? 3 : 2, format: (y) => (Math.abs(y) < 1e-9 ? '1' : pow10Text(Math.round(y))), title: 'gap between runs' },
                   frame: 'box' });
       g.region('gap graph', rect);
       const y1 = v.y(0);

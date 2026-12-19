@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A cutaway oven on a lab bench. Its controller shows the temperature now and the set temperature. Light from its hole falls on a spectrum strip from 100 nm to 100 μm on a logarithmic scale, with ultraviolet, visible and infrared marked. Once the oven heats, the strip's upper part shows the measured (Planck) curve solid and, later, the classical prediction dashed, both scaled so that the Planck peak at the set temperature is 1. A blue probe line marks one wavelength. The graph card shows the energy steps hf at the probe wavelength beside the thermal energy k<sub>B</sub>T.</dd>
+  <dt>On screen</dt><dd>A cutaway oven on a lab bench. Its controller shows the temperature now and the set temperature. Light from its hole falls on a spectrum strip from 100 nm to 100 μm on a logarithmic scale, with ultraviolet, visible and infrared marked. Once the oven heats, the strip's upper part shows the measured (Planck) curve solid and, later, the classical prediction dashed, both on one fixed scale on which the Planck peak at 5,000 K is 1, so a hotter oven's curve stands taller; where a curve runs off the top of the strip, a zig-zag marks the cut. A blue probe line marks one wavelength. The graph card shows the energy steps hf at the probe wavelength beside the thermal energy k<sub>B</sub>T.</dd>
   <dt>Controls</dt><dd>Oven temperature, 300 to 10,000 K: on ▶ Play the oven heats from 300 K to this value. Once it has heated, moving the slider changes the oven at once. Probe wavelength, 100 to 100,000 nm: moves the probe line and sets the step hf = hc/λ.</dd>
   <dt>Measured</dt><dd>The curves come from Planck's law and from the Rayleigh-Jeans law, 2ck<sub>B</sub>T/λ<sup>4</sup>. The peak follows Wien's law. One step is hf = 1240 eV nm / λ, compared with k<sub>B</sub>T = 8.617 × 10<sup>-5</sup> eV/K × T.</dd>
 </dl></div>
@@ -1885,7 +1885,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">What's on screen</h4>
 <ul class="ps-keys">
 <li><span class="ps-chip ps-box"></span><b>Oven controller</b>: the temperature now and the set temperature.</li>
-<li><span class="ps-chip" style="border-color:#0e7490"></span><b>Solid teal curve</b> (graph card): the measured spectrum, Planck's law, scaled so its peak at the set temperature is 1. The strip's upper row lights in the same teal.</li>
+<li><span class="ps-chip" style="border-color:#0e7490"></span><b>Solid teal curve</b> (graph card): the measured spectrum, Planck's law, on one fixed scale (1 = the peak at 5,000 K), so it grows taller as the oven gets hotter; a zig-zag marks where it runs off the top. The strip's upper row lights in the same teal.</li>
 <li><span class="ps-chip ps-dash" style="border-color:#b45309"></span><b>Dashed amber curve</b>: the classical prediction, every standing wave given k<sub>B</sub>T.</li>
 <li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue probe line</b>: its label gives one step hf in eV and in units of k<sub>B</sub>T.</li>
 <li><span class="ps-chip" style="border-color:#c2410c"></span><b>Energy-steps card</b>: levels hf apart beside a shaded band of height k<sub>B</sub>T.</li>
@@ -1912,7 +1912,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 03 · WIEN'S LAW ============ -->
 <section class="ps-sec" data-short="Wien's law">
 <div class="ps-h"><span class="ps-no">03</span><h3>Wien's law: a hotter oven peaks at a shorter wavelength</h3></div>
-<p class="ps-p">Once the oven has heated, the measured curve is always the same hump, only shifted along the logarithmic wavelength axis. Its peak sits where one energy step hf = hc/λ is just under five times the thermal energy k<sub>B</sub>T. Since k<sub>B</sub>T grows with T, the peak wavelength is inversely proportional to T: double the temperature and λ<sub>max</sub> halves.</p>
+<p class="ps-p">Once the oven has heated, the measured curve keeps the same shape along the logarithmic wavelength axis: it shifts, and it grows, its peak height rising as T⁵ (32 times higher at double the temperature). Its peak sits where one energy step hf = hc/λ is just under five times the thermal energy k<sub>B</sub>T. Since k<sub>B</sub>T grows with T, the peak wavelength is inversely proportional to T: double the temperature and λ<sub>max</sub> halves.</p>
 <div class="board"><div class="bb-eq">λ<sub>max</sub> T = 2.898 × 10<sup>−3</sup> m K</div><div class="bb-eq">hc / λ<sub>max</sub> ≈ 4.97 k<sub>B</sub>T</div><div class="cap">Wien's law, two ways. The peak label on the strip quotes the second.</div></div>
 <div class="fig f1">
 <svg viewBox="0 0 300 146" role="img" aria-label="The spectrum strip with the peak marked at 290 nm for 10,000 K, 580 nm for 5,000 K, 2.90 micrometres for 1,000 K and 9.66 micrometres for 300 K">
@@ -5731,6 +5731,7 @@ function planck(nm, T) {
   return 2 * H * C * C / Math.pow(l, 5) / Math.expm1(x);
 }
 function rj(nm, T) { const l = nm * 1e-9; return 2 * C * KB * T / Math.pow(l, 4); }
+const T_REF = 5000, BREF = planck(WIEN_NMK / T_REF, T_REF);   // the strip's one fixed power scale: 1 = the Planck peak at 5,000 K, for every temperature
 
 // The eye's colour matching (CIE 1931, multi-lobe fit of Wyman, Sloan and Shirley 2013)
 function g1(x, mu, s1, s2) { const t = (x - mu) / (x < mu ? s1 : s2); return Math.exp(-0.5 * t * t); }
@@ -5783,7 +5784,7 @@ function wlRGB(w) {
 // THE PHYSICS: every number the readouts and the painters use
 function phys(T, Tset, probeNm) {
   const kTeV = KB_EV * T, stepEv = HC_EVNM / probeNm, ratio = stepEv / kTeV;
-  const peakNm = WIEN_NMK / T, Bpk = planck(WIEN_NMK / Tset, Tset);          // scale: the Planck peak at the SET temperature
+  const peakNm = WIEN_NMK / T, Bpk = BREF;                                    // scale: fixed, the Planck peak at 5,000 K
   const exitNm = Math.pow(2 * C * KB * T / (YTOP * Bpk), 0.25) * 1e9;        // where the classical curve leaves the top
   const clOverPl = ratio > 700 ? 1e300 : Math.expm1(ratio) / ratio;          // classical / Planck at the probe
   return { kTeV, stepEv, ratio, peakNm, Bpk, exitNm, clOverPl,
@@ -5858,7 +5859,7 @@ Kit.sim({
       const glowCss = (a) => `rgba(${gl.r | 0},${gl.g | 0},${gl.b | 0},${a})`;
       const dark = [40, 34, 32];
       const mixCss = (a) => `rgb(${Math.round(dark[0] * (1 - a) + gl.r * a)},${Math.round(dark[1] * (1 - a) + gl.g * a)},${Math.round(dark[2] * (1 - a) + gl.b * a)})`;
-      const Bpk = planck(WIEN_NMK / p.temperature, p.temperature);
+      const Bpk = BREF;   // one fixed scale: a hotter oven's curve is taller (peak height grows as T^5)
 
       // ── the oven, in cutaway ─────────────────────────────────────────
       const wall = ow * 0.09, ins = ow * 0.1;
@@ -5932,10 +5933,10 @@ Kit.sim({
       g.region('visible band', { x: X(400), y: rowB, w: X(700) - X(400), h: sB - rowB });
       g.region('infrared end', { x: X(700), y: rowB, w: sR - X(700), h: sB - rowB });
 
-      // ── the curves over the strip, on its own log-λ scale (1 = the Planck peak at the set temperature), generated from Play on ──
+      // ── the curves over the strip, on its own log-λ scale (1 = the Planck peak at 5,000 K, fixed), generated from Play on ──
       const Yr = (rel) => rowB - Math.min(YTOP, Math.max(0, rel)) / YTOP * (rowB - sT - 4);
       const NC = Math.max(200, Math.round((sR - sL) * 1.2));
-      if (q.warmedUp && tut.peakTag !== false) g.line(X(q.peakNm), Yr(1), X(q.peakNm), rowB, { color: 'neutral', width: 1, dash: [5, 4] });
+      if (q.warmedUp && tut.peakTag !== false) g.line(X(q.peakNm), Yr(planck(q.peakNm, s.T) / Bpk), X(q.peakNm), rowB, { color: 'neutral', width: 1, dash: [5, 4] });
       const K = kit.kept;
       if (K && K.q && K.q.curvesOn && K.q.ovenK) {
         const Tk = K.q.ovenK, segs = [[]];
@@ -5952,8 +5953,22 @@ Kit.sim({
         const pts = [];
         for (let i = 0; i <= NC; i++) { const lx = LMIN + (LMAX - LMIN) * i / NC; pts.push([X(Math.pow(10, lx)), Yr(planck(Math.pow(10, lx), s.T) / Bpk)]); }
         g.polygon(pts.concat([[sR, rowB], [sL, rowB]]), { fill: g.rgba('primary', 0.14) });
-        g.path(pts, { color: 'primary', width: 3 });
-        g.label('measured', X(q.peakNm), Yr(planck(q.peakNm, s.T) / Bpk) - 6, { anchor: 's', size: 12, color: 'primary', backing: true });
+        const segM = [[]], cut = [];
+        for (let i = 0; i <= NC; i++) {
+          const lx = LMIN + (LMAX - LMIN) * i / NC, y = planck(Math.pow(10, lx), s.T) / Bpk, xx = X(Math.pow(10, lx));
+          if (y > YTOP) { if (segM[segM.length - 1].length) segM.push([]); const c = cut[cut.length - 1]; if (c && c.open) c.b = xx; else cut.push({ a: xx, b: xx, open: true }); continue; }
+          segM[segM.length - 1].push(pts[i]); if (cut.length) cut[cut.length - 1].open = false;
+        }
+        for (const sg of segM) if (sg.length > 1) g.path(sg, { color: 'primary', width: 3 });
+        for (const c of cut) {   // off the top: a zig-zag along the cut stretch (the curve goes higher than the strip shows)
+          const zz = [], yT = Yr(YTOP);
+          for (let xx = c.a, k = 0; xx <= c.b; xx += 4, k++) zz.push([xx, yT + (k % 2 ? 5 : -2)]);
+          zz.push([c.b, yT + 1.5]);
+          if (zz.length > 1) g.path(zz, { color: 'primary', width: 2 });
+        }
+        const pkRel = planck(q.peakNm, s.T) / Bpk;
+        if (pkRel > YTOP) g.label('measured', X(q.peakNm), Yr(YTOP) + 12, { anchor: 'n', size: 12, color: 'primary', backing: true });
+        else g.label('measured', X(q.peakNm), Yr(pkRel) - 6, { anchor: 's', size: 12, color: 'primary', backing: true });
       }
       // the classical prediction (after 'The equal share' prediction): unbounded, it leaves the top and keeps climbing
       const showCl = q.curvesOn && (kit.free || kit.step >= 5) && tut.classical !== false;
@@ -5967,10 +5982,11 @@ Kit.sim({
       }
       const lmS = Math.log10(WIEN_NMK / p.temperature);
       const ra = X(Math.pow(10, Math.max(LMIN, lmS - 0.45))), rb = X(Math.pow(10, Math.min(LMAX, lmS + 0.75)));
-      g.region('measured curve', { x: ra, y: Yr(1.06) - 18, w: rb - ra, h: rowB - Yr(1.06) + 18 });
+      const yPkSet = Math.min(rowB - 24, Yr(1.06 * planck(WIEN_NMK / p.temperature, p.temperature) / Bpk));
+      g.region('measured curve', { x: ra, y: yPkSet - 18, w: rb - ra, h: rowB - yPkSet + 18 });
       const exitSet = Math.pow(2 * C * KB * p.temperature / (YTOP * Bpk), 0.25) * 1e9, xe = X(Math.max(100, exitSet)), c0 = Math.max(sL, xe - 10);
       g.region('classical curve', { x: c0, y: sT, w: Math.max(30, Math.min(sR, xe + 120) - c0), h: rowB - sT });
-      g.region('peak of the curve', { x: X(WIEN_NMK / p.temperature) - 24, y: Yr(1.06), w: 48, h: rowB - Yr(1.06) });
+      g.region('peak of the curve', { x: X(WIEN_NMK / p.temperature) - 24, y: yPkSet, w: 48, h: rowB - yPkSet });
 
       // ── the peak, marked once the curve has formed ───────────────────
       const px = X(p.probe);

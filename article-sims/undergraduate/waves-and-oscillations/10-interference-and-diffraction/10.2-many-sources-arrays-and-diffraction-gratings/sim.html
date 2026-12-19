@@ -6023,16 +6023,15 @@ Kit.sim({
     },
 
     pattern(g, s, p, q, kit) {
-      const ctx = g.ctx, N = iN(p.slits), G = q.fringeGapMm, XR = 1.3 * G, topI = 1.12 * N * N;
+      const ctx = g.ctx, N = iN(p.slits), G = q.fringeGapMm, XR = 75, topI = 1.12 * N * N;   // one position range (mm) for every setting: holds order ±1 at the widest gap (70 mm)
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });          // the card's light ground
       const v = g.view({ x0: -XR, x1: XR, y0: 0, y1: topI }, g.inset(null, 14, 14, 46, 62));
       const fF = s.on ? clamp(s.t / T_F) : 0;
       const tut = kit.tutor || {};
       const hideBig = !kit.free && kit.step >= 1 && kit.step <= 4;
       const extras = !hideBig && tut.twoSlit !== false;
-      const dec = G < 10 ? 1 : 0;
       g.axes(v, {
-        x: { labels: [-G, 0, G], format: (x) => signed(x, dec), title: 'position on screen (mm)' },
+        x: { labels: [-50, -25, 0, 25, 50], format: (x) => signed(x, 0), title: 'position on screen (mm)' },
         y: { labels: fF > 0 && !hideBig ? [0, N, N * N] : [0], format: (y) => String(Math.round(y)), title: 'intensity (I_1)' },
         frame: 'box',
       });
@@ -6044,7 +6043,7 @@ Kit.sim({
       // sample points: 4 per px plus the exact order positions, so no peak is cut short
       const n = Math.max(200, Math.round(v.rect.w * 4)), xs = [];
       for (let i = 0; i <= n; i++) xs.push(-XR + (2 * XR * i) / n);
-      for (let j = -2; j <= 2; j++) { const y = orderMm(j, D.d, D.lam); if (Math.abs(y) < XR) xs.push(y); }
+      for (let j = -12; j <= 12; j++) { const y = orderMm(j, D.d, D.lam); if (Math.abs(y) < XR) xs.push(y); }
       xs.sort((a, b) => a - b);
 
       ctx.save();

@@ -1915,7 +1915,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">Each state is ψ = R<sub>nℓ</sub>(r) Y<sub>ℓ0</sub>(θ): a radial part times an angular part, with m<sub>ℓ</sub> = 0 throughout. The chance of finding the electron in a small volume is |ψ|² times that volume.</p>
 <p class="ps-p">The sim shows one flat slice through the nucleus, the x–z plane. On ▶ Play it makes 500 detections per second of sim time, each drawn at random from |ψ(x, 0, z)|². It keeps the newest 3000, older ones fading. One dot says nothing about where the next will land; only the pattern carries the state.</p>
 <p class="ps-p">The teal shading follows |ψ|, scaled to each state's own peak, so faint regions stay visible. The dots follow |ψ|² itself, so they thin out faster than the shading.</p>
-<p class="ps-p">The view rescales with n: 8, 20, 40 and 70 a₀ across for n = 1 to 4. Read sizes off the ruler under the cloud.</p>
+<p class="ps-p">The view is 70 a₀ across for every n, and the distance graph runs from 0 to 35 a₀, so the cloud's growth with n is drawn to scale. Read sizes off the ruler under the cloud.</p>
 <div class="ps-key"><b>Key idea.</b> There is no orbit. The cloud is where detections land, built up one at a time.</div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets 1s, the ground state, and starts the detections. <span class="ps-watch">Watch for: dots crowding round the cross and thinning outward, with no empty rings.</span></div><button type="button" class="shell-btn seesim" data-show="oneS">▶ Show me in the sim</button></div>
 </section>
@@ -1987,9 +1987,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </svg>
 <div class="cap">The n = 3 budget in eV, to scale. The kinetic bar has one height for all three states; only its split changes.</div>
 </div>
-<p class="ps-note">The budget card rescales its axis with n, so the bars keep their size on screen at every level: read the numbers on them.</p>
+<p class="ps-note">The budget card keeps one energy axis for every n, so the bars shrink as 1/n² from n = 2 to 4. The 1s bars run past the axis's ends and carry a zig-zag break: read the numbers on them.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets 3d and starts the detections. <span class="ps-watch">Watch for: bars at −1.51, −3.02 and +1.51 eV, as for 3s, with most of the kinetic bar now amber.</span></div><button type="button" class="shell-btn seesim" data-show="budget3d" data-live="Energy of the level=#ro-energy|Kinetic energy going round=#ro-round">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets 1s, the lowest level. <span class="ps-watch">Watch for: the bars labelled −13.61, −27.21 and +13.61 eV, nine times the n = 3 values.</span></div><button type="button" class="shell-btn seesim" data-show="budget1s" data-live="Energy of the level=#ro-energy">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets 1s, the lowest level. <span class="ps-watch">Watch for: the bars labelled −13.61, −27.21 and +13.61 eV, nine times the n = 3 values, running past the axis.</span></div><button type="button" class="shell-btn seesim" data-show="budget1s" data-live="Energy of the level=#ro-energy">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · AVERAGE DISTANCE ============ -->
@@ -5681,10 +5681,25 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Hydrogen Orbital Clouds","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"n","type":"slider","label":"Principal quantum number","quantity":"principal quantum number","min":1,"max":4,"step":1,"default":3,"decimals":0,"unit":"","help":"Picks the level n, 1 to 4; sets the energy and the cloud's size.","group":"The state","info":"Sets the level and its energy","domId":"p-n"},{"id":"l","type":"slider","label":"Orbital quantum number","quantity":"orbital quantum number","min":0,"max":3,"step":1,"default":0,"decimals":0,"unit":"","help":"Picks ℓ, the cloud's shape within the level: s, p, d or f.","group":"The state","info":"Sets the cloud's shape, symbol ℓ","domId":"p-l"}],"readouts":[{"id":"energy","label":"Energy of the level","key":"energyEV","decimals":2,"unit":"eV","highlight":true,"domId":"ro-energy","rowId":"row-energy"},{"id":"rmean","label":"Bohr radii out on average","key":"rMean","decimals":1,"unit":"","domId":"ro-rmean","rowId":"row-rmean"},{"id":"round","label":"Kinetic energy going round","key":"roundEV","decimals":2,"unit":"eV","from":3,"domId":"ro-round","rowId":"row-round"},{"id":"dots","label":"Detections","key":"dots","decimals":0,"from":1,"domId":"ro-dots","rowId":"row-dots"}],"buttons":[],"keys":{},"canvases":[{"id":"cloud","aspect":null},{"id":"radial","aspect":null},{"id":"budget","aspect":null}],"stage":[],"steps":[{"set":{"n":3,"l":0},"restart":true,"pause":true,"try":["play"]},{"set":{"n":3,"l":0},"restart":true,"pause":true},{"set":{"n":3,"l":0},"play":true,"try":["l"]},{"set":{"n":3,"l":2}},{"set":{"n":3,"l":2},"restart":true,"pause":true},{"set":{"n":3,"l":2},"play":true,"try":["l"]},{"set":{"n":3,"l":0}},{"set":{"n":4,"l":0},"play":true,"try":["n"]}],"audit":null,"links":[{"from":"n","to":"l","kind":"math","rule":"Math.min(p.l, p.n - 1)","why":"ℓ runs from 0 to n − 1, so lowering n below ℓ + 1 drops ℓ to n − 1"},{"from":"l","to":"n","kind":"math","rule":"Math.max(p.n, p.l + 1)","why":"ℓ runs from 0 to n − 1, so raising ℓ to n or above raises n to ℓ + 1"}],"tutor":[{"id":"nodes","type":"toggle","default":true,"what":"shows the dashed node lines and the node count on the cloud"},{"id":"meanRing","type":"toggle","default":true,"what":"shows the green average-distance circle, its label and the graph's ⟨r⟩ marker"}],"keep":{"canvas":"radial","readouts":["rmean"]},"parts":[{"name":"electron cloud","label":"electron cloud","what":"Dots marking single detections of the electron in a flat slice through the atom, building up the probability pattern."},{"name":"node lines","label":"node lines","what":"Dashed lines where the electron is never found: circles for node spheres, a line for planes, slanted lines for cones."},{"name":"node count","label":"node count","what":"Label counting radial and angular nodes and checking that together they total n minus one."},{"name":"average distance circle","label":"average distance circle","what":"Thin solid circle at the electron's average distance from the nucleus, labelled with its value in Bohr radii."},{"name":"nucleus","label":"nucleus","what":"Small cross at the centre marking the proton; the line under the node count says whether the cloud reaches it or leaves it empty."},{"name":"state name","label":"state name","what":"Name of the current hydrogen state, such as 3s, shown above the cloud."},{"name":"distance ruler","label":"distance ruler","what":"Scale bar showing how long a stretch of the slice is in Bohr radii, since the view rescales with n."},{"name":"radial probability curve","label":"radial probability curve","what":"Graph of how likely the electron is found at each distance from the nucleus, with the previous state dashed faintly."},{"name":"average distance marker","label":"average distance marker","what":"Vertical line on the radial graph at the electron's average distance from the nucleus."},{"name":"energy bars","label":"energy bars","what":"Strip of three bars showing the level's total, average potential and average kinetic energy in electronvolts."},{"name":"total energy bar","label":"total energy bar","what":"Bar for the total energy of the level, which depends only on the principal quantum number."},{"name":"potential energy bar","label":"potential energy bar","what":"Bar for the average potential energy, always exactly twice the total energy."},{"name":"kinetic energy bar","label":"kinetic energy bar","what":"Bar for the average kinetic energy, split in two colours into in-and-out motion and going-round motion."}],"state":[{"key":"n","meaning":"principal quantum number","unit":""},{"key":"l","meaning":"orbital quantum number","unit":""},{"key":"stateName","meaning":"name of the current state, e.g. 3s","unit":""},{"key":"energyEV","meaning":"total energy of the level","unit":"eV"},{"key":"potentialEV","meaning":"average potential energy","unit":"eV"},{"key":"kineticEV","meaning":"average kinetic energy","unit":"eV"},{"key":"roundShare","meaning":"fraction of kinetic energy in going-round motion","unit":""},{"key":"roundShareText","meaning":"going-round share written as a fraction","unit":""},{"key":"inOutShare","meaning":"fraction of kinetic energy in in-and-out motion","unit":""},{"key":"roundEV","meaning":"kinetic energy in going-round motion","unit":"eV"},{"key":"rMean","meaning":"average distance from the nucleus in Bohr radii","unit":""},{"key":"radialNodes","meaning":"number of node spheres","unit":""},{"key":"angularNodes","meaning":"number of angular nodes (planes or cones)","unit":""},{"key":"totalNodes","meaning":"total number of nodes, n minus one","unit":""},{"key":"reachesNucleus","meaning":"whether the cloud reaches the nucleus","unit":""},{"key":"nucleusDensity","meaning":"relative probability density at the nucleus","unit":""},{"key":"dots","meaning":"number of detections so far","unit":""},{"key":"centreDots","meaning":"number of detections near the nucleus","unit":""},{"key":"cloudBuilt","meaning":"whether the cloud has filled in","unit":""},{"key":"viewAcross","meaning":"width of the view in Bohr radii","unit":""},{"key":"simTime","meaning":"time since detections started","unit":"s"},{"key":"previousState","meaning":"name of the previous state shown dashed on the graph","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Hydrogen Orbital Clouds","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"n","type":"slider","label":"Principal quantum number","quantity":"principal quantum number","min":1,"max":4,"step":1,"default":3,"decimals":0,"unit":"","help":"Picks the level n, 1 to 4; sets the energy and the cloud's size.","group":"The state","info":"Sets the level and its energy","domId":"p-n"},{"id":"l","type":"slider","label":"Orbital quantum number","quantity":"orbital quantum number","min":0,"max":3,"step":1,"default":0,"decimals":0,"unit":"","help":"Picks ℓ, the cloud's shape within the level: s, p, d or f.","group":"The state","info":"Sets the cloud's shape, symbol ℓ","domId":"p-l"}],"readouts":[{"id":"energy","label":"Energy of the level","key":"energyEV","decimals":2,"unit":"eV","highlight":true,"domId":"ro-energy","rowId":"row-energy"},{"id":"rmean","label":"Bohr radii out on average","key":"rMean","decimals":1,"unit":"","domId":"ro-rmean","rowId":"row-rmean"},{"id":"round","label":"Kinetic energy going round","key":"roundEV","decimals":2,"unit":"eV","from":3,"domId":"ro-round","rowId":"row-round"},{"id":"dots","label":"Detections","key":"dots","decimals":0,"from":1,"domId":"ro-dots","rowId":"row-dots"}],"buttons":[],"keys":{},"canvases":[{"id":"cloud","aspect":null},{"id":"radial","aspect":null},{"id":"budget","aspect":null}],"stage":[],"steps":[{"set":{"n":3,"l":0},"restart":true,"pause":true,"try":["play"]},{"set":{"n":3,"l":0},"restart":true,"pause":true},{"set":{"n":3,"l":0},"play":true,"try":["l"]},{"set":{"n":3,"l":2}},{"set":{"n":3,"l":2},"restart":true,"pause":true},{"set":{"n":3,"l":2},"play":true,"try":["l"]},{"set":{"n":3,"l":0}},{"set":{"n":4,"l":0},"play":true,"try":["n"]}],"audit":null,"links":[{"from":"n","to":"l","kind":"math","rule":"Math.min(p.l, p.n - 1)","why":"ℓ runs from 0 to n − 1, so lowering n below ℓ + 1 drops ℓ to n − 1"},{"from":"l","to":"n","kind":"math","rule":"Math.max(p.n, p.l + 1)","why":"ℓ runs from 0 to n − 1, so raising ℓ to n or above raises n to ℓ + 1"}],"tutor":[{"id":"nodes","type":"toggle","default":true,"what":"shows the dashed node lines and the node count on the cloud"},{"id":"meanRing","type":"toggle","default":true,"what":"shows the green average-distance circle, its label and the graph's ⟨r⟩ marker"}],"keep":{"canvas":"radial","readouts":["rmean"]},"parts":[{"name":"electron cloud","label":"electron cloud","what":"Dots marking single detections of the electron in a flat slice through the atom, building up the probability pattern."},{"name":"node lines","label":"node lines","what":"Dashed lines where the electron is never found: circles for node spheres, a line for planes, slanted lines for cones."},{"name":"node count","label":"node count","what":"Label counting radial and angular nodes and checking that together they total n minus one."},{"name":"average distance circle","label":"average distance circle","what":"Thin solid circle at the electron's average distance from the nucleus, labelled with its value in Bohr radii."},{"name":"nucleus","label":"nucleus","what":"Small cross at the centre marking the proton; the line under the node count says whether the cloud reaches it or leaves it empty."},{"name":"state name","label":"state name","what":"Name of the current hydrogen state, such as 3s, shown above the cloud."},{"name":"distance ruler","label":"distance ruler","what":"Scale bar showing how long a stretch of the slice is in Bohr radii; the view is 70 Bohr radii across for every n."},{"name":"radial probability curve","label":"radial probability curve","what":"Graph of how likely the electron is found at each distance from the nucleus, with the previous state dashed faintly."},{"name":"average distance marker","label":"average distance marker","what":"Vertical line on the radial graph at the electron's average distance from the nucleus."},{"name":"energy bars","label":"energy bars","what":"Strip of three bars showing the level's total, average potential and average kinetic energy in electronvolts."},{"name":"total energy bar","label":"total energy bar","what":"Bar for the total energy of the level, which depends only on the principal quantum number."},{"name":"potential energy bar","label":"potential energy bar","what":"Bar for the average potential energy, always exactly twice the total energy."},{"name":"kinetic energy bar","label":"kinetic energy bar","what":"Bar for the average kinetic energy, split in two colours into in-and-out motion and going-round motion."}],"state":[{"key":"n","meaning":"principal quantum number","unit":""},{"key":"l","meaning":"orbital quantum number","unit":""},{"key":"stateName","meaning":"name of the current state, e.g. 3s","unit":""},{"key":"energyEV","meaning":"total energy of the level","unit":"eV"},{"key":"potentialEV","meaning":"average potential energy","unit":"eV"},{"key":"kineticEV","meaning":"average kinetic energy","unit":"eV"},{"key":"roundShare","meaning":"fraction of kinetic energy in going-round motion","unit":""},{"key":"roundShareText","meaning":"going-round share written as a fraction","unit":""},{"key":"inOutShare","meaning":"fraction of kinetic energy in in-and-out motion","unit":""},{"key":"roundEV","meaning":"kinetic energy in going-round motion","unit":"eV"},{"key":"rMean","meaning":"average distance from the nucleus in Bohr radii","unit":""},{"key":"radialNodes","meaning":"number of node spheres","unit":""},{"key":"angularNodes","meaning":"number of angular nodes (planes or cones)","unit":""},{"key":"totalNodes","meaning":"total number of nodes, n minus one","unit":""},{"key":"reachesNucleus","meaning":"whether the cloud reaches the nucleus","unit":""},{"key":"nucleusDensity","meaning":"relative probability density at the nucleus","unit":""},{"key":"dots","meaning":"number of detections so far","unit":""},{"key":"centreDots","meaning":"number of detections near the nucleus","unit":""},{"key":"cloudBuilt","meaning":"whether the cloud has filled in","unit":""},{"key":"viewAcross","meaning":"width of the view in Bohr radii","unit":""},{"key":"simTime","meaning":"time since detections started","unit":"s"},{"key":"previousState","meaning":"name of the previous state shown dashed on the graph","unit":""}]};
 // Hydrogen bound states, m_l = 0, infinitely heavy nucleus. Lengths in Bohr radii a0, energies in eV.
 const ERY = 13.6057;               // Rydberg energy (eV)
-const HALF = [4, 10, 20, 35];      // half-width of the slice shown for n = 1..4 (a0): 8, 20, 40, 70 a0 across
+const HALF = [4, 10, 20, 35];      // n = 1..4 (a0): sets the radius that counts as "near the nucleus" (6% of it)
+const SPAN = [6, 14, 28, 35];      // half-width of the square the detections and shading are drawn from (a0): holds each level's whole cloud
+const VIEW = 35;                   // half-width of the view for every n (a0): one fixed scale, 70 a0 across
+// a break mark: a zig-zag gap across a bar or a clipped curve, where a value runs past its fixed scale
+function breakMark(g, x0, x1, y, color) {
+  const c = g.ctx, n = Math.max(2, 2 * Math.round((x1 - x0) / 12)), dx = (x1 - x0) / n;
+  const pts = []; for (let i = 0; i <= n; i++) pts.push([x0 + i * dx, y + (i % 2 ? -2.5 : 2.5)]);
+  c.save();
+  c.beginPath();
+  pts.forEach(([x, yy], i) => (i ? c.lineTo(x, yy - 3) : c.moveTo(x, yy - 3)));
+  for (let i = n; i >= 0; i--) c.lineTo(pts[i][0], pts[i][1] + 3);
+  c.closePath(); c.fillStyle = PAL.card.light; c.fill();
+  c.lineWidth = 1.4; c.lineJoin = 'round'; c.strokeStyle = color;
+  for (const off of [-3, 3]) { c.beginPath(); pts.forEach(([x, yy], i) => (i ? c.lineTo(x, yy + off) : c.moveTo(x, yy + off))); c.stroke(); }
+  c.restore();
+}
 const RATE = 500;                  // detections per second of sim time (about 250 per screen second at 0.5x)
 const MAXD = 3000;                 // detections kept on screen (oldest replaced, so the picture never clutters)
 const LET = 'spdf';
@@ -5722,7 +5737,7 @@ function phys(n, l) {
   l = Math.max(0, Math.min(l, n - 1));
   const key = n + ',' + l;
   if (pcache[key]) return pcache[key];
-  const H = HALF[n - 1], E = -ERY / (n * n), k = n - l - 1, a = 2 * l + 1;
+  const H = SPAN[n - 1], E = -ERY / (n * n), k = n - l - 1, a = 2 * l + 1;
   // radial nodes: zeros of the Laguerre polynomial
   const nodes = [], M = 6000, rTop = 1.5 * H;
   let prev = laguerre(k, a, 1e-9);
@@ -5840,7 +5855,7 @@ Kit.sim({
         const x = (2 * rnd(s) - 1) * P.H, z = (2 * rnd(s) - 1) * P.H;
         if (rnd(s) * P.maxDens < dens(s.n, s.l, x, z)) {
           const i = s.count % MAXD; s.xs[i] = x; s.zs[i] = z; s.count++;
-          if (Math.hypot(x, z) < 0.06 * P.H) s.centre++;
+          if (Math.hypot(x, z) < 0.06 * HALF[s.n - 1]) s.centre++;
           break;
         }
       }
@@ -5874,31 +5889,31 @@ Kit.sim({
       radialNodes: P.nodes.length, angularNodes: s.l, totalNodes: P.nodes.length + s.l,
       reachesNucleus: s.l === 0, nucleusDensity: P.nucleusDensity,
       dots: s.count, centreDots: s.centre, cloudBuilt: s.count >= 800,
-      viewAcross: 2 * P.H, simTime: s.t,
+      viewAcross: 2 * VIEW, simTime: s.t,
       previousState: prevNL ? phys(prevNL.n, prevNL.l).name : ''
     };
   },
 
   paint: {
     cloud(g, s, p, q, kit) {
-      const k2 = kit.k2, P = phys(s.n, s.l), H = P.H, T = kit.tutor || {};
-      const v = k2.fit(g, [{ x0: -H, x1: H, y0: -1.2 * H, y1: 1.14 * H }], { fill: 0.94 });
-      const cx = v.x(0), cy = v.y(0), R = v.len(H);
+      const k2 = kit.k2, P = phys(s.n, s.l), H = P.H, W = VIEW, T = kit.tutor || {};
+      const v = k2.fit(g, [{ x0: -W, x1: W, y0: -1.2 * W, y1: 1.14 * W }], { fill: 0.94 });
+      const cx = v.x(0), cy = v.y(0), R = v.len(W), RH = v.len(H);
       k2.setting(g, 'micro', { variant: 'medium', focus: { x: cx, y: cy } });
       const ctx = g.ctx;
 
       // the density |psi|^2 in the slice, shaded (the state itself, there from the first frame)
       const im = densityImage(P, g.rgba('primary', 1));
-      if (im) { ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, cx - R, cy - R, 2 * R, 2 * R); ctx.restore(); }
-      const N = Math.max(40, Math.min(180, Math.round(2 * R / 5))), cs = 2 * R / N, lv = im ? [] : densityCells(P, N);
+      if (im) { ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, cx - RH, cy - RH, 2 * RH, 2 * RH); ctx.restore(); }
+      const N = Math.max(40, Math.min(180, Math.round(2 * RH / 5))), cs = 2 * RH / N, lv = im ? [] : densityCells(P, N);
       for (let L = 1; L <= 12 && !im; L++) {
         const a = lv[L]; if (!a.length) continue;
         ctx.beginPath();
-        for (let k = 0; k < a.length; k += 2) ctx.rect(cx - R + a[k] * cs, cy - R + a[k + 1] * cs, cs + 0.6, cs + 0.6);
+        for (let k = 0; k < a.length; k += 2) ctx.rect(cx - RH + a[k] * cs, cy - RH + a[k + 1] * cs, cs + 0.6, cs + 0.6);
         ctx.fillStyle = g.rgba('primary', 0.04 + 0.36 * L / 12);
         ctx.fill();
       }
-      g.region('electron cloud', { x: cx - R, y: cy - R, w: 2 * R, h: 2 * R });
+      g.region('electron cloud', { x: cx - RH, y: cy - RH, w: 2 * RH, h: 2 * RH });
 
       // single detections: newest bold, older fading
       const shown = Math.min(s.count, MAXD), ds = 2.3;
@@ -5926,7 +5941,7 @@ Kit.sim({
           const th = Math.acos(c), sx = Math.sin(th), sz = Math.cos(th), Lr = H / Math.max(Math.abs(sx), Math.abs(sz));
           g.line(v.x(-Lr * sx), v.y(-Lr * sz), v.x(Lr * sx), v.y(Lr * sz), { color: 'neutral', width: 1.5, dash: [6, 5] });
         }
-        if (P.angular.length) g.region('node lines', { x: cx - R, y: cy - R, w: 2 * R, h: 2 * R });
+        if (P.angular.length) g.region('node lines', { x: cx - RH, y: cy - RH, w: 2 * RH, h: 2 * RH });
         else if (rOut > 0) { const rr = v.len(rOut); g.region('node lines', { x: cx - rr, y: cy - rr, w: 2 * rr, h: 2 * rr }); }
         const txt = P.nodes.length + ' radial + ' + s.l + ' angular = ' + (s.n - 1) + ' nodes';
         g.label(txt, cx, cy - R + 6, { anchor: 'n', size: 13, color: 'inkMid', backing: true });
@@ -5949,17 +5964,17 @@ Kit.sim({
       g.label(s.l === 0 ? 'cloud reaches the nucleus' : 'cloud empty at the nucleus', cx, cy - R + 30, { anchor: 'n', size: 12, color: 'inkMid', backing: true });
 
       // the state's name above the cloud
-      const yName = v.y(1.075 * H);
+      const yName = v.y(1.075 * W);
       g.label(P.name, cx, yName, { anchor: 'c', size: 22, color: 'ink' });
       g.region('state name', { x: cx - 30, y: yName - 16, w: 60, h: 32 });
 
       // a ruler from the nucleus outward, in Bohr radii
-      const yR = v.y(-1.05 * H), tick = [1, 2, 5, 5][s.n - 1], lab = [2, 5, 10, 10][s.n - 1];
+      const yR = v.y(-1.05 * W), tick = 5, lab = 10;
       g.line(cx, yR, cx + R, yR, { color: 'inkMid', width: 1.5 });
-      for (let t = 0; t <= H + 1e-9; t += tick) {
+      for (let t = 0; t <= W + 1e-9; t += tick) {
         const x = v.x(t), major = Math.abs(t / lab - Math.round(t / lab)) < 1e-6;
         g.line(x, yR, x, yR + (major ? 7 : 4), { color: 'inkMid', width: 1.2 });
-        if (major) g.label(t + (t + lab > H + 1e-9 ? ' a_0' : ''), x, yR + 9, { anchor: 'n', size: 12, font: 'mono', color: 'inkMid' });
+        if (major) g.label(t + (t + lab > W + 1e-9 ? ' a_0' : ''), x, yR + 9, { anchor: 'n', size: 12, font: 'mono', color: 'inkMid' });
       }
       g.region('distance ruler', { x: cx - 6, y: yR - 4, w: R + 40, h: 28 });
 
@@ -5971,12 +5986,12 @@ Kit.sim({
     },
 
     radial(g, s, p, q, kit) {
-      const P = phys(s.n, s.l), H = P.H, Pm = pMaxN(s.n) * 1.15, T = kit.tutor || {};
+      const P = phys(s.n, s.l), H = VIEW, Pm = pMaxN(2) * 1.15, T = kit.tutor || {};   // fixed axes: n = 2 to 4 fit, the 1s peak runs past the top (break mark)
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const rect = g.inset(null, 24, 26, 46, 62);
       const v = g.view({ x0: 0, x1: H, y0: 0, y1: Pm }, rect);
       const ys = niceStep(Pm / 3);
-      g.axes(v, { x: { labels: [1, 2, 5, 10][s.n - 1], decimals: 0, title: 'distance from nucleus (a₀)' },
+      g.axes(v, { x: { labels: 10, decimals: 0, title: 'distance from nucleus (a₀)' },
                   y: { labels: ys.step, decimals: ys.dec, title: 'probability per a₀' } });
       const ctx = g.ctx;
       ctx.save(); ctx.beginPath(); ctx.rect(v.rect.x, v.rect.y - 2, v.rect.w, v.rect.h + 2); ctx.clip();
@@ -6004,34 +6019,48 @@ Kit.sim({
       g.area(v, f, { fill: 'primary', alpha: 0.12, x0: 0, x1: H });
       g.plot(v, f, { color: 'primary', width: 2.5, x0: 0, x1: H, samplesPerPx: 2 });
       ctx.restore();
+      // where a curve runs past the top of the fixed axis: a break mark along the top edge over that stretch
+      const clipRuns = (fn) => { const out = []; let a = null; for (let i = 0; i <= 1400; i++) { const r = i * H / 1400, o = fn(r) > Pm; if (o && a === null) a = r; if (!o && a !== null) { out.push([a, r]); a = null; } } if (a !== null) out.push([a, H]); return out; };
+      if (showPrev) for (const [a, b] of clipRuns(radialP(prevNL.n, prevNL.l))) breakMark(g, v.x(a) - 3, v.x(b) + 3, v.y(Pm), g.rgba('neutral', 0.8));
+      const runs = clipRuns(f);
+      for (const [a, b] of runs) breakMark(g, v.x(a) - 3, v.x(b) + 3, v.y(Pm), g.rgba('primary', 1));
       g.region('radial probability curve', v.rect);
 
       let rp = 0, fp = 0; for (let i = 1; i <= 400; i++) { const r = i * H / 400, y = f(r); if (y > fp) { fp = y; rp = r; } }
       const tagLeft = P.rMean >= rp;   // the state's tag beside its peak, on the side away from the average line
-      g.label(P.name, v.x(rp) + (tagLeft ? -8 : 8), v.y(fp) - 2, { anchor: tagLeft ? 'se' : 'sw', size: 13, color: 'primary', avoid: true });
+      if (runs.length) g.label(P.name, v.x(runs[0][1]) + 8, v.y(Pm * 0.6), { anchor: 'w', size: 13, color: 'primary', avoid: true });   // a clipped peak: named beside it
+      else g.label(P.name, tagLeft ? Math.max(v.x(rp) - 8, v.rect.x + 22) : v.x(rp) + 8, v.y(fp) - 2, { anchor: tagLeft ? 'se' : 'sw', size: 13, color: 'primary', avoid: true });
       if (prevPeak) g.label(phys(prevNL.n, prevNL.l).name, v.x(prevPeak[0]), v.y(prevPeak[1]) - 5, { anchor: 's', size: 12, color: 'neutral', avoid: true });
 
       if (T.meanRing !== false) {
         const X = v.x(P.rMean);
         g.line(X, v.y(0), X, v.y(Pm * 0.9), { color: 'series3', width: 2 });
-        g.label('average ⟨r⟩', X, v.y(Pm * 0.9) - 3, { anchor: 's', size: 12, color: 'series3' });
+        if (X - 40 > v.rect.x) g.label('average ⟨r⟩', X, v.y(Pm * 0.9) - 3, { anchor: 's', size: 12, color: 'series3' });
+        else g.label('average ⟨r⟩', Math.max(X, runs.length ? v.x(runs[0][1]) + 2 : X) + 4, v.y(Pm * 0.9) - 3, { anchor: 'sw', size: 12, color: 'series3' });   // near the axis: beside the line, clear of a clipped peak
         g.region('average distance marker', { x: X - 8, y: v.y(Pm), w: 16, h: v.rect.h });
       }
       g.pickArea('distance', v.rect, { view: v, axis: 'x', snap: 0.5, accept: [0, H] });
     },
 
     budget(g, s, p, q, kit) {
-      const P = phys(s.n, s.l), A = 2 * ERY / (s.n * s.n);
+      // one fixed energy axis for every n, set by the n = 2 potential (−6.80 eV): n = 2 to 4 are drawn to scale,
+      // the 1s bars (nine times n = 3) run past the axis's ends, capped with a break mark
+      const P = phys(s.n, s.l), A = 2 * ERY / 4, lo = -1.1 * A, hi = 0.62 * A, cl = (x) => Math.max(lo, Math.min(hi, x));
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const rect = g.inset(null, 18, 6, 36, 62);
-      const v = g.view({ x0: 0, x1: 4.4, y0: -1.2 * A, y1: 0.85 * A }, rect);
+      const v = g.view({ x0: 0, x1: 4.4, y0: -1.32 * A, y1: 0.85 * A }, rect);
       const ys = niceStep(A / 2);
       g.axes(v, { x: { labels: false }, y: { labels: ys.step, decimals: ys.dec, title: 'energy (eV)' } });
       g.line(v.x(0), v.y(0), v.x(4.4), v.y(0), { color: 'inkMid', width: 1.2 });
       const bar = (c, a, b, role) => {
-        const x0 = v.x(c - 0.28), x1 = v.x(c + 0.28), y0 = v.y(Math.max(a, b)), y1 = v.y(Math.min(a, b));
+        const top = Math.max(a, b), bot = Math.min(a, b);
+        const x0 = v.x(c - 0.28), x1 = v.x(c + 0.28), y0 = v.y(cl(top)), y1 = v.y(cl(bot));
         const r = { x: x0, y: y0, w: x1 - x0, h: Math.max(0, y1 - y0) };
-        if (r.h > 0.3) g.rect(r.x, r.y, r.w, r.h, { fill: g.rgba(role, 0.85), color: role });
+        if (r.h > 0.3) {
+          g.rect(r.x, r.y, r.w, r.h, { fill: g.rgba(role, 0.85), color: role });
+          if (top > hi) breakMark(g, x0 - 3, x1 + 3, y0 + 12, g.rgba('ink', 0.85));
+          if (bot < lo) breakMark(g, x0 - 3, x1 + 3, y1 - 12, g.rgba('ink', 0.85));
+        }
         return r;
       };
       const rE = bar(0.5, 0, P.E, 'neutral');
@@ -6040,24 +6069,27 @@ Kit.sim({
       const rIn = bar(2.5, 0, tIn, 'series1');
       const rRo = bar(2.5, tIn, P.T, 'series2');
       const ev = (x) => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2);   // the unit is on the axis title, so each value fits its bar's column
-      g.label(ev(P.E), v.x(0.5), v.y(P.E) + 4, { anchor: 'n', size: 12, font: 'mono' });
-      g.label(ev(P.U), v.x(1.5), v.y(P.U) + 4, { anchor: 'n', size: 12, font: 'mono' });
-      g.label(ev(P.T), v.x(2.5), v.y(P.T) - 4, { anchor: 's', size: 12, font: 'mono' });
+      g.label(ev(P.E), v.x(0.5), v.y(cl(P.E)) + 4, { anchor: 'n', size: 12, font: 'mono' });
+      g.label(ev(P.U), v.x(1.5), v.y(cl(P.U)) + 4, { anchor: 'n', size: 12, font: 'mono' });
+      g.label(ev(P.T), v.x(2.5), v.y(cl(P.T)) - 4, { anchor: 's', size: 12, font: 'mono' });
       const yb = v.rect.y + v.rect.h + 6;
       g.label('total', v.x(0.5), yb, { anchor: 'n', size: 12, color: 'inkMid' });
       g.label('potential', v.x(1.5), yb, { anchor: 'n', size: 12, color: 'secondary' });
       g.label('kinetic', v.x(2.5), yb, { anchor: 'n', size: 12, color: 'series1' });
       // the split of the kinetic energy, named beside its bar (above zero, where the other bars leave room)
       const xl = v.x(2.5 + 0.28) + 6;
-      const yRo = Math.max(v.y((tIn + P.T) / 2), v.y(P.T) + 14);
-      const yIn = Math.max(v.y(tIn / 2), yRo + 24);
-      g.label('going round', xl, yRo - 7, { anchor: 'w', size: 12, color: 'series2' });
-      g.label(P.shareText, xl, yRo + 7, { anchor: 'w', size: 12, color: 'series2', font: 'mono' });
+      // kept clear of the zero line: the two amber tags above it, the blue one above or below it
+      const y0l = v.y(0), yRo1 = Math.max(v.y(cl((tIn + P.T) / 2)), v.y(cl(P.T)) + 14);
+      const yRo = yRo1 > y0l - 20 && yRo1 < y0l + 20 ? y0l - 20 : yRo1;
+      const yIn1 = Math.max(v.y(cl(tIn / 2)), yRo + 28);
+      const yIn = yIn1 > y0l - 11 && yIn1 < y0l + 11 ? y0l + 12 : yIn1;
+      g.label('going round', xl, yRo - 9, { anchor: 'w', size: 12, color: 'series2' });
+      g.label(P.shareText, xl, yRo + 9, { anchor: 'w', size: 12, color: 'series2', font: 'mono' });
       g.label('in and out', xl, yIn, { anchor: 'w', size: 12, color: 'series1' });
       g.region('energy bars', v.rect);
-      g.region('total energy bar', { x: rE.x, y: v.y(0), w: rE.w, h: v.y(P.E) - v.y(0) + 18 });
-      g.region('potential energy bar', { x: rU.x, y: v.y(0), w: rU.w, h: v.y(P.U) - v.y(0) + 18 });
-      g.region('kinetic energy bar', { x: rIn.x, y: v.y(P.T) - 18, w: rIn.w + 80, h: v.y(0) - v.y(P.T) + 18 });
+      g.region('total energy bar', { x: rE.x, y: v.y(0), w: rE.w, h: v.y(cl(P.E)) - v.y(0) + 18 });
+      g.region('potential energy bar', { x: rU.x, y: v.y(0), w: rU.w, h: v.y(cl(P.U)) - v.y(0) + 18 });
+      g.region('kinetic energy bar', { x: rIn.x, y: v.y(cl(P.T)) - 18, w: rIn.w + 80, h: v.y(0) - v.y(cl(P.T)) + 18 });
     }
   }
 });</script>

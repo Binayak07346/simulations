@@ -5737,6 +5737,7 @@ let TIMES_LIT = 0;      // sim-level counter: light reached the screen (since: s
 const PAL = {
   rayTop: { dark: '#93c5fd', light: '#2f7fe0' },
   rayMid: { dark: '#e2e8f0', light: '#e2e8f0' },
+  rayCtr: { dark: '#e2e8f0', light: '#94a3b8' },
   rayBot: { dark: '#fcd34d', light: '#d97706' },
   gap: { dark: '#0b0f17', light: '#0b0f17' },
   screenDark: { dark: '#2c2f35', light: '#2c2f35' },
@@ -6024,7 +6025,7 @@ Kit.sim({
 
       // each source point's straight line through the slits' midpoint to its own central fringe
       if (T.rays !== false) {
-        const pts = [[-ph.b / 2, PAL.rayBot, 'bottom edge of source'], [ph.b / 2, PAL.rayTop, 'top edge of source'], [0, PAL.rayMid, 'centre of source']];
+        const pts = [[-ph.b / 2, PAL.rayBot, 'bottom edge of source'], [ph.b / 2, PAL.rayTop, 'top edge of source'], [0, PAL.rayCtr, 'centre of source']];
         for (const [sm, col] of pts) g.line(XS, Y(sm), xL, Y((-sm * L_M) / ph.Ls), { color: col, width: 1.5, dash: [6, 5] });
         for (const [sm, col, name] of pts) { g.dot(XS, Y(sm), 4, col); g.region(name, { x: XS - 9, y: Y(sm) - 9, w: 18, h: 18 }); }
         const yT = Y(ph.spread / 2), yB = Y(-ph.spread / 2), bx = xL - 10;
@@ -6034,7 +6035,7 @@ Kit.sim({
         g.region('spread of central fringes', { x: bx - 6, y: yT - 5, w: 16, h: yB - yT + 10 });
         g.key([
           { text: 'from top edge', color: PAL.rayTop, mark: 'dash' },
-          { text: 'from centre', color: PAL.rayMid, mark: 'dash' },
+          { text: 'from centre', color: PAL.rayCtr, mark: 'dash' },
           { text: 'from bottom edge', color: PAL.rayBot, mark: 'dash' },
         ]);
       }
@@ -6083,14 +6084,14 @@ Kit.sim({
       if (!s.lit) return;
       const showThin = T.pointPatterns !== false;
       if (showThin) {
-        g.series(v, P.gx, P.thinA, { color: ph.white ? PAL.wl450 : 'series1', width: 1.3, alpha: 0.7 });
-        g.series(v, P.gx, P.thinB, { color: ph.white ? PAL.wl650 : 'series2', width: 1.3, alpha: 0.7 });
+        g.series(v, P.gx, P.thinA, { color: ph.white ? PAL.wl450 : PAL.rayTop, width: 1.3, alpha: 0.7 });
+        g.series(v, P.gx, P.thinB, { color: ph.white ? PAL.wl650 : PAL.rayBot, width: 1.3, alpha: 0.7 });
       }
       g.series(v, P.gx, P.total, { color: 'primary', width: 2.5 });
       const items = [{ text: ph.white ? 'all colours' : 'whole source', color: 'primary', mark: 'line' }];
       if (showThin) {
         if (ph.white) items.push({ text: 'blue 450 nm only', color: PAL.wl450, mark: 'line' }, { text: 'red 650 nm only', color: PAL.wl650, mark: 'line' });
-        else items.push({ text: 'top edge only', color: 'series1', mark: 'line' }, { text: 'bottom edge only', color: 'series2', mark: 'line' });
+        else items.push({ text: 'top edge only', color: PAL.rayTop, mark: 'line' }, { text: 'bottom edge only', color: PAL.rayBot, mark: 'line' });
       }
       g.key(items);
     },

@@ -5800,6 +5800,8 @@ function pushTrace(s, p) {   // a measured point: the brightness found at P once
   if (s.trace.length > 720) s.trace.shift();
 }
 // a soft green halo (the laser light), drawn by hand with a radial gradient
+const I_FULL = 10000;   // the meter's fixed full scale in I1: 100 beams in step
+const meterFrac = (I) => clamp(Math.log10(1 + Math.max(0, I)) / Math.log10(1 + I_FULL), 0, 1);
 function halo(g, x, y, r, alpha) {
   const ctx = g.ctx;
   try {
@@ -5997,10 +5999,10 @@ Kit.sim({
       g.region('beams', beamsBox);
 
       // ── the spot at P ──
-      const I = q.IoverI1, b = clamp(I / (N * N), 0, 1);
+      const I = q.IoverI1, b = meterFrac(I);
       if (I > 1e-4) {
-        const ab = Math.pow(b, 0.6);
-        halo(g, P.x, P.y, 12 + 26 * b, ab);
+        const ab = Math.pow(b, 0.3);
+        halo(g, P.x, P.y, 14 + 30 * b, ab);
         ctx.save(); ctx.globalAlpha = ab;
         g.circle(P.x + 1, P.y, 3 + 3 * b, { fill: PAL.light, color: PAL.light });
         ctx.restore();
@@ -6010,24 +6012,33 @@ Kit.sim({
 
       // ── the brightness meter beside the screen ──
       const xM = R.x + R.w * 0.79, mW = 20, mT = R.y + benchH * 0.10, mB = benchY - 14, mH = mB - mT;
-      const scaleTop = 1.08 * N * N;
       k2.mat.paint(ctx, 'aluminium', { x: xM - 12, y: mB + 3, w: mW + 24, h: Math.max(4, benchY - mB - 3) }, { shape: 'rect' });
       k2.mat.paint(ctx, 'aluminium', { x: xM - 3, y: mT - 3, w: mW + 6, h: mH + 6 }, { shape: 'rect' });
       k2.mat.paint(ctx, 'painted', { x: xM, y: mT, w: mW, h: mH }, { shape: 'rect', color: 'ink' });
-      const lvl = mH * clamp(I / scaleTop, 0, 1);
+      const lvl = mH * meterFrac(I);
       if (lvl > 0.3) g.rect(xM + 2, mB - lvl, mW - 4, lvl, { fill: PAL.light });
-      if (tut.levels || (!kit.free && (kit.step | 0) >= 6)) {
-        const yIn = mB - mH * (N * N) / scaleTop, ySum = mB - mH * N / scaleTop;
-        g.line(xM - 6, yIn, xM + mW + 6, yIn, { color: PAL.chalk, width: 1.5 });
-        g.line(xM - 6, ySum, xM + mW + 6, ySum, { color: PAL.chalk, width: 1.5 });
-        g.label('N²·I_1 in step', xM + mW + 10, yIn, { anchor: 'w', size: 13, backing: true });
-        g.label('N·I_1 summed', xM + mW + 10, ySum, { anchor: 'w', size: 13, backing: true });
+      const showLv = tut.levels || (!kit.free && (kit.step | 0) >= 6);
+      if (showLv) {
+        const yIn = mB - mH * meterFrac(N * N), ySum = mB - mH * meterFrac(N);
+        g.line(xM - 6, yIn, xM + mW + 46, yIn, { color: PAL.chalk, width: 1.5 });
+        g.line(xM - 6, ySum, xM + mW + 46, ySum, { color: PAL.chalk, width: 1.5 });
+      }
+      for (const v of [1, 10, 100, 1000, I_FULL]) {   // the fixed scale's marks
+        const yv = mB - mH * meterFrac(v);
+        g.line(xM + mW + 3, yv, xM + mW + 9, yv, { color: PAL.chalk, width: 1 });
+        g.label(kfmt(v) + (v === I_FULL ? ' I_1' : ''), xM + mW + 11, yv, { anchor: 'w', size: 11, color: PAL.chalk, backing: true });
+      }
+      if (showLv) {
+        let yIn = mB - mH * meterFrac(N * N), ySum = mB - mH * meterFrac(N);
+        if (ySum - yIn < 17) { const mid = (yIn + ySum) / 2; yIn = mid - 8.5; ySum = mid + 8.5; }
+        g.label('N²·I_1 in step', xM + mW + 50, yIn, { anchor: 'w', size: 13, backing: true });
+        g.label('N·I_1 summed', xM + mW + 50, ySum, { anchor: 'w', size: 13, backing: true });
       }
       if (!locked && q.hasAverage) {
-        const ya = mB - mH * clamp(q.avgValue / scaleTop, 0, 1);
+        const ya = mB - mH * meterFrac(q.avgValue);
         g.polygon([[xM - 4, ya], [xM - 13, ya - 6], [xM - 13, ya + 6]], { fill: PAL.chalk, color: PAL.chalk });
       }
-      g.region('brightness meter', { x: xM - 14, y: mT - 6, w: mW + 150, h: benchY - mT + 6 });
+      g.region('brightness meter', { x: xM - 14, y: mT - 6, w: mW + 160, h: benchY - mT + 6 });
 
       // ── still labels on the bench ──
       k2.callout(g, 'I_1 each', { x: xF + 8, y: ys(0) - A - 2, w: 50, h: ys(N - 1) - ys(0) + 2 * A + 4 }, { side: 'n' });

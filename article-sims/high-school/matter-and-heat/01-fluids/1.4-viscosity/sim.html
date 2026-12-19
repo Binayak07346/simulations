@@ -1896,7 +1896,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <ul class="ps-keys">
     <li><i class="ps-chip pvc-w" style="border-color:#be123c"></i><b>Red arrow</b>: the ball's weight, in the force card beside the tube.</li>
     <li><i class="ps-chip pvc-b" style="border-color:#0b5a98"></i><b>Blue arrow</b>: the buoyancy, the weight of liquid the ball pushes aside.</li>
-    <li><i class="ps-chip pvc-d" style="border-color:#0e7490"></i><b>Teal arrow</b>: the drag, stacked on top of the buoyancy. All three arrows share one scale.</li>
+    <li><i class="ps-chip pvc-d" style="border-color:#0e7490"></i><b>Teal arrow</b>: the drag, stacked on top of the buoyancy. All the arrows share one fixed scale for every liquid, ball and radius; an arrow too long for the card is cut short with a double-bar break mark.</li>
+    <li><i class="ps-chip" style="border-color:#c97a00"></i><b>Orange arrow</b>: once the ball rests on the floor of the tube, the floor's push (weight minus buoyancy) takes the place of the drag; speed and drag are then 0.</li>
     <li><i class="ps-chip ps-dash pvc-n" style="border-color:#5b6b80"></i><b>Dashed line</b> in the force card: the weight level.</li>
     <li><i class="ps-chip pvc-n" style="border-color:#5b6b80"></i><b>Grey dots</b>: where the ball was, one every 0.5 s.</li>
     <li><i class="ps-chip pvc-g" style="border-color:#047857"></i><b>Graph card</b>: fall speed against radius. Green curve: theory; green dots: your timed runs.</li>
@@ -5842,17 +5843,18 @@ Kit.sim({
     const measured = !!s.measured;
     const vMeas = MARK_GAP / dT;
     const etaMeas = 2 * P.r * P.r * (P.M.rho - P.L.rho) * G / (9 * vMeas);
-    const drag = P.b * m.v;
+    const landed = !!s.landed;                   // resting on the floor: no speed, no drag; the floor holds it up
+    const vNow = landed ? 0 : m.v, drag = P.b * vNow;
     return {
       tS: t,
       depthCm: depth * 100,
-      speedCms: m.v * 100,
+      speedCms: vNow * 100,
       terminalCms: P.vt * 100,
       stopwatchS: stop,
       timing: t > P.tUp && t < P.tLo,
       passedUpper: t >= P.tUp,
       measured,
-      landed: !!s.landed,
+      landed,
       measuredTimeS: measured ? dT : 0,
       vMeasCms: measured ? vMeas * 100 : 0,
       etaMeas: measured ? etaMeas : 0,
@@ -5860,7 +5862,7 @@ Kit.sim({
       weightmN: P.W * 1000,
       buoyancymN: P.B * 1000,
       dragmN: drag * 1000,
-      netmN: (P.W - P.B - drag) * 1000,
+      netmN: landed ? 0 : (P.W - P.B - drag) * 1000,
       dotsLeft: Math.floor(t / DOT_EVERY + 1e-9),
       runsMeasured: RUNS,
       reynolds: P.re,
@@ -5945,30 +5947,47 @@ Kit.sim({
       g.label(kit.fmt(q.stopwatchS, 2, 's'), swBox.x + swBox.w / 2, swBox.y - 6, { anchor: 's', size: 14, font: 'mono', color: 'ink', backing: true });
       g.region('stopwatch', { x: swBox.x, y: swBox.y - 30, w: swBox.w, h: swBox.h + 30 });
 
-      // the force card: weight down, buoyancy and drag stacked up, one scale per radius
+      // the force card: weight down, buoyancy and drag (or the floor's push, once landed) stacked up, all from the ball's edge,
+      // on ONE fixed scale for every liquid, ball and radius (the opening ball's weight is 40% of the longest arrow);
+      // a longer force is cut at that length and marked with a double-bar break
       const cx0 = v.x(0.078), cy0 = v.y(0.195), cw = v.x(0.188) - cx0, ch = v.y(0.07) - cy0;
       const ccx = cx0 + cw * 0.3, ccy = cy0 + ch / 2;
       g.line(cx0, ccy, bx + rD + 2, by, { color: 'neutral', width: 1, dash: [2, 3] });
       g.rect(cx0, cy0, cw, ch, { fill: g.rgba('grid', 0.35), color: 'grid', radius: 12 });
-      const Lmax = ch * 0.38, Wref = phys(p.liquid, 'steel', p.radius).W, k = Lmax / Wref;
-      const LW = P.W * k, LB = P.B * k, LD = (q.dragmN / 1000) * k;
-      const rc = 6 + 6 * p.radius;
+      const rc = 6 + 6 * p.radius, Lmax = ch * 0.5 - 24 - 16;   // room beyond the largest card ball (3.0 mm: 24 px)
+      const k = 0.4 * Lmax / phys('castor', 'steel', 1.5).W;      // px per newton, the same for every setting
+      const landed = !!q.landed, up = landed ? P.W - P.B : q.dragmN / 1000;   // drag, or the floor's push W - B
+      const LW = P.W * k, LB = P.B * k, LD = up * k;
+      const LWd = Math.min(LW, Lmax), LBd = Math.min(LB, Lmax), top = Math.min(LB + LD, Lmax);
+      const yTop = ccy - rc, yBot = ccy + rc;                          // the ball's top and bottom edge
+      const shaft = (y0, len, col) => {                            // an arrow of len px (shown at least 4 px), up if len < 0
+        const L = Math.max(Math.abs(len), 4) * Math.sign(len);
+        g.arrow(ccx, y0, ccx, y0 + L, { color: col, width: 3, head: Math.min(10, Math.max(4, Math.abs(L) * 0.7)) });
+      };
+      const brk = (ym) => {                                        // the double-bar break mark across a cut arrow
+        for (const o of [-3.5, 3.5]) g.line(ccx - 8, ym + o + 4, ccx + 8, ym + o - 4, { color: 'ink', width: 2 });
+      };
       k2.mat.paint(g.ctx, p.material === 'glass' ? 'glass' : 'steel', { x: ccx - rc, y: ccy - rc, w: 2 * rc, h: 2 * rc }, { shape: 'circle' });
       g.circle(ccx, ccy, rc, { color: p.material === 'glass' ? 'ink' : 'inkMid', width: 1.2 });
-      g.line(ccx - 26, ccy - LW, ccx + 26, ccy - LW, { color: 'neutral', width: 1, dash: [6, 5] });
-      g.arrow(ccx, ccy, ccx, ccy + LW, { color: 'bad', width: 3, head: 10 });
-      g.arrow(ccx, ccy, ccx, ccy - LB, { color: 'series1', width: 3, head: 10 });
-      if (LD > 0.5) g.arrow(ccx, ccy - LB, ccx, ccy - LB - LD, { color: 'primary', width: 3, head: 10 });
+      g.line(ccx - 26, yTop - LWd, ccx + 26, yTop - LWd, { color: 'neutral', width: 1, dash: [6, 5] });
+      shaft(yBot, LWd, 'bad');
+      if (LW > Lmax) brk(yBot + LWd * 0.5);
+      if (LB > 0) shaft(yTop, -LBd, 'series1');
+      if (LB > Lmax) brk(yTop - LBd * 0.5);
+      if (LD > 0.5 && top > LBd) {
+        shaft(yTop - LBd, -(top - LBd), landed ? 'series2' : 'primary');
+        if (LB + LD > Lmax) brk(yTop - (LBd + top) / 2);
+      }
       if (g.key) g.key([
         { text: 'weight', color: 'bad', mark: 'arrow' },
         { text: 'buoyancy', color: 'series1', mark: 'arrow' },
-        { text: 'drag', color: 'primary', mark: 'arrow' },
+        landed ? { text: 'floor push', color: 'series2', mark: 'arrow' } : { text: 'drag', color: 'primary', mark: 'arrow' },
         { text: 'weight level', color: 'neutral', mark: 'dash' },
       ]);
       g.region('force card', { x: cx0, y: cy0, w: cw, h: ch });
-      g.region('weight arrow', { x: ccx - 10, y: ccy, w: 20, h: Math.max(LW, 12) });
-      g.region('buoyancy arrow', { x: ccx - 10, y: ccy - Math.max(LB, 12), w: 20, h: Math.max(LB, 12) });
-      g.region('drag arrow', { x: ccx - 10, y: ccy - LW, w: 20, h: Math.max(LW - LB, 12) });
+      g.region('weight arrow', { x: ccx - 10, y: yBot, w: 20, h: Math.max(LWd, 12) });
+      g.region('buoyancy arrow', { x: ccx - 10, y: yTop - Math.max(LBd, 12), w: 20, h: Math.max(LBd, 12) });
+      g.region('drag arrow', { x: ccx - 10, y: yTop - LWd, w: 20, h: Math.max(LWd - LBd, 12) });
     },
 
     graph(g, s, p, q, kit) {

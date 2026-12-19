@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A patch of muscle fluid at 310 K holding 40 myoglobin proteins in a 5 × 8 array. Each protein has one heme pocket that holds at most one molecule. A pocket is dark when empty, red when it holds O<sub>2</sub> and grey when it holds CO. Free O<sub>2</sub> (red pairs) and CO (grey pairs) wander through the fluid in numbers proportional to their pressures. The tally bar under the array counts the pockets holding each gas. Its dashed ticks mark the Gibbs-factor prediction, and the solid ticks mark this run's time average. The graph card plots the share of sites holding each gas against the oxygen pressure. A dashed line on it shows filling in proportion to the pressure.</dd>
-  <dt>Controls</dt><dd>Oxygen pressure, 0 to 3000 Pa, and carbon monoxide pressure, 0 to 30 Pa. While the run is paused, a change starts the run again with every pocket empty. While it plays, the pockets keep their molecules and the run averages start again under the new pressures.</dd>
+  <dt>Controls</dt><dd>Oxygen pressure, 0 to 3000 Pa, and carbon monoxide pressure, 0 to 30 Pa. While the run is paused, a change starts the run again with every pocket empty. While it plays, the pockets keep their molecules and the run averages start again once the pockets have settled under the new pressures.</dd>
   <dt>Measured</dt><dd>Counts are the pockets holding each gas now. Run averages are time averages since the run, or the last pressure change, began. Predicted shares come from the Gibbs factor with P<sub>50</sub> = 300 Pa for O<sub>2</sub> and P<sub>50</sub> = 10 Pa for CO, at 310 K. The P<sub>50</sub> values are illustrative. The motion is slowed so the eye can follow it.</dd>
 </dl></div>
     </div>
@@ -1913,7 +1913,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td><b>Oxygen pressure</b></td><td>How often oxygen arrives at each pocket. The number of red molecules drawn follows it.</td><td>0 Pa to 3000 Pa, steps of 50<br><small>opens at 300 Pa</small></td><td><button type="button" class="ps-loc" data-locate="#box-oxygen" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Carbon monoxide pressure</b></td><td>Adds CO, which competes for the same heme pockets. Only one or two grey molecules are drawn.</td><td>0 Pa to 30 Pa, steps of 1<br><small>opens at 0 Pa</small></td><td><button type="button" class="ps-loc" data-locate="#box-co" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Oxygen share (run average and predicted), pockets holding oxygen now, and the carbon monoxide share (run average).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Play / Pause</b></td><td>Runs or freezes the fluid. While paused, a pressure change restarts with every pocket empty. While playing, the pockets keep their molecules and the run averages start again.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Play / Pause</b></td><td>Runs or freezes the fluid. While paused, a pressure change restarts with every pocket empty. While playing, the pockets keep their molecules and the run averages start again once the pockets have settled.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the run plays on screen. The shares it settles to do not change.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
@@ -2046,13 +2046,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <section class="ps-sec" data-short="The run average settles">
 <div class="ps-h"><span class="ps-no">06</span><h3>The run average settles on the prediction</h3></div>
 <p class="ps-p">The Gibbs factor predicts an average, not a count. The 40 pockets act independently, like 40 coins that each land “full” with probability f, so the live count keeps flickering. At 300 Pa it hovers around 20 of 40, typically within about 3: the spread is √(40 f(1 − f)) ≈ 3.2.</p>
-<p class="ps-p">So the sim also averages over time, from the start of the run or the last pressure change. That run average appears three ways:</p>
+<p class="ps-p">So the sim also averages over time, once the pockets have settled after the start of the run or the last pressure change. That run average appears three ways:</p>
 <ul class="pts">
 <li>the solid ticks on the tally bar, beside the dashed predicted ticks;</li>
 <li>the rings on the graph, beside the predicted dots;</li>
 <li>the <b>Oxygen share, run average</b> readout.</li>
 </ul>
-<p class="ps-p">The longer the run, the closer it comes to the prediction. A new run starts with every pocket empty. O₂ fills them in about a second, but CO builds up over tens of seconds, so its run average lags its prediction at first.</p>
+<p class="ps-p">The longer the run, the closer it comes to the prediction. A new run starts with every pocket empty. O₂ fills them in about a second, but CO builds up over tens of seconds, so the averaging waits until the pockets have settled (three of their relaxation times); until then the ticks and rings are not drawn and the run-average readouts show the live share.</p>
 <div class="ps-key"><b>Key idea.</b> The share of time one pocket is full and the share of 40 pockets full at one moment agree on average.</div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>A run at 1500 Pa of oxygen. <span class="ps-watch">Watch for: the pocket count jumping around 33 while the run average closes in on the predicted 83.3%.</span></div><button type="button" class="shell-btn seesim" data-show="avg" data-live="Pockets holding oxygen=#ro-liveO2|Oxygen share, run average=#ro-avgO2|Predicted oxygen share=#ro-predO2">▶ Show me in the sim</button></div>
 </section>
@@ -5760,6 +5760,10 @@ function gibbs(PO, PC) {
 function poolTarget(PO, PC) {
   return { o2: Math.round(PO * PER_PA), co: PC > 0 ? Math.max(1, Math.round(PC * PER_PA)) : 0 };
 }
+// warm-up before the run average starts: 3 relaxation times (CO-free sites relax at KON*P_O2 + KOFF_O2)
+function warmup(PO, PC, coBound) {
+  return 3 / (PC > 0 || coBound ? gibbs(PO, PC).slow : KON * PO + KOFF_O2);
+}
 
 // fixed geometry of the 40 identical proteins (each turned so its pocket faces a slightly different way)
 const SITES = [];
@@ -5918,7 +5922,7 @@ Kit.sim({
   state(p) {
     const s = { t: 0, rs: 20261216, site: Array(NS).fill(0), bound: Array(NS).fill(false), arr: Array(NS).fill(0),
                 tc: Array(NS).fill(-9), last: Array(NS).fill(0), mol: [], nBind: 0, nBounce: 0, nLeave: 0, nBouncing: 0,
-                avgT0: 0, iO2: 0, iCO: 0 };
+                avgT0: 0, iO2: 0, iCO: 0, iT: 0, warm: warmup(p.oxygen, p.co, false) };
     syncPool(s, p);
     for (const m of s.mol) m.born = -9;
     return s;
@@ -5943,14 +5947,13 @@ Kit.sim({
         }
       }
       moveMols(s, h);
-      const c = counts(s);
-      s.iO2 += c.nO * h; s.iCO += c.nC * h;
+      if (s.t - s.avgT0 >= s.warm) { const c = counts(s); s.iO2 += c.nO * h; s.iCO += c.nC * h; s.iT += h; }
     }
   },
 
   onParam(id, v, s, p, kit, prev, source) {
     if (source === 'user' && kit.playing && s.t > 0) {   // mid-run: the sites keep their molecules; the averages start again
-      s.avgT0 = s.t; s.iO2 = 0; s.iCO = 0; syncPool(s, p);
+      s.avgT0 = s.t; s.iO2 = 0; s.iCO = 0; s.iT = 0; s.warm = warmup(p.oxygen, p.co, counts(s).nC > 0); syncPool(s, p);
       return 'keep';
     }
     return 'restart';
@@ -5964,7 +5967,7 @@ Kit.sim({
 
   derive(s, p) {
     const G = gibbs(p.oxygen, p.co), c = counts(s), el = s.t - s.avgT0;
-    const avgO = el > 0.05 ? s.iO2 / (el * NS) : c.nO / NS, avgC = el > 0.05 ? s.iCO / (el * NS) : c.nC / NS;
+    const avgO = s.iT > 0.05 ? s.iO2 / (s.iT * NS) : c.nO / NS, avgC = s.iT > 0.05 ? s.iCO / (s.iT * NS) : c.nC / NS;
     const tg = poolTarget(p.oxygen, p.co);
     return {
       t: s.t, nO2: c.nO, nCO: c.nC, nEmpty: NS - c.nO - c.nC,
@@ -5972,7 +5975,7 @@ Kit.sim({
       avgO2Pct: 100 * avgO, avgCOPct: 100 * avgC, avgO2Frac: avgO, avgCOFrac: avgC,
       predO2Pct: 100 * G.o2, predCOPct: 100 * G.co, predEmptyPct: 100 * G.empty, predO2Frac: G.o2, predCOFrac: G.co,
       inProportionPct: 100 * p.oxygen / P50_O2,
-      elapsed: el, settleTime: 3 / G.slow, settled: el > 3 / G.slow,
+      elapsed: el, settleTime: s.warm, settled: el >= s.warm,
       bindings: s.nBind, bounces: s.nBounce, departures: s.nLeave,
       freeO2: tg.o2, freeCO: tg.co, oxygenPa: p.oxygen, coPa: p.co,
     };
@@ -6021,7 +6024,7 @@ Kit.sim({
         g.line(xo, byT - 7, xo, byT + bh + 7, { color: 'ink', width: 1.5, dash: [4, 3] });
         if (p.co > 0) { const xc = bx + bw * (q.predO2Frac + q.predCOFrac); g.line(xc, byT - 7, xc, byT + bh + 7, { color: 'ink', width: 1.5, dash: [4, 3] }); }
       }
-      if (q.elapsed > 0.3) {
+      if (q.settled && q.elapsed - q.settleTime > 0.3) {
         const marks = [q.avgO2Frac]; if (p.co > 0) marks.push(q.avgO2Frac + q.avgCOFrac);
         for (const f of marks) {
           const xa = bx + bw * f;
@@ -6089,7 +6092,7 @@ Kit.sim({
         }
       }
       // this run's measured averages, as rings at the current pressure
-      if (q.elapsed > 0.5) {
+      if (q.settled && q.elapsed - q.settleTime > 0.5) {
         g.circle(v.x(p.oxygen), v.y(q.avgO2Pct), 6.5, { color: PAL.o2, width: 2 });
         if (c > 0) g.circle(v.x(p.oxygen), v.y(q.avgCOPct), 6.5, { color: PAL.coC, width: 2 });
       }

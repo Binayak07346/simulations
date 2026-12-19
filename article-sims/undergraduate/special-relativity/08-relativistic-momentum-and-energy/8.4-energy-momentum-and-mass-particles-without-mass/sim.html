@@ -5945,14 +5945,23 @@ Kit.sim({
 
     triangle(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const rect = g.inset(null, 46, 16, 46, 62);     // the values sit in rows above the plot
+      const rect = g.inset(null, 8, 16, 46, 62);     // the plot fills the card; the values sit in a key in its top-right corner
       const E = q.EMeV, m = q.mc2MeV, pc = q.pcMeV;
       const rungs = [1150, 2300, 4600, 11500];
       const Emax = rungs.find((R) => R >= E * 1.05) || 11500;
       const tick = Emax <= 1150 ? 250 : Emax <= 2300 ? 500 : Emax <= 4600 ? 1000 : 2500;
-      // one scale both ways (the triangle's true shape); the vertical range fills the card's height
-      const Ymax = Math.max(1100, Emax * rect.h / rect.w);
-      const v = g.view({ x0: 0, x1: Emax, y0: 0, y1: Ymax }, rect, { equal: true });
+      // the key of values: rows on a light backing in the plot's top-right corner
+      const items = m > 0
+        ? [['E = ' + fmtMeV(E) + ' MeV', 'primary'], ['pc = ' + fmtMeV(pc) + ' MeV', 'series1'], ['mc² = ' + fmtMeV(m) + ' MeV', 'series3'], ['u/c = cos θ = ' + q.betaText, 'ink']]
+        : [['E = pc = ' + fmtMeV(E) + ' MeV', 'primary'], ['mc² = 0', 'series3']];
+      const wOf = (t) => g.measure(t, 12, { font: 'sans' }).w, rowH = 16;
+      const keyW = Math.max(...items.map((it) => wOf(it[0]))) + 16, keyH = items.length * rowH + 8;
+      // one scale both ways (the triangle's true shape); the two ranges keep the plot's own ratio, so the plot fills the card
+      let Ymax = Math.max(1100, Emax * rect.h / rect.w);
+      // the triangle's top corner stays clear of the key (the triangle lies inside the box from the origin to that corner)
+      const clear = (Y) => pc / (Y * rect.w / rect.h) < 1 - (keyW + 14) / rect.w || m / Y < 1 - (keyH + 14) / rect.h;
+      for (let k = 0; k < 8 && !clear(Ymax); k++) Ymax *= 1.25;
+      const v = g.view({ x0: 0, x1: Ymax * rect.w / rect.h, y0: 0, y1: Ymax }, rect, { equal: true });
       g.axes(v, { x: { step: tick, labels: tick, grid: tick, decimals: 0, title: 'momentum × c (MeV)' },
                   y: { step: tick, labels: tick, grid: tick, decimals: 0, title: 'rest energy (MeV)' } });
       g.region('energy triangle', v.rect);
@@ -5980,9 +5989,9 @@ Kit.sim({
       // a short rest-energy leg: a magnified view of the corner (same shape, one scale both ways), joined to the stretch it shows
       const legPx = oy - cy, R = v.rect;
       if (m > 0 && legPx < 40) {
-        const iw = Math.min(R.w * 0.6, 190), ih = Math.min(R.h - legPx - 34, iw * 0.62);
+        const iw = Math.min(R.w * 0.6, 190), ih = Math.min(R.h - legPx - 34 - keyH - 6, iw * 0.62);
         if (ih > 50) {
-          const ix = R.x + R.w - iw - 4, iy = R.y + 4, s2 = ih / (1.45 * m);
+          const ix = R.x + R.w - iw - 4, iy = R.y + keyH + 10, s2 = ih / (1.45 * m);
           const xl = Math.max(0, pc - 0.78 * iw / s2), xr = xl + iw / s2, yb = -0.15 * m, yt = yb + ih / s2;
           const zx = (x) => ix + (x - xl) * s2, zy = (y) => iy + ih - (y - yb) * s2;
           let bx0 = v.x(xl), bx1 = v.x(xr), by0 = v.y(yt), by1 = v.y(yb);
@@ -6003,21 +6012,10 @@ Kit.sim({
         }
       }
 
-      // the values in rows above the plot, clear of the drawing: the first row from the left, the second from the right
-      const items = m > 0
-        ? [['E = ' + fmtMeV(E) + ' MeV', 'primary'], ['pc = ' + fmtMeV(pc) + ' MeV', 'series1'], ['mc² = ' + fmtMeV(m) + ' MeV', 'series3'], ['u/c = cos θ = ' + q.betaText, 'ink']]
-        : [['E = pc = ' + fmtMeV(E) + ' MeV', 'primary'], ['mc² = 0', 'series3']];
-      const wOf = (t) => g.measure(t, 12, { font: 'sans' }).w + 6, gap = 12;
-      const row1 = [], row2 = [];
-      let used = 10;
-      items.forEach((it, i) => {
-        const w = wOf(it[0]);
-        if ((items.length < 4 || i < 3) && row2.length === 0 && used + w <= g.w - 8) { row1.push(it); used += w + gap; } else row2.push(it);
-      });
-      let x = 10;
-      for (const it of row1) { g.label(it[0], x, 4, { anchor: 'nw', color: it[1], avoid: false }); x += wOf(it[0]) + gap; }
-      x = g.w - 8;
-      for (const it of row2.slice().reverse()) { g.label(it[0], x, 24, { anchor: 'ne', color: it[1], avoid: false }); x -= wOf(it[0]) + gap; }
+      // the values in a key in the plot's top-right corner, on a light backing
+      const kx = R.x + R.w - 6 - keyW, ky = R.y + 4;
+      g.rect(kx, ky, keyW, keyH, { fill: 'bg', fillAlpha: 0.9, radius: 6 });
+      items.forEach((it, i) => g.label(it[0], kx + 8, ky + 4 + i * rowH, { anchor: 'nw', color: it[1], avoid: false }));
     },
   },
 });</script>

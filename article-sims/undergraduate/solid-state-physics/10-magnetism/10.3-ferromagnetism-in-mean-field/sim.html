@@ -6025,6 +6025,35 @@ Kit.sim({
       // the alignment now, on the line
       g.dot(v.x(s.y), v.y(s.y), 4, 'series2', true);
 
+      // close-up of the staircase around the alignment now, at a fixed six-fold zoom, when its steps are too fine to see at full scale
+      if (tut.curve !== false && s.t > 0) {
+        const full = stairs(rhs(SEED, S, T) > SEED ? 1 : 0, S, T);
+        let big = 0; for (let i = 0; i + 1 < full.length; i++) big = Math.max(big, Math.abs(full[i + 1] - full[i]));
+        if (big * v.sx < 6) {
+          const bx = v.x(0.60), bw = v.x(0.99) - bx, by = v.y(0.36), bh = v.y(0.03) - by, k = 6 * v.sx;
+          const dX = bx + 0.72 * bw, dY = by + 0.32 * bh;   // where the alignment now sits in the close-up: the steps behind it stay in view
+          const ax = Math.max(s.y, (dX - bx) / k), ay = Math.max(s.y, (by + bh - dY) / k);
+          const X = (x) => dX + (x - ax) * k, Yp = (y) => dY - (y - ay) * k;
+          const zx0 = ax - (dX - bx) / k - 0.002, zx1 = ax + (bx + bw - dX) / k + 0.002;
+          g.circle(v.x(s.y), v.y(s.y), 9, { color: 'series2', width: 1.5 });
+          g.clip({ x: bx, y: by, w: bw, h: bh }, () => {
+            g.rect(bx, by, bw, bh, { fill: 'bg' });
+            g.path([[X(zx0), Yp(zx0)], [X(zx1), Yp(zx1)]], { color: 'inkMid', width: 2 });
+            const cp = []; for (let i = 0; i <= 60; i++) { const x = zx0 + (zx1 - zx0) * i / 60; cp.push([X(x), Yp(rhs(x, S, T))]); }
+            g.path(cp, { color: 'primary', width: 2.5 });
+            const it = stairs(s.y, S, T);
+            for (let i = 0; i + 1 < it.length; i++) {
+              const a = it[i], b = it[i + 1];
+              g.path([[X(a), Yp(a)], [X(a), Yp(b)], [X(b), Yp(b)]], { color: 'series2', width: 1.5 });
+            }
+            if (tut.crossing !== false) g.circle(X(r.yEq), Yp(r.yEq), 5, { fill: 'primary' });
+            g.circle(X(s.y), Yp(s.y), 4, { fill: 'series2', color: 'bg', width: 1.5 });
+          });
+          g.rect(bx, by, bw, bh, { color: 'series2', width: 1.5 });
+          g.label('×6', bx + bw - 4, by + bh - 3, { anchor: 'se', size: 12, color: 'series2', font: 'mono', avoid: false });
+        }
+      }
+
       g.pickArea('alignment', v.rect, { view: v, axis: 'x', snap: 0.01, accept: (x) => Math.abs(x - r.yEq) < 0.04 });
     }
   }

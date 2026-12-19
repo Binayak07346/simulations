@@ -9772,10 +9772,10 @@ Kit.sim({
           for (let i = 0; i <= N; i++) { const t = tip(sw * i / N); pos.setXYZ(i + 1, t[0], t[1], t[2]); }
           pos.needsUpdate = true;
           o.cone.visible = Math.abs(sw) > 1e-4;
-          // tilt arc from z to the spin; azimuth arc in the equator in the sense of turning
+          // tilt arc from z to the spin; azimuth arc in the equator from x, counter-clockwise
           o.thArc.set([c.x, c.y, c.z], [0, 0, 1], [cp, sp, 0], f.th, 0.42 * R, f.th > 1e-4 ? 1 : 0);
-          const phiShown = f.moves ? (k.sense > 0 ? mod(f.phi, TAU) : mod(-f.phi, TAU)) : 0;
-          o.phArc.set([c.x, c.y, c.z], [1, 0, 0], [0, k.sense, 0], phiShown, 0.5 * R, phiShown > 0.01 ? 1 : 0);
+          const phiShown = f.moves ? mod(f.phi, TAU) : 0;   // azimuth measured counter-clockwise from x, as its label
+          o.phArc.set([c.x, c.y, c.z], [1, 0, 0], [0, 1, 0], phiShown, 0.5 * R, phiShown > 0.01 ? 1 : 0);
           // the spin's shadow on the equator: where φ is read
           const foot = [c.x + R * f.st * cp, c.y + R * f.st * sp, c.z];
           const tp = [c.x + R * d.x, c.y + R * d.y, c.z + R * d.z];

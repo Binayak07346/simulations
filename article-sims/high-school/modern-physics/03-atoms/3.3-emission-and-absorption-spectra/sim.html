@@ -5843,22 +5843,23 @@ function recount(s, p) {
   else if (lo === 1) { s.absorbed = countEv(t, AB.cell); s.reemitted = countEv(t, AB.downEnd); }
   else s.passed = countEv(t, AB.land);
 }
-// the electron's energy (eV) at time t, and how far it bows aside on a return path
+// the electron's energy (eV) at time t: always an allowed level; a jump fades the dot out on one level and back in on the other
+const hop = (from, to, u) => ({ e: u < 0.5 ? from : to, side: 0, a: clamp(Math.abs(u - 0.5) * 4, 0, 1) });
 function dotE(t, p) {
   const { up, lo } = levels(p), Eu = levelEV(up), El = levelEV(lo), E1 = levelEV(1);
   const k = Math.floor(t / P), ph = t / P - k;
   if (p.mode !== 'absorption') {
     if (ph < EM.wait) return { e: Eu, side: 0 };
-    if (ph < EM.dropEnd) return { e: Eu + (El - Eu) * ease((ph - EM.wait) / (EM.dropEnd - EM.wait)), side: 0 };
+    if (ph < EM.dropEnd) return hop(Eu, El, (ph - EM.wait) / (EM.dropEnd - EM.wait));
     if (ph < EM.riseStart) return { e: El, side: 0 };
-    if (ph < EM.riseEnd) { const u = ease((ph - EM.riseStart) / (EM.riseEnd - EM.riseStart)); return { e: El + (Eu - El) * u, side: Math.sin(Math.PI * u) }; }
+    if (ph < EM.riseEnd) return hop(El, Eu, (ph - EM.riseStart) / (EM.riseEnd - EM.riseStart));
     return { e: Eu, side: 0 };
   }
   if (lo !== 1 || t <= 0) return { e: E1, side: 0 };
   if (ph < AB.cell) return { e: E1, side: 0 };
-  if (ph < AB.upEnd) return { e: E1 + (Eu - E1) * ease((ph - AB.cell) / (AB.upEnd - AB.cell)), side: 0 };
+  if (ph < AB.upEnd) return hop(E1, Eu, (ph - AB.cell) / (AB.upEnd - AB.cell));
   if (ph < AB.downStart) return { e: Eu, side: 0 };
-  if (ph < AB.downEnd) { const u = ease((ph - AB.downStart) / (AB.downEnd - AB.downStart)); return { e: Eu + (E1 - Eu) * u, side: Math.sin(Math.PI * u) }; }
+  if (ph < AB.downEnd) return hop(Eu, E1, (ph - AB.downStart) / (AB.downEnd - AB.downStart));
   return { e: E1, side: 0 };
 }
 
@@ -6019,7 +6020,9 @@ Kit.sim({
         }
       }
       const d = dotE(t, p), ex = xd - 34 * d.side, ey = Y(d.e);
+      ctx.save(); ctx.globalAlpha = d.a == null ? 1 : d.a;
       g.ball(ex, ey, 8, { color: 'primary', shadow: true });
+      ctx.restore();
       g.region('electron', { x: ex - 12, y: ey - 12, w: 24, h: 24 });
 
       // ---------- the bench: source, slit, grating ----------

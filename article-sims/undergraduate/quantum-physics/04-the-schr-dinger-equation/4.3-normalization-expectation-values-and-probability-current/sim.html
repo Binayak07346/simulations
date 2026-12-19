@@ -5762,7 +5762,14 @@ function Pat(p, t) {
 }
 function runEnd(p) {
   const { v0 } = speed(p.energy);
-  return v0 > 0 ? Math.max(8, Math.min(T_MAX, (XMAX + 1 - X0) / v0)) : T_MAX;
+  if (!(v0 > 0)) return T_MAX;
+  // end while the whole hump (centre + 2.5 widths) is still on the graph, so the area drawn is the total chance
+  const s0 = p.width, tau = 2 * s0 * s0 / D;
+  const edge = (t) => X0 + v0 * t + 2.5 * s0 * Math.sqrt(1 + (t / tau) * (t / tau));
+  if (edge(T_MAX) <= XMAX) return T_MAX;
+  let lo = 0, hi = T_MAX;
+  for (let k = 0; k < 60; k++) { const m = 0.5 * (lo + hi); if (edge(m) < XMAX) lo = m; else hi = m; }
+  return lo;
 }
 function peakTime(p, tEnd) {
   let best = -1, bt = 0; const n = 240;
@@ -5771,9 +5778,9 @@ function peakTime(p, tEnd) {
   for (let k = 0; k < 40; k++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (Pat(p, m1) < Pat(p, m2)) lo = m1; else hi = m2; }
   return 0.5 * (lo + hi);
 }
-// three fixed ranges, not one per width: inside each the peak height visibly follows Packet length
+// one fixed range for every packet length (the tallest peak, 1.33 per nm at 0.3 nm, fits), so heights compare across settings
 function yTop(p) {
-  return p.width < 0.425 ? 1.8 : p.width < 0.875 ? 1.2 : 0.6;
+  return 1.5;
 }
 // the arrows' one scale for every setting: the largest gate current over the controls' extremes
 const J_MAX = (() => {
@@ -5844,7 +5851,7 @@ Kit.sim({
       const v = g.view({ x0: XMIN, x1: XMAX, y0: 0, y1: Y1 }, rect);
       g.axes(v, {
         x: { step: 1, labels: [-6, -4, -2, 0, 2, 4, 6, 8, 10], title: 'position x (nm)', decimals: 0 },
-        y: { step: Y1 / 4, labels: [Y1 / 4, Y1 / 2, 3 * Y1 / 4, Y1], format: (y) => String(+y.toFixed(3)), title: 'chance per nm, |ψ|²' },
+        y: { step: 0.3, labels: [0.3, 0.6, 0.9, 1.2, 1.5], format: (y) => String(+y.toFixed(3)), title: 'chance per nm, |ψ|²' },
         frame: 'box', grid: false
       });
       const pk = packet(p, s.t), x1 = GATE1, x2 = GATE1 + p.stretch;

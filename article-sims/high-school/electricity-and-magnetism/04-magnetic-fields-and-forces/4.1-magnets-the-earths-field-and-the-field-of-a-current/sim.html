@@ -6001,8 +6001,9 @@ Kit.sim({
       const k2 = kit.k2, f = phys(p.current, p.height), ctx = g.ctx;
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });                 // the graph card is light in every setting
       const rect = g.inset(null, 12, 14, 12, 14);
-      const h = p.height, hx = Math.max(7, 1.8 * h + 2);
-      const v = g.view({ x0: -hx, x1: hx, y0: -0.4 * h - 1.5, y1: 2.1 * h + 1.5 }, rect, { equal: true });
+      const h = p.height;
+      // one fixed zoom for every height (2 to 20 cm): raising the wire moves it away from the needle
+      const v = g.view({ x0: -12, x1: 12, y0: -3.5, y1: 23.5 }, rect, { equal: true });
       const cx = v.x(0), cy = v.y(0), wy = v.y(h);
       const on = s.closed && p.current !== 0;
       const fade = s.closed ? clamp01((s.t - s.tClose) / 0.3) : 0;
@@ -6011,10 +6012,12 @@ Kit.sim({
       // field circles round the wire (clockwise for current away from us)
       if (on && fade > 0) {
         ctx.save(); ctx.beginPath(); ctx.rect(rect.x, rect.y, rect.w, rect.h); ctx.clip();
+        // B falls as 1/distance, so the circles' radii grow by a fixed ratio: the gaps widen away from the wire
         const radii = [h];
-        for (let r = 3; r <= 33; r += 3) if (Math.abs(r - h) > 1.2) radii.push(r);
+        for (let r = 1.5; r <= 45; r *= 1.4) if (Math.abs(Math.log(r / h)) > 0.1) radii.push(r);
         for (const r of radii) {
           const main = r === h;
+          if (!main && v.len(r) < 20) { withAlpha(g, fade * 0.4, () => { ctx.lineWidth = 1.2; g.circle(cx, wy, v.len(r), { color: 'secondary' }); }); continue; }
           withAlpha(g, fade * (main ? 0.95 : 0.4), () => {
             ctx.lineWidth = main ? 2 : 1.2;
             g.circle(cx, wy, v.len(r), { color: 'secondary' });
@@ -6071,11 +6074,11 @@ Kit.sim({
       g.line(dx, cy, dx, wy, { color: 'inkMid', width: 1.5 });
       g.line(dx - 5, cy, dx + 5, cy, { color: 'inkMid', width: 1.5 });
       g.line(dx - 5, wy, dx + 5, wy, { color: 'inkMid', width: 1.5 });
-      g.label((h % 1 ? h.toFixed(1) : h.toFixed(0)) + ' cm', dx - 6, (cy + wy) / 2, { size: 12, color: 'ink', anchor: 'e', backing: true });
+      g.label((h % 1 ? h.toFixed(1) : h.toFixed(0)) + ' cm', dx - 6, Math.min((cy + wy) / 2, cy - 18), { size: 12, color: 'ink', anchor: 'e', backing: true });
       g.region('height above the needle', { x: dx - 44, y: wy - 6, w: 50, h: cy - wy + 12 });
 
-      g.label('W', rect.x + 6, v.y(h), { size: 13, color: 'inkMid', anchor: 'w' });
-      g.label('E', rect.x + rect.w - 6, v.y(h), { size: 13, color: 'inkMid', anchor: 'e' });
+      g.label('W', rect.x + 6, rect.y + 0.45 * rect.h, { size: 13, color: 'inkMid', anchor: 'w' });
+      g.label('E', rect.x + rect.w - 6, rect.y + 0.45 * rect.h, { size: 13, color: 'inkMid', anchor: 'e' });
     },
   },
 });</script>

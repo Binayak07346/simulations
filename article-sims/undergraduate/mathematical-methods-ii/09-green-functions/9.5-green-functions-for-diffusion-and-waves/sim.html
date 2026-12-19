@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>Left: a slice through uniform rock (D = 1.4×10<sup>-6</sup> m<sup>2</sup>/s, κ = 3 W/(m·K)) with a buried heater and a thermometer probe at the probe distance; the orange glow is the temperature rise and the dashed circle its rms spread √(6Dt). Right: a slice through still open air (c = 340 m/s) with a small sound source and a microphone at the same distance; the violet shading is the pressure excess, drawn with a short finite pulse so the thin shell can be seen. Each panel has its own clock: the rock clock runs to 2.2 years, the air clock to 40 ms, over the same play time. The graph card: the thermometer's and the microphone's readings against time.</dd>
-  <dt>Controls</dt><dd>Source: Single flash (1 GJ of heat at once; one short bang) or Left on (a 100 W heater; a steady sound source). Probe distance moves the thermometer and the microphone together, 3 to 9 m from the sources. Changing either starts the run again from t = 0, paused; ▶ Play fires both sources.</dd>
+  <dt>Controls</dt><dd>Source: Single flash (1 GJ of heat at once; one short bang) or Left on (a 100 W heater; a pressure source switched on and held). Probe distance moves the thermometer and the microphone together, 3 to 9 m from the sources. Changing either starts the run again from t = 0, paused; ▶ Play fires both sources.</dd>
   <dt>Measured</dt><dd>All readings come from the closed forms: the heat kernel (Q/ρc)(4πDt)<sup>-3/2</sup>e<sup>-R<sup>2</sup>/4Dt</sup> or P/(4πκR)·erfc(R/√(4Dt)), and the retarded pressure, which is zero before R/c.</dd>
 </dl></div>
     </div>
@@ -1900,7 +1900,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Source</b></td><td>Fires both sources once (1 GJ of heat; one short bang), or switches both on and leaves them on (a 100 W heater; a steady sound source).</td><td>Single flash / Left on<br><small>opens on Single flash</small></td><td><button type="button" class="ps-loc" data-locate="#box-source" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Source</b></td><td>Fires both sources once (1 GJ of heat; one short bang), or switches both on and leaves them on (a 100 W heater; a pressure source switched on and held).</td><td>Single flash / Left on<br><small>opens on Single flash</small></td><td><button type="button" class="ps-loc" data-locate="#box-source" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Probe distance</b></td><td>Moves the thermometer and microphone together, 3 to 9 m from the sources.</td><td>3.0 m to 9.0 m, in 0.5 m steps<br><small>opens at 6.0 m</small></td><td><button type="button" class="ps-loc" data-locate="#box-distance" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Live values: Thermometer rise and Microphone pressure. The labels under the probes show the same readings.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Fires both sources and runs both clocks, or freezes them.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
@@ -5759,6 +5759,18 @@ function heatClock(tH) {
   return (tH / YEAR).toFixed(2) + ' years';
 }
 // a still label at a fixed spot with a dotted leader to the growing circle, along the line from the centre
+// the graph tops, one per quantity and source for every probe distance: the flash's heat peak at 6 m (0.159 K) sets its axis
+// (nearer peaks, up to 1.27 K at 3 m, are cut at the top and marked); the held rise (0.88 K) and pressure (2.0 Pa) fit from 3 m
+const Y_HEAT_FLASH = 0.2, Y_HEAT_ON = 1.0, Y_PRESS = 2.4;       // K, K, Pa
+// a trace cut at its axis top: two short slashes across the middle of the cut stretch
+function breakMark(g, v, fn, x0, x1, top) {
+  if (!(x1 > x0)) return;
+  let a = null, b = null;
+  for (let i = 0; i <= 600; i++) { const x = x0 + (x1 - x0) * i / 600; if (fn(x) > top) { if (a === null) a = x; b = x; } }
+  if (a === null) return;
+  const X = (v.x(a) + v.x(b)) / 2, Y = v.y(top);
+  for (const d of [-3, 3]) g.line(X + d - 3, Y + 6, X + d + 3, Y - 6, { color: 'ink', width: 1.6 });
+}
 function leaderLabel(g, text, Lx, Ly, cx, cy, rPx) {
   const dx = Lx - cx, dy = Ly - cy, dist = Math.hypot(dx, dy);
   if (rPx > 4 && rPx < dist - 14) {
@@ -5840,11 +5852,13 @@ Kit.sim({
       const pw = Math.max(v.len(0.18), 7), ph = pw * 2.6;
       g.line(px, 0, px, cy - ph / 2, { color: 'inkMid', width: 1.5 });
       k2.mat.paint(ctx, 'steel', { x: px - pw / 2, y: cy - ph / 2, w: pw, h: ph }, { shape: 'round', axis: 'v' });
-      const tag = '+' + f.tempRise.toFixed(3) + ' K' + (p.source === 'on' ? ' · ' + Math.round(f.pct) + '% of final' : '');
-      g.label(tag, px, cy + ph / 2 + 8, { size: 13, font: 'mono', color: 'ink', anchor: 'n', backing: true });
+      // the reading in one fixed place under the probe (the share of the final rise on a second line), clear of 'heater'
+      const tx = px - pw / 2 - 2, ty = cy + ph / 2 + 8;
+      g.label('+' + f.tempRise.toFixed(3) + ' K', tx, ty, { size: 13, font: 'mono', color: 'ink', anchor: 'nw', backing: true });
+      if (p.source === 'on') g.label(Math.round(f.pct) + '% of final', tx, ty + 21, { size: 13, font: 'mono', color: 'ink', anchor: 'nw', backing: true });
       const probeBox = { x: px - pw / 2, y: cy - ph / 2, w: pw, h: ph };
       k2.callout(g, 'thermometer at ' + p.distance.toFixed(1) + ' m', probeBox, { side: 'ne' });
-      g.region('thermometer', clipBox({ x: px - 80, y: cy - ph / 2 - 40, w: 160, h: ph + 74 }, g));
+      g.region('thermometer', clipBox({ x: px - 80, y: cy - ph / 2 - 40, w: 160, h: ph + 96 }, g));
       // the spread of the heat, labelled still, with a leader to the dashed circle
       leaderLabel(g, 'spread ' + f.rms.toFixed(1) + ' m', v.x(6.2), cy + v.len(5.8), cx, cy, rmsPx);
       // the rock clock
@@ -5892,11 +5906,13 @@ Kit.sim({
       g.line(px + mr + bw / 2, 0, px + mr + bw / 2, cy - bh / 2, { color: 'inkMid', width: 1.2 });
       k2.mat.paint(ctx, 'plastic', { x: px + mr * 0.6, y: cy - bh / 2, w: bw, h: bh }, { shape: 'round', axis: 'h', color: 'inkMid' });
       k2.mat.paint(ctx, 'steel', { x: px - mr, y: cy - mr, w: 2 * mr, h: 2 * mr }, { shape: 'circle' });
-      const tag = f.micPa.toFixed(2) + ' Pa' + (s.micArrived ? ' · heard at ' + (f.arriveS * 1000).toFixed(1) + ' ms' : '');
-      g.label(tag, px, cy + mr + 8, { size: 13, font: 'mono', color: 'ink', anchor: 'n', backing: true });
+      // the reading in one fixed place under the microphone (the arrival time on a second line), clear of 'sound source'
+      const tx = px - mr - 2, ty = cy + mr + 8;
+      g.label(f.micPa.toFixed(2) + ' Pa', tx, ty, { size: 13, font: 'mono', color: 'ink', anchor: 'nw', backing: true });
+      if (s.micArrived) g.label('heard at ' + (f.arriveS * 1000).toFixed(1) + ' ms', tx, ty + 21, { size: 13, font: 'mono', color: 'ink', anchor: 'nw', backing: true });
       const micBox = { x: px - mr, y: cy - mr, w: 2 * mr + bw, h: 2 * mr };
       k2.callout(g, 'microphone at ' + p.distance.toFixed(1) + ' m', micBox, { side: 'ne' });
-      g.region('microphone', clipBox({ x: px - 80, y: cy - mr - 40, w: 160 + bw, h: 2 * mr + 74 }, g));
+      g.region('microphone', clipBox({ x: px - 80, y: cy - mr - 40, w: 160 + bw, h: 2 * mr + 96 }, g));
       // the ring or front, labelled still with a leader
       leaderLabel(g, (p.source === 'flash' ? 'ring at ' : 'front at ') + f.front.toFixed(1) + ' m', v.x(6.2), cy + v.len(5.8), cx, cy, frontPx);
       // the air clock
@@ -5911,11 +5927,11 @@ Kit.sim({
       const L = 62, Rt = 16, T = 24, B = 48, GAP = 54;
       const hE = Math.max(40, (g.h - T - B - GAP) / 2), W = Math.max(60, g.w - L - Rt);
       const r1 = { x: L, y: T, w: W, h: hE }, r2 = { x: L, y: T + hE + GAP, w: W, h: hE };
-      const yH = niceCeil(1.2 * (mode === 'flash' ? f.peakK : f.finalK)), yS = niceCeil(1.2 * f.micMax);
+      const yH = mode === 'flash' ? Y_HEAT_FLASH : Y_HEAT_ON, yS = Y_PRESS;
       const xH = T_HEAT / YEAR, xS = T_SOUND * 1000;
       const v1 = g.view({ x0: 0, x1: xH, y0: 0, y1: yH }, r1), v2 = g.view({ x0: 0, x1: xS, y0: 0, y1: yS }, r2);
       g.axes(v1, { x: { step: 0.5, labels: 0.5, title: 'time (years)', decimals: 1 }, y: { labels: [0, yH / 2, yH], title: 'rise (K)', decimals: decOf(yH) } });
-      g.axes(v2, { x: { step: 10, labels: 10, title: 'time (ms)', decimals: 0 }, y: { labels: [0, yS / 2, yS], title: 'sound (Pa)', decimals: decOf(yS) } });
+      g.axes(v2, { x: { step: 10, labels: 10, title: 'time (ms)', decimals: 0 }, y: { labels: [0, yS / 2, yS], title: 'pressure excess (Pa)', decimals: decOf(yS) } });
       g.region('thermometer trace', { x: 6, y: r1.y, w: r1.w + L - 6, h: r1.h + 40 });
       g.region('microphone trace', { x: 6, y: r2.y, w: r2.w + L - 6, h: r2.h + 40 });
 
@@ -5926,7 +5942,8 @@ Kit.sim({
         const ku = (kept.s && isFinite(kept.s.u)) ? kept.s.u : U_END;
         const kH = ku / U_END * xH, kS = ku / U_END * xS;
         if (kH > 0) {
-          g.plot(v1, (x) => Math.min(yH * 1.05, heatT(kept.p.source, kept.p.distance, x * YEAR)), Object.assign({}, ks, { x0: 0, x1: kH, samplesPerPx: 3 }));
+          g.plot(v1, (x) => Math.min(yH, heatT(kept.p.source, kept.p.distance, x * YEAR)), Object.assign({}, ks, { x0: 0, x1: kH, samplesPerPx: 3 }));
+          breakMark(g, v1, (x) => heatT(kept.p.source, kept.p.distance, x * YEAR), 0, kH, yH);
           g.plot(v2, (x) => Math.min(yS * 1.05, soundP(kept.p.source, kept.p.distance, x / 1000)), Object.assign({}, ks, { x0: 0, x1: kS, samplesPerPx: 4 }));
         }
         if (g.drewKept) g.drewKept({ x: r1.x, y: r1.y, w: r1.w, h: r2.y + r2.h - r1.y });
@@ -5940,13 +5957,15 @@ Kit.sim({
       }
       // this run, drawn as it happens
       if (f.tH > 0) {
-        g.plot(v1, (x) => Math.min(yH * 1.05, heatT(mode, R, x * YEAR)), { x0: 0, x1: f.tH / YEAR, color: 'warm', width: 2.5, samplesPerPx: 3 });
+        g.plot(v1, (x) => Math.min(yH, heatT(mode, R, x * YEAR)), { x0: 0, x1: f.tH / YEAR, color: 'warm', width: 2.5, samplesPerPx: 3 });
+        breakMark(g, v1, (x) => heatT(mode, R, x * YEAR), 0, f.tH / YEAR, yH);
         g.plot(v2, (x) => Math.min(yS * 1.05, soundP(mode, R, x / 1000)), { x0: 0, x1: Math.max(1e-6, f.tS * 1000), color: 'secondary', width: 2.5, samplesPerPx: 4 });
       }
       // events, marked once they have happened
       if (mode === 'flash' && s.heatPeaked) {
-        g.dot(v1.x(f.tPeak / YEAR), v1.y(f.peakK), 5, 'warm');
-        g.label('peak', v1.x(f.tPeak / YEAR) + 6, v1.y(f.peakK) - 2, { size: 12, color: 'ink', anchor: 'sw' });
+        const yPk = Math.min(f.peakK, yH);
+        g.dot(v1.x(f.tPeak / YEAR), v1.y(yPk), 5, 'warm');
+        g.label('peak', v1.x(f.tPeak / YEAR) + 6, v1.y(yPk) - (f.peakK > yH ? 7 : 2), { size: 12, color: 'ink', anchor: 'sw' });
       }
       if (mode === 'on' && s.halfReached) {
         g.dot(v1.x(f.tHalf / YEAR), v1.y(f.finalK / 2), 5, 'warm');
@@ -5959,7 +5978,7 @@ Kit.sim({
         g.label(mode === 'flash' ? 'click' : 'arrives', v2.x(te * 1000) + 6, v2.y(pe) - 2, { size: 12, color: 'ink', anchor: 'sw' });
       }
       // the present instant on each trace
-      g.dot(v1.x(f.tH / YEAR), v1.y(Math.min(f.tempRise, yH * 1.05)), 4, 'warm', true);
+      g.dot(v1.x(f.tH / YEAR), v1.y(Math.min(f.tempRise, yH)), 4, 'warm', true);
       g.dot(v2.x(f.tS * 1000), v2.y(Math.min(f.micPa, yS * 1.05)), 4, 'secondary', true);
     },
   },

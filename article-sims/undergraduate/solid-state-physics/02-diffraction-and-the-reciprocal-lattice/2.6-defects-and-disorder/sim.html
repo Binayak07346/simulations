@@ -1886,7 +1886,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip ps-dash dw-c-gr" style="border-color:#5b6b80"></i><b>Gray dashed trace</b>: the intensity from atoms sitting exactly on their sites.</li>
 <li><i class="ps-chip dw-c-bl" style="border-color:#1d4ed8"></i><b>Blue trace</b>: the running average for the disordered row, divided by N², so a perfect reflection reads 1. The blue numbers on its peaks are their heights above the background.</li>
 <li><i class="ps-chip ps-dash dw-c-ink" style="border-color:#334155"></i><b>Thin dashed line</b>: the smooth background between the reflections.</li>
-<li><i class="ps-chip ps-box"></i><b>Peak height vs jiggle</b> card: the dimming of the three orders against the jiggle, with a dot at your setting.</li>
+<li><i class="ps-chip ps-box"></i><b>Debye–Waller factor vs jiggle</b> card: the dimming of the three orders against the jiggle, with a dot at your setting.</li>
 </ul>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Run the row as it opens: 12 atoms jiggling by 8 % of a. <span class="ps-watch">Watch for: the atoms jiggling about their rings while the blue trace builds up over the gray dashed one.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
@@ -1972,7 +1972,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">One snapshot, same six displacements. Gray dashed: the sum for a still row.</div>
 </div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Jiggle the 12 atoms by 12 % of a. <span class="ps-watch">Watch for: the third blue peak almost gone (0.01) while the first keeps 0.57, each in its gray peak’s place.</span></div><button type="button" class="shell-btn seesim" data-show="jiggle" data-live="First reflection strength=#ro-h1|Second reflection strength=#ro-h2|Third reflection strength=#ro-h3">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The dimming of all three orders against the jiggle, at 8 % of a. <span class="ps-watch">Watch for: on the Peak height vs jiggle card, the three dots at 0.78, 0.36 and 0.10, the third curve falling fastest.</span></div><button type="button" class="shell-btn seesim" data-show="graph">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The dimming of all three orders against the jiggle, at 8 % of a. <span class="ps-watch">Watch for: on the Debye–Waller factor vs jiggle card, the three dots at 0.78, 0.36 and 0.10, the third curve falling fastest.</span></div><button type="button" class="shell-btn seesim" data-show="graph">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · THE BACKGROUND ============ -->
@@ -2067,7 +2067,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>Set 8 % jiggle and 50 % vacant sites, and check the first reflection strength against 0.78 × 0.25.</li>
 <li>At 12 % jiggle, switch between 12 and 40 atoms and compare the width bracket with the gray peak.</li>
-<li>Raise the jiggle in steps and follow the three dots on the Peak height vs jiggle card.</li>
+<li>Raise the jiggle in steps and follow the three dots on the Debye–Waller factor vs jiggle card.</li>
 </ul>
 </section>
 
@@ -2115,7 +2115,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 <div class="plot-box" id="panel-dimming" data-place="float">
-  <div class="plot-title">Peak height vs jiggle<span class="plot-inline">e<sup>−G²u²</sup> against u<sub>rms</sub>/a</span></div>
+  <div class="plot-title">Debye–Waller factor vs jiggle<span class="plot-inline">e<sup>−G²u²</sup> against u<sub>rms</sub>/a</span></div>
   <div class="kit-stage" id="stage-dimming"><canvas id="dimming"></canvas></div>
 </div>
 
@@ -2143,7 +2143,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Atom row and detector</option><option value="panel-dimming">Peak height vs jiggle</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-scene">Atom row and detector</option><option value="panel-dimming">Debye–Waller factor vs jiggle</option></select>
 </div>
 
 
@@ -5753,7 +5753,9 @@ function gauss(o) { let a = rnd(o); if (a < 1e-12) a = 1e-12; return Math.sqrt(-
 function shownDisp(s, j, t) {
   const w = s.jig[j]; let sum = 0;
   for (let m = 0; m < w.length; m++) sum += w[m][1] * Math.sin(w[m][0] * t);
-  return s.u * Math.SQRT1_2 * sum;                       // √(2/4) · Σ of four unit sines → rms u
+  const d = s.u * Math.SQRT1_2 * sum, ad = Math.abs(d);  // √(2/4) · Σ of four unit sines → rms u
+  // drawn only: unchanged up to 0.15 a, then eased towards 0.27 a, so each atom stays inside its own site ring
+  return ad <= 0.15 ? d : Math.sign(d) * (0.15 + 0.12 * Math.tanh((ad - 0.15) / 0.12));
 }
 
 function avgAt(s, i) { return s.samples > 0 ? s.sum[i] / (s.samples * s.N * s.N) : 0; }
@@ -5926,8 +5928,21 @@ Kit.sim({
         g.series(v, XS, ys, { color: 'blue', width: 2.5 });
         if (!TU.hideHeights) {
           for (let n = 1; n <= 3; n++) {
-            const top = Math.max(0.08, ph.heights[n - 1] + ph.diffuse(n));
-            g.label(ph.heights[n - 1].toFixed(2), v.x(n) + 6, v.y(top) - 3, { anchor: 'sw', size: 13, color: 'blue', font: 'mono', backing: true });
+            const bg = ph.diffuse(n), pk = ph.heights[n - 1] + bg;
+            const yB = v.y(bg), yT = v.y(pk);
+            if (yB - yT >= 18) {
+              // height bar beside the peak: from the background line up to the peak's top
+              const bx = Math.min(v.x(n + 1 / N) + 4, v.x(n) + 40);
+              g.line(v.x(n), yT, bx + 4, yT, { color: 'blue', width: 1, dash: [3, 3], alpha: 0.7 });
+              g.line(v.x(n), yB, bx + 4, yB, { color: 'blue', width: 1, dash: [3, 3], alpha: 0.7 });
+              g.line(bx, yT, bx, yB, { color: 'blue', width: 1.5 });
+              g.line(bx - 4, yT, bx + 4, yT, { color: 'blue', width: 1.5 });
+              g.line(bx - 4, yB, bx + 4, yB, { color: 'blue', width: 1.5 });
+              g.label(ph.heights[n - 1].toFixed(2), bx + 6, 0.5 * (yT + yB), { anchor: 'w', size: 13, color: 'blue', font: 'mono', backing: true });
+            } else {
+              const top = Math.max(0.08, pk);
+              g.label(ph.heights[n - 1].toFixed(2), v.x(n) + 6, v.y(top) - 3, { anchor: 'sw', size: 13, color: 'blue', font: 'mono', backing: true });
+            }
           }
         }
       }
@@ -7737,7 +7752,7 @@ html[data-theme="light"] .phys-art .ps-chip.dw-c-ink, body.light-theme .phys-art
     "setup": { msg: "The opening row: <b>12 atoms</b> jiggling by <b>8 % of a</b>, no empty sites.", scene: {"displacement":8,"vacancy":"0","atoms":"12","launch":true}, run() { view('scene'); } },
     "perfect": { msg: "A perfect row: <b>no jiggle</b>, <b>no empty sites</b>, 12 atoms.", scene: {"displacement":0,"vacancy":"0","atoms":"12","launch":true}, run() { view('scene'); } },
     "jiggle": { msg: "Jiggle set to <b>12 % of a</b>, no empty sites, 12 atoms.", scene: {"displacement":12,"vacancy":"0","atoms":"12","launch":true}, run() { view('scene'); } },
-    "graph": { msg: "Jiggle at <b>8 % of a</b>: the Peak height vs jiggle card marks all three orders.", scene: {"displacement":8,"vacancy":"0","atoms":"12","launch":true}, run() { view('dimming'); } },
+    "graph": { msg: "Jiggle at <b>8 % of a</b>: the Debye–Waller factor vs jiggle card marks all three orders.", scene: {"displacement":8,"vacancy":"0","atoms":"12","launch":true}, run() { view('dimming'); } },
     "background": { msg: "A hard jiggle: <b>20 % of a</b>, no empty sites, 12 atoms.", scene: {"displacement":20,"vacancy":"0","atoms":"12","launch":true}, run() { view('scene'); } },
     "vacancy": { msg: "Still atoms with <b>20 % of the sites empty</b>, 12 atoms.", scene: {"displacement":0,"vacancy":"20","atoms":"12","launch":true}, run() { view('scene'); } },
     "width": { msg: "Jiggle at <b>12 % of a</b> with <b>40 atoms</b> in the row.", scene: {"displacement":12,"vacancy":"0","atoms":"40","launch":true}, run() { view('scene'); } }

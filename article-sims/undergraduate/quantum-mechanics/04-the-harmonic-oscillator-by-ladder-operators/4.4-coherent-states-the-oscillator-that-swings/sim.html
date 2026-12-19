@@ -5868,7 +5868,7 @@ Kit.sim({
     poisson(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const r = g.inset(null, 14, 14, 46, 62);
-      const top = q.chartTop, step = q.chartStep;
+      const top = 0.5, step = 0.1;   // one fixed chance axis for every |α|; a taller bar is capped with a break mark
       const v = g.view({ x0: -0.8, x1: N_MAX + 0.8, y0: 0, y1: top }, r);
       const ylabels = [];
       for (let y = 0; y <= top + 1e-9; y += step) ylabels.push(Math.round(y * 100) / 100);
@@ -5883,6 +5883,12 @@ Kit.sim({
         if (P < 2e-4) continue;
         const x0 = v.x(n - 0.36), x1 = v.x(n + 0.36);
         g.rect(x0, v.y(P), x1 - x0, v.y(0) - v.y(P), { fill: 'series1' });
+        if (pois(n, nbar) > top) {
+          const yg = v.y(top) + 7;
+          g.rect(x0 - 3, yg - 2, x1 - x0 + 6, 5, { fill: PAL.card });
+          g.line(x0 - 4, yg - 1, x1 + 4, yg - 5, { color: 'ink', width: 1.5 });
+          g.line(x0 - 4, yg + 5, x1 + 4, yg + 1, { color: 'ink', width: 1.5 });
+        }
       }
 
       // a kept run: faint outlines, shifted a little to the right
@@ -5906,7 +5912,7 @@ Kit.sim({
       g.region('mean count marker', { x: XM - 6, y: v.y(top * 0.96), w: 12, h: v.y(0) - v.y(top * 0.96) });
 
       // the spread: a bracket from mean − |α| to mean + |α|
-      const yb = v.y(Math.min(top * 0.9, q.pmax * 1.12)), xa = v.x(nbar - a), xb = v.x(nbar + a);
+      const yb = v.y(Math.min(top * 0.8, q.pmax * 1.12)), xa = v.x(nbar - a), xb = v.x(nbar + a);
       g.line(xa, yb, xb, yb, { color: 'ink', width: 2 });
       g.line(xa, yb - 5, xa, yb + 5, { color: 'ink', width: 2 });
       g.line(xb, yb - 5, xb, yb + 5, { color: 'ink', width: 2 });

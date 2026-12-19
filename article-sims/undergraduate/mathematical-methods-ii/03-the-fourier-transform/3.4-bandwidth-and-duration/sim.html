@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A cross-section of soft tissue with depth running left to right. The probe sits on the skin at the left. Two thin boundaries lie near the right, with their gap marked, and a depth ruler in mm runs below. The upper lane carries the click going out, a Gaussian burst on a 5.00 MHz carrier. The two lower lanes carry the echoes from the near and the far boundary. Beside the probe is the band the click needs. The strip below is the echo trace: received intensity against time, with brackets for the echo separation and the click length, and a resolved or merged tag. The graph card shows the click's energy spectrum from 2 to 8 MHz, with its full width at half maximum bracketed.</dd>
-  <dt>Controls</dt><dd>Time sets the click's duration, the full width at half maximum of its intensity, from 0.0002 to 0.0016 ms (0.20 to 1.60 μs). Boundary spacing sets the gap d between the boundaries, from 0.25 to 1.00 mm. Changing either one returns the run to its start, where it waits for ▶ Play.</dd>
+  <dt>Controls</dt><dd>Click duration sets the click's duration, the full width at half maximum of its intensity, from 0.20 to 1.60 μs. Boundary spacing sets the gap d between the boundaries, from 0.25 to 1.00 mm. Changing either one returns the run to its start, where it waits for ▶ Play.</dd>
   <dt>Measured</dt><dd>The sound speed is 1.54 km/s and the near boundary sits 3.50 mm deep. The echo separation is 2d/c. The band is the full width at half maximum of the energy spectrum, 0.441 divided by the click length. Each echo on the trace is scaled so its own peak is 1, and the trace adds their intensity envelopes. The tag reads resolved when the click length is no longer than the echo separation, both rounded to 0.01 μs.</dd>
 </dl></div>
     </div>
@@ -1909,9 +1909,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Time</b></td><td>The click’s duration at half its peak intensity (FWHM<sub>t</sub>). 0.001 ms = 1 μs.</td><td>0.00020–0.00160 ms (0.20–1.60 μs)<br><small>opens at 0.00065 ms</small></td><td><button type="button" class="ps-loc" data-locate="#box-clickTime" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Click duration</b></td><td>The click’s duration at half its peak intensity (FWHM<sub>t</sub>).</td><td>0.20–1.60 μs<br><small>opens at 0.65 μs</small></td><td><button type="button" class="ps-loc" data-locate="#box-clickTime" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Boundary spacing</b></td><td>The gap d between the two tissue boundaries.</td><td>0.25–1.00 mm<br><small>opens at 0.50 mm</small></td><td><button type="button" class="ps-loc" data-locate="#box-spacing" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Frequency band needed (MHz) and Time between echoes (ms).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: Frequency band needed (MHz) and Time between echoes (μs).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Sends the click, or freezes the run. Moving either slider returns the run to its start, waiting for Play.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the run plays on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
@@ -1998,7 +1998,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>1.00 mm</td><td>1.30 μs</td></tr>
 </tbody></table>
 <p class="ps-p">This time depends only on the spacing, not on the click. The click decides how wide each echo is. Both echoes are drawn the same size, and the trace adds their intensities, ignoring interference between their carriers.</p>
-<p class="ps-note">The Time between echoes readout shows these in ms: 0.65 μs = 0.00065 ms.</p>
+<p class="ps-note">The Time between echoes readout shows this gap in μs.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Boundaries 1.00 mm apart, click at its opening 0.65 μs. <span class="ps-watch">Watch for: two separate peaks on the echo trace, and the blue bracket reading 1.30 μs.</span></div><button type="button" class="shell-btn seesim" data-show="echoes" data-live="Time between echoes=#ro-gap">▶ Show me in the sim</button></div>
 </section>
 
@@ -2070,7 +2070,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
 <li>Set the spacing to 0.75 mm and find the longest click that still reads resolved. Compare it with 2d/c.</li>
-<li>Drag Time from end to end. Multiply the click duration in μs by Frequency band needed each time, and check the product stays near 0.441.</li>
+<li>Drag Click duration from end to end. Multiply the click duration in μs by Frequency band needed each time, and check the product stays near 0.441.</li>
 </ul>
 </section>
 
@@ -2135,9 +2135,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-clickTime">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Time</span><span class="slider-val" id="p-clickTime-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-clickTime" min="0.0002" max="0.0016" step="0.00001" value="0.00065" aria-label="Time"></div>
-  <div class="control-range"><span id="p-clickTime-min">0.0002</span><span id="p-clickTime-max">0.0016</span></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Click duration</span><span class="slider-val" id="p-clickTime-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-clickTime" min="0.2" max="1.6" step="0.01" value="0.65" aria-label="Click duration"></div>
+  <div class="control-range"><span id="p-clickTime-min">0.2</span><span id="p-clickTime-max">1.6</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-spacing">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Boundary spacing</span><span class="slider-val" id="p-spacing-val">—</span></div>
@@ -5713,7 +5713,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Ultrasound Click Bandwidth","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"clickTime","type":"slider","label":"Time","quantity":"time","min":0.0002,"max":0.0016,"step":0.00001,"default":0.00065,"decimals":5,"unit":"ms","help":"Sets the click's duration at half intensity, 0.20 to 1.60 μs.","group":"The click","info":"Sets how long the click lasts","domId":"p-clickTime"},{"id":"spacing","type":"slider","label":"Boundary spacing","quantity":"distance","min":0.25,"max":1,"step":0.01,"default":0.5,"decimals":2,"unit":"mm","help":"Sets the gap between the two tissue boundaries, 0.25 to 1.00 mm.","group":"The tissue","info":"Moves the two boundaries apart or together","domId":"p-spacing"}],"readouts":[{"id":"band","label":"Frequency band needed","key":"bandMHz","decimals":2,"unit":"MHz","highlight":true,"domId":"ro-band","rowId":"row-band"},{"id":"gap","label":"Time between echoes","key":"echoGapMs","decimals":5,"unit":"ms","domId":"ro-gap","rowId":"row-gap"},{"id":"click","label":"Click duration","key":"clickMs","decimals":5,"unit":"ms","from":2,"domId":"ro-click","rowId":"row-click"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"trace","aspect":null},{"id":"spectrum","aspect":null}],"stage":[],"steps":[{"set":{"clickTime":0.00065,"spacing":0.5},"restart":true,"pause":true},{"set":{"clickTime":0.00065,"spacing":0.5},"restart":true,"pause":true},{"set":{"clickTime":0.00065,"spacing":0.5},"pause":true,"try":["clickTime"]},{"set":{}},{"set":{"clickTime":0.00065,"spacing":0.5},"restart":true,"pause":true},{"set":{"clickTime":0.00065,"spacing":0.25},"restart":true,"pause":true,"try":["play","clickTime"]},{"set":{}},{"set":{}}],"audit":null,"tutor":[{"id":"hideSpectrum","type":"toggle","default":false,"what":"hides the spectrum peak and its width bracket on the graph card"},{"id":"hideVerdict","type":"toggle","default":false,"what":"hides the resolved or merged tag on the echo trace"}],"keep":{"canvas":"spectrum","readouts":["band"]},"parts":[{"name":"soft tissue","label":"soft tissue","what":"A sideways cross-section of uniform soft tissue, with depth from the skin running left to right."},{"name":"near boundary","label":"near boundary","what":"The first thin tissue boundary, which reflects a fainter copy of the click back to the probe."},{"name":"far boundary","label":"far boundary","what":"The second thin tissue boundary, just deeper than the first, which sends back its own fainter echo."},{"name":"boundary gap","label":"boundary gap","what":"The marked distance between the two tissue boundaries, which sets how far apart their echoes return."},{"name":"click","label":"click","what":"The ultrasound click, a Gaussian wave packet on a 5 MHz carrier whose length matches its duration."},{"name":"echoes","label":"echoes","what":"The two fainter echo packets reflected from the boundaries, travelling back toward the probe."},{"name":"probe","label":"probe","what":"The ultrasound probe on the skin at the left, which emits the click and receives the echoes."},{"name":"bandwidth labels","label":"bandwidth labels","what":"Labels beside the probe giving the frequency band the click needs and the fixed time-bandwidth products."},{"name":"depth ruler","label":"depth ruler","what":"A ruler along the tissue showing depth measured from the skin."},{"name":"echo trace","label":"echo trace","what":"The scanner's oscilloscope-style plot of received echo intensity against time, showing one hump or two peaks."},{"name":"echo gap bracket","label":"echo gap bracket","what":"A bracket on the trace marking the time between the two echoes, the round-trip delay 2d/c."},{"name":"click length bracket","label":"click length bracket","what":"A bracket on the trace marking the click's duration at half intensity, for comparison with the echo gap."},{"name":"verdict tag","label":"verdict tag","what":"A tag on the trace saying whether the two echoes are resolved or merged."},{"name":"spectrum","label":"spectrum","what":"The click's energy spectrum from 2 to 8 MHz, a Gaussian peak showing which frequencies it contains."},{"name":"carrier frequency","label":"carrier frequency","what":"The marked 5 MHz carrier frequency at the centre of the spectrum peak."},{"name":"band width bracket","label":"bandwidth bracket","what":"A bracket across the spectrum peak at half maximum, marking the width of the click's frequency band."}],"state":[{"key":"tUs","meaning":"elapsed time since the click was emitted","unit":"μs"},{"key":"clickUs","meaning":"click duration at half intensity (FWHM_t)","unit":"μs"},{"key":"echoGapUs","meaning":"time between the two echoes, 2d/c","unit":"μs"},{"key":"bandMHz","meaning":"frequency bandwidth of the click at half maximum (FWHM_ν)","unit":"MHz"},{"key":"clickMs","meaning":"click duration at half intensity (FWHM_t)","unit":"ms"},{"key":"echoGapMs","meaning":"time between the two echoes, 2d/c","unit":"ms"},{"key":"productFWHM","meaning":"product of click duration and bandwidth, FWHM_t × FWHM_ν","unit":""},{"key":"productRms","meaning":"rms time-bandwidth product Δt·Δω","unit":""},{"key":"cycles","meaning":"number of carrier cycles within the click duration","unit":""},{"key":"clickLengthMm","meaning":"spatial length of the click in tissue","unit":"mm"},{"key":"resolved","meaning":"whether the two echoes are resolved (click duration at most echo gap)","unit":""},{"key":"verdict","meaning":"resolution verdict, resolved or merged","unit":""},{"key":"verdictShown","meaning":"whether the verdict tag is currently displayed","unit":""},{"key":"dipPercent","meaning":"depth of the dip between the two echo peaks on the trace","unit":"%"},{"key":"dipShown","meaning":"dip between echoes as displayed in the readout","unit":"%"},{"key":"echoesReceived","meaning":"number of echoes that have reached the probe","unit":""},{"key":"runEnded","meaning":"whether the click's round trip has finished","unit":""},{"key":"traceNow","meaning":"received echo intensity on the trace at the current moment","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Ultrasound Click Bandwidth","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"clickTime","type":"slider","label":"Click duration","quantity":"time","min":0.2,"max":1.6,"step":0.01,"default":0.65,"decimals":2,"unit":"μs","help":"Sets the click's duration at half intensity, 0.20 to 1.60 μs.","group":"The click","info":"Sets how long the click lasts","domId":"p-clickTime"},{"id":"spacing","type":"slider","label":"Boundary spacing","quantity":"distance","min":0.25,"max":1,"step":0.01,"default":0.5,"decimals":2,"unit":"mm","help":"Sets the gap between the two tissue boundaries, 0.25 to 1.00 mm.","group":"The tissue","info":"Moves the two boundaries apart or together","domId":"p-spacing"}],"readouts":[{"id":"band","label":"Frequency band needed","key":"bandMHz","decimals":2,"unit":"MHz","highlight":true,"domId":"ro-band","rowId":"row-band"},{"id":"gap","label":"Time between echoes","key":"echoGapUs","decimals":2,"unit":"μs","domId":"ro-gap","rowId":"row-gap"},{"id":"click","label":"Click duration","key":"clickUs","decimals":2,"unit":"μs","from":2,"domId":"ro-click","rowId":"row-click"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"trace","aspect":null},{"id":"spectrum","aspect":null}],"stage":[],"steps":[{"set":{"clickTime":0.65,"spacing":0.5},"restart":true,"pause":true},{"set":{"clickTime":0.65,"spacing":0.5},"restart":true,"pause":true},{"set":{"clickTime":0.65,"spacing":0.5},"pause":true,"try":["clickTime"]},{"set":{}},{"set":{"clickTime":0.65,"spacing":0.5},"restart":true,"pause":true},{"set":{"clickTime":0.65,"spacing":0.25},"restart":true,"pause":true,"try":["play","clickTime"]},{"set":{}},{"set":{}}],"audit":null,"tutor":[{"id":"hideSpectrum","type":"toggle","default":false,"what":"hides the spectrum peak and its width bracket on the graph card"},{"id":"hideVerdict","type":"toggle","default":false,"what":"hides the resolved or merged tag on the echo trace"}],"keep":{"canvas":"spectrum","readouts":["band"]},"parts":[{"name":"soft tissue","label":"soft tissue","what":"A sideways cross-section of uniform soft tissue, with depth from the skin running left to right."},{"name":"near boundary","label":"near boundary","what":"The first thin tissue boundary, which reflects a fainter copy of the click back to the probe."},{"name":"far boundary","label":"far boundary","what":"The second thin tissue boundary, just deeper than the first, which sends back its own fainter echo."},{"name":"boundary gap","label":"boundary gap","what":"The marked distance between the two tissue boundaries, which sets how far apart their echoes return."},{"name":"click","label":"click","what":"The ultrasound click, a Gaussian wave packet on a 5 MHz carrier whose length matches its duration."},{"name":"echoes","label":"echoes","what":"The two fainter echo packets reflected from the boundaries, travelling back toward the probe."},{"name":"probe","label":"probe","what":"The ultrasound probe on the skin at the left, which emits the click and receives the echoes."},{"name":"bandwidth labels","label":"bandwidth labels","what":"Labels beside the probe giving the frequency band the click needs and the fixed time-bandwidth products."},{"name":"depth ruler","label":"depth ruler","what":"A ruler along the tissue showing depth measured from the skin."},{"name":"echo trace","label":"echo trace","what":"The scanner's oscilloscope-style plot of received echo intensity against time, showing one hump or two peaks."},{"name":"echo gap bracket","label":"echo gap bracket","what":"A bracket on the trace marking the time between the two echoes, the round-trip delay 2d/c."},{"name":"click length bracket","label":"click length bracket","what":"A bracket on the trace marking the click's duration at half intensity, for comparison with the echo gap."},{"name":"verdict tag","label":"verdict tag","what":"A tag on the trace saying whether the two echoes are resolved or merged."},{"name":"spectrum","label":"spectrum","what":"The click's energy spectrum from 2 to 8 MHz, a Gaussian peak showing which frequencies it contains."},{"name":"carrier frequency","label":"carrier frequency","what":"The marked 5 MHz carrier frequency at the centre of the spectrum peak."},{"name":"band width bracket","label":"bandwidth bracket","what":"A bracket across the spectrum peak at half maximum, marking the width of the click's frequency band."}],"state":[{"key":"tUs","meaning":"elapsed time since the click was emitted","unit":"μs"},{"key":"clickUs","meaning":"click duration at half intensity (FWHM_t)","unit":"μs"},{"key":"echoGapUs","meaning":"time between the two echoes, 2d/c","unit":"μs"},{"key":"bandMHz","meaning":"frequency bandwidth of the click at half maximum (FWHM_ν)","unit":"MHz"},{"key":"clickMs","meaning":"click duration at half intensity (FWHM_t)","unit":"ms"},{"key":"echoGapMs","meaning":"time between the two echoes, 2d/c","unit":"ms"},{"key":"productFWHM","meaning":"product of click duration and bandwidth, FWHM_t × FWHM_ν","unit":""},{"key":"productRms","meaning":"rms time-bandwidth product Δt·Δω","unit":""},{"key":"cycles","meaning":"number of carrier cycles within the click duration","unit":""},{"key":"clickLengthMm","meaning":"spatial length of the click in tissue","unit":"mm"},{"key":"resolved","meaning":"whether the two echoes are resolved (click duration at most echo gap)","unit":""},{"key":"verdict","meaning":"resolution verdict, resolved or merged","unit":""},{"key":"verdictShown","meaning":"whether the verdict tag is currently displayed","unit":""},{"key":"dipPercent","meaning":"depth of the dip between the two echo peaks on the trace","unit":"%"},{"key":"dipShown","meaning":"dip between echoes as displayed in the readout","unit":"%"},{"key":"echoesReceived","meaning":"number of echoes that have reached the probe","unit":""},{"key":"runEnded","meaning":"whether the click's round trip has finished","unit":""},{"key":"traceNow","meaning":"received echo intensity on the trace at the current moment","unit":""}]};
 // Ultrasound click: a Gaussian burst on a 5 MHz carrier, two partially reflecting boundaries, the echo trace and the spectrum.
 // Units: time in μs, depth in mm, frequency in MHz (cycles per μs), speed in mm/μs (1.54 mm/μs = 1.54 km/s).
 const F0 = 5.0;                                  // carrier, MHz
@@ -5729,9 +5729,9 @@ const CELLS = (() => {                           // fixed texture of the tissue 
   const out = []; for (let i = 0; i < 90; i++) out.push([0.3 + rnd() * 10, 0.15 + rnd() * 2.3, 0.07 + rnd() * 0.11]); return out;
 })();
 
-// THE PHYSICS, in one place: click duration (ms) and boundary spacing (mm) -> every quantity drawn and read out.
-function phys(clickMs, spacingMm) {
-  const tau = clickMs * 1000;                    // FWHM of the intensity, μs
+// THE PHYSICS, in one place: click duration (μs) and boundary spacing (mm) -> every quantity drawn and read out.
+function phys(clickUs, spacingMm) {
+  const tau = clickUs;                           // FWHM of the intensity, μs
   const sig = tau / KF;                          // σ_t of the intensity envelope exp(−t²/2σ²)
   const sigA = Math.SQRT2 * sig;                 // σ of the amplitude envelope exp(−t²/4σ²)
   const sigNu = 1 / (4 * Math.PI * sig);         // σ_ν of the energy spectrum, MHz
@@ -6299,7 +6299,7 @@ const cgSteps = [
   {
     sel: "#box-clickTime",
     mode: "hide",
-    title: "Time",
+    title: "Click duration",
     text: "Sets the click's duration at half intensity, 0.20 to 1.60 μs."
   },
   {
@@ -6513,7 +6513,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets the click to about half its starting length.", scene: {"clickTime":0.00033}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-spectrum"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the click to about half its starting length.", scene: {"clickTime":0.33}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "panel-spectrum"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"probe","label":"the probe on the skin"},null,{"target":"spectrum","region":"band width bracket","label":"the width of the band"},{"target":"scene","region":"bandwidth labels","label":"the fixed products"},null,{"target":"trace","region":"echo trace","label":"the echo trace"},{"target":"trace","region":"echo gap bracket","label":"the echo separation"},{"target":"scene","region":"bandwidth labels","label":"the fixed products"}];</script>
 <script>
@@ -7664,7 +7664,7 @@ html[data-theme="light"] .ps-chip.us-k-nt, body.light-theme .ps-chip.us-k-nt{bor
 <script>
 (function(){
   'use strict';
-  var DEF = { clickTime: 0.00065, spacing: 0.5 };
+  var DEF = { clickTime: 0.65, spacing: 0.5 };
   function cur(id){
     var k = window.__kit;
     if (k && k.p && typeof k.p[id] === 'number' && isFinite(k.p[id])) return k.p[id];
@@ -7692,22 +7692,22 @@ html[data-theme="light"] .ps-chip.us-k-nt, body.light-theme .ps-chip.us-k-nt{bor
     },
     half: {
       msg: 'The click is now <b>0.33 \u03bcs</b> long, about half its opening 0.65 \u03bcs.',
-      get scene(){ return { clickTime: 0.00033, spacing: cur('spacing') }; },
+      get scene(){ return { clickTime: 0.33, spacing: cur('spacing') }; },
       run(){ view('spectrum'); }
     },
     echoes: {
       msg: 'Boundaries <b>1.00 mm</b> apart, click at its opening <b>0.65 \u03bcs</b>.',
-      scene: { clickTime: 0.00065, spacing: 1.0 },
+      scene: { clickTime: 0.65, spacing: 1.0 },
       run(){ view('trace'); playSoon(); }
     },
     merge: {
       msg: 'Boundaries <b>0.25 mm</b> apart, click still <b>0.65 \u03bcs</b>.',
-      scene: { clickTime: 0.00065, spacing: 0.25 },
+      scene: { clickTime: 0.65, spacing: 0.25 },
       run(){ view('trace'); playSoon(); }
     },
     rescue: {
       msg: 'Boundaries <b>0.25 mm</b> apart, click cut to <b>0.32 \u03bcs</b>.',
-      scene: { clickTime: 0.00032, spacing: 0.25 },
+      scene: { clickTime: 0.32, spacing: 0.25 },
       run(){ view('trace'); playSoon(); }
     }
   };

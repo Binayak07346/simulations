@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A crate on a level floor, pulled by a person through a rope and an in-line spring scale. Thick arrows on the crate show the pull (blue), the friction from the floor (teal), the normal force (orange) and the weight (black). The floor has a metre scale that scrolls once the crate slides. The graph card plots friction against pull as the run goes, with the static limit as a dashed line.</dd>
-  <dt>Controls</dt><dd>Surfaces picks the crate's base and the floor, which sets the coefficients μ<sub>s</sub> and μ<sub>k</sub>. Mass sets the crate's mass, 10 to 60 kg. Changing either one starts the run again, paused. Force is the pull on the rope, 0 to 600 N. If it starts at zero, ▶ Play raises it steadily until the crate breaks free and then holds it there. You can drag it at any time to take over the pull.</dd>
+  <dt>Controls</dt><dd>Surfaces picks the crate's base and the floor, which sets the coefficients μ<sub>s</sub> and μ<sub>k</sub>. Mass sets the crate's mass, 10 to 60 kg. Changing either one starts the run again, paused. Force is the pull on the rope, 0 to 600 N. If it starts at zero, ▶ Play raises it steadily until the crate breaks free, then eases it back to the kinetic friction so the crate slides on at a steady speed. You can drag it at any time to take over the pull. A run ends once the crate has slid 6 m.</dd>
   <dt>Measured</dt><dd>Friction in newtons from the floor. The normal force is F<sub>N</sub> = mg, with g = 9.8 m/s². Acceleration along the floor comes from Newton's second law and is negative while the crate slows down. Speed and distance are integrated from it in time.</dd>
 </dl></div>
     </div>
@@ -1907,9 +1907,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Surfaces</b></td><td>The crate's base and the floor. Sets μ<sub>s</sub> and μ<sub>k</sub>, and the printed range of the spring scale. Changing it starts the run again, paused.</td><td>Wood on wood / Steel on steel, dry / Rubber on dry concrete / Steel on steel, oiled / Teflon on steel<br><small>opens on Wood on wood</small></td><td><button type="button" class="ps-loc" data-locate="#box-surfaces" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Mass</b></td><td>The crate's mass. Weight and normal force follow. Changing it starts the run again, paused.</td><td>10 kg to 60 kg<br><small>opens at 40 kg</small></td><td><button type="button" class="ps-loc" data-locate="#box-mass" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Force</b></td><td>The rope's pull P. From 0 N, Play raises it by itself until the crate breaks free, then holds it. Drag it at any time to set the pull yourself.</td><td>0 N to 600 N<br><small>opens at 0 N</small></td><td><button type="button" class="ps-loc" data-locate="#box-force" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Force</b></td><td>The rope's pull P. From 0 N, Play raises it by itself until the crate breaks free, then eases it back to μ<sub>k</sub>F<sub>N</sub>. Drag it at any time to set the pull yourself.</td><td>0 N to 600 N<br><small>opens at 0 N</small></td><td><button type="button" class="ps-loc" data-locate="#box-force" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Live values: Friction (to 0.1 N) and Normal force, then Acceleration and Speed (to 0.01) once they appear.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Play / Pause</b></td><td>Runs or freezes the crate. With Force at 0 N, Play starts the automatic rise of the pull.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Play / Pause</b></td><td>Runs or freezes the crate. With Force at 0 N, Play starts the automatic rise of the pull. A run ends once the crate has slid 6 m.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>Plays the motion faster or slower on screen. The forces stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value, Force to 0 N.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
@@ -1979,10 +1979,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>Kinetic friction no longer follows the pull. Drag Force higher and the trace runs flat.</li>
 <li>Here it is smaller than the static limit, because μ<sub>k</sub> = 0.3 is less than μ<sub>s</sub> = 0.5.</li>
-<li>The automatic rise stops at breakaway, so the pull holds at about 196 N.</li>
+<li>After breakaway the hand eases the pull from about 196 N back to 117.6 N in 1.5 s, and the crate slides on at a steady speed of about 1.5 m/s.</li>
 </ul>
 <div class="ps-key"><b>Key idea.</b> Static friction is a response, anything up to μ<sub>s</sub>F<sub>N</sub>. Kinetic friction is a fixed μ<sub>k</sub>F<sub>N</sub>, whatever the pull.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Let the pull rise from 0 N on the 40 kg crate on wood. <span class="ps-watch">Watch for: after 2.5 s the crate lurches, the label switches to kinetic friction 118 N, and the graph's dot drops below the dashed line.</span></div><button type="button" class="shell-btn seesim" data-show="breakaway" data-live="Friction=#ro-fric|Normal force=#ro-fn">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Let the pull rise from 0 N on the 40 kg crate on wood. <span class="ps-watch">Watch for: after 2.5 s the crate lurches, the label switches to kinetic friction 118 N, the graph's dot drops below the dashed line, and the pull eases back to 118 N.</span></div><button type="button" class="shell-btn seesim" data-show="breakaway" data-live="Friction=#ro-fric|Normal force=#ro-fn">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · THE LEFTOVER PULL ============ -->
@@ -2015,7 +2015,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">Sliding under a steady 250 N pull: kinetic friction is fixed, and the rest of the pull speeds the crate up.</div>
 </div>
 <ul class="pts">
-<li>Holding about 196 N after breakaway leaves 78.4 N, so a ≈ 1.96 m/s². The readout can show 1.97, since the pull stops a fraction of a newton past 196 N.</li>
+<li>Just after breakaway the pull of about 196 N leaves 78.4 N, so a ≈ 1.96 m/s². As the hand eases the pull back to 117.6 N, a falls to 0 and the speed stays steady.</li>
 <li>Pull 250 N and 132.4 N is left over: a = 3.31 m/s².</li>
 <li>Below 117.6 N the acceleration is negative: the crate slows, stops and sticks, and friction is static again, equal to the pull.</li>
 </ul>
@@ -5729,7 +5729,7 @@ window.__SIM_MANIFEST = {"title":"Static and Kinetic Friction","time":{"mode":"c
 // Static and kinetic friction on a crate pulled across a level floor.
 // ONE physics site: phys() gives the normal force, the static limit and the kinetic friction; the run state
 // (pull P, position x, speed v, sliding or not) is advanced exactly (constant acceleration between events).
-const G = 9.8, P_MAX = 600, X_END = Infinity, FS = 0.0015, H_SUB = 1 / 240;   // FS: metres of drawing per newton (one scale for every arrow)
+const G = 9.8, P_MAX = 600, X_END = 6, EASE_T = 1.5, FS = 0.0015, H_SUB = 1 / 240;   // X_END: metres a run slides before it ends; EASE_T: seconds the hand takes to ease the pull back to kinetic friction   // FS: metres of drawing per newton (one scale for every arrow)
 const SURF = {
   wood:   { ms: 0.5,  mk: 0.3,  body: 'wood',  runner: 'oak',    plate: 'oak',      R: 600 },
   steel:  { ms: 0.6,  mk: 0.4,  body: 'steel', runner: 'steel',  plate: 'steel',    R: 600 },
@@ -5809,8 +5809,9 @@ Kit.sim({
     if (reason === 'reset' || (prev && prev.ended && reason === 'restart')) { P = 0; kit.setQuiet('force', 0); }
     const ph = phys(p.surfaces, p.mass);
     const s = { t: 0, P, x: 0, v: 0, sliding: false, auto: P <= 0, broke: false, breakP: 0, breakT: 0,
-                breaks: 0, stops: 0, ended: false, lastRec: 0, Pmax: P, hx: [], hy: [] };
-    rec(s, P, Math.min(P, ph.fsMax));
+                breaks: 0, stops: 0, ended: false, lastRec: 0, Pmax: P, hx: [], hy: [], ease: false, easeP: 0, easeT: 0 };
+    if (P > ph.fsMax) { rec(s, 0, 0); rec(s, ph.fsMax, ph.fsMax); }   // friction follows the pull only up to its limit
+    else rec(s, P, Math.min(P, ph.fsMax));
     return s;
   },
 
@@ -5823,12 +5824,19 @@ Kit.sim({
       if (!s.sliding) {
         if (s.auto) s.P = Math.min(P_MAX, s.P + ph.rate * h);        // the hand raises the pull steadily
         if (s.P > ph.fsMax + 1e-9) {                                   // breakaway: static limit exceeded
-          rec(s, s.P, ph.fsMax);
-          s.sliding = true; s.auto = false; s.breaks++;
-          if (!s.broke) { s.broke = true; s.breakP = s.P; s.breakT = s.t; }
-          rec(s, s.P, ph.fk);
+          const Pb = Math.min(s.P, ph.fsMax);                           // it breaks free where the pull passes the limit
+          rec(s, Pb, ph.fsMax);
+          s.sliding = true; s.ease = s.auto; s.auto = false; s.breaks++;
+          if (s.ease) { s.easeP = s.P; s.easeT = s.t; }                  // the hand then eases off to kinetic friction
+          if (!s.broke) { s.broke = true; s.breakP = Pb; s.breakT = s.t; }
+          rec(s, Pb, ph.fk); rec(s, s.P, ph.fk);
         } else if (s.auto && s.t - s.lastRec >= 1 / 30) { rec(s, s.P, s.P); s.lastRec = s.t; }
       } else {
+        if (s.ease) {                                                  // pull eased back to μk F_N: the crate slides on at steady speed
+          s.P = Math.max(ph.fk, s.easeP - (s.easeP - ph.fk) * (s.t - s.easeT) / EASE_T);
+          if (s.P <= ph.fk) { s.P = ph.fk; s.ease = false; }
+          if (!s.ease || s.t - s.lastRec >= 1 / 30) { rec(s, s.P, ph.fk); s.lastRec = s.t; }
+        }
         const a = (s.P - ph.fk) / m;                                   // a = (P − μk F_N)/m
         if (a < 0 && s.v + a * h <= 0) {                               // comes to rest inside this step: sticks
           const tau = s.v / -a;
@@ -5846,9 +5854,10 @@ Kit.sim({
   onParam(id, v, s, p, kit) {
     if (id === 'force') {
       s.P = +v; s.Pmax = Math.max(s.Pmax || 0, s.P);
-      s.auto = s.P <= 0 && !s.sliding;                                 // a hand on the slider takes over the pull
+      s.auto = s.P <= 0 && !s.sliding; s.ease = false;                 // a hand on the slider takes over the pull
       const ph = phys(p.surfaces, p.mass);
-      rec(s, s.P, friction(s, ph));
+      if (!s.sliding && s.P > ph.fsMax) rec(s, ph.fsMax, ph.fsMax);    // at rest friction follows the pull only up to its limit
+      else rec(s, s.P, friction(s, ph));
       return 'keep';
     }
     return 'restart';
