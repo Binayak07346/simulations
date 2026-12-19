@@ -5853,7 +5853,9 @@ Kit.sim({
           X: (c) => left + (c - a) * ppm, cMin: a - left / ppm - 2, cMax: a + (g.w - left) / ppm + 2, sMin: a, sMax: a + SPAN };
       };
       const S = mk(st.y, vw.a, 0, v * t);              // platform frame: platform fixed, car shifted by vt
-      const T = mk(st.y + Hs, TRAIN_A, -v * t, 0);     // train frame: car fixed, platform shifted by −vt
+      // headlamp: the train strip's left edge moves only as far as needed to keep the detector in view from t = 0 to the flash's arrival
+      const xDT = lamp ? Math.max(platformView(v).xD, platformView(v).xD - v * T_FIRE) : 0;
+      const T = mk(st.y + Hs, lamp ? Math.max(TRAIN_A, xDT + 4 - SPAN) : TRAIN_A, -v * t, 0);     // train frame: car fixed, platform shifted by −vt
 
       k2.setting(g, 'outdoor', { variant: 'field', floorY: S.railY + 4, clouds: false });
 

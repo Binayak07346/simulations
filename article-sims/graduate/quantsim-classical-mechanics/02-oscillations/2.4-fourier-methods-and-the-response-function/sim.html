@@ -1923,10 +1923,6 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="kit-stage" id="stage-harmonics"><canvas id="harmonics"></canvas></div>
 </div>
 
-<div class="kit-band" id="kit-band" style="height:min(210px, 34%)"><div class="plot-box" id="panel-chart">
-  <div class="plot-title">Push and motion</div>
-  <div class="kit-stage" id="stage-chart"><canvas id="chart"></canvas></div>
-</div></div>
 </div></main>
 
   <aside class="shell-aside">
@@ -1961,6 +1957,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="stat-row" id="row-harm"><span class="stat-label"><span>Harmonic doing most of the work</span></span><span class="stat-value" id="ro-harm">—</span></div>
 </div></div>
 </div></div>
+<div class="plot-box" id="panel-chart">
+  <div class="plot-title">Push and motion</div>
+  <div class="kit-stage" id="stage-chart"><canvas id="chart"></canvas></div>
+</div>
 
   </aside>
 
@@ -2153,6 +2153,20 @@ html.gx body :is(#kit-hero > .plot-box[data-place="float"] > .legend,#kit-hero >
 }
 @media print{html.gx body .gx-foot{display:none !important;}}
 
+}
+</style>
+<style id="repair-layout">
+/* repair (18 Dec): the current farm layout. The run row sits under the title; the push-and-motion graph is a card below the controls. */
+@layer fermi.contrast {
+@media (min-width:1001px){
+  html.gx body .gx-in > .gx-title{order:-2;}
+  html.gx body .gx-in > .gx-foot{order:-1;padding:0 14px 12px !important;border-top:0 !important;border-bottom:1px solid rgba(15,30,60,.07) !important;}
+}
+html.gx body .shell-aside #panel-chart{flex:none !important;height:236px;margin-top:12px;border:1px solid var(--g-card-edge) !important;border-radius:13px !important;
+  background:rgba(255,255,255,.86) !important;box-shadow:var(--g-card-rim) !important;overflow:hidden;}
+html.gx body .shell-aside #panel-chart > .plot-title{display:block !important;position:static !important;flex:0 0 auto;max-width:none;padding:10px 14px 0 !important;border:0;background:none;
+  color:var(--g-ink) !important;font:700 13.5px/1.2 var(--g-font) !important;letter-spacing:0 !important;text-transform:none !important;}
+html.gx body .shell-aside #panel-chart > .kit-stage{flex:1 1 auto;min-height:0;}
 }
 </style>
 <script id="gx-js">
@@ -5568,10 +5582,11 @@ Kit.sim({
       // A rolling window: the latest 18 s, its height scaled to the largest swing this run reaches (so the trace fills it).
       const P = s.P, Y = niceCeil(1.12 * Math.max(runMax(P), P.peak, 1));
       const t1 = Math.max(WIN, s.t), t0 = t1 - WIN;
-      const r = g.inset(null, 12, 72, 32, 62);
+      const narrow = g.w < 520;   // the sidebar card: tighter margins and fewer time labels, same window and scales
+      const r = g.inset(null, 12, narrow ? 42 : 72, 32, narrow ? 54 : 62);
       const v = g.view({ x0: t0, x1: t1, y0: -Y, y1: Y }, r);
-      const xl = []; for (let t = Math.ceil(t0 / 2 - 1e-9) * 2; t <= t1 + 1e-9; t += 2) xl.push(t);
-      g.axes(v, { x: { labels: xl, grid: 1, title: 'time (s)', decimals: 0 },
+      const dt = narrow ? 4 : 2, xl = []; for (let t = Math.ceil(t0 / dt - 1e-9) * dt; t <= t1 + 1e-9; t += dt) xl.push(t);
+      g.axes(v, { x: { labels: xl, grid: narrow ? 2 : 1, title: 'time (s)', decimals: 0 },
                   y: { labels: [-Y, -Y / 2, 0, Y / 2, Y], grid: Y / 2, title: 'position (cm)', decimals: 0 } });
       g.region('chart', v.rect);
       const i0 = Math.max(0, Math.floor(t0 / STEP) - 1);

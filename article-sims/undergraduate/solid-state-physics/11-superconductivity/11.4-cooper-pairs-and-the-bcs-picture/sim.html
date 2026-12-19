@@ -5807,6 +5807,9 @@ Kit.sim({
   derive(s, p, kit) {
     const x1 = x1At(s.t), x2 = x2At(s.t);
     const e2InView = s.t >= T2 && x2 > -1.6;
+    // the two electrons where they are drawn: electron 2 waits at its start until it sets off;
+    // no count while either one is off the screen
+    const x2Drawn = s.t < T2 ? XR : x2, bothDrawn = x1 <= 11.6 && (s.t < T2 || (e2InView && x2 <= 11.6));
     const sh = smoothShift(s.ions, x2, s.y2);
     const pullY = e2InView ? sh.uy : 0;
     const toward = Math.abs(s.y2) < 1e-6 ? 0 : -Math.sign(s.y2) * pullY;
@@ -5821,7 +5824,7 @@ Kit.sim({
     let shiftNow = 0; for (const o of s.ions) shiftNow = Math.max(shiftNow, Math.hypot(o.ux, o.uy));
     return {
       t: s.t, x1, x2, y2: s.y2, e2Offset: Math.abs(s.y2), e2InView, e2Joined: s.e2Joined, e2Joins: s.e2Joins, joinX: s.joinX,
-      separation: Math.hypot(x1 - x2, s.y2), e2Pull: toward, pullY,
+      separation: bothDrawn ? Math.hypot(x1 - x2Drawn, s.y2) : null, e2Pull: toward, pullY,
       trailPeakX: pk.x, trailStrength: pk.rho / RHO_REF, trailFormed, trailLag: lagOk ? Math.max(0, x1 - pk.x) : 0, lagShown: lagOk,
       lagNm: LAG_NM, shiftUnderE1, ionShiftMax: shiftNow, ionShiftPeak: s.maxShift,
       e1Through: s.e1Through, e1Passes: s.e1Passes, ended: s.ended, ionsFrozen: s.frozen

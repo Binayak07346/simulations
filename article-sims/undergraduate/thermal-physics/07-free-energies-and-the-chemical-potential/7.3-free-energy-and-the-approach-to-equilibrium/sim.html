@@ -5974,7 +5974,7 @@ Kit.sim({
     },
 
     fz(g, s, p, q, kit) {
-      const tut = kit.tutor || {}, ctx = g.ctx, showF = !tut.hideF && s.t > 0;   // the F curve comes with the release, never before
+      const tut = kit.tutor || {}, ctx = g.ctx, showF = !tut.hideF;   // the F curve for the current settings, always
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the light card ground, whatever the theme
       const r = g.inset(null, 14, 16, 46, 62);
       const M = p.mass, T = p.temperature, z0 = p.startHeight, W = M * G, zR = q.zRest;
@@ -6023,6 +6023,16 @@ Kit.sim({
         let zl = zEl;
         if (showF && fF(zR) < yEl && fF(H_CYL) > yEl) { let a = zR, b = H_CYL; for (let i = 0; i < 40; i++) { const m = 0.5 * (a + b); if (fF(m) > yEl) b = m; else a = m; } zl = Math.min(zl, a); }
         lx = v.x(zl) - 8; ly = v.y(yEl); anc = 'e';
+      } else if (showF) {   // keep the name off the free energy curve: slide it up its line until the curve is clear
+        const pz = (x) => (x - v.x(0)) / (v.x(H_CYL) - v.x(0)) * H_CYL;
+        const hits = (x0, y0) => { let yp = null; for (let x = x0; x <= x0 + 100; x += 3) { const yc = v.y(fF(pz(x))), a = yp === null ? yc : Math.min(yp, yc), b = yp === null ? yc : Math.max(yp, yc); if (b > y0 - 3 && a < y0 + 17) return true; yp = yc; } return false; };
+        if (hits(lx, ly)) {
+          for (let e = yEl + 2; e < hi - 0.25 * (hi - lo); e += 2) {
+            const z1 = z0 + e / W, x1 = v.x(z1);
+            if (z1 < 0.03 || x1 + 104 > r.x + r.w) continue;
+            if (!hits(x1, v.y(e) + 8)) { lx = x1; ly = v.y(e) + 8; break; }
+          }
+        }
       }
       g.label('piston\'s energy', lx, ly, { anchor: anc, size: 12, color: 'reference', avoid: true });
 

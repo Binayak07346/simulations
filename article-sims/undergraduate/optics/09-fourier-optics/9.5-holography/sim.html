@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A top view of an optical table in red helium-neon light (633 nm): the point at the left, the film edge-on in the middle, the reference beam coming in at its set angle. Wavefronts are drawn with the wavelength enlarged and the film larger than life; during recording the light beyond the plate is not drawn. During replay the waves leaving the film are drawn in their own colours, named in the key. The card under the controls shows the film face-on with its recorded fringes.</dd>
   <dt>Controls</dt><dd>Reference beam angle tilts the reference from the film's normal, 0 to 30°. Object distance moves the point 0.20 to 1.00 m from the film. Length sets how long the film strip is, 2 to 20 mm, as if a piece were broken off. ▶ Play records, removes the point and replays the film; once one run has finished, changing a control shows the new replay at once.</dd>
-  <dt>Measured</dt><dd>The fringe values come from the phase difference between the point's wave and the reference along the film at the true 633 nm. Image sizes come from diffraction at the film's length. The face-on card averages each pixel over its width, so fringes finer than a pixel fade to grey.</dd>
+  <dt>Measured</dt><dd>The fringe values come from the phase difference between the point's wave and the reference along the film at the true 633 nm. Image sizes come from diffraction at the film's length. The face-on card smooths the fringes over two pixels, so fringes finer than two pixels fade to grey.</dd>
 </dl></div>
     </div>
   </div>
@@ -5793,6 +5793,8 @@ const fringeCache = { key: '', img: null };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clamp01 = (x) => clamp(x, 0, 1);
 const sinc = (u) => (Math.abs(u) < 1e-6 ? 1 : Math.sin(u) / u);
+// contrast left after smoothing over two pixels, u = fringe cycles per pixel: flat grey from 2 pixels per fringe down (no folded-back false rings)
+const pixAvg = (u) => (u < 0.5 ? sinc(2 * Math.PI * u) : 0);
 function css(g, c, a) {
   try { const r = g.rgba(c, a); if (typeof r === 'string') return r; } catch (e) { /* fall through */ }
   return typeof c === 'object' ? c.light : c;
@@ -5848,12 +5850,12 @@ function paintFringes(g, box, o) {
     const K = 2 * Math.PI / o.lam, ddx = (o.fx1 - o.fx0) / nx, ddy = (o.fy1 - o.fy0) / ny, V = 0.8;
     const bx = ddx * S, by = ddy * S;
     for (let j0 = 0; j0 < ny; j0 += S) {
-      const y = o.fy1 - (j0 + S / 2) * ddy, cy = sinc(K * y / o.z0mm * by / 2);
+      const y = o.fy1 - (j0 + S / 2) * ddy, cy = pixAvg(Math.abs(K * y / o.z0mm * by) / (2 * Math.PI));
       const j1 = Math.min(ny, j0 + S);
       for (let i0 = 0; i0 < nx; i0 += S) {
         const x = o.fx0 + (i0 + S / 2) * ddx;
         const phi = K * ((x * x + y * y) / (2 * o.z0mm) - x * o.sn);
-        const c = sinc(K * (x / o.z0mm - o.sn) * bx / 2) * cy;     // averaged over the block
+        const c = pixAvg(Math.abs(K * (x / o.z0mm - o.sn) * bx) / (2 * Math.PI)) * cy;     // averaged over the block
         const b = (1 + V * Math.cos(phi) * c) / (1 + V);
         const r0 = DARK[0] + (LIT[0] - DARK[0]) * b, g0 = DARK[1] + (LIT[1] - DARK[1]) * b, b0 = DARK[2] + (LIT[2] - DARK[2]) * b;
         const i1 = Math.min(nx, i0 + S);
@@ -6054,7 +6056,7 @@ Kit.sim({
         for (let yp = y0p; yp < y1p && pxm > 0; yp++) {
           const xf = (Y(0) - (yp + 0.5)) / pxm;                       // real position along the film (m), + up
           const fr = Math.abs(xf / z0 - sn) / LAM, phc = (xf * xf / (2 * z0) - xf * sn) / LAM;
-          const b = (1 + V * Math.cos(2 * Math.PI * phc) * sinc(Math.PI * fr / pxm)) / (1 + V);
+          const b = (1 + V * Math.cos(2 * Math.PI * phc) * pixAvg(fr / pxm)) / (1 + V);
           ctx.fillStyle = 'rgb(' + [0, 1, 2].map((i) => Math.round(DARK[i] + (LIT[i] - DARK[i]) * b)).join(',') + ')';
           ctx.fillRect(fx - fw / 2 + 2, yp, fw - 4, 1);
         }

@@ -2029,7 +2029,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <tr><td>Push at each bearing</td><td>0.60 N</td><td>2.40 N</td></tr>
 </tbody>
 </table>
-<p class="ps-p">Twice the spin, four times the pushes. At the top of the slider, 10 rad/s at 45°, τ = 4.00 N·m and each push is 7.69 N. The graph's torque axis rescales with ω so the curve still fits.</p>
+<p class="ps-p">Twice the spin, four times the pushes. At the top of the slider, 10 rad/s at 45°, τ = 4.00 N·m and each push is 7.69 N. The graph's torque axis stays at 0 to 1.5 N·m for every spin, so the curve grows as ω²; above about 6.1 rad/s its top runs off the graph.</p>
 <p class="ps-note">The whole torque curve scales as ω², so its peak stays at 45° at every spin.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The rod at 30°, the spin doubled to 6 rad/s. <span class="ps-watch">Watch for: Bearing torque at 1.25 N·m, four times its 0.31 N·m at 3 rad/s.</span></div><button type="button" class="shell-btn seesim" data-show="fast" data-live="Bearing torque=#ro-tau|Push at each bearing=#ro-force">▶ Show me in the sim</button></div>
 </section>
@@ -9573,7 +9573,7 @@ function phys(betaDeg, w) {
   return { b, Lmag, Lz, Lperp, tau, F: tau / DB, rperp: D * sb, hgt: D * cb, peak: M * D * D * w * w };
 }
 const torque = (betaDeg, w) => M * D * D * w * w * Math.sin(2 * betaDeg * Math.PI / 180);
-const yTop = (w) => { const need = 1.15 * M * D * D * w * w; for (const y of LADDER) if (y >= need) return y; return LADDER[LADDER.length - 1]; };
+const TMAX = 1.5;                            // fixed torque axis (N m) for every spin: the default curve stays readable, higher spins run off the top (marked)
 let visited = [];                            // angles tried at this spin (shown when the tutor hides the curve)
 
 Kit.sim({
@@ -9737,7 +9737,7 @@ Kit.sim({
       const tut = kit.tutor || {}, reveal = kit.free || kit.step >= 2;
       const curveOn = (kit.free || kit.step >= 5) && tut.curve !== false;
       g.rect(0, 0, g.w, g.h, { fill: CARD });
-      const ymax = yTop(p.omega), stp = ymax / 5, dec = stp < 0.1 ? 2 : stp < 1 ? 1 : 0;
+      const ymax = TMAX, stp = 0.25, dec = 2;
       const v = g.view({ x0: 0, x1: 90, y0: 0, y1: ymax }, g.inset(null, 18, 20, 48, 74));
       g.axes(v, { x: { labels: [0, 30, 60, 90], grid: 15, title: 'rod tilt (°)', decimals: 0 },
                   y: { step: stp, labels: stp, grid: stp, title: 'bearing torque (N m)', decimals: dec } });
@@ -9749,10 +9749,19 @@ Kit.sim({
         g.plot(v, (b) => torque(b, kw), Object.assign({}, kit.keptStyle || {}, { x0: 0, x1: 90 }));
         g.circle(v.x(kb), v.y(torque(kb, kw)), 4, { color: 'neutral', fill: 'neutral', fillAlpha: 0.35 });
       }
+      const pk = M * D * D * p.omega * p.omega, over = curveOn && pk > ymax;
+      const b1 = over ? 0.5 * Math.asin(ymax / pk) * 180 / Math.PI : 0, b2 = 90 - b1;   // where the curve leaves and re-enters the top
       if (curveOn) g.plot(v, (b) => torque(b, p.omega), { color: 'bad', width: 2.5, x0: 0, x1: 90, samplesPerPx: 2 });
-      else if (reveal) for (const b of visited) g.circle(v.x(b), v.y(torque(b, p.omega)), 3, { color: 'bad', fill: 'bad', fillAlpha: 0.35 });
-      if (reveal) g.dot(v.x(p.beta), v.y(q.tau), 5, 'bad', true);
+      else if (reveal) for (const b of visited) g.circle(v.x(b), v.y(Math.min(ymax, torque(b, p.omega))), 3, { color: 'bad', fill: 'bad', fillAlpha: 0.35 });
+      if (over) g.line(v.x(b1), R.y + 1.5, v.x(b2), R.y + 1.5, { color: 'bad', width: 3, dash: [5, 4], cap: 'butt' });   // the stretch above the axis
+      const hi = reveal && q.tau > ymax;
+      if (reveal) g.dot(v.x(p.beta), v.y(Math.min(ymax, q.tau)), 5, 'bad', true);
       ctx.restore();
+      if (over) for (const b of [b1, b2]) {                                   // break marks where the curve runs off the top
+        const x = v.x(b);
+        g.path([[x - 5, R.y - 2], [x - 2, R.y - 7], [x + 2, R.y + 3], [x + 5, R.y - 2]],{ color: 'bad', width: 1.6 });
+      }
+      if (hi) g.arrow(v.x(p.beta), R.y - 3, v.x(p.beta), R.y - 15, { color: 'bad', width: 2, head: 6 });   // the dot's value is above the axis
       if (kit.kept && kit.kept.p) g.drewKept(v.rect);
       g.pickArea('angle', v.rect, { view: v, axis: 'x', snap: 1, accept: [0, 90] });
     }

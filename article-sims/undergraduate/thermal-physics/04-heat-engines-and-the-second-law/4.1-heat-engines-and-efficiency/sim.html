@@ -5740,11 +5740,14 @@ window.__SIM_MANIFEST = {"title":"Efficiency of a Heat Engine","time":{"mode":"c
 // Rectangle cycle of a monatomic ideal gas (helium). Units: kPa, L, K; 1 kPa·L = 1 J.
 const P0 = 100, V0 = 10, T0 = 300, LEG = 1, SLIDE = 0.22;   // LEG: sim-seconds per leg (2 s on screen at 0.5×)
 const AREA = 0.049;                 // m², the piston's area (inner radius 0.125 m)
-// J at full bar height, from the current settings (fixed through a run): the lap's larger heat fills most of the bar
-function jScale(p) { const c = cycle(p); return 1.15 * Math.max(c.Qh, c.Qc, 1); }
+// One energy scale for every setting: J at full bar height (the largest lap, 400 kPa and 30 L, takes 24500 J in);
+// the arrows: a fixed length per J, capped at a fixed length (marked with a break) above 5000 J
+const J_FULL = 25000, ARROW_MIN = 0.07, ARROW_K = 2.0e-5, ARROW_CAP = 0.17;
+const arrowLen = (J) => Math.min(ARROW_CAP, ARROW_MIN + Math.abs(J) * ARROW_K);
+const arrowCut = (J) => ARROW_MIN + Math.abs(J) * ARROW_K > ARROW_CAP + 1e-9;
 const BASE_Y = 0.25, R_IN = 0.125, WALL = 0.016, PLATE = 0.025, PISTON = 0.035, CYL_TOP = 0.93;
 const BURNER_PARK = -0.46, BATH_PARK = 0.40;
-const BAR = { x: [0.72, 0.90, 1.08], w: 0.12, base: 0.30, h: 0.70 };
+const BAR = { x: [0.72, 0.90, 1.08], w: 0.12, base: 0.40, h: 1.20 };
 const PAL = { card: { light: '#f4f7fb', dark: '#f4f7fb' } };   // the graph card is a light card in every setting
 
 // The four legs and the lap's totals from the first law.
@@ -5774,7 +5777,7 @@ function rig(p) {
   const cylTop = pyTat(p.vMax) + 0.01, rod = cylTop + 0.02 - pyTat(V0);
   const yLow = pyTat(V0) + rod + 0.08, yHigh = pyTat(p.vMax) + rod + 0.08;
   const blkH = 0.015 + 0.085 * Math.max(0, p.pTop - P0) / 300;
-  return { cylTop, rod, yLow, yHigh, blkH, top: yHigh + blkH + 0.08 + p.pTop * (p.vMax - V0) * 0.3 / jScale(p) };
+  return { cylTop, rod, yLow, yHigh, blkH, top: yHigh + blkH + ARROW_CAP + 0.02 };
 }
 
 // The state at time t: one function for derive and both painters.
@@ -5828,11 +5831,18 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx;
       const rg = rig(p);
-      const v = k2.fit(g, [{ x0: -0.62, x1: 1.22, y0: -0.24, y1: Math.max(1.18, rg.top) }], { fill: 0.94 });
+      const v = k2.fit(g, [{ x0: -0.62, x1: 1.22, y0: -0.24, y1: rig({ pTop: 400, vMax: 30 }).top }], { fill: 0.94 });   // the largest settings
       const Y = v.y(0);
       k2.setting(g, 'lab', { floorY: Y, shelf: 'left' });
       const ph = phys(p, s.t), c = ph.c, L = ph.L;
-      const JSCALE = jScale(p), ARROW_M = 0.3 / JSCALE;   // bars and arrows on this setting's scale (heat and work on one scale)
+      const JSCALE = J_FULL;   // bars and arrows on one fixed scale for every setting (heat and work on one scale)
+      const cutMark = (x, y) => {   // a break across a capped arrow: its true length is longer
+        ctx.save(); ctx.lineCap = 'butt'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(x - 8, y + 3); ctx.lineTo(x + 8, y - 3); ctx.stroke();
+        ctx.strokeStyle = '#1f2937'; ctx.lineWidth = 1.6;
+        for (const d of [-3.5, 3.5]) { ctx.beginPath(); ctx.moveTo(x - 8, y + 3 + d); ctx.lineTo(x + 8, y - 3 + d); ctx.stroke(); }
+        ctx.restore();
+      };
       const R = (x0, y0, x1, y1) => {
         const a = v.x(x0), b = v.x(x1), cc = v.y(y0), d = v.y(y1);
         return { x: Math.min(a, b), y: Math.min(cc, d), w: Math.abs(b - a), h: Math.abs(d - cc) };
@@ -5907,13 +5917,14 @@ Kit.sim({
 
       // heat arrow through the base: into the gas from the flame, or out of it into the bath
       const hx = 0.08, amt = ph.leg < 2 ? ph.burner : ph.bath;
-      const hLen = Math.max(0.03, Math.min(hM - 0.03, 0.04 + Math.abs(L.Q) * ARROW_M));
+      const hLen = arrowLen(L.Q);   // the gas is at least 0.20 m tall, so the capped arrow always fits inside it
       g.region('heat arrow', R(hx - 0.03, BASE_Y - 0.045, hx + 0.03, BASE_Y + hLen + 0.01));
       if (Math.abs(L.Q) > 0.5 && amt > 0.02) {
         const into = L.Q > 0, role = into ? 'series1' : 'neutral';
         ctx.save(); ctx.globalAlpha = Math.min(1, amt * 1.2);
         if (into) g.arrow(v.x(hx), v.y(BASE_Y - 0.035), v.x(hx), v.y(BASE_Y + hLen), { color: role, width: 7, head: 18 });
         else g.arrow(v.x(hx), v.y(BASE_Y + hLen), v.x(hx), v.y(BASE_Y - 0.04), { color: role, width: 7, head: 18 });
+        if (arrowCut(L.Q)) cutMark(v.x(hx), v.y(BASE_Y + (into ? 0.35 : 0.55) * hLen));
         ctx.restore();
         if (amt > 0.5) {
           const lx = v.x(R_IN + WALL + 0.02), ly = v.y(BASE_Y + 0.03);
@@ -5924,15 +5935,16 @@ Kit.sim({
 
       // work arrow on the load while the piston moves: up when the gas lifts it, down when it is pushed in
       const moving = !L.isoV && Math.abs(L.b.V - L.a.V) > 1e-9;
-      const wLen = 0.04 + Math.abs(L.W) * ARROW_M;
+      const wLen = arrowLen(L.W);
       g.region('work arrow', R(-0.04, loadTop, 0.04, loadTop + Math.max(0.1, wLen)));
       if (moving) {
         const up = L.b.V > L.a.V;
         if (up) g.arrow(v.x(0), v.y(loadTop), v.x(0), v.y(loadTop + wLen), { color: 'primary', width: 7, head: 18 });
         else g.arrow(v.x(0), v.y(loadTop + wLen), v.x(0), v.y(loadTop + 0.004), { color: 'primary', width: 7, head: 18 });
-        const lx = v.x(0) + 16, ly = v.y(loadTop + wLen * 0.5);
-        g.line(lx, ly, v.x(0.008), v.y(loadTop + wLen * 0.5), { color: 'neutral', width: 1, dash: [2, 3] });
-        g.label(kit.fmt(up ? L.W : L.W, 0, 'J', { signed: true }), lx, ly, { size: 13, font: 'mono', color: 'primary', anchor: 'w', backing: true });
+        if (arrowCut(L.W)) cutMark(v.x(0), v.y(loadTop + (up ? 0.3 : 0.7) * wLen));
+        const lx = v.x(0) - 16, ly = v.y(loadTop + wLen * 0.5);
+        g.line(lx, ly, v.x(-0.008), v.y(loadTop + wLen * 0.5), { color: 'neutral', width: 1, dash: [2, 3] });
+        g.label(kit.fmt(up ? L.W : L.W, 0, 'J', { signed: true }), lx, ly, { size: 13, font: 'mono', color: 'primary', anchor: 'e', backing: true });
       }
 
       // the energy bars: this lap so far, with the last full lap kept as a dashed outline
@@ -5957,7 +5969,7 @@ Kit.sim({
         // each bar named beside it, still, under the base line (the middle name one row lower; the reversed work bar's name under its deepest point)
         const ny = (i === 2 && !c.cw) ? v.y(yOf(-Math.abs(c.W))) + 20 : v.y(BAR.base) + (i === 1 ? 23 : 5);
         g.label(b.name, v.x(cx), ny, { size: 13, color: b.role, anchor: 'n' });
-        g.region(b.region, R(x0 - 0.01, BAR.base - 0.3 * BAR.h, x1 + 0.01, 1.11));
+        g.region(b.region, R(x0 - 0.01, BAR.base - 0.3 * BAR.h, x1 + 0.01, BAR.base + BAR.h + 0.02));
       });
       // after a full lap: the gap between heat in and heat out, marked on the taller bar
       if (done && Math.abs(c.Qh - c.Qc) > 1) {

@@ -5911,7 +5911,8 @@ Kit.sim({
       });
       // the core size the slider sets (dashed ring at radius a0/ζ scaled), and the core's present size while it grows
       const ft = p.core / 100;
-      if (ft > 0.005) g.circle(C.x, C.y, Math.max(3, R * uOf(ft / ZETA)), { color: PAL.core, dash: [5, 4], width: 1.6 });
+      const reached = f >= ft - 0.01;                          // until the core has grown, its target is only a faint guide
+      if (ft > 0.005) g.circle(C.x, C.y, Math.max(3, R * uOf(ft / ZETA)), reached ? { color: PAL.core, dash: [5, 4], width: 1.6 } : { color: PAL.core, dash: [3, 5], width: 1, alpha: 0.3 });
       if (f > 0.02 && Math.abs(f - ft) > 0.01) g.circle(C.x, C.y, R * uOf(f / ZETA), { color: PAL.core, width: 1.2, alpha: 0.7 });
 
       // regions of the atom
@@ -5991,7 +5992,7 @@ Kit.sim({
       // still labels
       const showShare = !tut.hideShare && (kit.free || kit.step == null || kit.step >= 5);
       k2.callout(g, '+3e', nucBox, { side: 'ne' });
-      k2.callout(g, '1s^2 core', coreBox, { side: 'w' });
+      k2.callout(g, '1s^2 core', box(Math.max(nr + 7, R * uOf(f / ZETA) + 3)), { side: 'w' });   // on the core as it is now
       const ang = 3 * Math.PI / 4, ru = R * uOf(st.peak);
       const pt = { x: C.x + ru * Math.cos(ang) - 3, y: C.y - ru * Math.sin(ang) - 3, w: 6, h: 6 };
       const txt = 'Z_{eff} = ' + q.zEff.toFixed(2) + (showShare ? ' · ' + q.shareInsideA0Pct.toFixed(1) + '% within a_0' : '');

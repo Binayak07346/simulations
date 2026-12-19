@@ -2173,8 +2173,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-nu">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Drive frequency</span><span class="slider-val" id="p-nu-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-nu" min="500000000000" max="12000000000000" step="100000000000" value="3000000000000" aria-label="Drive frequency"></div>
-  <div class="control-range"><span id="p-nu-min">500000000000</span><span id="p-nu-max">12000000000000</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-nu" min="0.5" max="12" step="0.1" value="3" aria-label="Drive frequency"></div>
+  <div class="control-range"><span id="p-nu-min">0.5</span><span id="p-nu-max">12</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-spring">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Spring constant</span><span class="slider-val" id="p-spring-val">—</span></div>
@@ -5743,7 +5743,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Chain of Atoms","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"nu","type":"slider","label":"Drive frequency","quantity":"frequency","min":500000000000,"max":12000000000000,"step":100000000000,"default":3000000000000,"decimals":0,"unit":"Hz","help":"Sets how fast the driver shakes the left atom, 0.5 to 12 THz.","group":"The driver","info":"Sets how fast the end atom shakes","domId":"p-nu"},{"id":"spring","type":"slider","label":"Spring constant","quantity":"spring constant","min":20,"max":100,"step":1,"default":60,"decimals":0,"unit":"N/m","help":"Sets the stiffness of every bond between neighbouring atoms.","group":"The bonds","info":"Sets how stiff each bond C is","domId":"p-spring"}],"readouts":[{"id":"vg","label":"Front speed","key":"vgKms","decimals":2,"unit":"km/s","highlight":true,"from":2,"domId":"ro-vg","rowId":"row-vg"},{"id":"lam","label":"Wavelength","key":"lambdaNm","decimals":2,"unit":"nm","from":2,"domId":"ro-lam","rowId":"row-lam"},{"id":"vs","label":"Sound speed","key":"vsKms","decimals":2,"unit":"km/s","from":3,"domId":"ro-vs","rowId":"row-vs"},{"id":"numax","label":"Top frequency","key":"numaxTHz","decimals":2,"unit":"THz","from":6,"domId":"ro-numax","rowId":"row-numax"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"arch","aspect":null}],"stage":[],"steps":[{"set":{"nu":3000000000000,"spring":60},"restart":true,"pause":true},{"set":{"nu":3000000000000,"spring":60},"restart":true,"pause":true},{"set":{"nu":6000000000000,"spring":60},"restart":true,"play":true,"try":["nu"]},{"set":{"nu":6000000000000,"spring":60}},{"set":{"nu":3000000000000,"spring":60},"restart":true,"pause":true},{"set":{"nu":10000000000000,"spring":60},"restart":true,"play":true},{"set":{"nu":10000000000000,"spring":60}},{"set":{"nu":6000000000000,"spring":20},"restart":true,"play":true,"try":["spring"]}],"audit":null,"tutor":[{"id":"measures","type":"toggle","default":true,"what":"Shows the wavelength bracket, the fading envelope, the regime note and the speed arrows on the row"},{"id":"slope","type":"toggle","default":true,"what":"Shows the drive dot and its tangent on the arch"}],"keep":{"canvas":"arch","readouts":["vg"]},"parts":[{"name":"close-up","label":"close-up","what":"A small window above the trace showing the first six atoms and their springs enlarged, so each squeeze and stretch is easy to see."},{"name":"absorbing end","label":"absorbing end","what":"The last few atoms on the right, which soak up the wave so nothing reflects back."},{"name":"length scale","label":"length scale","what":"A scale bar along the row giving real distances in nanometres for the atomic spacing."},{"name":"displacement trace","label":"displacement trace","what":"A thin curve above the row plotting each atom's displacement, showing the wavelength and neighbours' opposite swings."},{"name":"fading envelope","label":"fading envelope","what":"A dashed decaying curve over the first atoms showing the swing dying out when no wave is carried."},{"name":"wavelength bracket","label":"wavelength bracket","what":"A bracket spanning one full wavelength of the pattern, labelled in atom spacings and nanometres."},{"name":"spring","label":"spring","what":"A drawn spring standing for the bond that pushes and pulls neighbouring atoms toward each other."},{"name":"atoms","label":"atoms","what":"The row of identical copper atoms, each moving along the row as its springs push it."},{"name":"resting place","label":"resting place","what":"A faint open circle marking where an atom sits when the chain is undisturbed."},{"name":"driver","label":"driver","what":"The leftmost atom with a double arrow, shaken back and forth at the drive frequency."},{"name":"wave front","label":"wave front","what":"A marker at the leading edge of the disturbance; atoms beyond it are still at rest."},{"name":"front speed arrow","label":"front speed arrow","what":"An arrow showing the group velocity, the speed at which the wave front crosses the row."},{"name":"sound speed arrow","label":"sound speed arrow","what":"An arrow showing the speed of sound in the chain, for comparison with the front speed."},{"name":"dispersion arch","label":"dispersion arch","what":"The curve of frequency against wavevector for the chain, rising from zero to a flat top."},{"name":"sound line","label":"sound line","what":"A dashed straight line from the origin whose slope is the sound speed, matching the arch at long wavelengths."},{"name":"top frequency line","label":"top frequency line","what":"A horizontal line at the highest frequency the chain can carry as a travelling wave."},{"name":"drive frequency dot","label":"drive frequency dot","what":"A dot marking the current drive frequency on the arch, or on the axis when above the top."},{"name":"tangent","label":"tangent","what":"A short line touching the arch at the dot; its slope equals the group velocity."}],"state":[{"key":"tPs","meaning":"elapsed simulation time","unit":"ps"},{"key":"nuTHz","meaning":"drive frequency","unit":"THz"},{"key":"numaxTHz","meaning":"top frequency the chain can carry","unit":"THz"},{"key":"vsKms","meaning":"speed of sound in the chain","unit":"km/s"},{"key":"vgKms","meaning":"group velocity of the wave front","unit":"km/s"},{"key":"lambdaNm","meaning":"wavelength of the pattern","unit":"nm"},{"key":"lambdaA","meaning":"wavelength in atom spacings","unit":""},{"key":"ratioToTop","meaning":"drive frequency as a fraction of the top frequency","unit":""},{"key":"regime","meaning":"whether the wave travels, stands, or fades","unit":""},{"key":"carried","meaning":"whether the chain carries a wave","unit":""},{"key":"aboveTop","meaning":"whether drive is above the top frequency","unit":""},{"key":"atTop","meaning":"whether drive is at the top frequency","unit":""},{"key":"kappaA","meaning":"decay constant times atom spacing","unit":""},{"key":"decayAtoms","meaning":"number of atoms over which the swing dies out","unit":""},{"key":"qa","meaning":"wavevector times atom spacing","unit":"rad"},{"key":"frontAtoms","meaning":"distance travelled by the front, in atoms","unit":""},{"key":"frontNm","meaning":"distance travelled by the front","unit":"nm"},{"key":"frontKmsMeasured","meaning":"measured speed of the wave front","unit":"km/s"},{"key":"frontAtEnd","meaning":"whether the front has reached the far end","unit":""},{"key":"driverSwings","meaning":"number of driver oscillations completed","unit":""},{"key":"started","meaning":"whether the driver has started shaking","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Chain of Atoms","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"nu","type":"slider","label":"Drive frequency","quantity":"frequency","min":0.5,"max":12,"step":0.1,"default":3,"decimals":1,"unit":"THz","help":"Sets how fast the driver shakes the left atom, 0.5 to 12 THz.","group":"The driver","info":"Sets how fast the end atom shakes","domId":"p-nu"},{"id":"spring","type":"slider","label":"Spring constant","quantity":"spring constant","min":20,"max":100,"step":1,"default":60,"decimals":0,"unit":"N/m","help":"Sets the stiffness of every bond between neighbouring atoms.","group":"The bonds","info":"Sets how stiff each bond C is","domId":"p-spring"}],"readouts":[{"id":"vg","label":"Front speed","key":"vgKms","decimals":2,"unit":"km/s","highlight":true,"from":2,"domId":"ro-vg","rowId":"row-vg"},{"id":"lam","label":"Wavelength","key":"lambdaNm","decimals":2,"unit":"nm","from":2,"domId":"ro-lam","rowId":"row-lam"},{"id":"vs","label":"Sound speed","key":"vsKms","decimals":2,"unit":"km/s","from":3,"domId":"ro-vs","rowId":"row-vs"},{"id":"numax","label":"Top frequency","key":"numaxTHz","decimals":2,"unit":"THz","from":6,"domId":"ro-numax","rowId":"row-numax"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"arch","aspect":null}],"stage":[],"steps":[{"set":{"nu":3,"spring":60},"restart":true,"pause":true},{"set":{"nu":3,"spring":60},"restart":true,"pause":true},{"set":{"nu":6,"spring":60},"restart":true,"play":true,"try":["nu"]},{"set":{"nu":6,"spring":60}},{"set":{"nu":3,"spring":60},"restart":true,"pause":true},{"set":{"nu":10,"spring":60},"restart":true,"play":true},{"set":{"nu":10,"spring":60}},{"set":{"nu":6,"spring":20},"restart":true,"play":true,"try":["spring"]}],"audit":null,"tutor":[{"id":"measures","type":"toggle","default":true,"what":"Shows the wavelength bracket, the fading envelope, the regime note and the speed arrows on the row"},{"id":"slope","type":"toggle","default":true,"what":"Shows the drive dot and its tangent on the arch"}],"keep":{"canvas":"arch","readouts":["vg"]},"parts":[{"name":"close-up","label":"close-up","what":"A small window above the trace showing the first six atoms and their springs enlarged, so each squeeze and stretch is easy to see."},{"name":"absorbing end","label":"absorbing end","what":"The last few atoms on the right, which soak up the wave so nothing reflects back."},{"name":"length scale","label":"length scale","what":"A scale bar along the row giving real distances in nanometres for the atomic spacing."},{"name":"displacement trace","label":"displacement trace","what":"A thin curve above the row plotting each atom's displacement, showing the wavelength and neighbours' opposite swings."},{"name":"fading envelope","label":"fading envelope","what":"A dashed decaying curve over the first atoms showing the swing dying out when no wave is carried."},{"name":"wavelength bracket","label":"wavelength bracket","what":"A bracket spanning one full wavelength of the pattern, labelled in atom spacings and nanometres."},{"name":"spring","label":"spring","what":"A drawn spring standing for the bond that pushes and pulls neighbouring atoms toward each other."},{"name":"atoms","label":"atoms","what":"The row of identical copper atoms, each moving along the row as its springs push it."},{"name":"resting place","label":"resting place","what":"A faint open circle marking where an atom sits when the chain is undisturbed."},{"name":"driver","label":"driver","what":"The leftmost atom with a double arrow, shaken back and forth at the drive frequency."},{"name":"wave front","label":"wave front","what":"A marker at the leading edge of the disturbance; atoms beyond it are still at rest."},{"name":"front speed arrow","label":"front speed arrow","what":"An arrow showing the group velocity, the speed at which the wave front crosses the row."},{"name":"sound speed arrow","label":"sound speed arrow","what":"An arrow showing the speed of sound in the chain, for comparison with the front speed."},{"name":"dispersion arch","label":"dispersion arch","what":"The curve of frequency against wavevector for the chain, rising from zero to a flat top."},{"name":"sound line","label":"sound line","what":"A dashed straight line from the origin whose slope is the sound speed, matching the arch at long wavelengths."},{"name":"top frequency line","label":"top frequency line","what":"A horizontal line at the highest frequency the chain can carry as a travelling wave."},{"name":"drive frequency dot","label":"drive frequency dot","what":"A dot marking the current drive frequency on the arch, or on the axis when above the top."},{"name":"tangent","label":"tangent","what":"A short line touching the arch at the dot; its slope equals the group velocity."}],"state":[{"key":"tPs","meaning":"elapsed simulation time","unit":"ps"},{"key":"nuTHz","meaning":"drive frequency","unit":"THz"},{"key":"numaxTHz","meaning":"top frequency the chain can carry","unit":"THz"},{"key":"vsKms","meaning":"speed of sound in the chain","unit":"km/s"},{"key":"vgKms","meaning":"group velocity of the wave front","unit":"km/s"},{"key":"lambdaNm","meaning":"wavelength of the pattern","unit":"nm"},{"key":"lambdaA","meaning":"wavelength in atom spacings","unit":""},{"key":"ratioToTop","meaning":"drive frequency as a fraction of the top frequency","unit":""},{"key":"regime","meaning":"whether the wave travels, stands, or fades","unit":""},{"key":"carried","meaning":"whether the chain carries a wave","unit":""},{"key":"aboveTop","meaning":"whether drive is above the top frequency","unit":""},{"key":"atTop","meaning":"whether drive is at the top frequency","unit":""},{"key":"kappaA","meaning":"decay constant times atom spacing","unit":""},{"key":"decayAtoms","meaning":"number of atoms over which the swing dies out","unit":""},{"key":"qa","meaning":"wavevector times atom spacing","unit":"rad"},{"key":"frontAtoms","meaning":"distance travelled by the front, in atoms","unit":""},{"key":"frontNm","meaning":"distance travelled by the front","unit":"nm"},{"key":"frontKmsMeasured","meaning":"measured speed of the wave front","unit":"km/s"},{"key":"frontAtEnd","meaning":"whether the front has reached the far end","unit":""},{"key":"driverSwings","meaning":"number of driver oscillations completed","unit":""},{"key":"started","meaning":"whether the driver has started shaking","unit":""}]};
 // Monatomic chain, nearest-neighbour springs: M ü_n = C (u_{n+1} − 2u_n + u_{n−1}).
 // Units in the integrator: time in ps, displacement in units of the drive amplitude.
 const U_KG = 1.66053907e-27, M = 63.5 * U_KG, A_NM = 0.18;   // copper atom (kg), spacing (nm)
@@ -5792,7 +5792,7 @@ function frontOf(pk) {
 
 Kit.sim({
   state(p) {
-    const nuPs = p.nu * 1e-12, n = N_SIM + 1;
+    const nuPs = p.nu, n = N_SIM + 1;
     const Tr = Math.min(1.2, Math.max(0.25, 3 / nuPs));
     const d = [];
     for (let i = 0; i < n; i++) {
@@ -5819,15 +5819,15 @@ Kit.sim({
   },
 
   derive(s, p) {
-    const f = phys(p.nu, p.spring);
+    const f = phys(p.nu * 1e12, p.spring);
     const frontNm = s.front * A_NM, tEff = s.t - s.Tr / 2;
     return {
-      tPs: s.t, nuTHz: p.nu / 1e12, numaxTHz: f.numaxTHz, vsKms: f.vsKms, vgKms: f.vgKms,
+      tPs: s.t, nuTHz: p.nu, numaxTHz: f.numaxTHz, vsKms: f.vsKms, vgKms: f.vgKms,
       lambdaNm: f.regime === 'fades' ? 'no wave' : f.lamNm, lambdaA: f.regime === 'fades' ? 0 : f.lamA,
       ratioToTop: f.ratio, regime: f.regime, carried: f.ratio < 1, aboveTop: f.ratio > 1, atTop: f.regime === 'top',
       kappaA: f.kappaA, decayAtoms: f.kappaA > 0 ? 1 / f.kappaA : 0, qa: f.qa,
       frontAtoms: s.front, frontNm, frontKmsMeasured: (s.front >= 3 && tEff > 0.05) ? frontNm / tEff : 0,
-      frontAtEnd: s.front >= ABS0 - 1, driverSwings: Math.floor(p.nu * 1e-12 * s.t), started: s.t > 0
+      frontAtEnd: s.front >= ABS0 - 1, driverSwings: Math.floor(p.nu * s.t), started: s.t > 0
     };
   },
 
@@ -5916,7 +5916,7 @@ Kit.sim({
       const by = v.y(TR_Y + TR_AMP + 1.6);
       g.region('wavelength bracket', { x: X(0) - 4, y: by - 22, w: X(lamShow) - X(0) + 8, h: 30 });
       if (measures && q.regime !== 'fades' && q.lambdaA <= N_SHOW - 1 && s.front >= q.lambdaA + 0.5) {
-        g.dimension(X(0), by, X(q.lambdaA), by, 'λ = ' + kit.fmt(q.lambdaA, 1) + 'a · ' + kit.fmt(q.lambdaA * A_NM, 2, 'nm'), { offset: 0 });
+        g.dimension(X(0), by, X(q.lambdaA), by, 'λ = ' + kit.fmt(q.lambdaA, 1) + 'a = ' + kit.fmt(q.lambdaA * A_NM, 2, 'nm'), { offset: 0 });
       }
 
       // resting places, springs (bolder for a stiffer bond), atoms
@@ -5988,11 +5988,11 @@ Kit.sim({
 
       // a kept run: its arch and drive dot, faint
       if (kit.kept && kit.kept.p) {
-        const kn = phys(kit.kept.p.nu, kit.kept.p.spring);
+        const kn = phys(kit.kept.p.nu * 1e12, kit.kept.p.spring);
         const ks = kit.keptStyle || { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 };
         g.plot(v, (x) => kn.numaxTHz * Math.sin(Math.PI * x / 2), Object.assign({ x0: 0, x1: 1 }, ks));
         const kx = kn.ratio < 1 ? 2 / Math.PI * Math.asin(kn.ratio) : 1;
-        g.circle(v.x(kx), v.y(kit.kept.p.nu / 1e12), 4, { color: ks.color || 'neutral' });
+        g.circle(v.x(kx), v.y(kit.kept.p.nu), 4, { color: ks.color || 'neutral' });
         if (g.drewKept) g.drewKept(v.rect);
       }
 
@@ -6615,7 +6615,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Drives the row at 6 THz with the 60 N/m spring and starts the run.", scene: {"nu":6000000000000,"spring":60,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Drives the row at 6 THz with the 60 N/m spring and starts the run.", scene: {"nu":6,"spring":60,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"driver","label":"the shaken end"},null,{"target":"scene","region":"wave front","label":"the wave front"},{"target":"arch","region":"tangent","label":"slope = front speed"},null,{"target":"scene","region":"displacement trace","label":"each atom's swing"},{"target":"scene","region":"fading envelope","label":"the fading swing"},{"target":"arch","region":"dispersion arch","label":"the lowered arch"}];</script>
 <script>
@@ -7776,19 +7776,19 @@ html[data-theme="light"] .ca-bl-s, body.light-theme .ca-bl-s{stroke:#0b5a98;}
   }
   window.__psShow = {
     "setup": { msg: 'The opening row: <b>3 THz</b> drive, <b>60 N/m</b> springs, running.',
-               scene: {"nu":3000000000000,"spring":60,"launch":true}, run() { view(null); } },
+               scene: {"nu":3,"spring":60,"launch":true}, run() { view(null); } },
     "pull":  { msg: 'The row at <b>3 THz</b>, <b>60 N/m</b>: each atom moved only by its two springs.',
-               scene: {"nu":3000000000000,"spring":60,"launch":true}, run() { view('scene'); } },
+               scene: {"nu":3,"spring":60,"launch":true}, run() { view('scene'); } },
     "arch":  { msg: 'The graph card at <b>3 THz</b>, <b>60 N/m</b>: frequency against wavevector.',
-               scene: {"nu":3000000000000,"spring":60,"launch":true}, run() { view('arch'); } },
+               scene: {"nu":3,"spring":60,"launch":true}, run() { view('arch'); } },
     "slope": { msg: 'Driven at <b>6 THz</b> with <b>60 N/m</b> springs.',
-               scene: {"nu":6000000000000,"spring":60,"launch":true}, run() { view('scene'); } },
+               scene: {"nu":6,"spring":60,"launch":true}, run() { view('scene'); } },
     "crawl": { msg: 'Driven at <b>7.5 THz</b>, just below the 7.59 THz top.',
-               scene: {"nu":7500000000000,"spring":60,"launch":true}, run() { view('scene'); } },
+               scene: {"nu":7.5,"spring":60,"launch":true}, run() { view('scene'); } },
     "fade":  { msg: 'Driven at <b>10 THz</b>, above the 7.59 THz top of the 60 N/m row.',
-               scene: {"nu":10000000000000,"spring":60,"launch":true}, run() { view('scene'); } },
+               scene: {"nu":10,"spring":60,"launch":true}, run() { view('scene'); } },
     "soft":  { msg: 'Driven at <b>6 THz</b> with soft <b>20 N/m</b> springs.',
-               scene: {"nu":6000000000000,"spring":20,"launch":true}, run() { view(null); } }
+               scene: {"nu":6,"spring":20,"launch":true}, run() { view(null); } }
   };
 })();
 </script>

@@ -5900,6 +5900,45 @@ Kit.sim({
           g.line(fx, fy, fx + fr * 0.88 * Math.cos(a), fy + fr * 0.88 * Math.sin(a), { color: 'inkMid', width: 3 });
         }
       }
+      // what the flywheel's work goes to or comes from: a belt to an electric motor on a floor stand (Refrigerator, cord to the
+      // mains) or to a generator lighting a lamp (Engine); the belt and both pulleys turn with the wheel
+      {
+        const MX = 8.3, MY = 2.35, MR = 0.36, RH = 0.3, RM = 0.15;
+        const mx = v.x(MX), my = v.y(MY), mr = v.len(MR), rh = v.len(RH), rm = v.len(RM);
+        const phi = Math.atan2(my - fy, mx - fx), dd = Math.hypot(mx - fx, my - fy), be = Math.acos((rh - rm) / dd);
+        const lw = Math.max(3, v.len(0.035));
+        // the stand: a post and a base plate on the floor
+        g.block(v.x(8.25), v.y(MY - MR + 0.02), v.len(0.1), v.len(MY - MR + 0.02 - 0.2), { color: 'neutral', radius: 1 });
+        g.block(v.x(8.02), v.y(0.24), v.len(0.56), v.len(0.14), { color: 'neutral', radius: 2 });
+        // the cord: from the machine down to the mains socket or to the lamp
+        const c0 = [v.x(MX + MR * 0.8), v.y(MY - MR * 0.45)];
+        if (r.engine) {
+          g.path([c0, [v.x(8.86), v.y(MY - 0.5)], [v.x(8.86), v.y(0.26)], [v.x(8.78), v.y(0.26)]], { color: 'ink', width: 2.2, cap: 'round' });
+          const lx = v.x(8.68), ly = v.y(0.55), lr = v.len(0.13), lit = r.moving ? 0.3 + 0.5 * Math.min(1, r.w / 2000) : 0;
+          if (lit > 0) for (const [k, a] of [[3.0, 0.18], [2.2, 0.3], [1.6, 0.45]]) g.circle(lx, ly, lr * k, { fill: 'warm', fillAlpha: a * lit });
+          g.circle(lx, ly, lr, { color: 'inkMid', width: 1.5, fill: lit > 0 ? 'warm' : 'neutral', fillAlpha: lit > 0 ? 0.35 + lit : 0.3 });
+          g.block(v.x(8.6), v.y(0.42), v.len(0.18), v.len(0.32), { color: 'inkMid', radius: 2 });
+        } else {
+          g.path([c0, [v.x(8.74), v.y(MY - 0.5)], [v.x(8.74), v.y(0.58)]], { color: 'ink', width: 2.2, cap: 'round' });
+          g.block(v.x(8.6), v.y(0.42), v.len(0.28), v.len(0.32), { color: 'neutral', radius: 3 });
+          g.block(v.x(8.68), v.y(0.58), v.len(0.12), v.len(0.16), { color: 'ink', radius: 2 });
+        }
+        // the machine's body, end on, its shaft parallel to the flywheel's axle
+        g.ball(mx, my, mr, { color: 'neutral' });
+        g.circle(mx, my, mr * 0.78, { color: 'inkMid', width: 1.2 });
+        // the belt: two straight runs and the wraps round both pulleys
+        for (const sg of [1, -1]) {
+          const a = phi + sg * be;
+          g.line(fx + rh * Math.cos(a), fy + rh * Math.sin(a), mx + rm * Math.cos(a), my + rm * Math.sin(a), { color: 'ink', width: lw, cap: 'round' });
+        }
+        g.circle(fx, fy, rh, { color: 'ink', width: lw, fill: 'inkMid', fillAlpha: 0.5 });
+        g.circle(mx, my, rm, { color: 'ink', width: lw, fill: 'inkMid', fillAlpha: 0.5 });
+        g.dot(fx + rh * 0.62 * Math.cos(-th), fy + rh * 0.62 * Math.sin(-th), Math.max(2.5, v.len(0.035)), 'bg');
+        const am = -th * RH / RM;
+        g.dot(mx + rm * 0.55 * Math.cos(am), my + rm * 0.55 * Math.sin(am), Math.max(2, v.len(0.03)), 'bg');
+        g.label(r.engine ? 'generator' : 'electric motor', v.x(MX - MR - 0.08), v.y(MY - MR - 0.32),
+          { size: 12, color: 'inkMid', anchor: 'e', backing: true, avoid: false });
+      }
       const pinX = v.x(lk.px), pinY = v.y(lk.py);
       g.line(fx, fy, pinX, pinY, { color: 'inkMid', width: Math.max(4, v.len(0.1)), cap: 'round' });
       g.line(v.x(lk.xp), fy, pinX, pinY, { color: 'inkMid', width: Math.max(5, v.len(0.12)), cap: 'round' });

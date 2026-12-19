@@ -5854,7 +5854,7 @@ Kit.sim({
     const moves = P.swingFrac > 1e-6;
     const side = !moves ? 'middle' : P.xMeanFrac < 0.5 - 0.01 * P.swingFrac * 10 ? 'left' : P.xMeanFrac > 0.5 + 0.01 * P.swingFrac * 10 ? 'right' : 'middle';
     return {
-      tFs: s.t, periodFs: P.periodFs, freqHz: P.fHz, freqTHz: P.fHz / 1e12,
+      tFs: s.t, periodFs: P.cross > 1e-6 ? P.periodFs : null, freqHz: P.fHz, freqTHz: P.fHz / 1e12,
       gapEV: P.gap, E1eV: P.E1, EupperEV: P.En, upperLevel: n, shareUpper: p.share, lengthNm: a,
       xMeanNm: P.xMeanFrac * a, xMeanFrac: P.xMeanFrac, swingNm: P.swingFrac * a, swingFrac: P.swingFrac,
       crossTermSize: P.cross, cloudMoves: P.cross > 1e-6, averageMoves: moves, humpSide: side,
@@ -5964,7 +5964,7 @@ Kit.sim({
       // the clock, and (once the first prediction is behind) the period, still beside the dials
       const cx0 = d1x - r - 18;
       g.label('time ' + s.t.toFixed(2) + ' fs', cx0, dy - 10, { size: 13, anchor: 'e', color: 'ink', font: 'mono' });
-      if (kit.free || kit.step >= 3) g.label('period ' + P.periodFs.toFixed(2) + ' fs', cx0, dy + 12, { size: 13, anchor: 'e', color: 'ink', font: 'mono' });
+      if (kit.free || kit.step >= 3) g.label('period ' + (P.cross > 1e-6 ? P.periodFs.toFixed(2) + ' fs' : '—'), cx0, dy + 12, { size: 13, anchor: 'e', color: 'ink', font: 'mono' });
 
       g.key([
         { text: 'probability cloud', color: 'primary', mark: 'swatch' },

@@ -1890,7 +1890,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="ps-keys">
 <li><i class="ps-chip fz-cb"></i><i class="ps-chip fz-ca"></i><b>Blue / amber rings</b>: the odd / even half-period zones on the aperture, and their arrows in the chain.</li>
 <li><i class="ps-chip fz-ct"></i><b>Teal ring and heavy arrow</b>: the ring being added during the sweep, and the sum of the arrows so far.</li>
-<li><i class="ps-chip fz-cr"></i><b>Red pattern</b>: the screen's central ±3 mm, grey where unlit, red where lit, pink-white near 4 I₀.</li>
+<li><i class="ps-chip fz-cr"></i><b>Red pattern</b>: the screen's central ±3 mm, grey where unlit, red near 1 I₀, pink near 10 I₀, white near 100 I₀.</li>
 <li><i class="ps-chip ps-dash fz-cn"></i><b>Dashed circles</b>: the circle of radius |E₀| in the chain; the aperture's geometric edge on the screen.</li>
 <li><i class="ps-chip ps-box"></i><b>Grey metal</b>: the opaque parts of the aperture, over the zones.</li>
 </ul>
@@ -5897,11 +5897,12 @@ function chainPts(ap, w, L) {
 }
 
 function lightCol(I) {
-  // a white screen in a lit room: unlit card grey -> laser red -> overexposed pink-white; fixed scale, saturating at 4 I0
-  const b = Math.sqrt(Math.max(0, Math.min(I, 4)) / 4);
+  // a white screen in a lit room: unlit card grey -> laser red -> pink -> overexposed white; one fixed log scale, 0.01 I0 to 100 I0
+  const b = (Math.log10(Math.max(0.01, Math.min(I, 100))) + 2) / 4;
   let r, gg, bl;
-  if (b < 0.6) { const t = b / 0.6; r = 164 + (226 - 164) * t; gg = 166 + (44 - 166) * t; bl = 174 + (38 - 174) * t; }
-  else { const t = (b - 0.6) / 0.4; r = 226 + (255 - 226) * t; gg = 44 + (196 - 44) * t; bl = 38 + (184 - 38) * t; }
+  if (b < 0.55) { const t = b / 0.55; r = 164 + (226 - 164) * t; gg = 166 + (44 - 166) * t; bl = 174 + (38 - 174) * t; }
+  else if (b < 0.8) { const t = (b - 0.55) / 0.25; r = 226 + (255 - 226) * t; gg = 44 + (150 - 44) * t; bl = 38 + (140 - 38) * t; }
+  else { const t = (b - 0.8) / 0.2; r = 255; gg = 150 + (246 - 150) * t; bl = 140 + (238 - 140) * t; }
   return 'rgb(' + Math.round(r) + ',' + Math.round(gg) + ',' + Math.round(bl) + ')';
 }
 function annulus(ctx, cx, cy, r1, r2, fill) {

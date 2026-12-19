@@ -5769,7 +5769,7 @@ function phys(Z, N) {
   return {
     A, R: R0 * t.a3, EB: t.EB, EBA: t.EB / A,
     volPer: AV, surfPer: t.surf / A, coulPer: t.coul / A, asymPer: t.asym / A, pairPer: t.pair / A,
-    parts, nucleus: parts - t.EB, bound: t.EB > 0 && t.EB - terms(Z, N - 1).EB >= 0, name: (SYM[Z - 1] || '?') + '-' + A, gapPct: 100 * t.EB / parts,
+    parts, nucleus: parts - t.EB, bound: t.EB > 0 && t.EB - terms(Z, N - 1).EB >= 0, Sn: t.EB - terms(Z, N - 1).EB, name: (SYM[Z - 1] || '?') + '-' + A, gapPct: 100 * t.EB / parts,
   };
 }
 // the drop formula along the valley of stability (smooth: no pairing), for the graph's curve
@@ -5878,7 +5878,7 @@ Kit.sim({
       const yE1 = yR + 34;
       lab(`rest energy ${grp(q.restNow)} MeV`, v.x(4), yE1, { anchor: 'n', font: 'mono' });
       if (P.bound && ph.asm >= 1) lab(`parts − nucleus = E_B = ${grp(P.EB)} MeV (${P.gapPct.toFixed(2)}%)`, v.x(4), yE1 + 24, { anchor: 'n', font: 'mono', color: 'primary' });
-      else if (!P.bound && ph.asm >= 1) lab(`E_B = ${grp(P.EB)} MeV < 0`, v.x(4), yE1 + 24, { anchor: 'n', font: 'mono' });
+      else if (!P.bound && ph.asm >= 1) lab(P.EB > 0 ? `last neutron unbound (S_n = ${sgn(P.Sn, 1)} MeV < 0)` : `E_B = ${grp(P.EB)} MeV < 0`, v.x(4), yE1 + 24, { anchor: 'n', font: 'mono' });
       g.region('rest energy', { x: v.x(4) - 165, y: yE1 - 4, w: 330, h: 50 });
 
       // ── the energy-per-nucleon bar

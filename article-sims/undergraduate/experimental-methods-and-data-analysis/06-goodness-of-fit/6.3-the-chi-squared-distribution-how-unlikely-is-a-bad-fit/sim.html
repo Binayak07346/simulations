@@ -2418,6 +2418,28 @@ html.gx body :is(#kit-hero > .plot-box[data-place="float"] > .legend,#kit-hero >
 
 }
 </style>
+<style id="sim-resid-card">
+/* This sim: one graph in the simulation window (the histogram). The residual plot is its own card in the right column, above the
+   failure-share card, under the sidebar controls (wide windows only; the stacked phone layout and the one-panel View are unchanged). */
+@layer fermi.contrast {
+@media (min-width:1001px){
+  html.gx{--gx-sg-h:clamp(200px,calc((100vh - 471px) * .55),340px);--rs-h:clamp(140px,calc(100vh - 471px - var(--gx-sg-h)),300px);}
+  html.gx body #shell{--rs-below:calc(var(--gx-sg-h) + var(--gx-sg-gap));}
+  html.gx body #shell:has(#panel-fail.kit-inset-hidden){--rs-below:calc(var(--gx-sg-fold) + var(--gx-sg-gap));}
+  html.gx body #shell:has(#panel-fail.kit-inset-max){--rs-below:0px;}
+  html.gx body #shell #kit-hero:not(.kit-one) #panel-resid{position:fixed !important;left:auto !important;top:auto !important;right:var(--gx-m) !important;
+    bottom:calc(var(--gx-m) + var(--rs-below)) !important;width:var(--gx-w) !important;height:var(--rs-h) !important;flex:none !important;z-index:3;box-sizing:border-box;
+    border:1px solid rgba(255,255,255,.85) !important;border-radius:16px !important;box-shadow:var(--g-rim),var(--g-shadow) !important;background:rgb(250,252,255) !important;}
+  html.gx body #shell.shell-max #kit-hero:not(.kit-one) #panel-resid{top:var(--gx-m) !important;bottom:auto !important;right:calc(var(--gx-m) + 34px + var(--gx-w)) !important;}
+  html.gx body #shell #kit-hero:not(.kit-one) #panel-resid > .plot-title{position:static !important;flex:0 0 auto;min-height:34px;box-sizing:border-box;display:flex;align-items:center;max-width:none;
+    padding:6px 14px 0 !important;border:0 !important;border-radius:0 !important;background:none !important;font:700 13.5px/1.2 var(--font-sans) !important;letter-spacing:0 !important;
+    text-transform:none !important;color:#0f172a !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  html.gx body #shell #kit-hero:not(.kit-one) #panel-resid > .plot-title .plot-inline{display:none;}
+  html.gx body #shell #kit-hero:not(.kit-one) #panel-resid > .kit-stage{flex:1 1 auto;min-height:0;}
+  html.gx body #shell:not(.shell-max):has(#kit-hero:not(.kit-one) #panel-resid) .shell-aside{margin-bottom:calc(var(--gx-m) + var(--rs-below) + var(--rs-h) + var(--gx-sg-gap)) !important;}
+}
+}
+</style>
 <script id="gx-js">
 /* Glass layout (X50; layout v2, X63; the goldens' tp-eval/glass-ui/inner/glass.js, folded into the shell). Moves the existing title and run controls into the sidebar (same nodes, ids and handlers):
    on a wide window the run row sits under the title, stacked it sticks to the foot. The graph card under the sidebar is CSS (glass.css "graph card"):
@@ -6065,23 +6087,26 @@ Kit.sim({
       k2.callout(g, 'air track', { x: v.x(-0.05), y: railTop, w: v.len(0.2), h: railH }, { side: 's', avoid: [sweep] });
       const rise = 1060 * (p.accel / 100) / 9.81;     // mm over the 1.06 m between the legs: a = g sinθ
       g.region('right foot', { x: rx - 16, y: railTop + railH, w: 32, h: legH });
-      k2.callout(g, aMm > 0 ? `raised ${rise.toFixed(2)} mm` : 'level track', { x: rx - 15, y: Y0 - shimPx - 8, w: 30, h: shimPx + 8 }, { side: 'ne', avoid: [sweep] });
+      k2.callout(g, aMm > 0 ? `raised ${rise.toFixed(2)} mm` : 'level track', { x: rx - 15, y: Y0 - shimPx - 8, w: 30, h: shimPx + 8 }, { side: 'w', avoid: [sweep, { x: W - 70, y: H - 70, w: 70, h: 70 }] });
     },
 
     // ── this run's residuals: reading minus fitted line, with ±σ error bars ──
     resid(g, s, p, q, kit) {
       const N = Math.round(p.readings), Tend = Math.max(0.4, (N - 1) * DT_R), yr = q.residRange;
-      const pr = g.inset(null, 14, 56, 44, 60);
+      const pr = g.inset(null, 10, 24, 44, 60);
       const v = g.view({ x0: -0.1 * Tend, x1: 1.1 * Tend, y0: -yr, y1: yr }, pr);
       const st = Tend <= 1.0 ? 0.2 : 0.4, xt = [];
       for (let i = 0; i * st <= Tend + 1e-9; i++) xt.push(+(i * st).toFixed(1));
-      const ys = yr <= 5 ? 1 : yr <= 10 ? 2 : 5, yt = [];
+      let ys = yr <= 5 ? 1 : yr <= 10 ? 2 : 5; const yt = [];
+      while (pr.h * ys / (2 * yr) < 16) ys *= 2;
       for (let y = -Math.floor(yr / ys) * ys; y <= yr + 1e-9; y += ys) yt.push(y);
-      g.axes(v, { x: { labels: xt, title: 'time (s)', decimals: 1 }, y: { labels: yt, title: 'reading − line (mm)', decimals: 0 }, frame: 'box' });
+      const yName = g.measure('reading − line (mm)', 13).w <= g.h - 8 ? 'reading − line (mm)' : 'residual (mm)';
+      g.axes(v, { x: { labels: xt, title: 'time (s)', decimals: 1 }, y: { labels: yt, title: yName, decimals: 0 }, frame: 'box' });
       g.line(pr.x, v.y(0), pr.x + pr.w, v.y(0), { color: 'ink', width: 1.5 });
-      g.label('fitted', pr.x + pr.w + 5, v.y(0) - 8, { anchor: 'w', size: 12, color: 'inkMid' });
-      g.label('line', pr.x + pr.w + 5, v.y(0) + 8, { anchor: 'w', size: 12, color: 'inkMid' });
-      g.region('fitted line', { x: pr.x, y: v.y(0) - 18, w: pr.w + 48, h: 36 });
+      const lgX = pr.x + pr.w - 8 - g.measure('fitted line', 12).w, lgY = pr.y + 12;
+      g.line(lgX - 26, lgY, lgX - 6, lgY, { color: 'ink', width: 1.5 });
+      g.label('fitted line', lgX, lgY, { anchor: 'w', size: 12, color: 'inkMid' });
+      g.region('fitted line', { x: pr.x, y: v.y(0) - 10, w: pr.w, h: 20 });
 
       const vis = visibleRun(s, N);
       if (vis.run && vis.run.r.length === N) {

@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>Left: the position density |ψ(x)|² over x from −6 to 6 nm, and below it Re ψ inside its dashed envelope ±|ψ|. Right: the momentum density |φ(p)|² over p from 0 to 20 ħ/nm, centred on ħk₀ = 10 ħ/nm. Each bell has a double arrow one standard deviation either side of its mean. Between them, a gauge shows Δx·Δp in units of ħ/2 against the floor line at 1. On ▶ Play, measured copies drop dots onto the axes, and the dots pile into histograms. The graph card shows Δx·Δp against the phase twist, one dot for each twist tried.</dd>
-  <dt>Controls</dt><dd>Length sets the packet's width Δx, from 0.40 to 3.00 nm. Phase sets the twist η, the extra phase two widths from the centre, from −3 to 3 rad. Changing either one clears the dots and waits for ▶ Play. ▶ Play measures 1200 fresh copies, each for either position or momentum.</dd>
+  <dt>Controls</dt><dd>Width Δx sets the packet's width, from 0.40 to 2.00 nm. Phase twist η sets the twist, the extra phase two widths from the centre, from −3 to 3 rad. Changing either one clears the dots and waits for ▶ Play. ▶ Play measures 1200 fresh copies, each for either position or momentum.</dd>
   <dt>Measured</dt><dd>Δx is the standard deviation of |ψ(x)|². Δp = (ħ/2Δx)·√(1+η²) is the standard deviation of |φ(p)|², the Fourier transform's density. Both come from the closed forms. The dots are random draws from those densities, from a seeded generator.</dd>
 </dl></div>
     </div>
@@ -1906,14 +1906,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Length</b></td><td>The packet's width Δx, the standard deviation of the blue position bell.</td><td>0.40 nm to 3.00 nm<br><small>opens at 1.00 nm</small></td><td><button type="button" class="ps-loc" data-locate="#box-length" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Phase</b></td><td>The phase twist η: the extra phase two widths (2Δx) from the centre. The blue bell stays the same.</td><td>−3.0 rad to 3.0 rad<br><small>opens at 0.0 rad</small></td><td><button type="button" class="ps-loc" data-locate="#box-phase" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Position spread (Δx), Spread product (Δx·Δp in units of ħ/2), Wave number spread (Δp/ħ) and Copies measured.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Width Δx</b></td><td>The packet's width Δx, the standard deviation of the blue position bell.</td><td>0.40 nm to 2.00 nm<br><small>opens at 1.00 nm</small></td><td><button type="button" class="ps-loc" data-locate="#box-length" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Phase twist η</b></td><td>The phase twist η: the extra phase two widths (2Δx) from the centre. The blue bell stays the same.</td><td>−3.0 rad to 3.0 rad<br><small>opens at 0.0 rad</small></td><td><button type="button" class="ps-loc" data-locate="#box-phase" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Position spread Δx, Spread product (Δx·Δp in units of ħ/2), Momentum spread Δp (in ħ/nm) and Copies measured.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Measures 1200 fresh copies, one reading each. The run pauses when the last dot lands.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast copies are measured on screen. The spreads do not change.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>↻ Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
-<p class="ps-note">Moving Length or Phase clears the dots and pauses. Fixed: mean wave number k₀ = 10 nm⁻¹, so the mean momentum is 10 ħ/nm.</p>
+<p class="ps-note">Moving Width Δx or Phase twist η clears the dots and pauses. Fixed: mean wave number k₀ = 10 nm⁻¹, so the mean momentum is 10 ħ/nm.</p>
 </section>
 
 <!-- ============ 03 · ON THE FLOOR ============ -->
@@ -1921,7 +1921,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">03</span><h3>On the floor at every width</h3></div>
 <p class="ps-p">With no twist, the packet is a Gaussian bell riding on a plane wave of fixed wave number k₀ = 10 nm⁻¹:</p>
 <div class="board"><p class="ps-eqt">ψ(x) = (2πΔx²)<sup>−1/4</sup> e<sup>−x²/4Δx²</sup> e<sup>ik₀x</sup></p><div class="cap">The Gaussian packet of width Δx.</div></div>
-<p class="ps-p">Its density |ψ(x)|² is a normal distribution with standard deviation Δx, set by Length. The momentum picture φ(p) is the Fourier transform of ψ. For a Gaussian it is again a Gaussian, centred on ħk₀ = 10 ħ/nm:</p>
+<p class="ps-p">Its density |ψ(x)|² is a normal distribution with standard deviation Δx, set by Width Δx. The momentum picture φ(p) is the Fourier transform of ψ. For a Gaussian it is again a Gaussian, centred on ħk₀ = 10 ħ/nm:</p>
 <div class="board"><p class="ps-eqt">Δp = ħ/(2Δx),&nbsp;&nbsp;so&nbsp;&nbsp;Δx·Δp = ħ/2</p><div class="cap">The width alone fixes the momentum spread.</div></div>
 <div class="fig f1">
 <svg viewBox="0 0 320 172" role="img" aria-label="Two pairs of bells: at width 1 nanometre the momentum bell has spread 0.5; at width 0.5 nanometre the momentum bell has spread 1">
@@ -1957,17 +1957,17 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <ul class="pts">
 <li>A narrow bump can only be built from plane waves with a wide range of wave numbers. A wide bump needs only a narrow range.</li>
-<li>Across the slider, Δp runs from 1.25 ħ/nm at 0.40 nm to 0.17 ħ/nm at 3.00 nm, while the product stays at 1.00 × ħ/2.</li>
+<li>Across the slider, Δp runs from 1.25 ħ/nm at 0.40 nm to 0.25 ħ/nm at 2.00 nm, while the product stays at 1.00 × ħ/2.</li>
 <li>No wave function goes below ħ/2, and only the untwisted Gaussian sits exactly on it.</li>
 </ul>
-<p class="ps-note">The Wave number spread readout shows Δp/ħ in 1/nm: the same number as Δp in ħ/nm.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Squeeze the untwisted packet to 0.50 nm and measure copies. <span class="ps-watch">Watch for: the amber bell twice as wide, its arrow at Δp = 1.00 ħ/nm, and the teal marker still on the floor line.</span></div><button type="button" class="shell-btn seesim" data-show="squeeze" data-live="Wave number spread=#ro-dp|Spread product=#ro-prod">▶ Show me in the sim</button></div>
+<p class="ps-note">The Momentum spread Δp readout shows Δp in ħ/nm, the same number as the amber arrow.</p>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Squeeze the untwisted packet to 0.50 nm and measure copies. <span class="ps-watch">Watch for: the amber bell twice as wide, its arrow at Δp = 1.00 ħ/nm, and the teal marker still on the floor line.</span></div><button type="button" class="shell-btn seesim" data-show="squeeze" data-live="Momentum spread Δp=#ro-dp|Spread product=#ro-prod">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 04 · A PHASE TWIST ============ -->
 <section class="ps-sec" data-short="A phase twist">
 <div class="ps-h"><span class="ps-no">04</span><h3>A phase twist widens the momentum bell</h3></div>
-<p class="ps-p">The Phase slider multiplies ψ by a pure phase that grows as x² across the packet:</p>
+<p class="ps-p">The Phase twist η slider multiplies ψ by a pure phase that grows as x² across the packet:</p>
 <div class="board"><p class="ps-eqt">ψ(x) = (2πΔx²)<sup>−1/4</sup> e<sup>−(1 − iη) x²/4Δx²</sup> e<sup>ik₀x</sup></p><div class="cap">η is the extra phase at x = 2Δx, from −3 to 3 rad.</div></div>
 <p class="ps-p">A pure phase leaves |ψ(x)|² untouched, so the blue bell and Δx do not change. The stripes do: Re ψ = |ψ| cos(k₀x + ηx²/4Δx²) crowds on one side and stretches on the other.</p>
 <div class="fig f2">
@@ -1990,7 +1990,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">The momentum bell widens by the factor √(1+η²):</p>
 <div class="board"><p class="ps-eqt">Δp = (ħ/2Δx)·√(1+η²)</p><div class="cap">Same Δx, wider momentum bell.</div></div>
 <p class="ps-p">At η = 1 rad and Δx = 1.00 nm, Δp = 0.71 ħ/nm and the product reads 1.41 × ħ/2. Flipping the sign of η swaps the crowded side. The spread is the same, and the bell stays centred on ħk₀.</p>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Twist the phase to 1 rad at 1.00 nm and measure copies. <span class="ps-watch">Watch for: the blue bell and its Δx arrow unchanged, the stripes crowding on the right, and the marker lifted to 1.41 × ħ/2.</span></div><button type="button" class="shell-btn seesim" data-show="twist" data-live="Position spread=#ro-dx|Spread product=#ro-prod">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Twist the phase to 1 rad at 1.00 nm and measure copies. <span class="ps-watch">Watch for: the blue bell and its Δx arrow unchanged, the stripes crowding on the right, and the marker lifted to 1.41 × ħ/2.</span></div><button type="button" class="shell-btn seesim" data-show="twist" data-live="Position spread Δx=#ro-dx|Spread product=#ro-prod">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · TWO SPREADS THAT ADD ============ -->
@@ -2046,7 +2046,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li>The same settings replay the same sequence of dots, so a rerun builds the same pile.</li>
 </ul>
 <div class="ps-key"><b>Key idea.</b> Δx and Δp describe the scatter of readings over many identical copies. They are not errors of the instrument.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Measure a wide, untwisted packet of 2.00 nm. <span class="ps-watch">Watch for: Copies measured climbing to 1200 while the bars fill out both bells; then the run pauses.</span></div><button type="button" class="shell-btn seesim" data-show="copies" data-live="Copies measured=#ro-copies|Wave number spread=#ro-dp">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Measure a wide, untwisted packet of 2.00 nm. <span class="ps-watch">Watch for: Copies measured climbing to 1200 while the bars fill out both bells; then the run pauses.</span></div><button type="button" class="shell-btn seesim" data-show="copies" data-live="Copies measured=#ro-copies|Momentum spread Δp=#ro-dp">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 07 · WHERE IT MATTERS ============ -->
@@ -2083,8 +2083,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </ul>
 <h4 class="ps-sub">Things to try on your own</h4>
 <ul class="pts">
-<li>Set Length to 0.40 nm, then 3.00 nm, and read the Δp arrow each time.</li>
-<li>Step Phase through −3, −1, 0, 1 and 3 rad and watch the graph card's dots trace a curve.</li>
+<li>Set Width Δx to 0.40 nm, then 2.00 nm, and read the Δp arrow each time.</li>
+<li>Step Phase twist η through −3, −1, 0, 1 and 3 rad and watch the graph card's dots trace a curve.</li>
 <li>Twist to 2 rad, press ▶ Play, and compare the momentum dots with the Δp arrow at 1.12 ħ/nm.</li>
 </ul>
 </section>
@@ -2147,13 +2147,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-length">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Length</span><span class="slider-val" id="p-length-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-length" min="0.4" max="3" step="0.05" value="1" aria-label="Length"></div>
-  <div class="control-range"><span id="p-length-min">0.4</span><span id="p-length-max">3</span></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Width Δx</span><span class="slider-val" id="p-length-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-length" min="0.4" max="2" step="0.05" value="1" aria-label="Width Δx"></div>
+  <div class="control-range"><span id="p-length-min">0.4</span><span id="p-length-max">2</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-phase">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Phase</span><span class="slider-val" id="p-phase-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-phase" min="-3" max="3" step="0.1" value="0" aria-label="Phase"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Phase twist η</span><span class="slider-val" id="p-phase-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-phase" min="-3" max="3" step="0.1" value="0" aria-label="Phase twist η"></div>
   <div class="control-range"><span id="p-phase-min">-3</span><span id="p-phase-max">3</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
@@ -2167,9 +2167,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-dx"><span class="stat-label"><span>Position spread</span></span><span class="stat-value" id="ro-dx">—</span></div>
+<div class="stat-row" id="row-dx"><span class="stat-label"><span>Position spread Δx</span></span><span class="stat-value" id="ro-dx">—</span></div>
 <div class="stat-row" id="row-prod"><span class="stat-label"><span>Spread product</span></span><span class="stat-value highlight" id="ro-prod">—</span></div>
-<div class="stat-row" id="row-dp"><span class="stat-label"><span>Wave number spread</span></span><span class="stat-value" id="ro-dp">—</span></div>
+<div class="stat-row" id="row-dp"><span class="stat-label"><span>Momentum spread Δp</span></span><span class="stat-value" id="ro-dp">—</span></div>
 </div></div>
 </div></div>
 
@@ -5717,7 +5717,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Gaussian Wave Packet","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"length","type":"slider","label":"Length","quantity":"length","min":0.4,"max":3,"step":0.05,"default":1,"decimals":2,"unit":"nm","help":"Sets the packet's width Δx, the position bell's standard deviation.","group":"The packet","info":"Sets the width of the position bell","domId":"p-length"},{"id":"phase","type":"slider","label":"Phase","quantity":"phase","min":-3,"max":3,"step":0.1,"default":0,"decimals":1,"unit":"rad","help":"Sets the phase twist η, the extra phase two widths from the centre.","group":"The packet","info":"Twists the phase across the packet (η)","domId":"p-phase"}],"readouts":[{"id":"dx","label":"Position spread","key":"dx","decimals":2,"unit":"nm","from":0,"domId":"ro-dx","rowId":"row-dx"},{"id":"prod","label":"Spread product","key":"prod","decimals":2,"unit":"× ħ/2","highlight":true,"from":0,"domId":"ro-prod","rowId":"row-prod"},{"id":"dp","label":"Wave number spread","key":"dp","decimals":2,"unit":"1/nm","from":2,"domId":"ro-dp","rowId":"row-dp"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"length":1,"phase":0},"restart":true,"pause":true},{"set":{"length":1,"phase":0},"restart":true,"pause":true},{"set":{"length":1,"phase":0},"try":["play","length"]},{"set":{"length":0.5,"phase":0},"restart":true,"play":true},{"set":{"length":1,"phase":0},"restart":true,"pause":true},{"set":{"length":1,"phase":0},"try":["play","phase"]},{"set":{"length":1,"phase":1},"restart":true,"play":true},{"set":{"length":1,"phase":3},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"curve","type":"toggle","default":false,"what":"Draws the whole spread-product curve against the twist on the graph"}],"keep":{"canvas":"scene","readouts":["prod"]},"parts":[{"name":"position bell","label":"position bell","what":"Filled bell of the position density |ψ(x)|², showing where the electron is likely to be found."},{"name":"position histogram","label":"position histogram","what":"Dots from position measurements on fresh packet copies, piling up along the x axis under the bell."},{"name":"position spread arrow","label":"position spread arrow","what":"Double arrow spanning one standard deviation each side of the mean position, labelled with Δx."},{"name":"real part of the wave","label":"real part of wave","what":"Stripes of Re ψ inside a dashed envelope, showing the packet's oscillating phase and any chirp."},{"name":"momentum bell","label":"momentum bell","what":"Filled bell of the momentum density |φ(p)|², centred on ħk₀, showing likely momentum readings."},{"name":"momentum histogram","label":"momentum histogram","what":"Dots from momentum measurements on fresh packet copies, piling up along the p axis under the bell."},{"name":"momentum spread arrow","label":"momentum spread arrow","what":"Double arrow spanning one standard deviation each side of the mean momentum, labelled with Δp."},{"name":"floor gauge","label":"floor gauge","what":"Vertical gauge between the panels comparing the product Δx·Δp with the uncertainty floor ħ/2."},{"name":"floor line","label":"floor line","what":"Solid line marked 'floor ħ/2', the smallest product Δx·Δp quantum mechanics allows."},{"name":"product marker","label":"product marker","what":"Marker on the gauge showing the current product Δx·Δp in units of ħ/2."},{"name":"product graph","label":"product graph","what":"Inset graph of Δx·Δp in units of ħ/2 against phase twist, curve √(1+η²) with floor at 1."},{"name":"current twist dot","label":"current twist dot","what":"Dot on the inset curve marking the product at the current phase twist."}],"state":[{"key":"dx","meaning":"position spread Δx (standard deviation)","unit":"nm"},{"key":"dp","meaning":"momentum spread Δp, as wave number spread","unit":"1/nm"},{"key":"prod","meaning":"product Δx·Δp in units of ħ/2","unit":""},{"key":"twist","meaning":"phase twist η (chirp)","unit":"rad"},{"key":"meanP","meaning":"mean momentum ħk₀, as wave number","unit":"1/nm"},{"key":"copies","meaning":"number of packet copies measured","unit":""},{"key":"nX","meaning":"number of position measurements","unit":""},{"key":"nP","meaning":"number of momentum measurements","unit":""},{"key":"measDx","meaning":"measured position spread from the dots","unit":"nm"},{"key":"measDp","meaning":"measured momentum spread from the dots","unit":"1/nm"},{"key":"measProd","meaning":"measured product Δx·Δp in units of ħ/2","unit":""},{"key":"onFloor","meaning":"whether the product sits on the ħ/2 floor","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Gaussian Wave Packet","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"length","type":"slider","label":"Width Δx","quantity":"length","min":0.4,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"nm","help":"Sets the packet's width Δx, the position bell's standard deviation.","group":"The packet","info":"Sets the width of the position bell","domId":"p-length"},{"id":"phase","type":"slider","label":"Phase twist η","quantity":"phase","min":-3,"max":3,"step":0.1,"default":0,"decimals":1,"unit":"rad","help":"Sets the phase twist η, the extra phase two widths from the centre.","group":"The packet","info":"Twists the phase across the packet (η)","domId":"p-phase"}],"readouts":[{"id":"dx","label":"Position spread Δx","key":"dx","decimals":2,"unit":"nm","from":0,"domId":"ro-dx","rowId":"row-dx"},{"id":"prod","label":"Spread product","key":"prod","decimals":2,"unit":"× ħ/2","highlight":true,"from":0,"domId":"ro-prod","rowId":"row-prod"},{"id":"dp","label":"Momentum spread Δp","key":"dp","decimals":2,"unit":"ħ/nm","from":2,"domId":"ro-dp","rowId":"row-dp"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"graph","aspect":null}],"stage":[],"steps":[{"set":{"length":1,"phase":0},"restart":true,"pause":true},{"set":{"length":1,"phase":0},"restart":true,"pause":true},{"set":{"length":1,"phase":0},"try":["play","length"]},{"set":{"length":0.5,"phase":0},"restart":true,"play":true},{"set":{"length":1,"phase":0},"restart":true,"pause":true},{"set":{"length":1,"phase":0},"try":["play","phase"]},{"set":{"length":1,"phase":1},"restart":true,"play":true},{"set":{"length":1,"phase":3},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"curve","type":"toggle","default":false,"what":"Draws the whole spread-product curve against the twist on the graph"}],"keep":{"canvas":"scene","readouts":["prod"]},"parts":[{"name":"position bell","label":"position bell","what":"Filled bell of the position density |ψ(x)|², showing where the electron is likely to be found."},{"name":"position histogram","label":"position histogram","what":"Dots from position measurements on fresh packet copies, piling up along the x axis under the bell."},{"name":"position spread arrow","label":"position spread arrow","what":"Double arrow spanning one standard deviation each side of the mean position, labelled with Δx."},{"name":"real part of the wave","label":"real part of wave","what":"Stripes of Re ψ inside a dashed envelope, showing the packet's oscillating phase and any chirp."},{"name":"momentum bell","label":"momentum bell","what":"Filled bell of the momentum density |φ(p)|², centred on ħk₀, showing likely momentum readings."},{"name":"momentum histogram","label":"momentum histogram","what":"Dots from momentum measurements on fresh packet copies, piling up along the p axis under the bell."},{"name":"momentum spread arrow","label":"momentum spread arrow","what":"Double arrow spanning one standard deviation each side of the mean momentum, labelled with Δp."},{"name":"floor gauge","label":"floor gauge","what":"Vertical gauge between the panels comparing the product Δx·Δp with the uncertainty floor ħ/2."},{"name":"floor line","label":"floor line","what":"Solid line marked 'floor ħ/2', the smallest product Δx·Δp quantum mechanics allows."},{"name":"product marker","label":"product marker","what":"Marker on the gauge showing the current product Δx·Δp in units of ħ/2."},{"name":"product graph","label":"product graph","what":"Inset graph of Δx·Δp in units of ħ/2 against phase twist, curve √(1+η²) with floor at 1."},{"name":"current twist dot","label":"current twist dot","what":"Dot on the inset curve marking the product at the current phase twist."}],"state":[{"key":"dx","meaning":"position spread Δx (standard deviation)","unit":"nm"},{"key":"dp","meaning":"momentum spread Δp, as wave number spread","unit":"1/nm"},{"key":"prod","meaning":"product Δx·Δp in units of ħ/2","unit":""},{"key":"twist","meaning":"phase twist η (chirp)","unit":"rad"},{"key":"meanP","meaning":"mean momentum ħk₀, as wave number","unit":"1/nm"},{"key":"copies","meaning":"number of packet copies measured","unit":""},{"key":"nX","meaning":"number of position measurements","unit":""},{"key":"nP","meaning":"number of momentum measurements","unit":""},{"key":"measDx","meaning":"measured position spread from the dots","unit":"nm"},{"key":"measDp","meaning":"measured momentum spread from the dots","unit":"1/nm"},{"key":"measProd","meaning":"measured product Δx·Δp in units of ħ/2","unit":""},{"key":"onFloor","meaning":"whether the product sits on the ħ/2 floor","unit":""}]};
 // Gaussian wave packet with a quadratic phase twist (chirp).
 // psi(x) = (2π Δx²)^(-1/4) exp[-(1 - iη) x²/(4Δx²)] exp(i k0 x), k0 = 10 nm^-1.
 // |psi|² : normal, sd Δx.  |phi(p)|² : normal about ħk0, sd Δp = (ħ/2Δx)·sqrt(1+η²).  Momenta in ħ/nm.
@@ -5961,12 +5961,10 @@ Kit.sim({
                   y: { labels: [0, 1, 2, 3], title: 'spread product (ħ/2)', grid: 1, decimals: 0 } });
       g.line(v.x(-3), v.y(1), v.x(3), v.y(1), { color: 'neutral', width: 1, dash: [5, 4] });
       g.label('floor ħ/2', v.x(3) - 4, v.y(1) - 4, { anchor: 'se', size: 12, color: 'inkMid', backing: true });
-      const full = (kit.tutor && kit.tutor.curve) || (!kit.free && kit.step >= 6);
-      if (full) g.plot(v, (e) => Math.sqrt(1 + e * e), { color: 'primary', width: 2.5 });
+      g.plot(v, (e) => Math.sqrt(1 + e * e), { color: 'primary', width: 2.5 });
       const pts = Array.from(VISITED).sort((a, b) => a - b);
-      if (pts.length > 1) g.path(pts.map((e) => [v.x(e), v.y(Math.sqrt(1 + e * e))]), { color: 'primary', width: 2, alpha: 0.6 });
       for (const e of pts) g.dot(v.x(e), v.y(Math.sqrt(1 + e * e)), 3, g.rgba('primary', 0.55));
-      g.label('● packets you tried', r.x + 6, r.y + 4, { anchor: 'nw', size: 12, color: 'primary' });
+      g.label('● packets you tried', r.x + r.w / 2, r.y + 4, { anchor: 'n', size: 12, color: 'primary' });
       if (kit.kept && kit.kept.p) {
         const ke = kit.kept.p.phase, kx = v.x(ke) - 7, ky = v.y(Math.sqrt(1 + ke * ke));
         g.circle(kx, ky, 5, { color: 'neutral', dash: [3, 2] });
@@ -6354,20 +6352,20 @@ const cgSteps = [
   {
     sel: "#box-length",
     mode: "hide",
-    title: "Length",
+    title: "Width Δx",
     text: "Sets the packet's width Δx, the position bell's standard deviation."
   },
   {
     sel: "#box-phase",
     mode: "hide",
-    title: "Phase",
+    title: "Phase twist η",
     text: "Sets the phase twist η, the extra phase two widths from the centre."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Position spread, Spread product."
+    text: "Live values: Position spread Δx, Spread product, Momentum spread Δp."
   },
   {
     sel: null,
@@ -7741,7 +7739,7 @@ html[data-theme="light"] .ps-chip.gw-cn, body.light-theme .ps-chip.gw-cn{border-
                 scene: {"length":0.5,"phase":0,"launch":true}, run() { view('main'); } },
     twist:    { msg: 'Twisted to <b>η = 1 rad</b> at Δx = 1.00 nm, measuring copies.',
                 scene: {"length":1,"phase":1,"launch":true}, run() { view('main'); } },
-    twistmax: { msg: 'Twist <b>η = 3 rad</b> on the graph of the spread product against twist. Drag Phase to add dots.',
+    twistmax: { msg: 'Twist <b>η = 3 rad</b> on the graph of the spread product against twist. Drag Phase twist η to add dots.',
                 scene: {"length":1,"phase":3}, run() { view('graphPanel'); } },
     copies:   { msg: 'A wide packet, <b>Δx = 2.00 nm</b>, no twist: 1200 copies, each measured once.',
                 scene: {"length":2,"phase":0,"launch":true}, run() { view('main'); } }

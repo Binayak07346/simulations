@@ -1901,8 +1901,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Number of partner states</b></td><td>How many rungs the level is coupled to. A single partner sits at the level's own energy.</td><td>1, 3, 11, 51, 201 or 801<br><small>opens on 801 states</small></td><td><button type="button" class="ps-loc" data-locate="#box-partners" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Coupling energy</b></td><td>The coupling V from the level to every rung.</td><td>0.20–1.50 μeV<br><small>opens at 1.00 μeV (the slider reads 0.00000100 eV)</small></td><td><button type="button" class="ps-loc" data-locate="#box-coupling" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Rung spacing energy</b></td><td>The energy gap ε between neighbouring rungs. Hidden with one partner.</td><td>0.5–4.0 μeV<br><small>opens at 1.0 μeV (0.00000100 eV)</small></td><td><button type="button" class="ps-loc" data-locate="#box-spacing" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Coupling energy</b></td><td>The coupling V from the level to every rung.</td><td>0.20–1.50 μeV<br><small>opens at 1.00 μeV</small></td><td><button type="button" class="ps-loc" data-locate="#box-coupling" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Rung spacing energy</b></td><td>The energy gap ε between neighbouring rungs. Hidden with one partner.</td><td>0.5–4.0 μeV<br><small>opens at 1.00 μeV</small></td><td><button type="button" class="ps-loc" data-locate="#box-spacing" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Chance still in level and Time, with Refill due at and Golden-rule lifetime (it reads "no ladder" with one partner).</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs the 5 ns of the system's time, or freezes it. Any control change sets t back to 0 and waits for Play.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the run plays on screen. The physics stays the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -2127,13 +2127,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-coupling">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Coupling energy</span><span class="slider-val" id="p-coupling-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-coupling" min="2e-7" max="0.0000015" step="5e-8" value="0.000001" aria-label="Coupling energy"></div>
-  <div class="control-range"><span id="p-coupling-min">2e-7</span><span id="p-coupling-max">0.0000015</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-coupling" min="0.2" max="1.5" step="0.05" value="1" aria-label="Coupling energy"></div>
+  <div class="control-range"><span id="p-coupling-min">0.2</span><span id="p-coupling-max">1.5</span></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-spacing">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Rung spacing energy</span><span class="slider-val" id="p-spacing-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-spacing" min="5e-7" max="0.000004" step="1e-7" value="0.000001" aria-label="Rung spacing energy"></div>
-  <div class="control-range"><span id="p-spacing-min">5e-7</span><span id="p-spacing-max">0.000004</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-spacing" min="0.5" max="4" step="0.1" value="1" aria-label="Rung spacing energy"></div>
+  <div class="control-range"><span id="p-spacing-min">0.5</span><span id="p-spacing-max">4</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
@@ -5697,7 +5697,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Level Leaking into Continuum","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"partners","type":"select","label":"Number of partner states","default":"801","options":[{"value":"1","label":"1 state"},{"value":"3","label":"3 states"},{"value":"11","label":"11 states"},{"value":"51","label":"51 states"},{"value":"201","label":"201 states"},{"value":"801","label":"801 states"}],"help":"Chooses how many rungs the level is coupled to, from 1 to 801.","group":"The ladder","info":"Sets how many rungs the level couples to","domId":"p-partners"},{"id":"coupling","type":"slider","label":"Coupling energy","quantity":"energy","min":2e-7,"max":0.0000015,"step":5e-8,"default":0.000001,"decimals":8,"unit":"eV","help":"Sets the coupling V to every rung, 0.20 to 1.50 μeV.","group":"The coupling","info":"Sets V, the link to each rung","domId":"p-coupling"},{"id":"spacing","type":"slider","label":"Rung spacing energy","quantity":"energy","min":5e-7,"max":0.000004,"step":1e-7,"default":0.000001,"decimals":8,"unit":"eV","help":"Sets the energy gap ε between rungs, 0.5 to 4.0 μeV.","group":"The ladder","info":"Spreads or crowds the rungs in energy","showWhen":{"partners":["3","11","51","201","801"]},"domId":"p-spacing"}],"readouts":[{"id":"pLevel","label":"Chance still in level","key":"pLevel","decimals":3,"unit":"","highlight":true,"domId":"ro-pLevel","rowId":"row-pLevel"},{"id":"time","label":"Time","key":"tNs","decimals":2,"unit":"ns","domId":"ro-time","rowId":"row-time"},{"id":"refill","label":"Refill due at","key":"refillNs","decimals":2,"unit":"ns","from":3,"domId":"ro-refill","rowId":"row-refill"},{"id":"lifetime","label":"Golden-rule lifetime","key":"tauReadout","decimals":3,"unit":"ns","from":6,"domId":"ro-lifetime","rowId":"row-lifetime"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"trace","aspect":null}],"stage":[],"steps":[{"set":{"partners":"1","coupling":0.000001,"spacing":0.000001},"restart":true,"pause":true,"try":["play"]},{"set":{"partners":"801","coupling":0.000001,"spacing":0.000001},"restart":true,"pause":true},{"set":{"partners":"801","coupling":0.000001,"spacing":0.000001},"play":true},{"set":{}},{"set":{"partners":"801","coupling":0.000001,"spacing":0.000002},"restart":true,"pause":true},{"set":{"partners":"801","coupling":0.000001,"spacing":0.000002},"try":["play","spacing"]},{"set":{"partners":"801","coupling":0.000001,"spacing":0.000001},"restart":true,"play":true},{"set":{"partners":"801","coupling":5e-7,"spacing":0.000001},"restart":true,"pause":true,"try":["coupling"]}],"audit":null,"tutor":[{"id":"goldenRule","type":"toggle","default":false,"what":"Shows the ħΓ bracket with τ on the ladder and the dashed golden-rule curve on the graph"},{"id":"refillMark","type":"toggle","default":true,"what":"Shows the dotted refill marker on the graph"}],"keep":{"canvas":"trace","readouts":["pLevel"]},"parts":[{"name":"coupling lines","label":"coupling lines","what":"Thin lines labelled V joining the level to every rung, showing the same coupling links it to each partner state."},{"name":"partner ladder","label":"partner ladder","what":"Short horizontal rungs spaced ε apart and centred on the level's energy; they stand in for the crowd of partner states."},{"name":"rung bars","label":"rung bars","what":"A horizontal bar on each rung whose length is the chance currently sitting in that partner state."},{"name":"hump of filled rungs","label":"hump of filled rungs","what":"The bump formed by rung bars near the level's energy, showing where in energy the leaked probability ends up."},{"name":"level","label":"the level","what":"The single starting state on the left, a wide bar filled in proportion to the chance it is still occupied."},{"name":"width bracket","label":"width bracket","what":"A bracket centred on the level's energy marking the golden-rule width ħΓ = 2πV²/ε, with Γ and lifetime readouts beside it."},{"name":"energy axis","label":"energy axis","what":"The vertical energy scale, cropped to thirty microelectronvolts either side of the level's energy."},{"name":"clock","label":"clock","what":"The timer above the scene showing elapsed time in nanoseconds during the five nanosecond run."},{"name":"chance graph","label":"chance graph","what":"Inset plot of the exact chance still in the level against time, beside the dashed golden-rule exponential decay curve."},{"name":"refill marker","label":"refill marker","what":"A vertical line on the graph at time h/ε, where the discrete ladder makes probability return to the level."},{"name":"lifetime mark","label":"lifetime mark","what":"A tick on the graph at the golden-rule lifetime τ, where the chance has fallen to 1/e."}],"state":[{"key":"pLevel","meaning":"chance the system is still in the level","unit":""},{"key":"tNs","meaning":"elapsed time","unit":"ns"},{"key":"ended","meaning":"whether the run has reached its end","unit":""},{"key":"partners","meaning":"number of partner states (rungs)","unit":""},{"key":"couplingMueV","meaning":"coupling energy V to each rung","unit":"μeV"},{"key":"spacingMueV","meaning":"rung spacing ε","unit":"μeV"},{"key":"gammaPerNs","meaning":"golden-rule decay rate Γ","unit":"1/ns"},{"key":"tauNs","meaning":"golden-rule lifetime τ = 1/Γ","unit":"ns"},{"key":"tauReadout","meaning":"displayed golden-rule lifetime","unit":"ns"},{"key":"widthMueV","meaning":"golden-rule energy width ħΓ","unit":"μeV"},{"key":"refillNs","meaning":"refill time h/ε","unit":"ns"},{"key":"lifetimesBeforeRefill","meaning":"number of lifetimes that fit before the refill","unit":""},{"key":"lowestChance","meaning":"lowest chance in the level so far","unit":""},{"key":"returnPeak","meaning":"highest chance regained by the level after draining","unit":""},{"key":"refills","meaning":"count of refills of the level seen so far","unit":""},{"key":"chanceInRungs","meaning":"total chance spread over the partner states","unit":""},{"key":"oneOverETime","meaning":"measured time for the chance to fall to 1/e (−1 if not yet)","unit":"ns"},{"key":"reachedOneOverE","meaning":"whether the chance has fallen to 1/e","unit":""},{"key":"measuredOverGoldenTau","meaning":"measured 1/e time divided by golden-rule lifetime","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Level Leaking into Continuum","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"partners","type":"select","label":"Number of partner states","default":"801","options":[{"value":"1","label":"1 state"},{"value":"3","label":"3 states"},{"value":"11","label":"11 states"},{"value":"51","label":"51 states"},{"value":"201","label":"201 states"},{"value":"801","label":"801 states"}],"help":"Chooses how many rungs the level is coupled to, from 1 to 801.","group":"The ladder","info":"Sets how many rungs the level couples to","domId":"p-partners"},{"id":"coupling","type":"slider","label":"Coupling energy","quantity":"energy","min":0.2,"max":1.5,"step":0.05,"default":1,"decimals":2,"unit":"μeV","help":"Sets the coupling V to every rung, 0.20 to 1.50 μeV.","group":"The coupling","info":"Sets V, the link to each rung","domId":"p-coupling"},{"id":"spacing","type":"slider","label":"Rung spacing energy","quantity":"energy","min":0.5,"max":4,"step":0.1,"default":1,"decimals":2,"unit":"μeV","help":"Sets the energy gap ε between rungs, 0.5 to 4.0 μeV.","group":"The ladder","info":"Spreads or crowds the rungs in energy","showWhen":{"partners":["3","11","51","201","801"]},"domId":"p-spacing"}],"readouts":[{"id":"pLevel","label":"Chance still in level","key":"pLevel","decimals":3,"unit":"","highlight":true,"domId":"ro-pLevel","rowId":"row-pLevel"},{"id":"time","label":"Time","key":"tNs","decimals":2,"unit":"ns","domId":"ro-time","rowId":"row-time"},{"id":"refill","label":"Refill due at","key":"refillNs","decimals":2,"unit":"ns","from":3,"domId":"ro-refill","rowId":"row-refill"},{"id":"lifetime","label":"Golden-rule lifetime","key":"tauReadout","decimals":3,"unit":"ns","from":6,"domId":"ro-lifetime","rowId":"row-lifetime"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"trace","aspect":null}],"stage":[],"steps":[{"set":{"partners":"1","coupling":1,"spacing":1},"restart":true,"pause":true,"try":["play"]},{"set":{"partners":"801","coupling":1,"spacing":1},"restart":true,"pause":true},{"set":{"partners":"801","coupling":1,"spacing":1},"play":true},{"set":{}},{"set":{"partners":"801","coupling":1,"spacing":2},"restart":true,"pause":true},{"set":{"partners":"801","coupling":1,"spacing":2},"try":["play","spacing"]},{"set":{"partners":"801","coupling":1,"spacing":1},"restart":true,"play":true},{"set":{"partners":"801","coupling":0.5,"spacing":1},"restart":true,"pause":true,"try":["coupling"]}],"audit":null,"tutor":[{"id":"goldenRule","type":"toggle","default":true,"what":"Shows the ħΓ bracket with τ on the ladder and the dashed golden-rule curve on the graph"},{"id":"refillMark","type":"toggle","default":true,"what":"Shows the dotted refill marker on the graph"}],"keep":{"canvas":"trace","readouts":["pLevel"]},"parts":[{"name":"coupling lines","label":"coupling lines","what":"Thin lines labelled V joining the level to every rung, showing the same coupling links it to each partner state."},{"name":"partner ladder","label":"partner ladder","what":"Short horizontal rungs spaced ε apart and centred on the level's energy; they stand in for the crowd of partner states."},{"name":"rung bars","label":"rung bars","what":"A horizontal bar on each rung whose length is the chance currently sitting in that partner state."},{"name":"hump of filled rungs","label":"hump of filled rungs","what":"The bump formed by rung bars near the level's energy, showing where in energy the leaked probability ends up."},{"name":"level","label":"the level","what":"The single starting state on the left, a wide bar filled in proportion to the chance it is still occupied."},{"name":"width bracket","label":"width bracket","what":"A bracket centred on the level's energy marking the golden-rule width ħΓ = 2πV²/ε, with Γ and lifetime readouts beside it."},{"name":"energy axis","label":"energy axis","what":"The vertical energy scale, cropped to thirty microelectronvolts either side of the level's energy."},{"name":"clock","label":"clock","what":"The timer above the scene showing elapsed time in nanoseconds during the five nanosecond run."},{"name":"chance graph","label":"chance graph","what":"Inset plot of the exact chance still in the level against time, beside the dashed golden-rule exponential decay curve."},{"name":"refill marker","label":"refill marker","what":"A vertical line on the graph at time h/ε, where the discrete ladder makes probability return to the level."},{"name":"lifetime mark","label":"lifetime mark","what":"A tick on the graph at the golden-rule lifetime τ, where the chance has fallen to 1/e."}],"state":[{"key":"pLevel","meaning":"chance the system is still in the level","unit":""},{"key":"tNs","meaning":"elapsed time","unit":"ns"},{"key":"ended","meaning":"whether the run has reached its end","unit":""},{"key":"partners","meaning":"number of partner states (rungs)","unit":""},{"key":"couplingMueV","meaning":"coupling energy V to each rung","unit":"μeV"},{"key":"spacingMueV","meaning":"rung spacing ε","unit":"μeV"},{"key":"gammaPerNs","meaning":"golden-rule decay rate Γ","unit":"1/ns"},{"key":"tauNs","meaning":"golden-rule lifetime τ = 1/Γ","unit":"ns"},{"key":"tauReadout","meaning":"displayed golden-rule lifetime","unit":"ns"},{"key":"widthMueV","meaning":"golden-rule energy width ħΓ","unit":"μeV"},{"key":"refillNs","meaning":"refill time h/ε","unit":"ns"},{"key":"lifetimesBeforeRefill","meaning":"number of lifetimes that fit before the refill","unit":""},{"key":"lowestChance","meaning":"lowest chance in the level so far","unit":""},{"key":"returnPeak","meaning":"highest chance regained by the level after draining","unit":""},{"key":"refills","meaning":"count of refills of the level seen so far","unit":""},{"key":"chanceInRungs","meaning":"total chance spread over the partner states","unit":""},{"key":"oneOverETime","meaning":"measured time for the chance to fall to 1/e (−1 if not yet)","unit":"ns"},{"key":"reachedOneOverE","meaning":"whether the chance has fallen to 1/e","unit":""},{"key":"measuredOverGoldenTau","meaning":"measured 1/e time divided by golden-rule lifetime","unit":""}]};
 // A level |i> at E_i = 0 coupled by the same real V to N rungs E_n = n*eps, n = -(N-1)/2 ... (N-1)/2.
 // The (N+1)x(N+1) "arrow" Hamiltonian is diagonalised exactly through its secular equation
 //   lambda - V^2 * sum_n 1/(lambda - E_n) = 0   (one root between each pair of rungs, one below, one above),
@@ -5709,6 +5709,7 @@ const T_END = 5;                    // ns: one run
 const RATE = 0.6;                   // ns of the system's time per second of the page clock (× Speed)
 const NS = 1000, DT = T_END / NS;   // the exact trace, precomputed on this grid
 const E_CROP = 30, E_VIEW = 33;     // μeV: rungs drawn within ±30, view ±33
+const RUNG_TOP = 0.5;               // the rung bars' one fixed scale: chance 0 to 0.50 for every setting; longer bars are clipped and marked
 const CACHE = new Map();
 const PAL = { card: { dark: '#f5f7fa', light: '#f5f7fa' } };   // the graph card's light ground in every theme
 
@@ -5777,7 +5778,7 @@ function solve(N, V, eps) {
 }
 function eigOf(p) {
   const N = Math.max(1, Math.round(Number(p.partners)) || 801);
-  return solve(N, p.coupling * 1e6, p.spacing * 1e6);
+  return solve(N, p.coupling, p.spacing);
 }
 // golden-rule reference values (μeV, ns)
 function golden(e) {
@@ -5805,7 +5806,7 @@ function rungChance(e, n, ph) {
   return re * re + im * im;
 }
 const tutorOn = (kit, id) => !(kit.tutor && kit.tutor[id] === false);
-const showGolden = (kit) => kit.free ? !!(kit.tutor && kit.tutor.goldenRule === true) : kit.step >= 6;
+const showGolden = (kit) => kit.free ? tutorOn(kit, 'goldenRule') : kit.step >= 6;
 const showRefill = (kit) => (kit.free || kit.step >= 3) && tutorOn(kit, 'refillMark');
 const fmtE = (x) => x >= 10 ? x.toFixed(1) : x >= 1 ? x.toFixed(1) : x >= 0.1 ? x.toFixed(2) : x.toFixed(3);
 const fmtT = (x) => x >= 1 ? x.toFixed(2) : x >= 0.1 ? x.toFixed(2) : x.toFixed(3);
@@ -5847,7 +5848,7 @@ Kit.sim({
       widthMueV: many ? gr.width : 0, refillNs: gr.refill, lifetimesBeforeRefill: many ? gr.refill / gr.tau : 0,
       lowestChance: lowest, returnPeak: peak, refills: s.refills, chanceInRungs: 1 - P,
       oneOverETime: tE, reachedOneOverE: tE > 0, measuredOverGoldenTau: (many && tE > 0) ? tE / gr.tau : 0,
-      rungScaleTop: e.scaleTop,
+      rungScaleTop: RUNG_TOP,
     };
   },
 
@@ -5866,7 +5867,7 @@ Kit.sim({
       const Lx0 = v.x(0.02), Lx1 = v.x(0.29), Lw = Lx1 - Lx0;
       const Lh = Math.max(26, Math.min(46, R.h * 0.075));
       const Rx0 = v.x(0.48), Rx1 = v.x(0.55), bx0 = Rx1 + 4, bx1 = v.x(0.86), BL = bx1 - bx0;
-      const Bx = bx0 + BL * Math.min(1, e.rungMax / e.scaleTop) + 14, ax = R.x + R.w + 10;
+      const Bx = bx0 + BL * Math.min(1, e.rungMax / RUNG_TOP) + 14, ax = R.x + R.w + 10;
       const nv = Math.min(e.M, Math.floor(E_CROP / e.eps + 1e-9));
       const topE = nv * e.eps, count = 2 * nv + 1;
       const rungPx = e.eps * pxE, barH = Math.max(1.5, Math.min(14, rungPx * 0.62));
@@ -5885,8 +5886,12 @@ Kit.sim({
       for (let n = -nv; n <= nv; n++) {
         const y = v.y(n * e.eps);
         g.line(Rx0, y, Rx1, y, { color: 'inkMid', width: rungPx > 6 ? 2 : 1.2 });
-        const Pn = rungChance(e, n, ph), len = Math.min(1, Pn / e.scaleTop) * BL;
+        const Pn = rungChance(e, n, ph), len = Math.min(1, Pn / RUNG_TOP) * BL;
         if (len > 0.5) g.rect(bx0, y - barH / 2, len, barH, { fill: 'series2' });
+        if (Pn > RUNG_TOP) {                                              // clipped at the scale's end: a double-slash break mark
+          const hz = Math.max(6, barH / 2 + 4);
+          for (const dx of [-16, -10]) g.line(bx1 + dx - 3, y + hz, bx1 + dx + 3, y - hz, { color: 'ink', width: 1.5 });
+        }
       }
       if (e.M > nv) {                                                     // the ladder goes on beyond the crop
         const xm = (Rx0 + Rx1) / 2;
@@ -5899,12 +5904,12 @@ Kit.sim({
       const lrx = Math.min(Rx0 - 4, xm0 - 52), lrw = Math.max(Rx1 + 4, xm0 + 52) - lrx;
       g.region('partner ladder', { x: lrx, y: ladTop, w: lrw, h: Math.max(ladBot + 22, labY + 18) - ladTop });
 
-      // the rungs' scale: a fixed length per setting, its top value written at its end
+      // the rungs' scale: one fixed scale for every setting, its top value written at its end
       const sy = R.y - 12;
       g.line(bx0, sy, bx1, sy, { color: 'muted', width: 1 });
       g.line(bx0, sy, bx0, sy + 5, { color: 'muted', width: 1 });
       g.line(bx1, sy, bx1, sy + 5, { color: 'muted', width: 1 });
-      g.label(kit.fmt(e.scaleTop, e.scaleTop >= 0.1 ? 2 : 3, ''), bx1, sy - 3, { anchor: 's', size: 12, font: 'mono', color: 'inkMid' });
+      g.label(kit.fmt(RUNG_TOP, 2, ''), bx1, sy - 3, { anchor: 's', size: 12, font: 'mono', color: 'inkMid' });
       g.label('chance in each rung', (bx0 + bx1) / 2, sy - 3, { anchor: 's', size: 12, color: 'inkMid' });
       g.region('rung bars', { x: bx0, y: sy - 20, w: BL, h: v.y(-topE) - sy + 26 });
       const hh = Math.min(E_CROP, Math.max(gr.width, 3 * e.eps));
@@ -6601,7 +6606,7 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets 801 rungs with V = 1.0 μeV and ε = 1.0 μeV, then plays the run.", scene: {"partners":"801","coupling":0.000001,"spacing":0.000001,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets 801 rungs with V = 1.0 μeV and ε = 1.0 μeV, then plays the run.", scene: {"partners":"801","coupling":1,"spacing":1,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
 window.__giSpots = [{"target":"scene","region":"level","label":"The level starts full"},null,{"target":"scene","region":"rung bars","label":"Chance arriving in the rungs"},{"target":"trace","region":"refill marker","label":"The late refill at h/ε"},null,{"target":"trace","region":"chance graph","label":"How fast the level empties"},{"target":"scene","region":"width bracket","label":"Golden-rule width ħΓ"},{"target":"scene","region":"coupling lines","label":"Coupling V to every rung"}];</script>
 <script>
@@ -7751,37 +7756,37 @@ html[data-theme="light"] .lk-gf, body.light-theme .lk-gf{fill:#5b6b80;}
   window.__psShow = {
     setup: {
       msg: 'The opening setting: <b>801 rungs</b>, <b>V = 1.0 \u03bceV</b>, <b>\u03b5 = 1.0 \u03bceV</b>, playing from t = 0.',
-      scene: { partners: '801', coupling: 0.000001, spacing: 0.000001, launch: true },
+      scene: { partners: '801', coupling: 1, spacing: 1, launch: true },
       run() { view('all'); }
     },
     swap: {
       msg: 'One partner at the level\u2019s own energy, <b>V = 1.0 \u03bceV</b>: the swap repeats every \u03c0\u0127/V \u2248 2.07 ns.',
-      scene: { partners: '1', coupling: 0.000001, spacing: 0.000001, launch: true },
+      scene: { partners: '1', coupling: 1, spacing: 1, launch: true },
       run() { view('all'); }
     },
     leak: {
       msg: 'The graph at <b>801 rungs</b>, V = \u03b5 = 1.0 \u03bceV: teal is the exact chance, dashed is e<sup>\u2212\u0393t</sup>.',
-      scene: { partners: '801', coupling: 0.000001, spacing: 0.000001, launch: true },
+      scene: { partners: '801', coupling: 1, spacing: 1, launch: true },
       run() { view('panel-trace'); }
     },
     golden: {
       msg: '<b>\u03b5 = 2.0 \u03bceV</b>, V = 1.0 \u03bceV: half as many rungs per \u03bceV as the opening setting.',
-      scene: { partners: '801', coupling: 0.000001, spacing: 0.000002, launch: true },
+      scene: { partners: '801', coupling: 1, spacing: 2, launch: true },
       run() { view('panel-scene'); }
     },
     halfV: {
       msg: '<b>V = 0.5 \u03bceV</b>, \u03b5 = 1.0 \u03bceV: half the opening coupling.',
-      scene: { partners: '801', coupling: 0.0000005, spacing: 0.000001, launch: true },
+      scene: { partners: '801', coupling: 0.5, spacing: 1, launch: true },
       run() { view('panel-scene'); }
     },
     refill: {
       msg: '<b>\u03b5 = 4.0 \u03bceV</b>, V = 1.0 \u03bceV: the refill is due at h/\u03b5 \u2248 1.03 ns.',
-      scene: { partners: '801', coupling: 0.000001, spacing: 0.000004, launch: true },
+      scene: { partners: '801', coupling: 1, spacing: 4, launch: true },
       run() { view('panel-trace'); }
     },
     norefill: {
       msg: '<b>\u03b5 = 0.5 \u03bceV</b>, V = 1.0 \u03bceV: the refill is due at h/\u03b5 \u2248 8.3 ns, after the run ends.',
-      scene: { partners: '801', coupling: 0.000001, spacing: 0.0000005, launch: true },
+      scene: { partners: '801', coupling: 1, spacing: 0.5, launch: true },
       run() { view('panel-trace'); }
     }
   };

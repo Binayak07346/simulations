@@ -5732,7 +5732,7 @@ function phys(K, targetU, product) {
   let a1, b1;
   if (made) {                                           // illustrative symmetric split: new particle at rest in CM, the two others share the rest
     const q = twoBody(W - mX, ma, mb);
-    a1 = q / Math.hypot(q, ma); b1 = -q / Math.hypot(q, mb);
+    a1 = -q / Math.hypot(q, ma); b1 = q / Math.hypot(q, mb);   // they rebound (beam back, target on), never pass through each other
   } else { a1 = -a0; b1 = -b0; }                        // no particle: elastic, velocities reversed in CM
   const tcol = vBeam <= 1e-9 ? Infinity : (vBeam >= VMIN ? TC : VMIN * TC / vBeam);
   const tEnd = isFinite(tcol) ? Math.min(tcol + TOUT, TMAX) : TC + TOUT;

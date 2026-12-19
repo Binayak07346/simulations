@@ -6045,18 +6045,23 @@ Kit.sim({
       g.region('arrow for planes B', { x: v.x(18 - Math.max(f2, 2)) - 4, y: v.y(Math.max(f2, 2)) - 4, w: v.len(2 * Math.max(f2, 2)) + 8, h: v.len(2 * Math.max(f2, 2)) + 8 });
       g.region('resultant arrow', bbox([[v.x(0), v.y(0)], [v.x(bx), v.y(by)]], 10));
       if (!show) return;
+      // B pointing back along A: draw it a little above A so both arrows and B's head show
+      const offB = (f2 > 0 && Math.cos(r.phi) < 0 && v.len(f2 * Math.abs(Math.sin(r.phi))) < 10) ? 9 : 0;
       if (f2 > 0) {
-        g.arrow(v.x(18), v.y(0), v.x(bx), v.y(by), { color: 'series1', width: 3 });
+        g.arrow(v.x(18), v.y(0) - offB, v.x(bx), v.y(by) - offB, { color: 'series1', width: 3 });
         const ux = Math.cos(r.phi), uy = Math.sin(r.phi);
-        g.label('wave from B: ' + Math.round(f2), v.x(18) + v.len(f2 * 0.55) * ux + 12 * uy, v.y(0) + v.len(f2 * 0.55) * uy - 12 * ux + (Math.abs(uy) < 0.2 ? -12 : 0), { size: 12, color: 'series1', anchor: 'c', backing: true, avoid: true });
+        if (offB) {
+          const bw = g.measure('wave from B: ' + Math.round(f2), 12).w;
+          g.label('wave from B: ' + Math.round(f2), Math.max(v.x(18 - f2 * 0.5), v.x(0) + bw / 2 + 30), v.y(0) - offB - 14, { size: 12, color: 'series1', anchor: 'c', backing: true });
+        } else g.label('wave from B: ' + Math.round(f2), v.x(18) + v.len(f2 * 0.55) * ux + 12 * uy, v.y(0) + v.len(f2 * 0.55) * uy - 12 * ux + (Math.abs(uy) < 0.2 ? -12 : 0), { size: 12, color: 'series1', anchor: 'c', backing: true, avoid: true });
       }
       if (r.S > 0.3) {
         g.arrow(v.x(0), v.y(0), v.x(r.Sx), v.y(r.Sy), { color: 'primary', width: 4 });
         const mx = v.x(r.Sx * 0.5), my = v.y(r.Sy * 0.5);
-        g.label('sum: ' + r.S.toFixed(1), mx, my + (r.Sy <= 0 ? -14 : 14), { size: 12, color: 'primary', anchor: 'c', backing: true, avoid: true });
+        g.label('sum: ' + r.S.toFixed(1), mx, my + (offB ? 30 : r.Sy <= 0 ? -14 : 14), { size: 12, color: 'primary', anchor: 'c', backing: true, avoid: true });
       } else {
         g.dot(v.x(0), v.y(0), 5.5, 'primary', true);
-        g.label('sum: 0', v.x(0), v.y(0) - 12, { size: 12, color: 'primary', anchor: 's', backing: true });
+        g.label('sum: 0', v.x(0), v.y(0) - 12 - offB, { size: 12, color: 'primary', anchor: 's', backing: true });
       }
     },
   },

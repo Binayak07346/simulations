@@ -5711,7 +5711,7 @@ const smooth = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 function shares(E, U0, w) {
   const k = Math.sqrt(E / C2M), a = Math.PI * k * w, S = Math.sinh(a) ** 2, gg = 4 * U0 * w * w / C2M;
-  const Cc = gg > 1 ? Math.cosh(Math.PI / 2 * Math.sqrt(gg - 1)) ** 2 : Math.cos(Math.PI / 2 * Math.sqrt(1 - gg)) ** 2;
+  const Cc = U0 <= 0 ? 0 : gg > 1 ? Math.cosh(Math.PI / 2 * Math.sqrt(gg - 1)) ** 2 : Math.cos(Math.PI / 2 * Math.sqrt(1 - gg)) ** 2;
   const den = S + Cc;
   return { R: Cc / den, T: S / den };
 }

@@ -5813,7 +5813,7 @@ function curveFor(count, nf) {
 }
 // The arrow diagram's fixed axes: the chain's reach over every wavelength (and, for one layer, every index), so arrows keep one scale.
 function chainBounds(count, nf) {
-  const key = count <= 1 ? '1|' + nf.toFixed(2) : String(count);
+  const key = count <= 1 ? 'single' : 'stack';
   let b = boundsCache.get(key);
   if (b) return b;
   let x0 = 0, x1 = 0, y0 = 0, y1 = 0;
@@ -5823,8 +5823,10 @@ function chainBounds(count, nf) {
       for (const a of faces(layers, lam)) { x += a.x; y += a.y; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     }
   };
-  grow(layersFor(count, nf));
-  const span = Math.max(x1 - x0, y1 - y0), m = 0.08 * span;
+  if (count <= 1) for (let i = 0; i <= 140; i++) grow(layersFor(1, 1 + i / 100));
+  else for (let c = 2; c <= 15; c++) grow(layersFor(c, nf));
+  if (count > 1) { y0 = -0.01; y1 = 0.01; }   // the stack's scale fits its reach along the beam; a chain curling past the card's top or bottom is cut there with a break mark
+  const span = Math.max(x1 - x0, y1 - y0), m = 0.03 * span;
   b = { x0: x0 - m, x1: x1 + m, y0: y0 - m, y1: y1 + m };
   if (boundsCache.size > 300) boundsCache.clear();
   boundsCache.set(key, b);
@@ -6056,12 +6058,15 @@ Kit.sim({
       const show = Math.max(0, Math.min(1, tau / 0.3));
       if (show > 0) {
         ctx.save(); ctx.globalAlpha = show;
+        const CR = { x: PD.x + 4, y: PD.y + 28, w: PD.w - 8, h: PD.h - 34 }, segs = [];
+        if (!single) { ctx.beginPath(); ctx.rect(CR.x, CR.y, CR.w, CR.h); ctx.clip(); }
         let x = 0, y = 0;
         r.faces.forEach((a, k) => {
           const dy = single && k === 1 ? offA : 0;
           if (dy) g.line(v.x(x), v.y(y), v.x(x), v.y(y) + dy, { color: 'neutral', width: 1, dash: [2, 3] });
           g.arrow(v.x(x), v.y(y) + dy, v.x(x + a.x), v.y(y + a.y) + dy,
             { color: single ? (k === 0 ? 'series1' : 'series2') : 'series1', width: single ? 4 : 2.5, head: single ? 12 : 8 });
+          segs.push([v.x(x), v.y(y) + dy, v.x(x + a.x), v.y(y + a.y) + dy]);
           x += a.x; y += a.y;
         });
         if (single) {
@@ -6077,11 +6082,18 @@ Kit.sim({
           // each face arrow's length, still, beside its arrow
           const f0 = r.faces[0];
           const lx = Math.max(PD.x + 44, Math.min(PD.x + PD.w - 44, v.x(f0.x / 2))), ly = Math.min(PD.y + PD.h - 18, v.y(0) + offR + 10);
-          g.label(`r_{0f} = ${Math.abs(f0.r).toFixed(2)}`, lx, ly, { anchor: 'n', size: 13, color: 'series1', backing: true, avoid: true });
+          const sgn = (v) => (Math.abs(v) < 0.005 ? '' : v < 0 ? '\u2212' : '+') + Math.abs(v).toFixed(2);
+          g.label(`r_{0f} = ${sgn(f0.r)}`, lx, ly, { anchor: 'n', size: 13, color: 'series1', backing: true, avoid: true });
           const mx = v.x(f0.x + a1.x / 2), my = v.y(f0.y + a1.y / 2) + offA;
-          g.label(`r_{fs} = ${Math.abs(a1.r).toFixed(2)}`, mx, my - 12, { anchor: 's', size: 13, color: 'series2', backing: true, avoid: true });
+          g.label(`r_{fs} = ${sgn(a1.r)}`, mx, my - 12, { anchor: 's', size: 13, color: 'series2', backing: true, avoid: true });
         }
-        if (tu.resultant !== false) g.arrow(v.x(0), v.y(0) + offR, v.x(endX), v.y(endY) + offR, { color: 'primary', width: 4.5, head: 13 });
+        if (tu.resultant !== false) { g.arrow(v.x(0), v.y(0) + offR, v.x(endX), v.y(endY) + offR, { color: 'primary', width: 4.5, head: 13 }); segs.push([v.x(0), v.y(0) + offR, v.x(endX), v.y(endY) + offR]); }
+        // a break mark (zig-zag) where a stack's chain runs past the card's top or bottom edge
+        if (!single) for (const [xa, ya, xb, yb] of segs) for (const ye of [CR.y, CR.y + CR.h]) {
+          if ((ya - ye) * (yb - ye) >= 0) continue;
+          const xe = xa + (xb - xa) * (ye - ya) / (yb - ya), d = ye === CR.y ? 1 : -1;
+          g.path([[xe - 8, ye + 2 * d], [xe - 4, ye + 7 * d], [xe, ye + 2 * d], [xe + 4, ye + 7 * d], [xe + 8, ye + 2 * d]], { color: 'ink', width: 1.6 });
+        }
         ctx.restore();
       }
 

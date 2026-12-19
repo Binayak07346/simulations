@@ -5859,6 +5859,25 @@ function ringStroke(g, x, y, rad, role, alpha, lw, dash) {
   const c = g.ctx; c.save(); c.beginPath(); c.arc(x, y, rad, 0, TAU); c.strokeStyle = g.rgba(role, alpha); c.lineWidth = lw;
   if (dash) c.setLineDash(dash); c.stroke(); c.restore();
 }
+// a double-bar break mark just inside the plot's edge wherever a drawn path runs off the plot
+function breakMarks(g, path, R, role) {
+  const c = g.ctx, ins = (P) => P[0] > R.x && P[0] < R.x + R.w && P[1] > R.y && P[1] < R.y + R.h;
+  for (let i = 1; i < path.length; i++) {
+    const ia = ins(path[i - 1]), ib = ins(path[i]);
+    if (ia === ib) continue;
+    let pin = ia ? path[i - 1] : path[i], pout = ia ? path[i] : path[i - 1];
+    for (let j = 0; j < 20; j++) { const m = [(pin[0] + pout[0]) / 2, (pin[1] + pout[1]) / 2]; if (ins(m)) pin = m; else pout = m; }
+    const L = Math.hypot(pout[0] - pin[0], pout[1] - pin[1]) || 1, ux = (pout[0] - pin[0]) / L, uy = (pout[1] - pin[1]) / L;
+    c.save(); c.strokeStyle = g.rgba(role, 1); c.lineWidth = 2;
+    for (const d of [7, 12]) {
+      const x = pin[0] - ux * d, y = pin[1] - uy * d;
+      c.beginPath(); c.moveTo(x - uy * 7 + ux * 2, y + ux * 7 + uy * 2); c.lineTo(x + uy * 7 - ux * 2, y - ux * 7 - uy * 2); c.stroke();
+    }
+    c.restore();
+  }
+}
+function circlePath(x, y, rad) { const out = []; for (let a = 0; a <= 720; a++) out.push([x + rad * Math.cos(a * Math.PI / 360), y + rad * Math.sin(a * Math.PI / 360)]); return out; }
+function segPath(x0, y0, x1, y1) { const out = []; for (let i = 0; i <= 40; i++) out.push([x0 + (x1 - x0) * i / 40, y0 + (y1 - y0) * i / 40]); return out; }
 
 Kit.sim({
   state(p, kit, reason) {
@@ -6028,8 +6047,8 @@ Kit.sim({
       const rect = g.inset(null, Math.max(20, Math.min(104, g.h - g.w + 36)), 20, 46, 62);   // spare height goes above the plot, under the key
       const r = phys(s.phi, p), k = r.k;
       const kOut = TAU / r.l0, kIn = TAU / r.l1;
-      // the view (from the settings, fixed through a run) holds the whole Ewald circle and the limiting circle 2|k| about O
-      const span = 1.1 * Math.max(2 * kOut, 40), sc = Math.min(rect.w, rect.h) / (2 * span);
+      // one fixed scale for every wavelength and band (the 0.154 nm view): the lattice stays put while the circles grow and shrink
+      const span = 1.1 * 2 * TAU / 0.154, sc = Math.min(rect.w, rect.h) / (2 * span);
       const hx = rect.w / (2 * sc), hy = rect.h / (2 * sc);
       const v = g.view({ x0: -hx, x1: hx, y0: -hy, y1: hy }, rect, { equal: true });
       const raw = span / 2.4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -6092,6 +6111,16 @@ Kit.sim({
         if (!litBox && X > rect.x && X < rect.x + rect.w && Y > rect.y && Y < rect.y + rect.h) litBox = { x: X - 12, y: Y - 12, w: 24, h: 24 };
       }
       disc(g, v.x(0), v.y(0), 4.5, 'ink', 1);
+      // break marks where a circle or an arrow runs off the plot (the scale is fixed, so big circles leave it)
+      if (!r.sharp) { breakMarks(g, circlePath(v.x(-kOut), v.y(0), v.len(kOut)), rect, 'blue'); breakMarks(g, circlePath(v.x(-kIn), v.y(0), v.len(kIn)), rect, 'blue'); }
+      if (tut.limitCircle !== false) breakMarks(g, circlePath(v.x(0), v.y(0), v.len(2 * kOut)), rect, 'neutral');
+      breakMarks(g, circlePath(v.x(-k), v.y(0), v.len(k)), rect, 'blue');
+      breakMarks(g, segPath(v.x(-k), v.y(0), v.x(0), v.y(0)), rect, 'blue');
+      if (showArrows) for (const t of lit) {
+        const ku = TAU / t.lamUse;
+        breakMarks(g, segPath(v.x(-ku), v.y(0), v.x(t.gx), v.y(t.gy)), rect, 'secondary');
+        breakMarks(g, segPath(v.x(0), v.y(0), v.x(t.gx), v.y(t.gy)), rect, 'primary');
+      }
       ctx.restore();
 
       g.label('O', v.x(0) + 7, v.y(0) + 7, { size: 13, color: 'ink', anchor: 'nw', backing: true });

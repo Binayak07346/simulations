@@ -1829,7 +1829,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>An electron in a box 1.00 nm wide. The filled curve is |ψ(x,t)|², the chance per length of finding it, over a position scale in nm. The triangle under the scale marks the average position ⟨x⟩. On the right is the energy ladder of the box: each occupied level has a bar whose length is its chance |c<sub>n</sub>|², and a clock hand of the same length that turns at E<sub>n</sub>/ħ. The error bar beside it shows the energy spread ΔE. The graph card plots Q, the chance that the electron is still in its starting state, against time in fs, with a dashed speed-limit curve.</dd>
-  <dt>Controls</dt><dd>Upper energy level picks level 2, 3 or 4 to mix with level 1. Ground level mass share sets the chance in level 1 (its share of the probability mass), from 50% to 100%. Changing either returns t to 0 and pauses. ▶ Play runs the electron's time in slow motion.</dd>
+  <dt>Controls</dt><dd>Upper energy level picks level 2, 3 or 4 to mix with level 1. Chance of level 1 sets the chance of finding the electron in level 1, from 50% to 100%. Changing either returns t to 0 and pauses. ▶ Play runs the electron's time in slow motion.</dd>
   <dt>Measured</dt><dd>Everything is computed from the exact solution: E<sub>n</sub> = n²h²/8ma², ΔE as the standard deviation of the energy readings, Q = |⟨ψ(0)|ψ(t)⟩|², and the speed-limit time πħ/2ΔE. Time is the electron's own time in femtoseconds.</dd>
 </dl></div>
     </div>
@@ -1908,7 +1908,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="ps-keys">
 <li><span class="ps-chip etu-c-tl" style="border-color:#0e7490"></span><b>Filled teal curve</b>: the chance per length |ψ(x,t)|².</li>
 <li><span class="ps-chip" style="border-color:currentColor"></span><b>Triangle under the scale</b>: the average position ⟨x⟩.</li>
-<li><span class="ps-chip etu-c-bl" style="border-color:#0b5a98"></span><b>Blue bar and hand</b>: level 1’s chance |c<sub>1</sub>|² and its clock hand.</li>
+<li><span class="ps-chip etu-c-bl" style="border-color:#0b5a98"></span><b>Blue bar and hand</b>: level 1’s chance |c<sub>1</sub>|² (bar) and its amplitude |c<sub>1</sub>| (clock hand).</li>
 <li><span class="ps-chip etu-c-am" style="border-color:#c97a00"></span><b>Amber bar and hand</b>: the same for the upper level.</li>
 <li><span class="ps-chip" style="border-color:currentColor"></span><b>ΔE bar</b>: the mean energy ± the energy spread.</li>
 <li><span class="ps-chip etu-c-tl" style="border-color:#0e7490"></span><b>Graph card</b>: Q, the chance still in the start state, against time in fs.</li>
@@ -1923,7 +1923,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">Press ⌖ to find a control in the sim. Changing either control sets the time back to 0 and pauses.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
 <tr><td><b>Upper energy level</b></td><td>Picks the level mixed with level 1: a higher level means a bigger energy gap.</td><td>Level 2 / Level 3 / Level 4<br><small>opens on Level 2</small></td><td><button type="button" class="ps-loc" data-locate="#box-upper" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Ground level mass share</b></td><td>Sets the chance w of level 1, from an equal mix to all in level 1.</td><td>50 % to 100 %, in 5 % steps<br><small>opens at 50 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-share" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Chance of level 1</b></td><td>Sets the chance w of level 1, from an equal mix to all in level 1.</td><td>50 % to 100 %, in 5 % steps<br><small>opens at 50 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-share" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Chance still in start state, Time, Speed limit time and Energy spread.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>▶ Play / ⏸ Pause</b></td><td>Runs the electron’s time, or freezes it.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast time runs on screen. The physics and the fs values stay the same.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
@@ -1936,7 +1936,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <section class="ps-sec" data-short="Turning clocks">
 <div class="ps-h"><span class="ps-no">03</span><h3>Turning clocks: each level only gains a phase</h3></div>
 <p class="ps-p">The state is a fixed mix of two standing waves, level 1 and level n (2, 3 or 4):</p>
-<div class="board"><p class="ps-eqn">ψ(x,t) = √w φ<sub>1</sub>(x) e<sup>−iE<sub>1</sub>t/ħ</sup> + √(1 − w) φ<sub>n</sub>(x) e<sup>−iE<sub>n</sub>t/ħ</sup></p><div class="cap">w is the ground level mass share; φ<sub>n</sub>(x) = √(2/a) sin(nπx/a).</div></div>
+<div class="board"><p class="ps-eqn">ψ(x,t) = √w φ<sub>1</sub>(x) e<sup>−iE<sub>1</sub>t/ħ</sup> + √(1 − w) φ<sub>n</sub>(x) e<sup>−iE<sub>n</sub>t/ħ</sup></p><div class="cap">w is the chance of level 1; φ<sub>n</sub>(x) = √(2/a) sin(nπx/a).</div></div>
 <p class="ps-p">The levels sit at E<sub>n</sub> = n²h²/8ma²: E<sub>1</sub> = 0.376 eV, and 1.50, 3.38 and 6.02 eV for levels 2, 3 and 4.</p>
 <ul class="pts">
 <li>Left alone, each level only gains a phase e<sup>−iE<sub>n</sub>t/ħ</sup>. Its clock hand turns at E<sub>n</sub>/ħ, so level n’s hand turns n² times faster than level 1’s.</li>
@@ -1971,7 +1971,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <text x="75" y="158" font-size="10" text-anchor="middle" fill="currentColor" opacity=".85">chance w</text>
 <text x="225" y="158" font-size="10" text-anchor="middle" fill="currentColor" opacity=".85">chance 1 − w</text>
 </svg>
-<div class="cap">The lengths are the chances and stay fixed; the angles turn, level 2’s four times faster.</div>
+<div class="cap">The hand lengths are the amplitudes √w and √(1 − w), the bars the chances; both stay fixed while the angles turn, level 2’s four times faster.</div>
 </div>
 <div class="ps-key"><b>Key idea.</b> Conserved energy freezes the energy histogram. On its own, that says nothing about where the electron is.</div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>An equal mix of levels 1 and 2, with time running. <span class="ps-watch">Watch for: both hands turning while the two bars and the hand lengths stay exactly as they are.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Chance still in start state=#ro-q|Time=#ro-t">▶ Show me in the sim</button></div>
@@ -2028,7 +2028,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">06</span><h3>A floor, not a timetable</h3></div>
 <ul class="pts">
 <li><b>Equal mix, levels 1 and 2.</b> Q reaches 0 exactly at πħ/2ΔE = 1.83 fs. The hump is then the mirror image of its start, and the flag “orthogonal to start” appears.</li>
-<li><b>90:10.</b> ΔE falls to 0.34 eV and the limit moves out to 3.06 fs, yet Q never reaches 0. Add the two clock hands tip to tail: Q is the sum’s length squared. Hands of lengths w and 1 − w cancel only if equal, so Q bottoms out at 1.83 fs and climbs back.</li>
+<li><b>90:10.</b> ΔE falls to 0.34 eV and the limit moves out to 3.06 fs, yet Q never reaches 0. Add two arrows of lengths w and 1 − w, turning with the two clocks, tip to tail: Q is the sum’s length squared. They cancel only if equal, so Q bottoms out at 1.83 fs and climbs back.</li>
 </ul>
 <div class="board"><p class="ps-eqn">Q<sub>min</sub> = (2w − 1)²</p><div class="cap">0.64 at 90:10; 0 only for the equal mix.</div></div>
 <div class="fig f3">
@@ -2072,7 +2072,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <!-- ============ 07 · NO SPREAD, NO CHANGE ============ -->
 <section class="ps-sec" data-short="No spread, no change">
 <div class="ps-h"><span class="ps-no">07</span><h3>No spread, no change</h3></div>
-<p class="ps-p">At a ground level mass share of 100%, only level 1 is occupied.</p>
+<p class="ps-p">With the chance of level 1 at 100%, only level 1 is occupied.</p>
 <ul class="pts">
 <li>ΔE = 0, so the speed-limit time πħ/2ΔE is infinite.</li>
 <li>Level 1’s hand still turns, but there is no second hand, so there is no angle between hands to change. |ψ|² stands still and Q stays at 1.</li>
@@ -2115,7 +2115,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>Step the upper level through 2, 3 and 4 at an equal mix and watch the ⟨x⟩ marker.</li>
 <li>Run 50:50 past 4 fs, keep that run, then run 90:10 and compare the two Q curves.</li>
-<li>Raise the ground level mass share in 10% steps and compare Q’s lowest value with (2w − 1)².</li>
+<li>Raise the chance of level 1 in 10% steps and compare Q’s lowest value with (2w − 1)².</li>
 </ul>
 </section>
 
@@ -2181,8 +2181,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="kit-seg" role="radiogroup" aria-label="Upper energy level" data-kit-seg="upper"><button type="button" class="kit-seg-btn active" id="p-upper--2" aria-label="Upper energy level: Level 2" data-value="2" role="radio" aria-checked="true">Level 2</button><button type="button" class="kit-seg-btn" id="p-upper--3" aria-label="Upper energy level: Level 3" data-value="3" role="radio" aria-checked="false">Level 3</button><button type="button" class="kit-seg-btn" id="p-upper--4" aria-label="Upper energy level: Level 4" data-value="4" role="radio" aria-checked="false">Level 4</button></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-share">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Ground level mass share</span><span class="slider-val" id="p-share-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-share" min="50" max="100" step="5" value="50" aria-label="Ground level mass share"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Chance of level 1</span><span class="slider-val" id="p-share-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-share" min="50" max="100" step="5" value="50" aria-label="Chance of level 1"></div>
   <div class="control-range"><span id="p-share-min">50</span><span id="p-share-max">100</span></div>
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
@@ -5747,7 +5747,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Energy-Time Uncertainty","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"upper","type":"segmented","label":"Upper energy level","default":"2","options":[{"value":"2","label":"Level 2"},{"value":"3","label":"Level 3"},{"value":"4","label":"Level 4"}],"help":"Picks the level mixed with level 1: a higher level means a bigger energy gap.","group":"The mix","info":"Picks the level mixed with level 1","domId":"p-upper"},{"id":"share","type":"slider","label":"Ground level mass share","quantity":"mass share","min":50,"max":100,"step":5,"default":50,"decimals":0,"unit":"%","help":"Sets the chance of level 1, from an equal mix to all in level 1.","group":"The mix","info":"Sets the chance of finding level 1","domId":"p-share"}],"readouts":[{"id":"q","label":"Chance still in start state","key":"Q","decimals":2,"unit":"","highlight":true,"from":0,"domId":"ro-q","rowId":"row-q"},{"id":"t","label":"Time","key":"tFs","decimals":2,"unit":"fs","from":0,"domId":"ro-t","rowId":"row-t"},{"id":"floor","label":"Speed limit time","key":"tFloor","decimals":2,"unit":"fs","from":3,"domId":"ro-floor","rowId":"row-floor"},{"id":"de","label":"Energy spread","key":"dE","decimals":2,"unit":"eV","from":3,"domId":"ro-de","rowId":"row-de"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"qgraph","aspect":null}],"stage":[],"steps":[{"set":{"upper":"2","share":50},"restart":true,"pause":true},{"set":{"upper":"2","share":50},"restart":true,"pause":true},{"set":{"upper":"2","share":50},"pause":true,"try":["play"]},{"set":{"upper":"2","share":50}},{"set":{"upper":"2","share":90},"restart":true,"pause":true},{"set":{"upper":"2","share":90},"pause":true,"try":["play"]},{"set":{"upper":"2","share":90}},{"set":{"upper":"2","share":100},"restart":true,"play":true,"try":["share"]}],"audit":null,"keep":{"canvas":"qgraph","readouts":["q"]},"parts":[{"name":"electron box","label":"electron box","what":"An infinite square well with two tall rigid walls, holding one electron confined between them along x."},{"name":"probability curve","label":"probability curve","what":"The filled curve |ψ(x,t)|², showing the chance per unit length of finding the electron at each position."},{"name":"position scale","label":"position axis","what":"The x axis across the box, running from 0 at one wall to the well width a."},{"name":"average position marker","label":"average position marker","what":"A marker on the axis showing the electron's average position ⟨x⟩ at the current moment."},{"name":"orthogonal flag","label":"orthogonal flag","what":"A brief label that appears only when the state has become completely different from its starting state."},{"name":"energy ladder","label":"energy ladder","what":"A ladder of energy levels showing the two occupied levels, their chances and their turning phase clocks."},{"name":"level 1 bar","label":"ground level bar","what":"A horizontal bar whose length is the chance of finding the electron in the ground energy level."},{"name":"level 1 clock","label":"ground level clock","what":"A clock hand showing the ground level's quantum phase, turning at rate E₁/ħ, length equal to its chance."},{"name":"upper level bar","label":"upper level bar","what":"A horizontal bar whose length is the chance of finding the electron in the chosen upper energy level."},{"name":"upper level clock","label":"upper level clock","what":"A clock hand showing the upper level's quantum phase, turning faster at rate Eₙ/ħ, length equal to its chance."},{"name":"energy spread","label":"energy spread","what":"The readout of ΔE, the spread in the electron's energy, which sets how fast the state can change."},{"name":"energy histogram note","label":"energy histogram note","what":"A label stating that the chances of each energy level stay unchanged as time runs."},{"name":"chance graph","label":"chance graph","what":"A graph of Q, the chance still in the start state, against time, with the dashed speed-limit curve."}],"state":[{"key":"tFs","meaning":"elapsed time on the clock","unit":"fs"},{"key":"Q","meaning":"chance the electron is still in its starting state","unit":""},{"key":"qMin","meaning":"lowest value Q can reach, (2w − 1)²","unit":""},{"key":"qMinRun","meaning":"lowest Q reached so far in this run","unit":""},{"key":"dE","meaning":"energy spread ΔE of the state","unit":"eV"},{"key":"tFloor","meaning":"speed-limit time πħ/2ΔE","unit":"fs"},{"key":"tFloorFs","meaning":"speed-limit time πħ/2ΔE","unit":"fs"},{"key":"floorInfinite","meaning":"whether the speed-limit time is infinite (ΔE = 0)","unit":""},{"key":"periodFs","meaning":"period of one full slosh cycle","unit":"fs"},{"key":"gapEv","meaning":"energy gap between upper and ground levels","unit":"eV"},{"key":"E1eV","meaning":"ground level energy E₁","unit":"eV"},{"key":"EnEv","meaning":"upper level energy Eₙ","unit":"eV"},{"key":"upperLevel","meaning":"which upper level is mixed with level 1","unit":""},{"key":"share1","meaning":"chance of the ground level","unit":""},{"key":"shareUpper","meaning":"chance of the upper level","unit":""},{"key":"xMeanNm","meaning":"average position ⟨x⟩ of the electron","unit":"nm"},{"key":"xSwingNm","meaning":"amplitude of the swing in average position","unit":"nm"},{"key":"moving","meaning":"whether the probability curve changes in time","unit":""},{"key":"orthogonal","meaning":"whether the state is currently orthogonal to the start","unit":""},{"key":"orthoCount","meaning":"number of times the state has become orthogonal","unit":""},{"key":"orthoReached","meaning":"whether orthogonality has been reached in this run","unit":""},{"key":"tOrthoFs","meaning":"time at which the state first becomes orthogonal","unit":"fs"},{"key":"dipsCount","meaning":"number of dips of Q completed","unit":""},{"key":"cycles","meaning":"number of full slosh cycles completed","unit":""},{"key":"histogramUnchanged","meaning":"whether the energy level chances are unchanged","unit":""},{"key":"floorRatio","meaning":"elapsed time as a fraction of the speed-limit time","unit":""}]};
+window.__SIM_MANIFEST = {"title":"Energy-Time Uncertainty","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"upper","type":"segmented","label":"Upper energy level","default":"2","options":[{"value":"2","label":"Level 2"},{"value":"3","label":"Level 3"},{"value":"4","label":"Level 4"}],"help":"Picks the level mixed with level 1: a higher level means a bigger energy gap.","group":"The mix","info":"Picks the level mixed with level 1","domId":"p-upper"},{"id":"share","type":"slider","label":"Chance of level 1","quantity":"chance of level 1","min":50,"max":100,"step":5,"default":50,"decimals":0,"unit":"%","help":"Sets the chance of level 1, from an equal mix to all in level 1.","group":"The mix","info":"Sets the chance of finding level 1","domId":"p-share"}],"readouts":[{"id":"q","label":"Chance still in start state","key":"Q","decimals":2,"unit":"","highlight":true,"from":0,"domId":"ro-q","rowId":"row-q"},{"id":"t","label":"Time","key":"tFs","decimals":2,"unit":"fs","from":0,"domId":"ro-t","rowId":"row-t"},{"id":"floor","label":"Speed limit time","key":"tFloor","decimals":2,"unit":"fs","from":3,"domId":"ro-floor","rowId":"row-floor"},{"id":"de","label":"Energy spread","key":"dE","decimals":2,"unit":"eV","from":3,"domId":"ro-de","rowId":"row-de"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"qgraph","aspect":null}],"stage":[],"steps":[{"set":{"upper":"2","share":50},"restart":true,"pause":true},{"set":{"upper":"2","share":50},"restart":true,"pause":true},{"set":{"upper":"2","share":50},"pause":true,"try":["play"]},{"set":{"upper":"2","share":50}},{"set":{"upper":"2","share":90},"restart":true,"pause":true},{"set":{"upper":"2","share":90},"pause":true,"try":["play"]},{"set":{"upper":"2","share":90}},{"set":{"upper":"2","share":100},"restart":true,"play":true,"try":["share"]}],"audit":null,"keep":{"canvas":"qgraph","readouts":["q"]},"parts":[{"name":"electron box","label":"electron box","what":"An infinite square well with two tall rigid walls, holding one electron confined between them along x."},{"name":"probability curve","label":"probability curve","what":"The filled curve |ψ(x,t)|², showing the chance per unit length of finding the electron at each position."},{"name":"position scale","label":"position axis","what":"The x axis across the box, running from 0 at one wall to the well width a."},{"name":"average position marker","label":"average position marker","what":"A marker on the axis showing the electron's average position ⟨x⟩ at the current moment."},{"name":"orthogonal flag","label":"orthogonal flag","what":"A brief label that appears only when the state has become completely different from its starting state."},{"name":"energy ladder","label":"energy ladder","what":"A ladder of energy levels showing the two occupied levels, their chances and their turning phase clocks."},{"name":"level 1 bar","label":"ground level bar","what":"A horizontal bar whose length is the chance of finding the electron in the ground energy level."},{"name":"level 1 clock","label":"ground level clock","what":"A clock hand showing the ground level's quantum phase, turning at rate E₁/ħ, length equal to its amplitude, the square root of its chance."},{"name":"upper level bar","label":"upper level bar","what":"A horizontal bar whose length is the chance of finding the electron in the chosen upper energy level."},{"name":"upper level clock","label":"upper level clock","what":"A clock hand showing the upper level's quantum phase, turning faster at rate Eₙ/ħ, length equal to its amplitude, the square root of its chance."},{"name":"energy spread","label":"energy spread","what":"The readout of ΔE, the spread in the electron's energy, which sets how fast the state can change."},{"name":"energy histogram note","label":"energy histogram note","what":"A label stating that the chances of each energy level stay unchanged as time runs."},{"name":"chance graph","label":"chance graph","what":"A graph of Q, the chance still in the start state, against time, with the dashed speed-limit curve."}],"state":[{"key":"tFs","meaning":"elapsed time on the clock","unit":"fs"},{"key":"Q","meaning":"chance the electron is still in its starting state","unit":""},{"key":"qMin","meaning":"lowest value Q can reach, (2w − 1)²","unit":""},{"key":"qMinRun","meaning":"lowest Q reached so far in this run","unit":""},{"key":"dE","meaning":"energy spread ΔE of the state","unit":"eV"},{"key":"tFloor","meaning":"speed-limit time πħ/2ΔE","unit":"fs"},{"key":"tFloorFs","meaning":"speed-limit time πħ/2ΔE","unit":"fs"},{"key":"floorInfinite","meaning":"whether the speed-limit time is infinite (ΔE = 0)","unit":""},{"key":"periodFs","meaning":"period of one full slosh cycle","unit":"fs"},{"key":"gapEv","meaning":"energy gap between upper and ground levels","unit":"eV"},{"key":"E1eV","meaning":"ground level energy E₁","unit":"eV"},{"key":"EnEv","meaning":"upper level energy Eₙ","unit":"eV"},{"key":"upperLevel","meaning":"which upper level is mixed with level 1","unit":""},{"key":"share1","meaning":"chance of the ground level","unit":""},{"key":"shareUpper","meaning":"chance of the upper level","unit":""},{"key":"xMeanNm","meaning":"average position ⟨x⟩ of the electron","unit":"nm"},{"key":"xSwingNm","meaning":"amplitude of the swing in average position","unit":"nm"},{"key":"moving","meaning":"whether the probability curve changes in time","unit":""},{"key":"orthogonal","meaning":"whether the state is currently orthogonal to the start","unit":""},{"key":"orthoCount","meaning":"number of times the state has become orthogonal","unit":""},{"key":"orthoReached","meaning":"whether orthogonality has been reached in this run","unit":""},{"key":"tOrthoFs","meaning":"time at which the state first becomes orthogonal","unit":"fs"},{"key":"dipsCount","meaning":"number of dips of Q completed","unit":""},{"key":"cycles","meaning":"number of full slosh cycles completed","unit":""},{"key":"histogramUnchanged","meaning":"whether the energy level chances are unchanged","unit":""},{"key":"floorRatio","meaning":"elapsed time as a fraction of the speed-limit time","unit":""}]};
 // An electron in an infinite square well, a = 1.00 nm, in a two-level mix of level 1 and level n.
 // Every number drawn or read out comes from phys() / density(), the exact closed forms.
 const A = 1.0;                                                     // box width (nm)
@@ -5814,7 +5814,7 @@ Kit.sim({
   onParam(id, value, s, p, kit) { return 'restart'; },
 
   formatParam(id, value) {
-    if (id === 'share') return Math.round(value) + '% of the mass';
+    if (id === 'share') return Math.round(value) + '% of the total';
     return undefined;
   },
 
@@ -5935,13 +5935,13 @@ Kit.sim({
         g.region(tag + ' bar', { x: xa, y: y - 19, w: Lw, h: 20 });
         const yc = k === 1 ? yc1 : ycN;
         g.line(xa + Lw + 4, y, cx - Rd - 2, yc, { color: 'neutral', width: 1.2, dash: [2, 4] });
-        // the clock: a dial, and a hand of the same relative length turning at E_k/ħ (clockwise)
+        // the clock: a dial, and a hand as long as the amplitude √(chance), turning at E_k/ħ (clockwise)
         k2.mat.paint(g.ctx, 'ceramic', { x: cx - Rd, y: yc - Rd, w: 2 * Rd, h: 2 * Rd }, { shape: 'circle' });
         for (let j = 0; j < 12; j++) {
           const a = j * Math.PI / 6, l = j % 3 === 0 ? 8 : 4;
           g.line(cx + (Rd - 2 - l) * Math.cos(a), yc + (Rd - 2 - l) * Math.sin(a), cx + (Rd - 2) * Math.cos(a), yc + (Rd - 2) * Math.sin(a), { color: 'inkMid', width: 1 });
         }
-        const ph = k === 1 ? P.phase1 : P.phaseN, L = share * (Rd - 6);
+        const ph = k === 1 ? P.phase1 : P.phaseN, L = Math.sqrt(share) * (Rd - 6);
         if (L > 1) g.arrow(cx, yc, cx + L * Math.cos(ph), yc + L * Math.sin(ph), { color: role, width: 4, head: 10 });
         g.dot(cx, yc, 3.5, 'ink');
         g.region(tag + ' clock', { x: cx - Rd, y: yc - Rd, w: 2 * Rd, h: 2 * Rd });
@@ -6390,7 +6390,7 @@ const cgSteps = [
   {
     sel: "#box-share",
     mode: "hide",
-    title: "Ground level mass share",
+    title: "Chance of level 1",
     text: "Sets the chance of level 1, from an equal mix to all in level 1."
   },
   {
@@ -7781,7 +7781,7 @@ html[data-theme="light"] .ps-chip.etu-c-gr, body.light-theme .ps-chip.etu-c-gr{b
                 scene: {"upper":"2","share":50,"launch":true}, run: function(){ view('all'); } },
     lopsided: { msg: 'A <b>90:10</b> mix of levels 1 and 2: ΔE = 0.34 eV, speed-limit time 3.06 fs.',
                 scene: {"upper":"2","share":90,"launch":true}, run: function(){ view('all'); } },
-    still:    { msg: 'All of the electron in level 1: ground level mass share <b>100%</b>.',
+    still:    { msg: 'All of the electron in level 1: chance of level 1 <b>100%</b>.',
                 scene: {"upper":"2","share":100,"launch":true}, run: function(){ view('all'); } }
   };
 })();

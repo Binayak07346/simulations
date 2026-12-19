@@ -5703,6 +5703,7 @@ const W = 1.0;              // display pace: ω = W·n² rad per sim second (E �
 const AMP = 0.16;           // drawn displacement of the wave, as a fraction of the ring's radius
 const TAU = 2 * Math.PI;
 const EMAX = 4.4;           // the ladder's energy axis (eV): about 1.15 × E(m_ℓ = 2) at ρ = 0.2 nm
+const RMAX = 2.0;           // the largest ring the slider allows (nm): every ring is drawn on the one scale that fits it
 
 // n = kρ (wavelengths in one turn), rho in nm -> every quantity the readouts and painters use
 function phys(n, rho) {
@@ -5776,9 +5777,10 @@ Kit.sim({
   paint: {
     ring(g, s, p, q, kit) {
       const k2 = kit.k2, rho = p.radius, P = phys(p.nWaves, rho);
-      // the view: the ring and its wave, with room on the right for the join's label
-      const v = k2.fit(g, [{ x0: -1.22 * rho, x1: 1.95 * rho, y0: -1.2 * rho, y1: 1.2 * rho }], { fill: 0.95 });
+      // the view: one fixed scale fitted to the largest ring, so a bigger ring is drawn bigger; room on the right for the join's label
+      const v = k2.fit(g, [{ x0: -1.22 * RMAX, x1: 1.65 * RMAX, y0: -1.18 * RMAX, y1: 1.18 * RMAX }], { fill: 0.95 });
       const cx = v.x(0), cy = v.y(0), R = v.len(rho), A = AMP * R;
+      const inside = R >= 170;   // room for the centre labels inside the ring; a smaller ring has them just outside
       k2.setting(g, 'micro', { variant: 'medium', focus: { x: cx, y: cy } });
 
       const pt = (phi, r) => [cx + r * Math.cos(phi), cy - r * Math.sin(phi)];   // φ counterclockwise seen from above
@@ -5828,10 +5830,10 @@ Kit.sim({
       // the axis, out of the page
       g.circle(cx, cy, 7, { color: 'inkMid', width: 1.5 });
       g.dot(cx, cy, 2.2, 'inkMid');
-      g.label('z', cx + 9, cy - 9, { size: 13, color: 'inkMid', anchor: 'sw' });
+      if (R >= 60) g.label('z', cx + 9, cy - 9, { size: 13, color: 'inkMid', anchor: 'sw' });
 
       // the sense of travel: a curved arrow round the axis
-      const ra = 0.2 * R;
+      const ra = Math.max(0.2 * R, Math.min(0.6 * R, 30));
       if (Math.abs(nE) > 1e-9) {
         const a0 = 240 * Math.PI / 180, span = 270 * Math.PI / 180, dir = nE > 0 ? 1 : -1;
         const arc = [];
@@ -5846,7 +5848,7 @@ Kit.sim({
       g.region('travel arrow', { x: cx - ra - 10, y: cy - ra - 10, w: 2 * ra + 20, h: 2 * ra + 20 });
 
       // the centre labels: L_z and E for a wave that joins up
-      const ly = cy - 0.45 * R, ey = cy + 0.45 * R;
+      const ly = inside ? cy - 0.45 * R : cy - R - A - 26, ey = inside ? cy + 0.45 * R : cy + R + A + 24;
       if (!hide) {
         g.label(P.joins ? 'L_z = ' + lzText(P.m) : 'no L_z', cx, ly, { size: 20, color: P.joins ? 'ink' : 'muted', anchor: 'c' });
         g.label(P.joins ? 'E = ' + fmtE(P.E) + ' eV' : 'no energy level', cx, ey, { size: 16, color: P.joins ? 'ink' : 'muted', anchor: 'c' });
@@ -5856,7 +5858,13 @@ Kit.sim({
 
       // the radius, centre to wire
       const pr = pt(200 * Math.PI / 180, R);
-      g.dimension(cx, cy, pr[0], pr[1], 'radius ' + rho.toFixed(2) + ' nm', { offset: 0 });
+      const rtxt = 'radius ' + rho.toFixed(2) + ' nm';
+      if (inside) g.dimension(cx, cy, pr[0], pr[1], rtxt, { offset: 0 });
+      else {
+        g.dimension(cx, cy, pr[0], pr[1], '', { offset: 0 });
+        const pl = pt(200 * Math.PI / 180, R + A + 12);
+        g.label(rtxt, pl[0], pl[1], { color: 'inkMid', size: 13, anchor: 'e' });
+      }
       g.region('radius line', { x: Math.min(cx, pr[0]) - 6, y: Math.min(cy, pr[1]) - 16, w: Math.abs(cx - pr[0]) + 12, h: Math.abs(cy - pr[1]) + 32 });
     },
 

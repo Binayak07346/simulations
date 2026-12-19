@@ -5970,7 +5970,7 @@ Kit.sim({
 
       // the law of mass action line (a tutor setting; staged in the inquiry)
       const yP = v.y(-0.42), cxP = X0 + W / 2;
-      const showLaw = !!(kit.tutor || {}).massLaw || (!kit.free && kit.step >= 5);
+      const showLaw = true;   // the law of mass action line is always drawn under the diagram
       if (showLaw) g.label('n·p_h = ' + sci(ph.nLog10 + ph.pLog10) + ' m⁻⁶     n_{i}² = ' + sci(2 * ph.niLog10) + ' m⁻⁶', cxP, yP, { anchor: 'c', size: 13, color: 'ink', font: 'mono' });
 
       // named parts
@@ -5998,7 +5998,7 @@ Kit.sim({
                   y: { labels: [14, 16, 18, 20, 22, 24], format: (y) => '10' + sup(y), title: 'electrons (m⁻³)', grid: 2 } });
       g.region('electron density graph', v.rect);
       const ctx = g.ctx, vr = v.rect;
-      const showCurve = !!(kit.tutor || {}).curve || (!kit.free && kit.step >= 3);
+      const showCurve = true;   // the full curve for the current doping, always
       ctx.save(); ctx.beginPath(); ctx.rect(vr.x, vr.y, vr.w, vr.h); ctx.clip();
       g.plot(v, (x) => niLog10At(1000 / x), { x0: 1.25, x1: 6, color: 'neutral', width: 1.5, dash: [6, 5], samplesPerPx: 3 });
       if (showCurve && kit.kept && kit.kept.p) {

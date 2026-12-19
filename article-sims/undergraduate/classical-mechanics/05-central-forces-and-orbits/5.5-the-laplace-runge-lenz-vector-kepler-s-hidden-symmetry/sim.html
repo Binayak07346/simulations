@@ -5896,9 +5896,12 @@ Kit.sim({
 
       // the planet and the two parts, tip to tail
       const ox = px + f.wx * k, oy = py - f.wy * k, bx = ox - f.ux * k, by = oy + f.uy * k;
-      g.arrow(px, py, ox, oy, { color: PAL.pxl, width: 3.5, head: 11 });
-      g.arrow(ox, oy, bx, by, { color: PAL.rhat, width: 3.5, head: 11 });
+      // when the two parts lie nearly along one line (near a circle they cancel), set them side by side so both show
+      const oL2 = Math.hypot(ox - px, oy - py) || 1, nx = -(oy - py) / oL2, ny = (ox - px) / oL2;
+      const perp = (bx - px) * nx + (by - py) * ny, sd = (perp >= 0 ? 1 : -1) * 4 * Math.max(0, Math.min(1, 1 - Math.abs(perp) / 12));
       k2.part.planet(g, { x: px, y: py, r: plR, light: Math.atan2(sy - py, sx - px), color: g.rgba(PAL.planet, 1) });
+      g.arrow(px - sd * nx, py - sd * ny, ox - sd * nx, oy - sd * ny, { color: PAL.pxl, width: 3.5, head: 11 });
+      g.arrow(ox + sd * nx, oy + sd * ny, bx + sd * nx, by + sd * ny, { color: PAL.rhat, width: 3.5, head: 11 });
       g.region('planet', { x: px - plR - 3, y: py - plR - 3, w: 2 * plR + 6, h: 2 * plR + 6 });
       g.region('p cross L arrow', bbox([[px, py], [ox, oy]], 8));
       g.region('sun direction arrow', bbox([[ox, oy], [bx, by]], 8));

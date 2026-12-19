@@ -5765,8 +5765,8 @@ window.Kit = (function () {
 window.__SIM_MANIFEST = {"title":"Boltzmann Level Populations","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"kT","type":"slider","label":"Reservoir thermal energy","quantity":"energy","min":0.1,"max":5,"step":0.05,"default":1,"decimals":2,"unit":"eV","help":"Sets the reservoir's thermal energy, 0.10 to 5.00 eV; the energy step is 1 eV.","group":"The reservoir","info":"Sets how warm the reservoir is","domId":"p-kT"},{"id":"upperStates","type":"slider","label":"Number of upper states","quantity":"number of states","min":1,"max":8,"step":1,"default":4,"decimals":0,"unit":"","help":"Sets how many states share the upper level, 1 to 8.","group":"The levels","info":"Sets how many states share the upper level (Ω)","domId":"p-upperStates"}],"readouts":[{"id":"z","label":"States in play","key":"Z","decimals":2,"unit":"","from":0,"domId":"ro-z","rowId":"row-z"},{"id":"e","label":"Average energy","key":"avgE","decimals":2,"unit":"eV","from":8,"domId":"ro-e","rowId":"row-e"},{"id":"pg","label":"Ground state share","key":"pGround","decimals":2,"unit":"","from":6,"domId":"ro-pg","rowId":"row-pg"},{"id":"pl","label":"Upper level share","key":"pLevel","decimals":2,"unit":"","highlight":true,"from":6,"domId":"ro-pl","rowId":"row-pl"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null},{"id":"curve","aspect":null}],"stage":[],"steps":[{"set":{"kT":1,"upperStates":4},"restart":true,"pause":true},{"set":{"kT":2,"upperStates":1},"restart":true,"pause":true},{"set":{"kT":2,"upperStates":1},"pause":true,"try":["play"]},{"set":{"kT":2,"upperStates":1}},{"set":{"kT":1,"upperStates":4},"restart":true,"pause":true},{"set":{"kT":1,"upperStates":4},"pause":true,"try":["play"]},{"set":{"kT":1,"upperStates":4}},{"set":{"kT":1,"upperStates":4},"try":["kT","upperStates"]}],"audit":null,"tutor":[{"id":"theory","type":"toggle","default":true,"what":"Shows the exact Boltzmann share ticks and values once the run starts"},{"id":"curve","type":"toggle","default":true,"what":"Shows the exact average-energy curve on the graph card"}],"keep":{"canvas":"curve","readouts":["pl"]},"parts":[{"name":"reservoir","label":"reservoir","what":"The block under the diagram that holds the temperature; its glow runs from dull blue when cold to orange when hot."},{"name":"energy axis","label":"energy axis","what":"The vertical energy scale, with the ground state at zero and the upper level one step ΔE above."},{"name":"ground state slot","label":"ground state","what":"The single lowest-energy state at zero energy, labelled with Boltzmann factor 1; the dots inside are atoms in it."},{"name":"one upper state","label":"one upper state","what":"A single state of the upper level at energy ΔE, labelled with its Boltzmann factor e^(−ΔE/k_BT)."},{"name":"upper level slots","label":"upper level","what":"The row of side-by-side slots, one per upper state, all sharing energy ΔE; atoms there are excited."},{"name":"ground state bar","label":"ground state bar","what":"A bar showing the ground state's share of atoms, with a tick at the exact Boltzmann value; highlighted when taller."},{"name":"upper level bar","label":"upper level bar","what":"A wider bar showing the whole upper level's share, Ω e^(−ΔE/k_BT)/Z, highlighted when it beats the ground bar."},{"name":"average energy marker","label":"average energy marker","what":"A horizontal line between the levels marking the average energy per atom, in units of the step ΔE."},{"name":"average energy graph","label":"average energy graph","what":"An inset curve of average energy against thermal energy for the current number of upper states."},{"name":"current temperature point","label":"current temperature","what":"The dot on the inset curve marking the reservoir's present thermal energy and the matching average energy."}],"state":[{"key":"t","meaning":"elapsed simulation time","unit":"s"},{"key":"kT","meaning":"reservoir thermal energy k_BT","unit":"eV"},{"key":"upperStates","meaning":"number of states in the upper level, Ω","unit":""},{"key":"Z","meaning":"partition function, the 'states in play'","unit":""},{"key":"pGround","meaning":"exact probability of the ground state","unit":""},{"key":"pEachUpper","meaning":"exact probability of one upper state","unit":""},{"key":"pLevel","meaning":"exact probability of the whole upper level","unit":""},{"key":"avgE","meaning":"exact average energy per atom","unit":"eV"},{"key":"boltzmannFactor","meaning":"Boltzmann factor e^(−ΔE/k_BT) of one upper state","unit":""},{"key":"crossoverKT","meaning":"thermal energy where the upper level overtakes the ground state","unit":"eV"},{"key":"levelWins","meaning":"whether the upper level's exact share exceeds the ground state's","unit":""},{"key":"countGround","meaning":"number of atoms in the ground state","unit":""},{"key":"countLevel","meaning":"number of atoms in the upper level","unit":""},{"key":"countUpperMax","meaning":"largest atom count in any single upper state","unit":""},{"key":"fracGround","meaning":"measured fraction of atoms in the ground state","unit":""},{"key":"fracLevel","meaning":"measured fraction of atoms in the upper level","unit":""},{"key":"avgEMeasured","meaning":"measured average energy per atom from the dots","unit":"eV"},{"key":"levelAheadNow","meaning":"whether the upper level currently holds more atoms than the ground state","unit":""},{"key":"singleAheadNow","meaning":"whether any single upper state currently holds more atoms than the ground state","unit":""},{"key":"hops","meaning":"total accepted atom hops","unit":""},{"key":"upHops","meaning":"number of upward hops, ground to upper","unit":""},{"key":"downHops","meaning":"number of downward hops, upper to ground","unit":""},{"key":"started","meaning":"whether the simulation has been played","unit":""},{"key":"settled","meaning":"whether the counts have settled near equilibrium","unit":""}]};
 // Two-level system: one ground state at 0 and Ω upper states at ΔE = 1 eV, 200 atoms in contact with a reservoir.
 // Exact Boltzmann shares in phys(); the dots follow a Metropolis hop rule that obeys detailed balance.
-const DE = 1, N = 200, C = 2.5, GLIDE = 0.22, SP = 0.24, DR = 0.092, SETTLE = 2.0;
-const YG = 1.7, YU = 6.0, HG = 1.5, HU = 3.7, XS0 = 2.9, XS1 = 11.7, BARW = 0.16, GAP = 0.07;
+const DE = 1, N = 200, C = 2.5, BLINK = 0.3, SP = 0.14, DR = 0.055, SETTLE = 2.0;
+const YG = 1.7, YU = 7.4, HG = 0.6, HU = 1.0, HB = 1.9, XS0 = 2.9, XS1 = 11.7, BARW = 0.16, GAP = 0.07;
 const CB = { g: 12.4, l: 13.9, w: 1.0, scale: 7.6 };
 // the graph card's own light ground (the card is light in every setting)
 const PAL = { card: { dark: '#f5f7fa', light: '#f5f7fa' } };
@@ -5792,7 +5792,7 @@ function layout(om) {
   const slots = [];
   const gW = XS1 - XS0 - GAP - BARW;   // a wide, short ground tray: every ground atom sits close to the 0 line
   slots.push({ x: XS0, y: YG, w: gW, h: HG });
-  const sg = 0.28, full = Math.min(4.4 + GAP + BARW, (XS1 - XS0 - (om - 1) * sg) / om);
+  const sg = 0.16, full = Math.min(4.4 + GAP + BARW, (XS1 - XS0 - (om - 1) * sg) / om);
   let x = (XS0 + XS1) / 2 - (om * full + (om - 1) * sg) / 2;
   for (let k = 0; k < om; k++) { slots.push({ x, y: YU, w: full - GAP - BARW, h: HU }); x += full + sg; }
   for (const sl of slots) { sl.cols = Math.max(1, Math.floor((sl.w - 0.03) / SP)); sl.rows = Math.floor(sl.h / SP); }
@@ -5901,18 +5901,18 @@ Kit.sim({
         g.rect(xl, yt, xr - xl, yb - yt, { fill: g.rgba('inkMid', 0.05), radius: 2 });
         g.path([[xl, yt], [xl, yb], [xr, yb], [xr, yt]], { color: 'inkMid', width: 1.5 });
         const bx = X(sl.x + sl.w + GAP), bw = L(BARW), frac = s.counts[k] / N;
-        const bh = L(frac * HU);   // one common height for every share bar
-        g.rect(bx, yb - L(HU), bw, L(HU), { fill: g.rgba('inkMid', 0.06) });
+        const bh = L(frac * HB);   // one common height for every share bar
+        g.rect(bx, yb - L(HB), bw, L(HB), { fill: g.rgba('inkMid', 0.06) });
         if (bh > 0.5) g.rect(bx, yb - bh, bw, bh, { fill: g.rgba('series1', 0.75) });
         if (theory) {
-          const ty = Y(sl.y + (k === 0 ? ph.pGround : ph.pEach) * HU);
+          const ty = Y(sl.y + (k === 0 ? ph.pGround : ph.pEach) * HB);
           g.line(bx - 3, ty, bx + bw + 3, ty, { color: 'ink', width: 2 });
         }
       });
       const gs = slots[0];
-      g.region('ground state slot', rx(gs.x - 0.05, gs.y - 0.5, gs.x + gs.w + GAP + BARW + 0.05, gs.y + HU));
+      g.region('ground state slot', rx(gs.x - 0.05, gs.y - 0.5, gs.x + gs.w + GAP + BARW + 0.05, gs.y + HB));
       const u1 = slots[1], uL = slots[om];
-      g.region('one upper state', rx(u1.x - 0.05, u1.y, u1.x + u1.w + GAP + BARW + 0.05, u1.y + u1.h));
+      g.region('one upper state', rx(u1.x - 0.05, u1.y, u1.x + u1.w + GAP + BARW + 0.05, u1.y + HB));
       g.region('upper level slots', rx(u1.x - 0.05, u1.y, uL.x + uL.w + GAP + BARW + 0.05, 10.2));
 
       // row labels: number of states, the Boltzmann factor, and (theory, after the start) the exact share
@@ -5922,22 +5922,24 @@ Kit.sim({
         (theory ? ' · share ' + ph.pEach.toFixed(2) + (om > 1 ? ' each' : '') : ''),
         X((XS0 + XS1) / 2), Y(10.05), { size: 13, anchor: 'c', avoid: true });
 
-      // the atoms: solid dots in their seats; a hopping atom glides between slots
-      const r = Math.max(3, L(DR));
+      // the atoms: solid dots in their seats, always on a level; a hop is a jump: the atom blinks (a fading ring) where it lands
+      const r = Math.max(2, L(DR));
       ctx.save();
       ctx.fillStyle = g.rgba('series1', 1); ctx.strokeStyle = g.rgba('ink', 0.3); ctx.lineWidth = 0.8;
       ctx.beginPath();
+      const blinks = [];
       for (const a of s.atoms) {
-        let pt = seatPos(slots[a.slot], a.seat);
-        const u = (s.t - a.hopT) / GLIDE;
-        if (u >= 0 && u < 1 && slots[a.fromSlot]) {
-          const p0 = seatPos(slots[a.fromSlot], a.fromSeat), e = u * u * (3 - 2 * u);
-          pt = [p0[0] + (pt[0] - p0[0]) * e, p0[1] + (pt[1] - p0[1]) * e];
-        }
-        const px = X(pt[0]), py = Y(pt[1]);
+        const pt = seatPos(slots[a.slot], a.seat), px = X(pt[0]), py = Y(pt[1]);
         ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, Math.PI * 2);
+        const u = (s.t - a.hopT) / BLINK;
+        if (u >= 0 && u < 1) blinks.push([px, py, u]);
       }
       ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 1.5;
+      for (const [px, py, u] of blinks) {
+        ctx.strokeStyle = g.rgba('ink', 0.75 * (1 - u));
+        ctx.beginPath(); ctx.arc(px, py, r + 1.5 + 2.5 * u, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.restore();
 
       // the compared bars: the ground state against the whole upper level (atom counts now); the taller one coloured

@@ -5793,9 +5793,9 @@ Kit.sim({
       const k4 = dDelta(d + h * k3, P.c, p.bias);
       s.d = d + h * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
       const J = junctions(s.d, P.f);
-      s.xa += J.ia * DOT_SPEED * h;
-      s.xb += J.ib * DOT_SPEED * h;
-      s.xl += p.bias * DOT_SPEED * h;
+      s.xa -= J.ia * DOT_SPEED * h;                          // pairs carry -2e: they drift against the current
+      s.xb -= J.ib * DOT_SPEED * h;
+      s.xl -= p.bias * DOT_SPEED * h;
     }
     s.rate = dDelta(s.d, P.c, p.bias);
     s.vm += (P.vAvg - s.vm) * (1 - Math.exp(-dt / 0.4));    // a damped DC voltmeter reading the time average

@@ -1993,7 +1993,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="cap">The muon chance against distance at the opening energy and mixing.</div>
 </div>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Move the tank to 595 km and send the beam. <span class="ps-watch">Watch for: the dots turning amber halfway, then back to teal as they reach the tank.</span></div><button type="button" class="shell-btn seesim" data-show="swing" data-live="Muon neutrinos counted=#ro-mu|Chance still muon=#ro-pmu">▶ Show me in the sim</button></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The same run on the graph card. <span class="ps-watch">Watch for: the curve drawing out behind the beam front, down to 0 near 300 km and back up to 1 at the detector.</span></div><button type="button" class="shell-btn seesim" data-show="curve">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>The same run on the graph card. <span class="ps-watch">Watch for: the curve dipping to 0 near 300 km and back up to 1 at the detector, where its point sits.</span></div><button type="button" class="shell-btn seesim" data-show="curve">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 05 · ENERGY ============ -->
@@ -5889,6 +5889,11 @@ Kit.sim({
 
       // the distance ruler under the beam
       const ry = by + tankHalf + 12, x0r = v.x(0), x1r = v.x(LMAX);
+      // the tank's counter (drawn below): placed here so its cable, from the tank's near wall at the detector distance, runs under the ruler
+      const bx = clamp(tx + tankW / 2 - Wb / 2, st.x + 124, st.x + st.w - Wb - 12), byc = ry + 44 + 34;
+      const cabX = tx, cabY = by + tankHalf + 8, ex = clamp(cabX, bx + 18, bx + Wb - 18);
+      const wpts = Math.abs(ex - cabX) < 1 ? [[cabX, cabY], [cabX, byc]] : [[cabX, cabY], [cabX, byc - 12], [ex, byc - 12], [ex, byc]];
+      k2.part.wire(g, { style: 'real', points: wpts, color: 'black', width: 2.5 });
       g.rect(x0r, ry, x1r - x0r, 14, { fill: g.mix('grid', 'warm', 0.15), color: 'axis', radius: 3 });
       const labStep = (v.x(100) - v.x(0)) >= 62 ? 100 : 200;
       for (let km = 0; km <= LMAX; km += 50) {
@@ -5953,10 +5958,6 @@ Kit.sim({
 
       // the tank's counter: an instrument in the stage's bottom-right corner, cabled to the tank
       const pad = 14, tw = Wb - 2 * pad, rowH = Hb / 2, barH = clamp(Hb * 0.13, 10, 18);
-      const bx = clamp(tx + tankW / 2 - Wb / 2, st.x + 124, st.x + st.w - Wb - 12), byc = yb + 34;
-      const cabX = tx + tankW * 0.5, cabY = by + tankHalf + 8, ex = clamp(cabX, bx + 18, bx + Wb - 18);
-      const wpts = Math.abs(ex - cabX) < 1 ? [[cabX, cabY], [cabX, byc]] : [[cabX, cabY], [cabX, byc - 12], [ex, byc - 12], [ex, byc]];
-      k2.part.wire(g, { style: 'real', points: wpts, color: 'inkMid', width: 2.5 });
       k2.mat.paint(ctx, 'aluminium', { x: bx - 5, y: byc - 5, w: Wb + 10, h: Hb + 10 }, { shape: 'round' });
       g.rect(bx, byc, Wb, Hb, { fill: g.rgba('grid', 0.96), color: 'axis', radius: 6 });
       const r1 = byc + rowH * 0.36, b1 = byc + rowH * 0.62, r2 = byc + rowH * 1.36, b2 = byc + rowH * 1.62;
@@ -5988,7 +5989,7 @@ Kit.sim({
     graph(g, s, p, q, kit) {
       const T = kit.tutor || {};
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const r = g.inset(null, 14, 16, 46, 62);
+      const r = g.inset(null, 26, 16, 46, 62);
       const v = g.view({ x0: 0, x1: LMAX, y0: 0, y1: 1.06 }, r);
       g.axes(v, {
         x: { step: 100, labels: [0, 200, 400, 600, 800, 1000], title: 'distance from source (km)', decimals: 0, grid: 100 },
@@ -6010,13 +6011,12 @@ Kit.sim({
       // the detector's place (a setting, not a result)
       const L = p.distance, xd = v.x(L);
       g.line(xd, v.y(0), xd, v.y(1.06), { color: 'neutral', width: 1, dash: [6, 5] });
-      g.label('detector', xd, v.rect.y + 2, { anchor: L > 850 ? 'ne' : L < 150 ? 'nw' : 'n', size: 12, color: 'muted', backing: true });
+      g.label('detector', xd, v.rect.y - 2, { anchor: L > 850 ? 'se' : L < 150 ? 'sw' : 's', size: 12, color: 'muted', backing: true });
       g.region('detector line', { x: xd - 6, y: v.rect.y, w: 12, h: v.rect.h });
 
-      // the curve grows with the beam front; the whole curve once the run is over
-      const xEnd = (T.forecast || q.runDone) ? LMAX : (s.t > 0 ? q.frontKm : 0);
-      if (xEnd > 0.5) g.plot(v, (x) => phys(x, p.energy, p.mixing).pMu, { x0: 0, x1: xEnd, color: 'primary', width: 2.5, samplesPerPx: 2 });
-      if (q.reached || T.forecast) g.dot(xd, v.y(q.pMu), 5, 'primary', true);
+      // the whole curve for the current energy and mixing, always, with the detector's point on it
+      g.plot(v, (x) => phys(x, p.energy, p.mixing).pMu, { x0: 0, x1: LMAX, color: 'primary', width: 2.5, samplesPerPx: 2 });
+      g.dot(xd, v.y(q.pMu), 5, 'primary', true);
     },
   },
 });</script>
@@ -7784,7 +7784,7 @@ html[data-theme="light"] .ps-chip.nbc-n3, body.light-theme .ps-chip.nbc-n3{borde
     swing:  { msg:'Tank moved to <b>595 km</b>, one oscillation length at <b>0.6 GeV</b>; the beam is on its way.',
               scene:{distance:595, energy:0.6, mixing:45, launch:true},
               run:function(){ view('scene'); } },
-    curve:  { msg:'The graph card with the tank at <b>595 km</b>, 0.6 GeV, 45°; the curve grows with the beam front.',
+    curve:  { msg:'The graph card with the tank at <b>595 km</b>, 0.6 GeV, 45°; the point at the detector sits on the curve, back at 1.',
               scene:{distance:595, energy:0.6, mixing:45, launch:true},
               run:function(){ view('graph'); } },
     energy: { msg:'Tank at <b>595 km</b>, beam energy doubled to <b>1.2 GeV</b>; the beam is on its way.',

@@ -5721,6 +5721,7 @@ const HC = 1239.84198, MEC2 = 510998.95;        // eV·nm, eV
 const GAP = 0.6, HALF = 0.3;                     // nm: the two atom columns' separation
 const XR = 1.6, YR = 0.55, NB = 64, BW = 2 * XR / NB;   // screen window at specimen scale (nm), count bins
 const RATE = 600, N_END = 4000, DRAW = 1600;     // electrons per sim second, electrons per exposure, dots drawn
+const COUNT_FULL = 250;                          // electrons in one strip that fill the count chart: one scale for every setting
 const TH_MIN = 0.001, TH_MAX = 0.015;            // rad: the slider's range
 const K_ANG = (28 * Math.PI / 180) / TH_MAX;     // schematic: 15 mrad drawn as 28°
 const K_SHORT = 0.8 / (3 * TH_MAX * TH_MAX);     // schematic: early crossing ∝ C_s θ², 0.8 of the lens-screen gap at the extremes
@@ -5947,11 +5948,22 @@ Kit.sim({
 
       // the electron count across the image, with its ruler in nm
       const prof = { x: plate.x, y: yBr + H * 0.025, w: plateW, h: Math.max(40, st.y + H * 0.91 - (yBr + H * 0.025)) };
-      const base = prof.y + prof.h, ymax = s.peakExp * 1.25, pxX = (x) => prof.x + (x + XR) / (2 * XR) * prof.w;
+      const base = prof.y + prof.h, ymax = COUNT_FULL, pxX = (x) => prof.x + (x + XR) / (2 * XR) * prof.w;
+      const capped = [];                                   // bars taller than the chart: drawn to its top with a break mark
       for (let b = 0; b < NB; b++) {
         const c = s.hist[b]; if (c <= 0) continue;
-        const hp = Math.min(1, c / ymax) * prof.h, x0 = pxX(-XR + b * BW);
-        g.rect(x0 + 0.5, base - hp, Math.max(1, pxX(-XR + (b + 1) * BW) - x0 - 1), hp, { fill: 'primary' });
+        const hp = Math.min(1, c / ymax) * (prof.h - 8), x0 = pxX(-XR + b * BW), bw = Math.max(1, pxX(-XR + (b + 1) * BW) - x0 - 1);
+        g.rect(x0 + 0.5, base - hp, bw, hp, { fill: 'primary' });
+        if (c > ymax) capped.push([x0 + 0.5, bw]);
+      }
+      if (capped.length) {
+        const yb = prof.y + 8 + Math.min(14, prof.h * 0.2);
+        ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (const [x0, bw] of capped) {
+          ctx.moveTo(x0 - 1, yb + 2); ctx.lineTo(x0 + bw + 1, yb - 2);
+          ctx.moveTo(x0 - 1, yb + 8); ctx.lineTo(x0 + bw + 1, yb + 4);
+        }
+        ctx.stroke(); ctx.restore();
       }
       g.line(prof.x, base, prof.x + prof.w, base, { color: 'inkMid', width: 1.5 });
       for (let k = -3; k <= 3; k++) {

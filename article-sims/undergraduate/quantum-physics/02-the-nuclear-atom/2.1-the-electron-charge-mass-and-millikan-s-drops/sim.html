@@ -5937,7 +5937,7 @@ Kit.sim({
       g.line(xs, ySw0, xs + bladeL * Math.sin(ang), ySw0 - bladeL * Math.cos(ang), { color: 'inkMid', width: 4, cap: 'round' });
       g.dot(xs, ySw0, 4.5, 'inkMid');
       g.region('switch', { x: xs - 14, y: ySw1 - 10, w: 14 + bladeL * 0.7 + 10, h: bladeL + 20 });
-      const bat = k2.part.battery(g, { style: 'real', a: [ax, yb], b: [bx, yb], size: bs, cells: 4, plus: 'a' });
+      const bat = k2.part.battery(g, { style: 'real', a: [ax, yb], b: [bx, yb], size: bs, cells: 4, emf: p.voltage, plus: 'a' });
       const bbx = (bat && bat.bbox) || { x: ax - 8, y: yb - bs, w: bx - ax + 16, h: bs * 1.4 };
       g.label(kit.fmt(p.voltage, 0, 'V'), (ax + bx) / 2, bbx.y - 4, { size: 13, font: 'mono', anchor: 's', color: 'ink', backing: true });
       g.region('battery', { x: bbx.x, y: bbx.y - 22, w: bbx.w, h: bbx.h + 22 });

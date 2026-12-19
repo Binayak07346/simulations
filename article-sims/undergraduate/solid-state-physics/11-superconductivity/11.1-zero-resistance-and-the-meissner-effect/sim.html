@@ -1890,7 +1890,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><i class="ps-chip ms-chip-fl" style="border-color:#7c3aed"></i><b>Violet lines</b>: the magnetic field, running left to right along the rod.</li>
 <li><i class="ps-chip ms-chip-cu" style="border-color:#0891b2"></i><b>Teal rings with arrows</b>: current circling the rod’s surface, thicker for more current per metre.</li>
 <li><i class="ps-chip ps-box"></i><b>Labels on the rod</b>: B inside, the state (normal or superconducting) and the surface current K.</li>
-<li><i class="ps-chip ps-box"></i><b>Thermometer</b>: the rod’s temperature, and lead’s critical field B<sub>c</sub> at that temperature.</li>
+<li><i class="ps-chip ps-box"></i><b>Thermometer</b>: the rod’s temperature, and lead’s critical field B<sub>c</sub> at that temperature (a dash for the perfect conductor, which has none).</li>
 <li><i class="ps-chip ms-chip-ink"></i><b>The card</b>: applied field against temperature, with lead’s critical curve (dark), the superconducting region below it and the normal region above.</li>
 <li><i class="ps-chip ms-chip-cu" style="border-color:#0891b2"></i><b>Teal dot and trail</b>: the rod’s present temperature and field, and the path it took.</li>
 </ul>
@@ -2006,11 +2006,11 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <p class="ps-p">The cancelling current circles the rod’s surface, like the winding of a long solenoid. A current K per metre of length makes a uniform field μ₀K inside, pointing against B<sub>a</sub>. The field inside is zero when the two match:</p>
 <div class="board"><div class="ps-eqt">K = B<sub>a</sub> / μ₀</div><div class="cap">Surface current per metre of rod length, with μ₀ = 4π × 10⁻⁷ T·m/A.</div></div>
 <ul class="pts">
-<li>At 30 mT: K = 0.030 T ÷ (4π × 10⁻⁷ T·m/A) ≈ 2.4 × 10⁴ A/m, the K label below the rod. That is about 24 kA circling each metre of rod.</li>
+<li>At 30 mT: K = 0.030 T ÷ (4π × 10⁻⁷ T·m/A) ≈ 2.4 × 10⁴ A/m, the surface current label below the rod. That is about 24 kA circling each metre of rod.</li>
 <li>K is proportional to B<sub>a</sub>: 50 mT gives 4.0 × 10⁴ A/m, and the teal rings are drawn thicker.</li>
 <li>While the rod is normal the field is already inside, so K = 0 and no rings appear.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Lead cooled in 50 mT, just under its 52.9 mT critical field at 4.2 K. <span class="ps-watch">Watch for: the label K = 4.0 × 10⁴ A/m once the rod passes about 4.4 K, with thicker teal rings than at 30 mT.</span></div><button type="button" class="shell-btn seesim" data-show="current" data-live="Field inside the rod=#ro-bin|Rod temperature=#ro-temp">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Lead cooled in 50 mT, just under its 52.9 mT critical field at 4.2 K. <span class="ps-watch">Watch for: the label surface current = 4.0 × 10⁴ A/m once the rod passes about 4.4 K, with thicker teal rings than at 30 mT.</span></div><button type="button" class="shell-btn seesim" data-show="current" data-live="Field inside the rod=#ro-bin|Rod temperature=#ro-temp">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 06 · THE PERFECT CONDUCTOR ============ -->
@@ -5938,7 +5938,7 @@ Kit.sim({
     const BcT = Bc(s.T), K = (p.field - s.Bin) * 1e-3 / MU0;
     const lead = p.sample === 'lead';
     return {
-      tempK: s.T, bathK: p.bathTemp, appliedMT: p.field, BinMT: s.Bin, BcMT: BcT,
+      tempK: s.T, bathK: p.bathTemp, appliedMT: p.field, BinMT: s.Bin, BcMT: lead ? BcT : null,
       KkAm: Math.abs(K) / 1000, surfaceCurrentAm: K,
       superconducting: s.sc, zeroResistance: s.zr,
       stateName: lead ? (s.sc ? 'superconducting' : 'normal') : (s.zr ? 'zero resistance' : 'normal'),
@@ -6030,7 +6030,7 @@ Kit.sim({
       g.label(binTxt, rod.x + rod.w * 0.56, yUp, lab);
       g.label(q.stateName, rod.x + rod.w * 0.18, yUp, labMid);
       const yDn = gapY(g, v, p.field, Bd, 0, rod.y + rod.h + 10, Yb - 12, rod.y + rod.h + 22);
-      const kTxt = 'K = ' + (q.KkAm * 1000 < 0.5 ? '0' : sci(q.KkAm * 1000) + ' A/m');
+      const kTxt = 'surface current = ' + (q.KkAm * 1000 < 0.5 ? '0' : sci(q.KkAm * 1000) + ' A/m');
       g.label(kTxt, v.x(0), yDn, lab);
       const yLq = gapY(g, v, p.field, Bd, -0.075, rod.y + rod.h + 10, Yb - 12, Yb - 24);
       g.label(liq ? 'liquid helium' : 'helium gas', v.x(-0.075), yLq, labMid);

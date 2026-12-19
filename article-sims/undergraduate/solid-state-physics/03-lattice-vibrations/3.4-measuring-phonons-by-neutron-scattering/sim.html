@@ -5982,16 +5982,10 @@ Kit.sim({
       k2.callout(g, 'E_i = ' + q.Ei.toFixed(1) + ' meV', monoRect, { side: 's' });
       stillTag(g, 'E_i − E_f = ' + signed(q.transfer) + ' meV', P(SAMPLE_TAG), S, rT, [Math.SQRT1_2, -Math.SQRT1_2]);
       stillTag(g, 'E_f = 45 meV', P(tg.ana), A, aw * 0.6, [tg.anaDir[0], -tg.anaDir[1]]);
-      const detRect = boxAround(D, dw * 0.65), dd = [tg.detDir[0], -tg.detDir[1]];
+      // the detector label follows the detector where it is now, on the side away from its arm
+      const detRect = boxAround(D, dw * 0.65), dd = [Math.cos(ph.phi3 - Math.PI / 2), -Math.sin(ph.phi3 - Math.PI / 2)];
       const detSide = (dd[1] < -0.35 ? 'n' : dd[1] > 0.35 ? 's' : '') + (dd[0] > 0.35 ? 'e' : dd[0] < -0.35 ? 'w' : '') || 'e';
-      // the box the detector sweeps over this scan (Ei 5 to 85 meV at this q): the still label sits beside it
-      let sx0 = Infinity, sy0 = Infinity, sx1 = -Infinity, sy1 = -Infinity;
-      for (let E = E0; E <= E0 + (N_PTS - 1) * DE; E += 4) {
-        const pd = P(phys(p, E).det), r = dw * 0.65;
-        sx0 = Math.min(sx0, pd[0] - r); sy0 = Math.min(sy0, pd[1] - r); sx1 = Math.max(sx1, pd[0] + r); sy1 = Math.max(sy1, pd[1] + r);
-      }
-      const detSweep = { x: sx0, y: sy0, w: sx1 - sx0, h: sy1 - sy0 };
-      k2.callout(g, 'detector', detSweep, { side: detSide, avoid: [detSweep, boxAround(A, aw * 0.72)] });
+      k2.callout(g, 'detector', detRect, { side: detSide, avoid: [boxAround(A, aw * 0.72)] });
 
       // named parts
       g.region('reactor', shRect);

@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Three ladders of 40 equally spaced states (spacing 86 µeV, the thermal energy at 1 K), lowest at the bottom, with an energy scale in units of k<sub>B</sub>T at the left. Discs are the particles of the arrangement drawn last; the thin bar under each rung is that state's mean number so far. Each ladder's bars have their own scale, with a dashed vertical line at a mean of 1 (on the classical and boson ladders once draws begin); on the fermion ladder a dashed level μ<sub>FD</sub> marks where the mean number passes one half. The graph card plots the mean number in a state against its energy for the current settings, on a log scale.</dd>
+  <dt>On screen</dt><dd>Three ladders of 40 equally spaced states (spacing 86 µeV, the thermal energy at 1 K), lowest at the bottom, with an energy scale in units of k<sub>B</sub>T at the left. Discs are the particles of the arrangement drawn last; the thin bar under each rung is that state's mean number so far. All three ladders' bars share one scale (a mean of 15 fills the ladder's width; a longer bar is cut off with a break mark), with a dashed vertical line at a mean of 1 (on the classical and boson ladders once draws begin); on the fermion ladder a dashed level μ<sub>FD</sub> marks where the mean number passes one half. The graph card plots the mean number in a state against its energy for the current settings, on a log scale.</dd>
   <dt>Controls</dt><dd>Number of particles sets how many particles sit on each ladder (2 to 30). Temperature sets the thermal energy in level spacings (1 to 10 K). Changing either starts a fresh set of draws and pauses; ▶ Play draws new arrangements a few times per second.</dd>
   <dt>Measured</dt><dd>Each arrangement is drawn exactly from the canonical weights g·e<sup>−E/k<sub>B</sub>T</sup>. Each arrangement shown comes with 39 more drawn unseen; the bars and the 'lowest' labels average n<sub>k</sub> over all of them. The graph's curves are the grand-canonical rules, with each kind's chemical potential μ set so that the 40 states hold the chosen number on average.</dd>
 </dl></div>
@@ -5821,6 +5821,7 @@ function drawOnce(s, P) {
   s.samples += BATCH;
   s.draws += 1;
 }
+const BAR_FULL = 15;                               // a mean of 15 particles fills a ladder's width (same on every ladder)
 const tickStep = (T) => [1, 2, 5, 10].find((st) => st * T >= 6) || 10;   // energy ticks, in k_BT
 const tut = (kit) => kit.tutor || {};
 const PAL = { card: { dark: '#f4f6f9', light: '#f7f9fc' } };   // the graph card is a light card in every setting
@@ -5899,7 +5900,7 @@ Kit.sim({
         const x0 = L + i * colW + 12, x1 = L + (i + 1) * colW - 12;
         const ox = x0 + 5, usable = x1 - 5 - ox;
         const pitch = Math.min(2.3 * r, usable / N);
-        const bs = usable / Math.max(1.5, 1.15 * P.low[kind]);   // the bars' own fixed scale (px per particle), from the exact lowest-state mean
+        const bs = usable / BAR_FULL;   // one fixed bar scale (px per particle) for all three ladders at every setting
         // the ladder: two rails and 40 rungs
         g.line(x0, railTop, x0, bot + barH + 2, { color: 'inkMid', width: 1.5 });
         g.line(x1, railTop, x1, bot + barH + 2, { color: 'inkMid', width: 1.5 });
@@ -5920,6 +5921,11 @@ Kit.sim({
             const m = s.sum[kind][k] / s.samples;
             const bw = Math.min(usable, m * bs);
             if (bw >= 0.5) g.rect(ox, yk(k) + 1, bw, barH, { fill: g.rgba(role, 0.6) });
+            if (m > BAR_FULL) {                           // longer than the ladder: capped, with a break mark
+              const xb = ox + usable - 12, yb = yk(k) + 1;
+              g.line(xb - 2, yb + barH + 3, xb + 2, yb - 3, { color: 'ink', width: 1.5 });
+              g.line(xb + 3, yb + barH + 3, xb + 7, yb - 3, { color: 'ink', width: 1.5 });
+            }
           }
         }
 

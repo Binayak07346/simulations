@@ -1914,7 +1914,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li><span class="ps-chip" style="border-color:#be123c"></span><b>Red arrows</b>: heat flowing into the gas (up) or out of it (down).</li>
 <li><span class="ps-chip ps-box"></span><b>Energy card</b>: bars for heat in, work done on the gas and change in U, in joules.</li>
 </ul>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the gas from A to C with the expansion at 120 kPa. <span class="ps-watch">Watch for: the pin holding the piston while the burner heats, then the pin pulled out as the piston rises with its two weights.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the gas from A to C with the expansion at 120 kPa. <span class="ps-watch">Watch for: the pin holding the piston while the burner heats, then the two weights set on the piston at D and the pin pulled out as the piston rises.</span></div><button type="button" class="shell-btn seesim" data-show="setup">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 02 · THE CONTROLS ============ -->
@@ -5826,6 +5826,13 @@ function rng(seed) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
+// The weights go on the piston at D, as the pin is pulled, and come off at C on the trip back, so the pin
+// (above the piston) only ever holds back gas pushing up; the rest of the time they wait on the bench.
+function weightsOn(R, t) {
+  const n = Math.round((R.pExp - 100) / 10), tD = R.segs[0].t0 + R.segs[0].dur;
+  if (n <= 0 || t < tD - 1e-9) return 0;
+  return R.ret && t > R.tRet ? 0 : n;
+}
 const signedJ = (w) => { const r = Math.round(w); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + ' J'; };
 
 Kit.sim({
@@ -5873,7 +5880,7 @@ Kit.sim({
       stage: s.t <= 0 ? 'ready at A' : s.done ? (R.ret ? 'back at A' : 'at C') : a.sg.name,
       stagesDone: done, stagesInRoute: R.segs.length, finished: s.done,
       reachedC: s.t > 0 && s.t >= R.tRet - 1e-9, backAtA: R.ret && s.done,
-      expansionPressureKPa: p.pExp, weightsOnPiston: coldOn ? 0 : Math.round((p.pExp - 100) / 10),
+      expansionPressureKPa: p.pExp, weightsOnPiston: weightsOn(R, s.t),
       pinned, heatSource: coldOn ? 'cold block' : 'burner', heatRate: running ? a.rate : 0,
       enclosedAreaJ: R.ret ? (p.pExp - 100) * 1 : 0,
       lastRunPressureKPa: prevRun ? prevRun.pExp : 0, amountMol: N_MOL,
@@ -5932,12 +5939,20 @@ Kit.sim({
       k2.mat.paint(c, 'brass', { x: outer - 2, y: sy - tr * 0.55, w: tx - outer + 2, h: tr * 1.1 });
 
       // the cylinder, its piston at the gas's volume, one weight per 10 kPa of the expansion load
-      const nW = (R.ret && s.t > R.tRet) ? 0 : Math.round((p.pExp - 100) / 10);
+      const nW = weightsOn(R, s.t), nPark = Math.max(0, Math.round((p.pExp - 100) / 10)) - nW;
       const cyl = k2.part.gasCylinder(g, { x: X(0), y: Y(FOOT), width: Wpx, height: S(CYL_H), piston: col + ph, weights: nW });
       const pistonTop = cyl.anchors.piston[1], loadTop = cyl.anchors.load[1];
       g.region('glass cylinder', { x: X(-CYL_W / 2), y: Y(FOOT + CYL_H), w: Wpx, h: S(CYL_H) });
       g.region('piston', { x: left, y: pistonTop, w: bore, h: ph });
-      g.region('weights', { x: X(0) - Wpx * 0.35, y: loadTop - 2, w: Wpx * 0.7, h: Math.max(8, pistonTop - loadTop + 2) });
+      // the weights not on the piston wait in a stack on the bench, left of the stand
+      const wT = Math.max(5, Wpx * 0.11), wX = X(-21), parkW = { x: wX - Wpx * 0.3, y: Y(0) - nPark * wT - 1, w: Wpx * 0.6, h: nPark * wT + 1 };
+      for (let i = 0, m = Y(0); i < nPark; i++, m -= wT) {
+        const ww = Wpx * (0.6 - i * 0.02);
+        if (k2._parts && k2._parts.slab) k2._parts.slab(c, 'cast iron', wX - ww / 2, m - wT, ww, wT - 1, 2, 'y');
+        else k2.mat.paint(c, 'iron', { x: wX - ww / 2, y: m - wT, w: ww, h: wT - 1 });
+      }
+      if (nPark > 0 && nW === 0) g.region('weights', { x: parkW.x - 2, y: parkW.y - 2, w: parkW.w + 4, h: parkW.h + 4 });
+      else g.region('weights', { x: X(0) - Wpx * 0.35, y: loadTop - 2, w: Wpx * 0.7, h: Math.max(8, pistonTop - loadTop + 2) });
       g.region('helium', { x: left, y: base - col, w: bore, h: col });
 
       const th = k2.part.thermometer(g, { x: tx, y: tFoot, length: tLen, value: a.T, min: 250, max: 700, liquid: 'mercury' });
@@ -5983,7 +5998,7 @@ Kit.sim({
       const sweep = { x: X(-CYL_W / 2) - 4, y: Y(62), w: Wpx + 8, h: Y(FOOT) - Y(62) };
       const pinSweep = { x: outer - wall - S(1.4), y: holeY(3) - pinH, w: S(7.6) + pinH * 1.4, h: holeY(2) - holeY(3) + 2 * pinH };
       k2.callout(g, 'pin', { x: outer + S(1.2), y: holeY(2) }, { side: 'e', avoid: [sweep, pinSweep] });
-      k2.callout(g, cold > 0.5 ? 'cold block' : 'burner', 'heat source', { side: 'w', avoid: [parkBox] });
+      k2.callout(g, cold > 0.5 ? 'cold block' : 'burner', 'heat source', { side: 'w', avoid: nPark > 0 ? [parkBox, parkW] : [parkBox] });
       if (R.ret && cold < 0.5) k2.callout(g, 'cold block', parkBox, { side: 'n', avoid: [sweep] });
       k2.callout(g, 'kelvin', { x: tx - tw / 2, y: Y(FOOT + 0.4) - tLen, w: tw, h: S(6) }, { side: 'e' });
       g.key([{ text: 'helium atom', color: 'primary', mark: 'dot' }, { text: 'heat flow', color: 'bad', mark: 'arrow' }]);

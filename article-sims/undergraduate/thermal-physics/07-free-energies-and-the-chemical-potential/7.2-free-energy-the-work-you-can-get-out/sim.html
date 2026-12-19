@@ -5967,10 +5967,13 @@ Kit.sim({
         g.label('1 atm air', X(-0.47), Y(RIM + 0.1), { anchor: 'e', size: 12, color: 'bad', backing: true });
       }
 
-      // the energy books, in kJ, on a scale set by this starting pressure
-      const bKJ = f.boundJ / 1000, axisMax = LADDER.find((m) => m >= 1.1 * bKJ) || 70;
-      const sc = BARH / axisMax, yb = (kj) => BAR0 + kj * sc, dec = axisMax >= 8 ? 1 : 2;
-      const bar = (xc, lo, hi, fill) => { const a0 = Math.min(lo, hi), a1 = Math.max(lo, hi); if (Lp((a1 - a0) * sc) >= 0.5) R(B(xc - BW / 2, yb(a0), xc + BW / 2, yb(a1)), { fill }); };
+      // the energy books, in kJ, on ONE fixed scale for every starting pressure (60 kJ = 36% of the canvas height);
+      // anything taller than the room above the baseline stops at the top with a break mark
+      const bKJ = f.boundJ / 1000, dec = 1.1 * bKJ > 4 ? 1 : 2;
+      const sc = (0.36 * Math.min(g.h, 1.1 * g.w) / 60) / Lp(1), capKJ = BARH / sc;
+      const yb = (kj) => BAR0 + Math.min(kj, capKJ) * sc;
+      const brk = (xc) => { for (const d of [0, 7]) g.line(X(xc - BW / 2 - 0.01), Y(yb(capKJ)) + 14 + d, X(xc + BW / 2 + 0.01), Y(yb(capKJ)) + 6 + d, { color: PAL.paper, width: 3 }); };
+      const bar = (xc, lo, hi, fill) => { const a0 = Math.min(lo, hi), a1 = Math.max(lo, hi); if (Lp((Math.min(a1, capKJ) - a0) * sc) >= 0.5) { R(B(xc - BW / 2, yb(a0), xc + BW / 2, yb(a1)), { fill }); if (a1 > capKJ) brk(xc); } };
       const Wk = f.W / 1000, Qk = f.Q / 1000, dUk = f.dU / 1000, Ak = f.atmJ / 1000;
       bar(BX[0], 0, Qk, 'warm');
       if (f.air) bar(BX[1], 0, Ak, g.rgba('neutral', 0.55));
@@ -5991,13 +5994,16 @@ Kit.sim({
       for (let i = 0; i < 3; i++) {
         // the value at the bar's end; the bar's name still at its baseline (the air's ΔU dips below it, so its name sits above)
         const txt = (vals[i] < 0 ? '−' : '') + Math.abs(vals[i]).toFixed(dec) + ' kJ';
-        if (i < 2) g.label(txt, X(BX[i]), Y(yb(Math.max(0, vals[i]))) - 3, { anchor: 's', size: 12, color: 'ink', font: 'mono' });
+        // a value that would sit on the dashed most-work line goes just above it, so no dash reads as a minus sign
+        let yLab = Y(yb(Math.max(0, vals[i]))) - 3;
+        if (showBound) { const yL = Y(yb(bKJ)); if (yL > yLab - 18 && yL < yLab + 6) yLab = Math.min(yLab, yL - 6); }
+        if (i < 2) g.label(txt, X(BX[i]), yLab, { anchor: 's', size: 12, color: 'ink', font: 'mono' });
         else g.label(txt, X(BX[i]), Y(yb(Math.min(0, vals[i]))) + 3, { anchor: 'n', size: 12, color: 'ink', font: 'mono' });
         g.label(['Q', '−W', 'ΔU'][i], X(BX[i]), Y(BAR0) + (i < 2 ? 4 : -4), { anchor: i < 2 ? 'n' : 's', size: 13, color: ['warm', 'primary', 'series1'][i] });
         g.region(regs[i], B(BX[i] - BW / 2 - 0.02, i === 2 ? Math.max(0.02, BAR0 - 0.5 * BARH) : BAR0 - 0.08, BX[i] + BW / 2 + 0.02, BAR0 + BARH + 0.12));
       }
       if (kit.kept && kit.kept.q && isFinite(kit.kept.q.workKJ)) {
-        const kw = Math.min(kit.kept.q.workKJ, axisMax * 1.05);
+        const kw = Math.min(kit.kept.q.workKJ, capKJ);
         if (kw > 0) {
           const rr = B(BX[1] + BW / 2 + 0.015, BAR0, BX[1] + BW / 2 + 0.06, yb(kw));
           R(rr, { fill: g.rgba('neutral', 0.25), color: g.rgba('neutral', 0.6) });
@@ -6006,13 +6012,13 @@ Kit.sim({
       }
       if (f.air) {
         g.label('atmosphere ' + Ak.toFixed(dec) + ' kJ', X(BX[0] - BW / 2 - 0.07), Y(yb(f.atmFullJ / 2000)), { anchor: 'e', size: 12, color: 'inkMid', avoid: true });
-        g.region('atmosphere share', B(BX[1] - BW / 2, BAR0, BX[1] + BW / 2, yb(Math.max(f.atmFullJ / 1000, axisMax * 0.03))));
+        g.region('atmosphere share', B(BX[1] - BW / 2, BAR0, BX[1] + BW / 2, yb(Math.max(f.atmFullJ / 1000, capKJ * 0.03))));
       }
       if (showBound) {
         const yB = yb(bKJ);
-        g.line(X(BX[0] - BW / 2 - 0.05), Y(yB), X(BX[2] + BW / 2 + 0.03), Y(yB), { color: 'inkMid', width: 1.5, dash: [6, 5] });
+        g.line(X(BX[0] - BW / 2 - 0.05), Y(yB), X(BX[1] + BW / 2 + 0.07), Y(yB), { color: 'inkMid', width: 1.5, dash: [6, 5] });
         g.label('−ΔF = TΔS ' + bKJ.toFixed(dec) + ' kJ', X(BX[0] - BW / 2 - 0.07), Y(yB), { anchor: 'e', size: 12, color: 'inkMid', backing: true });
-        g.region('most work line', B(-1.5, yB - 0.05, BX[2] + BW / 2 + 0.03, yB + 0.05));
+        g.region('most work line', B(-1.5, yB - 0.05, BX[1] + BW / 2 + 0.07, yB + 0.05));
         if (f.ended && Lp((bKJ - Wk) * sc) > 5) {
           R(B(BX[1] - BW / 2, yb(Wk), BX[1] + BW / 2, yB), { fill: g.rgba('neutral', 0.14), color: g.rgba('neutral', 0.5) });
           g.label('lost to entropy', X(BX[0] - BW / 2 - 0.07), Y((yb(Wk) + yB) / 2), { anchor: 'e', size: 12, color: 'inkMid', avoid: true });

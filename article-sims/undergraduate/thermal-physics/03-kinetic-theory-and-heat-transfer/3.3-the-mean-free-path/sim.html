@@ -6107,10 +6107,10 @@ Kit.sim({
       const showSpread = tut.spread !== false && (kit.free || kit.step >= 5);
       g.rect(0, 0, g.w, g.h, { fill: CARD_BG });
       const rect = g.inset(null, 18, 22, 50, 66);
-      const xMax = niceCeil(4 * q.ellExpected);
-      const xs = niceStep(xMax / 6);
+      const xMax = 40;   // one fixed distance range (nm) for every setting: a shorter path moves the curve left
+      const xs = 5;
       const v = g.view({ x0: 0, x1: xMax, y0: 0, y1: 1.05 }, rect);
-      g.axes(v, { x: { step: xs, labels: xs, grid: xs, title: 'distance flown (nm)', decimals: xs < 1 ? 1 : 0 },
+      g.axes(v, { x: { step: xs, labels: 10, grid: xs, title: 'distance flown (nm)', decimals: 0 },
                   y: { step: 0.25, labels: [0, 0.25, 0.5, 0.75, 1], grid: 0.25, title: 'fraction still flying', decimals: 2 }, frame: 'box' });
       g.region('flight staircase', v.rect);
 
@@ -6138,10 +6138,10 @@ Kit.sim({
           g.line(v.x(0), v.y(E), v.x(m), v.y(E), { color: 'neutral', width: 1, dash: [6, 5] });
           g.dot(v.x(m), v.y(E), 5, 'series1');
           g.label('x = ℓ', v.x(m) + 6, v.y(E) - 4, { anchor: 'sw', size: 12, color: 'series1' });
-          g.label('0.37', v.x(0) + 4, v.y(E) - 3, { anchor: 'sw', size: 12, color: 'inkMid', font: 'mono' });
+          g.label('0.37', v.x(0) - 4, v.y(E), { anchor: 'e', size: 12, color: 'inkMid', font: 'mono' });
         }
-        const xc = Math.min(2.2 * m, 0.8 * xMax);
-        g.label('e^{−x/ℓ}', v.x(xc), v.y(Math.exp(-xc / m) + 0.12), { anchor: 's', size: 13, color: 'series1', avoid: true });
+        const xc = Math.min(1.6 * m, 0.75 * xMax);   // beside the curve, to its right, where it is already falling away
+        g.label('e^{−x/ℓ}', v.x(xc) + 10, v.y(Math.exp(-xc / m)), { anchor: 'w', size: 13, color: 'series1', avoid: true });
       }
       const ex = Math.min(2 * ellMark, xMax);
       g.region('exponential curve', { x: v.x(0), y: v.y(1.02), w: v.x(ex) - v.x(0), h: v.y(Math.exp(-ex / ellMark)) - v.y(1.02) + 8 });

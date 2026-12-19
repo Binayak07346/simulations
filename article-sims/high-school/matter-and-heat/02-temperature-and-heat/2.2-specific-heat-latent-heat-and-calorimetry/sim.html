@@ -5740,6 +5740,23 @@ function curvePts(S, tNow) {
   ts.push(Math.max(0, tNow));
   return ts.map((t) => [t, at(S, S.P * t).T]);
 }
+// one time axis for every setting: 0 to 4000 s holds every run with one slider moved from the default (longest 3096 s);
+// only the boiling stretch of a heavier-and-weaker-heater run goes past it, clipped at the edge with a break mark
+const T_AXIS = 4000;
+function clipT(pts) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const [t, T] = pts[i];
+    if (t <= T_AXIS) { out.push([t, T]); continue; }
+    const [ta, Ta] = out.length ? out[out.length - 1] : [0, T];
+    out.push([T_AXIS, Ta + (T - Ta) * (T_AXIS - ta) / Math.max(1e-9, t - ta)]);
+    return { pts: out, cut: true };
+  }
+  return { pts: out, cut: false };
+}
+function breakMark(g, x, y, color) {
+  for (const d of [-9, -4]) g.line(x + d - 3, y + 6, x + d + 3, y - 6, { color, width: 1.8 });
+}
 function niceAxis(tm) {
   const steps = [20, 50, 100, 200, 250, 500, 1000, 2000];
   let step = 2000;
@@ -5964,19 +5981,20 @@ Kit.sim({
         kept = true;
       } else if (prevRun && (kit.free || kit.step !== 4)) ref = { S: stages(prevRun.par.m, prevRun.par.T0, prevRun.par.P), t: prevRun.t };   // hidden on the 'biggest stage' predict card
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
-      const ax = niceAxis(1.15 * Math.max(S.tEnd, ref ? ref.t : 0));
       const rect = g.inset(null, 14, 16, 46, 62);
-      const v = g.view({ x0: 0, x1: ax.max, y0: -50, y1: 112 }, rect);
-      g.axes(v, { x: { labels: ax.step, grid: ax.step, title: 'time (s)', decimals: 0 },
+      const v = g.view({ x0: 0, x1: T_AXIS, y0: -50, y1: 112 }, rect);
+      g.axes(v, { x: { labels: 1000, grid: 500, title: 'time (s)', decimals: 0 },
                   y: { labels: [-40, 0, 50, 100], title: 'temperature (°C)' } });
       g.region('heating curve', v.rect);
 
       // the run before (or the lesson's kept run): faint, at its true temperatures; a wide faint underlay keeps an equal run visible
       if (ref && ref.t > 0) {
-        const pts = curvePts(ref.S, ref.t).map(([t, T]) => [v.x(t), v.y(T)]);
+        const rc = clipT(curvePts(ref.S, ref.t));
+        const pts = rc.pts.map(([t, T]) => [v.x(t), v.y(T)]);
         g.path(pts, { color: 'neutral', width: 7, alpha: 0.16, cap: 'round' });
         const st = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
         g.path(pts, st);
+        if (rc.cut && pts.length) { const e = pts[pts.length - 1]; breakMark(g, e[0], e[1], 'inkMid'); }
         if (!kept && pts.length) { const e = pts[pts.length - 1]; g.label('last run', e[0] - 6, e[1] - 8, { anchor: 'se', size: 12, color: 'muted', backing: true, avoid: true }); }
         if (kept && g.drewKept) {
           const xs = pts.map((a) => a[0]), ys = pts.map((a) => a[1]);
@@ -5985,14 +6003,16 @@ Kit.sim({
         }
       }
       if (kit.tutor && kit.tutor.forecast) {
-        const f = curvePts(S, S.tEnd);
+        const fc = clipT(curvePts(S, S.tEnd)), f = fc.pts;
         g.series(v, f.map((a) => a[0]), f.map((a) => a[1]), { color: 'reference', width: 1.5, dash: [4, 4] });
+        if (fc.cut) breakMark(g, v.x(T_AXIS), v.y(f[f.length - 1][1]), 'reference');
       }
 
       // this run, drawn as it happens
-      const pts = curvePts(S, s.t);
+      const pc = clipT(curvePts(S, s.t)), pts = pc.pts;
       g.series(v, pts.map((a) => a[0]), pts.map((a) => a[1]), { color: 'primary', width: 2.5 });
-      const X = v.x(s.t), Y = v.y(q.T);
+      const X = v.x(Math.min(s.t, T_AXIS)), Y = v.y(q.T);
+      if (pc.cut) breakMark(g, X, Y, 'ink');
       g.dot(X, Y, 5, 'primary', true);
       g.region('current moment', { x: X - 8, y: Y - 8, w: 16, h: 16 });
     },

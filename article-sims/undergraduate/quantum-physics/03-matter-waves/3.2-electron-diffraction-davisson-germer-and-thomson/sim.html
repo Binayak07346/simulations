@@ -6068,8 +6068,8 @@ Kit.sim({
         }
       };
 
-      // the whole expected curve: only when the lesson asks for it
-      if (tut.curve) g.plot(v, (V) => curveAt(C, V), { color: 'neutral', width: 1.5, dash: [6, 5] });
+      // the whole expected curve for this detector angle: always drawn
+      g.plot(v, (V) => curveAt(C, V), { color: 'neutral', width: 1.5 });
 
       // a kept run: a faint line, shifted a few px so an equal run stays visible
       const K = kit.kept;
@@ -6087,7 +6087,7 @@ Kit.sim({
       const seen = s.seen || zeros();
       drawSweep(C, seen, { color: 'primary', width: 2.5 }, 0);
       const iv = Math.round(p.V) - V_MIN;
-      if (seen[iv]) g.dot(v.x(p.V), v.y(expRate(p.V, p.theta)), 5, 'primary', true);
+      g.dot(v.x(p.V), v.y(expRate(p.V, p.theta)), 5, 'primary', true);   // the set voltage, on the curve
       if (q.peakSeen) {
         g.dot(v.x(C.peakV), v.y(C.peakR), 5, 'primary', true);
         g.label(`peak ${Math.round(C.peakV)} V`, v.x(C.peakV), v.y(C.peakR) - 9, { anchor: 's', size: 12, color: 'primary', backing: true, avoid: true });

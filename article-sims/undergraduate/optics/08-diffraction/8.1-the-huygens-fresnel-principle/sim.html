@@ -6014,21 +6014,20 @@ Kit.sim({
       if (!p.lens) {
         for (const sg of [-1, 1]) g.line(lo.Xs + 5, Yc + sg * oh, xsc, Yc + sg * oh, { color: PAL.guide, width: 1.5, dash: [6, 5] });
       } else {
+        // straight rays: level from the slit edge to the lens, bent there, through the focal-plane mark on the axis
+        const XL = lo.Xs + 18, xEnd = Math.min(xsc, xf + lo.scrHalf / oh * (xf - XL));
         for (const sg of [-1, 1]) {
-          const pts = [[lo.Xs + 5, Yc + sg * oh]];
-          for (let i = 0; i <= 60; i++) {
-            const Lm = LMIN * Math.pow(L / LMIN, i / 60), yy = Yc + sg * oh * (1 - Lm / FL);
-            if (Math.abs(yy - Yc) > lo.scrHalf) break;
-            pts.push([xOf(lo, Lm), yy]);
-          }
-          if (pts.length > 1) g.path(pts, { color: PAL.guide, width: 1.5, dash: [6, 5] });
+          const yEnd = Yc + sg * oh * (xf - xEnd) / (xf - XL);
+          g.path([[lo.Xs + 5, Yc + sg * oh], [XL, Yc + sg * oh], [xEnd, yEnd]], { color: PAL.guide, width: 1.5, dash: [6, 5] });
         }
       }
       g.region('shadow edges', { x: lo.Xs, y: Yc - oh - 5, w: Math.max(10, xsc - lo.Xs), h: 2 * oh + 10 });
 
       // the centre path and the edge path to P
       g.line(lo.Xs + 5, Yc, xsc, Yc, { color: 'series6', width: 2.5 });
-      g.line(lo.Xs + 5, Yc - oh, xsc, Yc, { color: 'series5', width: 2.5 });
+      const xBend = p.lens ? lo.Xs + 18 : lo.Xs + 5;   // with the lens on, the edge path bends at the lens
+      if (p.lens) g.path([[lo.Xs + 5, Yc - oh], [xBend, Yc - oh], [xsc, Yc]], { color: 'series5', width: 2.5 });
+      else g.line(lo.Xs + 5, Yc - oh, xsc, Yc, { color: 'series5', width: 2.5 });
       g.region('centre path', { x: lo.Xs, y: Yc - 5, w: Math.max(10, xsc - lo.Xs), h: 10 });
 
       // the screen, edge-on, and the hand that slides it while ▶ runs
@@ -6093,7 +6092,7 @@ Kit.sim({
       const eStr = eTxt + kit.fmt(r.edgeHalfWaves, 2) + ' × λ_0/2', eW = 7.4 * eStr.length + 14;
       const ey = Yc - Math.max(oh + H * 0.07, H * 0.12), right = xsc + 14 + eW < lo.fx0 - 80;
       const ex = right ? xsc + 14 : xsc - 14, ex0 = lo.Xs + 5;   // beside the screen, never across it
-      const tx = ex0 + 0.6 * (xsc - ex0), ty = Yc - 0.4 * oh;     // a point on the edge path
+      const tx = ex0 + 0.6 * (xsc - ex0), ty = Yc - oh * (xsc - tx) / Math.max(1, xsc - xBend);     // a point on the edge path
       g.line(ex, ey + 2, tx, ty - 3, { color: 'series5', width: 1, dash: [2, 3], alpha: 0.8 });
       g.label(eStr, ex, ey, { anchor: right ? 'sw' : 'se', size: 13, color: 'series5', backing: true });
       const eX0 = right ? lo.Xs : Math.min(lo.Xs, ex - eW), eX1 = right ? ex + eW : xsc;
