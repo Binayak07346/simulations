@@ -1,24 +1,25 @@
 {
  "intro": [
-  "This simulation shows an atom rattling among springs in a crystal, and the diffraction spots the crystal makes.",
-  "As the crystal gets hotter, do its diffraction spots spread into blurs, or stay as sharp points?"
+  "This simulation shows an atom in a crystal, held by springs to its neighbours and rattling about its place.",
+  "When the crystal is hot, does a heavier atom rattle less than a lighter one?"
  ],
  "settle": {
   "use": [
-   "temperature"
+   "temperature",
+   "mass"
   ],
   "look": [
    {
-    "part": "detector strip"
+    "readout": "rms"
    },
    {
-    "part": "third-order spot"
+    "part": "rattle graph"
    },
    {
-    "readout": "i333"
+    "part": "current state dot"
    }
   ],
-  "note": "Raising the temperature dims the spots, the third-order one most, but they stay sharp and in the same place."
+  "note": "At high temperature the rattle readout barely changes as the mass is changed; only when the crystal is cold does a heavier atom rattle noticeably less."
  },
  "tour": [
   {
@@ -26,7 +27,7 @@
    "short": "Crystal"
   },
   {
-   "say": "Here is the atom in its cage, held in place by springs to four fixed neighbours.",
+   "say": "Here is the blue atom, joined by springs to fixed neighbours that hold it in a cage.",
    "marks": [
     {
      "kind": "spot",
@@ -49,99 +50,24 @@
    ]
   },
   {
-   "chapter": "The controls",
-   "short": "Controls"
-  },
-  {
-   "say": "This slider sets how hot the crystal is.",
+   "say": "This close-up magnifies the atom's home site, and these crossed lines mark the point it rattles about.",
    "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "temperature"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "cage"
-     }
-    }
-   ]
-  },
-  {
-   "say": "These set how stiff the springs are and how heavy the atom is.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "stiffness"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "spring"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "mass"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "rattling atom"
-     }
-    }
-   ]
-  },
-  {
-   "chapter": "The rattle",
-   "short": "Rattle"
-  },
-  {
-   "say": "When you press Play, the atom jiggles and leaves a cloud of dots in this close-up, showing how far it strays.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "el": "#shell-play"
-     }
-    },
     {
      "kind": "spot",
      "at": {
       "part": "site close-up"
      }
-    }
-   ]
-  },
-  {
-   "say": "This graph shows how much the atom rattles at each temperature, and this dot marks where the crystal is now.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "part": "rattle graph"
-     }
     },
     {
      "kind": "spot",
      "at": {
-      "part": "current state dot"
+      "part": "site crosshair"
      }
     }
    ]
   },
   {
-   "chapter": "The spots",
-   "short": "Spots"
-  },
-  {
-   "say": "This strip shows three diffraction spots made by the crystal, each labelled with how bright it is.",
+   "say": "This strip shows the diffraction spots that the crystal makes.",
    "marks": [
     {
      "kind": "spot",
@@ -170,24 +96,89 @@
    ]
   },
   {
-   "say": "Watch whether these spots change shape as the crystal gets hotter.",
+   "chapter": "The controls",
+   "short": "Controls"
+  },
+  {
+   "say": "These sliders set the temperature, how stiff the springs are, and how heavy the atom is.",
    "marks": [
     {
      "kind": "spot",
      "at": {
-      "part": "first-order spot"
+      "ctl": "temperature"
      }
     },
     {
      "kind": "spot",
      "at": {
-      "part": "second-order spot"
+      "ctl": "stiffness"
      }
     },
     {
      "kind": "spot",
      "at": {
-      "part": "third-order spot"
+      "ctl": "mass"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "rattling atom"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "The graph",
+   "short": "Graph"
+  },
+  {
+   "say": "When you press Play, the atom jiggles and leaves a cloud of dots in the close-up, showing where it has been.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "el": "#shell-play"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "site close-up"
+     }
+    }
+   ]
+  },
+  {
+   "say": "This graph shows the atom's rattle against temperature, and this dot marks the present temperature.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "part": "rattle graph"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "current state dot"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Watch whether the atom's rattle changes when you make it heavier in a hot crystal.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "readout": "rms"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "current state dot"
      }
     }
    ]
@@ -197,7 +188,7 @@
    "short": "Readouts"
   },
   {
-   "say": "The readouts give the atom's rattle, the Einstein temperature, the third spot's brightness, and the rattle compared with the atomic spacing.",
+   "say": "The readouts give the size of the rattle, the Einstein temperature, the third spot's brightness, and rattle over spacing.",
    "marks": [
     {
      "kind": "spot",
@@ -226,7 +217,7 @@
    ]
   },
   {
-   "say": "Press Play whenever you're ready, then try other temperatures, stiffnesses and masses. If anything puzzles you, just ask me.",
+   "say": "Press Play whenever you're ready, then try other temperatures, spring stiffnesses and atomic masses. If anything puzzles you, just ask me.",
    "marks": [
     {
      "kind": "spot",
@@ -251,112 +242,112 @@
    {
     "n": 1,
     "part": "intro",
-    "text": "This simulation shows an atom rattling among springs in a crystal, and the diffraction spots the crystal makes.",
-    "file": "voice/01-intro-ea1006021d57abd4f61ba33d9837aa238b1b9a69.mp3",
-    "timing": "voice/01-intro-ea1006021d57abd4f61ba33d9837aa238b1b9a69.timing.json",
-    "seconds": 6.72,
-    "key": "ea1006021d57abd4f61ba33d9837aa238b1b9a69",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/01-intro-ea1006021d57abd4f61ba33d9837aa238b1b9a69.mp3"
+    "text": "This simulation shows an atom in a crystal, held by springs to its neighbours and rattling about its place.",
+    "file": "voice/01-intro-2fb89c58f10ce4d6174bf5b6da24611dba506958.mp3",
+    "timing": "voice/01-intro-2fb89c58f10ce4d6174bf5b6da24611dba506958.timing.json",
+    "seconds": 6.48,
+    "key": "2fb89c58f10ce4d6174bf5b6da24611dba506958",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/01-intro-2fb89c58f10ce4d6174bf5b6da24611dba506958.mp3"
    },
    {
     "n": 2,
     "part": "intro",
-    "text": "As the crystal gets hotter, do its diffraction spots spread into blurs, or stay as sharp points?",
-    "file": "voice/02-intro-b25bd5084a780f93a8511f152c7b353f0089214f.mp3",
-    "timing": "voice/02-intro-b25bd5084a780f93a8511f152c7b353f0089214f.timing.json",
-    "seconds": 6.08,
-    "key": "b25bd5084a780f93a8511f152c7b353f0089214f",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/02-intro-b25bd5084a780f93a8511f152c7b353f0089214f.mp3"
+    "text": "When the crystal is hot, does a heavier atom rattle less than a lighter one?",
+    "file": "voice/02-intro-02f57dedc56a0428564e3f16c5b266e96b496b4a.mp3",
+    "timing": "voice/02-intro-02f57dedc56a0428564e3f16c5b266e96b496b4a.timing.json",
+    "seconds": 4.48,
+    "key": "02f57dedc56a0428564e3f16c5b266e96b496b4a",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/02-intro-02f57dedc56a0428564e3f16c5b266e96b496b4a.mp3"
    },
    {
     "n": 3,
     "part": "tour",
-    "text": "Here is the atom in its cage, held in place by springs to four fixed neighbours.",
-    "file": "voice/03-tour-82bb6b71854c3fedc5cac4a786072f8642f2b46e.mp3",
-    "timing": "voice/03-tour-82bb6b71854c3fedc5cac4a786072f8642f2b46e.timing.json",
-    "seconds": 5.28,
-    "key": "82bb6b71854c3fedc5cac4a786072f8642f2b46e",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/03-tour-82bb6b71854c3fedc5cac4a786072f8642f2b46e.mp3"
+    "text": "Here is the blue atom, joined by springs to fixed neighbours that hold it in a cage.",
+    "file": "voice/03-tour-8894a6c4190e1683b837665dcf4ca0d61ea83be1.mp3",
+    "timing": "voice/03-tour-8894a6c4190e1683b837665dcf4ca0d61ea83be1.timing.json",
+    "seconds": 5.44,
+    "key": "8894a6c4190e1683b837665dcf4ca0d61ea83be1",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/03-tour-8894a6c4190e1683b837665dcf4ca0d61ea83be1.mp3"
    },
    {
     "n": 4,
     "part": "tour",
-    "text": "This slider sets how hot the crystal is.",
-    "file": "voice/04-tour-34f34328d1a96cfca08d878703c546f41f977b5f.mp3",
-    "timing": "voice/04-tour-34f34328d1a96cfca08d878703c546f41f977b5f.timing.json",
-    "seconds": 2.72,
-    "key": "34f34328d1a96cfca08d878703c546f41f977b5f",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/04-tour-34f34328d1a96cfca08d878703c546f41f977b5f.mp3"
+    "text": "This close-up magnifies the atom's home site, and these crossed lines mark the point it rattles about.",
+    "file": "voice/04-tour-c0b4baa6aef00a715d20cd398fb48cc0f8edebc6.mp3",
+    "timing": "voice/04-tour-c0b4baa6aef00a715d20cd398fb48cc0f8edebc6.timing.json",
+    "seconds": 6.32,
+    "key": "c0b4baa6aef00a715d20cd398fb48cc0f8edebc6",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/04-tour-c0b4baa6aef00a715d20cd398fb48cc0f8edebc6.mp3"
    },
    {
     "n": 5,
     "part": "tour",
-    "text": "These set how stiff the springs are and how heavy the atom is.",
-    "file": "voice/05-tour-2de59ba41fd3285025ff77bdce0ff998bffab04b.mp3",
-    "timing": "voice/05-tour-2de59ba41fd3285025ff77bdce0ff998bffab04b.timing.json",
-    "seconds": 4.16,
-    "key": "2de59ba41fd3285025ff77bdce0ff998bffab04b",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/05-tour-2de59ba41fd3285025ff77bdce0ff998bffab04b.mp3"
+    "text": "This strip shows the diffraction spots that the crystal makes.",
+    "file": "voice/05-tour-881fb48472822be265e1c33ad142ef894a201b53.mp3",
+    "timing": "voice/05-tour-881fb48472822be265e1c33ad142ef894a201b53.timing.json",
+    "seconds": 3.36,
+    "key": "881fb48472822be265e1c33ad142ef894a201b53",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/05-tour-881fb48472822be265e1c33ad142ef894a201b53.mp3"
    },
    {
     "n": 6,
     "part": "tour",
-    "text": "When you press Play, the atom jiggles and leaves a cloud of dots in this close-up, showing how far it strays.",
-    "file": "voice/06-tour-41e15544b403773cef3450f780a57e466e3b789a.mp3",
-    "timing": "voice/06-tour-41e15544b403773cef3450f780a57e466e3b789a.timing.json",
-    "seconds": 6.72,
-    "key": "41e15544b403773cef3450f780a57e466e3b789a",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/06-tour-41e15544b403773cef3450f780a57e466e3b789a.mp3"
+    "text": "These sliders set the temperature, how stiff the springs are, and how heavy the atom is.",
+    "file": "voice/06-tour-6e8170e8367e99c7a5af2144495db5d83da19885.mp3",
+    "timing": "voice/06-tour-6e8170e8367e99c7a5af2144495db5d83da19885.timing.json",
+    "seconds": 5.44,
+    "key": "6e8170e8367e99c7a5af2144495db5d83da19885",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/06-tour-6e8170e8367e99c7a5af2144495db5d83da19885.mp3"
    },
    {
     "n": 7,
     "part": "tour",
-    "text": "This graph shows how much the atom rattles at each temperature, and this dot marks where the crystal is now.",
-    "file": "voice/07-tour-d0aac216d1dd3e35d2f98d5f15d7d8775ee6152d.mp3",
-    "timing": "voice/07-tour-d0aac216d1dd3e35d2f98d5f15d7d8775ee6152d.timing.json",
-    "seconds": 6.24,
-    "key": "d0aac216d1dd3e35d2f98d5f15d7d8775ee6152d",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/07-tour-d0aac216d1dd3e35d2f98d5f15d7d8775ee6152d.mp3"
+    "text": "When you press Play, the atom jiggles and leaves a cloud of dots in the close-up, showing where it has been.",
+    "file": "voice/07-tour-151dfd250ed9ff268a9f6c86d9fb82579400dc36.mp3",
+    "timing": "voice/07-tour-151dfd250ed9ff268a9f6c86d9fb82579400dc36.timing.json",
+    "seconds": 6.0,
+    "key": "151dfd250ed9ff268a9f6c86d9fb82579400dc36",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/07-tour-151dfd250ed9ff268a9f6c86d9fb82579400dc36.mp3"
    },
    {
     "n": 8,
     "part": "tour",
-    "text": "This strip shows three diffraction spots made by the crystal, each labelled with how bright it is.",
-    "file": "voice/08-tour-20af37d4cd15a4a1ee54c75d23b77a649e081ea2.mp3",
-    "timing": "voice/08-tour-20af37d4cd15a4a1ee54c75d23b77a649e081ea2.timing.json",
-    "seconds": 5.44,
-    "key": "20af37d4cd15a4a1ee54c75d23b77a649e081ea2",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/08-tour-20af37d4cd15a4a1ee54c75d23b77a649e081ea2.mp3"
+    "text": "This graph shows the atom's rattle against temperature, and this dot marks the present temperature.",
+    "file": "voice/08-tour-ed48a0e43c114f1677dfd13a25db4cc54aa4ff59.mp3",
+    "timing": "voice/08-tour-ed48a0e43c114f1677dfd13a25db4cc54aa4ff59.timing.json",
+    "seconds": 5.76,
+    "key": "ed48a0e43c114f1677dfd13a25db4cc54aa4ff59",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/08-tour-ed48a0e43c114f1677dfd13a25db4cc54aa4ff59.mp3"
    },
    {
     "n": 9,
     "part": "tour",
-    "text": "Watch whether these spots change shape as the crystal gets hotter.",
-    "file": "voice/09-tour-bb1114d42f031e9b6a94a99fb08c7295fdf4aacc.mp3",
-    "timing": "voice/09-tour-bb1114d42f031e9b6a94a99fb08c7295fdf4aacc.timing.json",
-    "seconds": 3.68,
-    "key": "bb1114d42f031e9b6a94a99fb08c7295fdf4aacc",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/09-tour-bb1114d42f031e9b6a94a99fb08c7295fdf4aacc.mp3"
+    "text": "Watch whether the atom's rattle changes when you make it heavier in a hot crystal.",
+    "file": "voice/09-tour-e331be7e3ad4c33a99cae2d85ebf604928dfdcba.mp3",
+    "timing": "voice/09-tour-e331be7e3ad4c33a99cae2d85ebf604928dfdcba.timing.json",
+    "seconds": 4.64,
+    "key": "e331be7e3ad4c33a99cae2d85ebf604928dfdcba",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/09-tour-e331be7e3ad4c33a99cae2d85ebf604928dfdcba.mp3"
    },
    {
     "n": 10,
     "part": "tour",
-    "text": "The readouts give the atom's rattle, the Einstein temperature, the third spot's brightness, and the rattle compared with the atomic spacing.",
-    "file": "voice/10-tour-7a892c33e5de7bcc91fe1703a8cc153141723dc5.mp3",
-    "timing": "voice/10-tour-7a892c33e5de7bcc91fe1703a8cc153141723dc5.timing.json",
-    "seconds": 7.6,
-    "key": "7a892c33e5de7bcc91fe1703a8cc153141723dc5",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/10-tour-7a892c33e5de7bcc91fe1703a8cc153141723dc5.mp3"
+    "text": "The readouts give the size of the rattle, the Einstein temperature, the third spot's brightness, and rattle over spacing.",
+    "file": "voice/10-tour-db044bef3aa7dd6058dae7c50f1b313281420adf.mp3",
+    "timing": "voice/10-tour-db044bef3aa7dd6058dae7c50f1b313281420adf.timing.json",
+    "seconds": 6.96,
+    "key": "db044bef3aa7dd6058dae7c50f1b313281420adf",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/10-tour-db044bef3aa7dd6058dae7c50f1b313281420adf.mp3"
    },
    {
     "n": 11,
     "part": "tour",
-    "text": "Press Play whenever you're ready, then try other temperatures, stiffnesses and masses. If anything puzzles you, just ask me.",
-    "file": "voice/11-tour-c179ea5e7fcb5479bf9f957ff6803a2a860c9c34.mp3",
-    "timing": "voice/11-tour-c179ea5e7fcb5479bf9f957ff6803a2a860c9c34.timing.json",
-    "seconds": 7.36,
-    "key": "c179ea5e7fcb5479bf9f957ff6803a2a860c9c34",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/11-tour-c179ea5e7fcb5479bf9f957ff6803a2a860c9c34.mp3"
+    "text": "Press Play whenever you're ready, then try other temperatures, spring stiffnesses and atomic masses. If anything puzzles you, just ask me.",
+    "file": "voice/11-tour-b1c5d23481ab02f54fa1abe8d83f1b049a07510d.mp3",
+    "timing": "voice/11-tour-b1c5d23481ab02f54fa1abe8d83f1b049a07510d.timing.json",
+    "seconds": 8.16,
+    "key": "b1c5d23481ab02f54fa1abe8d83f1b049a07510d",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/04-thermal-properties-of-solids/4.1-the-einstein-solid/voice/11-tour-b1c5d23481ab02f54fa1abe8d83f1b049a07510d.mp3"
    }
   ]
  }
