@@ -1,12 +1,12 @@
 {
  "intro": [
-  "This simulation shows a silicon junction with a lamp above it and a voltage source pushing current through it.",
-  "When the source pushes current forward through the junction, does light add to that current or push against it?"
+  "This simulation shows a silicon junction in a circuit with a voltage supply and a lamp above it.",
+  "When the supply pushes current forward through the junction, does light add to that current or push against it?"
  ],
  "settle": {
   "use": [
    "light",
-   "bias"
+   "play"
   ],
   "look": [
    {
@@ -16,19 +16,19 @@
     "part": "diode current arrow"
    },
    {
-    "part": "ammeter"
-   },
-   {
     "part": "current arrow"
    },
    {
-    "part": "operating point"
+    "part": "ammeter"
    },
    {
     "readout": "current"
+   },
+   {
+    "readout": "lightcur"
    }
   ],
-  "note": "With the bias kept forward, turning up the light grows an orange light-current arrow pointing against the teal diode arrow, so the meter's current shrinks and can reverse while the operating point falls."
+  "note": "At forward bias the light current always flows n to p, against the forward diode current, so turning up the light shrinks the net current until the current arrow and ammeter flip once the light current wins."
  },
  "tour": [
   {
@@ -36,8 +36,14 @@
    "short": "Junction"
   },
   {
-   "say": "Here are the p and n sides, with a depletion layer between them, empty of free charges and holding an electric field.",
+   "say": "Here is the silicon junction, its p side and n side, with the thin depletion layer between them.",
    "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "part": "junction"
+     }
+    },
     {
      "kind": "spot",
      "at": {
@@ -55,7 +61,12 @@
      "at": {
       "part": "depletion layer"
      }
-    },
+    }
+   ]
+  },
+  {
+   "say": "This arrow shows the junction's built-in field, pointing from the n side to the p side.",
+   "marks": [
     {
      "kind": "spot",
      "at": {
@@ -65,23 +76,14 @@
    ]
   },
   {
-   "say": "This teal arrow shows the current the junction lets through on its own; light brings in an orange arrow too.",
+   "say": "The wires join the junction, this supply and this meter in one loop, so one current flows through all three.",
    "marks": [
     {
      "kind": "spot",
      "at": {
-      "part": "diode current arrow"
+      "part": "wires"
      }
-    }
-   ]
-  },
-  {
-   "chapter": "The circuit",
-   "short": "Circuit"
-  },
-  {
-   "say": "Here is the voltage source, with a meter for the current and an arrow showing which way it flows.",
-   "marks": [
+    },
     {
      "kind": "spot",
      "at": {
@@ -93,12 +95,6 @@
      "at": {
       "part": "ammeter"
      }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "current arrow"
-     }
     }
    ]
   },
@@ -107,7 +103,7 @@
    "short": "Controls"
   },
   {
-   "say": "These sliders set the voltage the source puts across the junction, and how brightly the lamp shines on it.",
+   "say": "These sliders set the supply's voltage across the junction, and how brightly the lamp shines on it.",
    "marks": [
     {
      "kind": "spot",
@@ -136,32 +132,11 @@
    ]
   },
   {
-   "chapter": "The graph",
-   "short": "Graph"
+   "chapter": "The current",
+   "short": "Current"
   },
   {
-   "say": "This plot shows the junction's current against its voltage, and this dot marks its present voltage and current.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "part": "current graph"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "operating point"
-     }
-    }
-   ]
-  },
-  {
-   "chapter": "The current flow",
-   "short": "Flow"
-  },
-  {
-   "say": "When you press Play, dots stream across the junction to show the current flowing through it.",
+   "say": "When you press Play, dots for holes and electrons stream across the junction to show the current.",
    "marks": [
     {
      "kind": "spot",
@@ -178,18 +153,39 @@
    ]
   },
   {
-   "say": "Watch the meter and the current arrow as the light grows.",
+   "say": "Watch the arrows under the junction for the diode and light currents, and this meter, as you turn up the light.",
    "marks": [
     {
      "kind": "spot",
      "at": {
-      "part": "ammeter"
+      "part": "diode current arrow"
      }
     },
     {
      "kind": "spot",
      "at": {
-      "part": "current arrow"
+      "part": "ammeter"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "The graph",
+   "short": "Graph"
+  },
+  {
+   "say": "This curve plots the junction's current against its voltage, and this dot marks the junction's present voltage and current.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "part": "current graph"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "operating point"
      }
     }
    ]
@@ -199,7 +195,7 @@
    "short": "Readouts"
   },
   {
-   "say": "The readouts give the junction's current, the light current, the voltage when no current flows, and the power it gives out.",
+   "say": "The readouts give the junction's current, the current made by light, the voltage when no current flows, and the power delivered.",
    "marks": [
     {
      "kind": "spot",
@@ -228,7 +224,7 @@
    ]
   },
   {
-   "say": "Press Play whenever you're ready, then try turning up the light and lowering the voltage. If anything puzzles you, just ask me.",
+   "say": "Press Play whenever you're ready, then try more light and other voltages. If anything puzzles you, just ask me.",
    "marks": [
     {
      "kind": "spot",
@@ -253,112 +249,112 @@
    {
     "n": 1,
     "part": "intro",
-    "text": "This simulation shows a silicon junction with a lamp above it and a voltage source pushing current through it.",
-    "file": "voice/01-intro-48ddd737ff4a01a739d2420686e0b6d6b35c2bc4.mp3",
-    "timing": "voice/01-intro-48ddd737ff4a01a739d2420686e0b6d6b35c2bc4.timing.json",
-    "seconds": 6.16,
-    "key": "48ddd737ff4a01a739d2420686e0b6d6b35c2bc4",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/01-intro-48ddd737ff4a01a739d2420686e0b6d6b35c2bc4.mp3"
+    "text": "This simulation shows a silicon junction in a circuit with a voltage supply and a lamp above it.",
+    "file": "voice/01-intro-75e1ff3913bf1c9f3ffe2d12a4265960e7fe07be.mp3",
+    "timing": "voice/01-intro-75e1ff3913bf1c9f3ffe2d12a4265960e7fe07be.timing.json",
+    "seconds": 5.68,
+    "key": "75e1ff3913bf1c9f3ffe2d12a4265960e7fe07be",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/01-intro-75e1ff3913bf1c9f3ffe2d12a4265960e7fe07be.mp3"
    },
    {
     "n": 2,
     "part": "intro",
-    "text": "When the source pushes current forward through the junction, does light add to that current or push against it?",
-    "file": "voice/02-intro-cbcefbf96d1eb15ff9df7cac0713f0e7a4c41fab.mp3",
-    "timing": "voice/02-intro-cbcefbf96d1eb15ff9df7cac0713f0e7a4c41fab.timing.json",
-    "seconds": 6.08,
-    "key": "cbcefbf96d1eb15ff9df7cac0713f0e7a4c41fab",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/02-intro-cbcefbf96d1eb15ff9df7cac0713f0e7a4c41fab.mp3"
+    "text": "When the supply pushes current forward through the junction, does light add to that current or push against it?",
+    "file": "voice/02-intro-1706da4dc62bbfc877474cbbd6816c36c00473d8.mp3",
+    "timing": "voice/02-intro-1706da4dc62bbfc877474cbbd6816c36c00473d8.timing.json",
+    "seconds": 6.16,
+    "key": "1706da4dc62bbfc877474cbbd6816c36c00473d8",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/02-intro-1706da4dc62bbfc877474cbbd6816c36c00473d8.mp3"
    },
    {
     "n": 3,
     "part": "tour",
-    "text": "Here are the p and n sides, with a depletion layer between them, empty of free charges and holding an electric field.",
-    "file": "voice/03-tour-ecd4f53c9fa7fda6b3a9b75638e67ce76538ad9a.mp3",
-    "timing": "voice/03-tour-ecd4f53c9fa7fda6b3a9b75638e67ce76538ad9a.timing.json",
-    "seconds": 7.28,
-    "key": "ecd4f53c9fa7fda6b3a9b75638e67ce76538ad9a",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/03-tour-ecd4f53c9fa7fda6b3a9b75638e67ce76538ad9a.mp3"
+    "text": "Here is the silicon junction, its p side and n side, with the thin depletion layer between them.",
+    "file": "voice/03-tour-6c6fc9fc250279fd0fe16b666e5e147f2063bdfb.mp3",
+    "timing": "voice/03-tour-6c6fc9fc250279fd0fe16b666e5e147f2063bdfb.timing.json",
+    "seconds": 6.24,
+    "key": "6c6fc9fc250279fd0fe16b666e5e147f2063bdfb",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/03-tour-6c6fc9fc250279fd0fe16b666e5e147f2063bdfb.mp3"
    },
    {
     "n": 4,
     "part": "tour",
-    "text": "This teal arrow shows the current the junction lets through on its own; light brings in an orange arrow too.",
-    "file": "voice/04-tour-204e2c9b68357af456976ebc1da5c05c279bd0dd.mp3",
-    "timing": "voice/04-tour-204e2c9b68357af456976ebc1da5c05c279bd0dd.timing.json",
-    "seconds": 6.56,
-    "key": "204e2c9b68357af456976ebc1da5c05c279bd0dd",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/04-tour-204e2c9b68357af456976ebc1da5c05c279bd0dd.mp3"
+    "text": "This arrow shows the junction's built-in field, pointing from the n side to the p side.",
+    "file": "voice/04-tour-4f3d37b17fa1e1c713e7abe1506c1d5db3f98979.mp3",
+    "timing": "voice/04-tour-4f3d37b17fa1e1c713e7abe1506c1d5db3f98979.timing.json",
+    "seconds": 5.52,
+    "key": "4f3d37b17fa1e1c713e7abe1506c1d5db3f98979",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/04-tour-4f3d37b17fa1e1c713e7abe1506c1d5db3f98979.mp3"
    },
    {
     "n": 5,
     "part": "tour",
-    "text": "Here is the voltage source, with a meter for the current and an arrow showing which way it flows.",
-    "file": "voice/05-tour-039e54b842ebb8a435d8f429c46eefd1acbdad98.mp3",
-    "timing": "voice/05-tour-039e54b842ebb8a435d8f429c46eefd1acbdad98.timing.json",
-    "seconds": 5.44,
-    "key": "039e54b842ebb8a435d8f429c46eefd1acbdad98",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/05-tour-039e54b842ebb8a435d8f429c46eefd1acbdad98.mp3"
+    "text": "The wires join the junction, this supply and this meter in one loop, so one current flows through all three.",
+    "file": "voice/05-tour-794655b3dddbeee469ab7129fa2b3df9302066c6.mp3",
+    "timing": "voice/05-tour-794655b3dddbeee469ab7129fa2b3df9302066c6.timing.json",
+    "seconds": 6.8,
+    "key": "794655b3dddbeee469ab7129fa2b3df9302066c6",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/05-tour-794655b3dddbeee469ab7129fa2b3df9302066c6.mp3"
    },
    {
     "n": 6,
     "part": "tour",
-    "text": "These sliders set the voltage the source puts across the junction, and how brightly the lamp shines on it.",
-    "file": "voice/06-tour-092f7d8e4e91b9e1be930c0a72153a769f053ee9.mp3",
-    "timing": "voice/06-tour-092f7d8e4e91b9e1be930c0a72153a769f053ee9.timing.json",
-    "seconds": 6.08,
-    "key": "092f7d8e4e91b9e1be930c0a72153a769f053ee9",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/06-tour-092f7d8e4e91b9e1be930c0a72153a769f053ee9.mp3"
+    "text": "These sliders set the supply's voltage across the junction, and how brightly the lamp shines on it.",
+    "file": "voice/06-tour-af0511b6825a42b68fe746ae4476a025513d21b4.mp3",
+    "timing": "voice/06-tour-af0511b6825a42b68fe746ae4476a025513d21b4.timing.json",
+    "seconds": 5.6,
+    "key": "af0511b6825a42b68fe746ae4476a025513d21b4",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/06-tour-af0511b6825a42b68fe746ae4476a025513d21b4.mp3"
    },
    {
     "n": 7,
     "part": "tour",
-    "text": "This plot shows the junction's current against its voltage, and this dot marks its present voltage and current.",
-    "file": "voice/07-tour-aa0e28d93e418fec531bbbe50e09acb92667dda4.mp3",
-    "timing": "voice/07-tour-aa0e28d93e418fec531bbbe50e09acb92667dda4.timing.json",
-    "seconds": 6.32,
-    "key": "aa0e28d93e418fec531bbbe50e09acb92667dda4",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/07-tour-aa0e28d93e418fec531bbbe50e09acb92667dda4.mp3"
+    "text": "When you press Play, dots for holes and electrons stream across the junction to show the current.",
+    "file": "voice/07-tour-e088ea47dda4a6d223987eb7f696163b4fd7eef0.mp3",
+    "timing": "voice/07-tour-e088ea47dda4a6d223987eb7f696163b4fd7eef0.timing.json",
+    "seconds": 5.76,
+    "key": "e088ea47dda4a6d223987eb7f696163b4fd7eef0",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/07-tour-e088ea47dda4a6d223987eb7f696163b4fd7eef0.mp3"
    },
    {
     "n": 8,
     "part": "tour",
-    "text": "When you press Play, dots stream across the junction to show the current flowing through it.",
-    "file": "voice/08-tour-ea907e6ad40369deb307eab6bd3bfc1183b70525.mp3",
-    "timing": "voice/08-tour-ea907e6ad40369deb307eab6bd3bfc1183b70525.timing.json",
-    "seconds": 5.12,
-    "key": "ea907e6ad40369deb307eab6bd3bfc1183b70525",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/08-tour-ea907e6ad40369deb307eab6bd3bfc1183b70525.mp3"
+    "text": "Watch the arrows under the junction for the diode and light currents, and this meter, as you turn up the light.",
+    "file": "voice/08-tour-b67ca39795324614d3bebdf5880e2e34620078e3.mp3",
+    "timing": "voice/08-tour-b67ca39795324614d3bebdf5880e2e34620078e3.timing.json",
+    "seconds": 5.84,
+    "key": "b67ca39795324614d3bebdf5880e2e34620078e3",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/08-tour-b67ca39795324614d3bebdf5880e2e34620078e3.mp3"
    },
    {
     "n": 9,
     "part": "tour",
-    "text": "Watch the meter and the current arrow as the light grows.",
-    "file": "voice/09-tour-a508831ff9e56f146d1802596a4177eab004d02b.mp3",
-    "timing": "voice/09-tour-a508831ff9e56f146d1802596a4177eab004d02b.timing.json",
-    "seconds": 3.36,
-    "key": "a508831ff9e56f146d1802596a4177eab004d02b",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/09-tour-a508831ff9e56f146d1802596a4177eab004d02b.mp3"
+    "text": "This curve plots the junction's current against its voltage, and this dot marks the junction's present voltage and current.",
+    "file": "voice/09-tour-f45d9a8e5455d70b0dc2000d44a82137b1ac663a.mp3",
+    "timing": "voice/09-tour-f45d9a8e5455d70b0dc2000d44a82137b1ac663a.timing.json",
+    "seconds": 7.04,
+    "key": "f45d9a8e5455d70b0dc2000d44a82137b1ac663a",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/09-tour-f45d9a8e5455d70b0dc2000d44a82137b1ac663a.mp3"
    },
    {
     "n": 10,
     "part": "tour",
-    "text": "The readouts give the junction's current, the light current, the voltage when no current flows, and the power it gives out.",
-    "file": "voice/10-tour-afaadc24b43f0944b8e3aa647f471de3f423014b.mp3",
-    "timing": "voice/10-tour-afaadc24b43f0944b8e3aa647f471de3f423014b.timing.json",
-    "seconds": 6.96,
-    "key": "afaadc24b43f0944b8e3aa647f471de3f423014b",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/10-tour-afaadc24b43f0944b8e3aa647f471de3f423014b.mp3"
+    "text": "The readouts give the junction's current, the current made by light, the voltage when no current flows, and the power delivered.",
+    "file": "voice/10-tour-6074f7ce6f82178a6eaf82aa0edc9840a08e3bc2.mp3",
+    "timing": "voice/10-tour-6074f7ce6f82178a6eaf82aa0edc9840a08e3bc2.timing.json",
+    "seconds": 7.44,
+    "key": "6074f7ce6f82178a6eaf82aa0edc9840a08e3bc2",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/10-tour-6074f7ce6f82178a6eaf82aa0edc9840a08e3bc2.mp3"
    },
    {
     "n": 11,
     "part": "tour",
-    "text": "Press Play whenever you're ready, then try turning up the light and lowering the voltage. If anything puzzles you, just ask me.",
-    "file": "voice/11-tour-c75d336027cd444542fb1c6417e94e5c285fa51c.mp3",
-    "timing": "voice/11-tour-c75d336027cd444542fb1c6417e94e5c285fa51c.timing.json",
-    "seconds": 6.96,
-    "key": "c75d336027cd444542fb1c6417e94e5c285fa51c",
-    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/11-tour-c75d336027cd444542fb1c6417e94e5c285fa51c.mp3"
+    "text": "Press Play whenever you're ready, then try more light and other voltages. If anything puzzles you, just ask me.",
+    "file": "voice/11-tour-628f845683c3cc05c1caaec89d61a314ced3cc2f.mp3",
+    "timing": "voice/11-tour-628f845683c3cc05c1caaec89d61a314ced3cc2f.timing.json",
+    "seconds": 6.4,
+    "key": "628f845683c3cc05c1caaec89d61a314ced3cc2f",
+    "s3_key": "simulations/c0335035-fb86-4704-b3f8-7375dcef177d/tutor/voice/11-tour-628f845683c3cc05c1caaec89d61a314ced3cc2f.mp3"
    }
   ]
  }
