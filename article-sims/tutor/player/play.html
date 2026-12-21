@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation · Da Vinci Lab</title>
+<link rel="stylesheet" href="share-lab.css">
+<style>
+  .lt-msg { font: 15px/1.5 system-ui, sans-serif; color: #333; max-width: 36em; margin: 18vh auto; padding: 0 1.5em; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/*
+ * The light tutor player for every article sim (one page for all of them):
+ *   play.html?sim=<path of the sim's sim.html under article-sims/>
+ * It reads the sim and its tutor (<sim dir>/tutor/light.json and the clips in <sim dir>/tutor/voice/) from this site,
+ * and plays them on the golden sample's player (share-lab.js: study-tools-v2 SimTutor + Da Vinci Lab, VITE_SIM_LIGHT=1,
+ * the build of Swings in Valleys light v1). Voice: &review=<name> plays the clips by the presigned URLs in
+ * review-<name>.json (by S3 key); without it the lines run as captions timed by their length. The sim.html is never edited: the page puts the walkthrough into the
+ * frame's copy of it as the lab block the player reads (<script id="sim-lab">), and a <base> so its own links resolve.
+ */
+(function () {
+  'use strict';
+  var root = document.getElementById('root');
+  function fail(msg) {
+    root.innerHTML = '';
+    var p = document.createElement('p'); p.className = 'lt-msg'; p.textContent = msg; root.appendChild(p);
+    window.__lightTutor = { error: msg };
+  }
+  var sim = new URLSearchParams(location.search).get('sim') || '';
+  sim = sim.replace(/^\/+/, '').replace(/^article-sims\//, '');
+  if (!/\/sim\.html$/.test(sim)) sim = sim.replace(/\/+$/, '') + '/sim.html';
+  if (!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\/sim\.html$/.test(sim) || sim.split('/').indexOf('..') >= 0) {
+    fail('Which simulation? Open this page as play.html?sim=<the sim\'s path>.'); return;
+  }
+  var base = new URL('../../', location.href);           // article-sims/
+  var simUrl = new URL(sim, base), dir = new URL('./', simUrl), tutorDir = new URL('tutor/', dir);
+  var get = function (u, kind) {
+    return fetch(u, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 404 ? 'no ' + kind : kind + ': HTTP ' + r.status);
+      return kind === 'tutor' ? r.json() : r.text();
+    });
+  };
+  var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // the lab block's JSON, safe inside a script element
+  var block = function (v) { return JSON.stringify(v).replace(/</g, '\\u003c'); };
+
+  Promise.all([get(simUrl, 'simulation'), get(new URL('light.json', tutorDir), 'tutor')]).then(function (got) {
+    var html = got[0], light = got[1];
+    // a Da Vinci share page (the 7 lab demos): the gallery file is a whole player page and the sim is its
+    // window.__SHARE.simHtml string (assemble.mjs: JSON.stringify, with the closing script tag and the comment opener escaped); play that sim
+    var wrapped = /<script>window\.__SHARE\.simHtml=("(?:[^"\\]|\\[\s\S])*");<\/script>/.exec(html);
+    if (wrapped) {
+      try { html = JSON.parse(wrapped[1].replace(/<\\\//g, '</').replace(/<\\!--/g, '<' + '!--')); }
+      catch (e) { throw new Error('the Da Vinci page\'s sim could not be read'); }
+    }
+    if (!light || !Array.isArray(light.intro) || !Array.isArray(light.tour)) throw new Error('the tutor file is not one this page reads');
+    var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+    var title = (t && t[1].replace(/\s+/g, ' ').trim()) || sim.split('/').slice(-2, -1)[0].replace(/^[\d.]+-/, '').replace(/-/g, ' ');
+    title = title.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"');
+    document.title = title + ' · Da Vinci Lab';
+
+    // the walkthrough: before line 1 the sim is put back to its defaults and paused (README "The experience"; as the golden)
+    // a button group (MANIFEST buttons, e.g. "actions") is not a param: the player looks it up as #<id>, which the page does
+    // not have, so it is lit by its box instead (#box-<id>)
+    var hasId = function (id) { return new RegExp('\\sid=["\']' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '["\'\\s>]').test(html); };
+    var tour = light.tour.map(function (s) {
+      if (!s.marks) return s;
+      return Object.assign({}, s, { marks: s.marks.map(function (m) {
+        var c = m.at && m.at.ctl;
+        return c && !hasId(c) && hasId('box-' + c) ? Object.assign({}, m, { at: { el: '#box-' + c } }) : m;
+      }) });
+    });
+    var steps = tour.slice(), first = steps.length && steps[0].chapter ? 1 : 0;
+    steps.splice(first, 0, { act: 'defaults' }, { press: 'pause' });
+    var clips = (light.voice && Array.isArray(light.voice.clips)) ? light.voice.clips : [];
+    var secs = 0, words = 0;
+    light.tour.forEach(function (s) { if (s.say) words += s.say.split(/\s+/).length; });
+    clips.forEach(function (c) { if (light.intro.indexOf(c.text) < 0) secs += Number(c.seconds) || 0; });
+    if (!secs) secs = words / 2.5;
+    var minutes = Math.max(1, Math.round((secs + 0.65 * light.tour.length) / 60));
+    var lab = {
+      format: 'lab3d/2', adapter: 'generic',
+      tour: { title: 'Walkthrough', minutes: minutes, steps: steps, outro: '' },
+      lesson: { title: title, goal: '', intro: [], experiments: [], outro: '' },
+      context: {}
+    };
+
+    // the frame's copy of the page: a <base> so its links resolve here, the lab flag on <html>, the lab before the last </body>
+    var page = html;
+    var h = /<head\b[^>]*>/i.exec(page);
+    var baseTag = '<base href="' + esc(dir.href) + '">';
+    page = h ? page.slice(0, h.index + h[0].length) + baseTag + page.slice(h.index + h[0].length) : baseTag + page;
+    page = page.replace(/<html\b([^>]*)>/i, function (m, a) { return '<html' + a.replace(/\s+data-sim-lab(\s*=\s*("[^"]*"|'[^']*'|[^\s>]*))?/i, '') + ' data-sim-lab="lab3d/2">'; });
+    page = page.replace(/<script id="sim-(?:lab|voice)" type="application\/json">[\s\S]*?<\/script>\n?/g, '');
+    var labTag = '<script id="sim-lab" type="application/json">' + block(lab) + '</' + 'script>\n';
+    var end = page.toLowerCase().lastIndexOf('</body>');
+    page = end >= 0 ? page.slice(0, end) + labTag + page.slice(end) : page + labTag;
+
+    // the voice: the player asks for a line's clip by its text (share stub: voice[sha1 key] ?? voice[text]) and plays it
+    // from a blob: URL. Here a clip is given by its URL instead (the clips live in the content bucket, not on this site, and
+    // the bucket sends no CORS headers, so they cannot be fetched, only played): the map holds a marker, the Blob the stub
+    // makes of it is remembered, and URL.createObjectURL hands back the clip's own URL for it.
+    var voice = {}, MARK = 'LTURL1|', urlOf = new WeakMap(), RealBlob = window.Blob;
+    var PatchedBlob = function (parts, opts) {
+      var b = new RealBlob(parts, opts);
+      try {
+        var p0 = parts && parts[0];
+        if (p0 instanceof Uint8Array && p0.length < 8192) {
+          var t0 = ''; for (var i = 0; i < Math.min(p0.length, MARK.length); i++) t0 += String.fromCharCode(p0[i]);
+          if (t0 === MARK) { var u = ''; for (var j = MARK.length; j < p0.length; j++) u += String.fromCharCode(p0[j]); urlOf.set(b, u); }
+        }
+      } catch (e) { /* an ordinary blob */ }
+      return b;
+    };
+    PatchedBlob.prototype = RealBlob.prototype;
+    window.Blob = PatchedBlob;
+    var createURL = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = function (o) { return urlOf.get(o) || createURL(o); };
+    var review = new URLSearchParams(location.search).get('review');
+    var urls = review && /^[A-Za-z0-9._-]+$/.test(review)
+      ? fetch('review-' + review + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      : Promise.resolve(null);
+    return urls.then(function (rv) {
+      var mine = rv && rv.sims && rv.sims[sim] || {};
+      clips.forEach(function (c) {
+        var u = c.s3_key && mine[c.s3_key];
+        if (!u) return;                                   // no URL for it: that line runs as a caption
+        voice[c.text] = btoa(MARK + u);
+        var a = new Audio(); a.preload = 'auto'; a.src = u;   // warm the cache
+      });
+      window.__lightTutor = { sim: sim, title: title, lines: light.intro.length + light.tour.filter(function (s) { return s.say; }).length, clips: Object.keys(voice).length, expires: rv && rv.expires_at };
+      window.__SHARE = { simFile: '', simId: 'article-sims/' + sim, title: title, intro: light.intro.join(' '), simHtml: page, voice: voice };
+      // an intro-only tutor (no walkthrough lines): the player would still offer an empty Walkthrough after the intro, so
+      // that choice is answered "Explore freely" as it appears (the orb stays, the sim is free to use)
+      if (!light.tour.some(function (x) { return x.say; })) {
+        new MutationObserver(function () {
+          var bs = [].slice.call(document.querySelectorAll('.dvl-chooser button, .dvl-pop button'));
+          if (!bs.some(function (b) { return /^Walkthrough/.test(b.textContent.trim()); })) return;
+          var ex = bs.filter(function (b) { return /^Explore freely/.test(b.textContent.trim()); })[0];
+          if (ex) ex.click();
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+      var s = document.createElement('script'); s.src = 'share-lab.js';
+      s.onerror = function () { fail('The player could not be loaded.'); };
+      document.body.appendChild(s);
+    });
+  }).catch(function (e) {
+    fail(/no tutor/.test(String(e && e.message)) ? 'This simulation has no tutor yet.' : 'This simulation could not be opened (' + (e && e.message || e) + ').');
+  });
+})();
+</script>
+</body>
+</html>
