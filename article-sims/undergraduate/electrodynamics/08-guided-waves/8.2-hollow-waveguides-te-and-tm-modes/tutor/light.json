@@ -1,11 +1,12 @@
 {
  "intro": [
-  "This simulation shows microwaves travelling between two metal plates, from a source to a receiver.",
-  "If the plates are brought closer together, can a wave that got through before be stopped completely?"
+  "This simulation shows microwaves traveling between two metal plates, from a source to a receiver.",
+  "When the plates move closer together, do low frequencies get through more easily or less easily?"
  ],
  "settle": {
   "use": [
-   "gap"
+   "gap",
+   "freq"
   ],
   "look": [
    {
@@ -15,13 +16,16 @@
     "readout": "power"
    },
    {
+    "readout": "cutoff"
+   },
+   {
     "part": "operating point"
    },
    {
     "part": "cutoff floor"
    }
   ],
-  "note": "Narrowing the gap raises the cutoff above the chosen frequency, so the power at the receiver drops to zero and the dot falls below the dashed floor."
+  "note": "Narrowing the gap raises the cutoff frequency, so a frequency that reached the receiver before is now cut off and the power meter drops to zero."
  },
  "tour": [
   {
@@ -29,7 +33,36 @@
    "short": "Guide"
   },
   {
-   "say": "Here are the two metal plates, with the microwave source on the left and the receiver on the right.",
+   "say": "Here are the microwave source and the receiver with its power meter, joined to the plates by these horns.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "part": "microwave source"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "receiver"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "power meter"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "horns"
+     }
+    }
+   ]
+  },
+  {
+   "say": "These two metal plates guide the waves, and these red and blue bands show the electric field between them.",
    "marks": [
     {
      "kind": "spot",
@@ -46,30 +79,7 @@
     {
      "kind": "spot",
      "at": {
-      "part": "microwave source"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "receiver"
-     }
-    }
-   ]
-  },
-  {
-   "say": "These bands show the electric field between the plates, and these arrows show the two slanting waves that make it up.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
       "part": "field between the plates"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "wave directions"
      }
     }
    ]
@@ -79,18 +89,12 @@
    "short": "Controls"
   },
   {
-   "say": "These sliders set the frequency of the microwaves and how far apart the plates are.",
+   "say": "These sliders set the frequency of the microwaves and how far apart the two plates are.",
    "marks": [
     {
      "kind": "spot",
      "at": {
       "ctl": "freq"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "microwave source"
      }
     },
     {
@@ -104,11 +108,17 @@
      "at": {
       "part": "top plate"
      }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "bottom plate"
+     }
     }
    ]
   },
   {
-   "say": "This one sets how many half-waves of the field fit across the gap between the plates.",
+   "say": "This one picks how many half-waves fit across the gap, which changes the pattern of these field bands.",
    "marks": [
     {
      "kind": "spot",
@@ -129,7 +139,7 @@
    "short": "Graph"
   },
   {
-   "say": "When you press Play, the field moves along the guide, and this meter shows how much power reaches the receiver.",
+   "say": "When you press Play, the waves travel down the guide from the source to the receiver.",
    "marks": [
     {
      "kind": "spot",
@@ -140,13 +150,13 @@
     {
      "kind": "spot",
      "at": {
-      "part": "power meter"
+      "part": "field between the plates"
      }
     }
    ]
   },
   {
-   "say": "This graph plots frequency against how tightly crests pack; this dot marks your frequency, and this dashed line the cutoff.",
+   "say": "On this graph, this dot marks your frequency and this dashed line the lowest frequency this mode can carry.",
    "marks": [
     {
      "kind": "spot",
@@ -169,12 +179,24 @@
    ]
   },
   {
-   "say": "Watch whether this meter still shows power as you bring the plates closer together.",
+   "say": "Watch the power meter, and where this dot sits against the dashed line, as you change the gap.",
    "marks": [
     {
      "kind": "spot",
      "at": {
       "part": "power meter"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "operating point"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "cutoff floor"
      }
     }
    ]
@@ -184,7 +206,7 @@
    "short": "Readouts"
   },
   {
-   "say": "The readouts give the power at the receiver, the cutoff frequency, the bounce angle and the wavelength along the guide.",
+   "say": "The readouts give the power reaching the receiver, the cutoff frequency, the bounce angle and the wavelength along the guide.",
    "marks": [
     {
      "kind": "spot",
@@ -213,7 +235,7 @@
    ]
   },
   {
-   "say": "Press Play whenever you're ready, then try other frequencies, plate gaps and numbers of half-waves. If anything puzzles you, just ask me.",
+   "say": "Press Play whenever you're ready, then try other gaps, frequencies and modes. If anything puzzles you, just ask me.",
    "marks": [
     {
      "kind": "spot",
@@ -238,112 +260,112 @@
    {
     "n": 1,
     "part": "intro",
-    "text": "This simulation shows microwaves travelling between two metal plates, from a source to a receiver.",
-    "file": "voice/01-intro-b7af05ca18dddaf9d765545ed431c47757a0c20c.mp3",
-    "timing": "voice/01-intro-b7af05ca18dddaf9d765545ed431c47757a0c20c.timing.json",
-    "seconds": 6.0,
-    "key": "b7af05ca18dddaf9d765545ed431c47757a0c20c",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/01-intro-b7af05ca18dddaf9d765545ed431c47757a0c20c.mp3"
+    "text": "This simulation shows microwaves traveling between two metal plates, from a source to a receiver.",
+    "file": "voice/01-intro-7d46394c5b0cddd274b878906caf63477f2bbe0c.mp3",
+    "timing": "voice/01-intro-7d46394c5b0cddd274b878906caf63477f2bbe0c.timing.json",
+    "seconds": 6.08,
+    "key": "7d46394c5b0cddd274b878906caf63477f2bbe0c",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/01-intro-7d46394c5b0cddd274b878906caf63477f2bbe0c.mp3"
    },
    {
     "n": 2,
     "part": "intro",
-    "text": "If the plates are brought closer together, can a wave that got through before be stopped completely?",
-    "file": "voice/02-intro-fdb32db3aacd0a5d7f984cb1fcd703f9fc92d17e.mp3",
-    "timing": "voice/02-intro-fdb32db3aacd0a5d7f984cb1fcd703f9fc92d17e.timing.json",
-    "seconds": 5.6,
-    "key": "fdb32db3aacd0a5d7f984cb1fcd703f9fc92d17e",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/02-intro-fdb32db3aacd0a5d7f984cb1fcd703f9fc92d17e.mp3"
+    "text": "When the plates move closer together, do low frequencies get through more easily or less easily?",
+    "file": "voice/02-intro-1ad9fa1221f5fc1466076b5351cb99561b48962d.mp3",
+    "timing": "voice/02-intro-1ad9fa1221f5fc1466076b5351cb99561b48962d.timing.json",
+    "seconds": 5.92,
+    "key": "1ad9fa1221f5fc1466076b5351cb99561b48962d",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/02-intro-1ad9fa1221f5fc1466076b5351cb99561b48962d.mp3"
    },
    {
     "n": 3,
     "part": "tour",
-    "text": "Here are the two metal plates, with the microwave source on the left and the receiver on the right.",
-    "file": "voice/03-tour-03102afbb3884d94e7454eaad3f213f2861ee22b.mp3",
-    "timing": "voice/03-tour-03102afbb3884d94e7454eaad3f213f2861ee22b.timing.json",
-    "seconds": 5.52,
-    "key": "03102afbb3884d94e7454eaad3f213f2861ee22b",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/03-tour-03102afbb3884d94e7454eaad3f213f2861ee22b.mp3"
+    "text": "Here are the microwave source and the receiver with its power meter, joined to the plates by these horns.",
+    "file": "voice/03-tour-3e8869aae9516cbe5c037f09a6b755aa8c54e232.mp3",
+    "timing": "voice/03-tour-3e8869aae9516cbe5c037f09a6b755aa8c54e232.timing.json",
+    "seconds": 5.68,
+    "key": "3e8869aae9516cbe5c037f09a6b755aa8c54e232",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/03-tour-3e8869aae9516cbe5c037f09a6b755aa8c54e232.mp3"
    },
    {
     "n": 4,
     "part": "tour",
-    "text": "These bands show the electric field between the plates, and these arrows show the two slanting waves that make it up.",
-    "file": "voice/04-tour-21cefa24a4ce21c166019ccd7fec87bc6599fe33.mp3",
-    "timing": "voice/04-tour-21cefa24a4ce21c166019ccd7fec87bc6599fe33.timing.json",
-    "seconds": 6.72,
-    "key": "21cefa24a4ce21c166019ccd7fec87bc6599fe33",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/04-tour-21cefa24a4ce21c166019ccd7fec87bc6599fe33.mp3"
+    "text": "These two metal plates guide the waves, and these red and blue bands show the electric field between them.",
+    "file": "voice/04-tour-275ae0ce2230cdb2a30f5878774d4c06122db130.mp3",
+    "timing": "voice/04-tour-275ae0ce2230cdb2a30f5878774d4c06122db130.timing.json",
+    "seconds": 6.08,
+    "key": "275ae0ce2230cdb2a30f5878774d4c06122db130",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/04-tour-275ae0ce2230cdb2a30f5878774d4c06122db130.mp3"
    },
    {
     "n": 5,
     "part": "tour",
-    "text": "These sliders set the frequency of the microwaves and how far apart the plates are.",
-    "file": "voice/05-tour-58afc8e05bdb48041e7894ed57114276b8b88cff.mp3",
-    "timing": "voice/05-tour-58afc8e05bdb48041e7894ed57114276b8b88cff.timing.json",
-    "seconds": 4.96,
-    "key": "58afc8e05bdb48041e7894ed57114276b8b88cff",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/05-tour-58afc8e05bdb48041e7894ed57114276b8b88cff.mp3"
+    "text": "These sliders set the frequency of the microwaves and how far apart the two plates are.",
+    "file": "voice/05-tour-083ea615cf3623ae0a593b0a15966c70bdb73b8c.mp3",
+    "timing": "voice/05-tour-083ea615cf3623ae0a593b0a15966c70bdb73b8c.timing.json",
+    "seconds": 5.04,
+    "key": "083ea615cf3623ae0a593b0a15966c70bdb73b8c",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/05-tour-083ea615cf3623ae0a593b0a15966c70bdb73b8c.mp3"
    },
    {
     "n": 6,
     "part": "tour",
-    "text": "This one sets how many half-waves of the field fit across the gap between the plates.",
-    "file": "voice/06-tour-3b4603a6fe6b0378c65f559acaafbdfb974073fc.mp3",
-    "timing": "voice/06-tour-3b4603a6fe6b0378c65f559acaafbdfb974073fc.timing.json",
-    "seconds": 5.12,
-    "key": "3b4603a6fe6b0378c65f559acaafbdfb974073fc",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/06-tour-3b4603a6fe6b0378c65f559acaafbdfb974073fc.mp3"
+    "text": "This one picks how many half-waves fit across the gap, which changes the pattern of these field bands.",
+    "file": "voice/06-tour-ca9de818fb37b719b78c49287715690d44463053.mp3",
+    "timing": "voice/06-tour-ca9de818fb37b719b78c49287715690d44463053.timing.json",
+    "seconds": 5.84,
+    "key": "ca9de818fb37b719b78c49287715690d44463053",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/06-tour-ca9de818fb37b719b78c49287715690d44463053.mp3"
    },
    {
     "n": 7,
     "part": "tour",
-    "text": "When you press Play, the field moves along the guide, and this meter shows how much power reaches the receiver.",
-    "file": "voice/07-tour-658689f6939753e38bed93d2e63c08098fa0d554.mp3",
-    "timing": "voice/07-tour-658689f6939753e38bed93d2e63c08098fa0d554.timing.json",
-    "seconds": 6.24,
-    "key": "658689f6939753e38bed93d2e63c08098fa0d554",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/07-tour-658689f6939753e38bed93d2e63c08098fa0d554.mp3"
+    "text": "When you press Play, the waves travel down the guide from the source to the receiver.",
+    "file": "voice/07-tour-46cdae513a0c2b8fa03e965aab04c894f9c20305.mp3",
+    "timing": "voice/07-tour-46cdae513a0c2b8fa03e965aab04c894f9c20305.timing.json",
+    "seconds": 4.8,
+    "key": "46cdae513a0c2b8fa03e965aab04c894f9c20305",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/07-tour-46cdae513a0c2b8fa03e965aab04c894f9c20305.mp3"
    },
    {
     "n": 8,
     "part": "tour",
-    "text": "This graph plots frequency against how tightly crests pack; this dot marks your frequency, and this dashed line the cutoff.",
-    "file": "voice/08-tour-63fe9957432052405a8e9f6e522d6a0858261f3e.mp3",
-    "timing": "voice/08-tour-63fe9957432052405a8e9f6e522d6a0858261f3e.timing.json",
-    "seconds": 7.84,
-    "key": "63fe9957432052405a8e9f6e522d6a0858261f3e",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/08-tour-63fe9957432052405a8e9f6e522d6a0858261f3e.mp3"
+    "text": "On this graph, this dot marks your frequency and this dashed line the lowest frequency this mode can carry.",
+    "file": "voice/08-tour-4ee4532e60e62b55011fe5159665f97fbad73269.mp3",
+    "timing": "voice/08-tour-4ee4532e60e62b55011fe5159665f97fbad73269.timing.json",
+    "seconds": 6.64,
+    "key": "4ee4532e60e62b55011fe5159665f97fbad73269",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/08-tour-4ee4532e60e62b55011fe5159665f97fbad73269.mp3"
    },
    {
     "n": 9,
     "part": "tour",
-    "text": "Watch whether this meter still shows power as you bring the plates closer together.",
-    "file": "voice/09-tour-333e5ee8d9bec04996abc403960b4495f58fbdf5.mp3",
-    "timing": "voice/09-tour-333e5ee8d9bec04996abc403960b4495f58fbdf5.timing.json",
-    "seconds": 4.4,
-    "key": "333e5ee8d9bec04996abc403960b4495f58fbdf5",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/09-tour-333e5ee8d9bec04996abc403960b4495f58fbdf5.mp3"
+    "text": "Watch the power meter, and where this dot sits against the dashed line, as you change the gap.",
+    "file": "voice/09-tour-bcd814f7b596e8d8b3c0baa3d585f0f47c23671c.mp3",
+    "timing": "voice/09-tour-bcd814f7b596e8d8b3c0baa3d585f0f47c23671c.timing.json",
+    "seconds": 5.52,
+    "key": "bcd814f7b596e8d8b3c0baa3d585f0f47c23671c",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/09-tour-bcd814f7b596e8d8b3c0baa3d585f0f47c23671c.mp3"
    },
    {
     "n": 10,
     "part": "tour",
-    "text": "The readouts give the power at the receiver, the cutoff frequency, the bounce angle and the wavelength along the guide.",
-    "file": "voice/10-tour-7375b2d0491e3ed9e54a54725a7ed4e3a7840725.mp3",
-    "timing": "voice/10-tour-7375b2d0491e3ed9e54a54725a7ed4e3a7840725.timing.json",
-    "seconds": 6.64,
-    "key": "7375b2d0491e3ed9e54a54725a7ed4e3a7840725",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/10-tour-7375b2d0491e3ed9e54a54725a7ed4e3a7840725.mp3"
+    "text": "The readouts give the power reaching the receiver, the cutoff frequency, the bounce angle and the wavelength along the guide.",
+    "file": "voice/10-tour-021f2487fefd594633d16b1433c4d34223917937.mp3",
+    "timing": "voice/10-tour-021f2487fefd594633d16b1433c4d34223917937.timing.json",
+    "seconds": 6.96,
+    "key": "021f2487fefd594633d16b1433c4d34223917937",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/10-tour-021f2487fefd594633d16b1433c4d34223917937.mp3"
    },
    {
     "n": 11,
     "part": "tour",
-    "text": "Press Play whenever you're ready, then try other frequencies, plate gaps and numbers of half-waves. If anything puzzles you, just ask me.",
-    "file": "voice/11-tour-9d1ddf9b5d394c0370e3b0cb221ab696894a6d83.mp3",
-    "timing": "voice/11-tour-9d1ddf9b5d394c0370e3b0cb221ab696894a6d83.timing.json",
-    "seconds": 8.08,
-    "key": "9d1ddf9b5d394c0370e3b0cb221ab696894a6d83",
-    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/11-tour-9d1ddf9b5d394c0370e3b0cb221ab696894a6d83.mp3"
+    "text": "Press Play whenever you're ready, then try other gaps, frequencies and modes. If anything puzzles you, just ask me.",
+    "file": "voice/11-tour-66137d2c15f59bfd09dca6fc9abbdf1ef58153d0.mp3",
+    "timing": "voice/11-tour-66137d2c15f59bfd09dca6fc9abbdf1ef58153d0.timing.json",
+    "seconds": 6.96,
+    "key": "66137d2c15f59bfd09dca6fc9abbdf1ef58153d0",
+    "s3_key": "simulations/_tutor/pending/undergraduate/electrodynamics/08-guided-waves/8.2-hollow-waveguides-te-and-tm-modes/voice/11-tour-66137d2c15f59bfd09dca6fc9abbdf1ef58153d0.mp3"
    }
   ]
  }

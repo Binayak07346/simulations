@@ -1,31 +1,28 @@
 {
  "intro": [
-  "This simulation shows a lap of a round track measured by joining position fixes around it with straight hops.",
-  "Can the logged lap get as close as you like to the true lap, and stay that close?"
+  "This simulation shows a round track whose lap is measured by joining evenly spaced points with straight hops.",
+  "With enough points, does the measured lap ever become exactly as long as the true lap?"
  ],
  "settle": {
   "use": [
-   "tolerance",
-   "terms"
+   "terms",
+   "play"
   ],
   "look": [
    {
-    "part": "tolerance band"
-   },
-   {
-    "part": "place marker"
-   },
-   {
-    "part": "sequence graph"
-   },
-   {
-    "readout": "place"
-   },
-   {
     "readout": "gap"
+   },
+   {
+    "part": "gap label"
+   },
+   {
+    "part": "current term"
+   },
+   {
+    "part": "true lap line"
    }
   ],
-  "note": "Narrowing the tolerance moves the place marker later, but there is always a last lap outside the band, after which every dot turns green inside it."
+  "note": "Even with the most terms, the gap readout stays above zero and every dot sits just below the true lap line, closing in but never reaching it."
  },
  "tour": [
   {
@@ -33,7 +30,7 @@
    "short": "Track"
   },
   {
-   "say": "Here is the round track, and this polygon of straight hops between position fixes gives the logged lap.",
+   "say": "Here is the round track, and this shape measures each lap by joining points on the track with straight hops.",
    "marks": [
     {
      "kind": "spot",
@@ -54,7 +51,7 @@
    "short": "Controls"
   },
   {
-   "say": "This slider sets how many terms the sequence runs to, each term using more fixes per lap.",
+   "say": "This slider sets how many terms the graph lists, each one a lap measured with more points.",
    "marks": [
     {
      "kind": "spot",
@@ -71,7 +68,7 @@
    ]
   },
   {
-   "say": "This slider sets the tolerance width, how far this band reaches above and below the true lap.",
+   "say": "This slider sets the width of the shaded band, which marks laps close enough to the true lap.",
    "marks": [
     {
      "kind": "spot",
@@ -92,7 +89,7 @@
    "short": "Graph"
   },
   {
-   "say": "This graph shows each logged lap against fixes per lap, with this dashed line at the true lap.",
+   "say": "This graph plots each measured lap against the number of points, with this dashed line at the true lap.",
    "marks": [
     {
      "kind": "spot",
@@ -109,24 +106,7 @@
    ]
   },
   {
-   "say": "This line marks the last lap still outside the band, and this close-up enlarges the band's edge near it.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "part": "place marker"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "zoomed band edge"
-     }
-    }
-   ]
-  },
-  {
-   "say": "When you press Play, the sequence is drawn term by term, each lap's length added as a dot on this graph.",
+   "say": "When you press Play, the sequence runs term by term on this graph, with this dot marking the current lap.",
    "marks": [
     {
      "kind": "spot",
@@ -139,16 +119,22 @@
      "at": {
       "part": "sequence graph"
      }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "current term"
+     }
     }
    ]
   },
   {
-   "say": "Watch whether the dots settle inside the band and stay there, however narrow you make it.",
+   "say": "Watch whether this gap to the true lap ever closes completely as the points increase.",
    "marks": [
     {
      "kind": "spot",
      "at": {
-      "part": "tolerance band"
+      "part": "gap label"
      }
     }
    ]
@@ -158,7 +144,7 @@
    "short": "Readouts"
   },
   {
-   "say": "The readouts give the last term outside the band, the latest logged lap, and how far it falls short.",
+   "say": "The readouts give the last term outside the band, the latest measured lap, and its distance from the true lap.",
    "marks": [
     {
      "kind": "spot",
@@ -181,7 +167,7 @@
    ]
   },
   {
-   "say": "Press Play whenever you're ready, then try more terms and narrower or wider bands. If anything puzzles you, just ask me.",
+   "say": "Press Play whenever you're ready, then try more terms and a narrower band. If anything puzzles you, just ask me.",
    "marks": [
     {
      "kind": "spot",
@@ -206,112 +192,102 @@
    {
     "n": 1,
     "part": "intro",
-    "text": "This simulation shows a lap of a round track measured by joining position fixes around it with straight hops.",
-    "file": "voice/01-intro-7bc368cfef8696ee574203f213d14bf0b855929b.mp3",
-    "timing": "voice/01-intro-7bc368cfef8696ee574203f213d14bf0b855929b.timing.json",
-    "seconds": 6.32,
-    "key": "7bc368cfef8696ee574203f213d14bf0b855929b",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/01-intro-7bc368cfef8696ee574203f213d14bf0b855929b.mp3"
+    "text": "This simulation shows a round track whose lap is measured by joining evenly spaced points with straight hops.",
+    "file": "voice/01-intro-f3992ca481a53de27a7d0a803b1c86a435361dc6.mp3",
+    "timing": "voice/01-intro-f3992ca481a53de27a7d0a803b1c86a435361dc6.timing.json",
+    "seconds": 6.64,
+    "key": "f3992ca481a53de27a7d0a803b1c86a435361dc6",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/01-intro-f3992ca481a53de27a7d0a803b1c86a435361dc6.mp3"
    },
    {
     "n": 2,
     "part": "intro",
-    "text": "Can the logged lap get as close as you like to the true lap, and stay that close?",
-    "file": "voice/02-intro-1d508f7303da059bec52d4493cc28854bc2554ff.mp3",
-    "timing": "voice/02-intro-1d508f7303da059bec52d4493cc28854bc2554ff.timing.json",
-    "seconds": 4.96,
-    "key": "1d508f7303da059bec52d4493cc28854bc2554ff",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/02-intro-1d508f7303da059bec52d4493cc28854bc2554ff.mp3"
+    "text": "With enough points, does the measured lap ever become exactly as long as the true lap?",
+    "file": "voice/02-intro-dfcab85190f0249810e4a0b662273434d864b55a.mp3",
+    "timing": "voice/02-intro-dfcab85190f0249810e4a0b662273434d864b55a.timing.json",
+    "seconds": 5.2,
+    "key": "dfcab85190f0249810e4a0b662273434d864b55a",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/02-intro-dfcab85190f0249810e4a0b662273434d864b55a.mp3"
    },
    {
     "n": 3,
     "part": "tour",
-    "text": "Here is the round track, and this polygon of straight hops between position fixes gives the logged lap.",
-    "file": "voice/03-tour-9cbf814c24d306fce901dd1e6bdbdd9a135a582a.mp3",
-    "timing": "voice/03-tour-9cbf814c24d306fce901dd1e6bdbdd9a135a582a.timing.json",
+    "text": "Here is the round track, and this shape measures each lap by joining points on the track with straight hops.",
+    "file": "voice/03-tour-b804b2627bed04d3a5e629776e2ab5cd21c9c7a0.mp3",
+    "timing": "voice/03-tour-b804b2627bed04d3a5e629776e2ab5cd21c9c7a0.timing.json",
     "seconds": 6.32,
-    "key": "9cbf814c24d306fce901dd1e6bdbdd9a135a582a",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/03-tour-9cbf814c24d306fce901dd1e6bdbdd9a135a582a.mp3"
+    "key": "b804b2627bed04d3a5e629776e2ab5cd21c9c7a0",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/03-tour-b804b2627bed04d3a5e629776e2ab5cd21c9c7a0.mp3"
    },
    {
     "n": 4,
     "part": "tour",
-    "text": "This slider sets how many terms the sequence runs to, each term using more fixes per lap.",
-    "file": "voice/04-tour-6395c2553f90b169353ae13e44e09d147b14bd65.mp3",
-    "timing": "voice/04-tour-6395c2553f90b169353ae13e44e09d147b14bd65.timing.json",
-    "seconds": 5.68,
-    "key": "6395c2553f90b169353ae13e44e09d147b14bd65",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/04-tour-6395c2553f90b169353ae13e44e09d147b14bd65.mp3"
+    "text": "This slider sets how many terms the graph lists, each one a lap measured with more points.",
+    "file": "voice/04-tour-9e479b059d0478b84912006674c44fd32cf35d6c.mp3",
+    "timing": "voice/04-tour-9e479b059d0478b84912006674c44fd32cf35d6c.timing.json",
+    "seconds": 5.92,
+    "key": "9e479b059d0478b84912006674c44fd32cf35d6c",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/04-tour-9e479b059d0478b84912006674c44fd32cf35d6c.mp3"
    },
    {
     "n": 5,
     "part": "tour",
-    "text": "This slider sets the tolerance width, how far this band reaches above and below the true lap.",
-    "file": "voice/05-tour-c268bc037081cb32b29ba0ad086191d40cb4e1d7.mp3",
-    "timing": "voice/05-tour-c268bc037081cb32b29ba0ad086191d40cb4e1d7.timing.json",
-    "seconds": 6.0,
-    "key": "c268bc037081cb32b29ba0ad086191d40cb4e1d7",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/05-tour-c268bc037081cb32b29ba0ad086191d40cb4e1d7.mp3"
+    "text": "This slider sets the width of the shaded band, which marks laps close enough to the true lap.",
+    "file": "voice/05-tour-fa401123756410f576a30d9bbc39b2e5f0caeeac.mp3",
+    "timing": "voice/05-tour-fa401123756410f576a30d9bbc39b2e5f0caeeac.timing.json",
+    "seconds": 5.28,
+    "key": "fa401123756410f576a30d9bbc39b2e5f0caeeac",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/05-tour-fa401123756410f576a30d9bbc39b2e5f0caeeac.mp3"
    },
    {
     "n": 6,
     "part": "tour",
-    "text": "This graph shows each logged lap against fixes per lap, with this dashed line at the true lap.",
-    "file": "voice/06-tour-e0a1416f54f69333bbfbab82d10b95ef624c87cb.mp3",
-    "timing": "voice/06-tour-e0a1416f54f69333bbfbab82d10b95ef624c87cb.timing.json",
+    "text": "This graph plots each measured lap against the number of points, with this dashed line at the true lap.",
+    "file": "voice/06-tour-5df9540369dbfaa3a6331710ed644190a10c3e98.mp3",
+    "timing": "voice/06-tour-5df9540369dbfaa3a6331710ed644190a10c3e98.timing.json",
     "seconds": 5.84,
-    "key": "e0a1416f54f69333bbfbab82d10b95ef624c87cb",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/06-tour-e0a1416f54f69333bbfbab82d10b95ef624c87cb.mp3"
+    "key": "5df9540369dbfaa3a6331710ed644190a10c3e98",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/06-tour-5df9540369dbfaa3a6331710ed644190a10c3e98.mp3"
    },
    {
     "n": 7,
     "part": "tour",
-    "text": "This line marks the last lap still outside the band, and this close-up enlarges the band's edge near it.",
-    "file": "voice/07-tour-bec22b30a4791c56b63e313e27ec188743ee3cfc.mp3",
-    "timing": "voice/07-tour-bec22b30a4791c56b63e313e27ec188743ee3cfc.timing.json",
-    "seconds": 6.56,
-    "key": "bec22b30a4791c56b63e313e27ec188743ee3cfc",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/07-tour-bec22b30a4791c56b63e313e27ec188743ee3cfc.mp3"
+    "text": "When you press Play, the sequence runs term by term on this graph, with this dot marking the current lap.",
+    "file": "voice/07-tour-30b9d681732e8241b0a4cb803bec4f136d693d9e.mp3",
+    "timing": "voice/07-tour-30b9d681732e8241b0a4cb803bec4f136d693d9e.timing.json",
+    "seconds": 6.4,
+    "key": "30b9d681732e8241b0a4cb803bec4f136d693d9e",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/07-tour-30b9d681732e8241b0a4cb803bec4f136d693d9e.mp3"
    },
    {
     "n": 8,
     "part": "tour",
-    "text": "When you press Play, the sequence is drawn term by term, each lap's length added as a dot on this graph.",
-    "file": "voice/08-tour-ac7abfa91d2d1eaf6362b0ff7b6c1cb243c78767.mp3",
-    "timing": "voice/08-tour-ac7abfa91d2d1eaf6362b0ff7b6c1cb243c78767.timing.json",
-    "seconds": 6.96,
-    "key": "ac7abfa91d2d1eaf6362b0ff7b6c1cb243c78767",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/08-tour-ac7abfa91d2d1eaf6362b0ff7b6c1cb243c78767.mp3"
+    "text": "Watch whether this gap to the true lap ever closes completely as the points increase.",
+    "file": "voice/08-tour-641a4b6b8f7177e8dd3eaaf03e186f59ed3a8153.mp3",
+    "timing": "voice/08-tour-641a4b6b8f7177e8dd3eaaf03e186f59ed3a8153.timing.json",
+    "seconds": 5.04,
+    "key": "641a4b6b8f7177e8dd3eaaf03e186f59ed3a8153",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/08-tour-641a4b6b8f7177e8dd3eaaf03e186f59ed3a8153.mp3"
    },
    {
     "n": 9,
     "part": "tour",
-    "text": "Watch whether the dots settle inside the band and stay there, however narrow you make it.",
-    "file": "voice/09-tour-f97f086309a0fc29d9393f8e23b34121b945f00b.mp3",
-    "timing": "voice/09-tour-f97f086309a0fc29d9393f8e23b34121b945f00b.timing.json",
-    "seconds": 5.2,
-    "key": "f97f086309a0fc29d9393f8e23b34121b945f00b",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/09-tour-f97f086309a0fc29d9393f8e23b34121b945f00b.mp3"
+    "text": "The readouts give the last term outside the band, the latest measured lap, and its distance from the true lap.",
+    "file": "voice/09-tour-bf1377e16cabffc568216a7488d358c05eb21ba5.mp3",
+    "timing": "voice/09-tour-bf1377e16cabffc568216a7488d358c05eb21ba5.timing.json",
+    "seconds": 6.24,
+    "key": "bf1377e16cabffc568216a7488d358c05eb21ba5",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/09-tour-bf1377e16cabffc568216a7488d358c05eb21ba5.mp3"
    },
    {
     "n": 10,
     "part": "tour",
-    "text": "The readouts give the last term outside the band, the latest logged lap, and how far it falls short.",
-    "file": "voice/10-tour-eff897f3a8f0ad95f498411e87d10e23f01ce4a5.mp3",
-    "timing": "voice/10-tour-eff897f3a8f0ad95f498411e87d10e23f01ce4a5.timing.json",
-    "seconds": 6.0,
-    "key": "eff897f3a8f0ad95f498411e87d10e23f01ce4a5",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/10-tour-eff897f3a8f0ad95f498411e87d10e23f01ce4a5.mp3"
-   },
-   {
-    "n": 11,
-    "part": "tour",
-    "text": "Press Play whenever you're ready, then try more terms and narrower or wider bands. If anything puzzles you, just ask me.",
-    "file": "voice/11-tour-f81eba59c638566410e507a39e413eacefbb3784.mp3",
-    "timing": "voice/11-tour-f81eba59c638566410e507a39e413eacefbb3784.timing.json",
-    "seconds": 7.36,
-    "key": "f81eba59c638566410e507a39e413eacefbb3784",
-    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/11-tour-f81eba59c638566410e507a39e413eacefbb3784.mp3"
+    "text": "Press Play whenever you're ready, then try more terms and a narrower band. If anything puzzles you, just ask me.",
+    "file": "voice/10-tour-edd32d14c9b1e7c1e61d77d0669c7fe33467a249.mp3",
+    "timing": "voice/10-tour-edd32d14c9b1e7c1e61d77d0669c7fe33467a249.timing.json",
+    "seconds": 6.8,
+    "key": "edd32d14c9b1e7c1e61d77d0669c7fe33467a249",
+    "s3_key": "simulations/_tutor/pending/undergraduate/mathematical-methods-i/01-series-and-approximation/1.1-sequences-and-limits/voice/10-tour-edd32d14c9b1e7c1e61d77d0669c7fe33467a249.mp3"
    }
   ]
  }
