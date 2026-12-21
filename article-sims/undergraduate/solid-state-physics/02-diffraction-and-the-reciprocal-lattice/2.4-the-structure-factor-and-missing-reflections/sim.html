@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>A crystal seen edge-on. It has five rows of grey atoms (planes A, 0.50 nm apart) and a row of blue atoms (planes B) between each pair. Each atom is drawn to a size set by its electron count. An X-ray beam (amber) comes in from the upper left at the glancing angle θ. Thin rays trace its path to the top grey plane, the first blue plane and the next grey plane. Three traces run along the reflected beam: the wave from planes A (grey), the wave from planes B (blue) and their sum (thick teal). The amber detector film has a place for each of orders 1 to 4. Once you have run an order with these settings, its line appears there at its computed brightness. The card shows the same two waves as arrows added head to tail.</dd>
   <dt>Controls</dt><dd>In-between plane position: how far planes B sit above the grey plane below them, from 0 to 0.25 nm (halfway). Electrons on in-between atom: the blue atom's strength, from 0 to 18; the grey atom always has 18. Reflection order: chooses order 1 to 4, which turns the beam to that Bragg angle. Next order steps to the following order. Changing any control starts the run again, paused; ▶ Play switches on the beam.</dd>
-  <dt>Measured</dt><dd>The glancing angle comes from 2d sin θ = hλ, with d = 0.50 nm and λ = 0.154 nm (copper Kα). The blue wave's lag is its extra path, h(1 − x) wavelengths, where x is the blue planes' height as a fraction of d. The line brightness is |S|²/(f<sub>A</sub> + f<sub>B</sub>)², where S = f<sub>A</sub> + f<sub>B</sub> e<sup>−iφ</sup> and each atom counts as its electron number. The brightness shows — until the reflected wave reaches the film.</dd>
+  <dt>Measured</dt><dd>The glancing angle comes from 2d sin θ = hλ, with d = 0.50 nm and λ = 0.154 nm (copper Kα). The blue wave's lag is its extra path, h(1 − x) wavelengths, where x is the blue planes' height as a fraction of d. The line brightness is |S|²/36², where S = f<sub>A</sub> + f<sub>B</sub> e<sup>−iφ</sup> and each atom counts as its electron number. The brightness shows — until the reflected wave reaches the film.</dd>
 </dl></div>
     </div>
   </div>
@@ -1996,9 +1996,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="ps-h"><span class="ps-no">05</span><h3>Two waves add like arrows, head to tail</h3></div>
 <p class="ps-p">Each atom scatters in proportion to its electrons: f<sub>A</sub> = 18 for grey, f<sub>B</sub> for blue. Draw each wave as an arrow of that length. The lag turns the blue arrow by the phase 2π × lag, and the wave that reaches the film is the arrow from start to finish:</p>
 <div class="board"><div class="ps-eq" data-tex="S = f_A + f_B\,e^{-2\pi i\,h(1-x)}" data-display></div><div class="cap">The sum of the two planes' waves, in electrons.</div></div>
-<div class="board"><div class="ps-eq" data-tex="I = \frac{|S|^2}{(f_A+f_B)^2}" data-display></div><div class="cap">The line's brightness: 1 when every wave arrives in step.</div></div>
+<div class="board"><div class="ps-eq" data-tex="I = \frac{|S|^2}{36^2}" data-display></div><div class="cap">The line's brightness: 1 when two 18-electron waves arrive in step (S = 36).</div></div>
 <ul class="pts">
-<li><b>Whole-wave lag:</b> the arrows line up, S = f<sub>A</sub> + f<sub>B</sub>, and the line has full brightness, 1.00.</li>
+<li><b>Whole-wave lag:</b> the arrows line up, S = f<sub>A</sub> + f<sub>B</sub>, and the line is as bright as these atoms allow: 1.00 with 18 electrons on each, S = 36.</li>
 <li><b>Half-wave lag, equal electrons:</b> the arrows point opposite ways and S = 18 − 18 = 0. Every plane is still there and reflecting, yet the line is missing: the blue wave's crests meet the grey wave's troughs.</li>
 </ul>
 <div class="fig f3">
@@ -2050,17 +2050,17 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <section class="ps-sec" data-short="Weaker blue atoms">
 <div class="ps-h"><span class="ps-no">07</span><h3>Weaker blue atoms leave a faint line</h3></div>
 <p class="ps-p">A cancellation is complete only when the two arrows are equal. At a half-wave lag the sum is S = 18 − f<sub>B</sub>, so the line's brightness is:</p>
-<div class="board"><div class="ps-eq" data-tex="I = \frac{(18-f_B)^2}{(18+f_B)^2}" data-display></div><div class="cap">A half-wave line, with 18 electrons on each grey atom.</div></div>
+<div class="board"><div class="ps-eq" data-tex="I = \frac{(18-f_B)^2}{36^2}" data-display></div><div class="cap">A half-wave line, with 18 electrons on each grey atom.</div></div>
 <table class="ps-num"><thead><tr><th>electrons on blue atom</th><th>S (electrons)</th><th>brightness</th></tr></thead><tbody>
 <tr><td>18</td><td>0</td><td>0.00</td></tr>
-<tr><td>14</td><td>4</td><td>0.02</td></tr>
-<tr><td>10</td><td>8</td><td>0.08</td></tr>
-<tr><td>4</td><td>14</td><td>0.40</td></tr>
-<tr><td>0</td><td>18</td><td>1.00</td></tr>
+<tr><td>14</td><td>4</td><td>0.01</td></tr>
+<tr><td>10</td><td>8</td><td>0.05</td></tr>
+<tr><td>4</td><td>14</td><td>0.15</td></tr>
+<tr><td>0</td><td>18</td><td>0.25</td></tr>
 </tbody></table>
-<p class="ps-p">With 10 electrons the summed trace shrinks to S = 18 − 10 = 8, and a faint line of (8/28)² ≈ 0.08 comes back. With none, only planes A scatter, and every order reads 1.00 wherever planes B sit.</p>
+<p class="ps-p">With 10 electrons the summed trace shrinks to S = 18 − 10 = 8, and a faint line of (8/36)² ≈ 0.05 comes back. With none, only planes A scatter: a wave of 18 instead of 36, so every order reads 0.25 wherever planes B sit.</p>
 <div class="ps-key"><b>Key idea.</b> The position of planes B decides which orders a cancellation hits; their electrons decide how deep it goes.</div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Planes B halfway with 10 electrons, order 1. <span class="ps-watch">Watch for: a small teal trace labelled S = 18 − 10 = 8, and the order 1 place on the film reading 0.08.</span></div><button type="button" class="shell-btn seesim" data-show="faint" data-live="Brightness=#ro-bright|Lag=#ro-lag">▶ Show me in the sim</button></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Planes B halfway with 10 electrons, order 1. <span class="ps-watch">Watch for: a small teal trace labelled S = 18 − 10 = 8, and the order 1 place on the film reading 0.05.</span></div><button type="button" class="shell-btn seesim" data-show="faint" data-live="Brightness=#ro-bright|Lag=#ro-lag">▶ Show me in the sim</button></div>
 </section>
 
 <!-- ============ 08 · WHERE IT MATTERS ============ -->
@@ -5759,7 +5759,7 @@ function phys(h, offsetNm, f2) {
   if (Math.abs(Sx) < 1e-9) Sx = 0;
   if (Math.abs(Sy) < 1e-9) Sy = 0;
   const S = Math.hypot(Sx, Sy);
-  let I = S * S / ((F1 + f2) * (F1 + f2));
+  let I = S * S / (2 * F1 * 2 * F1);              // one fixed scale: 1 for two 18-electron waves in step (S = 36)
   if (I < 1e-12) I = 0;
   return { theta, thetaDeg: theta / DEG, xt, lag, phi, Sx, Sy, S, I };
 }
@@ -5932,7 +5932,7 @@ Kit.sim({
       // crests of the summed wave on the reflected beam: as strong as the sum
       if (!spoil && r.S > 1e-6 && ct > RS) {
         const argS = Math.atan2(r.Sy, r.Sx), wa = -(DSP * cs + 0.12 * sn), wb = 0.12 * sn;
-        const al = 0.85 * r.S / (F1 + f2);
+        const al = 0.85 * r.S / (2 * F1);
         for (let n = -1; ; n++) {
           const pp = ct + argS * LAM / (2 * Math.PI) - n * LAM;
           if (pp - RS < -0.2) break;
@@ -7820,7 +7820,7 @@ html[data-theme="light"] .ps-chip.mb-chip-x, body.light-theme .ps-chip.mb-chip-x
     var Sx = F1 + f2 * Math.cos(phi), Sy = -f2 * Math.sin(phi);
     if (Math.abs(Sx) < 1e-9) Sx = 0;
     if (Math.abs(Sy) < 1e-9) Sy = 0;
-    var S = Math.hypot(Sx, Sy), I = S * S / ((F1 + f2) * (F1 + f2));
+    var S = Math.hypot(Sx, Sy), I = S * S / (2 * F1 * 2 * F1);
     if (I < 1e-12) I = 0;
     return { thetaDeg: th / DEG, xt: xt, lag: lag, S: S, I: I };
   }

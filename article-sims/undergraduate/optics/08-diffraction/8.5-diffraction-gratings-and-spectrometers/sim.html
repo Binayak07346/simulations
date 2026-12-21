@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>An optical bench seen from above: a sodium lamp labelled with its wavelengths, a collimating lens, an aperture, a transmission grating and a curved screen with a degree scale from −80° to +80°, angles measured from the grating's normal. The lit screen shows the orders, and a thin curve behind it shows the brightness, scaled to the peak. The graph card shows two magnified eyepiece views, each 0.3° wide, at orders 1 and 2. Thin amber curves are each sodium line alone. The thick curve is their sum.</dd>
+  <dt>On screen</dt><dd>An optical bench seen from above: a sodium lamp labelled with its wavelengths, a collimating lens, an aperture, a transmission grating and a curved screen with a degree scale from −80° to +80°, angles measured from the grating's normal. The lit screen shows the orders, and a thin curve behind it shows the brightness on one fixed logarithmic scale, in units of one slit's brightness. The graph card shows two magnified eyepiece views, each 0.3° wide, at orders 1 and 2. Thin amber curves are each sodium line alone. The thick curve is their sum.</dd>
   <dt>Controls</dt><dd>Lines lit picks how many grating lines the aperture lets the beam light, from 2 to 3000. Line spacing length sets the distance d between lines, 1.40 to 3.30 µm. Light picks one yellow line (589.0 nm) or sodium's two lines (589.0 and 589.6 nm, the second half as bright). Press ▶ Play to switch the lamp on; once it is on, every change shows at once on the screen.</dd>
   <dt>Measured</dt><dd>Order angles come from d sin θ = mλ. The half-width of order 1 is λ/(N d cos θ). The lit width is W = N d. An eyepiece reads 'two lines' when the summed curve dips between two peaks.</dd>
 </dl></div>
@@ -1889,7 +1889,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
 <li><span class="ps-chip ch-na" style="border-color:#a16207"></span><b>Yellow light</b>: the sodium beam, its wavefronts, and the bright orders on the screen, labelled with m and their angle.</li>
-<li><span class="ps-chip ch-cu" style="border-color:#0369a1"></span><b>Blue curve</b> behind the screen: the brightness along the screen, scaled to its peak.</li>
+<li><span class="ps-chip ch-cu" style="border-color:#0369a1"></span><b>Blue curve</b> behind the screen: the brightness along the screen on one fixed logarithmic scale, from one slit's brightness at its dashed base line, with dotted rings at 100 and 10⁴ times one slit's; a peak above 10⁴ is cut with a double-bar break mark.</li>
 <li><span class="ps-chip ps-dash ch-kept" style="border-color:#5b6b80"></span><b>Faint dashed curve</b>: a kept run's brightness, just outside the live one.</li>
 <li><span class="ps-chip ps-box"></span><b>Labels</b>: N and the lit width W under the grating, Δθ beside order 1, and the peak as N² times one slit's.</li>
 <li><span class="ps-chip ps-dash ch-kept" style="border-color:#5b6b80"></span><b>Dashed circles</b> on orders 1 and 2: where the two eyepieces look.</li>
@@ -1961,7 +1961,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="board"><div class="dg-eq">Δ<i>θ</i> = <i>λ</i> / (<i>N d</i> cos <i>θ</i><sub>m</sub>)</div><div class="cap">Half-width of order m: from its peak to the first dark angle.</div></div>
 <ul class="pts">
 <li>Order 1 at the opening spacing: 2.70° at N = 8, 0.22° at N = 100, 0.0072° at N = 3000.</li>
-<li>The peak is N² times one slit's, because N arrows in line give N times the amplitude. The curve is scaled to its peak, so it shows the narrowing, not this growth.</li>
+<li>The peak is N² times one slit's, because N arrows in line give N times the amplitude. The curve behind the screen keeps one fixed logarithmic scale, so it shows this growth as well as the narrowing.</li>
 <li>Between neighbouring orders lie N − 2 faint small maxima, where the curled chain partly opens again.</li>
 </ul>
 <div class="fig f2">
@@ -5764,6 +5764,8 @@ function phys(p) {
   return { N, d, two, lams, norm, orders, th1, th2, hw1: LAM1 / (N * d * Math.cos(th1)), W: N * d, sep1: sep(1), sep2: sep(2) };
 }
 const sumI = (P, th) => { let s = 0; for (const [l, w] of P.lams) s += w * Inorm(th, l, P.N, P.d); return s / P.norm; };
+const LOG_LO = 1, LOG_HI = 1e4;   // the brightness curve's fixed log scale, in units of one slit's brightness: 1 at the base line, 10⁴ at full height
+const lvl = (I) => clamp(Math.log10(Math.max(I, LOG_LO) / LOG_LO) / Math.log10(LOG_HI / LOG_LO), 0, 1);
 
 const MEMO = new Map();
 function memo(key, f) {
@@ -5872,7 +5874,7 @@ Kit.sim({
         ctx.fill(); ctx.restore();
       }
       k2.mat.paint(ctx, 'steel', { x: X(X_E - 0.3), y: Y(0.035), w: v.len(0.36 - X_E), h: v.len(0.07) }, { shape: 'rect' });
-      const Rp = sc, faceW = 10, bandW = 24, B = Rp + faceW + bandW + 10, H = v.len(0.28);
+      const Rp = sc, faceW = 10, bandW = 24, B = Rp + faceW + bandW + 10, H = v.len(0.34);
       const bwHalf = beamHalf(P.W);
       const sf = V * s.t, frontX = X_E + sf, frontR = sf - S1, fade = q.fade;
       const sector = (r0, r1, a0, a1) => { ctx.beginPath(); ctx.arc(cx, cy, r1, -a1, -a0); ctx.arc(cx, cy, r0, -a0, -a1, true); ctx.closePath(); };
@@ -5967,22 +5969,40 @@ Kit.sim({
         ctx.restore();
       }
 
-      // ── the brightness curve just behind the screen (scaled to its peak) ──
+      // ── the brightness curve just behind the screen, on one fixed log scale in units of one slit's brightness (N² at a peak) ──
       g.arc(cx, cy, B, -SMAX, SMAX, { color: PAL.rim, width: 1, dash: [6, 5], alpha: 0.6 });
+      for (const [Iref, tx] of [[LOG_LO, '×1'], [100, '×100'], [LOG_HI, '×10⁴']]) {
+        const rr = B + H * lvl(Iref), lp = pol(rr, SMAX + 2.2 * DEG);
+        if (Iref > LOG_LO) g.arc(cx, cy, rr, -SMAX, SMAX, { color: PAL.rim, width: 1, dash: [1, 4], alpha: 0.5 });
+        g.label(tx, lp[0], clamp(lp[1], 8, g.h - 8), { size: 10, font: 'mono', color: 'muted', anchor: 'e', avoid: false });
+      }
       const ringRect = { x: cx + B * Math.cos(SMAX) - 4, y: cy - (B + H + 6) * Math.sin(SMAX) - 6, w: B + H + 10 - B * Math.cos(SMAX), h: 2 * (B + H + 6) * Math.sin(SMAX) + 12 };
       if (kit.kept && kit.kept.p) {
         const PK = phys(kit.kept.p), bk = screenBins(PK, nb), pts = [];
-        for (let i = 0; i < nb; i++) pts.push(pol(B + 5 + H * bk[i], -SMAX + (i + 0.5) * bw));
+        for (let i = 0; i < nb; i++) pts.push(pol(B + 5 + H * lvl(bk[i] * PK.N * PK.N), -SMAX + (i + 0.5) * bw));
         g.path(pts, Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {}));
         if (g.drewKept) g.drewKept(ringRect);
       }
       if (fade > 0) {
         const pts = [];
-        for (let i = 0; i < nb; i++) pts.push(pol(B + H * bins[i], -SMAX + (i + 0.5) * bw));
+        const N2 = P.N * P.N;
+        for (let i = 0; i < nb; i++) pts.push(pol(B + H * lvl(bins[i] * N2), -SMAX + (i + 0.5) * bw));
         ctx.save(); ctx.fillStyle = g.rgba(PAL.curve, 0.16 * fade); ctx.beginPath();
         pts.forEach((pt, i) => (i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1])));
         ctx.arc(cx, cy, B, -SMAX, SMAX, false); ctx.closePath(); ctx.fill(); ctx.restore();
         g.path(pts, { color: PAL.curve, width: 2, alpha: fade });
+        // peaks brighter than the scale's top are cut at full height: a double-bar break mark across each
+        for (let i = 0; i < nb; i++) {
+          if (!(bins[i] * N2 > LOG_HI)) continue;
+          let j = i;
+          for (let k = i + 1; k < nb && k <= j + 4; k++) if (bins[k] * N2 > LOG_HI) j = k;   // one mark per peak: runs a few bins apart are one peak
+          const th = -SMAX + ((i + j) / 2 + 0.5) * bw, ux = Math.cos(th), uy = -Math.sin(th), tx = Math.sin(th), ty = Math.cos(th);
+          for (const [dr, col, wd] of [[-7, 'bg', 3.5], [-10, PAL.curve, 2], [-4, PAL.curve, 2]]) {
+            const c = pol(B + H + dr, th);
+            g.line(c[0] - 7 * tx - 2.5 * ux, c[1] - 7 * ty - 2.5 * uy, c[0] + 7 * tx + 2.5 * ux, c[1] + 7 * ty + 2.5 * uy, { color: col, width: wd, alpha: fade });
+          }
+          i = j;
+        }
       }
       g.region('intensity curve', ringRect);
 

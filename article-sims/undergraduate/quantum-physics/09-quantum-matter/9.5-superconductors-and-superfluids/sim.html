@@ -5797,8 +5797,8 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx;
       const ph = phys(p.magneticField, p.ringDiameter), tl = timeline(s.t);
-      // the view is fitted to the ring: the field-line column round it, the cold stage cropped at the edges, a line-free band each side for values
-      const R0 = ph.Ro, RL = 1.6 * R0, RSd = 2.5 * R0, TSd = 0.2 * R0;
+      // one fixed view for every hole, set by the largest (20 µm) ring: a smaller ring is drawn smaller on the same stage
+      const R0 = phys(p.magneticField, 20).Ro, RL = 1.6 * R0, RSd = 2.5 * R0, TSd = 0.2 * R0;
       const BOX = { x0: -2.4 * R0, x1: 2.4 * R0, y0: -(RSd * KT) - TSd * CT - 0.1 * R0, y1: 1.9 * R0 };
       const v = k2.fit(g, [BOX], { fill: 0.94 });
       const S = v.len(1);

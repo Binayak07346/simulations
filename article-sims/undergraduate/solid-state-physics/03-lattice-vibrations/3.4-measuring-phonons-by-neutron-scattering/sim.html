@@ -5999,8 +5999,8 @@ Kit.sim({
     counts(g, s, p, q, kit) {
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });
       const kept = kit.kept && kit.kept.s && kit.kept.s.counts ? kit.kept : null;
-      const env = Math.max(s.env, kept ? (kept.s.env || 0) : 0);
-      const ystep = niceStep(env / 5), ytop = Math.ceil(env / ystep) * ystep;
+      // one fixed count axis for every setting: tall enough for the largest peak the sliders allow (q 0.20, 600 K: about 2600 counts)
+      const ystep = 500, ytop = 3000;
       const v = g.view({ x0: -42, x1: 42, y0: 0, y1: ytop }, g.inset(null, 14, 16, 46, 62));
       const ylabels = []; for (let y = 0; y <= ytop + 1e-9; y += ystep) ylabels.push(y);
       g.axes(v, { x: { labels: [-40, -20, 0, 20, 40], step: 10, grid: 10, title: 'energy transfer E_i − E_f (meV)', decimals: 0 },

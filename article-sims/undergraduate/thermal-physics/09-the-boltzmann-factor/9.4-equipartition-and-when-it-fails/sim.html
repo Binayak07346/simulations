@@ -5711,6 +5711,7 @@ const XR = 1.6, BW = 0.05, NB = Math.round(2 * XR / BW);   // histogram range ±
 const EMAX = 9.5;                 // energy column full scale (10^-21 J): 1.15 × kT at 600 K
 const COL_H = 4.1;                // column height (scene units): its top reaches up under the key in the top-right corner
 const BASE_Y = -2.35;             // histogram and column baseline (scene units)
+const DMAX = 6.5;                 // histogram full height: probability per nm (narrowest spread 0.059 nm, 100 K, 0.4 N/m, peaks near 6.1 /nm)
 
 // THE PHYSICS: one function, used by advance, derive and the painters
 function phys(T, k, gap) {
@@ -5875,22 +5876,37 @@ Kit.sim({
       g.label('1 nm', v.x(1), ry + rh + 3, { anchor: 'n', font: 'mono', size: 12 });
       g.region('nanometre ruler', { x: ruler.x, y: ruler.y, w: ruler.w, h: rh + 20 });
 
-      // the histogram of recorded positions (tallest bin to a fixed height)
-      const yb = v.y(BASE_Y), maxH = 1.25 * U;
-      let hmax = 0; for (const c of s.hist) if (c > hmax) hmax = c;
-      if (hmax > 0) {
+      // the histogram of recorded positions on one fixed scale (probability per nm), so a narrower spread stands taller with the same area;
+      // a bar above the full height is cut at the top and marked with a zig-zag break
+      const yb = v.y(BASE_Y), maxH = 1.35 * U, PPN = maxH / DMAX;
+      const brk = (xa, xb, y) => {
+        const pts = []; let up = true;
+        for (let x = xa; x < xb; x += 4) { pts.push([x, y + (up ? -3 : 3)]); up = !up; }
+        pts.push([xb, y + (up ? -3 : 3)]);
+        g.path(pts, { color: '#ffffff', width: 3.5 });
+        g.path(pts, { color: 'ink', width: 1.5 });
+      };
+      let c0 = Infinity, c1 = -Infinity;
+      if (s.wsum > 0) {
         for (let i = 0; i < NB; i++) {
           if (s.hist[i] <= 0) continue;
-          const hh = s.hist[i] / hmax * maxH;
-          g.rect(v.x(-XR + i * BW) + 0.5, yb - hh, BW * U - 1, hh, { fill: 'primary', fillAlpha: 0.6 });
+          const x0 = v.x(-XR + i * BW) + 0.5;
+          let hh = s.hist[i] / (s.wsum * BW) * PPN;
+          if (hh > maxH) { hh = maxH; c0 = Math.min(c0, x0); c1 = Math.max(c1, x0 + BW * U - 1); }
+          g.rect(x0, yb - hh, BW * U - 1, hh, { fill: 'primary', fillAlpha: 0.6 });
         }
       }
       g.line(v.x(-XR), yb, v.x(XR), yb, { color: 'inkMid', width: 1.5 });
       if (kit.tutor && kit.tutor.forecast && q.xRmsTheoryNm > 0.01) {
         const pts = [], sg = q.xRmsTheoryNm;
-        for (let i = 0; i <= 160; i++) { const x = -XR + i * 2 * XR / 160; pts.push([v.x(x), yb - maxH * Math.exp(-x * x / (2 * sg * sg))]); }
+        for (let i = 0; i <= 160; i++) {
+          const x = -XR + i * 2 * XR / 160, hh = Math.exp(-x * x / (2 * sg * sg)) / (sg * Math.sqrt(2 * Math.PI)) * PPN;
+          if (hh > maxH) { c0 = Math.min(c0, v.x(x)); c1 = Math.max(c1, v.x(x)); }
+          pts.push([v.x(x), yb - Math.min(maxH, hh)]);
+        }
         g.path(pts, { color: 'reference', width: 1.5, dash: [6, 5] });
       }
+      if (c1 > c0) brk(c0 - 5, c1 + 5, yb - maxH + 6);
       g.region('position histogram', { x: v.x(-XR), y: yb - maxH, w: 2 * XR * U, h: maxH + 2 });
 
       // the ±x_rms bracket under the histogram, from the recorded ⟨x²⟩

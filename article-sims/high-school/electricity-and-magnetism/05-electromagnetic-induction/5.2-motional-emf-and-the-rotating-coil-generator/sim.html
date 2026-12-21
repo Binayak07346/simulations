@@ -5930,13 +5930,11 @@ Kit.sim({
       const show = tut.powers !== false && !hide;
       g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // the graph card's light ground in every setting
       const kq = kit.kept && kit.kept.q ? kit.kept.q : null;
-      const need = 1.15 * Math.max(q.setPowerW || 0, kq ? (kq.runPowerW || kq.powerHandW || 0) : 0);
-      const LAD = [[0.1, 0.02, 2], [0.25, 0.05, 2], [0.5, 0.1, 1], [1, 0.2, 1], [2, 0.5, 1], [3, 0.5, 1]];
-      let lad = LAD[LAD.length - 1];
-      for (const e of LAD) if (e[0] >= need) { lad = e; break; }
-      const ymax = lad[0];
-      const v = g.view({ x0: 0, x1: 3, y0: 0, y1: ymax }, g.inset(null, 14, 14, 46, 62));
-      g.axes(v, { x: { labels: false }, y: { step: lad[1], labels: lad[1], decimals: lad[2], title: 'power (W)', grid: lad[1] }, frame: 'box' });
+      // one fixed logarithmic power scale for every setting: 0.001 W to 3 W (the controls reach at most P_MAX = 2.56 W)
+      const LY0 = -3, LY1 = Math.log10(3);
+      const ly = (w) => (w > 0.001 ? Math.min(LY1, Math.log10(w)) : LY0);
+      const v = g.view({ x0: 0, x1: 3, y0: LY0, y1: LY1 }, g.inset(null, 14, 14, 46, 62));
+      g.axes(v, { x: { labels: false }, y: { step: 1, labels: [-3, -2, -1, 0], format: (y) => ['0.001', '0.01', '0.1', '1'][y + 3], title: 'power (W, log scale)', grid: 1 }, frame: 'box' });
       const ks = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
       const cols = [
         { c: 0.5, val: q.powerHandW, key: 'powerHandW', role: 'series1', name: 'hand power bar', lab: 'by hand' },
@@ -5945,11 +5943,11 @@ Kit.sim({
       ];
       for (const b of cols) {
         const bx0 = kq ? b.c - 0.26 : b.c - 0.22, bx1 = kq ? b.c + 0.12 : b.c + 0.22;
-        const top = Math.min(ymax, b.val * q.fade);
-        if (show && top > 0) g.rect(v.x(bx0), v.y(top), v.x(bx1) - v.x(bx0), v.y(0) - v.y(top), { fill: b.role, radius: 3 });
+        const top = ly(b.val * q.fade);
+        if (show && top > LY0) g.rect(v.x(bx0), v.y(top), v.x(bx1) - v.x(bx0), v.y(LY0) - v.y(top), { fill: b.role, radius: 3 });
         if (show && kq) {
-          const kv = Math.min(ymax, kq.runPowerW != null ? kq.runPowerW : (kq[b.key] || 0));   // steady run: all three equal
-          const r = { x: v.x(b.c + 0.15), y: v.y(kv), w: v.x(b.c + 0.29) - v.x(b.c + 0.15), h: v.y(0) - v.y(kv) };
+          const kv = ly(kq.runPowerW != null ? kq.runPowerW : (kq[b.key] || 0));   // steady run: all three equal
+          const r = { x: v.x(b.c + 0.15), y: v.y(kv), w: v.x(b.c + 0.29) - v.x(b.c + 0.15), h: v.y(LY0) - v.y(kv) };
           if (r.h > 0.5) {
             g.path([[r.x, r.y + r.h], [r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h]], ks);
             if (g.drewKept) g.drewKept(r);

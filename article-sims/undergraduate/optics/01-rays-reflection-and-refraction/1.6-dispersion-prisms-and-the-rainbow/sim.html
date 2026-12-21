@@ -1868,7 +1868,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <rect x="40" y="46" width="10" height="8" fill="none" stroke="currentColor" stroke-width="1.1"/>
 <line x1="52" y1="44" x2="52" y2="56" stroke="currentColor" stroke-width="2.4"/>
 <circle cx="100" cy="52" r="32" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
-<line x1="53" y1="50" x2="85.1" y2="50" class="pm-s-beam" stroke="#9a7420" stroke-width="2.2"/>
+<line x1="53" y1="50" x2="85.1" y2="50" class="pm-s-beam" stroke="#ffffff" stroke-width="2.2"/>
 <polygon points="100,24 76,66 124,66" class="pm-glass" fill="#93c5fd" fill-opacity=".18" stroke="currentColor" stroke-width="1.3"/>
 <line x1="85.1" y1="50" x2="117.1" y2="54" class="pm-s-yel" stroke="#a16207" stroke-width="1.6"/>
 <line x1="125" y1="54" x2="237" y2="54" class="pm-s-guide" stroke="#5b6b82" stroke-width="1" stroke-dasharray="5 4"/>
@@ -1896,7 +1896,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><i class="ps-chip pmc-beam" style="border-color:#9a7420"></i><b>White beam</b>: from the slit lamp to the prism's first face.</li>
+<li><i class="ps-chip pmc-beam" style="border-color:#ffffff"></i><b>White beam</b>: from the slit lamp to the prism's first face.</li>
 <li><i class="ps-chip pmc-red" style="border-color:#c81e1e"></i><b>Red, yellow and blue rays</b>: each colour traced through both faces with its own index.</li>
 <li><i class="ps-chip ps-dash pmc-guide" style="border-color:#5b6b82"></i><b>Dashed lines</b>: the straight-on direction and the two face normals.</li>
 <li><i class="ps-chip ps-box"></i><b>θ_1 to θ_4 labels</b>: the four angles at the faces, measured from the normals.</li>
@@ -1939,8 +1939,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <text x="150" y="66" text-anchor="middle" font-size="11" font-style="italic" fill="currentColor">α</text>
 <line x1="70.9" y1="91" x2="136.7" y2="129" class="pm-s-ang" stroke="#4f6a8f" stroke-width="1" stroke-dasharray="4 3"/>
 <line x1="229.1" y1="91" x2="163.3" y2="129" class="pm-s-ang" stroke="#4f6a8f" stroke-width="1" stroke-dasharray="4 3"/>
-<line x1="33" y1="134.8" x2="103.8" y2="110" class="pm-s-beam" stroke="#9a7420" stroke-width="2.2"/>
-<polygon points="72.2,121.1 66.6,126.2 64.6,120.6" class="pm-f-beam" fill="#9a7420"/>
+<line x1="33" y1="134.8" x2="103.8" y2="110" class="pm-s-beam" stroke="#ffffff" stroke-width="2.2"/>
+<polygon points="72.2,121.1 66.6,126.2 64.6,120.6" class="pm-f-beam" fill="#ffffff"/>
 <line x1="103.8" y1="110" x2="196.2" y2="110" class="pm-s-yel" stroke="#a16207" stroke-width="2"/>
 <line x1="196.2" y1="110" x2="267" y2="134.8" class="pm-s-yel" stroke="#a16207" stroke-width="2"/>
 <polygon points="235.4,123.7 227.8,124.2 229.8,118.6" class="pm-f-yel" fill="#a16207"/>
@@ -5706,7 +5706,8 @@ const TH_MAX = 85, RATE = 6;              // the table stops at 85°; it turns 6
 const S = 1, RS = 3.4, STRIP = 0.14;      // prism face length, screen radius, screen thickness (world units of the table)
 
 const PAL = {
-  beam: { dark: '#fff6dc', light: '#9a7420' },
+  beam: { dark: '#ffffff', light: '#ffffff' },
+  beamEdge: { dark: '#0f172a', light: '#334155' },
   guide: { dark: '#8ea0b8', light: '#5b6b82' },
   angle: { dark: '#a9bad3', light: '#4f6a8f' },
   mark: { dark: '#2dd4bf', light: '#0f766e' },
@@ -5971,8 +5972,8 @@ Kit.sim({
       g.region('slit lamp', union(lampBox, slitBox));
 
       // ── the white beam to the prism ──
-      g.line(slitX, M[1], M[0], M[1], { color: PAL.beam, width: 7, alpha: 0.16 });
-      g.line(slitX, M[1], M[0], M[1], { color: PAL.beam, width: 2.4, alpha: 0.95 });
+      g.line(slitX, M[1], M[0], M[1], { color: PAL.beamEdge, width: 5.4, alpha: 0.75 });
+      g.line(slitX, M[1], M[0], M[1], { color: PAL.beam, width: 3.2, alpha: 1 });
       g.region('white beam', { x: slitX, y: M[1] - 7, w: M[0] - slitX, h: 14 });
 
       // ── the straight-on direction ──
@@ -7931,8 +7932,8 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 .ps-chip.pmc-guide{border-color:#8ea0b8 !important;}
 .ps-chip.pmc-mark{border-color:#2dd4bf !important;}
 .ps-chip.pmc-amb{border-color:#f0a83a !important;}
-html[data-theme="light"] .pm-s-beam, body.light-theme .pm-s-beam{stroke:#9a7420;}
-html[data-theme="light"] .pm-f-beam, body.light-theme .pm-f-beam{fill:#9a7420;}
+html[data-theme="light"] .pm-s-beam, body.light-theme .pm-s-beam{stroke:#ffffff;filter:drop-shadow(0 0 .6px #334155) drop-shadow(0 0 .4px #334155);}
+html[data-theme="light"] .pm-f-beam, body.light-theme .pm-f-beam{fill:#ffffff;stroke:#334155;stroke-width:.6px;}
 html[data-theme="light"] .pm-s-yel, body.light-theme .pm-s-yel{stroke:#a16207;}
 html[data-theme="light"] .pm-f-yel, body.light-theme .pm-f-yel{fill:#a16207;}
 html[data-theme="light"] .pm-s-red, body.light-theme .pm-s-red{stroke:#c81e1e;}
@@ -7942,7 +7943,7 @@ html[data-theme="light"] .pm-s-ang, body.light-theme .pm-s-ang{stroke:#4f6a8f;}
 html[data-theme="light"] .pm-s-amb, body.light-theme .pm-s-amb{stroke:#c97a00;}
 html[data-theme="light"] .pm-f-amb, body.light-theme .pm-f-amb{fill:#c97a00;}
 html[data-theme="light"] .pm-glass, body.light-theme .pm-glass{fill:rgba(37,99,235,.12);}
-html[data-theme="light"] .ps-chip.pmc-beam, body.light-theme .ps-chip.pmc-beam{border-color:#9a7420 !important;}
+html[data-theme="light"] .ps-chip.pmc-beam, body.light-theme .ps-chip.pmc-beam{border-color:#ffffff !important;box-shadow:0 0 0 1px #334155;}
 html[data-theme="light"] .ps-chip.pmc-red, body.light-theme .ps-chip.pmc-red{border-color:#c81e1e !important;}
 html[data-theme="light"] .ps-chip.pmc-guide, body.light-theme .ps-chip.pmc-guide{border-color:#5b6b82 !important;}
 html[data-theme="light"] .ps-chip.pmc-mark, body.light-theme .ps-chip.pmc-mark{border-color:#0f766e !important;}

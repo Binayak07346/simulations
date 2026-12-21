@@ -5832,6 +5832,11 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx, tu = kit.tutor || {};
       const lamp = p.object === 'lamp', v = p.trainV, t = s.t;
+      // the ball's position graph has nothing to show for the flash (it crosses in about 0.1 µs): its card is hidden in headlamp mode,
+      // unless the student picked that card alone in the View list
+      const gBox = document.getElementById('panel-graph'), heroEl = document.getElementById('kit-hero');
+      const gOff = lamp && !(heroEl && heroEl.classList.contains('kit-one') && gBox && gBox.classList.contains('kit-shown'));
+      if (gBox && (gBox.style.display === 'none') !== gOff) gBox.style.display = gOff ? 'none' : '';
       const reveal = kit.free || kit.step == null || kit.step >= 2;
       const showPlat = reveal && tu.platformVelocity !== false;
 

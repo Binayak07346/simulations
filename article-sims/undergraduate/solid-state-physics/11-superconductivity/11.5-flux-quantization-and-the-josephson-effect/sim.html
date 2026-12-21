@@ -5778,7 +5778,11 @@ Kit.sim({
   state(p, kit, reason) {
     if (reason === 'boot' || reason === 'reset') { visited.clear(); visited.add(Math.round(p.flux)); }
     const P = squid(p.flux, p.bias);
-    const d0 = P.c < 0 ? Math.PI : 0;                       // the zero-current rest of the average phase
+    let d0 = P.c < 0 ? Math.PI : 0;                         // the zero-current rest of the average phase
+    if (!P.running && P.iMax > 1e-9) {                      // below I_max: start at the settled phase, so Ia + Ib = I from the start
+      const x = Math.max(-1, Math.min(1, p.bias / (2 * IC * P.c)));
+      d0 = P.c < 0 ? Math.PI - Math.asin(x) : Math.asin(x);
+    }
     return { t: 0, d: d0, d0, turnBase: d0, turns: 0, vm: 0, xa: 0, xb: 0, xl: 0, rate: 0 };
   },
 

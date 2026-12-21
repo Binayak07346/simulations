@@ -5963,11 +5963,15 @@ Kit.sim({
       // forces on the drop, one scale: weight, drag (against the motion), qE (field on)
       const vNow = velOf(ph, s.N, on);
       const Fe = on ? s.N * QE * ph.E : 0, Fd = ph.b * Math.abs(vNow), W = ph.W;
-      const kpx = v.len(0.62) / Math.max(W, ph.Nmax * QE * (1000 / DGAP));   // one scale per drop, the same at every voltage
+      // one fixed scale for every radius and voltage: the 1 µm drop's weight is 0.25 mm long; longer arrows stop at 0.45 mm with a break mark
+      const kpx = v.len(0.25) / phys(1, 0).W, LMAX = v.len(0.45);
       const off = rp * 0.75;
       const farrow = (x, y0, len, dir, col) => {
         if (len < 1) return null;
+        const cut = len > LMAX;
+        if (cut) len = LMAX;
         g.arrow(x, y0, x, y0 + dir * len, { color: col, width: 3, head: 10 });
+        if (cut) { const ym = y0 + dir * len * 0.45; for (const d of [-3, 3]) g.line(x - 7, ym + d + 3, x + 7, ym + d - 3, { color: 'ink', width: 2 }); }
         return { x: x - 8, y: Math.min(y0, y0 + dir * len), w: 16, h: len, mid: [x, y0 + dir * len / 2] };
       };
       const aE = farrow(cx, cy - off, Fe * kpx, -1, 'blue');

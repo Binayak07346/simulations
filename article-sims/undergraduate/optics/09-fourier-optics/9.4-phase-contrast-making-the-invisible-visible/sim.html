@@ -5751,7 +5751,7 @@ window.__SIM_MANIFEST = {"title":"Phase Contrast Microscope","time":{"mode":"con
 const DEG = Math.PI / 180;
 const Z_LAMP = -0.72, Z_START = -0.12, Z_EXIT = 0.09, Z_L1 = 1, Z_PLATE = 2, Z_L2 = 3, Z_IMG = 4;
 const H = 0.68, HF = 0.16, SH = 0.09, LAM = 0.28, C = 5.0, FADE = 0.2;
-const EYE = { z: 5.65, y: 0.55, r: 0.9 }, PATCH = 0.36, PROF = { y0: -1.12, y1: -0.62 };
+const EYE = { z: 5.65, y: 0.55, r: 0.9 }, PATCH = 0.36, PROF = { y0: -1.18, y1: -0.62 };
 const K = 0.5, DIAG_Y0 = 1.0, DIAGS = [0.35, 2.25, 4.05];   // arrow diagrams: world units per unit amplitude, their boxes
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // the graph card is a light card in every setting: a pale ground for the complex plane
@@ -6005,11 +6005,14 @@ Kit.sim({
       const px0 = cx - Rp, pw = 2 * Rp, pyB = Y(PROF.y0), pyT = Y(PROF.y1), ph = pyB - pyT;
       g.line(px0, pyB, px0 + pw, pyB, { color: 'neutral', width: 1 });
       if (amt > 0) {
-        const top = Math.max(1.2, 1.15 * Math.max(r.I, r.Ibg));
-        const yv = (val) => pyB - ph * clamp(val * amt / top, 0, 1);
+        // one fixed height scale for every setting: the top edge is 2.5 times the bright-field background
+        const top = 2.5, hs = ph - 7;   // full scale kept just under the flake label
+        const yv = (val) => pyB - hs * clamp(val * amt / top, 0, 1);
         const xe0 = cx - Rp * PATCH, xe1 = cx + Rp * PATCH;
         g.path([[px0, yv(r.Ibg)], [xe0, yv(r.Ibg)], [xe0, yv(r.I)], [xe1, yv(r.I)], [xe1, yv(r.Ibg)], [px0 + pw, yv(r.Ibg)]],
                { color: 'primary', width: 2.5 });
+        // a flake level above the top edge is drawn at the edge with an upward arrowhead
+        if (r.I * amt > top) g.arrow(cx, pyB - hs + 18, cx, pyB - hs, { color: 'primary', width: 2, head: 9 });
       }
       g.region('brightness profile', { x: px0, y: pyT, w: pw, h: ph });
 

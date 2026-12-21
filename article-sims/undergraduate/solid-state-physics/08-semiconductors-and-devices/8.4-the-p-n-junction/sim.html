@@ -5850,14 +5850,28 @@ function reconcile(s, L, instant) {
   for (const c of s.ho) if (c.st === 0 || c.st === 4) aliveH++;
   let needE = aliveE - outD, needH = aliveH - outA;
   if (!instant && L.f < 0.995) {
-    while (needE > 0 || needH > 0) {
-      const ei = needE > 0 ? pick(s.el, (c) => -c.x) : -1;
-      const hi = needH > 0 ? pick(s.ho, (c) => c.x) : -1;
+    // carriers cross the join only for the zero-bias part of the layer; a reverse bias's extra width is
+    // uncovered by carriers leaving through their own contacts, never across the formed field
+    const J0 = junction(L.NA, L.ND, 0), eX = Math.min(L.xn, J0.xn), hX = Math.min(L.xp, J0.xp);
+    let inE = 0, inH = 0;
+    for (const o of s.don) if (o.x <= eX) inE++;
+    for (const o of s.acc) if (o.x >= -hX) inH++;
+    let crossE = Math.min(needE, inE - s.xE), crossH = Math.min(needH, inH - s.xH);
+    while (crossE > 0 || crossH > 0) {
+      const ei = crossE > 0 ? pick(s.el, (c) => -c.x) : -1;
+      const hi = crossH > 0 ? pick(s.ho, (c) => c.x) : -1;
       if (ei < 0 && hi < 0) break;
-      if (ei >= 0) { s.el[ei].st = 1; s.el[ei].pid = hi; needE--; s.crossings++; }
-      if (hi >= 0) { s.ho[hi].st = 1; s.ho[hi].pid = ei; needH--; s.crossings++; }
+      if (ei >= 0) { s.el[ei].st = 1; s.el[ei].pid = hi; needE--; crossE--; s.xE++; s.crossings++; }
+      if (hi >= 0) { s.ho[hi].st = 1; s.ho[hi].pid = ei; needH--; crossH--; s.xH++; s.crossings++; }
     }
-  } else {
+    if (L.xn > J0.xn) {                        // past the zero-bias width: lone crossers meet each other near the join
+      const le = [], lh = [];
+      s.el.forEach((c, i) => { if (c.st === 1 && c.pid < 0) le.push(i); });
+      s.ho.forEach((c, i) => { if (c.st === 1 && c.pid < 0) lh.push(i); });
+      for (let k = 0; k < Math.min(le.length, lh.length); k++) { s.el[le[k]].pid = lh[k]; s.ho[lh[k]].pid = le[k]; }
+    }
+  }
+  {
     while (needE > 0) { const i = pick(s.el, (c) => c.x); if (i < 0) break; s.el[i].st = instant ? 9 : 3; needE--; }
     while (needH > 0) { const i = pick(s.ho, (c) => -c.x); if (i < 0) break; s.ho[i].st = instant ? 9 : 3; needH--; }
   }
@@ -5868,6 +5882,7 @@ function stepSim(s, p, h) {
   s.t += h;
   const L = layer(s, p);
   reconcile(s, L, false);
+  const J0 = junction(L.NA, L.ND, 0), xnC = Math.min(L.xn, J0.xn), xpC = Math.min(L.xp, J0.xp);
   const sig = Math.sqrt(2 * DIFF * h) * 3.464;
   const yIn = (c) => { if (c.y < 0.004) c.y = 0.008 - c.y; if (c.y > H_UM - 0.004) c.y = 2 * H_UM - 0.008 - c.y; c.y = clamp(c.y, 0.004, H_UM - 0.004); };
   for (const c of s.el) {
@@ -5880,13 +5895,13 @@ function stepSim(s, p, h) {
     } else if (c.st === 1) {
       const pr = c.pid >= 0 ? s.ho[c.pid] : null;
       if (pr && pr.st !== 1) c.pid = -1;
-      const tx = c.pid >= 0 ? pr.x : -L.xp - 0.1, ty = c.pid >= 0 ? pr.y : c.y, dx = tx - c.x;
+      const tx = c.pid >= 0 ? pr.x : -xpC - 0.1, ty = c.pid >= 0 ? pr.y : c.y, dx = tx - c.x;
       c.x += Math.sign(dx) * Math.min(Math.abs(dx), VE * h) + 0.4 * sig * (rnd(s) - 0.5);
       c.y += (ty - c.y) * Math.min(1, 2.5 * h) + 0.4 * sig * (rnd(s) - 0.5); yIn(c);
       if (c.pid >= 0 && Math.hypot(pr.x - c.x, pr.y - c.y) < 0.02) {
         c.st = 2; pr.st = 2; c.a = 1; pr.a = 1; s.recombined++;
         s.rings.push({ x: (c.x + pr.x) / 2, y: (c.y + pr.y) / 2, age: 0 });
-      } else if (c.pid < 0 && c.x <= -L.xp - 0.06) { c.st = 2; c.a = 1; s.recombined++; s.rings.push({ x: c.x, y: c.y, age: 0 }); }
+      } else if (c.pid < 0 && c.x <= -xpC - 0.06) { c.st = 2; c.a = 1; s.recombined++; s.rings.push({ x: c.x, y: c.y, age: 0 }); }
     } else {
       c.a -= h / 0.35; if (c.st === 3) c.x = Math.min(0.995, c.x + 0.05 * h);
       if (c.a <= 0) { c.a = 0; c.st = 9; }
@@ -5902,10 +5917,10 @@ function stepSim(s, p, h) {
     } else if (c.st === 1) {
       const pr = c.pid >= 0 ? s.el[c.pid] : null;
       if (pr && pr.st !== 1) c.pid = -1;
-      const tx = c.pid >= 0 ? pr.x : L.xn + 0.1, ty = c.pid >= 0 ? pr.y : c.y, dx = tx - c.x;
+      const tx = c.pid >= 0 ? pr.x : xnC + 0.1, ty = c.pid >= 0 ? pr.y : c.y, dx = tx - c.x;
       c.x += Math.sign(dx) * Math.min(Math.abs(dx), VH * h) + 0.4 * sig * (rnd(s) - 0.5);
       c.y += (ty - c.y) * Math.min(1, 2.5 * h) + 0.4 * sig * (rnd(s) - 0.5); yIn(c);
-      if (c.pid < 0 && c.x >= L.xn + 0.06) { c.st = 2; c.a = 1; s.recombined++; s.rings.push({ x: c.x, y: c.y, age: 0 }); }
+      if (c.pid < 0 && c.x >= xnC + 0.06) { c.st = 2; c.a = 1; s.recombined++; s.rings.push({ x: c.x, y: c.y, age: 0 }); }
     } else {
       c.a -= h / 0.35; if (c.st === 3) c.x = Math.max(-0.995, c.x - 0.05 * h);
       if (c.a <= 0) { c.a = 0; c.st = 9; }
@@ -5961,7 +5976,7 @@ function bracket(g, xa, xb, y, role, w) {
 
 Kit.sim({
   state(p, kit, reason) {
-    const s = { t: 0, rs: 0, recombined: 0, crossings: 0, rings: [] };
+    const s = { t: 0, rs: 0, recombined: 0, crossings: 0, xE: 0, xH: 0, rings: [] };
     s.rs = (20261217 + Math.round(Math.log10(+p.acceptorDoping)) * 131 + Math.round(Math.log10(+p.donorDoping)) * 17) | 0;
     const P = makeSide(s, -1, +p.acceptorDoping), N = makeSide(s, 1, +p.donorDoping);
     s.acc = P.ions; s.ho = P.car; s.don = N.ions; s.el = N.car;
@@ -6141,13 +6156,13 @@ Kit.sim({
 
     bands(g, s, p, q, kit) {
       const X = geomX(g.w), top = 12, bot = g.h - 42;
-      let span = 2.6; while (span < q.VstepFinal + EG + 0.75) span *= 1.25;   // refits only when the settings change
+      const span = 7.95;   // one fixed range, +0.35 to −7.6 eV: the largest step (5.95 eV) plus the gap fits at every setting
       const E1 = 0.35, E0 = E1 - span;
       const vb = g.view({ x0: -1, x1: 1, y0: E0, y1: E1 }, { x: X.left, y: top, w: X.right - X.left, h: Math.max(40, bot - top) });
       const lx0 = vb.x(-q.xp), lx1 = vb.x(q.xn);
       if (lx1 - lx0 > 0.5) g.rect(lx0, vb.y(E1), lx1 - lx0, vb.y(E0) - vb.y(E1), { fill: g.rgba('primary', 0.09) });
       g.axes(vb, { x: { labels: [-1, -0.5, 0, 0.5, 1], decimals: 1, title: 'position (μm)' },
-                   y: { labels: span > 5 ? 2 : 1, decimals: 0, title: 'energy (eV)' }, frame: 'box', grid: false });
+                   y: { labels: 2, decimals: 0, title: 'energy (eV)' }, frame: 'box', grid: false });
       const xp = q.xp, xn = q.xn, Vs = q.Vstep;
       const ec = (x) => bandEc(x, xp, xn, Vs);
       g.plot(vb, ec, { x0: -1, x1: 1, color: 'series1', width: 2.5, samplesPerPx: 2 });
@@ -6164,7 +6179,8 @@ Kit.sim({
         g.line(xs - 4, vb.y(0), xs + 4, vb.y(0), { color: 'primary', width: 2 });
         g.line(xs - 4, vb.y(-Vs), xs + 4, vb.y(-Vs), { color: 'primary', width: 2 });
       }
-      g.label((q.settled ? 'e(V_bi − V) ' : 'band step ') + Vs.toFixed(3) + ' eV', xs - 8, vb.y(0) + 4, { size: 13, color: 'primary', anchor: 'ne' });
+      const stepPx = vb.y(-Vs) - vb.y(0), sly = stepPx >= 22 ? vb.y(0) + 4 : vb.y(-Vs - EG) + 5;   // a short step: label under the n-side bands
+      g.label((q.settled ? 'e(V_bi − V) ' : 'band step ') + Vs.toFixed(3) + ' eV', xs - 8, sly, { size: 13, color: 'primary', anchor: 'ne' });
       g.label('E_c', vb.x(-0.97), vb.y(0) - 3, { size: 13, color: 'series1', anchor: 'sw' });
       g.label('E_v', vb.x(-0.97), vb.y(-EG) + 3, { size: 13, color: 'series2', anchor: 'nw' });
       g.label('μ', vb.x(-0.72), vb.y(q.muP) - 3, { size: 13, color: 'inkMid', anchor: 'sw' });
@@ -6174,7 +6190,7 @@ Kit.sim({
       g.region('valence band edge', { x: vb.x(-1), y: vb.y(-EG) - 8, w: vb.x(1) - vb.x(-1), h: vb.y(-EG - Vs) - vb.y(-EG) + 16 });
       const mHi = Math.max(q.muP, q.muN), mLo = Math.min(q.muP, q.muN);
       g.region('chemical potential line', { x: vb.x(-1), y: vb.y(mHi) - 8, w: vb.x(1) - vb.x(-1), h: vb.y(mLo) - vb.y(mHi) + 16 });
-      g.region('band step', { x: xs - 150, y: vb.y(0) - 4, w: 160, h: Math.max(vb.y(-Vs) - vb.y(0), 24) + 8 });
+      g.region('band step', { x: xs - 150, y: vb.y(0) - 4, w: 160, h: Math.max(stepPx, sly + 18 - vb.y(0), 24) + 8 });
     },
   },
 });</script>

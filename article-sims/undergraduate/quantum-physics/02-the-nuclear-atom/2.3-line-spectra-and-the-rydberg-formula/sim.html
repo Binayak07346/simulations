@@ -5998,13 +5998,17 @@ Kit.sim({
       const onlyUsed = !!T.usedRungsOnly || step < 3;
       g.line(v.x(0), v.y(0), v.x(1), v.y(0), { color: 'neutral', width: 1, dash: [6, 5] });
       let lastY = Infinity;
+      // the two levels of the jump keep their labels at their own height: placed first, and other labels within 20 px of them dropped
+      const curYs = [n1, n2].filter((n) => levelEV(n) >= yMin).map((n) => v.y(levelEV(n))), others = [];
       for (let n = 1; n <= 12; n++) {
         const E = levelEV(n);
         if (E < yMin || (onlyUsed && !used.has(n))) continue;
         const y = v.y(E), cur = n === n1 || n === n2;
         g.line(v.x(0), y, v.x(1), y, { color: cur ? 'ink' : 'inkMid', width: cur ? 1.8 : (n <= 4 ? 1.4 : 1), alpha: cur ? 1 : 0.75 });
-        if (cur || lastY - y >= 14) { g.label('n = ' + n, v.x(1) + 5, y, { size: 12, color: cur ? 'ink' : 'inkMid', anchor: 'w' }); lastY = y; }
+        if (cur) { g.label('n = ' + n, v.x(1) + 5, y, { size: 12, color: 'ink', anchor: 'w' }); lastY = y; }
+        else if (lastY - y >= 14 && curYs.every((cy) => Math.abs(cy - y) >= 20)) { others.push([n, y]); lastY = y; }
       }
+      others.forEach(([n, y]) => g.label('n = ' + n, v.x(1) + 5, y, { size: 12, color: 'inkMid', anchor: 'w' }));
       const yUp = v.y(levelEV(n2)), yLo = v.y(levelEV(n1));
       g.region('upper rung', { x: v.x(0), y: yUp - 4, w: v.rect.w, h: 8 });
       g.region('lower rung', { x: v.x(0), y: yLo - 4, w: v.rect.w, h: 8 });

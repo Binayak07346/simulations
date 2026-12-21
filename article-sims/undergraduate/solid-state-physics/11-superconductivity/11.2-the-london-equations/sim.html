@@ -5737,7 +5737,8 @@ function phys(d, T) {
   const L = lambdaAt(T), D = d / (2 * L), ch = Math.cosh(D), sh = Math.sinh(D), th = Math.tanh(D);
   const jScale = (BA * 1e-3) / (MU0 * L * 1e-9);            // B_a/(μ0 λ) in A/m²
   const flux = 2 * L * th;                                   // ∫B dx / B_a across the film (nm)
-  const n = Math.max(1, Math.round(flux / LINE_DX));
+  const n0 = Math.max(1, Math.round(flux / LINE_DX));
+  const n = (n0 % 2 && 1 / ch < 0.5) ? 2 * Math.max(1, Math.round(flux / (2 * LINE_DX))) : n0;   // mirror pairs: no line on the mid-plane unless the field there is at least half the applied field
   const inside = [];
   for (let k = 0; k < n; k++) {                              // equal flux between lines: Φ(x) = λ(sinh(x/λ)+sinh D)/cosh D
     const F = (k + 0.5) * flux / n;

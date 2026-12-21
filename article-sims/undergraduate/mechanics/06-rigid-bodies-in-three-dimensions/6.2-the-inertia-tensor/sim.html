@@ -9558,8 +9558,8 @@ window.__SIM_MANIFEST = {"engine":"three","title":"Slanted Dumbbell","time":{"mo
 const M = 1, D = 0.2, DB = 0.52;            // kg, m (ball distance from O), m (bearing separation: outside the balls' reach at every β)
 const OZ = 0.33, RB = 0.031;                // O above the bench top (m); ball radius (a 1 kg steel ball)
 const TS = 0.8;                             // display clock: physical seconds per page second (slowed; one turn ≈ 5 s at 0.5× and 3 rad/s)
-const KL = 0.7, KF = 0.1, KW = 0.009;      // arrow scales: m per kg m²/s, m per N, m per rad/s
-const FMAX = 0.45, R0 = 0.036;              // longest push arrow drawn (m; reached only at the top spins near 45°); arrows start outside the bearing collar (m)
+const KL = 0.7, KF = 0.085, KW = 0.009;    // arrow scales: m per kg m²/s, m per N, m per rad/s
+const FMAX = 0.21, R0 = 0.036;              // longest push arrow drawn (m, 2.47 N): its tip stays over the base and short of the post; longer pushes get a break mark; arrows start outside the bearing collar (m)
 const pushLen = (F) => Math.min(FMAX, F * KF);
 const CARD = { dark: '#f4f6f9', light: '#f7f9fb' };   // the graph card's light ground in every setting
 const TAU2 = 2 * Math.PI, LADDER = [0.05, 0.1, 0.25, 0.5, 1, 2, 3, 5];
@@ -9707,6 +9707,21 @@ Kit.sim({
       const flA = [c * R0, sn * R0, Oz - DB / 2], flB = [c * (R0 + f), sn * (R0 + f), Oz - DB / 2];
       const rFu = pbox([fuA, fuB], 10); if (rFu) g.region('upper bearing push', rFu);
       const rFl = pbox([flA, flB], 10); if (rFl) g.region('lower bearing push', rFl);
+      if (showF && q.force * KF > FMAX) for (const [A, B] of [[fuA, fuB], [flA, flB]]) {   // capped: a double bar across the arrow
+        const PA = v.project(A[0], A[1], A[2]), PB = v.project(B[0], B[1], B[2]);
+        if (PA.behind || PB.behind) continue;
+        const dx = PB.x - PA.x, dy = PB.y - PA.y, n = Math.hypot(dx, dy);
+        if (n < 24) continue;
+        const ux = dx / n, uy = dy / n, nx = -uy, ny = ux;
+        for (const t of [0.5 * n - 3, 0.5 * n + 3]) {
+          const cx = PA.x + ux * t, cy = PA.y + uy * t;
+          g.line(cx - nx * 7 - ux * 2, cy - ny * 7 - uy * 2, cx + nx * 7 + ux * 2, cy + ny * 7 + uy * 2, { color: '#ffffff', width: 4, cap: 'butt' });
+        }
+        for (const t of [0.5 * n - 3, 0.5 * n + 3]) {
+          const cx = PA.x + ux * t, cy = PA.y + uy * t;
+          g.line(cx - nx * 7 - ux * 2, cy - ny * 7 - uy * 2, cx + nx * 7 + ux * 2, cy + ny * 7 + uy * 2, { color: 'bad', width: 1.8, cap: 'butt' });
+        }
+      }
       const rW = pbox([[0, 0, Oz + 0.45], [0, 0, Oz + 0.45 + KW * p.omega]], 10); if (rW) g.region('spin arrow', rW);
 
       // still labels, placed from O's position on screen, outside the swept volume; dotted leaders reach the moving marks
