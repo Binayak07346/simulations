@@ -1,11 +1,10 @@
 {
  "intro": [
-  "This simulation shows the area under a curve being estimated from the curve's height at a few sample points.",
-  "With samples placed as well as possible, does a third sample make the estimate exact one degree higher, or more?"
+  "This simulation shows the area under a curve estimated from just a few points sampled on it.",
+  "Does where the samples sit change the highest polynomial degree they get exactly right?"
  ],
  "settle": {
   "use": [
-   "samples",
    "pos"
   ],
   "look": [
@@ -14,9 +13,12 @@
    },
    {
     "part": "exact degree line"
+   },
+   {
+    "part": "error graph"
    }
   ],
-  "note": "With three samples, moving the outer pair to the best spot lifts the exact degree from three to five, two degrees more rather than one."
+  "note": "Moving the samples away from one special position lowers the exact degree, so placement, not just the number of samples, decides it."
  },
  "tour": [
   {
@@ -24,12 +26,18 @@
    "short": "Curve"
   },
   {
-   "say": "Here is the polynomial curve with its sample dots, and these strips, each as tall as the curve at its sample.",
+   "say": "Here is the curve, with dashed lines where the area starts and stops, and a sample dot on each side.",
    "marks": [
     {
      "kind": "spot",
      "at": {
       "part": "polynomial curve"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "interval limits"
      }
     },
     {
@@ -43,18 +51,18 @@
      "at": {
       "part": "right sample"
      }
-    },
+    }
+   ]
+  },
+  {
+   "say": "These strips stand for the samples; the shading shows what they overcount or miss, and these numbers compare the two.",
+   "marks": [
     {
      "kind": "spot",
      "at": {
       "part": "sample strips"
      }
-    }
-   ]
-  },
-  {
-   "say": "These shaded parts show where the strips count too much or too little, and these numbers give their sizes.",
-   "marks": [
+    },
     {
      "kind": "spot",
      "at": {
@@ -80,7 +88,7 @@
    "short": "Controls"
   },
   {
-   "say": "This slider moves the paired samples in or out together.",
+   "say": "This slider moves both samples in or out together, and this one sets how many samples there are.",
    "marks": [
     {
      "kind": "spot",
@@ -99,28 +107,17 @@
      "at": {
       "part": "right sample"
      }
-    }
-   ]
-  },
-  {
-   "say": "This choice sets how many samples there are; each strip is as wide as the share its sample counts for.",
-   "marks": [
+    },
     {
      "kind": "spot",
      "at": {
       "ctl": "samples"
      }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "sample strips"
-     }
     }
    ]
   },
   {
-   "say": "This slider sets the curve's degree, and this button draws a new polynomial of that degree.",
+   "say": "This slider sets the polynomial's degree, how wiggly the curve can be, and this button draws a new curve.",
    "marks": [
     {
      "kind": "spot",
@@ -147,18 +144,18 @@
    "short": "Graph"
   },
   {
-   "say": "This graph shows the error for every sample position; when you press Play, the samples sweep and this dot follows them.",
+   "say": "When you press Play, this graph plots the rule's error at each sample position, and this dot marks your position.",
    "marks": [
     {
      "kind": "spot",
      "at": {
-      "part": "error graph"
+      "el": "#shell-play"
      }
     },
     {
      "kind": "spot",
      "at": {
-      "el": "#shell-play"
+      "part": "error graph"
      }
     },
     {
@@ -170,11 +167,7 @@
    ]
   },
   {
-   "chapter": "What to watch",
-   "short": "Watch"
-  },
-  {
-   "say": "Watch how high the exact degree gets with a third sample as you move the samples in and out.",
+   "say": "Watch whether this line changes as you move the samples.",
    "marks": [
     {
      "kind": "spot",
@@ -189,7 +182,7 @@
    "short": "Readouts"
   },
   {
-   "say": "The readouts give the rule's value, the exact integral, the error between them, and the highest degree it gets exactly right.",
+   "say": "The readouts give the rule's value, the exact area, the error between them, and the highest degree done exactly.",
    "marks": [
     {
      "kind": "spot",
@@ -218,7 +211,7 @@
    ]
   },
   {
-   "say": "Press Play whenever you're ready, then try other sample positions, counts and degrees. If anything puzzles you, just ask me.",
+   "say": "Press Play whenever you're ready, then try other sample positions, more samples and new polynomials. If anything puzzles you, just ask me.",
    "marks": [
     {
      "kind": "spot",
@@ -243,112 +236,102 @@
    {
     "n": 1,
     "part": "intro",
-    "text": "This simulation shows the area under a curve being estimated from the curve's height at a few sample points.",
-    "file": "voice/01-intro-d3064df3244816725097e8454852932dd0c50e16.mp3",
-    "timing": "voice/01-intro-d3064df3244816725097e8454852932dd0c50e16.timing.json",
-    "seconds": 6.32,
-    "key": "d3064df3244816725097e8454852932dd0c50e16",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/01-intro-d3064df3244816725097e8454852932dd0c50e16.mp3"
+    "text": "This simulation shows the area under a curve estimated from just a few points sampled on it.",
+    "file": "voice/01-intro-2e74378b44ff8664cffa3fabfaa95159235a1ab5.mp3",
+    "timing": "voice/01-intro-2e74378b44ff8664cffa3fabfaa95159235a1ab5.timing.json",
+    "seconds": 5.76,
+    "key": "2e74378b44ff8664cffa3fabfaa95159235a1ab5",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/01-intro-2e74378b44ff8664cffa3fabfaa95159235a1ab5.mp3"
    },
    {
     "n": 2,
     "part": "intro",
-    "text": "With samples placed as well as possible, does a third sample make the estimate exact one degree higher, or more?",
-    "file": "voice/02-intro-4142108a8b1c5dba025ecdd257444bad9afc0b00.mp3",
-    "timing": "voice/02-intro-4142108a8b1c5dba025ecdd257444bad9afc0b00.timing.json",
-    "seconds": 6.96,
-    "key": "4142108a8b1c5dba025ecdd257444bad9afc0b00",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/02-intro-4142108a8b1c5dba025ecdd257444bad9afc0b00.mp3"
+    "text": "Does where the samples sit change the highest polynomial degree they get exactly right?",
+    "file": "voice/02-intro-fcfa8070d555c33a51b7e5f98a5d92b811c1983f.mp3",
+    "timing": "voice/02-intro-fcfa8070d555c33a51b7e5f98a5d92b811c1983f.timing.json",
+    "seconds": 5.2,
+    "key": "fcfa8070d555c33a51b7e5f98a5d92b811c1983f",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/02-intro-fcfa8070d555c33a51b7e5f98a5d92b811c1983f.mp3"
    },
    {
     "n": 3,
     "part": "tour",
-    "text": "Here is the polynomial curve with its sample dots, and these strips, each as tall as the curve at its sample.",
-    "file": "voice/03-tour-06b84fa53ae241adecf3d2226d4da183fd7fd124.mp3",
-    "timing": "voice/03-tour-06b84fa53ae241adecf3d2226d4da183fd7fd124.timing.json",
-    "seconds": 6.8,
-    "key": "06b84fa53ae241adecf3d2226d4da183fd7fd124",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/03-tour-06b84fa53ae241adecf3d2226d4da183fd7fd124.mp3"
+    "text": "Here is the curve, with dashed lines where the area starts and stops, and a sample dot on each side.",
+    "file": "voice/03-tour-27d288aa4e394ccc65f53b48f6a083dbf17e7356.mp3",
+    "timing": "voice/03-tour-27d288aa4e394ccc65f53b48f6a083dbf17e7356.timing.json",
+    "seconds": 6.4,
+    "key": "27d288aa4e394ccc65f53b48f6a083dbf17e7356",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/03-tour-27d288aa4e394ccc65f53b48f6a083dbf17e7356.mp3"
    },
    {
     "n": 4,
     "part": "tour",
-    "text": "These shaded parts show where the strips count too much or too little, and these numbers give their sizes.",
-    "file": "voice/04-tour-eab12040b4d0347ec27e8fc23478f42f15df32f7.mp3",
-    "timing": "voice/04-tour-eab12040b4d0347ec27e8fc23478f42f15df32f7.timing.json",
-    "seconds": 6.24,
-    "key": "eab12040b4d0347ec27e8fc23478f42f15df32f7",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/04-tour-eab12040b4d0347ec27e8fc23478f42f15df32f7.mp3"
+    "text": "These strips stand for the samples; the shading shows what they overcount or miss, and these numbers compare the two.",
+    "file": "voice/04-tour-610ef2b963c27353295b3249bcafd0e99e69aaa8.mp3",
+    "timing": "voice/04-tour-610ef2b963c27353295b3249bcafd0e99e69aaa8.timing.json",
+    "seconds": 6.96,
+    "key": "610ef2b963c27353295b3249bcafd0e99e69aaa8",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/04-tour-610ef2b963c27353295b3249bcafd0e99e69aaa8.mp3"
    },
    {
     "n": 5,
     "part": "tour",
-    "text": "This slider moves the paired samples in or out together.",
-    "file": "voice/05-tour-860420010ac63ddcb702d9fca79d467090d3184d.mp3",
-    "timing": "voice/05-tour-860420010ac63ddcb702d9fca79d467090d3184d.timing.json",
-    "seconds": 3.84,
-    "key": "860420010ac63ddcb702d9fca79d467090d3184d",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/05-tour-860420010ac63ddcb702d9fca79d467090d3184d.mp3"
+    "text": "This slider moves both samples in or out together, and this one sets how many samples there are.",
+    "file": "voice/05-tour-00bacb8da83db32afba7f6bd71ab182c66834fe1.mp3",
+    "timing": "voice/05-tour-00bacb8da83db32afba7f6bd71ab182c66834fe1.timing.json",
+    "seconds": 6.24,
+    "key": "00bacb8da83db32afba7f6bd71ab182c66834fe1",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/05-tour-00bacb8da83db32afba7f6bd71ab182c66834fe1.mp3"
    },
    {
     "n": 6,
     "part": "tour",
-    "text": "This choice sets how many samples there are; each strip is as wide as the share its sample counts for.",
-    "file": "voice/06-tour-a367ef4916107be65479ef02e59805a30655e7ab.mp3",
-    "timing": "voice/06-tour-a367ef4916107be65479ef02e59805a30655e7ab.timing.json",
-    "seconds": 6.08,
-    "key": "a367ef4916107be65479ef02e59805a30655e7ab",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/06-tour-a367ef4916107be65479ef02e59805a30655e7ab.mp3"
+    "text": "This slider sets the polynomial's degree, how wiggly the curve can be, and this button draws a new curve.",
+    "file": "voice/06-tour-30c351936fc5be6febb229aac7ad4214de169aa9.mp3",
+    "timing": "voice/06-tour-30c351936fc5be6febb229aac7ad4214de169aa9.timing.json",
+    "seconds": 6.64,
+    "key": "30c351936fc5be6febb229aac7ad4214de169aa9",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/06-tour-30c351936fc5be6febb229aac7ad4214de169aa9.mp3"
    },
    {
     "n": 7,
     "part": "tour",
-    "text": "This slider sets the curve's degree, and this button draws a new polynomial of that degree.",
-    "file": "voice/07-tour-41d4a9cb913b177b2c1e84a9db468f9b0e9dfcca.mp3",
-    "timing": "voice/07-tour-41d4a9cb913b177b2c1e84a9db468f9b0e9dfcca.timing.json",
-    "seconds": 5.84,
-    "key": "41d4a9cb913b177b2c1e84a9db468f9b0e9dfcca",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/07-tour-41d4a9cb913b177b2c1e84a9db468f9b0e9dfcca.mp3"
+    "text": "When you press Play, this graph plots the rule's error at each sample position, and this dot marks your position.",
+    "file": "voice/07-tour-f0d0dacdd3cbcea20ac5515ddc4fdd3d0d3ea151.mp3",
+    "timing": "voice/07-tour-f0d0dacdd3cbcea20ac5515ddc4fdd3d0d3ea151.timing.json",
+    "seconds": 6.88,
+    "key": "f0d0dacdd3cbcea20ac5515ddc4fdd3d0d3ea151",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/07-tour-f0d0dacdd3cbcea20ac5515ddc4fdd3d0d3ea151.mp3"
    },
    {
     "n": 8,
     "part": "tour",
-    "text": "This graph shows the error for every sample position; when you press Play, the samples sweep and this dot follows them.",
-    "file": "voice/08-tour-12f43fcc78ae80df73ea46d2cb90d51e719624cf.mp3",
-    "timing": "voice/08-tour-12f43fcc78ae80df73ea46d2cb90d51e719624cf.timing.json",
-    "seconds": 7.28,
-    "key": "12f43fcc78ae80df73ea46d2cb90d51e719624cf",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/08-tour-12f43fcc78ae80df73ea46d2cb90d51e719624cf.mp3"
+    "text": "Watch whether this line changes as you move the samples.",
+    "file": "voice/08-tour-e6eb25fcaaca8fe76bf958d6e20586c13fb48217.mp3",
+    "timing": "voice/08-tour-e6eb25fcaaca8fe76bf958d6e20586c13fb48217.timing.json",
+    "seconds": 3.28,
+    "key": "e6eb25fcaaca8fe76bf958d6e20586c13fb48217",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/08-tour-e6eb25fcaaca8fe76bf958d6e20586c13fb48217.mp3"
    },
    {
     "n": 9,
     "part": "tour",
-    "text": "Watch how high the exact degree gets with a third sample as you move the samples in and out.",
-    "file": "voice/09-tour-b8e328be39078c9fa8950155055260307434a4a8.mp3",
-    "timing": "voice/09-tour-b8e328be39078c9fa8950155055260307434a4a8.timing.json",
-    "seconds": 5.6,
-    "key": "b8e328be39078c9fa8950155055260307434a4a8",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/09-tour-b8e328be39078c9fa8950155055260307434a4a8.mp3"
+    "text": "The readouts give the rule's value, the exact area, the error between them, and the highest degree done exactly.",
+    "file": "voice/09-tour-bda2138de7b2f121bc055acde3a1d2ff47754289.mp3",
+    "timing": "voice/09-tour-bda2138de7b2f121bc055acde3a1d2ff47754289.timing.json",
+    "seconds": 7.28,
+    "key": "bda2138de7b2f121bc055acde3a1d2ff47754289",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/09-tour-bda2138de7b2f121bc055acde3a1d2ff47754289.mp3"
    },
    {
     "n": 10,
     "part": "tour",
-    "text": "The readouts give the rule's value, the exact integral, the error between them, and the highest degree it gets exactly right.",
-    "file": "voice/10-tour-43d8d3003571843361c6b317baa05fc70b7fbc30.mp3",
-    "timing": "voice/10-tour-43d8d3003571843361c6b317baa05fc70b7fbc30.timing.json",
-    "seconds": 7.68,
-    "key": "43d8d3003571843361c6b317baa05fc70b7fbc30",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/10-tour-43d8d3003571843361c6b317baa05fc70b7fbc30.mp3"
-   },
-   {
-    "n": 11,
-    "part": "tour",
-    "text": "Press Play whenever you're ready, then try other sample positions, counts and degrees. If anything puzzles you, just ask me.",
-    "file": "voice/11-tour-fa009bd16dc8eb579e99c3b138688004f3cdadd1.mp3",
-    "timing": "voice/11-tour-fa009bd16dc8eb579e99c3b138688004f3cdadd1.timing.json",
-    "seconds": 7.28,
-    "key": "fa009bd16dc8eb579e99c3b138688004f3cdadd1",
-    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/11-tour-fa009bd16dc8eb579e99c3b138688004f3cdadd1.mp3"
+    "text": "Press Play whenever you're ready, then try other sample positions, more samples and new polynomials. If anything puzzles you, just ask me.",
+    "file": "voice/10-tour-e3f56d7898506a8a76539f5675ca10198a4a16df.mp3",
+    "timing": "voice/10-tour-e3f56d7898506a8a76539f5675ca10198a4a16df.timing.json",
+    "seconds": 8.4,
+    "key": "e3f56d7898506a8a76539f5675ca10198a4a16df",
+    "s3_key": "simulations/_tutor/pending/undergraduate/computational-physics/02-derivatives-and-integrals/2.5-gaussian-quadrature/voice/10-tour-e3f56d7898506a8a76539f5675ca10198a4a16df.mp3"
    }
   ]
  }

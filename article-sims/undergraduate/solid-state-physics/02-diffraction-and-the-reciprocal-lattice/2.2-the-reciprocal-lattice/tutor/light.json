@@ -1,18 +1,16 @@
 {
  "intro": [
-  "This simulation shows a slanted crystal of points with the crest lines of a wave running across it.",
-  "As a wave's crests move closer together, do they keep passing through every crystal point, or only sometimes?"
+  "This simulation shows a slanted crystal of points and a plane wave whose crests run across it.",
+  "Does a wave aimed at any reciprocal lattice point have a crest through every point of the crystal?"
  ],
  "settle": {
   "use": [
-   "play",
    "h",
-   "k"
+   "k",
+   "angle",
+   "play"
   ],
   "look": [
-   {
-    "part": "crest counter"
-   },
    {
     "part": "crystal lattice"
    },
@@ -20,7 +18,7 @@
     "readout": "onCrest"
    }
   ],
-  "note": "As the arrow grows, every crystal point turns green only when the arrow reaches a reciprocal lattice dot, and at other lengths most points fall off the crests."
+  "note": "For every choice of the two indices and every lattice angle, each crystal point fills green on a crest and the readout counts them all."
  },
  "tour": [
   {
@@ -28,7 +26,7 @@
    "short": "Crystal"
   },
   {
-   "say": "Here is the crystal, a slanted grid of points built from these two steps; a point turns green on a crest.",
+   "say": "Here is the crystal, a grid of points built from these two lattice steps.",
    "marks": [
     {
      "kind": "spot",
@@ -55,14 +53,8 @@
    "short": "Reciprocal"
   },
   {
-   "say": "Here are the reciprocal lattice dots, built from these two arrows, each at right angles to one of the crystal's steps.",
+   "say": "These two arrows are the reciprocal steps, and these dots mark every point reached by adding whole numbers of them.",
    "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "part": "reciprocal lattice"
-     }
-    },
     {
      "kind": "spot",
      "at": {
@@ -74,27 +66,6 @@
      "at": {
       "part": "second reciprocal step"
      }
-    }
-   ]
-  },
-  {
-   "chapter": "The controls",
-   "short": "Controls"
-  },
-  {
-   "say": "This slider sets the slant of the crystal, and the reciprocal dots shift along with it.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "angle"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "crystal lattice"
-     }
     },
     {
      "kind": "spot",
@@ -105,7 +76,57 @@
    ]
   },
   {
-   "say": "These two sliders count whole steps along each reciprocal arrow, choosing this target dot for the wave.",
+   "say": "These dashed lines and square marks show that each reciprocal step stands at a right angle to the other crystal step.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "part": "lattice direction lines"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "first right angle mark"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "second right angle mark"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "The controls",
+   "short": "Controls"
+  },
+  {
+   "say": "This slider sets the angle between the two crystal steps, slanting the crystal and its reciprocal steps with it.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "ctl": "angle"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "second lattice step"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "crystal lattice"
+     }
+    }
+   ]
+  },
+  {
+   "say": "These two sliders set how many of each reciprocal step to add, which picks this target point.",
    "marks": [
     {
      "kind": "spot",
@@ -128,16 +149,22 @@
    ]
   },
   {
-   "chapter": "The graph",
-   "short": "Graph"
+   "chapter": "The wave",
+   "short": "Wave"
   },
   {
-   "say": "When you press Play, an arrow grows toward the target dot, setting the wave's crests, and this graph traces their spacing.",
+   "say": "When you press Play, an arrow grows toward the target, crests appear in the crystal, and this graph traces their spacing.",
    "marks": [
     {
      "kind": "spot",
      "at": {
       "el": "#shell-play"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "crystal lattice"
      }
     },
     {
@@ -149,14 +176,8 @@
    ]
   },
   {
-   "say": "Watch how many crystal points sit on a crest as the arrow grows.",
+   "say": "Watch whether every crystal point lands on a crest, or only some of them.",
    "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "part": "crest counter"
-     }
-    },
     {
      "kind": "spot",
      "at": {
@@ -170,7 +191,7 @@
    "short": "Readouts"
   },
   {
-   "say": "The readouts give how many points sit on a crest and how far apart neighbouring crests are.",
+   "say": "The readouts count the crystal points sitting on a crest and give the spacing between crests.",
    "marks": [
     {
      "kind": "spot",
@@ -187,7 +208,7 @@
    ]
   },
   {
-   "say": "Press Play whenever you're ready, then try other target dots and crystal slants. If anything puzzles you, just ask me.",
+   "say": "Press Play whenever you're ready, then try other target points and lattice angles. If anything puzzles you, just ask me.",
    "marks": [
     {
      "kind": "spot",
@@ -212,102 +233,112 @@
    {
     "n": 1,
     "part": "intro",
-    "text": "This simulation shows a slanted crystal of points with the crest lines of a wave running across it.",
-    "file": "voice/01-intro-aab73b0bdb156e7d3f9979228078f4f7ff83ddaf.mp3",
-    "timing": "voice/01-intro-aab73b0bdb156e7d3f9979228078f4f7ff83ddaf.timing.json",
+    "text": "This simulation shows a slanted crystal of points and a plane wave whose crests run across it.",
+    "file": "voice/01-intro-655c579e625d48fe06536c88b53560b4068cc485.mp3",
+    "timing": "voice/01-intro-655c579e625d48fe06536c88b53560b4068cc485.timing.json",
     "seconds": 5.92,
-    "key": "aab73b0bdb156e7d3f9979228078f4f7ff83ddaf",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/01-intro-aab73b0bdb156e7d3f9979228078f4f7ff83ddaf.mp3"
+    "key": "655c579e625d48fe06536c88b53560b4068cc485",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/01-intro-655c579e625d48fe06536c88b53560b4068cc485.mp3"
    },
    {
     "n": 2,
     "part": "intro",
-    "text": "As a wave's crests move closer together, do they keep passing through every crystal point, or only sometimes?",
-    "file": "voice/02-intro-6f2ceea50b58a1b79a1886efce08464e17880ae8.mp3",
-    "timing": "voice/02-intro-6f2ceea50b58a1b79a1886efce08464e17880ae8.timing.json",
-    "seconds": 6.88,
-    "key": "6f2ceea50b58a1b79a1886efce08464e17880ae8",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/02-intro-6f2ceea50b58a1b79a1886efce08464e17880ae8.mp3"
+    "text": "Does a wave aimed at any reciprocal lattice point have a crest through every point of the crystal?",
+    "file": "voice/02-intro-55b2c392dbd3abe7168d9a72630d7d0d44ba6950.mp3",
+    "timing": "voice/02-intro-55b2c392dbd3abe7168d9a72630d7d0d44ba6950.timing.json",
+    "seconds": 5.52,
+    "key": "55b2c392dbd3abe7168d9a72630d7d0d44ba6950",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/02-intro-55b2c392dbd3abe7168d9a72630d7d0d44ba6950.mp3"
    },
    {
     "n": 3,
     "part": "tour",
-    "text": "Here is the crystal, a slanted grid of points built from these two steps; a point turns green on a crest.",
-    "file": "voice/03-tour-d2a5d93f20178718b9c091241cb7d0faa1a024fb.mp3",
-    "timing": "voice/03-tour-d2a5d93f20178718b9c091241cb7d0faa1a024fb.timing.json",
-    "seconds": 7.2,
-    "key": "d2a5d93f20178718b9c091241cb7d0faa1a024fb",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/03-tour-d2a5d93f20178718b9c091241cb7d0faa1a024fb.mp3"
+    "text": "Here is the crystal, a grid of points built from these two lattice steps.",
+    "file": "voice/03-tour-c5c23e23898f390291b68680449e67141510d831.mp3",
+    "timing": "voice/03-tour-c5c23e23898f390291b68680449e67141510d831.timing.json",
+    "seconds": 4.64,
+    "key": "c5c23e23898f390291b68680449e67141510d831",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/03-tour-c5c23e23898f390291b68680449e67141510d831.mp3"
    },
    {
     "n": 4,
     "part": "tour",
-    "text": "Here are the reciprocal lattice dots, built from these two arrows, each at right angles to one of the crystal's steps.",
-    "file": "voice/04-tour-6a57a91275e04d59c58689006fa28fee7032c641.mp3",
-    "timing": "voice/04-tour-6a57a91275e04d59c58689006fa28fee7032c641.timing.json",
-    "seconds": 6.88,
-    "key": "6a57a91275e04d59c58689006fa28fee7032c641",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/04-tour-6a57a91275e04d59c58689006fa28fee7032c641.mp3"
+    "text": "These two arrows are the reciprocal steps, and these dots mark every point reached by adding whole numbers of them.",
+    "file": "voice/04-tour-f816c8e727078305d121ea6a97088fc9265b754c.mp3",
+    "timing": "voice/04-tour-f816c8e727078305d121ea6a97088fc9265b754c.timing.json",
+    "seconds": 6.72,
+    "key": "f816c8e727078305d121ea6a97088fc9265b754c",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/04-tour-f816c8e727078305d121ea6a97088fc9265b754c.mp3"
    },
    {
     "n": 5,
     "part": "tour",
-    "text": "This slider sets the slant of the crystal, and the reciprocal dots shift along with it.",
-    "file": "voice/05-tour-41cdae0203dec49002635f73b040ba9287de08ab.mp3",
-    "timing": "voice/05-tour-41cdae0203dec49002635f73b040ba9287de08ab.timing.json",
-    "seconds": 5.04,
-    "key": "41cdae0203dec49002635f73b040ba9287de08ab",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/05-tour-41cdae0203dec49002635f73b040ba9287de08ab.mp3"
+    "text": "These dashed lines and square marks show that each reciprocal step stands at a right angle to the other crystal step.",
+    "file": "voice/05-tour-7a3ab27930fd98dd1946e7abc660f2b4a1916d75.mp3",
+    "timing": "voice/05-tour-7a3ab27930fd98dd1946e7abc660f2b4a1916d75.timing.json",
+    "seconds": 6.96,
+    "key": "7a3ab27930fd98dd1946e7abc660f2b4a1916d75",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/05-tour-7a3ab27930fd98dd1946e7abc660f2b4a1916d75.mp3"
    },
    {
     "n": 6,
     "part": "tour",
-    "text": "These two sliders count whole steps along each reciprocal arrow, choosing this target dot for the wave.",
-    "file": "voice/06-tour-822efd3708a1484a80acbf22b562efa170fc2519.mp3",
-    "timing": "voice/06-tour-822efd3708a1484a80acbf22b562efa170fc2519.timing.json",
-    "seconds": 6.0,
-    "key": "822efd3708a1484a80acbf22b562efa170fc2519",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/06-tour-822efd3708a1484a80acbf22b562efa170fc2519.mp3"
+    "text": "This slider sets the angle between the two crystal steps, slanting the crystal and its reciprocal steps with it.",
+    "file": "voice/06-tour-d4222e630083a989cdb02378f5b4a5d3ee217753.mp3",
+    "timing": "voice/06-tour-d4222e630083a989cdb02378f5b4a5d3ee217753.timing.json",
+    "seconds": 6.64,
+    "key": "d4222e630083a989cdb02378f5b4a5d3ee217753",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/06-tour-d4222e630083a989cdb02378f5b4a5d3ee217753.mp3"
    },
    {
     "n": 7,
     "part": "tour",
-    "text": "When you press Play, an arrow grows toward the target dot, setting the wave's crests, and this graph traces their spacing.",
-    "file": "voice/07-tour-39ed9c7d6452a32c1673046c3e7f2c55a307c60c.mp3",
-    "timing": "voice/07-tour-39ed9c7d6452a32c1673046c3e7f2c55a307c60c.timing.json",
-    "seconds": 7.44,
-    "key": "39ed9c7d6452a32c1673046c3e7f2c55a307c60c",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/07-tour-39ed9c7d6452a32c1673046c3e7f2c55a307c60c.mp3"
+    "text": "These two sliders set how many of each reciprocal step to add, which picks this target point.",
+    "file": "voice/07-tour-f84a8a37be0a67202cd5124f161ad53ac82e4b55.mp3",
+    "timing": "voice/07-tour-f84a8a37be0a67202cd5124f161ad53ac82e4b55.timing.json",
+    "seconds": 5.76,
+    "key": "f84a8a37be0a67202cd5124f161ad53ac82e4b55",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/07-tour-f84a8a37be0a67202cd5124f161ad53ac82e4b55.mp3"
    },
    {
     "n": 8,
     "part": "tour",
-    "text": "Watch how many crystal points sit on a crest as the arrow grows.",
-    "file": "voice/08-tour-664be194add9cf00fd96f10aa94faf703184e7e0.mp3",
-    "timing": "voice/08-tour-664be194add9cf00fd96f10aa94faf703184e7e0.timing.json",
-    "seconds": 4.0,
-    "key": "664be194add9cf00fd96f10aa94faf703184e7e0",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/08-tour-664be194add9cf00fd96f10aa94faf703184e7e0.mp3"
+    "text": "When you press Play, an arrow grows toward the target, crests appear in the crystal, and this graph traces their spacing.",
+    "file": "voice/08-tour-6d62179b5d535b4ef51a57648c3f9e28a6c9618b.mp3",
+    "timing": "voice/08-tour-6d62179b5d535b4ef51a57648c3f9e28a6c9618b.timing.json",
+    "seconds": 7.44,
+    "key": "6d62179b5d535b4ef51a57648c3f9e28a6c9618b",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/08-tour-6d62179b5d535b4ef51a57648c3f9e28a6c9618b.mp3"
    },
    {
     "n": 9,
     "part": "tour",
-    "text": "The readouts give how many points sit on a crest and how far apart neighbouring crests are.",
-    "file": "voice/09-tour-42ee034808d356dfcd04d02aadaf57d934e05101.mp3",
-    "timing": "voice/09-tour-42ee034808d356dfcd04d02aadaf57d934e05101.timing.json",
-    "seconds": 5.6,
-    "key": "42ee034808d356dfcd04d02aadaf57d934e05101",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/09-tour-42ee034808d356dfcd04d02aadaf57d934e05101.mp3"
+    "text": "Watch whether every crystal point lands on a crest, or only some of them.",
+    "file": "voice/09-tour-5808089c1531659669f8b9b0f2886c93ea39a4a9.mp3",
+    "timing": "voice/09-tour-5808089c1531659669f8b9b0f2886c93ea39a4a9.timing.json",
+    "seconds": 4.56,
+    "key": "5808089c1531659669f8b9b0f2886c93ea39a4a9",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/09-tour-5808089c1531659669f8b9b0f2886c93ea39a4a9.mp3"
    },
    {
     "n": 10,
     "part": "tour",
-    "text": "Press Play whenever you're ready, then try other target dots and crystal slants. If anything puzzles you, just ask me.",
-    "file": "voice/10-tour-9ef6527d966cc6974d5898fb6da15ce80a9c9aaf.mp3",
-    "timing": "voice/10-tour-9ef6527d966cc6974d5898fb6da15ce80a9c9aaf.timing.json",
-    "seconds": 6.8,
-    "key": "9ef6527d966cc6974d5898fb6da15ce80a9c9aaf",
-    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/10-tour-9ef6527d966cc6974d5898fb6da15ce80a9c9aaf.mp3"
+    "text": "The readouts count the crystal points sitting on a crest and give the spacing between crests.",
+    "file": "voice/10-tour-c7c8c54a6fcc0671bc89cfe1c7a652317ddb0a77.mp3",
+    "timing": "voice/10-tour-c7c8c54a6fcc0671bc89cfe1c7a652317ddb0a77.timing.json",
+    "seconds": 5.28,
+    "key": "c7c8c54a6fcc0671bc89cfe1c7a652317ddb0a77",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/10-tour-c7c8c54a6fcc0671bc89cfe1c7a652317ddb0a77.mp3"
+   },
+   {
+    "n": 11,
+    "part": "tour",
+    "text": "Press Play whenever you're ready, then try other target points and lattice angles. If anything puzzles you, just ask me.",
+    "file": "voice/11-tour-220818ef81ca980f054851bf4ff568878c1c60f9.mp3",
+    "timing": "voice/11-tour-220818ef81ca980f054851bf4ff568878c1c60f9.timing.json",
+    "seconds": 6.64,
+    "key": "220818ef81ca980f054851bf4ff568878c1c60f9",
+    "s3_key": "simulations/_tutor/pending/undergraduate/solid-state-physics/02-diffraction-and-the-reciprocal-lattice/2.2-the-reciprocal-lattice/voice/11-tour-220818ef81ca980f054851bf4ff568878c1c60f9.mp3"
    }
   ]
  }
