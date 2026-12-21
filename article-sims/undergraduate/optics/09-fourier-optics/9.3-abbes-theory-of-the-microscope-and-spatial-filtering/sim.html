@@ -1892,7 +1892,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
-<li><i class="ps-chip ab-chip-g"></i><b>Green bands</b>: the lamp light and the diffracted beams, faint where a beam misses the objective. Tags: order · angle · share.</li>
+<li><i class="ps-chip ab-chip-g"></i><b>Green bands</b>: the lamp light and the diffracted beams, faint where a beam misses the objective. Tags: order · angle · share of the light (in %).</li>
 <li><i class="ps-chip ps-dash ab-chip-c"></i><b>Dashed amber lines</b>: the cone’s edges, at ±α with sin α = NA.</li>
 <li><i class="ps-chip ab-chip-b"></i><b>Brass mount</b>: where beams outside the cone stop.</li>
 <li><i class="ps-chip ps-dash ab-chip-n"></i><b>Dashed grey line</b>: the back focal plane; each entering beam makes a spot there, its area set by the beam’s share.</li>
@@ -1926,7 +1926,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="pts">
 <li>A finer ruling (smaller d) spreads the orders wider.</li>
 <li>With equal clear and dark stripes the even orders are missing, so the fan is 0, ±1, ±3, …</li>
-<li>Each order carries a fixed share of the light: 0.25 in order 0, 0.10 in each first order, 0.011 in each third.</li>
+<li>Each order carries a fixed share of the light: 25% in order 0, 10% in each first order, 1.1% in each third.</li>
 <li>An order whose sin θ<sub>m</sub> would pass ±1 has no direction at all: the sim tags it “no beam”.</li>
 </ul>
 <div class="fig f1">
@@ -1938,13 +1938,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <line x1="122" y1="150" x2="178" y2="150" stroke="currentColor" stroke-width="3" stroke-dasharray="2 2"/>
 <path d="M150,110 A40,40 0 0,1 168.3,114.4" fill="none" stroke="currentColor" stroke-width="1"/>
 <text x="157" y="104" font-size="10" font-style="italic" fill="currentColor">θ₁</text>
-<text x="150" y="32" font-size="9.5" text-anchor="middle" font-family="monospace" fill="currentColor">0 · 0° · 0.25</text>
-<text x="204" y="50" font-size="9.5" font-family="monospace" fill="currentColor">+1 · 27° · 0.10</text>
-<text x="96" y="50" font-size="9.5" text-anchor="end" font-family="monospace" fill="currentColor">−1 · −27° · 0.10</text>
+<text x="150" y="32" font-size="9.5" text-anchor="middle" font-family="monospace" fill="currentColor">0 · 0° · 25%</text>
+<text x="204" y="50" font-size="9.5" font-family="monospace" fill="currentColor">+1 · 27° · 10%</text>
+<text x="96" y="50" font-size="9.5" text-anchor="end" font-family="monospace" fill="currentColor">−1 · −27° · 10%</text>
 <text x="118" y="154" font-size="9.5" text-anchor="end" fill="currentColor">ruling, d = 1.20 µm</text>
 <text x="182" y="154" font-size="9.5" font-family="monospace" fill="currentColor" opacity=".8">±3 no beam</text>
 </svg>
-<div class="cap">The fan at the opening 1.20 µm in straight light, with the sim’s tags: order · angle · share.</div>
+<div class="cap">The fan at the opening 1.20 µm in straight light, with the sim’s tags: order · angle · share of the light.</div>
 </div>
 <p class="ps-p">At the opening 1.20 µm, the first orders leave at sin θ = ±0.46, about ±27°; the third orders would need sin θ = 1.375.</p>
 <div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Make the ruling finer: 0.90 µm, straight light. <span class="ps-watch">Watch for: the first-order tags reading +1 · 38° and −1 · −38°, wider than the ±27° at 1.20 µm.</span></div><button type="button" class="shell-btn seesim" data-show="fan">▶ Show me in the sim</button></div>
@@ -2015,7 +2015,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <li>Straight light: λ₀/NA, 0.85 µm at NA 0.65.</li>
 <li>Light at the cone’s edge, 40.5° at NA 0.65: λ₀/(2 NA), 0.42 µm. The Angle slider stops there, so order 0 always enters.</li>
 <li>A 0.60 µm ruling gives an even field in straight light. Slanted to 40.5°, order 0 sits on one cone edge and order −1 enters at sin θ = −0.27: the lines return.</li>
-<li>Those two orders are unequal (0.25 and 0.10 of the light), so the dark bars stay grey: Line contrast 0.91.</li>
+<li>Those two orders are unequal (25% and 10% of the light), so the dark bars stay grey: Line contrast 0.91.</li>
 </ul>
 <div class="fig f3">
 <svg viewBox="0 0 300 160" role="img" aria-label="Orders as dots on a line of sine theta for a 0.60 micrometre ruling at NA 0.65, in straight light and in light slanted 40.5 degrees">
@@ -5765,6 +5765,7 @@ const syncAngleEnd = (na) => {                       // the Angle track ends at 
 const ordStr = (m) => (m === 0 ? '0' : m > 0 ? '+' + m : '\u2212' + (-m));
 const degStr = (d) => { const r = Math.round(d); return (r < 0 ? '\u2212' + (-r) : String(r)) + '°'; };
 const shareStr = (sh) => (sh >= 0.095 ? sh.toFixed(2) : String(Number(sh.toPrecision(2))));
+const pctStr = (sh) => { const v = sh * 100; return (v >= 9.5 ? String(Math.round(v)) : String(Number(v.toPrecision(2)))) + '% of light'; };
 
 // image field: sum of the entering orders' plane waves; u = x / d. Irradiance in units of the incident light.
 function fieldI(inn, u) {
@@ -6095,7 +6096,7 @@ Kit.sim({
           if (over > 0) for (const it of items) it.Y -= over;
           const X = side > 0 ? v.x(WALL_OUT) + 8 : v.x(-WALL_OUT) - 8;
           for (const it of items) {
-            const o = it.o, txt = `${ordStr(o.m)} ${degStr(o.deg)} ${o.enters ? shareStr(o.share) : 'misses'}`;
+            const o = it.o, txt = `${ordStr(o.m)} ${degStr(o.deg)} ${o.enters ? pctStr(o.share) : 'misses'}`;
             g.line(it.bx, it.by, X - side * 2, it.Y, { color: 'neutral', width: 1, dash: [2, 3] });
             g.label(txt, X, it.Y, { size: 12, anchor: side > 0 ? 'w' : 'e', backing: true, font: 'mono' });
           }

@@ -1896,7 +1896,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <h4 class="ps-sub">What’s on screen</h4>
 <ul class="ps-keys">
 <li><i class="ps-chip rc-c-grn" style="border-color:#3a8a1c"></i><b>Green spots</b>: the image on the screen, face on, in 550 nm light.</li>
-<li><i class="ps-chip rc-c-amb" style="border-color:#ca8a04"></i><b>Small bright dots</b>: single photons landing during Play, each fading after a few seconds.</li>
+<li><i class="ps-chip rc-c-grn" style="border-color:#3a8a1c"></i><b>Small bright dots</b>: single photons landing during Play, each fading after a few seconds.</li>
 <li><i class="ps-chip ps-box"></i><b>Label under the image</b>: one hump, or two humps inside or outside Rayleigh's angle.</li>
 <li><i class="ps-chip rc-c-pri" style="border-color:#0e7490"></i><b>Thick curve</b> (graph card): the image's brightness along the line through both spot centres, scaled to its peak.</li>
 <li><i class="ps-chip rc-c-neu" style="border-color:#5b6b80"></i><b>Thin curves</b>: each pinhole's pattern alone.</li>
@@ -2118,7 +2118,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="kit-stage" id="stage-profile"><canvas id="profile"></canvas></div>
 </div>
 <div class="plot-box" id="panel-dipgraph" data-place="float">
-  <div class="plot-title">Dip depth vs separation<span class="plot-inline">I<sub>mid</sub>/I<sub>peak</sub> against θ<sub>AB</sub>/θ<sub>R</sub></span></div>
+  <div class="plot-title">Middle/peak vs separation<span class="plot-inline">I<sub>mid</sub>/I<sub>peak</sub> against θ<sub>AB</sub>/θ<sub>R</sub></span></div>
   <div class="kit-stage" id="stage-dip"><canvas id="dip"></canvas></div>
 </div>
 
@@ -2147,7 +2147,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box" id="box-view" data-no-reset hidden>
   <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
-  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">All panels</option><option value="panel-bench">Two pinholes, an aperture and the screen</option><option value="panel-profile">Brightness across the image</option><option value="panel-dipgraph">Dip depth vs separation</option></select>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">All panels</option><option value="panel-bench">Two pinholes, an aperture and the screen</option><option value="panel-profile">Brightness across the image</option><option value="panel-dipgraph">Middle/peak vs separation</option></select>
 </div>
 
 
@@ -5900,7 +5900,7 @@ Kit.sim({
       for (const h of s.hits || []) {
         const X = sxA + h.u * kpx, Y = yc + h.w * kpx, a = 1 - (s.t - h.t) / HIT_LIFE;
         if (a <= 0 || X < ir.x || X > ir.x + ir.w || Y < ir.y || Y > ir.y + ir.h) continue;
-        ctx.fillStyle = g.rgba('highlight', a); ctx.beginPath(); ctx.arc(X, Y, 2, 0, 2 * Math.PI); ctx.fill();
+        ctx.beginPath(); ctx.arc(X, Y, 2, 0, 2 * Math.PI); ctx.fillStyle = `rgba(190,255,150,${a})`; ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = `rgba(20,90,25,${a})`; ctx.stroke();
       }
       g.region('spot A', box(Math.max(ir.x, sxA - rS), yc - rS, Math.min(ir.x + ir.w, sxA + rS), yc + rS));
       g.region('spot B', box(Math.max(ir.x, sxB - rS), yc - rS, Math.min(ir.x + ir.w, sxB + rS), yc + rS));

@@ -5554,7 +5554,7 @@ window.Kit = (function () {
 
 </script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Brachistochrone Bead Race","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"gravity","type":"segmented","label":"Gravity","default":"earth","options":[{"value":"earth","label":"Earth"},{"value":"moon","label":"Moon"}],"help":"Fixed at the Earth, 9.81 m/s² (the Moon only stretches every time by 2.46; see the Physics sheet).","hidden":true,"domId":"p-gravity"}],"readouts":[{"id":"tcyc","label":"Cycloid time","key":"tCyc","decimals":3,"unit":"s","domId":"ro-tcyc","rowId":"row-tcyc"},{"id":"tarc","label":"Circle time","key":"tArc","decimals":3,"unit":"s","domId":"ro-tarc","rowId":"row-tarc"},{"id":"tch","label":"Chord time","key":"tChord","decimals":3,"unit":"s","domId":"ro-tch","rowId":"row-tch"},{"id":"vb","label":"Speed at B","key":"speedB","decimals":2,"unit":"m/s","domId":"ro-vb","rowId":"row-vb"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title":"Brachistochrone Bead Race","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"gravity","type":"segmented","label":"Gravity","default":"earth","options":[{"value":"earth","label":"Earth"},{"value":"moon","label":"Moon"}],"help":"Fixed at the Earth, 9.81 m/s² (the Moon only stretches every time by 2.46; see the Physics sheet).","hidden":true,"domId":"p-gravity"}],"readouts":[{"id":"tcyc","label":"Cycloid time","key":"tCyc","decimals":3,"unit":"s","domId":"ro-tcyc","rowId":"row-tcyc"},{"id":"tarc","label":"Circle time","key":"tArc","decimals":3,"unit":"s","domId":"ro-tarc","rowId":"row-tarc"},{"id":"tch","label":"Chord time","key":"tChord","decimals":3,"unit":"s","domId":"ro-tch","rowId":"row-tch"},{"id":"vb","label":"Speed at B","key":"speedB","decimals":2,"unit":"m/s","domId":"ro-vb","rowId":"row-vb"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[],"audit":null,"parts":[{"name":"peg A","label":"peg A","what":"The start point at the top-left where all three wires begin. Each bead is released from rest here."},{"name":"ring B","label":"ring B","what":"The brass ring lower down and to the right where all three wires end; it is the finish line. Every bead reaches B with the same speed, set only by the height dropped, but the beads arrive at different times."},{"name":"wires","label":"wires","what":"Three frictionless wires from A to B: the blue cycloid, the green circular arc and the grey straight chord. The cycloid is the brachistochrone, the curve of fastest descent, because its steep start builds speed early."},{"name":"beads","label":"beads","what":"The beads that slide without friction from peg A to ring B, one on each wire, all starting from rest. The bead on the cycloid arrives first, even though the chord is the shortest path."},{"name":"rulers","label":"rulers","what":"Measuring scales along the top and left of the wooden frame. They give the horizontal and vertical distances from A to B, and the drop height sets the final speed."},{"name":"pegboard","label":"pegboard","what":"The perforated wooden board the wires are pinned to. It fixes the shape of each track in a vertical plane so that gravity alone drives the beads."},{"name":"speed graph","label":"speed graph","what":"The 'Speed on the way' plot of bead speed v (m/s) against time t (s), with blue for the cycloid and grey for the chord. The cycloid curve rises faster early on, which is why that bead wins, though both end at the same speed at B."},{"name":"workshop bench","label":"workshop bench","what":"The wooden workshop stand that holds the pegboard and wires upright. It supports the apparatus and plays no part in the beads' motion."}]};
 (function __relayoutHidden(){ var s = document.createElement('style'); s.textContent = '#box-gravity{display:none!important}'; document.head.appendChild(s); })();
 // Bernoulli's challenge bench. A is the origin, x to the right, the depth y DOWN from A, in metres.
 // Four beads race from rest at A to B: the chord and the cycloid by their exact laws, the arc and the copper wire by RK4.
@@ -6370,6 +6370,9 @@ const BBX = {
     g.region('wires', box(wirePts, 10));
     g.region('ring B', { x: Bp[0] - 0.06 * kpx, y: Bp[1] - 0.06 * kpx, w: 0.12 * kpx, h: 0.12 * kpx });
     g.region('peg A', { x: A0[0] - 16, y: A0[1] - 10, w: 32, h: 26 });
+    g.region('beads', box(BB_K3.map((k) => pr(B[k].x, B[k].y)), 0.031 * kpx + 3));
+    const ZR = 0.037, rl = [pr(-0.20, -0.10, ZR), pr(2.21, -0.10, ZR), pr(2.21, -0.045, ZR), pr(-0.15, -0.045, ZR), pr(-0.15, 1.85, ZR), pr(-0.20, 1.85, ZR)];
+    g.region('rulers', { ...box(rl, 0), poly: rl });
     if (shot) {                                              // the photo finish: the ghosts and the ring, while they are shown
       const pf = Object.values(PF.pos).map((pt) => pr(pt[0], pt[1])); pf.push(Bp);
       g.region('photo finish', box(pf, 0.06 * kpx));
@@ -6392,7 +6395,7 @@ const BBX = {
   // race clock (the future is never drawn); a dot where each bead reaches B; from the first arrival, a dashed line at the speed at
   // B. The axes are fixed per B (never rescaled mid-run). Exact laws: chord v = g sinβ t; cycloid v = 2√(ga) sin(√(g/a) t / 2).
   drawSpeed(g, s, W, G, PF, R0) {
-    const ctx = g.ctx; g.region('graph', R0); g.region('speed graph', R0);
+    const ctx = g.ctx; g.region('speed graph', R0);
     const light = this.frameBox(g, R0), ink = light ? '#0f172a' : '#e2e8f0', mut = light ? '#64748b' : '#94a3b8';
     const T = PF.T, vB = Math.sqrt(2 * G * W.yB), vTop = W.thB > Math.PI ? 2 * Math.sqrt(G * W.a) : vB;
     const tMax = 1.1 * Math.max(T.chord, T.cycloid), vMax = 1.18 * Math.max(vB, vTop);
@@ -6546,6 +6549,7 @@ Kit.sim({
       g.label('x (m)', X(2.22), Y(-0.15), { size: 12, color: 'inkMid', anchor: 's', avoid: false });
       for (let i = 1; i <= 18; i++) { const d = i / 10, major = i % 5 === 0; g.line(X(XL), Y(d), X(XL - (major ? 0.05 : 0.025)), Y(d), { color: PAL.brass, width: major ? 2 : 1.5 }); }
       for (const d of [0.5, 1.0, 1.5]) g.label(d.toFixed(1), X(XL - 0.10), Y(d), { size: 12, color: 'muted', anchor: 'e', font: 'mono', avoid: false });
+      g.region('rulers', box(XL - 0.05, -0.10, 2.2, 1.8));
       g.label('depth y (m)', X(XL - 0.10), Y(0.22), { size: 12, color: 'inkMid', anchor: 'e', avoid: false });
       // the pegboard behind the wires
       const board = box(0.05, 0.10, 2.10, 1.60);
@@ -6599,6 +6603,8 @@ Kit.sim({
         }
       }
       for (const w of WIRES) { const b = B[w], [px, py] = P([b.x, b.y]); g.circle(px, py, 7, { fill: COL[w], color: 'ink', width: 1.5 }); }
+      { const bp = WIRES.map((w) => P([B[w].x, B[w].y])), xs = bp.map((a) => a[0]), ys = bp.map((a) => a[1]);
+        g.region('beads', { x: Math.min(...xs) - 10, y: Math.min(...ys) - 10, w: Math.max(...xs) - Math.min(...xs) + 20, h: Math.max(...ys) - Math.min(...ys) + 20 }); }
       g.region('workshop bench', box(-0.28, -0.14, 2.33, FLOOR));
     },
   },
