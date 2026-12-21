@@ -5846,7 +5846,7 @@ Kit.sim({
       const xt = [-6, -4, -2, 0, 2, 4, 6];
 
       // ── position density |psi|² ──
-      const ymX = niceMax(f.peakX);
+      const ymX = 1.2;   // one fixed height for every width and twist (tallest bell: 0.997 /nm at Δx = 0.40 nm)
       const vx = g.view({ x0: XR[0], x1: XR[1], y0: 0, y1: ymX }, xr);
       g.axes(vx, { x: { labels: xt }, y: { labels: [0, ymX / 2, ymX], title: 'position density (1/nm)', decimals: ymX < 1 ? 2 : 1 }, grid: false });
       g.area(vx, f.densX, { fill: 'series1', alpha: 0.16 });
@@ -5896,7 +5896,7 @@ Kit.sim({
       g.region('real part of the wave', rr);
 
       // ── momentum density |phi|² ──
-      const ymP = niceMax(f.peakP);
+      const ymP = 2.0;   // one fixed height for every width and twist (tallest bell: 1.60 nm/ħ at Δx = 2.00 nm, η = 0)
       const vp = g.view({ x0: PR[0], x1: PR[1], y0: 0, y1: ymP }, pr);
       g.axes(vp, { x: { labels: [0, 5, 10, 15, 20], title: 'momentum (ħ/nm)' }, y: { labels: [0, ymP / 2, ymP], title: 'momentum density (nm/ħ)', decimals: ymP < 1 ? 2 : 1 }, grid: false });
       g.area(vp, f.densP, { fill: 'series2', alpha: 0.16 });

@@ -1830,7 +1830,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <dl class="shell-info-dl">
   <dt>On screen</dt><dd>An optical bench on a lab bench: a 550 nm laser, its straight crests, the slit plate with wavelets leaving the slit, and the viewing screen on a logarithmic bench ruler (0.02 to 5 m). Dashed lines mark the geometric shadow edges. A blue line runs from the slit centre to the screen's centre point P, and a purple line runs from the slit edge to P. On the right, the screen is shown face-on with a mm ruler, and its brightness I/I<sub>0</sub> across the screen is drawn beside it. The card under the controls joins one arrow per strip of the slit, head to tail, for P. It also shows their resultant and the dashed free-wave arrow (no plate).</dd>
   <dt>Controls</dt><dd>Screen distance: 0.02 to 5 m from the slit plate. Slit width: 0.2 to 2.0 mm. Converging lens: a 0.20 m lens just after the slit, which moves the screen to its focal plane. ▶ Play slides the screen back to 5 m at a steady pace on the logarithmic ruler, and the distance slider follows it.</dd>
-  <dt>Measured</dt><dd>Every value comes from the paraxial Fresnel integral over the slit, with λ<sub>0</sub> = 550 nm. Brightness is in units of I<sub>0</sub>, the brightness with no plate. The Fresnel number is w²/(λ<sub>0</sub>L), where w is the half-width. With the lens on, 1/L is replaced by |1/L − 1/f|. The far-field first dark band is at λ<sub>0</sub>L/a.</dd>
+  <dt>Measured</dt><dd>Every value comes from the paraxial Fresnel integral over the slit, with λ<sub>0</sub> = 550 nm. Brightness is in units of I<sub>0</sub>, the brightness with no plate. The Fresnel number is w²/(λ<sub>0</sub>L), where w is the half-width. With the lens on, 1/L is replaced by |1/L − 1/f|. The far-field first dark band is at λ<sub>0</sub>L/a; with the lens on it is given only near the focal plane, where the far field forms, and reads — elsewhere.</dd>
 </dl></div>
     </div>
   </div>
@@ -5939,7 +5939,7 @@ Kit.sim({
     const r = phys(p.width, s.L, p.lens);
     return {
       screenDistance: s.L, NF: r.Neff, NFnoLens: r.NFplain, IP: r.IP, peakIP: s.peak, peakAtNF: s.peakNF,
-      darkMm: r.darkMm, farField: r.far, regime: r.far ? 'far field' : 'near field', aboveFree: r.IP > 1,
+      darkMm: (p.lens && !r.far) ? null : r.darkMm, farField: r.far, regime: r.far ? 'far field' : 'near field', aboveFree: r.IP > 1,
       edgeHalfWaves: r.edgeHalfWaves, centreMaxima: s.maxima, runEnded: s.ended, lensOn: !!p.lens, slitMm: p.width
     };
   },

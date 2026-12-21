@@ -1894,7 +1894,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <ul class="ps-keys">
 <li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue dots</b>: the electron's cloud, radius r. Tighter clouds have longer streaks.</li>
 <li><span class="ps-chip" style="border-color:#dc2626"></span><b>Red ball</b>: the proton, fixed at the centre.</li>
-<li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed ring</b>: the Bohr radius a₀ = 0.053 nm. A fainter dashed circle marks where the last release started.</li>
+<li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed ring</b>: the Bohr radius a₀ = 0.053 nm. A faint solid blue circle marks where the last release started.</li>
 <li><span class="ps-chip ps-box"></span><b>Radius marker</b>: a line from the proton to the cloud's edge, labelled with r.</li>
 <li><span class="ps-chip" style="border-color:#c97a00"></span><b>K, U and E bars</b> (blue up, amber down, teal): kinetic, potential and total energy on one eV scale. A triangle on a bar's end means it runs past ±40 eV.</li>
 <li><span class="ps-chip ps-box"></span><b>Energy at each radius</b>: the graph card of E against r, with a dot for each radius tried and the path of the last release.</li>
@@ -5823,7 +5823,7 @@ Kit.sim({
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
 
       // where this release started (a faint past state), once the cloud has moved
-      if (s.t > 0 && Math.abs(s.r0 - s.r) > 0.001) g.circle(cx, cy, s.r0 * sc, { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.35 });
+      if (s.t > 0 && Math.abs(s.r0 - s.r) > 0.001) g.circle(cx, cy, s.r0 * sc, { color: 'series1', width: 1, alpha: 0.3 });
 
       // dots jittering at a rate ∝ 1/r; each streak is its velocity over a fixed exposure
       const ph = jitterPhase(s.r0, s.t), rate = OMEGA0 * A0 / q.rNow;
@@ -5844,10 +5844,11 @@ Kit.sim({
       g.region('electron cloud', { x: cx - Math.max(R, 10), y: cy - Math.max(R, 10), w: 2 * Math.max(R, 10), h: 2 * Math.max(R, 10) });
 
       // the Bohr radius ring (fixed)
-      g.circle(cx, cy, Ra0, { color: 'neutral', width: 1.5, dash: [6, 5] });
+      g.circle(cx, cy, Ra0, { color: 'inkMid', width: 2, dash: [5, 4] });
       const ringPt = { x: cx + Ra0 * 0.7071, y: cy + Ra0 * 0.7071 };
-      const ax = cx + (Rmax + 10) * 0.7071, ay = cy + (Rmax + 10) * 0.7071;   // a still spot beyond the largest cloud
-      g.line(ringPt.x, ringPt.y, ax, ay, { color: 'neutral', width: 1, dash: [2, 3] });
+      const ax = cx + (Rmax + 18) * 0.7071, ay = cy + (Rmax + 18) * 0.7071;   // a still spot beyond the largest cloud
+      g.line(ringPt.x, ringPt.y, ax, ay, { color: 'inkMid', width: 1, dash: [2, 3] });
+      g.dot(ringPt.x, ringPt.y, 2.5, 'inkMid');
       g.label('a₀ = 0.053 nm', ax, ay, { size: 13, color: 'inkMid', anchor: 'nw', backing: true });
       g.region('Bohr radius ring', { x: cx - Ra0, y: cy - Ra0, w: ax - cx + Ra0 + 110, h: ay - cy + Ra0 + 24 });
 

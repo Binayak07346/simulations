@@ -5766,7 +5766,7 @@ window.__SIM_MANIFEST = {"title":"Boltzmann Level Populations","time":{"mode":"c
 // Two-level system: one ground state at 0 and Ω upper states at ΔE = 1 eV, 200 atoms in contact with a reservoir.
 // Exact Boltzmann shares in phys(); the dots follow a Metropolis hop rule that obeys detailed balance.
 const DE = 1, N = 200, C = 2.5, BLINK = 0.3, SP = 0.14, DR = 0.055, SETTLE = 2.0;
-const YG = 1.7, YU = 7.4, HG = 0.6, HU = 1.0, HB = 1.9, XS0 = 2.9, XS1 = 11.7, BARW = 0.16, GAP = 0.07;
+const YG = 1.7, YU = 7.4, HG = 0.6, HU = 1.0, HGMAX = 4.6, HB = 1.9, XS0 = 2.9, XS1 = 11.7, BARW = 0.16, GAP = 0.07;
 const CB = { g: 12.4, l: 13.9, w: 1.0, scale: 7.6 };
 // the graph card's own light ground (the card is light in every setting)
 const PAL = { card: { dark: '#f5f7fa', light: '#f5f7fa' } };
@@ -5790,18 +5790,22 @@ function rnd(s) {
 // the diagram's slots in diagram units (y up): slot 0 = ground, 1..om = upper states
 function layout(om) {
   const slots = [];
-  const gW = XS1 - XS0 - GAP - BARW;   // a wide, short ground tray: every ground atom sits close to the 0 line
-  slots.push({ x: XS0, y: YG, w: gW, h: HG });
-  const sg = 0.16, full = Math.min(4.4 + GAP + BARW, (XS1 - XS0 - (om - 1) * sg) / om);
+  const sg = 0.16, full = Math.min(4.4 + GAP + BARW, (XS1 - XS0 - (om - 1) * sg) / om), w = full - GAP - BARW;
+  // every tray (ground and each upper state) has the same width, dot spacing and number of columns, so equal atom
+  // counts make equal piles and a pile's height is its count; the spacing shrinks only if all N atoms in the ground
+  // tray would stand taller than HGMAX
+  let sp = SP, cols = 1;
+  for (; sp > 0.08; sp -= 0.005) { cols = Math.max(1, Math.floor((w - 0.03) / sp)); if (Math.ceil(N / cols) * sp <= HGMAX) break; }
+  slots.push({ x: (XS0 + XS1) / 2 - full / 2, y: YG, w, h: Math.max(HG, Math.ceil(N / cols) * sp) });
   let x = (XS0 + XS1) / 2 - (om * full + (om - 1) * sg) / 2;
-  for (let k = 0; k < om; k++) { slots.push({ x, y: YU, w: full - GAP - BARW, h: HU }); x += full + sg; }
-  for (const sl of slots) { sl.cols = Math.max(1, Math.floor((sl.w - 0.03) / SP)); sl.rows = Math.floor(sl.h / SP); }
+  for (let k = 0; k < om; k++) { slots.push({ x, y: YU, w, h: HU }); x += full + sg; }
+  for (const sl of slots) { sl.sp = sp; sl.cols = cols; sl.rows = Math.floor(sl.h / sp + 1e-6); }
   return slots;
 }
 function seatPos(sl, seat) {
-  const col = seat % sl.cols, row = Math.floor(seat / sl.cols);
-  const x0 = sl.x + (sl.w - sl.cols * SP) / 2 + SP / 2;
-  return [x0 + col * SP, sl.y + SP / 2 + Math.min(row, sl.rows + 2) * SP];
+  const sp = sl.sp, col = seat % sl.cols, row = Math.floor(seat / sl.cols);
+  const x0 = sl.x + (sl.w - sl.cols * sp) / 2 + sp / 2;
+  return [x0 + col * sp, sl.y + sp / 2 + Math.min(row, sl.rows + 2) * sp];
 }
 
 Kit.sim({
@@ -5809,7 +5813,7 @@ Kit.sim({
     const om = Math.max(1, Math.min(8, Math.round(p.upperStates)));
     const atoms = [], occ = [];
     for (let k = 0; k <= om; k++) occ.push(new Array(N).fill(0));
-    for (let i = 0; i < N; i++) { atoms.push({ slot: 0, seat: i, fromSlot: 0, fromSeat: i, hopT: -9 }); occ[0][i] = 1; }
+    for (let i = 0; i < N; i++) { atoms.push({ slot: 0, seat: i, fromSlot: 0, fromSeat: i, hopT: -9 }); occ[0][i] = i + 1; }
     const counts = new Array(om + 1).fill(0); counts[0] = N;
     return { t: 0, om, atoms, occ, counts, acc: 0, seed: 20261216, hops: 0, upHops: 0, downHops: 0, bg: 1, bl: 0 };
   },
@@ -5822,12 +5826,15 @@ Kit.sim({
     const whole = Math.floor(s.acc); s.acc -= whole;
     const n = Math.min(4000, whole);
     for (let k = 0; k < n; k++) {
-      const a = s.atoms[Math.floor(rnd(s) * N)], tgt = Math.floor(rnd(s) * (om + 1)), cur = a.slot;
+      const ai = Math.floor(rnd(s) * N), a = s.atoms[ai], tgt = Math.floor(rnd(s) * (om + 1)), cur = a.slot;
       if (tgt === cur || (cur > 0 && tgt > 0)) continue;      // only ground <-> upper hops trade energy with the reservoir
       if (tgt > 0 && rnd(s) >= ph.x) continue;                  // upward: accepted with e^(-ΔE/kT); downward: always
       const row = s.occ[tgt]; let seat = 0; while (seat < N - 1 && row[seat]) seat++;
-      s.occ[cur][a.seat] = 0; row[seat] = 1;
-      a.fromSlot = cur; a.fromSeat = a.seat; a.slot = tgt; a.seat = seat;
+      const src = s.occ[cur], top = s.counts[cur] - 1, gap = a.seat;
+      src[gap] = 0; row[seat] = ai + 1;
+      // the pile stays packed: the top atom of the tray it left drops into the gap
+      if (top > gap && src[top]) { const b = s.atoms[src[top] - 1]; src[gap] = src[top]; src[top] = 0; b.seat = gap; }
+      a.fromSlot = cur; a.fromSeat = gap; a.slot = tgt; a.seat = seat;
       a.hopT = s.t + dt * (k + 1) / Math.max(1, n);
       s.counts[cur]--; s.counts[tgt]++; s.hops++;
       if (tgt > 0) s.upHops++; else s.downHops++;
@@ -5910,7 +5917,7 @@ Kit.sim({
         }
       });
       const gs = slots[0];
-      g.region('ground state slot', rx(gs.x - 0.05, gs.y - 0.5, gs.x + gs.w + GAP + BARW + 0.05, gs.y + HB));
+      g.region('ground state slot', rx(gs.x - 0.05, gs.y - 0.5, gs.x + gs.w + GAP + BARW + 0.05, gs.y + Math.max(HB, gs.h)));
       const u1 = slots[1], uL = slots[om];
       g.region('one upper state', rx(u1.x - 0.05, u1.y, u1.x + u1.w + GAP + BARW + 0.05, u1.y + HB));
       g.region('upper level slots', rx(u1.x - 0.05, u1.y, uL.x + uL.w + GAP + BARW + 0.05, 10.2));
@@ -5923,7 +5930,7 @@ Kit.sim({
         X((XS0 + XS1) / 2), Y(10.05), { size: 13, anchor: 'c', avoid: true });
 
       // the atoms: solid dots in their seats, always on a level; a hop is a jump: the atom blinks (a fading ring) where it lands
-      const r = Math.max(2, L(DR));
+      const r = Math.max(2, L(DR * slots[0].sp / SP));
       ctx.save();
       ctx.fillStyle = g.rgba('series1', 1); ctx.strokeStyle = g.rgba('ink', 0.3); ctx.lineWidth = 0.8;
       ctx.beginPath();

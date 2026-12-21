@@ -5666,7 +5666,7 @@ const KB = 1.380649e-23, AMU = 1.66053907e-27;
 const N = 300, LX = 1, LY = 1.8, LZ = 0.7, R = 0.026, D2 = 4 * R * R;   // box in box-widths; mean free path ≈ 0.35
 const K = 1 / 640;                       // display: box-widths per second for each m/s (one factor for every setting)
 const BIN = 100, NB = 40, VMAX = 4000, YMAX = 48, WIN = 30, SNAP = 1 / 30;   // 1 s average of snapshots
-const VCOL = 1500, VV = 1500;            // speed colour scale; velocity-card half range (m/s)
+const VCOL = 1500, VV = 3000;            // speed colour scale; velocity-card half range (m/s), fixed for every setting
 const OX = 0.17, OY = 0.12, BASE = 0.035; // drawing: oblique depth offset of the back face; feet height
 const PAL = { card: { dark: '#f4f7fb', light: '#f4f7fb' }, plot: { dark: '#fbfcfe', light: '#fbfcfe' } };   // the graph card is light in every setting
 const GAS = { 4: 'helium', 16: 'methane', 18: 'steam', 20: 'neon', 28: 'nitrogen', 32: 'oxygen', 40: 'argon' };
@@ -5973,8 +5973,8 @@ Kit.sim({
       const rect = { x: area.x + (area.w - side) / 2, y: area.y + (area.h - side) / 2, w: side, h: side };
       g.rect(rect.x, rect.y, rect.w, rect.h, { fill: PAL.plot });
       const v = g.view({ x0: -VV, x1: VV, y0: -VV, y1: VV }, rect, { equal: true });
-      g.axes(v, { x: { step: 500, labels: [-1000, 0, 1000], title: 'sideways velocity (m/s)', grid: 500, decimals: 0 },
-                  y: { step: 500, labels: [-1000, 0, 1000], title: 'upward velocity (m/s)', grid: 500, decimals: 0 }, frame: 'box' });
+      g.axes(v, { x: { step: 1000, labels: [-2000, 0, 2000], title: 'sideways velocity (m/s)', grid: 1000, decimals: 0 },
+                  y: { step: 1000, labels: [-2000, 0, 2000], title: 'upward velocity (m/s)', grid: 1000, decimals: 0 }, frame: 'box' });
       const ctx = g.ctx, cols = speedColours(g), V = s.vel, r = v.rect;
       const ph = phys(p.temperature, p.mass), shown = s.t > 0 && !(kit.tutor && kit.tutor.hideCurve);
       const cx = v.x(0), cy = v.y(0), rp = v.len(ph.vp);
@@ -5984,7 +5984,7 @@ Kit.sim({
         if (Math.abs(V[3 * i + 2]) > slab) continue;
         const sp = Math.sqrt(V[3 * i] ** 2 + V[3 * i + 1] ** 2 + V[3 * i + 2] ** 2);
         ctx.fillStyle = cols[colIndex(sp)];
-        ctx.beginPath(); ctx.arc(v.x(V[3 * i]), v.y(V[3 * i + 1]), 2.6, 0, 2 * Math.PI); ctx.fill();
+        ctx.beginPath(); ctx.arc(v.x(V[3 * i]), v.y(V[3 * i + 1]), 2, 0, 2 * Math.PI); ctx.fill();
       }
       if (shown) g.circle(cx, cy, rp, { color: 'primary', width: 2 });
       ctx.restore();

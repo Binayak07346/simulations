@@ -5797,8 +5797,18 @@ function mark(s, f, kind, ph) {
     const dy = Math.abs(a.y - y); if (dy > HALF0 + 1.4) continue;
     const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = a; }
   }
-  s.events.push({ x: best ? best.x : x, y: best ? best.y : y, kind, age: 0 });
+  const bi = best ? s.atoms.indexOf(best) : -1;
+  s.events.push({ x: best ? best.x : x, y: best ? best.y : y, kind, age: 0, i: bi });
   if (s.events.length > 120) s.events.shift();
+  if (best) {
+    // the photon's energy goes into or comes out of this atom: absorbed lifts it up, a copy drops it down
+    const was = kind === 'abs' ? false : true;
+    best.up = !was;
+    // the pump and spontaneous decay keep the level shares: one atom elsewhere (not ringed) makes the opposite jump
+    const ringed = new Set(s.events.map((e) => e.i));
+    const pool = s.atoms.filter((a, j) => a.up === !was && !ringed.has(j));
+    if (pool.length) pool[Math.floor(rnd(s) * pool.length)].up = was;
+  }
 }
 
 function tick(s, p, h) {

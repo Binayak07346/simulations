@@ -5885,7 +5885,7 @@ Kit.sim({
     scene(g, s, p, q, kit) {
       const k2 = kit.k2, ctx = g.ctx, ph = phys(p.surfaces, p.mass), S = ph.S;
       const Wc = 0.9;
-      const Hguess = Math.min(1.2, Math.max(0.7, (HAND.h0 != null ? HAND.h0 : HAND.dy) + 0.15));
+      const Hguess = Math.min(1.6, Math.max(0.7, (HAND.h0 != null ? HAND.h0 : HAND.dy) + 0.15));
       // the view: crate, its arrows at these settings, the scale and the puller (at the scale's full stretch)
       const x0 = Math.min(-Wc / 2 - FS * ph.fsMax - 0.1, -Wc / 2 - 0.5);
       const y0 = Math.min(0, Hguess / 2 - FS * ph.W) - 0.32;
@@ -5925,7 +5925,7 @@ Kit.sim({
       HAND.dy = Math.max(0.4, (Y - hand[1]) / ppm);
       if (HAND.h0 == null && (A.hand_r || A.hand_l)) HAND.h0 = HAND.dy;
       const hr = HAND.h0 != null ? HAND.h0 : HAND.dy;
-      const Hc = Math.min(1.2, Math.max(0.7, hr + 0.15));
+      const Hc = Math.min(1.6, Math.max(0.7, hr + 0.15));   // tall enough that the rope is tied at the hands' height: one level rope
       const ropeY = Y - Math.min(hr, Hc - 0.06) * ppm;
       if (person && person.bbox) g.region('person pulling', person.bbox);
 
