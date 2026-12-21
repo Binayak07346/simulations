@@ -1,14 +1,17 @@
 {
  "intro": [
-  "This simulation shows a good battery and a weak battery wired together, powering a load like a starter motor.",
-  "Does the weak battery's internal resistance affect which load makes it switch from helping to being charged?"
+  "This simulation shows a good battery and a weak battery joined side by side to power one load.",
+  "If both batteries had the same emf, could the good one end up charging the weak one?"
  ],
  "settle": {
   "use": [
-   "rWeak",
+   "emfWeak",
    "loadR"
   ],
   "look": [
+   {
+    "part": "weak battery tag"
+   },
    {
     "part": "currents graph"
    },
@@ -16,13 +19,10 @@
     "part": "zero line"
    },
    {
-    "part": "weak battery tag"
-   },
-   {
     "readout": "weak"
    }
   ],
-  "note": "Changing the weak battery's internal resistance tilts its current curve, but the point where that curve crosses the zero line stays at the same load resistance."
+  "note": "With the weak battery's emf raised to match the good battery's, its tag reads delivering and its curve stays above the zero line at every load."
  },
  "tour": [
   {
@@ -30,7 +30,7 @@
    "short": "Circuit"
   },
   {
-   "say": "Here are the good battery, the weak battery and the load, each on its own branch between two junctions.",
+   "say": "Here are the good battery, the weak battery and the load they both power.",
    "marks": [
     {
      "kind": "spot",
@@ -53,67 +53,8 @@
    ]
   },
   {
-   "say": "This label adds the currents at the top junction, and this tag shows whether the weak battery delivers or is charged.",
+   "say": "Each branch has an arrow for its current, and this tag says whether the weak battery is delivering or being charged.",
    "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "part": "junction rule"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "part": "weak battery tag"
-     }
-    }
-   ]
-  },
-  {
-   "chapter": "The controls",
-   "short": "Controls"
-  },
-  {
-   "say": "This slider sets the resistance of the load on the right branch.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "loadR"
-     }
-    }
-   ]
-  },
-  {
-   "say": "These sliders set the weak battery's electromotive force and its internal resistance.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "emfWeak"
-     }
-    },
-    {
-     "kind": "spot",
-     "at": {
-      "ctl": "rWeak"
-     }
-    }
-   ]
-  },
-  {
-   "chapter": "The currents",
-   "short": "Currents"
-  },
-  {
-   "say": "When you press Play, the circuit runs, and these arrows show each branch's current and which way it flows.",
-   "marks": [
-    {
-     "kind": "spot",
-     "at": {
-      "el": "#shell-play"
-     }
-    },
     {
      "kind": "spot",
      "at": {
@@ -131,11 +72,98 @@
      "at": {
       "part": "load current"
      }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "weak battery tag"
+     }
     }
    ]
   },
   {
-   "say": "This graph plots the three currents against load resistance, and this line marks zero current.",
+   "chapter": "The controls",
+   "short": "Controls"
+  },
+  {
+   "say": "These sliders set the weak battery's emf and its internal resistance.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "ctl": "emfWeak"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "ctl": "rWeak"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "weak battery"
+     }
+    }
+   ]
+  },
+  {
+   "say": "This slider sets the resistance of the load, such as a car's starter motor.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "ctl": "loadR"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "load resistor"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "The current flow",
+   "short": "Flow"
+  },
+  {
+   "say": "When you press Play, coloured dots flow through these three branches to show each current.",
+   "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "el": "#shell-play"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "good battery"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "weak battery"
+     }
+    },
+    {
+     "kind": "spot",
+     "at": {
+      "part": "load resistor"
+     }
+    }
+   ]
+  },
+  {
+   "chapter": "The graph",
+   "short": "Graph"
+  },
+  {
+   "say": "This graph shows the three currents for every load resistance, and this line marks zero current.",
    "marks": [
     {
      "kind": "spot",
@@ -152,8 +180,14 @@
    ]
   },
   {
-   "say": "Watch whether the point where the weak battery's curve meets the zero line moves as you change its internal resistance.",
+   "say": "Watch what the weak battery's tag and its curve do when the two emfs match.",
    "marks": [
+    {
+     "kind": "spot",
+     "at": {
+      "part": "weak battery tag"
+     }
+    },
     {
      "kind": "spot",
      "at": {
@@ -167,7 +201,7 @@
    "short": "Readouts"
   },
   {
-   "say": "The readouts give each battery's current, the load current, and the voltage the three branches share.",
+   "say": "The readouts give each battery's current, the load current and the voltage they share.",
    "marks": [
     {
      "kind": "spot",
@@ -196,7 +230,7 @@
    ]
   },
   {
-   "say": "Press Play whenever you're ready, then try other loads and other weak batteries. If anything puzzles you, just ask me.",
+   "say": "Press Play whenever you're ready, then try a higher weak battery emf and other loads. If anything puzzles you, just ask me.",
    "marks": [
     {
      "kind": "spot",
@@ -221,112 +255,112 @@
    {
     "n": 1,
     "part": "intro",
-    "text": "This simulation shows a good battery and a weak battery wired together, powering a load like a starter motor.",
-    "file": "voice/01-intro-e15eeea32a8569899b9e14da32f2e379dd40975a.mp3",
-    "timing": "voice/01-intro-e15eeea32a8569899b9e14da32f2e379dd40975a.timing.json",
-    "seconds": 6.48,
-    "key": "e15eeea32a8569899b9e14da32f2e379dd40975a",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/01-intro-e15eeea32a8569899b9e14da32f2e379dd40975a.mp3"
+    "text": "This simulation shows a good battery and a weak battery joined side by side to power one load.",
+    "file": "voice/01-intro-4786746802164dfdd857b4e30313f2d0624c0854.mp3",
+    "timing": "voice/01-intro-4786746802164dfdd857b4e30313f2d0624c0854.timing.json",
+    "seconds": 5.92,
+    "key": "4786746802164dfdd857b4e30313f2d0624c0854",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/01-intro-4786746802164dfdd857b4e30313f2d0624c0854.mp3"
    },
    {
     "n": 2,
     "part": "intro",
-    "text": "Does the weak battery's internal resistance affect which load makes it switch from helping to being charged?",
-    "file": "voice/02-intro-362fdfb7199910b86e9bad8522b11516b815f313.mp3",
-    "timing": "voice/02-intro-362fdfb7199910b86e9bad8522b11516b815f313.timing.json",
-    "seconds": 6.0,
-    "key": "362fdfb7199910b86e9bad8522b11516b815f313",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/02-intro-362fdfb7199910b86e9bad8522b11516b815f313.mp3"
+    "text": "If both batteries had the same emf, could the good one end up charging the weak one?",
+    "file": "voice/02-intro-7787e8a0f14e4e3f3516369e93d8fef093e3821a.mp3",
+    "timing": "voice/02-intro-7787e8a0f14e4e3f3516369e93d8fef093e3821a.timing.json",
+    "seconds": 5.12,
+    "key": "7787e8a0f14e4e3f3516369e93d8fef093e3821a",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/02-intro-7787e8a0f14e4e3f3516369e93d8fef093e3821a.mp3"
    },
    {
     "n": 3,
     "part": "tour",
-    "text": "Here are the good battery, the weak battery and the load, each on its own branch between two junctions.",
-    "file": "voice/03-tour-cd6262999a2027ccc49965cc03e97b887f24c7d8.mp3",
-    "timing": "voice/03-tour-cd6262999a2027ccc49965cc03e97b887f24c7d8.timing.json",
-    "seconds": 6.48,
-    "key": "cd6262999a2027ccc49965cc03e97b887f24c7d8",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/03-tour-cd6262999a2027ccc49965cc03e97b887f24c7d8.mp3"
+    "text": "Here are the good battery, the weak battery and the load they both power.",
+    "file": "voice/03-tour-d682ccd8f91c510a197c67bba0dd52c27793bb22.mp3",
+    "timing": "voice/03-tour-d682ccd8f91c510a197c67bba0dd52c27793bb22.timing.json",
+    "seconds": 4.32,
+    "key": "d682ccd8f91c510a197c67bba0dd52c27793bb22",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/03-tour-d682ccd8f91c510a197c67bba0dd52c27793bb22.mp3"
    },
    {
     "n": 4,
     "part": "tour",
-    "text": "This label adds the currents at the top junction, and this tag shows whether the weak battery delivers or is charged.",
-    "file": "voice/04-tour-f499a8d12a47154feb40297f5c8c8476c612e691.mp3",
-    "timing": "voice/04-tour-f499a8d12a47154feb40297f5c8c8476c612e691.timing.json",
-    "seconds": 6.8,
-    "key": "f499a8d12a47154feb40297f5c8c8476c612e691",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/04-tour-f499a8d12a47154feb40297f5c8c8476c612e691.mp3"
+    "text": "Each branch has an arrow for its current, and this tag says whether the weak battery is delivering or being charged.",
+    "file": "voice/04-tour-d722186c67fa642f15358f0ee3eb0a0211b223e4.mp3",
+    "timing": "voice/04-tour-d722186c67fa642f15358f0ee3eb0a0211b223e4.timing.json",
+    "seconds": 6.56,
+    "key": "d722186c67fa642f15358f0ee3eb0a0211b223e4",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/04-tour-d722186c67fa642f15358f0ee3eb0a0211b223e4.mp3"
    },
    {
     "n": 5,
     "part": "tour",
-    "text": "This slider sets the resistance of the load on the right branch.",
-    "file": "voice/05-tour-ab343335dd32b58e60a91da73e2a91a5c7c76598.mp3",
-    "timing": "voice/05-tour-ab343335dd32b58e60a91da73e2a91a5c7c76598.timing.json",
-    "seconds": 3.76,
-    "key": "ab343335dd32b58e60a91da73e2a91a5c7c76598",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/05-tour-ab343335dd32b58e60a91da73e2a91a5c7c76598.mp3"
+    "text": "These sliders set the weak battery's emf and its internal resistance.",
+    "file": "voice/05-tour-548b49a8ec362684dd7ce9c684589568df5a2451.mp3",
+    "timing": "voice/05-tour-548b49a8ec362684dd7ce9c684589568df5a2451.timing.json",
+    "seconds": 4.56,
+    "key": "548b49a8ec362684dd7ce9c684589568df5a2451",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/05-tour-548b49a8ec362684dd7ce9c684589568df5a2451.mp3"
    },
    {
     "n": 6,
     "part": "tour",
-    "text": "These sliders set the weak battery's electromotive force and its internal resistance.",
-    "file": "voice/06-tour-de7df66b304188791170728c261bded1924afd22.mp3",
-    "timing": "voice/06-tour-de7df66b304188791170728c261bded1924afd22.timing.json",
-    "seconds": 5.2,
-    "key": "de7df66b304188791170728c261bded1924afd22",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/06-tour-de7df66b304188791170728c261bded1924afd22.mp3"
+    "text": "This slider sets the resistance of the load, such as a car's starter motor.",
+    "file": "voice/06-tour-4fbdc71fb776203f84b98079e1d3ed1f8096eae7.mp3",
+    "timing": "voice/06-tour-4fbdc71fb776203f84b98079e1d3ed1f8096eae7.timing.json",
+    "seconds": 4.56,
+    "key": "4fbdc71fb776203f84b98079e1d3ed1f8096eae7",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/06-tour-4fbdc71fb776203f84b98079e1d3ed1f8096eae7.mp3"
    },
    {
     "n": 7,
     "part": "tour",
-    "text": "When you press Play, the circuit runs, and these arrows show each branch's current and which way it flows.",
-    "file": "voice/07-tour-13427ba1d71536c8f3b5da74f74c7ed1081a0fbe.mp3",
-    "timing": "voice/07-tour-13427ba1d71536c8f3b5da74f74c7ed1081a0fbe.timing.json",
-    "seconds": 6.24,
-    "key": "13427ba1d71536c8f3b5da74f74c7ed1081a0fbe",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/07-tour-13427ba1d71536c8f3b5da74f74c7ed1081a0fbe.mp3"
+    "text": "When you press Play, coloured dots flow through these three branches to show each current.",
+    "file": "voice/07-tour-cf003c397c2f10d882137ce67402744e378051b2.mp3",
+    "timing": "voice/07-tour-cf003c397c2f10d882137ce67402744e378051b2.timing.json",
+    "seconds": 5.12,
+    "key": "cf003c397c2f10d882137ce67402744e378051b2",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/07-tour-cf003c397c2f10d882137ce67402744e378051b2.mp3"
    },
    {
     "n": 8,
     "part": "tour",
-    "text": "This graph plots the three currents against load resistance, and this line marks zero current.",
-    "file": "voice/08-tour-9717f9710ac47a7bfbbccea9645fa9ef517ebb41.mp3",
-    "timing": "voice/08-tour-9717f9710ac47a7bfbbccea9645fa9ef517ebb41.timing.json",
+    "text": "This graph shows the three currents for every load resistance, and this line marks zero current.",
+    "file": "voice/08-tour-0ec91f3932d698ffb58170fbb48a7a482881355d.mp3",
+    "timing": "voice/08-tour-0ec91f3932d698ffb58170fbb48a7a482881355d.timing.json",
     "seconds": 5.84,
-    "key": "9717f9710ac47a7bfbbccea9645fa9ef517ebb41",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/08-tour-9717f9710ac47a7bfbbccea9645fa9ef517ebb41.mp3"
+    "key": "0ec91f3932d698ffb58170fbb48a7a482881355d",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/08-tour-0ec91f3932d698ffb58170fbb48a7a482881355d.mp3"
    },
    {
     "n": 9,
     "part": "tour",
-    "text": "Watch whether the point where the weak battery's curve meets the zero line moves as you change its internal resistance.",
-    "file": "voice/09-tour-fc30ed6a57db6a50bcb02a973ff8cc4c3f1a00a2.mp3",
-    "timing": "voice/09-tour-fc30ed6a57db6a50bcb02a973ff8cc4c3f1a00a2.timing.json",
-    "seconds": 6.56,
-    "key": "fc30ed6a57db6a50bcb02a973ff8cc4c3f1a00a2",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/09-tour-fc30ed6a57db6a50bcb02a973ff8cc4c3f1a00a2.mp3"
+    "text": "Watch what the weak battery's tag and its curve do when the two emfs match.",
+    "file": "voice/09-tour-54f6bd2a93a00d49edc38e3b5804cbb45d494f74.mp3",
+    "timing": "voice/09-tour-54f6bd2a93a00d49edc38e3b5804cbb45d494f74.timing.json",
+    "seconds": 4.96,
+    "key": "54f6bd2a93a00d49edc38e3b5804cbb45d494f74",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/09-tour-54f6bd2a93a00d49edc38e3b5804cbb45d494f74.mp3"
    },
    {
     "n": 10,
     "part": "tour",
-    "text": "The readouts give each battery's current, the load current, and the voltage the three branches share.",
-    "file": "voice/10-tour-09f9896d24734ea1547d139a0d57fe92279239ad.mp3",
-    "timing": "voice/10-tour-09f9896d24734ea1547d139a0d57fe92279239ad.timing.json",
-    "seconds": 5.84,
-    "key": "09f9896d24734ea1547d139a0d57fe92279239ad",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/10-tour-09f9896d24734ea1547d139a0d57fe92279239ad.mp3"
+    "text": "The readouts give each battery's current, the load current and the voltage they share.",
+    "file": "voice/10-tour-789e273c30b700609115e7b5e75009ad3073fb52.mp3",
+    "timing": "voice/10-tour-789e273c30b700609115e7b5e75009ad3073fb52.timing.json",
+    "seconds": 4.96,
+    "key": "789e273c30b700609115e7b5e75009ad3073fb52",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/10-tour-789e273c30b700609115e7b5e75009ad3073fb52.mp3"
    },
    {
     "n": 11,
     "part": "tour",
-    "text": "Press Play whenever you're ready, then try other loads and other weak batteries. If anything puzzles you, just ask me.",
-    "file": "voice/11-tour-64fa7326f977792ecc07c964c31a00feef2bd9ab.mp3",
-    "timing": "voice/11-tour-64fa7326f977792ecc07c964c31a00feef2bd9ab.timing.json",
-    "seconds": 6.72,
-    "key": "64fa7326f977792ecc07c964c31a00feef2bd9ab",
-    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/11-tour-64fa7326f977792ecc07c964c31a00feef2bd9ab.mp3"
+    "text": "Press Play whenever you're ready, then try a higher weak battery emf and other loads. If anything puzzles you, just ask me.",
+    "file": "voice/11-tour-fff27502a5e8b935f65b34de04461b66f7142991.mp3",
+    "timing": "voice/11-tour-fff27502a5e8b935f65b34de04461b66f7142991.timing.json",
+    "seconds": 7.6,
+    "key": "fff27502a5e8b935f65b34de04461b66f7142991",
+    "s3_key": "simulations/b1422e29-c9bf-4c44-bd56-3e69bb1b0f51/tutor/voice/11-tour-fff27502a5e8b935f65b34de04461b66f7142991.mp3"
    }
   ]
  }
