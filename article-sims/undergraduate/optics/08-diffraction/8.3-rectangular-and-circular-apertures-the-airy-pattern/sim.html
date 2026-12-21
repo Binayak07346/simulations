@@ -6097,11 +6097,11 @@ Kit.sim({
       const tut = kit.tutor || {};
       const m = q.shownMorph, sc = q.shownLineMm, z = (1 - m) * Z1 * sc + m * sc;
       g.region('first dark point', { x: v.x(Math.min(z, HALF)) - 12, y: v.y(0) - 12, w: 24, h: 24 });
-      // a kept run: thin and faint, the same ×10 rule beyond its own first zero
+      // a kept run: thin and faint, ×10 only beyond the one drawn line (and beyond its own first zero)
       if (kit.kept && kit.kept.q) {
         const kq = kit.kept.q, km = kq.shapeName === 'rect' ? 1 : 0, ksc = kq.wavelengthNm * L_M * 1e-3 / kq.lengthMm;
         const kz = km ? ksc : Z1 * ksc;
-        const fk = (x) => { const I = profileI(km, ksc, x); return x > kz ? Math.min(1.05, 10 * I) : I; };
+        const fk = (x) => { const I = profileI(km, ksc, x); return x > Math.max(kz, z) ? Math.min(1.05, 10 * I) : I; };
         g.plot(v, fk, Object.assign({ x0: 0, x1: HALF, samplesPerPx: 2 }, kit.keptStyle || { color: 'neutral', width: 1.5, alpha: 0.6 }));
         if (g.drewKept) g.drewKept(v.rect);
       }
@@ -6112,7 +6112,7 @@ Kit.sim({
       if (!q.lightAtScreen) return;                       // the axes wait until the light reaches the screen
       const a = Math.max(0.4, q.fade);
       if (m < 0.999 && tut.slitCurve !== false) {
-        const fs = (x) => { const I = sinc2(Math.PI * x / sc); return x > sc ? Math.min(1.05, 10 * I) : I; };
+        const fs = (x) => { const I = sinc2(Math.PI * x / sc); return x > z ? Math.min(1.05, 10 * I) : I; };
         g.plot(v, fs, { x0: 0, x1: HALF, color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.75 * a * (1 - m), samplesPerPx: 2 });
         if (1.43 * sc < 18 && m < 0.5) g.label('slit, same width', v.x(1.43 * sc), v.y(0.52), { anchor: 's', size: 12, color: 'muted', avoid: true });
       }
