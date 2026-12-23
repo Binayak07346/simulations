@@ -1045,7 +1045,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Singular Value Decomposition</title>
+<title>Circles to Ellipses</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: a 2 × 2 matrix read as three moves, A = UΣVT, acting on the unit circle</h2>
+        <h2>About: the matrix with rows (4, 3) and (0, 5) read as three moves, A = UΣVᵀ, acting on the unit circle</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The plane at equal scale. The unit circle is a dashed grey ghost at the origin. The teal curve is the image of the circle after the moves applied so far. An orange arrow and a green arrow run from the origin, and a shaded unit tile with an F sits at the origin. Every point of all of them is carried through the same moves. The names of the three moves sit at the top, with the current one in colour.</dd>
-  <dt>Controls</dt><dd>Which matrix picks the rows (4, 3), (0, 5) or (2, 2), (1, −1). Moves applied, 0 to 3, jumps straight to that stage. ▶ Play starts again from the circle and runs the moves one at a time, up to the chosen number.</dd>
-  <dt>Measured</dt><dd>Each drawn point is M x, where M is the exact product of the moves applied so far, built from the decomposition A = UΣV<sup>T</sup>. The arrow lengths in the Readouts are |M v<sub>1</sub>| and |M v<sub>2</sub>|.</dd>
+  <dt>On screen</dt><dd>Equal-scale axes with a light grid. In thin grey: the unit circle and its two perpendicular arrows (1, 2)/√5 and (−2, 1)/√5, which never move. In colour: the circle's current image (teal), the image of the first grey arrow (warm), the image of the second (cool) and the image of the unit-square F tile. The current move is named at the top.</dd>
+  <dt>Controls</dt><dd>Moves applied carries the coloured copy through the three moves: 0 to 1 is the turn Vᵀ (clockwise through 63.43°), 1 to 2 the stretch Σ along the axes (up to 6.32 across and 3.16 up), 2 to 3 the turn U (counterclockwise through 45°). At 3 the coloured copy is the image under A itself.</dd>
+  <dt>Measured</dt><dd>Both arrow lengths are the exact lengths of M(t)v₁ and M(t)v₂. Inside a move the stretch factors and angles change at an even rate; only the ends of each move are the factors of A = UΣVᵀ.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,7 +1840,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Singular Value Decomposition</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
+      <div class="phys-title"><div class="phys-title-row"><h2>Circles to Ellipses</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
       <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
@@ -1848,40 +1848,41 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">Every 2 × 2 matrix can be read as three moves in a row. This sim applies them one at a time to the unit circle, two arrows and an F tile, so you can see what each move does.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How each of the three moves in A = UΣV<sup>T</sup> acts on the unit circle</li><li>Which input arrows end up on the axes of the final curve, and why</li><li>What a negative determinant changes in the three moves</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed grey circle</b> the unit circle, left in place at every stage</li><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal curve</b> the image of the unit circle after the moves applied so far</li><li><span class="ps-chip" style="border-color:#c97a00"></span><b>Orange arrow</b> the input v<sub>1</sub>, carried through the same moves</li><li><span class="ps-chip" style="border-color:#00825a"></span><b>Green arrow</b> the input v<sub>2</sub>, carried through the same moves</li></ul></div></div>
+<p class="lede">Any 2 × 2 matrix can be read as three moves: a turn, a stretch along the axes and another turn. This sim carries the unit circle, two perpendicular arrows and an F tile through those moves for the matrix with rows (4, 3) and (0, 5).</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How each of the three moves changes the unit circle, its two arrows and the F tile</li><li>Which two inputs land on the long and short axes of the circle's image</li><li>Where the matrix's columns sit relative to those axes</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#5b6b80"></span><b>Thin grey circle and arrows</b> the unit circle and the inputs v₁ = (1, 2)/√5 and v₂ = (−2, 1)/√5; they never move</li><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal curve</b> the image of the unit circle after the moves applied so far</li><li><span class="ps-chip" style="border-color:#c97a00"></span><b>Warm arrow</b> the image of v₁</li><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Cool arrow</b> the image of v₂</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Which matrix</b></td><td>Picks the matrix by its two rows; the picture starts again.</td><td>(4, 3), (0, 5) / (2, 2), (1, −1)<br><small>opens on (4, 3), (0, 5)</small></td><td><button type="button" class="ps-loc" data-locate="#box-matrix" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Moves applied</b></td><td>Steps through the three moves, 0 to 3; dragging jumps straight there.</td><td>0 to 3<br><small>opens at 2</small></td><td><button type="button" class="ps-loc" data-locate="#box-moves" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Moves applied</b></td><td>Drag from 0 to 3: first a turn, then a stretch along the axes, then a second turn.</td><td>0.00 to 3.00<br><small>opens at 1.50</small></td><td><button type="button" class="ps-loc" data-locate="#box-moves" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: Warm arrow length.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Three moves">
-<div class="ps-h"><span class="ps-no">03</span><h3>The stretch alone makes the ellipse</h3></div>
-<p class="ps-p">A product acts from the right, so A = UΣV<sup>T</sup> moves the plane by V<sup>T</sup> first, then Σ, then U. V<sup>T</sup> is a turn, and it lays the inputs v<sub>1</sub> and v<sub>2</sub> along the x and y axes. A turn sends the unit circle onto itself, so only the arrows and the F show that it happened.</p>
-<p class="ps-p">Σ = diag(σ<sub>1</sub>, σ<sub>2</sub>) stretches by σ<sub>1</sub> along x and σ<sub>2</sub> along y. A point (y<sub>1</sub>, y<sub>2</sub>) of the circle goes to (σ<sub>1</sub>y<sub>1</sub>, σ<sub>2</sub>y<sub>2</sub>), so the curve becomes an exact upright ellipse whose half-axes are the images of v<sub>1</sub> and v<sub>2</sub>. U is a turn or a flip. It moves the ellipse rigidly, so the final curve is still an ellipse, and its axes lie along Av<sub>1</sub> and Av<sub>2</sub>, not along the columns of A.</p>
-<div class="board"><div class="ps-eq" data-tex="A = U\,\Sigma\,V^{\mathrm{T}}" data-display></div><div class="cap">Read right to left: a turn, a stretch along the axes, then a turn or a flip.</div></div>
-<div class="board"><div class="ps-eq" data-tex="\frac{w_1^2}{\sigma_1^2}+\frac{w_2^2}{\sigma_2^2}=y_1^2+y_2^2=1" data-display></div><div class="cap">After the stretch, the circle is an upright ellipse with half-axes σ<sub>1</sub> and σ<sub>2</sub>.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Runs the first two moves of the matrix with rows (4, 3), (0, 5), starting from the circle.<span class="ps-watch">Watch for: the circle opening into an upright ellipse, with the two arrows as its half-axes.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Orange arrow length=#ro-orange|Green arrow length=#ro-green">▶ Show me in the sim</button></div>
+<section class="ps-sec" data-short="Turn, stretch, turn">
+<div class="ps-h"><span class="ps-no">03</span><h3>The first turn chooses which arrows become the ellipse's axes</h3></div>
+<p class="ps-p">Read A = UΣVᵀ from the right. Vᵀ has the rows v₁ and v₂, so it turns the plane clockwise through 63.43° and lays v₁ on the x axis and v₂ on the y axis.</p>
+<p class="ps-p">Σ then stretches by σ₁ = √40 ≈ 6.32 across and σ₂ = √10 ≈ 3.16 up. The two arrows lying on the axes become the half-axes of a flat ellipse. Last, U turns everything 45° counterclockwise, so the half-axes end along u₁ = (1, 1)/√2 and u₂ = (−1, 1)/√2.</p>
+<p class="ps-p">The F tile's sides end on the columns (4, 0) and (3, 5). They are not perpendicular and lie on neither axis of the ellipse.</p>
+<div class="board"><div class="ps-eq" data-tex="\begin{bmatrix}4&amp;3\\0&amp;5\end{bmatrix}=\frac{1}{\sqrt2}\begin{bmatrix}1&amp;-1\\1&amp;1\end{bmatrix}\begin{bmatrix}\sqrt{40}&amp;0\\0&amp;\sqrt{10}\end{bmatrix}\frac{1}{\sqrt5}\begin{bmatrix}1&amp;2\\-2&amp;1\end{bmatrix}" data-display></div><div class="cap">A = UΣVᵀ: turn, then stretch, then turn, acting from the right.</div></div>
+<div class="board"><div class="ps-eq" data-tex="A\mathbf v_i=\sigma_i\,\mathbf u_i" data-display></div><div class="cap">Each input vᵢ lands on the ellipse's axis uᵢ, σᵢ from the origin.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Applies all three moves.<span class="ps-watch">Watch for: the warm and cool arrows lying along the finished ellipse's long and short axes.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Warm arrow length=#ro-long|Cool arrow length=#ro-short">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Principal component analysis reads the axes of a data cloud's ellipse from the SVD of the data matrix.</li><li>Engineers judge how sensitive a linear system is by its condition number σ<sub>1</sub>/σ<sub>2</sub>, the ellipse's axis ratio.</li><li>In continuum mechanics, the polar decomposition splits a deformation into a pure stretch and a rotation.</li></ul>
+<ul class="pts"><li>Principal component analysis reads the long axis of a data cloud's ellipse.</li><li>Image compression keeps a matrix's largest singular values and drops the rest.</li><li>In continuum mechanics, a deformation's principal stretches are its singular values.</li></ul>
 </section>
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Every 2 × 2 matrix is a turn, a stretch along the axes, then a turn or a flip. The stretch makes the ellipse.</div>
-<ul class="pts"><li>The first turn V<sup>T</sup> lays v<sub>1</sub> and v<sub>2</sub> on the axes; the circle itself looks unchanged.</li><li>The stretch Σ makes an upright ellipse with half-axes σ<sub>1</sub> and σ<sub>2</sub>.</li><li>The last move U only carries the ellipse, so its axes lie along Av<sub>1</sub> and Av<sub>2</sub>.</li><li>A negative determinant shows up as a flip: the F reads backward.</li></ul>
+<div class="ps-key"><b>In one line.</b> A matrix is a turn, a stretch along the axes and a turn, so it sends the unit circle to an ellipse with half-axes σᵢ along uᵢ.</div>
+<ul class="pts"><li>The first turn lays v₁ and v₂ on the axes.</li><li>The stretch makes them half-axes of lengths σ₁ and σ₂.</li><li>The last turn sets the ellipse's tilt; the columns ride along off its axes.</li></ul>
 <h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“The long axis of the image lies along a column of A.”</span>The columns are the images of e<sub>1</sub> and e<sub>2</sub>. The axes are the images of v<sub>1</sub> and v<sub>2</sub>.</li><li><span>“A general matrix twists the circle into a lopsided egg.”</span>After the stretch it is an exact ellipse, and a turn or a flip cannot spoil that.</li></ul>
+<ul class="ps-myth"><li><span>“The ellipse's axes are the images of the x and y axes.”</span>Those images are the columns (4, 0) and (3, 5), which are not even perpendicular; the axes are Av₁ and Av₂.</li></ul>
 <h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Pick the second matrix, stop at 2 moves and read both half-axes on the grid.</li><li>Step Moves applied from 0 to 3 and note at which move the F starts reading backward.</li></ul>
+<ul class="pts"><li>Stop at 1 and check that both coloured arrows lie on the axes.</li><li>Drag from 2 to 3 and follow the F tile's two sides.</li></ul>
 </section>
 </article>
     </div>
@@ -1900,7 +1901,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Singular Value Decomposition</div>
+    <div class="shell-title">Circles to Ellipses</div>
     <div class="shell-group" hidden>
       
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
@@ -1908,22 +1909,16 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
-        <label style="font-size:11px;">Speed</label>
-        <select id="shell-speed" class="shell-select">
-          <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option>
-          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
-        </select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
-        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-plane">
-  <div class="plot-title">Unit circle and its image<span class="plot-inline">x ↦ Mx, M = the moves applied so far</span></div>
+  <div class="plot-title">The unit circle and its image<span class="plot-inline">M(t) applied to the unit circle, v₁, v₂ and the F tile</span></div>
   <div class="kit-stage" id="stage-plane"><canvas id="plane"></canvas></div>
 </div>
 
@@ -1936,13 +1931,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div id="aside-controls" class="aside-zone"><div class="shell-panel" id="panel-controls">
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
-<div class="ctrl-box" id="box-matrix">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Which matrix</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Which matrix" data-kit-seg="matrix"><button type="button" class="kit-seg-btn active" id="p-matrix--A" aria-label="Which matrix: (4, 3), (0, 5)" data-value="A" role="radio" aria-checked="true">(4, 3), (0, 5)</button><button type="button" class="kit-seg-btn" id="p-matrix--E" aria-label="Which matrix: (2, 2), (1, −1)" data-value="E" role="radio" aria-checked="false">(2, 2), (1, −1)</button></div>
-</div>
 <div class="ctrl-box ctrl-box--slider" id="box-moves">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Moves applied</span><span class="slider-val" id="p-moves-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-moves" min="0" max="3" step="1" value="2" aria-label="Moves applied"></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-moves" min="0" max="3" step="0.01" value="1.5" aria-label="Moves applied"></div>
   <div class="control-range"><span id="p-moves-min">0</span><span id="p-moves-max">3</span></div>
 </div>
 
@@ -1953,8 +1944,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-orange"><span class="stat-label"><span>Orange arrow length</span></span><span class="stat-value highlight" id="ro-orange">—</span></div>
-<div class="stat-row" id="row-green"><span class="stat-label"><span>Green arrow length</span></span><span class="stat-value" id="ro-green">—</span></div>
+<div class="stat-row" id="row-long"><span class="stat-label"><span>Warm arrow length</span></span><span class="stat-value highlight" id="ro-long">—</span></div>
+<div class="stat-row" id="row-short"><span class="stat-label"><span>Cool arrow length</span></span><span class="stat-value" id="ro-short">—</span></div>
 </div></div>
 </div></div>
 
@@ -5469,230 +5460,167 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Singular Value Decomposition","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"matrix","type":"segmented","label":"Which matrix","default":"A","options":[{"value":"A","label":"(4, 3), (0, 5)"},{"value":"E","label":"(2, 2), (1, −1)"}],"help":"Picks the matrix by its two rows; the picture starts again.","group":"The matrix","info":"Chooses which matrix the moves build","domId":"p-matrix"},{"id":"moves","type":"slider","label":"Moves applied","quantity":"Number of moves","min":0,"max":3,"step":1,"default":2,"decimals":0,"unit":"","help":"Steps through the three moves, 0 to 3; dragging jumps straight there.","group":"The moves","info":"Sets how many of the moves act","domId":"p-moves"}],"readouts":[{"id":"orange","label":"Orange arrow length","key":"orangeLen","decimals":2,"unit":"","highlight":true,"from":5,"domId":"ro-orange","rowId":"row-orange"},{"id":"green","label":"Green arrow length","key":"greenLen","decimals":2,"unit":"","from":5,"domId":"ro-green","rowId":"row-green"}],"buttons":[],"keys":{},"canvases":[{"id":"plane","aspect":null}],"stage":[],"steps":[{"set":{"matrix":"A","moves":0},"restart":true,"pause":true},{"set":{"matrix":"A","moves":0},"restart":true,"pause":true},{"set":{"matrix":"A","moves":0},"pause":true,"try":["moves","play"]},{"set":{"matrix":"A","moves":1},"restart":true,"pause":true},{"set":{"matrix":"A","moves":1},"restart":true,"pause":true},{"set":{"matrix":"A","moves":1},"pause":true,"try":["moves","play"]},{"set":{"matrix":"A","moves":3},"restart":true,"pause":true},{"set":{"matrix":"E","moves":3},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"axisLines","type":"toggle","default":false,"what":"Draws dashed lines along the long and short axes of the teal curve"}],"keep":{"canvas":"plane","readouts":["orange"]},"parts":[{"name":"x axis","label":"x axis","what":"The horizontal axis of the plane, drawn at the same scale as the y axis."},{"name":"y axis","label":"y axis","what":"The vertical axis of the plane, drawn at the same scale as the x axis."},{"name":"unit circle","label":"unit circle","what":"A thin grey ghost of the original radius-one circle, kept at the origin for comparison."},{"name":"image of the circle","label":"teal curve","what":"The teal curve showing where the unit circle has been carried by the moves applied so far."},{"name":"F tile","label":"F tile","what":"A shaded unit square with a letter F that reveals turns and flips the circle alone hides."},{"name":"orange arrow","label":"orange arrow","what":"An arrow from the origin starting along one special direction and becoming the ellipse's long half-axis."},{"name":"green arrow","label":"green arrow","what":"An arrow perpendicular to the orange one, starting along the other special direction and becoming the short half-axis."},{"name":"move names","label":"move names","what":"The label 'turn · stretch · turn' or 'flip', highlighting the move in progress or just finished."}],"state":[{"key":"stagePos","meaning":"continuous progress through the three moves, including partway through a move","unit":""},{"key":"stage","meaning":"number of moves applied, as set on the slider","unit":""},{"key":"moveInProgress","meaning":"which move is currently animating (0 if none)","unit":""},{"key":"movesDone","meaning":"number of moves completed during the current play","unit":""},{"key":"runEnded","meaning":"whether the play run has finished","unit":""},{"key":"runStarted","meaning":"whether a play run has been started","unit":""},{"key":"orangeLen","meaning":"length of the orange arrow","unit":""},{"key":"greenLen","meaning":"length of the green arrow","unit":""},{"key":"orangeAngleDeg","meaning":"direction of the orange arrow measured from the x axis","unit":"deg"},{"key":"greenAngleDeg","meaning":"direction of the green arrow measured from the x axis","unit":"deg"},{"key":"angleBetweenDeg","meaning":"angle between the orange and green arrows","unit":"deg"},{"key":"arrowsOnAxes","meaning":"whether the two arrows lie along the x and y axes","unit":""},{"key":"curveIsCircle","meaning":"whether the teal curve is still a circle","unit":""},{"key":"curveLongHalf","meaning":"long half-axis length of the teal curve","unit":""},{"key":"curveShortHalf","meaning":"short half-axis length of the blue curve","unit":""},{"key":"curveLongAxisDeg","meaning":"direction of the curve's long axis measured from the x axis","unit":"deg"},{"key":"longAxisOnOrange","meaning":"whether the curve's long axis lies along the orange arrow","unit":""},{"key":"tileArea","meaning":"area of the F tile (starts at 1)","unit":""},{"key":"tileBackward","meaning":"whether the F reads backward (flipped)","unit":""},{"key":"col1x","meaning":"x coordinate of where the first basis arrow (1, 0) has landed","unit":""},{"key":"col1y","meaning":"y coordinate of where the first basis arrow (1, 0) has landed","unit":""},{"key":"col2x","meaning":"x coordinate of where the second basis arrow (0, 1) has landed","unit":""},{"key":"col2y","meaning":"y coordinate of where the second basis arrow (0, 1) has landed","unit":""},{"key":"sigma1","meaning":"larger stretch factor (long half-axis of the final ellipse)","unit":""},{"key":"sigma2","meaning":"smaller stretch factor (short half-axis of the final ellipse)","unit":""},{"key":"firstTurnDeg","meaning":"size of the first turn (clockwise)","unit":"deg"},{"key":"lastTurnDeg","meaning":"size of the last turn (counterclockwise), when the last move is a turn","unit":"deg"},{"key":"lastMove","meaning":"kind of the last move: turn or flip","unit":""},{"key":"matrixDet","meaning":"determinant of the chosen matrix (area scale factor, negative means flip)","unit":""}]};
-// The maths: A = U Σ V^T for a 2 × 2 matrix, read as three moves. ONE set of functions feeds derive() and the painter.
-const MATS = { A: [[4, 3], [0, 5]], E: [[2, 2], [1, -1]] };
-// the half-width and half-height each matrix's moves reach (ellipse, tile corners at every stage), with a margin
-const NEED = { A: { x: 9.2, y: 6.4, grid: 1 }, E: { x: 4.5, y: 3.2, grid: 0.5 } };
-const HOLD0 = 0.2, MOVE = 1.8, GAP = 0.4;          // sim seconds: a pause on the circle, each move, the pause between moves
-const RATE = 2;                                    // sim seconds per paced second: at the page's 0.5x each move takes about 1.8 s of wall time
-const I2 = [[1, 0], [0, 1]];
-const DEG = 180 / Math.PI;
+window.__SIM_MANIFEST = {"title":"Circles to Ellipses","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"moves","type":"slider","label":"Moves applied","quantity":"Moves applied","min":0,"max":3,"step":0.01,"default":1.5,"decimals":2,"unit":"","group":"The three moves","info":"Carries the circle through turn, stretch, turn","help":"Drag from 0 to 3: first a turn, then a stretch along the axes, then a second turn.","domId":"p-moves"}],"readouts":[{"id":"long","label":"Warm arrow length","key":"longLen","decimals":2,"highlight":true,"domId":"ro-long","rowId":"row-long"},{"id":"short","label":"Cool arrow length","key":"shortLen","decimals":2,"from":2,"domId":"ro-short","rowId":"row-short"}],"buttons":[],"keys":{},"canvases":[{"id":"plane","aspect":null}],"stage":[],"steps":[{"set":{"moves":0},"restart":true},{"set":{"moves":0},"restart":true},{"set":{"moves":0},"try":["moves"]},{"set":{"moves":2}},{"set":{"moves":2},"restart":true},{"set":{"moves":2},"try":["moves"]},{"set":{"moves":3}},{"set":{"moves":3}}],"audit":null,"tutor":[{"id":"columns","type":"toggle","default":false,"what":"Shows A's columns (4, 0) and (3, 5) as faint dashed lines from the origin"},{"id":"ellipseAxes","type":"toggle","default":false,"what":"Shows dashed lines through the origin along the current image's two axes"}],"parts":[{"name":"unit circle","label":"unit circle","what":"Thin grey outline of radius one at the origin: the fixed starting shape before any move is applied."},{"name":"starting arrows","label":"starting arrows","what":"Two faint grey perpendicular unit arrows along (1, 2)/√5 and (−2, 1)/√5 that stay put for comparison."},{"name":"F tile","label":"F tile","what":"Small coloured F letter carried by every move, so turns and stretches show where a circle alone hides them."},{"name":"image of the circle","label":"image of the circle","what":"Coloured outline of the unit circle after the moves applied so far, swelling into an oval, then an ellipse."},{"name":"warm arrow","label":"warm arrow","what":"Thick warm arrow, the moving copy of (1, 2)/√5, carried through every move."},{"name":"cool arrow","label":"cool arrow","what":"Thick cool arrow, the moving copy of (−2, 1)/√5, carried through every move."},{"name":"move label","label":"move label","what":"Text fixed at the top naming the current stage: first turn, stretch along the axes, or second turn."}],"state":[{"key":"moves","meaning":"slider position: how many of the three moves are applied","unit":""},{"key":"moveIndex","meaning":"number of the current move (0 before any move, then 1 to 3)","unit":""},{"key":"moveName","meaning":"name of the current move shown in the label","unit":""},{"key":"longLen","meaning":"length of the long (warm) arrow","unit":""},{"key":"shortLen","meaning":"length of the short (cool) arrow","unit":""},{"key":"longTipX","meaning":"x coordinate of the long arrow's tip","unit":""},{"key":"longTipY","meaning":"y coordinate of the long arrow's tip","unit":""},{"key":"shortTipX","meaning":"x coordinate of the short arrow's tip","unit":""},{"key":"shortTipY","meaning":"y coordinate of the short arrow's tip","unit":""},{"key":"longAngleDeg","meaning":"direction angle of the long arrow from the positive x axis","unit":"degrees"},{"key":"shortAngleDeg","meaning":"direction angle of the short arrow from the positive x axis","unit":"degrees"},{"key":"sideOneEndX","meaning":"x coordinate of the end of the F's first side","unit":""},{"key":"sideOneEndY","meaning":"y coordinate of the end of the F's first side","unit":""},{"key":"sideTwoEndX","meaning":"x coordinate of the end of the F's second side","unit":""},{"key":"sideTwoEndY","meaning":"y coordinate of the end of the F's second side","unit":""},{"key":"sidesAngleDeg","meaning":"angle between the F's two sides","unit":"degrees"},{"key":"areaFactor","meaning":"factor by which the shape's area has been scaled","unit":""},{"key":"arrowsOnAxes","meaning":"whether the two arrows lie along the coordinate axes","unit":""},{"key":"finished","meaning":"whether all three moves are fully applied","unit":""}]};
+// The matrix A = [[4, 3], [0, 5]] = U Σ Vᵀ, exact. One function, phys(t), feeds derive() and the painter.
+const SQ5 = Math.sqrt(5);
+const SIG1 = Math.sqrt(40), SIG2 = Math.sqrt(10);       // singular values 6.325, 3.162
+const TURN1 = Math.atan2(2, 1);                         // 63.43°: Vᵀ turns clockwise by this
+const TURN2 = Math.PI / 4;                              // 45°: U turns counterclockwise by this
+const V1 = [1 / SQ5, 2 / SQ5], V2 = [-2 / SQ5, 1 / SQ5];
+// the F glyph inside the unit-square tile (unit coordinates)
+const F_GLYPH = [[0.22, 0.14], [0.40, 0.14], [0.40, 0.44], [0.66, 0.44], [0.66, 0.58], [0.40, 0.58],
+                 [0.40, 0.70], [0.78, 0.70], [0.78, 0.86], [0.22, 0.86]];
 
-const mul = (P, Q) => [[P[0][0] * Q[0][0] + P[0][1] * Q[1][0], P[0][0] * Q[0][1] + P[0][1] * Q[1][1]],
-                       [P[1][0] * Q[0][0] + P[1][1] * Q[1][0], P[1][0] * Q[0][1] + P[1][1] * Q[1][1]]];
-const rot = (a) => [[Math.cos(a), -Math.sin(a)], [Math.sin(a), Math.cos(a)]];
-const diag = (a, b) => [[a, 0], [0, b]];
-const app = (M, x, y) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
-const det = (M) => M[0][0] * M[1][1] - M[0][1] * M[1][0];
+function rot(a) { const c = Math.cos(a), s = Math.sin(a); return [[c, -s], [s, c]]; }
+function mul(A, B) {
+  return [[A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]],
+          [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]];
+}
+function apply(M, w) { return [M[0][0] * w[0] + M[0][1] * w[1], M[1][0] * w[0] + M[1][1] * w[1]]; }
 
-// SVD of a 2 × 2 matrix: v1 is the top eigenvector of M^T M, v2 = v1 turned +90°, u_i = M v_i / σ_i.
-function svd2(M) {
-  const a = M[0][0], b = M[0][1], c = M[1][0], d = M[1][1];
-  const p = a * a + c * c, q = a * b + c * d, r = b * b + d * d;
-  const phi = 0.5 * Math.atan2(2 * q, p - r);
-  const v1 = [Math.cos(phi), Math.sin(phi)], v2 = [-Math.sin(phi), Math.cos(phi)];
-  const w1 = app(M, v1[0], v1[1]), w2 = app(M, v2[0], v2[1]);
-  const s1 = Math.hypot(w1[0], w1[1]), s2 = Math.hypot(w2[0], w2[1]);
-  const u1 = s1 > 1e-12 ? [w1[0] / s1, w1[1] / s1] : [1, 0];
-  const u2 = s2 > 1e-12 ? [w2[0] / s2, w2[1] / s2] : [-u1[1], u1[0]];
-  const flip = u1[0] * u2[1] - u1[1] * u2[0] < 0;
-  return { phi, v1, v2, s1, s2, u1, u2, flip, alpha: Math.atan2(u1[1], u1[0]) };
+// M(t): 0..1 the turn Vᵀ, 1..2 the stretch Σ, 2..3 the turn U; M(1) = Vᵀ, M(2) = ΣVᵀ, M(3) = A exactly.
+function moveMatrix(t) {
+  t = Math.min(3, Math.max(0, t));
+  if (t <= 1) return rot(-TURN1 * t);
+  const VT = rot(-TURN1);
+  if (t <= 2) { const s = t - 1; return mul([[1 + s * (SIG1 - 1), 0], [0, 1 + s * (SIG2 - 1)]], VT); }
+  const s = t - 2;
+  return mul(rot(TURN2 * s), mul([[SIG1, 0], [0, SIG2]], VT));
 }
 
-// The decomposition of each matrix: V^T = turn by −φ, Σ = diag(σ1, σ2), U = turn by α (or turn·flip when det < 0).
-const DEC = {};
-function decomp(key) {
-  if (!DEC[key]) {
-    const d = svd2(MATS[key]);
-    d.M1 = rot(-d.phi);
-    d.M2 = mul(diag(d.s1, d.s2), d.M1);
-    d.U = d.flip ? mul(rot(d.alpha), diag(1, -1)) : rot(d.alpha);
-    d.M3 = mul(d.U, d.M2);                       // equals the matrix itself
-    DEC[key] = d;
-  }
-  return DEC[key];
+function phys(tIn) {
+  const t = Math.min(3, Math.max(0, tIn));
+  const M = moveMatrix(t);
+  const L = apply(M, V1), S = apply(M, V2), c1 = apply(M, [1, 0]), c2 = apply(M, [0, 1]);
+  const idx = t <= 1 ? 1 : t <= 2 ? 2 : 3;
+  const before = t < 0.005;
+  const deg = (w) => Math.atan2(w[1], w[0]) * 180 / Math.PI;
+  const cross = c1[0] * c2[1] - c1[1] * c2[0], dot = c1[0] * c2[0] + c1[1] * c2[1];
+  return {
+    M,
+    moves: t,
+    moveIndex: before ? 0 : idx,
+    moveName: before ? 'Before the moves' : 'Move ' + idx + ' of 3: ' + (idx === 2 ? 'stretch' : 'turn'),
+    longLen: Math.hypot(L[0], L[1]), shortLen: Math.hypot(S[0], S[1]),
+    longTipX: L[0], longTipY: L[1], shortTipX: S[0], shortTipY: S[1],
+    longAngleDeg: deg(L), shortAngleDeg: deg(S),
+    sideOneEndX: c1[0], sideOneEndY: c1[1], sideTwoEndX: c2[0], sideTwoEndY: c2[1],
+    sidesAngleDeg: Math.atan2(Math.abs(cross), dot) * 180 / Math.PI,
+    areaFactor: M[0][0] * M[1][1] - M[0][1] * M[1][0],
+    arrowsOnAxes: Math.abs(L[1]) < 1e-3 && L[0] > 0 && Math.abs(S[0]) < 1e-3 && S[1] > 0,
+    finished: t >= 2.999,
+  };
 }
-
-// The product of the moves at stage position pos ∈ [0, 3]: whole moves, then the move in progress at fraction f.
-function partial(key, pos) {
-  const d = decomp(key);
-  const P = Math.max(0, Math.min(3, pos));
-  const k = Math.min(2, Math.floor(P)), f = P - k;
-  const base = [I2, d.M1, d.M2][k];
-  let S;
-  if (k === 0) S = rot(-f * d.phi);                                           // the turn V^T, a true rotation
-  else if (k === 1) S = diag(1 + (d.s1 - 1) * f, 1 + (d.s2 - 1) * f);         // the stretch Σ
-  else S = d.flip ? mul(rot(f * d.alpha), diag(1, 1 - 2 * f)) : rot(f * d.alpha);   // U: a turn, or a flip through the x axis
-  return mul(S, base);
-}
-
-// Play's timeline: hold on the circle, then each move in turn with a short pause between, up to n moves.
-function timeline(t, n) {
-  if (n <= 0) return { pos: 0, done: t >= HOLD0, moving: -1 };
-  const u = t - HOLD0;
-  if (u < 0) return { pos: 0, done: false, moving: -1 };
-  for (let i = 0; i < n; i++) {
-    const a = i * (MOVE + GAP);
-    if (u < a + MOVE) { const f = Math.max(0, (u - a) / MOVE); return { pos: i + f * f * (3 - 2 * f), done: false, moving: i }; }
-    if (i < n - 1 && u < a + MOVE + GAP) return { pos: i + 1, done: false, moving: -1 };
-  }
-  return { pos: n, done: true, moving: -1 };
-}
-
-const nMoves = (p) => Math.max(0, Math.min(3, Math.round(p.moves)));
-const nowT = (s, p) => (s.started ? timeline(s.t, nMoves(p)) : { pos: nMoves(p), done: false, moving: -1 });
 
 function bbox(pts, pad) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-  const w = Math.max(16, x1 - x0 + 2 * pad), h = Math.max(16, y1 - y0 + 2 * pad);
-  return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
+  for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
 }
 
 Kit.sim({
-  state() { return { t: 0, started: false, ended: false, movesDone: 0 }; },
-
-  advance(s, p, dt, kit) {
-    s.started = true;                               // Play always begins from the untouched circle
-    s.t += dt * RATE;
-    const T = timeline(s.t, nMoves(p));
-    s.movesDone = Math.max(s.movesDone, Math.floor(T.pos + 1e-9));
-    if (T.done) { s.ended = true; kit.pause(); }   // the chosen number of moves is reached: hold the last frame
-  },
+  state() { return {}; },
 
   onParam() { return 'restart'; },
 
-  formatParam(id, v) {
-    if (id === 'moves') { const n = Math.round(v); return n === 1 ? '1 move' : n + ' moves'; }
-    return undefined;
-  },
-
   derive(s, p) {
-    const d = decomp(p.matrix);
-    const T = nowT(s, p);
-    const M = partial(p.matrix, T.pos);
-    const o = app(M, d.v1[0], d.v1[1]), gr = app(M, d.v2[0], d.v2[1]);
-    const oL = Math.hypot(o[0], o[1]), gL = Math.hypot(gr[0], gr[1]);
-    const cur = svd2(M);
-    const isCircle = Math.abs(cur.s1 - cur.s2) < 1e-6;
-    const between = oL > 1e-9 && gL > 1e-9 ? Math.acos(Math.max(-1, Math.min(1, (o[0] * gr[0] + o[1] * gr[1]) / (oL * gL)))) * DEG : 0;
-    const c1 = app(M, 1, 0), c2 = app(M, 0, 1);
-    const A = MATS[p.matrix];
-    return {
-      stagePos: T.pos,
-      stage: Math.floor(T.pos + 1e-9),
-      moveInProgress: T.moving + 1,                // 0 when no move is running
-      movesDone: s.movesDone,
-      runEnded: s.ended,
-      runStarted: s.started,
-      orangeLen: oL,
-      greenLen: gL,
-      orangeAngleDeg: Math.atan2(o[1], o[0]) * DEG,
-      greenAngleDeg: Math.atan2(gr[1], gr[0]) * DEG,
-      angleBetweenDeg: between,
-      arrowsOnAxes: Math.abs(o[1]) < 1e-6 && Math.abs(gr[0]) < 1e-6,
-      curveIsCircle: isCircle,
-      curveLongHalf: cur.s1,
-      curveShortHalf: cur.s2,
-      curveLongAxisDeg: isCircle ? 0 : ((Math.atan2(cur.u1[1], cur.u1[0]) * DEG) % 180 + 180) % 180,
-      longAxisOnOrange: !isCircle && oL > 1e-9 && Math.abs(cur.u1[0] * o[1] - cur.u1[1] * o[0]) / oL < 0.01,
-      tileArea: Math.abs(det(M)),
-      tileBackward: det(M) < -1e-9,
-      col1x: c1[0], col1y: c1[1], col2x: c2[0], col2y: c2[1],
-      sigma1: d.s1, sigma2: d.s2,
-      firstTurnDeg: d.phi * DEG,
-      lastTurnDeg: d.alpha * DEG,
-      lastMove: d.flip ? 'flip' : 'turn',
-      matrixDet: det(A),
-    };
+    const r = phys(p.moves);
+    const out = {};
+    for (const k in r) if (k !== 'M') out[k] = r[k];
+    return out;
   },
 
   paint: {
     plane(g, s, p, q, kit) {
-      const d = decomp(p.matrix);
-      const T = nowT(s, p);
-      const M = partial(p.matrix, T.pos);
+      const tut = kit.tutor || {};
+      // fixed axes from the envelope of every move: the ellipse reaches x = ±√40 and y = ±5, the F tile's far corner (3√2·√2, 0) ≈ 8.49 at move 2
+      const v = g.view({ x0: -7.2, x1: 9.4, y0: -5.8, y1: 5.8 }, g.inset(null, 44, 24, 44, 56), { equal: true });
+      g.axes(v, {
+        x: { step: 1, labels: [-6, -4, -2, 0, 2, 4, 6, 8], title: 'x', grid: 1, decimals: 0 },
+        y: { step: 1, labels: [-4, -2, 0, 2, 4], title: 'y', grid: 1, decimals: 0 },
+        frame: 'box',
+      });
+      // the axes through the origin: plain lines, their numbers on the plot's edges
+      const vr = v.rect;
+      g.line(vr.x, v.y(0), vr.x + vr.w, v.y(0), { color: 'axis', width: 1.5 });
+      g.line(v.x(0), vr.y, v.x(0), vr.y + vr.h, { color: 'axis', width: 1.5 });
+      const P = (w) => [v.x(w[0]), v.y(w[1])];
+      const O = P([0, 0]);
+      const N = 240;
 
-      // the view: equal scale, fixed per matrix, centred on the origin
-      const rect = g.inset(null, 44, 24, 46, 60);
-      const need = NEED[p.matrix];
-      const sc = Math.min(rect.h / (2 * need.y), rect.w / (2 * need.x));
-      const X = rect.w / (2 * sc), Y = rect.h / (2 * sc);
-      const v = g.view({ x0: -X, x1: X, y0: -Y, y1: Y }, rect, { equal: true });
-      const xt = [], yt = [];
-      for (let i = Math.ceil(-X + 0.3); i <= Math.floor(X - 0.3); i++) xt.push(i);
-      for (let i = Math.ceil(-Y + 0.3); i <= Math.floor(Y - 0.3); i++) yt.push(i);
-      g.axes(v, { x: { step: need.grid, labels: xt, grid: need.grid, title: 'x', decimals: 0 },
-                  y: { step: need.grid, labels: yt, grid: need.grid, title: 'y', decimals: 0 }, frame: 'box' });
-      // the x and y axes through the origin; their numbers stay on the plot's edges, off the figure
-      g.line(v.x(-X), v.y(0), v.x(X), v.y(0), { color: 'axis', width: 1.5 });
-      g.line(v.x(0), v.y(-Y), v.x(0), v.y(Y), { color: 'axis', width: 1.5 });
-      g.region('x axis', { x: v.x(-X), y: v.y(0) - 8, w: v.x(X) - v.x(-X), h: 28 });
-      g.region('y axis', { x: v.x(0) - 28, y: v.y(Y), w: 36, h: v.y(-Y) - v.y(Y) });
+      // the fixed reference: the unit circle and its two inputs, thin grey
+      const circ = [];
+      for (let i = 0; i <= N; i++) { const a = 2 * Math.PI * i / N; circ.push(P([Math.cos(a), Math.sin(a)])); }
+      g.path(circ, { color: 'neutral', width: 1.5, alpha: 0.75 });
+      const g1 = P(V1), g2 = P(V2);
+      g.arrow(O[0], O[1], g1[0], g1[1], { color: g.rgba('neutral', 0.6), width: 2, head: 8 });
+      g.arrow(O[0], O[1], g2[0], g2[1], { color: g.rgba('neutral', 0.6), width: 2, head: 8 });
+      g.region('unit circle', bbox(circ, 4));
+      g.region('starting arrows', bbox([O, g1, g2], 6));
 
-      const curve = (MM) => {
-        const pts = [];
-        for (let i = 0; i <= 240; i++) { const a = 2 * Math.PI * i / 240; const w = app(MM, Math.cos(a), Math.sin(a)); pts.push([v.x(w[0]), v.y(w[1])]); }
-        return pts;
+      // the moving copy: M(t) applied to the tile, the circle and the arrows
+      const M = moveMatrix(p.moves);
+      const T = (w) => P(apply(M, w));
+      const tile = [[0, 0], [1, 0], [1, 1], [0, 1]].map(T);
+      g.polygon(tile, { fill: g.rgba('series3', 0.06), color: g.rgba('series3', 0.7), width: 1 });
+      g.polygon(F_GLYPH.map(T), { fill: g.rgba('series3', 0.35), color: 'series3', width: 1 });
+      g.region('F tile', bbox(tile, 4));
+
+      const img = [];
+      for (let i = 0; i <= N; i++) { const a = 2 * Math.PI * i / N; img.push(T([Math.cos(a), Math.sin(a)])); }
+      g.polygon(img, { fill: g.rgba('primary', 0.08) });
+      g.path(img, { color: 'primary', width: 2.8 });
+      g.region('image of the circle', bbox(img, 4));
+
+      // tutor-only aids (off by default)
+      if (tut.columns) {
+        for (const c of [[4, 0], [3, 5]]) {
+          const e = P(c);
+          g.line(O[0], O[1], e[0], e[1], { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.8 });
+          g.dot(e[0], e[1], 3.5, 'neutral');
+        }
+      }
+      if (tut.ellipseAxes && p.moves > 1) {
+        for (const [x, y, len] of [[q.longTipX, q.longTipY, q.longLen], [q.shortTipX, q.shortTipY, q.shortLen]]) {
+          const k = 1.15;
+          const a = P([-x * k, -y * k]), b = P([x * k, y * k]);
+          if (len > 1e-6) g.line(a[0], a[1], b[0], b[1], { color: 'neutral', width: 1, dash: [6, 5] });
+        }
+      }
+
+      // the two arrows the idea rests on
+      const L = P([q.longTipX, q.longTipY]), S = P([q.shortTipX, q.shortTipY]);
+      g.arrow(O[0], O[1], S[0], S[1], { color: 'series1', width: 3, head: 10 });
+      g.arrow(O[0], O[1], L[0], L[1], { color: 'series2', width: 3, head: 10 });
+
+      // each label sits just past its own arrow's tip, on the outward side
+      const tipLabel = (tip, text, color) => {
+        const dx = tip[0] - O[0], dy = tip[1] - O[1], d = Math.hypot(dx, dy) || 1;
+        const ux = dx / d, uy = dy / d;
+        let anchor, at;
+        if (Math.abs(ux) <= 0.45) { anchor = 'w'; at = [tip[0] + 10, tip[1] + uy * 6]; }                       // nearly vertical: beside the y axis
+        else if (Math.abs(uy) <= 0.3) { anchor = ux > 0 ? 'sw' : 'se'; at = [tip[0] + ux * 6, tip[1] - 8]; }   // nearly horizontal: above the x axis
+        else { anchor = ux > 0 ? 'w' : 'e'; at = [tip[0] + ux * 12, tip[1] + uy * 12]; }
+        g.label(text, at[0], at[1], { size: 13, color, anchor, backing: true, avoid: true });
+        const tw = text.length * 7.5;
+        const bx = anchor.endsWith('w') ? at[0] : at[0] - tw;
+        const by = anchor[0] === 's' ? at[1] - 18 : at[1] - 9;
+        return [[bx, by], [bx + tw, by + 18]];
       };
+      const longBox = tipLabel(L, 'warm arrow ' + kit.fmt(q.longLen, 2), 'series2');
+      const shortBox = tipLabel(S, 'cool arrow', 'series1');
+      g.region('warm arrow', bbox([O, L].concat(longBox), 6));
+      g.region('cool arrow', bbox([O, S].concat(shortBox), 6));
 
-      // the fixed reference: the unit circle
-      const ghost = curve(I2);
-      g.path(ghost, { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 });
-      g.region('unit circle', bbox(ghost, 4));
+      // the move in progress, fixed at the top
+      g.label(q.moveName, g.w / 2, 12, { size: 14, color: 'ink', anchor: 'n', font: 'sans', backing: true });
+      const mw = q.moveName.length * 8;
+      g.region('move label', { x: g.w / 2 - mw / 2 - 4, y: 8, w: mw + 8, h: 24 });
 
-      // a kept run: its curve at its own stage, faint and dashed
-      if (kit.kept && kit.kept.p && kit.kept.q && MATS[kit.kept.p.matrix]) {
-        const KM = partial(kit.kept.p.matrix, kit.kept.q.stagePos || 0);
-        const kp = curve(KM);
-        g.path(kp, Object.assign({ color: 'neutral', width: 1.5, dash: [4, 4], alpha: 0.6 }, kit.keptStyle || {}));
-        if (g.drewKept) g.drewKept(bbox(kp, 4));
-      }
-
-      // the F tile: the unit square and a letter F, carried by M
-      const tile = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => { const w = app(M, x, y); return [v.x(w[0]), v.y(w[1])]; });
-      g.polygon(tile, { fill: g.rgba('inkMid', 0.09), color: g.rgba('inkMid', 0.55) });
-
-      // the image of the circle
-      const img = curve(M);
-      g.polygon(img, { fill: g.rgba('primary', 0.07) });
-      g.path(img, { color: 'primary', width: 3 });
-      // twelve marked points of the circle, carried by M: they show a turn that leaves the curve on itself
-      for (let i = 0; i < 12; i++) { const a = 2 * Math.PI * i / 12; const w = app(M, Math.cos(a), Math.sin(a)); g.dot(v.x(w[0]), v.y(w[1]), 3.5, 'primary'); }
-      g.region('image of the circle', bbox(img, 6));
-
-      const fpt = (x, y) => { const w = app(M, x, y); return [v.x(w[0]), v.y(w[1])]; };
-      g.path([fpt(0.72, 0.85), fpt(0.28, 0.85), fpt(0.28, 0.15)], { color: 'ink', width: 2.5, cap: 'round' });
-      g.path([fpt(0.28, 0.52), fpt(0.6, 0.52)], { color: 'ink', width: 2.5, cap: 'round' });
-      g.region('F tile', bbox(tile, 6));
-
-      // tutor only: the current curve's long and short axes
-      if (kit.tutor && kit.tutor.axisLines && !q.curveIsCircle) {
-        const cur = svd2(M), R = Math.hypot(X, Y);
-        for (const u of [cur.u1, cur.u2]) g.line(v.x(-R * u[0]), v.y(-R * u[1]), v.x(R * u[0]), v.y(R * u[1]), { color: 'neutral', width: 1, dash: [6, 5] });
-      }
-
-      // the two arrows from the origin: v1 and v2 carried by M
-      const O = [v.x(0), v.y(0)];
-      const o = app(M, d.v1[0], d.v1[1]), gr = app(M, d.v2[0], d.v2[1]);
-      g.arrow(O[0], O[1], v.x(o[0]), v.y(o[1]), { color: 'series2', width: 3, head: 10 });
-      g.arrow(O[0], O[1], v.x(gr[0]), v.y(gr[1]), { color: 'series3', width: 3, head: 10 });
-      g.region('orange arrow', bbox([O, [v.x(o[0]), v.y(o[1])]], 8));
-      g.region('green arrow', bbox([O, [v.x(gr[0]), v.y(gr[1])]], 8));
-
-      // the names of the three moves, the current one in colour
-      const words = d.flip ? ['turn', 'stretch', 'flip'] : ['turn', 'stretch', 'turn'];
-      const n = nMoves(p);
-      const hi = s.started ? (T.moving >= 0 ? T.moving : Math.floor(T.pos + 1e-9) - 1) : n - 1;
-      const cx = g.w / 2, ly = 20;
-      const xs = [cx - 76, cx, cx + 76];
-      words.forEach((w, i) => g.label(w, xs[i], ly, { size: 14, color: i === hi ? 'primary' : 'muted', anchor: 'c', avoid: false }));
-      g.label('·', cx - 40, ly, { size: 14, color: 'muted', anchor: 'c', avoid: false });
-      g.label('·', cx + 40, ly, { size: 14, color: 'muted', anchor: 'c', avoid: false });
-      g.region('move names', { x: cx - 112, y: ly - 14, w: 224, h: 28 });
-
-      g.key([{ text: 'unit circle', color: 'neutral', mark: 'dash' }, { text: 'image of the circle', color: 'primary', mark: 'line' }]);
+      g.key([
+        { text: 'unit circle', color: 'neutral', mark: 'line' },
+        { text: 'its image', color: 'primary', mark: 'line' },
+      ]);
     },
   },
 });</script>
@@ -5804,10 +5732,9 @@ Kit.sim({
   // normalised text, so the recorder and the player must agree on it.
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
+.replace(/√/g,'root ')
 .replace(/°/g,' degrees')
-.replace(/σ/g,'sigma')
 .replace(/Σ/g,'sigma')
-.replace(/²/g,' squared')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
     .replace(/·/g,' ').replace(/—/g,', ')
@@ -6065,16 +5992,16 @@ const cgSteps = [
     text: "Returns every control to its starting value."
   },
   {
-    sel: "#box-matrix",
-    mode: "hide",
-    title: "Which matrix",
-    text: "Picks the matrix by its two rows; the picture starts again."
-  },
-  {
     sel: "#box-moves",
     mode: "hide",
     title: "Moves applied",
-    text: "Steps through the three moves, 0 to 3; dragging jumps straight there."
+    text: "Drag from 0 to 3: first a turn, then a stretch along the axes, then a second turn."
+  },
+  {
+    sel: "#panel-readouts",
+    mode: "hide",
+    title: "Readouts",
+    text: "Live values: Warm arrow length."
   },
   {
     sel: null,
@@ -6275,9 +6202,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Runs the first two moves of the matrix with rows (4, 3), (0, 5), starting from the circle.", scene: {"matrix":"A","moves":2,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Applies all three moves.", scene: {"moves":3}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"plane","region":"image of the circle","label":"the moving curve"},null,{"target":"plane","region":"orange arrow","label":"follow this arrow"},{"target":"plane","region":"orange arrow","label":"v1 on the x axis"},null,{"target":"plane","region":"F tile","label":"watch its sides"},{"target":"plane","region":"orange arrow","label":"the long half-axis"},{"target":"plane","region":"F tile","label":"reads backward"}];</script>
+window.__giSpots = [{"target":"plane","region":"unit circle","label":"the unit circle"},null,{"target":"plane","region":"warm arrow","label":"the warm arrow"},{"target":"plane","region":"warm arrow","label":"the long half-axis"},null,{"target":"plane","region":"F tile","label":"the F tile"},{"target":"plane","region":"warm arrow","label":"the long half-axis"},{"target":"plane","region":"image of the circle","label":"the ellipse"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6836,8 +6763,8 @@ window.__giSpots = [{"target":"plane","region":"image of the circle","label":"th
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to matrix on a circle.',
-'A matrix acts on the unit circle as three moves, one after another. What shape comes out, and which way do its axes point?',    'Choose how you would like to begin.',
+'Welcome to circles to ellipses.',
+'One matrix, read as three moves: a turn, a stretch and another turn. Follow the unit circle through them and find which arrows end up on the axes of its image.',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];

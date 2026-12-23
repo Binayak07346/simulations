@@ -1045,7 +1045,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riemann Sums</title>
+<title>Definite Integral</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: Riemann sums of one curve on [0, 6], cut evenly or at random, as the strips thin</h2>
+        <h2>About: Riemann sums with random strip widths and random sample points, on a curve that crosses the axis</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The curve f(x) = 0.4 + (x − 0.5)(x − 3)(x − 5.5)/4 on [0, 6] as a dark line. Rectangles stand on the x-axis, each as tall as the curve at its sample point, which is marked by a dot on the curve. Rectangles above the axis are blue and rectangles below it are orange. The running sum of the strips is written at the top left.</dd>
-  <dt>Controls</dt><dd>Number of strips (2 to 200) sets how many rectangles are drawn. Strip style switches between equal strips sampled at their middles (Even) and uneven cuts sampled at random points (Random). Changing either one redraws the strips and pauses. ▶ Play rebuilds the strips from 2, splitting the widest ones in turn (2, 3, 4, 6, 8, 12, …) up to the number you chose.</dd>
-  <dt>Measured</dt><dd>Sum of strips is Σ f(x<sub>i</sub>*)Δx<sub>i</sub> over the strips drawn, where Δx<sub>i</sub> is the width of strip i and x<sub>i</sub>* is its sample point (the dot). Integral is the exact value of ∫₀⁶ f(x) dx = 2.40. Widest strip is the largest Δx<sub>i</sub>, measured in units of x.</dd>
+  <dt>On screen</dt><dd>The curve f(x) = 0.4 + (x − 0.5)(x − 3)(x − 5.5)/4 on [0, 6] in dark grey. The interval is cut into strips of random widths. Each strip has a dark dot on the curve at its random sample point, and a rectangle from the axis up or down to the curve's height there. Rectangles above the axis are shaded blue and those below are hatched red. A label at the top right gives the sum of strips.</dd>
+  <dt>Controls</dt><dd>Widest strip (0.03 to 1.5) re-cuts [0, 6] at once into random strips. Each width is drawn between 0.3 and 1 times the setting, and the last strip is trimmed to end at 6. ▶ Play deals a fresh random cut with fresh sample points about every 0.8 s at the default speed. It never moves the setting.</dd>
+  <dt>Measured</dt><dd>Sum of strips is Σ f(t<sub>i</sub>)Δx<sub>i</sub> over the current cut, shown to two decimals. Spread over recent deals is the largest minus the smallest sum among the last 6 deals.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,7 +1840,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Riemann Sums</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
+      <div class="phys-title"><div class="phys-title-row"><h2>Definite Integral</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
       <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
@@ -1848,29 +1848,41 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">A curve on [0, 6] that dips below the x-axis is cut into rectangles, and each rectangle is as tall as the curve at one sample point. The sim compares sums of these strips, cut evenly or at random, as the strips get thinner.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the sum of strips depends on the width of the widest strip</li><li>How strips that hang below the axis enter the sum</li><li>How the choice of cuts and sample points affects where the sums settle</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0f172a"></span><b>Dark curve</b> the curve f(x) = 0.4 + (x − 0.5)(x − 3)(x − 5.5)/4 on [0, 6]</li><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue strips</b> rectangles whose sample height f(x<sub>i</sub>*) is above the axis</li><li><span class="ps-chip" style="border-color:#c97a00"></span><b>Orange strips</b> rectangles whose sample height f(x<sub>i</sub>*) is below the axis</li><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Dots on the curve</b> each strip's sample point x<sub>i</sub>*, in its strip's colour</li></ul></div></div>
+<p class="lede">Cut the interval under a curve into strips of any widths, read each strip's height at any point in it, and add width × height. This sim deals such cuts at random so you can test whether the choice of cut matters.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How much the sum changes between random deals at each widest strip</li><li>How strips below the axis enter the sum</li><li>What the cut and the sample points do to the sum as strips thin</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#475569"></span><b>Grey curve</b> f(x) = 0.4 + (x − 0.5)(x − 3)(x − 5.5)/4 on [0, 6]</li><li><span class="ps-chip" style="border-color:#2563eb"></span><b>Blue strips</b> rectangles whose sampled height is above the axis</li><li><span class="ps-chip" style="border-color:#dc2626"></span><b>Red hatched strips</b> rectangles whose sampled height is below the axis</li><li><span class="ps-chip" style="border-color:#0f172a"></span><b>Dark dots</b> the random sample point in each strip, on the curve</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Number of strips</b></td><td>Sets how many strips; ▶ Play builds up to it by splitting the widest.</td><td>2 to 200<br><small>opens at 24</small></td><td><button type="button" class="ps-loc" data-locate="#box-n" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Strip style</b></td><td>Even: equal strips, middle samples. Random: uneven cuts, random sample points.</td><td>Even / Random<br><small>opens on Random</small></td><td><button type="button" class="ps-loc" data-locate="#box-style" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Widest strip</b></td><td>Sets the widest strip allowed; the interval is re-cut at once.</td><td>0.03 to 1.50<br><small>opens at 0.60</small></td><td><button type="button" class="ps-loc" data-locate="#box-maxWidth" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Readouts</b></td><td>Live values: Sum of strips.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Sums to integral">
-<div class="ps-h"><span class="ps-no">03</span><h3>Every Riemann sum closes in on the integral</h3></div>
-<p class="ps-p">A Riemann sum adds width times height over the strips: S = Σ f(x<sub>i</sub>*)Δx<sub>i</sub>. Where f(x<sub>i</sub>*) &lt; 0, the rectangle hangs below the axis and its term is negative, so the orange strips subtract.</p>
-<p class="ps-p">On each strip, the term differs from the integral over that strip by at most the strip's width times how much f changes across it. As the widest strip ‖P‖ shrinks, the total difference goes to zero, wherever the cuts and sample points fall. Every sum therefore closes in on one number, ∫₀⁶ f(x) dx = 2.40.</p>
-<p class="ps-p">For this cubic, equal strips sampled at their middles give exactly 2.40 at every count. The midpoint errors add up to h²(f′(6) − f′(0))/24, and f′(6) = f′(0).</p>
-<div class="board"><div class="ps-eq" data-tex="S=\sum_{i=1}^{n} f(x_i^*)\,\Delta x_i,\qquad \|P\|=\max_{i}\,\Delta x_i" data-display></div><div class="cap">The signed sum of the strips, and the width of the widest strip.</div></div>
-<div class="board"><div class="ps-eq" data-tex="\int_0^6 f(x)\,dx = 0.4\times 6 = 2.4" data-display></div><div class="cap">The cubic part is odd about x = 3, so it integrates to zero.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets 60 random strips and rebuilds them from 2.<span class="ps-watch">Watch for: the sum of strips settling near the integral as the widest strips split.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Sum of strips=#ro-sum|Widest strip=#ro-mesh">▶ Show me in the sim</button></div>
+<section class="ps-sec" data-short="Any cut agrees">
+<div class="ps-h"><span class="ps-no">03</span><h3>Thin strips leave no room for the cut to matter</h3></div>
+<p class="ps-p">Inside a strip of width Δx<sub>i</sub> the curve moves only between its least value m<sub>i</sub> and its greatest M<sub>i</sub> on that strip. Wherever the height is read, the strip's term lies within (M<sub>i</sub> − m<sub>i</sub>)Δx<sub>i</sub> of every other choice. Added over all strips, every Riemann sum lies within 6 × max(M<sub>i</sub> − m<sub>i</sub>) of the integral. Because f is continuous on the closed interval [0, 6], that largest change goes to 0 as the widest strip ‖P‖ does.</p>
+<p class="ps-p">So random cuts and random sample points all approach one number. Terms with f(x<sub>i</sub>*) &lt; 0 are negative, so the number is the area above the axis minus the area below. Here the cubic part is odd about x = 3 and cancels exactly, leaving 0.4 × 6.</p>
+<div class="board"><div class="ps-eq" data-tex="S=\sum_{i=1}^{n} f(x_i^*)\,\Delta x_i" data-display></div><div class="cap">The Riemann sum: any widths, any sample points, signs kept.</div></div>
+<div class="board"><div class="ps-eq" data-tex="\Big|S-\int_0^6 f(x)\,dx\Big|\le 6\,\max_i\,(M_i-m_i)" data-display></div><div class="cap">The error is capped by the largest change of f across one strip.</div></div>
+<div class="board"><div class="ps-eq" data-tex="\int_0^6 f(x)\,dx=0.4\times 6=2.40" data-display></div><div class="cap">The cubic part integrates to 0 over [0, 6].</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the widest strip to 0.05 and deals fresh random cuts.<span class="ps-watch">Watch for: the sum of strips holding near one number while the strips reshuffle.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Sum of strips=#ro-sum|Spread over recent deals=#ro-spread">▶ Show me in the sim</button></div>
+</section>
+<section class="ps-sec" data-short="Where it matters">
+<div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
+<ul class="pts"><li>Numerical integration in software uses uneven, adaptive cuts and trusts that any fine cut gives the same integral.</li><li>Displacement from a velocity record is a signed sum: backing up subtracts.</li></ul>
+</section>
+<section class="ps-sec" data-short="Summary">
+<div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
+<div class="ps-key"><b>In one line.</b> As the widest strip shrinks, every Riemann sum approaches one signed number, the definite integral.</div>
+<ul class="pts"><li>Many strips are not enough: the widest strip must shrink.</li><li>Where the height is read stops mattering in thin strips.</li><li>Strips below the axis count as minus.</li></ul>
+<h4 class="ps-sub">Common mix-ups</h4>
+<ul class="ps-myth"><li><span>“Different cuts and different sample points are different methods with different answers.”</span>They differ only while strips are wide; all approach the same integral.</li></ul>
+<h4 class="ps-sub">Things to try on your own</h4>
+<ul class="pts"><li>Deal several cuts at 1.5, then at 0.05, and compare the spread.</li><li>Watch the red strips at a thin setting and compare the sum with the blue area alone.</li></ul>
 </section>
 </article>
     </div>
@@ -1889,7 +1901,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Riemann Sums</div>
+    <div class="shell-title">Definite Integral</div>
     <div class="shell-group" hidden>
       
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
@@ -1912,8 +1924,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-main">
-  <div class="plot-title">Strips under a curve<span class="plot-inline">f(x) on [0, 6]</span></div>
-  <div class="kit-stage" id="stage-plot"><canvas id="plot"></canvas></div>
+  <div class="plot-title">Strips under the curve<span class="plot-inline">f(x) on [0, 6]</span></div>
+  <div class="kit-stage" id="stage-strips"><canvas id="strips"></canvas></div>
 </div>
 
 
@@ -1925,14 +1937,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div id="aside-controls" class="aside-zone"><div class="shell-panel" id="panel-controls">
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
-<div class="ctrl-box ctrl-box--slider" id="box-n">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Number of strips</span><span class="slider-val" id="p-n-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-n" min="2" max="200" step="1" value="24" aria-label="Number of strips"></div>
-  <div class="control-range"><span id="p-n-min">2</span><span id="p-n-max">200</span></div>
-</div>
-<div class="ctrl-box" id="box-style">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Strip style</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Strip style" data-kit-seg="style"><button type="button" class="kit-seg-btn" id="p-style--even" aria-label="Strip style: Even" data-value="even" role="radio" aria-checked="false">Even</button><button type="button" class="kit-seg-btn active" id="p-style--random" aria-label="Strip style: Random" data-value="random" role="radio" aria-checked="true">Random</button></div>
+<div class="ctrl-box ctrl-box--slider" id="box-maxWidth">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Widest strip</span><span class="slider-val" id="p-maxWidth-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-maxWidth" min="0.03" max="1.5" step="0.01" value="0.6" aria-label="Widest strip"></div>
+  <div class="control-range"><span id="p-maxWidth-min">0.03</span><span id="p-maxWidth-max">1.5</span></div>
 </div>
 
 
@@ -1943,8 +1951,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
 <div class="stat-row" id="row-sum"><span class="stat-label"><span>Sum of strips</span></span><span class="stat-value highlight" id="ro-sum">—</span></div>
-<div class="stat-row" id="row-integral"><span class="stat-label"><span>Integral</span></span><span class="stat-value" id="ro-integral">—</span></div>
-<div class="stat-row" id="row-mesh"><span class="stat-label"><span>Widest strip</span></span><span class="stat-value" id="ro-mesh">—</span></div>
+<div class="stat-row" id="row-spread"><span class="stat-label"><span>Spread over recent deals</span></span><span class="stat-value" id="ro-spread">—</span></div>
+<div class="stat-row" id="row-blueArea"><span class="stat-label"><span>Area of blue strips</span></span><span class="stat-value" id="ro-blueArea">—</span></div>
+<div class="stat-row" id="row-redArea"><span class="stat-label"><span>Area of red strips</span></span><span class="stat-value" id="ro-redArea">—</span></div>
 </div></div>
 </div></div>
 
@@ -5459,206 +5468,176 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Riemann Sums","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"n","type":"slider","label":"Number of strips","quantity":"Number of strips","min":2,"max":200,"step":1,"default":24,"decimals":0,"unit":"","help":"Sets how many strips; ▶ Play builds up to it by splitting the widest.","group":"The strips","info":"Sets how many rectangles are drawn","domId":"p-n"},{"id":"style","type":"segmented","label":"Strip style","default":"random","options":[{"value":"even","label":"Even"},{"value":"random","label":"Random"}],"help":"Even: equal strips, middle samples. Random: uneven cuts, random sample points.","group":"The strips","info":"Switches between even and random cuts","domId":"p-style"}],"readouts":[{"id":"sum","label":"Sum of strips","key":"sum","decimals":2,"unit":"","highlight":true,"domId":"ro-sum","rowId":"row-sum"},{"id":"integral","label":"Integral","key":"integral","decimals":2,"unit":"","from":3,"domId":"ro-integral","rowId":"row-integral"},{"id":"mesh","label":"Widest strip","key":"mesh","decimals":3,"unit":"","from":3,"domId":"ro-mesh","rowId":"row-mesh"}],"buttons":[],"keys":{},"canvases":[{"id":"plot","aspect":null}],"stage":[],"steps":[{"set":{"n":24,"style":"random"},"restart":true,"pause":true},{"set":{"n":24,"style":"random"},"pause":true},{"set":{"n":200,"style":"random"},"restart":true,"play":true,"try":["play","n"]},{"set":{"n":200,"style":"random"}},{"set":{"n":24,"style":"random"},"restart":true,"pause":true},{"set":{"n":24,"style":"random"},"pause":true,"try":["style","n"]},{"set":{"n":24,"style":"even"},"pause":true},{"set":{"n":200,"style":"random"},"restart":true,"pause":true}],"audit":null,"keep":{"canvas":"plot","readouts":["sum"]},"parts":[{"name":"curve","label":"curve","what":"The dark line of f(x) over 0 to 6, the fixed function whose signed area the strips approximate."},{"name":"strips above the axis","label":"blue strips","what":"Blue rectangles standing up from the x-axis to the curve, each adding its height times width to the sum."},{"name":"strips below the axis","label":"orange strips","what":"Orange rectangles hanging below the x-axis where the curve is negative, each subtracting its area from the sum."},{"name":"sample points","label":"sample points","what":"Small dots on the curve marking where each strip's height is taken, one point per strip."},{"name":"widest strip","label":"widest strip","what":"The broadest rectangle in the current cut, whose width measures how coarse the partition is."},{"name":"sum of strips","label":"sum of strips","what":"The readout comparing the signed total of all strips with the fixed exact integral, 2.40."}],"state":[{"key":"n","meaning":"chosen number of strips","unit":""},{"key":"stripsShown","meaning":"number of strips currently drawn","unit":""},{"key":"sum","meaning":"signed Riemann sum of the strips, orange subtracted","unit":""},{"key":"integral","meaning":"exact definite integral from 0 to 6","unit":""},{"key":"error","meaning":"sum minus the exact integral","unit":""},{"key":"absError","meaning":"size of the gap between sum and integral","unit":""},{"key":"mesh","meaning":"width of the widest strip","unit":""},{"key":"blueCount","meaning":"number of strips above the axis","unit":""},{"key":"orangeCount","meaning":"number of strips below the axis","unit":""},{"key":"blueSum","meaning":"total area of the blue strips","unit":""},{"key":"orangeSum","meaning":"total area of the orange strips, as a positive amount","unit":""},{"key":"unsignedSum","meaning":"total strip area counting orange as positive","unit":""},{"key":"evenStyle","meaning":"whether equal-width midpoint strips are selected","unit":""},{"key":"building","meaning":"whether Play is currently splitting strips","unit":""},{"key":"buildDone","meaning":"whether the Play build-up has finished","unit":""},{"key":"playSteps","meaning":"number of splitting steps taken during Play","unit":""}]};
-// Riemann sums of f(x) = 0.4 + (x - 0.5)(x - 3)(x - 5.5)/4 on [0, 6]; exact integral 2.4.
-const A = 0, B = 6, INTEGRAL = 2.4, NMAX = 200;
-const STEP = 0.28;                       // sim seconds per Play stage (about 0.56 s wall time at 0.5×)
-const BASE = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192];
-const V = { x0: -0.45, x1: 6.45, y0: -1.95, y1: 3.25 };
+window.__SIM_MANIFEST = {"title":"Definite Integral","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"maxWidth","type":"slider","label":"Widest strip","quantity":"Maximum strip width","min":0.03,"max":1.5,"step":0.01,"default":0.6,"decimals":2,"unit":"","view":false,"help":"Sets the widest strip allowed; the interval is re-cut at once.","group":"The strips","info":"Caps the width of every strip","domId":"p-maxWidth"}],"readouts":[{"id":"sum","label":"Sum of strips","key":"sum","decimals":2,"unit":"","highlight":true,"domId":"ro-sum","rowId":"row-sum"},{"id":"spread","label":"Spread over recent deals","key":"spread","decimals":2,"unit":"","from":2,"domId":"ro-spread","rowId":"row-spread"},{"id":"blueArea","label":"Area of blue strips","key":"sumAbove","decimals":2,"unit":"","from":5,"domId":"ro-blueArea","rowId":"row-blueArea"},{"id":"redArea","label":"Area of red strips","key":"sumBelow","decimals":2,"unit":"","from":5,"domId":"ro-redArea","rowId":"row-redArea"}],"buttons":[],"keys":{},"canvases":[{"id":"strips","aspect":null}],"stage":[],"steps":[{"set":{"maxWidth":0.6},"restart":true,"pause":true},{"set":{"maxWidth":0.6},"restart":true,"pause":true},{"set":{"maxWidth":0.6},"restart":true,"pause":true,"try":["play","maxWidth"]},{"set":{"maxWidth":0.05},"restart":true,"play":true},{"set":{"maxWidth":0.6},"restart":true,"pause":true},{"set":{"maxWidth":0.05},"restart":true,"pause":true,"try":["play"]},{"set":{"maxWidth":0.05},"play":true},{"set":{"maxWidth":0.05}}],"audit":null,"tutor":[{"id":"hideLimit","type":"toggle","default":false,"what":"hides the 'settles on 2.40' tag shown after 6 deals at thin strips"}],"keep":{"canvas":"strips","readouts":["sum"]},"parts":[{"name":"curve","label":"the curve","what":"The dark grey graph of f(x) from zero to six, the fixed reference the strips try to match."},{"name":"x axis","label":"x axis","what":"The horizontal line where f is zero; strip heights are measured up or down from it."},{"name":"strips above the axis","label":"blue strips","what":"Solid blue rectangles whose sampled height is above the axis; their areas count as plus in the sum."},{"name":"strips below the axis","label":"red strips","what":"Hatched red rectangles whose sampled height is below the axis; their areas count as minus in the sum."},{"name":"sample point","label":"sample point","what":"A small dot on the curve at the randomly chosen point in a strip where its height is read."},{"name":"widest strip","label":"widest strip","what":"Outlines the widest strip in the current cut; no strip is wider than the Widest strip setting."},{"name":"sum of strips","label":"sum of strips","what":"Readout of blue rectangle areas minus red rectangle areas, recomputed on every new random cut."}],"state":[{"key":"t","meaning":"elapsed play time","unit":"s"},{"key":"sum","meaning":"signed sum of strip areas, blue minus red","unit":""},{"key":"sumAbove","meaning":"total area of blue strips above the axis","unit":""},{"key":"sumBelow","meaning":"total area of red strips below the axis","unit":""},{"key":"strips","meaning":"number of strips in the current cut","unit":""},{"key":"widestDealt","meaning":"width of the widest strip actually in the current cut","unit":""},{"key":"deals","meaning":"number of random cuts dealt at the current setting","unit":""},{"key":"dealsTotal","meaning":"total number of random cuts dealt","unit":""},{"key":"spread","meaning":"spread of the sum over recent deals, as displayed","unit":""},{"key":"spreadKnown","meaning":"whether enough deals exist to measure the spread","unit":""},{"key":"spreadValue","meaning":"spread of the sum over recent deals, numeric","unit":""},{"key":"lastChange","meaning":"change in the sum from the previous deal","unit":""},{"key":"settled","meaning":"whether the widest-strip setting is at or below 0.05, where the figure can name the limit","unit":""},{"key":"limitShown","meaning":"whether the readout shows the settled value 2.40","unit":""},{"key":"errorFromLimit","meaning":"sum minus the exact integral 2.40","unit":""}]};
+// The model: signed Riemann sums of f on [0, 6] over random cuts, in ONE function used by derive and the painter.
+const A = 0, B = 6;                       // the interval
+const EXACT = 2.4;                        // ∫₀⁶ f dx: the cubic is odd about x = 3, so only 0.4 × 6 remains
+const SETTLE = 0.05;                      // widest strip at or below which the figure names the limit (spread ≈ ±0.01 there)
+const DEAL = 0.4;                         // sim seconds between deals: about 0.8 s of wall time at the page's 0.5×
+const RECENT = 6;                         // deals kept for the spread
+const SEED = 20261223;
+const VIEW = { x0: -0.3, x1: 6.3, y0: -1.95, y1: 2.95 };
+let DEALS_TOTAL = 0;                      // sim-level counter across runs (since: step)
 
-function f(x) { return 0.4 + (x - 0.5) * (x - 3) * (x - 5.5) / 4; }
+const f = (x) => 0.4 + (x - 0.5) * (x - 3) * (x - 5.5) / 4;
 
-// Seeded generator: the same seed gives the same cuts and samples on every run.
-function rng(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) >>> 0; let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
 
-// Nested random partitions: start from [0, 6] and keep splitting the widest strip at a random fraction (0.3 to 0.7).
-// Cut j gives a fresh sample fraction to its left piece (fL[j]) and to its right piece (fR[j]).
-// P_k is the first k - 1 cuts, so the partition shown for n is exactly where Play's build-up ends.
-const SPLIT = (() => {
-  const r = rng(52071223);
-  const cuts = [], fL = [], fR = [];
-  let strips = [{ a: A, b: B }];
-  for (let j = 0; j < NMAX - 1; j++) {
-    let wi = 0;
-    for (let i = 1; i < strips.length; i++) if (strips[i].b - strips[i].a > strips[wi].b - strips[wi].a + 1e-12) wi = i;
-    const s = strips[wi];
-    const c = s.a + (s.b - s.a) * (0.3 + 0.4 * r());
-    cuts.push(c); fL.push(r()); fR.push(r());
-    strips.splice(wi, 1, { a: s.a, b: c }, { a: c, b: s.b });
+// Deal k of a cut with widest-strip setting w: widths uniform in (0.3w, w], the last trimmed to end at 6,
+// one uniform sample point per strip; S = Σ f(t_i) Δx_i with signs kept.
+function phys(w, k) {
+  const rng = mulberry32((SEED + Math.imul(k + 1, 2654435761)) >>> 0);
+  const xs = [A], ts = [], hs = [];
+  let x = A, sum = 0, above = 0, below = 0, mesh = 0, widest = 0;
+  while (x < B) {
+    let x1 = x + w * (0.3 + 0.7 * (1 - rng()));
+    if (x1 > B - 1e-9) x1 = B;
+    const dx = x1 - x, t = x + rng() * dx, h = f(t);
+    if (dx > mesh) { mesh = dx; widest = ts.length; }
+    sum += h * dx;
+    if (h >= 0) above += h * dx; else below += -h * dx;
+    xs.push(x1); ts.push(t); hs.push(h);
+    x = x1;
   }
-  return { cuts, fL, fR };
-})();
-
-const CACHE = new Map();
-// The one place the sum is computed: the partition, the sample points, the signed sum and its parts.
-function partition(style, k) {
-  k = Math.max(2, Math.min(NMAX, Math.round(k)));
-  const key = style + ':' + k;
-  if (CACHE.has(key)) return CACHE.get(key);
-  let xs = [], ts = [];
-  if (style === 'even') {
-    for (let i = 0; i <= k; i++) xs.push(A + (B - A) * i / k);
-    for (let i = 0; i < k; i++) ts.push(A + (B - A) * (i + 0.5) / k);
-  } else {
-    const pts = [{ x: A, j: -1 }];
-    for (let j = 0; j < k - 1; j++) pts.push({ x: SPLIT.cuts[j], j });
-    pts.push({ x: B, j: -1 });
-    pts.sort((u, w) => u.x - w.x);
-    xs = pts.map((pt) => pt.x);
-    for (let i = 0; i < k; i++) {
-      const L = pts[i], R = pts[i + 1];
-      const fr = L.j > R.j ? SPLIT.fR[L.j] : SPLIT.fL[R.j];   // the strip was made by its later cut
-      ts.push(L.x + (R.x - L.x) * fr);
-    }
-  }
-  const hs = ts.map(f);
-  let sum = 0, mesh = 0, wideIdx = 0, blueCount = 0, orangeCount = 0, blueSum = 0, orangeSum = 0;
-  for (let i = 0; i < k; i++) {
-    const dx = xs[i + 1] - xs[i], term = hs[i] * dx;
-    sum += term;
-    if (dx > mesh + 1e-12) { mesh = dx; wideIdx = i; }
-    if (hs[i] >= 0) { blueCount++; blueSum += term; } else { orangeCount++; orangeSum += -term; }
-  }
-  const out = { k, xs, ts, hs, sum, mesh, wideIdx, blueCount, orangeCount, blueSum, orangeSum };
-  CACHE.set(key, out);
-  return out;
+  return { xs, ts, hs, sum, above, below, mesh, widest, n: ts.length };
 }
 
-function seqFor(n) { return BASE.filter((k) => k < n).concat([n]); }
+function dealNext(s, p) {
+  s.prevSum = s.cut.sum;
+  s.deals += 1; DEALS_TOTAL += 1;
+  s.cut = phys(p.maxWidth, s.deals);
+  s.sums.push(s.cut.sum);
+  if (s.sums.length > RECENT) s.sums.shift();
+}
 
 Kit.sim({
   state(p) {
-    return { t: 0, k: Math.round(p.n), building: false, done: false, playSteps: 0, lastIdx: 0 };
+    const cut = phys(p.maxWidth, 0);
+    return { t: 0, deals: 0, cut, sums: [cut.sum], prevSum: null };
   },
 
-  advance(s, p, dt, kit) {
-    const sq = seqFor(Math.round(p.n));
-    if (!s.building) { s.building = true; s.done = false; s.t = 0; s.lastIdx = 0; s.playSteps = 0; s.k = sq[0]; }
+  advance(s, p, dt) {
     s.t += dt;
-    const idx = Math.min(sq.length - 1, Math.floor(s.t / STEP));
-    if (idx > s.lastIdx) { s.playSteps += idx - s.lastIdx; s.lastIdx = idx; }
-    s.k = sq[idx];
-    if (idx === sq.length - 1 && s.t >= idx * STEP + 0.5 * STEP) {
-      s.building = false; s.done = true; kit.pause();     // the build-up is over: hold the last frame
-    }
+    const target = Math.floor(s.t / DEAL);
+    if (target - s.deals > 4) { s.deals = target - 1; }   // a long frame: deal only the last one
+    while (s.deals < target) dealNext(s, p);
   },
 
   onParam() { return 'restart'; },
 
-  derive(s, p) {
-    const P = partition(p.style, s.k);
+  derive(s, p, kit) {
+    const c = s.cut;
+    const settled = p.maxWidth <= SETTLE + 1e-9;
+    const hide = !!(kit && kit.tutor && kit.tutor.hideLimit);
+    const lo = Math.min(...s.sums), hi = Math.max(...s.sums);
+    const spreadKnown = s.sums.length >= 2;
     return {
-      n: Math.round(p.n),
-      stripsShown: P.k,
-      sum: P.sum,
-      integral: INTEGRAL,
-      error: P.sum - INTEGRAL,
-      absError: Math.abs(P.sum - INTEGRAL),
-      mesh: P.mesh,
-      blueCount: P.blueCount,
-      orangeCount: P.orangeCount,
-      blueSum: P.blueSum,
-      orangeSum: P.orangeSum,
-      unsignedSum: P.blueSum + P.orangeSum,
-      evenStyle: p.style === 'even',
-      building: s.building,
-      buildDone: s.done,
-      playSteps: s.playSteps,
+      t: s.t,
+      sum: c.sum,
+      sumAbove: c.above,
+      sumBelow: c.below,
+      strips: c.n,
+      widestDealt: c.mesh,
+      deals: s.deals,
+      dealsTotal: DEALS_TOTAL,
+      spread: spreadKnown ? hi - lo : '—',
+      spreadKnown,
+      spreadValue: spreadKnown ? hi - lo : 0,
+      lastChange: s.prevSum == null ? 0 : Math.abs(c.sum - s.prevSum),
+      settled,
+      limitShown: settled && !hide && s.sums.length >= RECENT,
+      errorFromLimit: c.sum - EXACT,
     };
   },
 
   paint: {
-    plot(g, s, p, q, kit) {
-      const R = g.inset(null, 24, 28, 40, 80);
-      const v = g.view(V, R);
+    strips(g, s, p, q, kit) {
+      const k2 = kit.k2;
+      const rect = g.inset(null, 24, 28, 46, 72);
+      const v = g.view(VIEW, rect);
       g.axes(v, {
-        frame: 'origin', grid: false,
-        x: { step: 1, labels: false, title: 'x' },
-        y: { step: 1, labels: [-1, 1, 2, 3], title: 'y' },
+        x: { labels: [0, 1, 2, 3, 4, 5, 6], step: 1, title: 'x', decimals: 0 },
+        y: { labels: [-1, 0, 1, 2], step: 1, title: 'y', decimals: 0 },
+        frame: 'box',
       });
-      const P = partition(p.style, s.k);
-      // x tick numbers on the side of the axis free of the strips drawn there
-      for (let xx = 1; xx <= 6; xx++) {
-        let negL = false, negR = false, posL = false, posR = false;
-        for (let i = 0; i < P.k; i++) {
-          const a = P.xs[i], b = P.xs[i + 1], ng = P.hs[i] < 0;
-          if (a < xx - 1e-9 && b >= xx - 1e-9) { if (ng) negL = true; else posL = true; }
-          if (a <= xx + 1e-9 && b > xx + 1e-9) { if (ng) negR = true; else posR = true; }
-        }
-        const neg = negL || negR, pos = posL || posR;
-        let X = v.x(xx), Y = v.y(0) + 7, anchor = 'n';
-        if (!neg) { /* below the axis: nothing hangs there */ }
-        else if (!pos) { Y = v.y(0) - 7; anchor = 's'; }
-        else if (negL && !negR) { X += 4; anchor = 'nw'; }
-        else if (negR && !negL) { X -= 4; anchor = 'ne'; }
-        else continue;
-        g.label(String(xx), X, Y, { anchor, size: 12, color: 'muted', backing: true, font: 'mono' });
+
+      const c = s.cut, y0 = v.y(0), ctx = g.ctx;
+      const pos = new Path2D(), neg = new Path2D();
+      for (let i = 0; i < c.n; i++) {
+        const xl = v.x(c.xs[i]), xr = v.x(c.xs[i + 1]), yh = v.y(c.hs[i]);
+        if (c.hs[i] >= 0) pos.rect(xl, yh, xr - xl, y0 - yh);
+        else neg.rect(xl, y0, xr - xl, yh - y0);
+      }
+      const meanPx = (v.x(B) - v.x(A)) / c.n;
+      const edgeA = meanPx >= 6 ? 0.75 : 0.45, edgeW = meanPx < 3 ? 0.6 : 1;
+
+      ctx.save();
+      ctx.fillStyle = g.rgba('blue', 0.22); ctx.fill(pos);
+      ctx.fillStyle = g.rgba('negative', 0.12); ctx.fill(neg);
+      // red strips hatched: diagonal lines clipped to the strips below the axis
+      ctx.save();
+      ctx.clip(neg);
+      ctx.beginPath();
+      for (let d = -rect.h; d < rect.w + rect.h; d += 7) {
+        ctx.moveTo(rect.x + d, rect.y + rect.h);
+        ctx.lineTo(rect.x + d + rect.h, rect.y);
+      }
+      ctx.strokeStyle = g.rgba('negative', 0.55); ctx.lineWidth = 1; ctx.stroke();
+      ctx.restore();
+      ctx.lineWidth = edgeW;
+      ctx.strokeStyle = g.rgba('blue', edgeA); ctx.stroke(pos);
+      ctx.strokeStyle = g.rgba('negative', edgeA); ctx.stroke(neg);
+      ctx.restore();
+
+      // the baseline of the strips: the interval [0, 6] on the axis
+      g.line(v.x(A), y0, v.x(B), y0, { color: 'axis', width: 1 });
+
+      // the curve
+      g.plot(v, f, { x0: A, x1: B, color: 'inkMid', width: 2.5, samplesPerPx: 2 });
+
+      // sample points: small solid dots on the curve
+      const r = Math.max(1.6, Math.min(3.5, 0.3 * meanPx));
+      const dots = new Path2D();
+      for (let i = 0; i < c.n; i++) {
+        const X = v.x(c.ts[i]), Y = v.y(c.hs[i]);
+        dots.moveTo(X + r, Y); dots.arc(X, Y, r, 0, 2 * Math.PI);
+      }
+      ctx.save(); ctx.fillStyle = g.rgba('ink', 0.9); ctx.fill(dots); ctx.restore();
+
+      // named parts (fixed boxes for the two signed regions so their labels stay still)
+      g.region('curve', { x: v.x(A), y: v.y(2.55), w: v.x(B) - v.x(A), h: v.y(-1.75) - v.y(2.55) });
+      g.region('x axis', { x: v.x(A), y: y0 - 4, w: v.x(B) - v.x(A), h: 8 });
+      g.region('strips above the axis', { x: v.x(0.38), y: v.y(2.4), w: v.x(3.26) - v.x(0.38), h: y0 - v.y(2.4) });
+      g.region('strips below the axis', { x: v.x(3.26), y: y0, w: v.x(5.35) - v.x(3.26), h: v.y(-1.65) - y0 });
+
+      let iS = 0;
+      while (iS < c.n - 1 && c.xs[iS + 1] < 1.5) iS++;
+      const SX = v.x(c.ts[iS]), SY = v.y(c.hs[iS]);
+      g.region('sample point', { x: SX - 8, y: SY - 8, w: 16, h: 16 });
+
+      const wi = c.widest, wl = v.x(c.xs[wi]), wr = v.x(c.xs[wi + 1]), wy = v.y(c.hs[wi]);
+      const top = Math.min(wy, y0), hgt = Math.max(6, Math.abs(wy - y0));
+      g.region('widest strip', { x: wl, y: top, w: Math.max(4, wr - wl), h: hgt });
+
+      // still labels naming the signs, beside the axis on each side; held back until the sign prediction is committed
+      if (kit.free || kit.step >= 5) {
+        g.label('counts plus', v.x(1.55), v.y(2.05), { size: 13, color: 'blue', anchor: 's', backing: true });
+        g.label('counts minus', v.x(4.4), v.y(-1.3), { size: 13, color: 'negative', anchor: 'n', backing: true });
       }
 
-      const y0 = v.y(0);
-      const box = { blue: null, orange: null, dots: null };
-      const grow = (b, x0, y0_, x1, y1) => {
-        const lx = Math.min(x0, x1), hx = Math.max(x0, x1), ly = Math.min(y0_, y1), hy = Math.max(y0_, y1);
-        if (!b) return { lx, hx, ly, hy };
-        return { lx: Math.min(b.lx, lx), hx: Math.max(b.hx, hx), ly: Math.min(b.ly, ly), hy: Math.max(b.hy, hy) };
-      };
-
-      // the parts: one rectangle per strip, blue above the axis, orange below
-      for (let i = 0; i < P.k; i++) {
-        const xa = v.x(P.xs[i]), xb = v.x(P.xs[i + 1]), yt = v.y(P.hs[i]);
-        const pos = P.hs[i] >= 0, role = pos ? 'series1' : 'series2';
-        g.rect(xa, Math.min(yt, y0), xb - xa, Math.abs(yt - y0), { fill: g.rgba(role, 0.28) });
-        if (xb - xa >= 5) g.path([[xa, y0], [xa, yt], [xb, yt], [xb, y0]], { color: role, width: 1, alpha: 0.85 });
-        else g.line(xa, yt, xb, yt, { color: role, width: 1, alpha: 0.85 });
-        if (pos) box.blue = grow(box.blue, xa, y0, xb, yt); else box.orange = grow(box.orange, xa, y0, xb, yt);
-      }
-
-      // the whole: the curve itself
-      g.plot(v, f, { x0: A, x1: B, color: 'ink', width: 2.5, samplesPerPx: 2 });
-
-      // the marked values: each strip's sample point on the curve
-      const avgPx = (v.x(B) - v.x(A)) / P.k;
-      const r = avgPx >= 12 ? 3.6 : avgPx >= 6 ? 2.8 : 2.1;
-      for (let i = 0; i < P.k; i++) {
-        const X = v.x(P.ts[i]), Y = v.y(P.hs[i]);
-        g.dot(X, Y, r, P.hs[i] >= 0 ? 'series1' : 'series2', true);
-        box.dots = grow(box.dots, X - r, Y - r, X + r, Y + r);
-      }
-
-      // names
-      const cx = 2.12;
-      const lx = v.x(2.3), ly = v.y(2.42);
-      g.line(v.x(cx) + 2, v.y(f(cx)) - 3, lx, ly, { color: 'neutral', width: 1, dash: [2, 3] });
-      g.label('y = f(x)', lx + 3, ly, { anchor: 'sw', size: 13, color: 'ink', backing: true });
-
-      const sx = v.x(0.1), sy = v.y(2.95);
-      const showInt = kit.free || kit.step >= 3;
-      const sumText = 'sum of strips = ' + kit.fmt(q.sum, 2, '') + (showInt ? '  ·  integral = ' + kit.fmt(INTEGRAL, 2, '') : '');
-      g.label(sumText, sx, sy, { anchor: 'w', size: 14, color: 'ink', backing: true });
-
-      g.key([
-        { text: 'above the axis', color: 'series1', mark: 'swatch' },
-        { text: 'below the axis', color: 'series2', mark: 'swatch' },
-      ]);
-
-      // parts the tutor and the cards point at
-      const toRect = (b) => ({ x: b.lx, y: b.ly, w: Math.max(2, b.hx - b.lx), h: Math.max(2, b.hy - b.ly) });
-      g.region('curve', { x: v.x(A), y: Math.min(v.y(2.5), ly - 18), w: v.x(B) - v.x(A), h: v.y(-1.7) - Math.min(v.y(2.5), ly - 18) });
-      if (box.blue) g.region('strips above the axis', toRect(box.blue));
-      if (box.orange) g.region('strips below the axis', toRect(box.orange));
-      if (box.dots) g.region('sample points', toRect(box.dots));
-      const wi = P.wideIdx, wa = v.x(P.xs[wi]), wb = v.x(P.xs[wi + 1]), wt = v.y(P.hs[wi]);
-      if (kit.free || kit.step >= 3) g.path([[wa, y0], [wa, wt], [wb, wt], [wb, y0], [wa, y0]], { color: 'ink', width: 2.2 });
-      g.region('widest strip', { x: wa, y: Math.min(wt, y0) - 4, w: Math.max(2, wb - wa), h: Math.abs(wt - y0) + 8 });
-      g.region('sum of strips', { x: sx - 4, y: sy - 13, w: showInt ? 340 : 190, h: 26 });
+      // the sum, written on the figure at the top right
+      const text = 'sum of strips ' + kit.fmt(q.sum, 2) + (q.limitShown ? ' · settles on 2.40' : '');
+      const LX = v.x(VIEW.x1) - 4, LY = v.y(VIEW.y1) + 4;
+      g.label(text, LX, LY, { size: 14, color: 'primary', anchor: 'ne', backing: true });
+      const tw = text.length * 7.6 + 12;
+      g.region('sum of strips', { x: LX - tw, y: LY - 2, w: tw + 4, h: 26 });
     },
   },
 });</script>
@@ -5771,6 +5750,7 @@ Kit.sim({
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
 .replace(/Δ/g,'delta ')
+.replace(/₀/g,' zero')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
     .replace(/·/g,' ').replace(/—/g,', ')
@@ -6028,16 +6008,10 @@ const cgSteps = [
     text: "Returns every control to its starting value."
   },
   {
-    sel: "#box-n",
+    sel: "#box-maxWidth",
     mode: "hide",
-    title: "Number of strips",
-    text: "Sets how many strips; ▶ Play builds up to it by splitting the widest."
-  },
-  {
-    sel: "#box-style",
-    mode: "hide",
-    title: "Strip style",
-    text: "Even: equal strips, middle samples. Random: uneven cuts, random sample points."
+    title: "Widest strip",
+    text: "Sets the widest strip allowed; the interval is re-cut at once."
   },
   {
     sel: "#panel-readouts",
@@ -6244,9 +6218,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets 60 random strips and rebuilds them from 2.", scene: {"style":"random","n":60,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the widest strip to 0.05 and deals fresh random cuts.", scene: {"maxWidth":0.05,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"plot","region":"sample points","label":"sample points on the curve"},null,{"target":"plot","region":"sum of strips","label":"the running sum"},{"target":"plot","region":"widest strip","label":"the widest strip"},null,{"target":"plot","region":"strips below the axis","label":"strips hanging below"},{"target":"plot","region":"strips below the axis","label":"these subtract"},{"target":"plot","region":"sum of strips","label":"heads for the integral"}];</script>
+window.__giSpots = [{"target":"strips","region":"sample point","label":"height read here"},null,{"target":"strips","region":"sum of strips","label":"watch this number"},{"target":"strips","region":"widest strip","label":"the widest strip"},null,{"target":"strips","region":"strips below the axis","label":"counts minus"},{"target":"strips","region":"sum of strips","label":"blue minus red"},{"target":"strips","region":"curve","label":"f on [0, 6]"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6805,8 +6779,8 @@ window.__giSpots = [{"target":"plot","region":"sample points","label":"sample po
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to riemann sums.',
-'A curve that dips below the axis, cut into thin strips. Does every way of cutting and sampling them lead to the same number?',    'Choose how you would like to begin.',
+'Welcome to definite integral.',
+'Strips of random widths sit under a curve, and some hang below the axis. Does their total depend on how you cut them?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];

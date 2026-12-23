@@ -1045,7 +1045,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Derivative Graph</title>
+<title>Graph of the Derivative</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: the derivative f′ as the graph of the tangent's slope at every x</h2>
+        <h2>About: the slope of the tangent at each x, recorded as the height of a second graph on the same x-axis</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>Top: the chosen curve y = f(x) in blue, a violet point on it and its tangent, with a step 1 unit across whose thick violet rise equals the slope. Bottom, on the same x-axis: a violet bar from the zero line up or down to a violet dot at height f′(x), and the violet trail of f′ from x = −2 to the point. A dashed line joins the point to the dot. For the corner y = |x|, open circles mark x = 0, where there is no tangent.</dd>
-  <dt>Controls</dt><dd>Which curve picks the parabola y = x², the wave y = 2 sin(πx/2) or the corner y = |x|. Point position sets x from −2 to 2; the trail always runs from the left edge to the point. ▶ Play clears the trail and slides the point at a steady speed from x = −2 to the slider's position, about 5 s for the full run to x = 2, never changing the slider.</dd>
-  <dt>Measured</dt><dd>Slope here is f′(x) from the exact derivative formula (2x, π cos(πx/2), or ±1).</dd>
+  <dt>On screen</dt><dd>Top: the blue curve (y = x² or y = 2 sin(πx/2)) with a violet point at x and its violet tangent, plus the tangent's slope written in violet. Bottom, on the same x-axis: a violet dot at height f′(x), the violet trace of f′ from x = −2 up to the point, the zero line, and a thin dashed line joining the point to the dot.</dd>
+  <dt>Controls</dt><dd>Which curve swaps the blue curve between the parabola and the wave. Point position moves the point from x = −2 to x = 2; the trace below is redrawn from the left edge up to the point, so dragging right draws it and dragging left erases it.</dd>
+  <dt>Measured</dt><dd>The slope is the exact derivative, f′(x) = 2x for the parabola and π cos(πx/2) for the wave, shown to one decimal; the curve's height is f(x). Each curve has its own fixed y-axis in the top panel; the slope axis runs from −4 to 4 for both.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,7 +1840,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Derivative Graph</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
+      <div class="phys-title"><div class="phys-title-row"><h2>Graph of the Derivative</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
       <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
@@ -1848,41 +1848,41 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">The slope of a curve has a value at every x, so it can be plotted as a graph of its own. This sim slides a tangent along a curve and carries its slope down as a height, point by point.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the sign of the slope graph depends on whether the tangent rises or falls</li><li>Where the slope graph is zero, read off the shape of the curve</li><li>How the highest part of a curve compares with the highest part of its slope graph</li><li>What a corner in a curve does to its slope graph</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#2563eb"></span><b>Blue curve</b> the chosen curve y = f(x)</li><li><span class="ps-chip" style="border-color:#6d28d9"></span><b>Violet point and line</b> the point on the curve and its tangent</li><li><span class="ps-chip" style="border-color:#6d28d9"></span><b>Thick violet rise and bar</b> the rise of a step 1 across on the tangent, and the same height carried down below</li><li><span class="ps-chip" style="border-color:#6d28d9"></span><b>Violet trail</b> the slope graph f′ from x = −2 up to the point</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed line</b> joins the point to its slope dot at the same x</li></ul></div></div>
+<p class="lede">A tangent's slope is one number at one point. Slide the point along the curve, write each slope as a height above the same x, and the record becomes a second graph.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the sign of the slope depends on whether the tangent rises or falls</li><li>Where the slope graph meets the zero line, relative to the curve</li><li>How the height of the slope graph relates to the steepness, not the height, of the curve</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue curve</b> the function y = f(x)</li><li><span class="ps-chip" style="border-color:#6d28d9"></span><b>Violet point and line</b> the point at x and its tangent</li><li><span class="ps-chip" style="border-color:#6d28d9"></span><b>Violet dot and trace</b> the tangent's slope as a height, from x = −2 up to the point</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed vertical line</b> joins the point to its slope dot at the same x</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Which curve</b></td><td>Picks the curve: y = x², y = 2 sin(πx/2) or y = |x|.</td><td>Parabola / Wave / Corner<br><small>opens on Parabola</small></td><td><button type="button" class="ps-loc" data-locate="#box-curve" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Point position</b></td><td>Moves the point along the curve; the slope trail follows it.</td><td>-2.00 to 2.00<br><small>opens at 1.00</small></td><td><button type="button" class="ps-loc" data-locate="#box-pointX" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Slope here.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Which curve</b></td><td>Chooses the parabola y = x² or the wave y = 2 sin(πx/2).</td><td>Parabola / Wave<br><small>opens on Parabola</small></td><td><button type="button" class="ps-loc" data-locate="#box-curve" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Point position</b></td><td>Moves the point from x = −2 to 2; the slope trace follows it.</td><td>-2.00 to 2.00<br><small>opens at 0.50</small></td><td><button type="button" class="ps-loc" data-locate="#box-pointX" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: Tangent's slope.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Slope of x²">
-<div class="ps-h"><span class="ps-no">03</span><h3>The slope graph of x² is the straight line 2x</h3></div>
-<p class="ps-p">Leave the point free in the definition of the slope at a point, writing x where a fixed a stood. The result f′(x) is a function: one slope for each x.</p>
-<p class="ps-p">For f(x) = x² the difference quotient simplifies to 2x + h, so f′(x) = 2x. A falling tangent has a negative slope however steep it is, so the trail starts at −4 on the left, crosses zero under the bottom of the bowl and climbs at a steady rate to 4. It is a line, not a V.</p>
-<div class="board"><div class="ps-eq" data-tex="f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}" data-display></div><div class="cap">The derivative: the tangent's slope, with the point x left free.</div></div>
-<div class="board"><div class="ps-eq" data-tex="\frac{(x+h)^2-x^2}{h}=2x+h\;\Longrightarrow\;f'(x)=2x" data-display></div><div class="cap">For the parabola the h cancels and the slope graph is the line 2x.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the parabola with the point at x = 2 and runs the sweep from x = −2.<span class="ps-watch">Watch for: the violet trail climbing as one straight line, through zero under the bottom of the bowl.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Slope here=#ro-slope">▶ Show me in the sim</button></div>
+<section class="ps-sec" data-short="Signed slopes">
+<div class="ps-h"><span class="ps-no">03</span><h3>A falling tangent has a negative slope</h3></div>
+<p class="ps-p">The derivative f′(x) is the slope of the tangent at x. Where the tangent falls from left to right its slope is negative, however steep it is; where it is level the slope is 0.</p>
+<p class="ps-p">For y = x² the slope is 2x: −4 at x = −2, 0 at the bottom of the bowl and 4 at x = 2. Its graph is one straight rising line, not a V. For the wave y = 2 sin(πx/2) the slope is π cos(πx/2): zero under the trough and the peak, and largest, π ≈ 3.1, at x = 0, where the wave is steepest.</p>
+<div class="board"><div class="ps-eq" data-tex="f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}" data-display></div><div class="cap">The slope at every x at once: a new function.</div></div>
+<div class="board"><div class="ps-eq" data-tex="\frac{d}{dx}\,x^2 = 2x" data-display></div><div class="cap">The parabola's slope graph is a straight line.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Slides the point across the parabola to the right end.<span class="ps-watch">Watch for: the trace forming one straight line that crosses zero under the bowl's bottom.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Tangent's slope=#ro-slope">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Reading velocity off a position-time graph: the velocity at each moment is the slope there.</li><li>Tide tables: how fast the water rises is the slope of the height curve, zero at high and low water.</li><li>Finding a function's peaks and troughs by where its derivative is zero.</li></ul>
+<ul class="pts"><li>A tide table's rate column: how fast the water rises at each hour is the slope of the height graph.</li><li>A car's velocity graph is the slope graph of its position against time.</li></ul>
 </section>
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> The derivative is a new graph whose height at each x is the curve's slope there.</div>
-<ul class="pts"><li>A rising tangent gives a positive height, a falling one a negative height.</li><li>At a smooth peak or trough the tangent is level, so f′ is zero.</li><li>f′ is farthest from zero where f is steepest, not where f is highest.</li><li>A corner in f is a jump in f′, with no derivative at the corner.</li></ul>
+<div class="ps-key"><b>In one line.</b> The slope of f at each x, drawn as a height, is the graph of f′.</div>
+<ul class="pts"><li>Where f rises, f′ is positive; where it falls, f′ is negative.</li><li>At a smooth peak or trough the tangent is level and f′ = 0.</li><li>f′ is farthest from zero where f is steepest, not where f is highest.</li></ul>
 <h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“The slope graph measures steepness, so it is never negative.”</span>Slope has a sign: a falling tangent gives a negative height.</li><li><span>“Where the curve is highest, its slope is largest.”</span>At a smooth peak the tangent is level and the slope is zero.</li></ul>
+<ul class="ps-myth"><li><span>“A steep tangent always has a large positive slope.”</span>Slope is signed: a steep falling tangent has a large negative slope.</li><li><span>“The slope graph looks like the curve.”</span>It records steepness, so a peak of f lines up with a zero of f′.</li></ul>
 <h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Drag the point onto the bottom of the bowl and read the slope.</li><li>Switch to the wave and find where the slope trail is highest.</li><li>Choose the corner and move the point across x = 0.</li></ul>
+<ul class="pts"><li>Put the point at the bottom of the bowl and read the slope.</li><li>On the wave, find the x where the dot is highest and compare it with the peak.</li></ul>
 </section>
 </article>
     </div>
@@ -1901,7 +1901,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Derivative Graph</div>
+    <div class="shell-title">Graph of the Derivative</div>
     <div class="shell-group" hidden>
       
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
@@ -1909,26 +1909,23 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
-        <label style="font-size:11px;">Speed</label>
-        <select id="shell-speed" class="shell-select">
-          <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option>
-          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
-        </select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
-        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-graphs">
-  <div class="plot-title">Curve and its slope<span class="plot-inline">y = f(x) above f′(x)</span></div>
-  <div class="kit-stage" id="stage-graphs"><canvas id="graphs"></canvas></div>
+<div class="plot-box" id="panel-curve">
+  <div class="plot-title">Curve and its tangent<span class="plot-inline">y = f(x) with the tangent at the point</span></div>
+  <div class="kit-stage" id="stage-curvePlot"><canvas id="curvePlot"></canvas></div>
 </div>
 
-
+<div class="kit-band" id="kit-band" style="height:min(300px, 34%)"><div class="plot-box" id="panel-slope">
+  <div class="plot-title">Slope as a height<span class="plot-inline">f′(x) against x</span></div>
+  <div class="kit-stage" id="stage-slopePlot"><canvas id="slopePlot"></canvas></div>
+</div></div>
 </div></main>
 
   <aside class="shell-aside">
@@ -1939,14 +1936,17 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-body">
 <div class="ctrl-box" id="box-curve">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Which curve</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Which curve" data-kit-seg="curve"><button type="button" class="kit-seg-btn active" id="p-curve--parabola" aria-label="Which curve: Parabola" data-value="parabola" role="radio" aria-checked="true">Parabola</button><button type="button" class="kit-seg-btn" id="p-curve--wave" aria-label="Which curve: Wave" data-value="wave" role="radio" aria-checked="false">Wave</button><button type="button" class="kit-seg-btn" id="p-curve--corner" aria-label="Which curve: Corner" data-value="corner" role="radio" aria-checked="false">Corner</button></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Which curve" data-kit-seg="curve"><button type="button" class="kit-seg-btn active" id="p-curve--parabola" aria-label="Which curve: Parabola" data-value="parabola" role="radio" aria-checked="true">Parabola</button><button type="button" class="kit-seg-btn" id="p-curve--wave" aria-label="Which curve: Wave" data-value="wave" role="radio" aria-checked="false">Wave</button></div>
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-pointX">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Point position</span><span class="slider-val" id="p-pointX-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-pointX" min="-2" max="2" step="0.05" value="1" aria-label="Point position"></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-pointX" min="-2" max="2" step="0.01" value="0.5" aria-label="Point position"></div>
   <div class="control-range"><span id="p-pointX-min">-2</span><span id="p-pointX-max">2</span></div>
 </div>
-
+<div class="ctrl-box" id="box-view" data-no-reset hidden>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-curve">Curve and its tangent</option><option value="panel-slope">Slope as a height</option></select>
+</div>
 
 
 </div>
@@ -1954,7 +1954,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-slope"><span class="stat-label"><span>Slope here</span></span><span class="stat-value highlight" id="ro-slope">—</span></div>
+<div class="stat-row" id="row-slope"><span class="stat-label"><span>Tangent's slope</span></span><span class="stat-value highlight" id="ro-slope">—</span></div>
 </div></div>
 </div></div>
 
@@ -5469,208 +5469,153 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Derivative Graph","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"curve","type":"segmented","label":"Which curve","default":"parabola","options":[{"value":"parabola","label":"Parabola"},{"value":"wave","label":"Wave"},{"value":"corner","label":"Corner"}],"help":"Picks the curve: y = x², y = 2 sin(πx/2) or y = |x|.","group":"The curve","info":"Changes the curve and redraws both graphs","domId":"p-curve"},{"id":"pointX","type":"slider","label":"Point position","quantity":"Point position","min":-2,"max":2,"step":0.05,"default":1,"decimals":2,"unit":"","help":"Moves the point along the curve; the slope trail follows it.","group":"The point","info":"Moves the point and its tangent along","domId":"p-pointX"}],"readouts":[{"id":"slope","label":"Slope here","key":"slope","decimals":2,"unit":"","highlight":true,"domId":"ro-slope","rowId":"row-slope"}],"buttons":[],"keys":{},"canvases":[{"id":"graphs","aspect":null}],"stage":[],"steps":[{"set":{"curve":"parabola","pointX":-2},"restart":true,"pause":true},{"set":{"curve":"parabola","pointX":-2},"restart":true,"pause":true},{"set":{"curve":"parabola","pointX":-2},"pause":true,"try":["pointX"]},{"set":{"curve":"parabola","pointX":2},"pause":true},{"set":{"curve":"wave","pointX":2},"restart":true,"pause":true},{"set":{"curve":"wave","pointX":2},"try":["play"]},{"set":{"curve":"wave","pointX":1},"pause":true},{"set":{"curve":"corner","pointX":0},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"hideTrail","type":"toggle","default":false,"what":"hides the violet slope trail until Play is pressed, so a prediction stays open"}],"keep":{"canvas":"graphs","readouts":["slope"]},"parts":[{"name":"zero line","label":"zero line","what":"The horizontal line at height zero in the lower graph, separating positive slopes above from negative slopes below."},{"name":"slope graph","label":"slope graph","what":"The lower graph, labelled its slope, where each tangent's slope is plotted as a height above the matching x."},{"name":"curve","label":"curve","what":"The blue graph of the chosen function in the top panel: a parabola, a wave, or a corner."},{"name":"tangent line","label":"tangent line","what":"A short straight segment touching the curve at the point, showing the curve's direction and steepness there."},{"name":"run of the step","label":"run of the step","what":"The one unit horizontal part of the small step drawn on the tangent line."},{"name":"rise of the step","label":"rise of the step","what":"The thick violet vertical part of the step: how far the tangent rises or falls over one unit across."},{"name":"drop line","label":"drop line","what":"A faint dashed vertical line from the point on the curve down to the slope dot, lining up the same x."},{"name":"slope trail","label":"slope trail","what":"The violet line traced in the lower graph from the left edge to the point: the derivative graph so far."},{"name":"slope bar","label":"slope bar","what":"A thick violet bar from the zero line to the slope dot, matching the tangent's rise in length and sign."},{"name":"slope dot","label":"slope dot","what":"The violet dot in the lower graph whose height equals the tangent's slope at the point's x."},{"name":"point on the curve","label":"point on the curve","what":"The violet point sitting on the blue curve where the tangent touches and the slope is measured."},{"name":"slope here label","label":"slope here label","what":"The violet readout beside the point giving the tangent's slope there, or saying no slope at the corner."}],"state":[{"key":"x","meaning":"current x position of the point, including during the sweep","unit":""},{"key":"pointX","meaning":"point position set by the slider","unit":""},{"key":"curve","meaning":"which curve is chosen (parabola, wave, or corner)","unit":""},{"key":"fx","meaning":"height of the curve at the point, f(x)","unit":""},{"key":"slope","meaning":"slope of the tangent at the point, f′(x)","unit":""},{"key":"slopeValue","meaning":"slope of the tangent at the point, as plotted by the dot","unit":""},{"key":"slopeExists","meaning":"whether a slope exists at the point (false at the corner)","unit":""},{"key":"tangentFalling","meaning":"whether the tangent slopes downward (negative slope)","unit":""},{"key":"tangentLevel","meaning":"whether the tangent is flat (zero slope)","unit":""},{"key":"zeroCrossingsPassed","meaning":"number of times the slope trail has crossed zero so far","unit":""},{"key":"trailHigh","meaning":"highest slope value reached on the trail so far","unit":""},{"key":"trailHighX","meaning":"x position where the trail's highest slope occurred","unit":""},{"key":"sweeping","meaning":"whether the Play sweep is running","unit":""},{"key":"sweepDone","meaning":"whether the Play sweep has finished","unit":""},{"key":"t","meaning":"time elapsed in the Play sweep","unit":"s"}]};
-// The derivative as a graph: a point and its tangent slide along f; below, on the same x-axis, the slope f'(x) is plotted as a height.
-// One model (CURVES + phys) feeds derive() and the painter, so what is drawn and what is read out are the same numbers.
-const PAL = { violet: { dark: '#b69cff', light: '#6d28d9' } };
-const XA = -2, XB = 2;                          // the domain of the idea
-const VX0 = -2.3, VX1 = 2.3;                    // the shared x view
-const TOP = { y0: -4, y1: 4.5 };                // the curve view: holds every curve and every 1-across step
-const BOT = { y0: -4.5, y1: 4.5 };              // the slope view: f' reaches ±4 (parabola), ±π (wave), ±1 (corner)
-const RATE = 1.6;                               // x units per sim second: -2 -> 2 in 2.5 s, about 5 s at the page's 0.5x
+window.__SIM_MANIFEST = {"title":"Graph of the Derivative","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"curve","type":"segmented","label":"Which curve","default":"parabola","options":[{"value":"parabola","label":"Parabola"},{"value":"wave","label":"Wave"}],"group":"The curve","info":"Swaps the blue curve","help":"Chooses the parabola y = x² or the wave y = 2 sin(πx/2).","domId":"p-curve"},{"id":"pointX","type":"slider","label":"Point position","quantity":"position of the point along the x-axis","min":-2,"max":2,"step":0.01,"default":0.5,"decimals":2,"unit":"","group":"The point","info":"Slides the point along the curve","help":"Moves the point from x = −2 to 2; the slope trace follows it.","domId":"p-pointX"}],"readouts":[{"id":"slope","label":"Tangent's slope","key":"slope1","decimals":1,"unit":"","highlight":true,"domId":"ro-slope","rowId":"row-slope"}],"buttons":[],"keys":{},"canvases":[{"id":"curvePlot","aspect":null},{"id":"slopePlot","aspect":null}],"stage":[],"steps":[{"set":{"curve":"parabola","pointX":0},"restart":true},{"set":{"curve":"parabola","pointX":0}},{"set":{"curve":"parabola","pointX":-2},"try":["pointX"]},{"set":{"curve":"parabola","pointX":2}},{"set":{"pointX":-2,"curve":"wave"}},{"set":{"curve":"wave","pointX":-2},"try":["pointX"]},{"set":{"curve":"wave","pointX":2}},{"set":{"curve":"wave","pointX":2}}],"audit":null,"tutor":[{"id":"fullSlope","type":"toggle","default":false,"what":"Draws the whole slope graph from −2 to 2, faint and dashed"},{"id":"hideTrace","type":"toggle","default":false,"what":"Hides the slope trace, leaving only the dot below the point"}],"keep":{"canvas":"slopePlot","readouts":["slope"]},"parts":[{"name":"curve","label":"curve","what":"The blue graph y = f(x) in the top panel, either the parabola y = x² or the wave."},{"name":"tangent","label":"tangent","what":"The violet line segment touching the curve at the point; its tilt shows how steep the curve is there."},{"name":"point","label":"point","what":"The violet dot riding on the curve, marking where the tangent's slope is being measured."},{"name":"slope value","label":"slope readout","what":"The number beside the tangent giving its slope to one decimal, negative when the tangent falls."},{"name":"slope graph","label":"slope graph","what":"The bottom panel plotting slope against x on an axis from −4 to 4, aligned under the curve."},{"name":"zero line","label":"zero line","what":"The horizontal line at slope zero in the bottom panel, where a level tangent puts the dot."},{"name":"slope trace","label":"slope trace","what":"The violet trail of slope heights from the left edge up to the point's current position, the derivative's graph."},{"name":"slope dot","label":"slope dot","what":"The violet dot directly below the point, at a height equal to the tangent's slope."}],"state":[{"key":"pointX","meaning":"x position of the point on the curve","unit":""},{"key":"curve","meaning":"which curve is shown, parabola or wave","unit":""},{"key":"height","meaning":"height of the curve at the point, f(x)","unit":""},{"key":"slope","meaning":"slope of the tangent at the point, f′(x)","unit":""},{"key":"slope1","meaning":"tangent's slope as shown in the readout, one decimal","unit":""},{"key":"tangentLevel","meaning":"whether the tangent is level (slope zero)","unit":""},{"key":"slopeSign","meaning":"sign of the slope: positive, negative or zero","unit":""},{"key":"traceTop","meaning":"highest slope value on the trace so far","unit":""},{"key":"traceTopAt","meaning":"x position where the trace is highest so far","unit":""},{"key":"traceBottom","meaning":"lowest slope value on the trace so far","unit":""},{"key":"zerosPassed","meaning":"number of zero crossings the trace has passed","unit":""},{"key":"reachedRightEdge","meaning":"whether the point has reached the right edge, completing the slope graph","unit":""},{"key":"maxSlopeAt","meaning":"x position where the curve's slope is greatest over the whole range","unit":""}]};
+// Graph of the derivative: the exact slopes of two curves, in ONE function used by derive and both painters.
+const PAL = { violet: { dark: '#b69cff', light: '#6d28d9' } };   // the article's violet: the point, its tangent and its slope
 const PI = Math.PI;
-
+const X0 = -2.3, X1 = 2.3;            // shared x view (the curve lives on [-2, 2]); same insets on both canvases so x lines up
+const S0 = -4.6, S1 = 4.6;            // slope axis: the extremes reach ±4 (parabola) and ±π (wave)
+const PAD_L = 66, PAD_R = 28;
 const CURVES = {
-  parabola: { f: (x) => x * x, d: (x) => 2 * x, zeros: [0], crit: [], sw: 0 },
-  wave: { f: (x) => 2 * Math.sin(PI * x / 2), d: (x) => PI * Math.cos(PI * x / 2), zeros: [-1, 1], crit: [0], sw: 1 },
-  corner: { f: (x) => Math.abs(x), d: (x) => (x < 0 ? -1 : 1), zeros: [], crit: [], sw: 0, corner: true },
+  parabola: {
+    f: (x) => x * x, d: (x) => 2 * x,
+    y0: -0.6, y1: 5.2, ticks: [0, 1, 2, 3, 4, 5], fMin: 0, fMax: 4, name: 'y = x²',
+    tagX: 1.3, tagSide: 'w', valueX: 0, valueAnchor: 'n', maxSlopeAt: 2,
+  },
+  wave: {
+    f: (x) => 2 * Math.sin(PI * x / 2), d: (x) => PI * Math.cos(PI * x / 2),
+    y0: -2.45, y1: 2.45, ticks: [-2, -1, 0, 1, 2], fMin: -2, fMax: 2, name: 'y = 2 sin(πx/2)',
+    tagX: -0.5, tagSide: 'e', valueX: -1.95, valueAnchor: 'nw', maxSlopeAt: 0,
+  },
 };
-const curveOf = (id) => CURVES[id] || CURVES.parabola;
+const clean = (y) => (Math.abs(y) < 1e-9 ? 0 : y);
+const signed = (v, d) => { const r = Math.round(v * Math.pow(10, d)) / Math.pow(10, d); return (r < 0 ? '−' : '') + Math.abs(r).toFixed(d); };
 
-// f(x) and the exact slope f'(x); null where no derivative exists (the corner of |x| at x = 0)
-function phys(curveId, x) {
-  const c = curveOf(curveId);
-  const atCorner = !!c.corner && Math.abs(x) < 1e-9;
-  let m = atCorner ? null : c.d(x);
-  if (m !== null && Math.abs(m) < 1e-9) m = 0;
-  return { fx: c.f(x), m, atCorner };
-}
-
-// The 1-across step on the tangent: forward from the point left of the switch, backward into it on the right,
-// so the triangle stays inside the view for every curve (the switch sits where the slope is 0, so it is seamless).
-function stepGeom(c, x, fx, m) {
-  const fwd = x <= c.sw + 1e-9;
-  return fwd
-    ? { A: [x, fx], B: [x + 1, fx], C: [x + 1, fx + m], ta: x - 0.5, tb: x + 1.5 }
-    : { A: [x - 1, fx - m], B: [x, fx - m], C: [x, fx], ta: x - 1.5, tb: x + 0.5 };
-}
-function clipTangent(x, fx, m, ta, tb) {
-  let lo = Math.max(ta, VX0), hi = Math.min(tb, VX1);
-  if (m !== 0) {
-    const a = x + (TOP.y0 - fx) / m, b = x + (TOP.y1 - fx) / m;
-    lo = Math.max(lo, Math.min(a, b)); hi = Math.min(hi, Math.max(a, b));
+// curve name, point position -> the point, its slope, and the trace of f' on [-2, a]
+function phys(curve, aIn) {
+  const c = CURVES[curve] || CURVES.parabola;
+  const a = Math.round(Math.max(-2, Math.min(2, Number(aIn) || 0)) * 100) / 100;
+  const fx = clean(c.f(a)), m = clean(c.d(a));
+  let m1 = Math.round(m * 10) / 10; if (m1 === 0) m1 = 0;
+  let top = -Infinity, topAt = -2, bot = Infinity;
+  const N = 400;
+  for (let i = 0; i <= N; i++) {
+    const x = -2 + (a + 2) * i / N, y = c.d(x);
+    if (y > top) { top = y; topAt = x; }
+    if (y < bot) bot = y;
   }
-  return hi > lo ? [lo, hi] : null;
+  const zeros = curve === 'wave' ? (a >= -1 ? 1 : 0) + (a >= 1 ? 1 : 0) : (a >= 0 ? 1 : 0);
+  return { c, a, fx, m, m1, top: clean(top), topAt: Math.round(topAt * 100) / 100, bot: clean(bot), zeros };
 }
-function fmt1(m) { const v = Math.abs(m) < 0.05 ? 0 : m; return (v < 0 ? '−' : '') + Math.abs(v).toFixed(1); }
-const snap = (v) => Math.round(v * 1e6) / 1e6;
 
-function drawCurve(g, v, c, st) {
-  if (c.corner) { g.plot(v, c.f, Object.assign({ x0: XA, x1: 0, samplesPerPx: 3 }, st)); g.plot(v, c.f, Object.assign({ x0: 0, x1: XB, samplesPerPx: 3 }, st)); }
-  else g.plot(v, c.f, Object.assign({ x0: XA, x1: XB, samplesPerPx: 3 }, st));
-}
-// the slope graph f' from x = -2 to xEnd; the corner's two level pieces stop short of their open circles at 0
-function drawTrail(g, v, c, xEnd, st) {
-  if (xEnd <= XA + 1e-6) return;
-  if (!c.corner) { g.plot(v, c.d, Object.assign({ x0: XA, x1: xEnd, samplesPerPx: 3 }, st)); return; }
-  const gapU = 6 / Math.max(1e-6, v.x(1) - v.x(0));
-  const l1 = xEnd < -gapU ? xEnd : -gapU;
-  if (l1 > XA) g.plot(v, () => -1, Object.assign({ x0: XA, x1: l1, samplesPerPx: 1 }, st));
-  if (xEnd > gapU) g.plot(v, () => 1, Object.assign({ x0: gapU, x1: xEnd, samplesPerPx: 1 }, st));
-}
-function box(x0, y0, x1, y1, pad, minW, minH) {
-  let x = Math.min(x0, x1) - pad, y = Math.min(y0, y1) - pad, w = Math.abs(x1 - x0) + 2 * pad, h = Math.abs(y1 - y0) + 2 * pad;
-  if (w < minW) { x -= (minW - w) / 2; w = minW; }
-  if (h < minH) { y -= (minH - h) / 2; h = minH; }
-  return { x, y, w, h };
-}
+const box = (x, y, w, h) => ({ x, y, w, h });
 
 Kit.sim({
-  state(p) {
-    const target = snap(p.pointX);
-    return { t: 0, x: target, target, swept: false, sweeping: false, ended: false };
-  },
-
-  // Play: the trail clears, the point jumps to x = -2 and slides at a steady rate to the slider's position.
-  advance(s, p, dt, kit) {
-    if (s.ended) { kit.pause(); return; }
-    if (!s.swept) { s.swept = true; s.sweeping = true; s.t = 0; s.x = XA; }
-    s.t += dt;
-    s.x = Math.min(s.target, XA + RATE * s.t);           // exact position from t, never accumulated
-    if (s.x >= s.target - 1e-12) { s.x = s.target; s.ended = true; s.sweeping = false; kit.pause(); }
-  },
+  state() { return {}; },
 
   onParam() { return 'restart'; },
 
   derive(s, p) {
-    const c = curveOf(p.curve), r = phys(p.curve, s.x);
-    const cand = [XA, s.x].concat(c.crit.filter((z) => z > XA && z < s.x));
-    let hi = -Infinity, hiX = XA;
-    for (const z of cand) {
-      if (c.corner && Math.abs(z) < 1e-9) continue;
-      const m = c.d(z);
-      if (m > hi + 1e-12) { hi = m; hiX = z; }
-    }
+    const r = phys(p.curve, p.pointX);
     return {
-      x: s.x,
-      pointX: snap(p.pointX),
+      pointX: r.a,
       curve: p.curve,
-      fx: r.fx,
-      slope: r.m === null ? 'no slope here' : r.m,
-      slopeValue: r.m === null ? 0 : r.m,
-      slopeExists: r.m !== null,
-      tangentFalling: r.m !== null && r.m < -1e-9,
-      tangentLevel: r.m !== null && Math.abs(r.m) < 0.05,
-      zeroCrossingsPassed: c.zeros.filter((z) => z <= s.x + 1e-9).length,
-      trailHigh: hi === -Infinity ? 0 : hi,
-      trailHighX: hiX,
-      sweeping: s.sweeping,
-      sweepDone: s.ended,
-      t: s.t,
+      height: r.fx,
+      slope: r.m,
+      slope1: r.m1,
+      tangentLevel: Math.abs(r.m) < 0.05,
+      slopeSign: Math.abs(r.m) < 0.05 ? 'zero' : r.m > 0 ? 'positive' : 'negative',
+      traceTop: r.top,
+      traceTopAt: r.topAt,
+      traceBottom: r.bot,
+      zerosPassed: r.zeros,
+      reachedRightEdge: r.a >= 2,
+      maxSlopeAt: r.c.maxSlopeAt,
     };
   },
 
   paint: {
-    graphs(g, s, p, q, kit) {
-      const c = curveOf(p.curve), violet = PAL.violet;
-      const x = s.x, r = phys(p.curve, x), m = r.m;
-      // two stacked views on one x-axis, with equal pixels per unit in y so the rise and the bar match in length
-      const R = g.inset(null, 22, 56, 46, 140);
-      const gap = 24, avail = Math.max(40, R.h - gap);
-      const hT = avail * (TOP.y1 - TOP.y0) / ((TOP.y1 - TOP.y0) + (BOT.y1 - BOT.y0));
-      const rT = { x: R.x, y: R.y, w: R.w, h: hT }, rB = { x: R.x, y: R.y + hT + gap, w: R.w, h: avail - hT };
-      const vt = g.view({ x0: VX0, x1: VX1, y0: TOP.y0, y1: TOP.y1 }, rT);
-      const vb = g.view({ x0: VX0, x1: VX1, y0: BOT.y0, y1: BOT.y1 }, rB);
-      g.axes(vt, { x: { step: 1, labels: false, grid: 1 }, y: { step: 1, labels: [-4, -2, 0, 2, 4], grid: 1, title: 'f(x)' }, frame: 'box' });
-      g.axes(vb, { x: { step: 1, labels: [-2, -1, 0, 1, 2], grid: 1, title: 'x' }, y: { step: 1, labels: [-4, -2, 0, 2, 4], grid: 1, title: 'f′(x)' }, frame: 'box' });
-      g.line(vt.x(VX0), vt.y(0), vt.x(VX1), vt.y(0), { color: 'axis', width: 1.2 });
-      g.line(vb.x(VX0), vb.y(0), vb.x(VX1), vb.y(0), { color: 'axis', width: 1.8 });
-      g.region('zero line', { x: vb.x(VX0), y: vb.y(0) - 5, w: vb.x(VX1) - vb.x(VX0), h: 10 });
-      g.region('slope graph', rB);
+    curvePlot(g, s, p, q, kit) {
+      const r = phys(p.curve, p.pointX), c = r.c, k2 = kit.k2;
+      const v = g.view({ x0: X0, x1: X1, y0: c.y0, y1: c.y1 }, g.inset(null, 20, PAD_R, 36, PAD_L));
+      g.axes(v, { x: { labels: [-2, -1, 0, 1, 2], grid: 1 }, y: { labels: c.ticks, grid: 1, title: 'y' }, frame: 'box' });
 
-      // a kept run, at its true values, faint and dashed under the live one
-      const K = kit.kept;
-      if (K && K.p) {
-        const kc = curveOf(K.p.curve);
-        const kx = K.q && typeof K.q.x === 'number' ? K.q.x : snap(K.p.pointX);
-        const ks = Object.assign({ color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6 }, kit.keptStyle || {});
-        drawCurve(g, vt, kc, ks);
-        drawTrail(g, vb, kc, kx, ks);
+      // the curve itself, whole, on [-2, 2]
+      g.plot(v, c.f, { x0: -2, x1: 2, color: 'series1', width: 2.8, samplesPerPx: 2 });
+      g.region('curve', box(v.x(-2), v.y(c.fMax) - 4, v.x(2) - v.x(-2), v.y(c.fMin) - v.y(c.fMax) + 8));
+
+      const R = v.rect;
+      const P = { x: v.x(r.a), y: v.y(r.fx) };
+      // thin dashed guide from the point down to the bottom of the plot (it continues in the slope plot)
+      g.line(P.x, P.y, P.x, R.y + R.h, { color: 'neutral', width: 1, dash: [6, 5] });
+
+      // tangent y = f(a) + f'(a)(x - a): a fixed screen length either side of the point
+      let dx = v.x(r.a + 1) - v.x(r.a), dy = v.y(r.fx + r.m) - v.y(r.fx);
+      const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+      const room = (ux, uy) => { let t = 100; if (ux > 1e-9) t = Math.min(t, (R.x + R.w - P.x) / ux); else if (ux < -1e-9) t = Math.min(t, (R.x - P.x) / ux); if (uy > 1e-9) t = Math.min(t, (R.y + R.h - P.y) / uy); else if (uy < -1e-9) t = Math.min(t, (R.y - P.y) / uy); return t; };
+      const H = Math.max(30, Math.min(room(dx, dy), room(-dx, -dy)) - 4);
+      const A = [P.x - H * dx, P.y - H * dy], B = [P.x + H * dx, P.y + H * dy];
+      const ctx = g.ctx;
+      ctx.save(); ctx.beginPath(); ctx.rect(R.x, R.y, R.w, R.h); ctx.clip();
+      g.line(A[0], A[1], B[0], B[1], { color: PAL.violet, width: 2.6, cap: 'round' });
+      ctx.restore();
+      const tx0 = Math.max(R.x, Math.min(A[0], B[0])), tx1 = Math.min(R.x + R.w, Math.max(A[0], B[0]));
+      const ty0 = Math.max(R.y, Math.min(A[1], B[1])), ty1 = Math.min(R.y + R.h, Math.max(A[1], B[1]));
+      const tanBox = box(tx0 - 6, ty0 - 6, Math.max(12, tx1 - tx0 + 12), Math.max(12, ty1 - ty0 + 12));
+      g.region('tangent', tanBox);
+
+      g.dot(P.x, P.y, 5.5, PAL.violet);
+      const ptBox = box(P.x - 9, P.y - 9, 18, 18);
+      g.region('point', ptBox);
+
+      // the curve's name, still, beside a fixed spot on it
+      const tx = c.tagX, tagAt = box(v.x(tx) - 3, v.y(c.f(tx)) - 3, 6, 6);
+      k2.callout(g, c.name, tagAt, { side: c.tagSide, color: 'series1', avoid: [tanBox, ptBox, box(P.x - 5, P.y, 10, R.y + R.h - P.y)] });
+
+      // the tangent's slope, written in a fixed spot at the top of the plot
+      const text = 'slope ' + signed(r.m1, 1);
+      const lx = v.x(c.valueX), ly = R.y + 8;
+      g.label(text, lx, ly, { size: 14, color: PAL.violet, anchor: c.valueAnchor });
+      const tw = text.length * 8.2 + 8;
+      g.region('slope value', box(c.valueAnchor === 'n' ? lx - tw / 2 : lx - 4, ly - 4, tw, 26));
+    },
+
+    slopePlot(g, s, p, q, kit) {
+      const r = phys(p.curve, p.pointX), c = r.c;
+      const v = g.view({ x0: X0, x1: X1, y0: S0, y1: S1 }, g.inset(null, 12, PAD_R, 44, PAD_L));
+      g.axes(v, { x: { labels: [-2, -1, 0, 1, 2], grid: 1, title: 'x' }, y: { labels: [-4, -2, 0, 2, 4], grid: 2, title: 'slope' }, frame: 'box' });
+      const R = v.rect;
+      g.region('slope graph', R);
+
+      // the zero line, clearly drawn
+      g.line(v.x(-2), v.y(0), v.x(2), v.y(0), { color: 'inkMid', width: 1.6 });
+      g.region('zero line', box(v.x(-2), v.y(0) - 5, v.x(2) - v.x(-2), 10));
+
+      // tutor only: the whole slope graph, faint and dashed (the answer)
+      if (kit.tutor && kit.tutor.fullSlope) g.plot(v, c.d, { x0: -2, x1: 2, color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.6, samplesPerPx: 2 });
+
+      // a kept run: its trace, faint, at its true values
+      if (kit.kept && kit.kept.p) {
+        const kr = phys(kit.kept.p.curve, kit.kept.p.pointX);
+        const ks = kit.keptStyle || {};
+        if (kr.a > -2 + 1e-6) g.plot(v, kr.c.d, { x0: -2, x1: kr.a, color: ks.color || 'neutral', width: ks.width || 1.5, dash: ks.dash || [6, 5], alpha: ks.alpha != null ? ks.alpha : 0.6, samplesPerPx: 2 });
         if (g.drewKept) g.drewKept(R);
       }
 
-      // the curve
-      drawCurve(g, vt, c, { color: 'blue', width: 2.8 });
-      let fLo = Infinity, fHi = -Infinity;
-      for (let i = 0; i <= 80; i++) { const fv = c.f(XA + (XB - XA) * i / 80); fLo = Math.min(fLo, fv); fHi = Math.max(fHi, fv); }
-      g.region('curve', box(vt.x(XA), vt.y(fHi), vt.x(XB), vt.y(fLo), 4, 20, 20));
+      const D = { x: v.x(r.a), y: v.y(r.m) };
+      // the dashed guide continues from the top of this plot down to the dot
+      g.line(D.x, R.y, D.x, D.y, { color: 'neutral', width: 1, dash: [6, 5] });
 
-      const px = vt.x(x), py = vt.y(r.fx);
+      // the trace of f' on [-2, a]: drawn up to the point only
+      const showTrace = !(kit.tutor && kit.tutor.hideTrace) && (kit.free || !(kit.step <= 1));
+      if (showTrace && r.a > -2 + 1e-6) g.plot(v, c.d, { x0: -2, x1: r.a, color: PAL.violet, width: 2.8, samplesPerPx: 3 });
+      const trX0 = v.x(-2), trX1 = Math.max(v.x(r.a), trX0 + 12);
+      g.region('slope trace', box(trX0 - 6, v.y(r.top) - 6, trX1 - trX0 + 12, Math.max(12, v.y(r.bot) - v.y(r.top) + 12)));
 
-      // the tangent and its 1-across step (none at the corner itself)
-      if (m !== null) {
-        const st = stepGeom(c, x, r.fx, m);
-        const seg = clipTangent(x, r.fx, m, st.ta, st.tb);
-        if (seg) {
-          const T = (t) => r.fx + m * (t - x);
-          g.line(vt.x(seg[0]), vt.y(T(seg[0])), vt.x(seg[1]), vt.y(T(seg[1])), { color: violet, width: 2 });
-          g.region('tangent line', box(vt.x(seg[0]), vt.y(T(seg[0])), vt.x(seg[1]), vt.y(T(seg[1])), 6, 24, 16));
-        }
-        g.line(vt.x(st.A[0]), vt.y(st.A[1]), vt.x(st.B[0]), vt.y(st.B[1]), { color: 'neutral', width: 1.5, dash: [5, 4] });
-        g.region('run of the step', box(vt.x(st.A[0]), vt.y(st.A[1]), vt.x(st.B[0]), vt.y(st.B[1]), 6, 16, 14));
-        if (Math.abs(m) > 1e-9) g.line(vt.x(st.B[0]), vt.y(st.B[1]), vt.x(st.C[0]), vt.y(st.C[1]), { color: violet, width: 7, alpha: 0.55, cap: 'butt' });
-        g.region('rise of the step', box(vt.x(st.B[0]), vt.y(st.B[1]), vt.x(st.C[0]), vt.y(st.C[1]), 6, 16, 16));
-      }
+      g.dot(D.x, D.y, 5.5, PAL.violet);
+      g.region('slope dot', box(D.x - 9, D.y - 9, 18, 18));
 
-      // the slope carried down: dashed drop line, bar from zero, dot at f'(x)
-      const dotY = m !== null ? vb.y(m) : vb.rect.y + vb.rect.h;
-      g.line(px, py + 8, px, m !== null ? dotY - 8 : dotY, { color: 'neutral', width: 1, dash: [4, 4], alpha: 0.8 });
-      g.region('drop line', box(px, py + 8, px, dotY, 4, 10, 20));
-
-      const hideTrail = !s.swept && ((kit.tutor && kit.tutor.hideTrail) || (!kit.free && [0, 1, 4, 5].indexOf(kit.step) >= 0));
-      if (!hideTrail) drawTrail(g, vb, c, x, { color: violet, width: 2.8 });
-      // the trail's box, named from landing (where it will appear while hidden or empty)
-      let tLo = Infinity, tHi = -Infinity;
-      const xEnd = Math.max(x, XA);
-      for (let i = 0; i <= 60; i++) { const xx = XA + (xEnd - XA) * i / 60; if (c.corner && Math.abs(xx) < 1e-9) continue; const d = c.d(xx); tLo = Math.min(tLo, d); tHi = Math.max(tHi, d); }
-      if (tLo === Infinity) { tLo = 0; tHi = 0; }
-      g.region('slope trail', box(vb.x(XA), vb.y(tHi), vb.x(xEnd), vb.y(tLo), 6, 16, 16));
-
-      if (c.corner && x >= -1e-9 && !hideTrail) {
-        g.circle(vb.x(0), vb.y(-1), 5.5, { color: violet, width: 2 });
-        g.circle(vb.x(0), vb.y(1), 5.5, { color: violet, width: 2 });
-        g.region('open circles at the corner', box(vb.x(0), vb.y(1), vb.x(0), vb.y(-1), 10, 24, 24));
-      }
-
-      if (m !== null) {
-        if (Math.abs(m) > 1e-9) g.line(px, vb.y(0), px, vb.y(m), { color: violet, width: 7, alpha: 0.55, cap: 'butt' });
-        g.region('slope bar', box(px, vb.y(0), px, vb.y(m), 6, 16, 16));
-        g.dot(px, vb.y(m), 6, violet, true);
-        g.region('slope dot', box(px, vb.y(m), px, vb.y(m), 10, 20, 20));
-      }
-
-      // the point on the curve (drawn last in the top view so it sits on the tangent)
-      g.dot(px, py, 6.5, violet, true);
-      g.region('point on the curve', box(px, py, px, py, 10, 20, 20));
-
-      // the still slope label, top centre, joined to the moving point by a dotted leader
-      const lx = vt.x(0), ly = rT.y + 8;
-      const text = m === null ? 'no slope here' : 'slope here ' + fmt1(m);
-      g.label(text, lx, ly, { size: 13, color: violet, anchor: 'n', backing: true, font: 'sans' });
-      const lyb = ly + 22, dx = px - lx, dy = py - lyb, L = Math.hypot(dx, dy);
-      // a near-flat leader would lie on the step's dashed run (the point high on the curve): leave the still label alone then
-      if (L > 18 && Math.abs(dy) >= 0.5 * Math.abs(dx)) g.line(lx, lyb, px - dx / L * 10, py - dy / L * 10, { color: 'neutral', width: 1, dash: [2, 3] });
-      g.region('slope here label', { x: lx - 64, y: ly - 2, w: 128, h: 24 });
+      if (g.pickArea) g.pickArea('slopeSpot', R, { view: v, axis: 'x', snap: 0.05, accept: [-2, 2] });
     },
   },
 });</script>
@@ -5784,7 +5729,6 @@ Kit.sim({
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
 .replace(/π/g,'pi')
 .replace(/²/g,' squared')
-.replace(/\|/g,' ')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
     .replace(/·/g,' ').replace(/—/g,', ')
@@ -6045,19 +5989,19 @@ const cgSteps = [
     sel: "#box-curve",
     mode: "hide",
     title: "Which curve",
-    text: "Picks the curve: y = x², y = 2 sin(πx/2) or y = |x|."
+    text: "Chooses the parabola y = x² or the wave y = 2 sin(πx/2)."
   },
   {
     sel: "#box-pointX",
     mode: "hide",
     title: "Point position",
-    text: "Moves the point along the curve; the slope trail follows it."
+    text: "Moves the point from x = −2 to 2; the slope trace follows it."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Slope here."
+    text: "Live values: Tangent's slope."
   },
   {
     sel: null,
@@ -6258,9 +6202,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets the parabola with the point at x = 2 and runs the sweep from x = −2.", scene: {"curve":"parabola","pointX":2,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Slides the point across the parabola to the right end.", scene: {"curve":"parabola","pointX":2}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"graphs","region":"rise of the step","label":"the rise is the slope"},null,{"target":"graphs","region":"slope bar","label":"the slope as a height"},{"target":"graphs","region":"slope trail","label":"the line 2x"},null,{"target":"graphs","region":"slope dot","label":"the slope dot"},{"target":"graphs","region":"tangent line","label":"level at the peak"},{"target":"graphs","region":"open circles at the corner","label":"the jump at the corner"}];</script>
+window.__giSpots = [{"target":"curvePlot","region":"tangent","label":"the tangent"},null,{"target":"slopePlot","region":"slope dot","label":"the slope dot"},{"target":"slopePlot","region":"slope trace","label":"the line 2x"},null,{"target":"slopePlot","region":"slope dot","label":"the slope dot"},{"target":"slopePlot","region":"slope trace","label":"the slope hump"},{"target":"slopePlot","region":"zero line","label":"slope zero here"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6819,8 +6763,8 @@ window.__giSpots = [{"target":"graphs","region":"rise of the step","label":"the 
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to derivative graph.',
-'A point with its tangent slides along a curve, and below we plot the tangent\'s slope as a height. What shape will that new graph take?',    'Choose how you would like to begin.',
+'Welcome to sliding tangent.',
+'A point and its tangent slide along a curve, and below we plot the tangent\'s slope as a height. What shape will that record make?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];

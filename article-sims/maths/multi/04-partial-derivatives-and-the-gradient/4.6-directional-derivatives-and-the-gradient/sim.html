@@ -1045,7 +1045,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gradient and Slope</title>
+<title>Directional Derivative</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: the slope of a hill along any heading at one point, and the gradient arrow there</h2>
+        <h2>About: the slope of the hill f(x, y) = 4 − x² − y²/4 at P = (1, 2) along any heading, read from the gradient</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>A top-down contour map of the hill h = 4 − x² − y²/4 (x east, y north), shaded lighter toward the summit at the origin, with contour lines 1 height unit apart. At P(1, 2): the gradient ∇h = ⟨−2, −1⟩ as a fixed blue arrow, your heading u as an orange needle of length 1 with a faint line through P, a dashed perpendicular from the arrow's tip onto that line, and a teal bar from P to the foot of the perpendicular.</dd>
-  <dt>Controls</dt><dd>Angle turns your heading, counted counterclockwise from east, 0° to 360°. ▶ Play turns the needle one full turn counterclockwise from that angle while the gradient stays fixed, then stops where it started.</dd>
-  <dt>Measured</dt><dd>The slope along your heading is the directional derivative ∇h · u = −2 cos φ − sin φ, exact, with φ the heading counted counterclockwise from east. The angle α between u and ∇h, 0° to 180°, is read out from the fourth card on.</dd>
+  <dt>On screen</dt><dd>A top-down map of the hill: nested oval contours at whole-number heights, shaded lighter toward the summit at the origin. From the hiker's point P = (1, 2) the teal arrow is the gradient ∇f(P) = (−2, −1), drawn at the map's own scale. The amber arrow is the unit heading u, with a thin dashed line through P along it. A thin dashed perpendicular drops from the gradient's tip onto that line; the thick bar from P to its foot is the gradient's shadow on the heading, green when it lies ahead of P and red when it lies behind. A small amber arc at P runs from a dashed east tick to the heading and carries its angle.</dd>
+  <dt>Controls</dt><dd>Heading turns the unit arrow u about P, from 0° to 360°, counted counterclockwise from east (the +x direction). The figure redraws at once.</dd>
+  <dt>Measured</dt><dd>Slope this way is the directional derivative ∇f(P) · u, rise over run with no unit, computed exactly. Turn away from gradient is the angle α between ∇f(P) and u, from 0° to 180°.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,7 +1840,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Gradient and Slope</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
+      <div class="phys-title"><div class="phys-title-row"><h2>Directional Derivative</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
       <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
@@ -1848,40 +1848,40 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">At one point on a hill, every heading you could face has its own slope. This sim draws the gradient at that point, your chosen heading, and the slope along that heading on a contour map.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the slope at P depends on the heading you face</li><li>How the gradient arrow's length and direction relate to the slopes around P</li><li>Where on a full turn the slope is zero, and where it is negative</li><li>What the dot product ∇h · u measures on the map</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue arrow</b> the gradient ∇h = ⟨−2, −1⟩ at P, fixed</li><li><span class="ps-chip" style="border-color:#c97a00"></span><b>Orange needle</b> your heading u, a unit vector, with a faint line through P</li><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal bar</b> the gradient's shadow on your heading's line, from P to the foot of the dashed line</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed line</b> the perpendicular from the arrow's tip onto your heading's line</li><li><span class="ps-chip" style="border-color:#5b6b80"></span><b>Grey ovals</b> contour lines of the hill, 1 height unit apart</li></ul></div></div>
+<p class="lede">On a hillside the ground has a slope in every direction you could face. This sim puts one arrow, the gradient at the hiker's point, beside a heading you turn, and reads the slope along that heading from the picture.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the slope along a heading is read from the gradient arrow</li><li>How the sign of the slope depends on the angle between heading and gradient</li><li>How the dot product ∇f · u turns into a shadow length on the map</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal arrow</b> the gradient ∇f at P, drawn at the map's scale</li><li><span class="ps-chip" style="border-color:#c97a00"></span><b>Amber arrow</b> the unit heading u, with a dashed line through P along it</li><li><span class="ps-chip" style="border-color:#15803d"></span><b>Green or red bar</b> the gradient's shadow on the heading line: green ahead of P, red behind</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Grey dashed line</b> the perpendicular from the gradient's tip to the heading line</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Angle</b></td><td>Turns your heading at P, counted counterclockwise from east.</td><td>0 degrees to 360 degrees<br><small>opens at 147 degrees</small></td><td><button type="button" class="ps-loc" data-locate="#box-angle" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Slope along your heading, Heading now.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Heading</b></td><td>Turns the unit heading about P, counterclockwise from east; the shadow and slope follow.</td><td>0.0 degrees to 360.0 degrees<br><small>opens at 150.0 degrees</small></td><td><button type="button" class="ps-loc" data-locate="#box-heading" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: Slope this way.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="The shadow">
-<div class="ps-h"><span class="ps-no">03</span><h3>The slope is the gradient's shadow on your heading</h3></div>
-<p class="ps-p">At P the gradient is ∇h = ⟨h<sub>x</sub>, h<sub>y</sub>⟩ = ⟨−2, −1⟩. For a unit heading u = ⟨cos φ, sin φ⟩, with φ counted counterclockwise from east, the slope along u is the directional derivative D<sub>u</sub> h = ∇h · u = −2 cos φ − sin φ.</p>
-<p class="ps-p">Because |u| = 1, this dot product is the signed length of the gradient's shadow on the heading's line: D<sub>u</sub> h = |∇h| cos α, with α the angle between u and ∇h. Along the arrow (α = 0) the slope is |∇h| = √5 ≈ 2.24. Across it (α = 90°) the slope is 0: those two headings run along the contour through P. Against it (α = 180°) the slope is −2.24. A negative slope means downhill, and the shadow then falls behind P.</p>
-<div class="board"><div class="ps-eq" data-tex="D_{\mathbf u}h=\nabla h\cdot\mathbf u=|\nabla h|\cos\alpha" data-display></div><div class="cap">The slope along a unit heading is the gradient's shadow on it.</div></div>
-<div class="board"><div class="ps-eq" data-tex="\nabla h=\langle -2x,\,-y/2\rangle=\langle -2,\,-1\rangle\ \text{at}\ P(1,2)" data-display></div><div class="cap">The gradient of this hill, evaluated at P.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Starts the needle at 147° and turns it once around.<span class="ps-watch">Watch for: the teal bar growing to the arrow's full length as the needle lines up with it, near 207°.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Slope=#ro-slope|Heading=#ro-heading">▶ Show me in the sim</button></div>
+<section class="ps-sec" data-short="Shadow slope">
+<div class="ps-h"><span class="ps-no">03</span><h3>The slope along a heading is the gradient's shadow on it</h3></div>
+<p class="ps-p">For a differentiable f, the slope along a unit heading u is the directional derivative D<sub>u</sub> f = ∇f · u. On this hill ∇f = (−2x, −y/2), so at P = (1, 2) the gradient is (−2, −1) with length √5 ≈ 2.24.</p>
+<p class="ps-p">Because u has length 1, ∇f · u = |∇f| cos α, where α is the angle between the gradient and the heading. That is the signed length of the gradient's shadow on the heading's line: the bar from P to the foot of the perpendicular. It is longest, √5, along ∇f; it is zero at α = 90°, where the heading runs along the contour through P; and it is negative beyond, reaching −√5 facing straight away from ∇f.</p>
+<div class="board"><div class="ps-eq" data-tex="D_{\mathbf{u}}f(P)=\nabla f(P)\cdot\mathbf{u}=|\nabla f(P)|\cos\alpha" data-display></div><div class="cap">The slope along u is the gradient's shadow on u.</div></div>
+<div class="board"><div class="ps-eq" data-tex="D_{\mathbf{u}}f(1,2)=-2\cos\theta-\sin\theta" data-display></div><div class="cap">At P, for the heading θ counted counterclockwise from east.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the heading a right angle from the gradient.<span class="ps-watch">Watch for: the bar shrunk to nothing and the heading lying along the contour through P.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Slope this way=#ro-slope|Turn away from gradient=#ro-alpha">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Gradient descent trains machine-learning models by stepping against the gradient of a loss function.</li><li>Road builders zigzag across a hillside to cut the grade, as on Lombard Street in San Francisco.</li></ul>
+<ul class="pts"><li>Gradient descent, which trains machine-learning models, steps against the gradient: the heading of steepest fall.</li><li>Lombard Street's switchbacks turn each leg about 47° from straight uphill, cutting a 27% grade to about 19%.</li></ul>
 </section>
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> The slope along any unit heading is the gradient's shadow on it: ∇h · u = |∇h| cos α.</div>
-<ul class="pts"><li>The gradient points along the steepest climb, and its length is that climb's slope.</li><li>Across the gradient the slope is zero: that is the heading of the contour.</li><li>Straight against the gradient the slope is −|∇h|, the steepest descent.</li></ul>
+<div class="ps-key"><b>In one line.</b> The slope along a unit heading is the gradient's shadow on it: |∇f| cos α.</div>
+<ul class="pts"><li>One arrow, the gradient, holds the slope in every direction.</li><li>The steepest climb is along ∇f, with slope |∇f|.</li><li>Square to ∇f the slope is zero: that heading follows the contour.</li><li>Facing away from ∇f the slope is negative, down to −|∇f|.</li></ul>
 <h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“Straight uphill always aims at the summit.”</span>On this hill the summit line is about 37° off the gradient, and climbs only 1.79.</li><li><span>“A point on a hill has one slope.”</span>It has a slope for every heading, and one arrow gives them all.</li></ul>
+<ul class="ps-myth"><li><span>“Straight uphill points at the summit.”</span>It points along the gradient, which on oval contours need not aim at the top.</li><li><span>“Walking across the hill still climbs a little.”</span>Square to the gradient the shadow is zero: the ground is level that way.</li></ul>
 <h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Set the angle to 0° and to 90° and compare the slope with h<sub>x</sub> = −2 and h<sub>y</sub> = −1.</li><li>Find both headings where the slope reads 0 and compare them with the contour through P.</li></ul>
+<ul class="pts"><li>Turn the heading to point at the summit dot and compare its slope with the steepest.</li><li>Find both headings where the bar vanishes and check they are opposite each other.</li></ul>
 </section>
 </article>
     </div>
@@ -1900,7 +1900,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Gradient and Slope</div>
+    <div class="shell-title">Directional Derivative</div>
     <div class="shell-group" hidden>
       
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
@@ -1908,23 +1908,17 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
-        <label style="font-size:11px;">Speed</label>
-        <select id="shell-speed" class="shell-select">
-          <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option>
-          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
-        </select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
-        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-map">
-  <div class="plot-title">Hill map at P<span class="plot-inline">h = 4 − x² − y²/4, with ∇h and u at P</span></div>
-  <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
+  <div class="plot-title">Hill map<span class="plot-inline">contours of f(x, y) = 4 − x² − y²/4, gradient and heading at P</span></div>
+  <div class="kit-stage" id="stage-map"><canvas id="map"></canvas></div>
 </div>
 
 
@@ -1936,10 +1930,10 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div id="aside-controls" class="aside-zone"><div class="shell-panel" id="panel-controls">
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
-<div class="ctrl-box ctrl-box--slider" id="box-angle">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Angle</span><span class="slider-val" id="p-angle-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-angle" min="0" max="360" step="1" value="147" aria-label="Angle"></div>
-  <div class="control-range"><span id="p-angle-min">0</span><span id="p-angle-max">360</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-heading">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Heading</span><span class="slider-val" id="p-heading-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-heading" min="0" max="360" step="0.5" value="150" aria-label="Heading"></div>
+  <div class="control-range"><span id="p-heading-min">0</span><span id="p-heading-max">360</span></div>
 </div>
 
 
@@ -1949,9 +1943,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-slope"><span class="stat-label"><span>Slope along your heading</span></span><span class="stat-value highlight" id="ro-slope">—</span></div>
-<div class="stat-row" id="row-heading"><span class="stat-label"><span>Heading now</span></span><span class="stat-value" id="ro-heading">—</span></div>
-<div class="stat-row" id="row-turn"><span class="stat-label"><span>Turn from steepest uphill</span></span><span class="stat-value" id="ro-turn">—</span></div>
+<div class="stat-row" id="row-slope"><span class="stat-label"><span>Slope this way</span></span><span class="stat-value highlight" id="ro-slope">—</span></div>
+<div class="stat-row" id="row-alpha"><span class="stat-label"><span>Turn away from gradient</span></span><span class="stat-value" id="ro-alpha">—</span></div>
 </div></div>
 </div></div>
 
@@ -5466,212 +5459,205 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Gradient and Slope","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"angle","type":"slider","label":"Angle","quantity":"angle","min":0,"max":360,"step":1,"default":147,"decimals":0,"unit":"degrees","help":"Turns your heading at P, counted counterclockwise from east.","group":"Your heading","info":"Turns the heading needle u at P","domId":"p-angle"}],"readouts":[{"id":"slope","label":"Slope along your heading","key":"slope","decimals":2,"highlight":true,"domId":"ro-slope","rowId":"row-slope"},{"id":"heading","label":"Heading now","key":"heading","decimals":0,"unit":"°","domId":"ro-heading","rowId":"row-heading"},{"id":"turn","label":"Turn from steepest uphill","key":"angleFromGradient","decimals":0,"unit":"°","from":3,"domId":"ro-turn","rowId":"row-turn"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"angle":147},"restart":true,"pause":true},{"set":{"angle":147},"restart":true,"pause":true},{"set":{"angle":147},"restart":true,"pause":true,"try":["play"]},{"set":{"angle":207},"restart":true,"pause":true},{"set":{"angle":207},"pause":true},{"set":{"angle":207},"pause":true,"try":["angle"]},{"set":{"angle":297},"restart":true,"pause":true},{"set":{"angle":147},"restart":true,"pause":true}],"audit":null,"tutor":[{"id":"levelLine","type":"toggle","default":false,"what":"Draws the contour through P in bold"},{"id":"angleArc","type":"toggle","default":false,"what":"Marks the angle α between the needle and the gradient"}],"parts":[{"name":"contour map","label":"contour map","what":"Top-down map of the hill: oval contour lines of equal height, shaded lighter toward the summit."},{"name":"contour through P","label":"contour through P","what":"The level line passing through P, where every point has the same height as P."},{"name":"summit","label":"summit","what":"The hilltop at the origin, the highest point of the hill."},{"name":"point P","label":"point P","what":"The dot marking where you stand on the hill, at position (1, 2)."},{"name":"gradient arrow","label":"gradient arrow","what":"Fixed thick arrow for the gradient ∇h at P."},{"name":"heading needle","label":"heading needle","what":"Unit-length needle at P showing the direction you choose to face."},{"name":"heading line","label":"heading line","what":"Faint line through P extending the heading needle both ways, onto which the gradient is projected."},{"name":"shadow bar","label":"shadow bar","what":"Thick bar from P along the heading line; its signed length is the slope in your heading."},{"name":"dashed perpendicular","label":"dashed perpendicular","what":"Dashed line dropped at right angles from the gradient arrow's tip onto the heading line, marking the shadow's end."},{"name":"slope value","label":"slope readout","what":"Live number beside the needle giving the slope along your heading; negative means downhill."}],"state":[{"key":"slope","meaning":"slope along the current heading (directional derivative)","unit":""},{"key":"heading","meaning":"current heading angle, counterclockwise from east","unit":"°"},{"key":"headingSet","meaning":"heading chosen with the slider or drag","unit":"°"},{"key":"angleFromGradient","meaning":"angle between heading and steepest uphill direction","unit":"°"},{"key":"shadowFraction","meaning":"shadow length as a fraction of the gradient arrow's length","unit":""},{"key":"steepestSlope","meaning":"steepest slope at P, the gradient's length","unit":""},{"key":"uphill","meaning":"whether the current heading goes uphill","unit":""},{"key":"isLevel","meaning":"whether the heading runs along the contour (zero slope)","unit":""},{"key":"isSteepest","meaning":"whether the heading points steepest uphill","unit":""},{"key":"isSteepestDown","meaning":"whether the heading points steepest downhill","unit":""},{"key":"sweeping","meaning":"whether the needle is currently turning in the Play sweep","unit":""},{"key":"sweepDeg","meaning":"angle turned so far during the sweep","unit":"°"},{"key":"sweepDone","meaning":"whether a full Play sweep has finished","unit":""},{"key":"levelCrossings","meaning":"number of times the heading has crossed a zero-slope direction","unit":""},{"key":"maxSlopeSeen","meaning":"largest slope seen so far","unit":""},{"key":"minSlopeSeen","meaning":"smallest slope seen so far","unit":""},{"key":"headingAtMaxSeen","meaning":"heading where the largest slope was seen","unit":"°"},{"key":"headingAtMinSeen","meaning":"heading where the smallest slope was seen","unit":"°"}]};
-// The hill h(x, y) = 4 − x² − y²/4 (x east, y north), its gradient at P(1, 2), and the slope along a unit heading.
-const PX = 1, PY = 2;                 // the standing point P
-const RATE = 60;                      // degrees of heading per sim second: one full turn in 6 s (12 s wall at 0.5×)
-const CX = 0.5, CY = 1.5, SPANX = 7, SPANY = 6;   // the map: x −3..4, y −1.5..4.5 at least, equal scale
+window.__SIM_MANIFEST = {"title":"Directional Derivative","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"heading","type":"slider","label":"Heading","quantity":"Direction angle","min":0,"max":360,"step":0.5,"default":150,"decimals":1,"unit":"degrees","view":false,"help":"Turns the unit heading about P, counterclockwise from east; the shadow and slope follow.","group":"The hiker","info":"Turns the heading arrow about P","domId":"p-heading"}],"readouts":[{"id":"slope","label":"Slope this way","key":"slope","decimals":2,"highlight":true,"domId":"ro-slope","rowId":"row-slope"},{"id":"alpha","label":"Turn away from gradient","key":"alphaDeg","decimals":1,"unit":"°","from":3,"domId":"ro-alpha","rowId":"row-alpha"}],"buttons":[],"keys":{},"canvases":[{"id":"map","aspect":null}],"stage":[],"steps":[{"set":{"heading":150}},{"set":{"heading":150}},{"set":{"heading":150},"try":["heading"]},{"set":{"heading":206.5}},{"set":{"heading":206.5}},{"set":{"heading":206.5},"try":["heading"]},{"set":{"heading":296.5}},{"set":{"heading":26.5}}],"audit":null,"tutor":[{"id":"marks","type":"toggle","default":false,"what":"Draws faint dashed rays along the steepest heading and the level line through P"},{"id":"angleArc","type":"toggle","default":false,"what":"Marks the angle α between the gradient and the heading at P"}],"keep":{"canvas":"map","readouts":["slope"]},"parts":[{"name":"heading angle","label":"heading angle","what":"A small arc at P marking the heading's turn, counted counterclockwise from due east."},{"name":"contour map","label":"contour map","what":"Top-down map of the hill: nested oval contour lines, shaded lighter toward the summit."},{"name":"contour through P","label":"contour through P","what":"The level curve passing through the hiker's point, where walking keeps your height unchanged."},{"name":"summit","label":"summit","what":"Small dot at the origin marking the hilltop, the highest point of the hill."},{"name":"hiker at P","label":"hiker at P","what":"The hiker's fixed standing point P at (1, 2), where all slopes are measured."},{"name":"gradient arrow","label":"gradient arrow","what":"Fixed thick arrow from P showing the gradient: the steepest uphill direction, its length the steepest slope."},{"name":"heading arrow","label":"heading arrow","what":"Turning arrow of length one from P, showing the direction the hiker faces."},{"name":"heading line","label":"heading line","what":"Thin dashed line extending the heading both ways across the map, onto which the gradient is projected."},{"name":"perpendicular","label":"perpendicular","what":"Thin line dropped at right angles from the gradient's tip onto the heading line."},{"name":"shadow bar","label":"shadow bar","what":"Thick bar from P to the perpendicular's foot: the gradient's shadow, its signed length the slope this way."}],"state":[{"key":"headingDeg","meaning":"heading angle counterclockwise from east","unit":"degrees"},{"key":"slope","meaning":"slope along the heading (directional derivative)","unit":""},{"key":"slopeExact","meaning":"unrounded slope along the heading","unit":""},{"key":"alphaDeg","meaning":"angle between the heading and the gradient","unit":"degrees"},{"key":"gradLen","meaning":"length of the gradient, the steepest slope","unit":""},{"key":"steepestHeadingDeg","meaning":"heading of steepest climb, along the gradient","unit":"degrees"},{"key":"uphill","meaning":"whether the heading climbs (positive slope)","unit":""},{"key":"downhill","meaning":"whether the heading descends (negative slope)","unit":""},{"key":"level","meaning":"whether the heading is level (zero slope)","unit":""},{"key":"atSteepest","meaning":"whether the heading points along the gradient","unit":""},{"key":"atSteepestDown","meaning":"whether the heading points straight downhill","unit":""},{"key":"footX","meaning":"east coordinate of the perpendicular's foot","unit":""},{"key":"footY","meaning":"north coordinate of the perpendicular's foot","unit":""},{"key":"shadowLength","meaning":"signed length of the shadow bar","unit":""},{"key":"heightAtP","meaning":"hill height at the hiker's point","unit":""},{"key":"signChanges","meaning":"number of times the slope has changed sign","unit":""},{"key":"levelHits","meaning":"number of times a level heading was reached","unit":""},{"key":"maxSlopeSeen","meaning":"largest slope reached so far","unit":""},{"key":"minSlopeSeen","meaning":"smallest slope reached so far","unit":""}]};
+// The hill f(x, y) = 4 − x² − y²/4, the hiker at P = (1, 2). Everything drawn and read comes from phys().
+const P = { x: 1, y: 2 };
+const D2R = Math.PI / 180;
+const LEVELS = [3, 2, 1, 0, -1, -2, -3, -4, -5];          // whole-number contour heights
+const STEEP = ((Math.atan2(-1, -2) / D2R) + 360) % 360;    // the gradient's heading, ≈ 206.57°
 
-function grad(x, y) { return [-2 * x, -y / 2]; }
-const norm = (a) => ((a % 360) + 360) % 360;
-
-// ONE function: heading φ in degrees (counterclockwise from east) -> every drawn and read quantity
-function phys(phiDeg) {
-  const r = phiDeg * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
-  const [gx, gy] = grad(PX, PY);                     // ⟨−2, −1⟩
-  const glen = Math.hypot(gx, gy);                   // √5
-  const D = gx * ux + gy * uy;                       // directional derivative ∇h · u
-  const cosA = Math.max(-1, Math.min(1, D / glen));
-  const alphaDeg = Math.acos(cosA) * 180 / Math.PI;  // angle between u and ∇h, 0..180
-  return { ux, uy, gx, gy, glen, D, cosA, alphaDeg,
-           fx: PX + D * ux, fy: PY + D * uy,         // foot of the perpendicular from the gradient's tip
-           tx: PX + gx, ty: PY + gy };               // the gradient's tip
+// heading in degrees (counterclockwise from east) -> the gradient, the unit heading, the slope and the shadow's foot (map units)
+function phys(deg) {
+  const gx = -2 * P.x, gy = -P.y / 2;                       // ∇f(P) = (−2x, −y/2) = (−2, −1)
+  const gl = Math.hypot(gx, gy);                            // |∇f| = √5
+  const th = deg * D2R, ux = Math.cos(th), uy = Math.sin(th);
+  const slope = gx * ux + gy * uy;                          // D_u f = ∇f · u
+  const c = Math.max(-1, Math.min(1, slope / gl));
+  return { gx, gy, gradLen: gl, ux, uy, slope, alphaDeg: Math.acos(c) / D2R,
+           footX: P.x + slope * ux, footY: P.y + slope * uy, tipX: P.x + gx, tipY: P.y + gy };
 }
+const clean = (v) => (Math.abs(v) < 0.005 ? 0 : v);
+const fmtDeg = (v) => (Math.abs(v % 1) < 1e-9 ? String(Math.round(v)) : v.toFixed(1)) + '°';
+const sgn = (v) => (v > 0.005 ? 1 : v < -0.005 ? -1 : 0);
+const slopeText = (v) => { const r = Math.round(v * 100) / 100; return r === 0 ? '0.00' : (r < 0 ? '−' : '') + Math.abs(r).toFixed(2); };
 
-function box(pts, pad, minSize) {
+// sim-level counters (since: step): no run resets them
+let signChanges = 0, levelHits = 0, lastSign = 1, lastWasLevel = false;
+let maxSlopeSeen = phys(150).slope, minSlopeSeen = phys(150).slope;
+
+function box(pts, pad) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
-  const m = minSize || 0;
-  if (x1 - x0 < m) { const c = (x0 + x1) / 2; x0 = c - m / 2; x1 = c + m / 2; }
-  if (y1 - y0 < m) { const c = (y0 + y1) / 2; y0 = c - m / 2; y1 = c + m / 2; }
-  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
 }
-
-function clipRect(a, b) {
-  const x0 = Math.max(a.x, b.x), y0 = Math.max(a.y, b.y);
-  const x1 = Math.min(a.x + a.w, b.x + b.w), y1 = Math.min(a.y + a.h, b.y + b.h);
-  return { x: x0, y: y0, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+function anchorFor(ox, oy) { return Math.abs(ox) > Math.abs(oy) ? (ox > 0 ? 'w' : 'e') : (oy > 0 ? 'n' : 's'); }
+// the parameter range of the line (x0, y0) + t(ux, uy) inside the view bounds B
+function lineSpan(x0, y0, ux, uy, B) {
+  let t0 = -1e9, t1 = 1e9;
+  for (const [d, o, lo, hi] of [[ux, x0, B.x0, B.x1], [uy, y0, B.y0, B.y1]]) {
+    if (Math.abs(d) < 1e-9) continue;
+    let a = (lo - o) / d, b = (hi - o) / d; if (a > b) { const t = a; a = b; b = t; }
+    t0 = Math.max(t0, a); t1 = Math.min(t1, b);
+  }
+  return [t0, t1];
 }
 
 Kit.sim({
-  state(p) {
-    const r0 = phys(p.angle);
-    return { t: 0, sweep: 0, done: false, crossings: 0, lastD: r0.D,
-             maxSeen: r0.D, minSeen: r0.D, headingAtMax: norm(p.angle), headingAtMin: norm(p.angle) };
+  state() { return { t: 0 }; },
+
+  onParam(id, v, s, p, kit, prev) {
+    if (id === 'heading') {
+      const sl = phys(v).slope, b = sgn(sl);
+      if (b !== 0 && b !== lastSign) { signChanges++; lastSign = b; }
+      if (b === 0 && !lastWasLevel) levelHits++;
+      lastWasLevel = b === 0;
+      maxSlopeSeen = Math.max(maxSlopeSeen, sl); minSlopeSeen = Math.min(minSlopeSeen, sl);
+    }
+    return 'restart';
   },
 
-  advance(s, p, dt, kit) {
-    if (s.done) return;
-    s.t += dt;
-    s.sweep = Math.min(360, s.sweep + RATE * dt);
-    const h = norm(p.angle + s.sweep), r = phys(h);
-    if (s.lastD !== 0 && r.D !== 0 && Math.sign(r.D) !== Math.sign(s.lastD)) s.crossings += 1;
-    if (r.D !== 0) s.lastD = r.D;
-    if (r.D > s.maxSeen) { s.maxSeen = r.D; s.headingAtMax = h; }
-    if (r.D < s.minSeen) { s.minSeen = r.D; s.headingAtMin = h; }
-    if (s.sweep >= 360) { s.done = true; kit.pause(); }   // back at the chosen heading: the turn is over
+  formatParam(id, v) {
+    if (id === 'heading') return fmtDeg(v);
+    return undefined;
   },
-
-  onParam() { return 'restart'; },
-
-  formatParam(id, v) { if (id === 'angle') return Math.round(v) + '°'; return undefined; },
 
   derive(s, p) {
-    // while turning: the live heading; at rest: the set angle itself (so 360 reads 360, not 0)
-    const headingRaw = (s.sweep > 0 && !s.done) ? norm(p.angle + s.sweep) : p.angle;
-    const r = phys(headingRaw);
-    const slope = (Math.round(r.D * 100) / 100) || 0;            // to the readout's 2 decimals, never −0 or a power of ten
-    const heading = Math.round(headingRaw);
-    const angleFromGradient = Math.round(r.alphaDeg);
+    const r = phys(p.heading);
+    const sl = clean(r.slope);
     return {
-      slope, heading, headingSet: p.angle,
-      angleFromGradient, shadowFraction: Math.round(r.cosA * 1000) / 1000, steepestSlope: Math.round(r.glen * 100) / 100,
-      uphill: slope > 0, isLevel: Math.abs(slope) < 0.03, isSteepest: r.alphaDeg < 1, isSteepestDown: r.alphaDeg > 179,
-      sweeping: s.sweep > 0 && !s.done, sweepDeg: s.sweep, turnDone: s.done ? 1 : 0, sweepDone: s.done,
-      levelCrossings: s.crossings, maxSlopeSeen: (Math.round(s.maxSeen * 100) / 100) || 0, minSlopeSeen: (Math.round(s.minSeen * 100) / 100) || 0,
-      headingAtMaxSeen: Math.round(s.headingAtMax), headingAtMinSeen: Math.round(s.headingAtMin),
+      headingDeg: p.heading, slope: sl, slopeExact: r.slope, alphaDeg: r.alphaDeg, gradLen: r.gradLen,
+      steepestHeadingDeg: STEEP, uphill: sl > 0, downhill: sl < 0, level: sl === 0,
+      atSteepest: r.alphaDeg < 0.5, atSteepestDown: r.alphaDeg > 179.5,
+      footX: r.footX, footY: r.footY, shadowLength: r.slope, heightAtP: 4 - P.x * P.x - P.y * P.y / 4,
+      signChanges, levelHits, maxSlopeSeen, minSlopeSeen,
     };
   },
 
   paint: {
-    scene(g, s, p, q, kit) {
+    map(g, s, p, q, kit) {
+      // fixed view: x from −3.3 to 3.3 and y from −2.25 to 4.75 at least, equal scale, widened to fill the stage
+      const r0 = g.inset(null, 20, 24, 44, 56);
+      const k = Math.min(r0.w / 5.6, r0.h / 6.2);
+      const W = r0.w / (2 * k), H = r0.h / (2 * k);
+      const B = { x0: -W, x1: W, y0: 1.1 - H, y1: 1.1 + H };
+      const v = g.view(B, r0, { equal: true });
+      const R = v.rect || r0;
+      const X = (x) => v.x(x), Y = (y) => v.y(y);
       const ctx = g.ctx;
-      // the view: equal scale, centred on the hill's region, filling the stage
-      const rect = g.inset(null, 24, 24, 56, 72);
-      const sc = Math.min(rect.w / SPANX, rect.h / SPANY);
-      const hw = rect.w / sc / 2, hh = rect.h / sc / 2;
-      const v = g.view({ x0: CX - hw, x1: CX + hw, y0: CY - hh, y1: CY + hh }, rect, { equal: true });
-      const R = v.rect;
-      g.axes(v, { x: { step: 1, labels: 1, title: 'x (east)', decimals: 0 },
-                  y: { step: 1, labels: 1, title: 'y (north)', decimals: 0 }, frame: 'box', grid: false });
+      const r = phys(p.heading);
 
-      const ox = v.x(0), oy = v.y(0);
-      const unit = Math.abs(v.x(1) - v.x(0));
+      // contours, shaded lighter toward the summit (each band outside a level adds a faint tint)
       ctx.save();
       ctx.beginPath(); ctx.rect(R.x, R.y, R.w, R.h); ctx.clip();
-
-      // shading: each level adds a faint tint outside its contour, so the ground lightens toward the summit
-      for (let k = 1; k <= 16; k++) {
-        const rx = unit * Math.sqrt(k), ry = unit * 2 * Math.sqrt(k);
-        ctx.beginPath();
-        ctx.rect(R.x, R.y, R.w, R.h);
-        ctx.moveTo(ox + rx, oy);
-        ctx.ellipse(ox, oy, rx, ry, 0, 0, 2 * Math.PI);
-        ctx.fillStyle = g.rgba('neutral', 0.016);
-        ctx.fill('evenodd');
+      const cx = X(0), cy = Y(0);
+      for (const c of LEVELS) {
+        const a = Math.sqrt(4 - c), rx = Math.abs(X(a) - cx), ry = Math.abs(Y(2 * a) - cy);
+        ctx.beginPath(); ctx.rect(R.x, R.y, R.w, R.h);
+        ctx.moveTo(cx + rx, cy); ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
+        ctx.fillStyle = g.rgba('neutral', 0.028); ctx.fill('evenodd');
       }
-      // contour lines h = 4 − k, one height unit apart
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = g.rgba('neutral', 0.42);
-      for (let k = 1; k <= 48; k++) {
-        ctx.beginPath();
-        ctx.ellipse(ox, oy, unit * Math.sqrt(k), unit * 2 * Math.sqrt(k), 0, 0, 2 * Math.PI);
-        ctx.stroke();
-      }
-      // the contour through P (h = 2): bold only when the lesson asks
-      if (kit.tutor && kit.tutor.levelLine) {
-        ctx.beginPath();
-        ctx.ellipse(ox, oy, unit * Math.SQRT2, unit * 2 * Math.SQRT2, 0, 0, 2 * Math.PI);
-        ctx.strokeStyle = g.rgba('inkMid', 0.9); ctx.lineWidth = 2.2; ctx.stroke();
-      }
+      const ell = (a) => { const pts = []; for (let i = 0; i <= 180; i++) { const t = i / 180 * 2 * Math.PI; pts.push([X(a * Math.cos(t)), Y(2 * a * Math.sin(t))]); } return pts; };
+      for (const c of LEVELS) g.path(ell(Math.sqrt(4 - c)), { color: 'neutral', width: 1, alpha: 0.55 });
 
-      const r = phys((s.sweep > 0 && !s.done) ? norm(p.angle + s.sweep) : p.angle);
-      const Px = v.x(PX), Py = v.y(PY);
-      const Tx = v.x(r.tx), Ty = v.y(r.ty);
-      const Fx = v.x(r.fx), Fy = v.y(r.fy);
-      const Nx = v.x(PX + r.ux), Ny = v.y(PY + r.uy);
+      // the heading's line through P, both ways across the map
+      const [t0, t1] = lineSpan(P.x, P.y, r.ux, r.uy, B);
+      g.line(X(P.x + t0 * r.ux), Y(P.y + t0 * r.uy), X(P.x + t1 * r.ux), Y(P.y + t1 * r.uy), { color: 'series2', width: 1, dash: [6, 5], alpha: 0.75 });
 
-      // the heading's line through P, both ways
-      const L = 40;
-      g.line(v.x(PX - L * r.ux), v.y(PY - L * r.uy), v.x(PX + L * r.ux), v.y(PY + L * r.uy),
-             { color: 'neutral', width: 1, alpha: 0.55 });
+      // tutor-only spoilers: the steepest heading and the level line through P
+      const tut = kit.tutor || {};
+      if (tut.marks) {
+        const sx = Math.cos(STEEP * D2R), sy = Math.sin(STEEP * D2R);
+        g.line(X(P.x), Y(P.y), X(P.x + 2.8 * sx), Y(P.y + 2.8 * sy), { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.8 });
+        g.region('steepest heading', box([[X(P.x), Y(P.y)], [X(P.x + 2.8 * sx), Y(P.y + 2.8 * sy)]], 8));
+        const lx = -sy, ly = sx, [l0, l1] = lineSpan(P.x, P.y, lx, ly, B);
+        g.line(X(P.x + l0 * lx), Y(P.y + l0 * ly), X(P.x + l1 * lx), Y(P.y + l1 * ly), { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.8 });
+        g.region('level headings', box([[X(P.x - 1.5 * lx), Y(P.y - 1.5 * ly)], [X(P.x + 1.5 * lx), Y(P.y + 1.5 * ly)]], 8));
+      }
       ctx.restore();
 
-      // summit
-      g.dot(ox, oy, 4, 'ink');
+      g.axes(v, { x: { step: 1, labels: 1, title: 'x', decimals: 0 }, y: { step: 1, labels: 1, title: 'y', decimals: 0 }, frame: 'box', grid: false });
 
-      // the shadow: P to the foot of the perpendicular (signed length = slope)
-      { // drawn 6 px beside the heading line (away from the gradient's tip), so the needle on the line stays visible
-        const d3 = Math.hypot(Nx - Px, Ny - Py) || 1; let ox3 = -(Ny - Py) / d3 * 6, oy3 = (Nx - Px) / d3 * 6;
-        if (ox3 * (Tx - Px) + oy3 * (Ty - Py) > 0) { ox3 = -ox3; oy3 = -oy3; }
-        g.line(Px + ox3, Py + oy3, Fx + ox3, Fy + oy3, { color: 'primary', width: 6, alpha: 0.6, cap: 'butt' });
-      }
-      // the dashed perpendicular from the gradient's tip
-      g.line(Tx, Ty, Fx, Fy, { color: 'neutral', width: 1, dash: [6, 5] });
-      // right-angle mark at the foot
-      const dPF = Math.hypot(Fx - Px, Fy - Py), dTF = Math.hypot(Tx - Fx, Ty - Fy);
-      if (dPF > 12 && dTF > 12) {
-        const ax = (Px - Fx) / dPF, ay = (Py - Fy) / dPF, bx = (Tx - Fx) / dTF, by = (Ty - Fy) / dTF, m = 8;
-        g.path([[Fx + m * ax, Fy + m * ay], [Fx + m * ax + m * bx, Fy + m * ay + m * by], [Fx + m * bx, Fy + m * by]],
-               { color: 'neutral', width: 1 });
-      }
-      g.dot(Fx, Fy, 3.5, 'primary');
-
-      // the gradient (fixed) and the heading needle (unit length)
-      g.arrow(Px, Py, Tx, Ty, { color: 'series1', width: 3, head: 10 });
-      g.arrow(Px, Py, Nx, Ny, { color: 'series2', width: 3, head: 10 });
-      g.dot(Px, Py, 4.5, 'ink');
-
-      if (kit.tutor && kit.tutor.angleArc && r.alphaDeg > 0.5) {
-        g.angle(Px, Py, 34, Math.atan2(Ty - Py, Tx - Px), Math.atan2(Ny - Py, Nx - Px), { label: 'α', color: 'inkMid' });
+      // a kept heading, faint and dashed under the live one
+      const kept = kit.kept;
+      if (kept && kept.p && typeof kept.p.heading === 'number') {
+        const kr = phys(kept.p.heading);
+        const ks = Object.assign({ color: 'neutral', width: 2, alpha: 0.6, dash: [6, 5] }, kit.keptStyle || {});
+        g.line(X(P.x), Y(P.y), X(kr.footX), Y(kr.footY), Object.assign({}, ks, { width: 6, alpha: 0.35, cap: 'butt' }));
+        g.arrow(X(P.x), Y(P.y), X(P.x + kr.ux), Y(P.y + kr.uy), { color: ks.color, width: 2, head: 8 });
+        if (g.drewKept) g.drewKept(box([[X(P.x), Y(P.y)], [X(kr.footX), Y(kr.footY)], [X(P.x + kr.ux), Y(P.y + kr.uy)]], 8));
       }
 
-      // labels: still, beside what they name
-      { // 'P' on the clearest of eight sides: away from the needle, its line, the gradient and the slope label's side
-        const nd = Math.hypot(Nx - Px, Ny - Py) || 1, gd = Math.hypot(Tx - Px, Ty - Py) || 1;
-        const ux2 = (Nx - Px) / nd, uy2 = (Ny - Py) / nd;
-        let px2 = -uy2, py2 = ux2;
-        if (px2 * (Tx - Px) + py2 * (Ty - Py) > 0) { px2 = -px2; py2 = -py2; }
-        const dirs = [[ux2, uy2], [-ux2, -uy2], [(Tx - Px) / gd, (Ty - Py) / gd], [px2, py2]];
-        let best = 0, bestScore = -Infinity;
-        for (let k = 0; k < 8; k++) {
-          const a = k * Math.PI / 4, cx = Math.cos(a), cy = Math.sin(a);
-          const sc2 = Math.min(...dirs.map(([dx, dy]) => 1 - (cx * dx + cy * dy)));
-          if (sc2 > bestScore + 1e-9) { bestScore = sc2; best = a; }
-        }
-        g.label('P', Px + 16 * Math.cos(best), Py + 16 * Math.sin(best), { anchor: 'c', color: 'ink', size: 13 });
+      const Px = X(P.x), Py = Y(P.y), Gx = X(r.tipX), Gy = Y(r.tipY), Fx = X(r.footX), Fy = Y(r.footY);
+      const Hx = X(P.x + r.ux), Hy = Y(P.y + r.uy);
+      const sl = clean(r.slope);
+      const role = sl > 0 ? 'positive' : sl < 0 ? 'negative' : 'inkMid';
+
+      // the shadow bar from P to the foot of the perpendicular
+      if (Math.hypot(Fx - Px, Fy - Py) > 0.5) g.line(Px, Py, Fx, Fy, { color: role, width: 6, alpha: 0.5, cap: 'butt' });
+
+      // the perpendicular from the gradient's tip, with its right-angle mark
+      const pl = Math.hypot(Gx - Fx, Gy - Fy);
+      if (pl > 3) {
+        g.line(Gx, Gy, Fx, Fy, { color: 'neutral', width: 1, dash: [6, 5] });
+        const nx = (Gx - Fx) / pl, ny = (Gy - Fy) / pl;
+        let ex = r.ux, ey = -r.uy; if (sl > 0) { ex = -ex; ey = -ey; }
+        const m = Math.min(9, pl);
+        g.path([[Fx + m * ex, Fy + m * ey], [Fx + m * ex + m * nx, Fy + m * ey + m * ny], [Fx + m * nx, Fy + m * ny]], { color: 'neutral', width: 1 });
       }
-      g.label('summit', ox, oy + 9, { anchor: 'n', color: 'inkMid', size: 13 });
-      g.label((kit.free || kit.step >= 3) ? 'steepest uphill' : 'gradient', Tx - 12, Ty, { anchor: 'e', color: 'series1', size: 13 });
 
-      const nd1 = Math.hypot(Nx - Px, Ny - Py) || 1, sux = (Nx - Px) / nd1, suy = (Ny - Py) / nd1;   // u on screen (y down)
-      const anchorOut = (cx, cy) => ((cy > 0.38 ? 'n' : cy < -0.38 ? 's' : '') + (cx > 0.38 ? 'w' : cx < -0.38 ? 'e' : '')) || 'c';
-      const boxAt = (x, y, a, w, h) => ({ x: a.includes('w') ? x : a.includes('e') ? x - w : x - w / 2,
-                                          y: a.includes('n') ? y : a.includes('s') ? y - h : y - h / 2, w, h });
-      // 'your heading': just past the needle's tip, on its far side
-      const Hx = Nx + 12 * sux, Hy = Ny + 12 * suy, aH = anchorOut(sux, suy);
-      g.label('your heading', Hx, Hy, { anchor: aH, color: 'series2', size: 13 });
-      // the slope: beside the bar's middle, on the side away from the gradient's tip
-      let snx = -suy, sny = sux;
-      if (snx * (Tx - Px) + sny * (Ty - Py) > 0) { snx = -snx; sny = -sny; }
-      const Mx = (Px + Fx) / 2, My = (Py + Fy) / 2;
-      const Sx = Mx + 18 * snx, Sy = My + 18 * sny, aS = anchorOut(snx, sny);
-      const val = kit.fmt ? kit.fmt(q.slope, 2) : q.slope.toFixed(2);
-      g.label('slope ' + String(val).replace('-', '−'), Sx, Sy, { anchor: aS, color: 'primary', size: 13, font: 'mono' });
+      // the heading angle the control sets, counterclockwise from east: a short east tick and an arc out to u
+      const th = p.heading * D2R, ra = 22;
+      g.line(Px, Py, Px + ra + 16, Py, { color: 'neutral', width: 1, dash: [3, 3] });
+      if (th > 1e-6) {
+        const n = Math.max(2, Math.ceil(p.heading / 3)), arcPts = [];
+        for (let i = 0; i <= n; i++) { const t = th * i / n; arcPts.push([Px + ra * Math.cos(t), Py - ra * Math.sin(t)]); }
+        g.path(arcPts, { color: 'series2', width: 1.5 });
+      }
+      g.region('heading angle', { x: Px - ra - 34, y: Py - ra - 24, w: 2 * ra + 68, h: 2 * ra + 48 });
 
-      // named parts
+      // the angle α (tutor only)
+      if (tut.angleArc) {
+        g.angle(Px, Py, 34, Math.atan2(-r.gy, r.gx), Math.atan2(-r.uy, r.ux), { label: 'α', color: 'inkMid' });
+        g.region('angle from the gradient', { x: Px - 42, y: Py - 42, w: 84, h: 84 });
+      }
+
+      // the gradient (fixed) and the heading (turned by the control)
+      g.arrow(Px, Py, Gx, Gy, { color: 'primary', width: 3, head: 10 });
+      g.arrow(Px, Py, Hx, Hy, { color: 'series2', width: 3, head: 10 });
+      g.dot(Fx, Fy, 4, role);
+      g.dot(Px, Py, 5, 'ink');
+      g.dot(cx, cy, 4, 'ink');
+
+      // labels: gradient at its tip, heading at its tip and the slope at the foot, both off the gradient's side
+      const gl = Math.hypot(Gx - Px, Gy - Py), gdx = (Gx - Px) / gl, gdy = (Gy - Py) / gl;
+      g.label('gradient', Gx + 10 * gdx, Gy + 10 * gdy, { anchor: anchorFor(gdx, gdy), color: 'primary', avoid: true });
+      let nx = r.uy, ny = r.ux;                                   // screen normal to the heading line
+      if ((Gx - Px) * nx + (Gy - Py) * ny > 0) { nx = -nx; ny = -ny; }
+      g.label('slope ' + slopeText(r.slope), Fx + 14 * nx, Fy + 14 * ny, { anchor: anchorFor(nx, ny), color: role, font: 'mono', avoid: true });
+      g.label('heading', Hx - 12 * nx, Hy - 12 * ny, { anchor: anchorFor(-nx, -ny), color: 'series2', avoid: true });
+      const pAv = [th, th + Math.PI, STEEP * D2R, 0];
+      let pBest = 0, pBestD = -1;
+      for (let i = 0; i < 24; i++) {
+        const d = i * Math.PI / 12; let m = Infinity;
+        for (const a of pAv) m = Math.min(m, Math.abs((((d - a) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI));
+        if (m > pBestD) { pBestD = m; pBest = d; }
+      }
+      const pLx = Px + (ra + 13) * Math.cos(pBest), pLy = Py - (ra + 13) * Math.sin(pBest);
+      g.label('P', pLx, pLy, { anchor: 'c', color: 'ink', avoid: true });
+      g.label('summit', cx, cy + 9, { anchor: 'n', color: 'inkMid', avoid: true });
+
+
+      // the named parts
       g.region('contour map', R);
-      const kP = Math.SQRT2;
-      g.region('contour through P', clipRect({ x: ox - unit * kP, y: oy - unit * 2 * kP, w: 2 * unit * kP, h: 4 * unit * kP }, R));
-      g.region('summit', { x: ox - 30, y: oy - 8, w: 60, h: 34 });
-      g.region('point P', { x: Px - 24, y: Py - 24, w: 32, h: 32 });
-      g.region('gradient arrow', box([[Px, Py], [Tx, Ty], [Tx - 125, Ty]], 10));
-      g.region('heading needle', box([[Px, Py], [Nx, Ny]], 12, 24));
-      g.region('heading line', clipRect(box([[v.x(PX - 2.5 * r.ux), v.y(PY - 2.5 * r.uy)], [v.x(PX + 2.5 * r.ux), v.y(PY + 2.5 * r.uy)]], 6, 12), R));
-      g.region('shadow bar', box([[Px, Py], [Fx, Fy]], 10, 22));
-      g.region('dashed perpendicular', box([[Tx, Ty], [Fx, Fy]], 8, 18));
-      g.region('slope value', boxAt(Sx, Sy, aS, 104, 22));
+      const a2 = Math.sqrt(2);
+      g.region('contour through P', { x: X(-a2) - 4, y: Math.max(R.y, Y(2 * a2)) - 4, w: X(a2) - X(-a2) + 8, h: Math.min(R.y + R.h, Y(-2 * a2)) - Math.max(R.y, Y(2 * a2)) + 8 });
+      g.region('summit', { x: cx - 30, y: cy - 10, w: 60, h: 34 });
+      g.region('hiker at P', box([[Px, Py], [pLx, pLy]], 12));
+      g.region('gradient arrow', box([[Px, Py], [Gx, Gy], [Gx + 70 * gdx, Gy + 70 * gdy]], 10));
+      g.region('heading arrow', box([[Px, Py], [Hx, Hy], [Hx + 40 * nx, Hy + 40 * ny]], 10));
+      g.region('heading line', box([[X(P.x + t0 * r.ux), Y(P.y + t0 * r.uy)], [X(P.x + t1 * r.ux), Y(P.y + t1 * r.uy)]], 6));
+      g.region('perpendicular', box([[Gx, Gy], [Fx, Fy]], 8));
+      g.region('shadow bar', box([[Px, Py], [Fx, Fy], [Fx + 40 * nx, Fy + 40 * ny]], 10));
     },
   },
 });</script>
@@ -5783,7 +5769,6 @@ Kit.sim({
   // normalised text, so the recorder and the player must agree on it.
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
-.replace(/√/g,'root ')
 .replace(/°/g,' degrees')
 .replace(/α/g,'alpha')
 .replace(/²/g,' squared')
@@ -6045,16 +6030,16 @@ const cgSteps = [
     text: "Returns every control to its starting value."
   },
   {
-    sel: "#box-angle",
+    sel: "#box-heading",
     mode: "hide",
-    title: "Angle",
-    text: "Turns your heading at P, counted counterclockwise from east."
+    title: "Heading",
+    text: "Turns the unit heading about P, counterclockwise from east; the shadow and slope follow."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Slope along your heading, Heading now."
+    text: "Live values: Slope this way."
   },
   {
     sel: null,
@@ -6255,9 +6240,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Starts the needle at 147° and turns it once around.", scene: {"angle":147,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the heading a right angle from the gradient.", scene: {"heading":296.5}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"scene","region":"shadow bar","label":"the shadow bar"},null,{"target":"scene","region":"shadow bar","label":"the shadow bar"},{"target":"scene","region":"gradient arrow","label":"the gradient"},null,{"target":"scene","region":"dashed perpendicular","label":"where the shadow ends"},{"target":"scene","region":"contour through P","label":"the contour through P"},{"target":"scene","region":"gradient arrow","label":"the gradient"}];</script>
+window.__giSpots = [{"target":"map","region":"gradient arrow","label":"the gradient at P"},null,{"target":"map","region":"shadow bar","label":"the gradient's shadow"},{"target":"map","region":"shadow bar","label":"covers the whole gradient"},null,{"target":"map","region":"heading arrow","label":"turn this heading"},{"target":"map","region":"contour through P","label":"level path through P"},{"target":"map","region":"gradient arrow","label":"fixed at every heading"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6816,8 +6801,8 @@ window.__giSpots = [{"target":"scene","region":"shadow bar","label":"the shadow 
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to gradient and slope.',
-'You stand at one point on a hill and turn to face one heading after another. How does the slope you face change as you turn?',    'Choose how you would like to begin.',
+'Welcome to directional derivative.',
+'A hiker stands on a hillside and turns to face different ways. How can one arrow, the gradient, tell her the slope in every direction?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];

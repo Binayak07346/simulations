@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: the chart of the standardized total of n independent rolls of one die, against the standard normal bell</h2>
+        <h2>About: the central limit theorem: totals of many independent rolls of one die, centred and scaled</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>One chart on a line marked in standard deviations from the mean, from −4 to 4. The teal bars show the exact chances of the standardized total. Each bar is centred at its total, is one step of the total wide, and its area is its chance. The grey dashed curve is the standard normal bell φ(z), which never moves. The number of rolls in the total is in the top right corner.</dd>
-  <dt>Controls</dt><dd>Which die picks the faces: fair (1 to 6), lopsided (0, 0, 0, 1, 1, 4) or split (1, 1, 1, 6, 6, 6). Number of rolls sets how many rolls make the total, from 1 to 32. Changing either one redraws the chart at once and pauses. ▶ Play starts the chart again at one roll and adds rolls one at a time, up to the chosen number.</dd>
-  <dt>Measured</dt><dd>S<sub>n</sub> is the total of n rolls; μ and σ are the mean and standard deviation of one roll. The chances P(S<sub>n</sub> = s) are exact: the die's face chart is convolved with itself n times, with no sampling. A total s sits at z = (s − nμ)/(σ√n). Its bar is h/(σ√n) wide and P·σ√n/h tall, where h is the step between possible totals (1 for the fair and lopsided dice, 5 for the split die).</dd>
+  <dt>On screen</dt><dd>The big histogram is the pile of totals S<sub>n</sub> so far. Its axis is centred on the mean of the total, nμ, and spans 4σ√n either side, with ticks in actual totals. A dashed standard normal curve is drawn over the bars once 300 totals have landed. The card under the controls shows one roll of the chosen die (share 1/6 per face) and, under it, the faces of the latest total being added.</dd>
+  <dt>Controls</dt><dd>Which die: fair (1 to 6), lopsided (0, 0, 0, 1, 1, 4) or split (1, 1, 1, 6, 6, 6). Number of rolls: how many rolls make one total, 1 to 32. Changing either clears the pile and pauses. ▶ Play draws totals from a seeded generator: the first one slowly, roll by roll, then faster up to 2,000.</dd>
+  <dt>Measured</dt><dd>Mean and spread of the total are exact: nμ and σ√n. Lean of the pile is the sample skewness of the totals so far, shown once 30 have landed; positive means a longer tail to the right. A bar's height is its share of the totals divided by its width in units of σ√n, so its area is its share; the first few dozen totals land as blocks of one fixed height until there are enough to share out.</dd>
 </dl></div>
     </div>
   </div>
@@ -1848,41 +1848,41 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">Add up many independent rolls of one die and measure the total from its mean in units of its own standard deviation. This sim draws the exact chart of that standardized total for three very different dice and sets it against the standard normal bell.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the chart of the standardized total depends on the number of rolls</li><li>How the shape of one roll shows up in the chart of many rolls</li><li>How each bar's width depends on σ and on the number of rolls</li><li>Why the bar heights can be compared with a smooth density</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal bars</b> the exact chart of the standardized total; each bar's area is its chance</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Grey dashed curve</b> the standard normal bell φ(z), fixed at every setting</li></ul></div></div>
+<p class="lede">A total of many rolls of one die is a random number with its own chart. This sim piles up thousands of totals for three very different dice and puts each pile on a scale measured in its own spread.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the mean and spread of a total depend on the number of rolls</li><li>How the shape of the pile depends on the die and on the number of rolls</li><li>How centring and scaling put the totals of every die on one axis</li><li>What the theorem needs from the rolls</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal bars</b> the pile of totals so far, centred on the mean of the total; a bar's area is its share of the totals</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed curve</b> the standard normal curve, drawn over the bars once 300 totals have landed</li><li><span class="ps-chip" style="border-color:#94a3b8"></span><b>Grey bars</b> one roll of the chosen die, share 1/6 per face, in the card under the controls</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Which die</b></td><td>Fair (faces 1 to 6), lopsided (0, 0, 0, 1, 1, 4) or split (1, 1, 1, 6, 6, 6).</td><td>Fair / Lopsided / Split<br><small>opens on Lopsided</small></td><td><button type="button" class="ps-loc" data-locate="#box-die" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Number of rolls</b></td><td>How many independent rolls are added into the total, 1 to 32.</td><td>1 to 32<br><small>opens at 32</small></td><td><button type="button" class="ps-loc" data-locate="#box-rolls" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Rolls in the total.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Which die</b></td><td>Picks the die: fair 1 to 6, lopsided 0,0,0,1,1,4, or split 1,1,1,6,6,6.</td><td>Fair / Lopsided / Split<br><small>opens on Lopsided</small></td><td><button type="button" class="ps-loc" data-locate="#box-die" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Number of rolls</b></td><td>Sets how many rolls are added into one total, 1 to 32; the pile clears.</td><td>1 to 32<br><small>opens at 4</small></td><td><button type="button" class="ps-loc" data-locate="#box-rolls" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: Totals so far.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="One scale">
-<div class="ps-h"><span class="ps-no">03</span><h3>Standardizing narrows every bar like 1/√n</h3></div>
-<p class="ps-p">The total S<sub>n</sub> of n independent rolls has mean nμ and standard deviation σ√n. The standardized sum Z<sub>n</sub> = (S<sub>n</sub> − nμ)/(σ√n) has mean 0 and variance 1 for every n, so every chart sits on the same line.</p>
-<p class="ps-p">On that line each bar is h/(σ√n) wide, where h is the step between possible totals, and its height is chosen so its area equals its chance. Each added roll narrows the bars and smooths the chart. The features of one roll fade: for the lopsided die the skewness falls as √2/√n. Only the mean and the spread survive, and standardizing removes those. The bar tops close in on φ(z) = e<sup>−z²/2</sup>/√(2π) for any die with independent rolls and a finite variance.</p>
-<div class="board"><div class="ps-eq" data-tex="Z_n=\frac{S_n-n\mu}{\sigma\sqrt{n}}" data-display></div><div class="cap">The total measured from its mean in its own standard deviations.</div></div>
-<div class="board"><div class="ps-eq" data-tex="\text{width}=\frac{h}{\sigma\sqrt{n}},\qquad \text{height}=P(S_n=s)\,\frac{\sigma\sqrt{n}}{h}" data-display></div><div class="cap">Each bar's area is the chance of its total.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Picks the lopsided die at 32 rolls and plays the build-up from a single roll.<span class="ps-watch">Watch for: the bars narrowing and their tops coming down onto the grey dashed curve</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Rolls in the total=#ro-rolls">▶ Show me in the sim</button></div>
+<section class="ps-sec" data-short="One bell">
+<div class="ps-h"><span class="ps-no">03</span><h3>Centred and scaled, totals of any die settle on one bell</h3></div>
+<p class="ps-p">A total S<sub>n</sub> adds n independent rolls of one die with mean μ and spread σ, so its mean is nμ and its spread is σ√n. The axis is centred on nμ and spans 4σ√n either side, so the pile keeps its place and width while the tick numbers grow.</p>
+<p class="ps-p">On that scale the die's own shape fades as n grows. At 4 lopsided rolls the pile is still lumpy and leans right; its lean falls like 1.41/√n. By 16 to 32 rolls the fair, lopsided and split dice give the same pile, the standard bell φ. The theorem needs independent rolls of one die with a finite spread, and every die here has them.</p>
+<div class="board"><div class="ps-eq" data-tex="Z_n=\frac{S_n-n\mu}{\sigma\sqrt{n}}" data-display></div><div class="cap">The standardised total: mean 0 and spread 1 for every n.</div></div>
+<div class="board"><div class="ps-eq" data-tex="\lim_{n\to\infty}P(Z_n\le z)=\Phi(z)" data-display></div><div class="cap">Its chart settles on the standard normal, whatever one roll looks like.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the two-peaked split die with 16 rolls per total and starts piling up totals.<span class="ps-watch">Watch for: the two-peaked grey chart giving a single hump of totals.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Totals so far=#ro-totals|Lean of the pile=#ro-lean">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>The margin of error of an opinion poll treats the sample proportion as nearly normal.</li><li>A measurement error built from many small independent causes is often close to normal.</li><li>Control charts in manufacturing flag a batch whose mean lies more than 3 standard errors from the target.</li></ul>
+<ul class="pts"><li>Measurement errors built from many small independent causes look normal for this reason.</li><li>Polls and margins of error use the normal approximation to a total of many answers.</li><li>Quality control charts treat the average size of many parts as normal.</li></ul>
 </section>
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Standardized totals of many independent rolls settle onto the standard normal bell, whatever one roll looks like.</div>
-<ul class="pts"><li>Standardizing gives every total mean 0 and spread 1.</li><li>Bars narrow like 1/√n and keep area equal to their chance.</li><li>A die's lean fades like 1/√n; two peaks merge within a few rolls.</li><li>The theorem needs independent rolls of one die with a finite variance.</li></ul>
+<div class="ps-key"><b>In one line.</b> Centred on nμ and scaled by σ√n, the total of many independent rolls of any die with finite spread settles on the standard bell.</div>
+<ul class="pts"><li>The total's mean grows like n and its spread like √n.</li><li>On the standardised scale every die's pile approaches the same bell.</li><li>The die's lean fades like 1/√n; lumps from its faces blur as n grows.</li><li>Only the die's mean and spread survive in the limit.</li></ul>
 <h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“A lopsided die gives a lopsided total, however many rolls.”</span>The lean of the standardized total shrinks like 1/√n, so it fades as rolls are added.</li><li><span>“Only a fair die gives a bell.”</span>At 32 rolls the fair, lopsided and split dice all sit under the same bell.</li></ul>
+<ul class="ps-myth"><li><span>“A lopsided die gives a lopsided pile of totals for good.”</span>The lean of the total is the die's lean divided by √n, so it fades with more rolls.</li><li><span>“A bell can only come from rolls that already look like a bell.”</span>The split die has two peaks and the fair die is flat, yet both piles settle on the bell.</li></ul>
 <h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Slide the number of rolls from 32 down to 1 for each die and watch its own shape come back.</li><li>Find the fewest rolls at which the split die's chart has a single peak.</li></ul>
+<ul class="pts"><li>Set 1 roll and compare the pile with the grey chart for each die.</li><li>Pile up lopsided totals at 4, 16 and 32 rolls and read the Lean of the pile each time.</li><li>Find the fewest rolls at which the split die's pile looks like the bell.</li></ul>
 </section>
 </article>
     </div>
@@ -1923,9 +1923,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-chart">
-  <div class="plot-title">Standardized total of the rolls<span class="plot-inline">total of the rolls and the bell</span></div>
-  <div class="kit-stage" id="stage-chart"><canvas id="chart"></canvas></div>
+<div class="plot-box" id="panel-hist">
+  <div class="plot-title">Pile of totals<span class="plot-inline">share of totals against the total S<sub>n</sub></span></div>
+  <div class="kit-stage" id="stage-hist"><canvas id="hist"></canvas></div>
+</div>
+<div class="plot-box" id="panel-roll" data-place="float">
+  <div class="plot-title">Share of each die face<span class="plot-inline">share of each face</span></div>
+  <div class="kit-stage" id="stage-roll"><canvas id="roll"></canvas></div>
 </div>
 
 
@@ -1943,10 +1947,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 <div class="ctrl-box ctrl-box--slider" id="box-rolls">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Number of rolls</span><span class="slider-val" id="p-rolls-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-rolls" min="1" max="32" step="1" value="32" aria-label="Number of rolls"></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-rolls" min="1" max="32" step="1" value="4" aria-label="Number of rolls"></div>
   <div class="control-range"><span id="p-rolls-min">1</span><span id="p-rolls-max">32</span></div>
 </div>
-
+<div class="ctrl-box" id="box-view" data-no-reset hidden>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">View</span></div>
+  <select class="shell-select kit-select" id="kit-view" aria-label="View"><option value="all">Both panels</option><option value="panel-hist">Pile of totals</option><option value="panel-roll">Share of each die face</option></select>
+</div>
 
 
 </div>
@@ -1954,7 +1961,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-rolls"><span class="stat-label"><span>Rolls in the total</span></span><span class="stat-value highlight" id="ro-rolls">—</span></div>
+<div class="stat-row" id="row-totals"><span class="stat-label"><span>Totals so far</span></span><span class="stat-value" id="ro-totals">—</span></div>
+<div class="stat-row" id="row-lean"><span class="stat-label"><span>Lean of the pile</span></span><span class="stat-value highlight" id="ro-lean">—</span></div>
 </div></div>
 </div></div>
 
@@ -5469,186 +5477,268 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Central Limit Theorem","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"die","type":"segmented","label":"Which die","quantity":"which die","default":2,"options":[{"value":1,"label":"Fair"},{"value":2,"label":"Lopsided"},{"value":3,"label":"Split"}],"help":"Fair (faces 1 to 6), lopsided (0, 0, 0, 1, 1, 4) or split (1, 1, 1, 6, 6, 6).","group":"The die","info":"Picks the faces of the die","domId":"p-die"},{"id":"rolls","type":"slider","label":"Number of rolls","quantity":"number of rolls","min":1,"max":32,"step":1,"default":32,"decimals":0,"unit":"","help":"How many independent rolls are added into the total, 1 to 32.","group":"The rolls","info":"Sets how many rolls are added","domId":"p-rolls"}],"readouts":[{"id":"rolls","label":"Rolls in the total","key":"rollsShown","decimals":0,"unit":"","highlight":true,"domId":"ro-rolls","rowId":"row-rolls"}],"buttons":[],"keys":{},"canvases":[{"id":"chart","aspect":null}],"stage":[],"steps":[{"set":{"die":2,"rolls":1},"restart":true,"pause":true},{"set":{"die":2,"rolls":1},"restart":true,"pause":true},{"set":{"die":2,"rolls":1},"restart":true,"pause":true,"try":["rolls"]},{"set":{"die":2,"rolls":32},"pause":true},{"set":{"die":3,"rolls":1},"restart":true,"pause":true},{"set":{"die":3,"rolls":32},"restart":true,"pause":true,"try":["play"]},{"set":{"die":3,"rolls":2},"restart":true,"pause":true},{"set":{"die":1,"rolls":32},"restart":true,"pause":true,"try":["die"]}],"audit":null,"parts":[{"name":"standard deviation scale","label":"standard deviation scale","what":"The horizontal axis from -4 to 4, marking how many standard deviations each total lies from the mean."},{"name":"bell curve","label":"the bell","what":"A fixed grey bell curve, the standard normal shape that standardized totals approach as rolls are added."},{"name":"bars of the total","label":"bars of the total","what":"Solid bars giving the exact chance of each standardized total; each bar's area equals that total's chance."},{"name":"rolls counter","label":"rolls counter","what":"The number in the chart's top right corner showing how many rolls are added into the total."}],"state":[{"key":"rollsShown","meaning":"number of rolls in the total currently drawn","unit":""},{"key":"rollsChosen","meaning":"number of rolls set on the slider","unit":""},{"key":"atChosen","meaning":"whether the drawn chart has reached the chosen number of rolls","unit":""},{"key":"buildRunning","meaning":"whether rolls are currently being added during Play","unit":""},{"key":"dieName","meaning":"which die is selected (fair, lopsided or split)","unit":""},{"key":"dieMean","meaning":"mean value of a single roll of the die","unit":""},{"key":"dieSD","meaning":"standard deviation of a single roll","unit":""},{"key":"totalSD","meaning":"standard deviation of the total of all rolls","unit":""},{"key":"barWidth","meaning":"width of each bar in standard deviations","unit":""},{"key":"barCount","meaning":"number of possible totals, one bar each","unit":""},{"key":"tallestBar","meaning":"height of the tallest bar (probability per standard deviation)","unit":""},{"key":"tallestBarAt","meaning":"position of the tallest bar in standard deviations from the mean","unit":""},{"key":"bellPeak","meaning":"peak height of the bell curve","unit":""},{"key":"gapToBell","meaning":"largest gap between the bar tops and the bell curve","unit":""},{"key":"skewness","meaning":"lopsidedness of the total's distribution","unit":""},{"key":"chanceAtMean","meaning":"chance that the total lands at its mean","unit":""}]};
-// The exact distribution of the total of n rolls of a die, standardized.
-// One roll: uniform over the six faces. Total of n rolls: n-fold discrete convolution (exact doubles, no sampling).
-// A total s sits at z = (s − nμ)/(σ√n); its bar is h/(σ√n) wide and P·σ√n/h tall (area = chance),
-// where h is the lattice step of the possible totals (1 fair, 1 lopsided, 5 split).
-const N_MAX = 32;
-const FIRST = 0.35, LATER = 0.075;   // sim seconds per added roll (0.7 s and 0.15 s of wall time at the page's 0.5×)
-const Z_MAX = 4, Y_MAX = 0.8;        // the fixed view: −4..4 standard deviations; tallest bar is 0.707 (lopsided, one roll)
-const SQRT2PI = Math.sqrt(2 * Math.PI);
-const phi = (z) => Math.exp(-z * z / 2) / SQRT2PI;
+window.__SIM_MANIFEST = {"title":"Central Limit Theorem","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"die","type":"segmented","label":"Which die","quantity":"Die choice","options":[{"value":1,"label":"Fair"},{"value":2,"label":"Lopsided"},{"value":3,"label":"Split"}],"default":2,"group":"The die","info":"Sets the six faces of the die","help":"Picks the die: fair 1 to 6, lopsided 0,0,0,1,1,4, or split 1,1,1,6,6,6.","domId":"p-die"},{"id":"rolls","type":"slider","label":"Number of rolls","quantity":"Number of rolls","min":1,"max":32,"step":1,"default":4,"decimals":0,"unit":"","group":"The totals","info":"Sets how many rolls each total adds","help":"Sets how many rolls are added into one total, 1 to 32; the pile clears.","domId":"p-rolls"}],"readouts":[{"id":"totals","label":"Totals so far","key":"totalsSoFar","decimals":0,"unit":"","domId":"ro-totals","rowId":"row-totals"},{"id":"lean","label":"Lean of the pile","key":"sampleLean","decimals":2,"unit":"","highlight":true,"from":3,"domId":"ro-lean","rowId":"row-lean"}],"buttons":[],"keys":{},"canvases":[{"id":"hist","aspect":null},{"id":"roll","aspect":null}],"stage":[],"steps":[{"set":{"die":2,"rolls":4},"restart":true,"pause":true},{"set":{"die":2,"rolls":4},"restart":true,"pause":true},{"set":{"die":2,"rolls":4},"restart":true,"pause":true,"try":["play"]},{"set":{"die":2,"rolls":4},"try":["rolls"]},{"set":{},"pause":true},{"set":{"die":3,"rolls":16},"restart":true,"pause":true,"try":["play"]},{"set":{"die":3,"rolls":16}},{"set":{"die":1,"rolls":32},"restart":true,"play":true}],"audit":null,"tutor":[{"id":"hideBell","type":"toggle","default":false,"what":"Hides the dashed bell curve even after 300 totals have landed"}],"keep":{"canvas":"hist","readouts":["lean"]},"parts":[{"name":"pile of totals","label":"pile of totals","what":"The main histogram: each landed block is one total of several rolls, stacked by value to show each total's share."},{"name":"bell curve","label":"bell curve","what":"A thin unlabelled normal curve with the total's own mean and spread, drawn over the bars for comparison."},{"name":"totals counter","label":"totals counter","what":"The count at the top right of how many totals have landed on the pile so far."},{"name":"total axis","label":"total axis","what":"The horizontal axis of actual totals, always centred on the mean total and spanning four spreads each side."},{"name":"one roll chart","label":"one roll chart","what":"Small grey chart of the chosen die's faces, each with share one sixth; the source shape of every roll."},{"name":"rolled faces","label":"rolled faces","what":"The row of faces just rolled, flashed beneath the small chart before they are added into one total."}],"state":[{"key":"totalsSoFar","meaning":"number of totals landed on the pile","unit":""},{"key":"meanTotal","meaning":"mean of the total, rolls times the die's mean","unit":""},{"key":"spreadTotal","meaning":"spread (standard deviation) of the total","unit":""},{"key":"sampleLean","meaning":"measured skewness of the pile so far","unit":""},{"key":"exactLean","meaning":"exact skewness of the total, die skewness over √n","unit":""},{"key":"bellGap","meaning":"mismatch between the total's distribution and the bell","unit":""},{"key":"bellShown","meaning":"whether the bell curve is showing","unit":""},{"key":"ended","meaning":"whether the sampling run has finished","unit":""},{"key":"rolls","meaning":"number of rolls added into each total","unit":""},{"key":"die","meaning":"which die is chosen (fair, lopsided, split)","unit":""},{"key":"lastTotal","meaning":"the most recent total to land","unit":""},{"key":"phase","meaning":"stage of the sampling run (ready, slow, fast)","unit":""}]};
+// Central limit theorem: totals of n independent rolls of one die, standardised by n·mu and sqrt(n)·sigma.
+// ONE function (phys) holds the die statistics, the lattice, the exact pmf and the scale used by derive AND the painters.
+const NMAX = 2000;            // totals per run
+const PRE = 12;               // totals already landed at t = 0 (enough to see blocks at 32 rolls)
+const ZW = 4;                 // the view spans +-4 standard deviations of the total
+const Y1 = 0.82;              // fixed vertical range (density units); tallest true bar 0.707 (lopsided, 1 roll)
+const HB = 0.14;              // height of one block while the pile is too small to share out
+const PAL = { card: { dark: '#f6f8fb', light: '#f6f8fb' } };   // the graph card is light in every setting
+const SLOW = [0.7];   // sim seconds for the first total, shown roll by roll (roll, add, drop)
+const CUM = SLOW.reduce((a, d) => { a.push((a.length ? a[a.length - 1] : 0) + d); return a; }, []);
+const T_SLOW = CUM[CUM.length - 1];
+const N_FAST0 = PRE + SLOW.length;
+const T_FAST = 2.5;           // sim seconds from the end of the slow phase to 2,000 totals (count grows as u^1.5)
+const BELL_FROM = 300, BELL_FULL = 600, LEAN_FROM = 30;
 
-function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a; }
+const DIES = {
+  1: { name: 'fair', faces: [1, 2, 3, 4, 5, 6], gap: 1 },
+  2: { name: 'lopsided', faces: [0, 0, 0, 1, 1, 4], gap: 1 },
+  3: { name: 'split', faces: [1, 1, 1, 6, 6, 6], gap: 5 },
+};
+for (const d of Object.values(DIES)) {
+  d.mu = d.faces.reduce((a, f) => a + f, 0) / 6;
+  d.var = d.faces.reduce((a, f) => a + (f - d.mu) ** 2, 0) / 6;
+  d.sd = Math.sqrt(d.var);
+  d.skew = d.faces.reduce((a, f) => a + (f - d.mu) ** 3, 0) / 6 / Math.pow(d.var, 1.5);
+  d.minF = Math.min(...d.faces); d.maxF = Math.max(...d.faces);
+}
+const dieOf = (p) => DIES[Number(p.die)] || DIES[2];
+const rollsOf = (p) => Math.max(1, Math.min(32, Math.round(Number(p.rolls) || 1)));
 
-function buildDie(name, faces) {
-  const m = faces.length, minF = Math.min(...faces);
-  let h = 0; for (const f of faces) h = gcd(h, f - minF);
-  if (h === 0) h = 1;
-  const mu = faces.reduce((a, f) => a + f, 0) / m;
-  const variance = faces.reduce((a, f) => a + (f - mu) ** 2, 0) / m;
-  const m3 = faces.reduce((a, f) => a + (f - mu) ** 3, 0) / m;
-  const dmax = Math.max(...faces.map((f) => (f - minF) / h));
-  const one = new Float64Array(dmax + 1);
-  for (const f of faces) one[(f - minF) / h] += 1 / m;
-  const pmf = [null, one];
-  for (let n = 2; n <= N_MAX; n++) {
-    const prev = pmf[n - 1], out = new Float64Array(prev.length + dmax);
-    for (let i = 0; i < prev.length; i++) {
-      if (!prev[i]) continue;
-      for (let j = 0; j <= dmax; j++) if (one[j]) out[i + j] += prev[i] * one[j];
-    }
-    pmf.push(out);
+// standard normal: density and CDF (erfc to ~1e-7)
+const phiD = (z) => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+function erfc(x) {
+  const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+  const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 +
+    t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  return x >= 0 ? r : 2 - r;
+}
+const Phi = (z) => 0.5 * erfc(-z / Math.SQRT2);
+
+function makeTicks(minT, maxT, gap, mean, sd) {
+  const lo = Math.max(minT, mean - ZW * sd), hi = Math.min(maxT, mean + ZW * sd), out = [];
+  const nPossible = Math.round((maxT - minT) / gap) + 1;
+  if (nPossible <= 9) {
+    for (let k = 0; k < nPossible; k++) { const T = minT + k * gap; if (T >= lo - 1e-9 && T <= hi + 1e-9) out.push(T); }
+    return out;
   }
-  return { name, faces, minF, h, mu, variance, sigma: Math.sqrt(variance), skew: m3 / Math.pow(variance, 1.5), pmf };
+  const raw = 2 * ZW * sd / 10;
+  const step = [1, 2, 4, 5, 10, 20, 25, 50, 100].find((c) => c >= raw) || 100;
+  for (let T = Math.ceil(lo / step - 1e-9) * step; T <= hi + 1e-9; T += step) out.push(T);
+  return out;
 }
 
-const DICE = {
-  1: buildDie('fair', [1, 2, 3, 4, 5, 6]),       // μ 3.5, σ² 35/12
-  2: buildDie('lopsided', [0, 0, 0, 1, 1, 4]),   // μ 1, σ² 2, skewness √2
-  3: buildDie('split', [1, 1, 1, 6, 6, 6]),      // μ 3.5, σ 2.5, lattice step 5
-};
-const dieOf = (p) => DICE[Number(p.die)] || DICE[2];
-const clampN = (v) => Math.max(1, Math.min(N_MAX, Math.round(Number(v) || 1)));
-
-// The one site of the maths: bars and their exact summary numbers for (die, n). Memoised: derive runs every frame.
-const MEMO = {};
-function chartOf(die, n) {
-  const key = die.name + ':' + n;
-  if (MEMO[key]) return MEMO[key];
-  const sd = die.sigma * Math.sqrt(n), w = die.h / sd, arr = die.pmf[n];
-  const bars = [];
-  let tallest = null, atMean = 0, inView = 0;
-  for (let k = 0; k < arr.length; k++) {
-    const P = arr[k]; if (!(P > 0)) continue;
-    const s = n * die.minF + k * die.h;
-    const b = { k, z: (s - n * die.mu) / sd, w, H: P * sd / die.h, P };
-    bars.push(b);
-    if (!tallest || b.H >= tallest.H - 1e-12) tallest = b;   // ties: the rightmost
-    if (Math.abs(b.z) < 1e-9) atMean = P;
-    if (Math.abs(b.z) - w / 2 < Z_MAX) inView++;
+const CACHE = {};
+function phys(p) {
+  const d = dieOf(p), n = rollsOf(p), key = d.name + n;
+  if (CACHE[key]) return CACHE[key];
+  const mean = n * d.mu, sd = Math.sqrt(n) * d.sd, gap = d.gap;
+  const minT = n * d.minF, maxT = n * d.maxF;
+  const nb = Math.round((maxT - minT) / gap) + 1;
+  const wz = gap / sd;                                   // bar width in standard deviations of the total
+  const z = (T) => (T - mean) / sd;
+  // exact distribution of the total on its lattice (convolution), for the published CDF gap
+  const m1 = Math.round((d.maxF - d.minF) / gap) + 1, one = new Array(m1).fill(0);
+  d.faces.forEach((f) => { one[Math.round((f - d.minF) / gap)] += 1 / 6; });
+  let pmf = [1];
+  for (let k = 0; k < n; k++) {
+    const nx = new Array(pmf.length + m1 - 1).fill(0);
+    for (let i = 0; i < pmf.length; i++) if (pmf[i]) for (let j = 0; j < m1; j++) nx[i + j] += pmf[i] * one[j];
+    pmf = nx;
   }
-  // largest gap between the bar chart (as a step function) and the bell over −4..4
-  let gap = 0;
-  for (let i = 0; i <= 1600; i++) {
-    const z = -Z_MAX + (2 * Z_MAX * i) / 1600;
-    const kk = Math.round((z * sd + n * die.mu - n * die.minF) / die.h);
-    const height = kk >= 0 && kk < arr.length ? arr[kk] * sd / die.h : 0;
-    gap = Math.max(gap, Math.abs(height - phi(z)));
+  let F = 0, bellGap = 0;
+  for (let i = 0; i < nb; i++) {
+    const P = Phi(z(minT + i * gap));
+    bellGap = Math.max(bellGap, Math.abs(F - P));
+    F += pmf[i];
+    bellGap = Math.max(bellGap, Math.abs(F - P));
   }
-  const r = { bars, w, sd, tallest, atMean, inView, gap, skew: die.skew / Math.sqrt(n) };
-  MEMO[key] = r;
+  const r = { d, n, mean, sd, gap, minT, maxT, nb, wz, z, N0: 1 / (wz * HB),
+              exactLean: d.skew / Math.sqrt(n), bellGap, ticks: makeTicks(minT, maxT, gap, mean, sd) };
+  CACHE[key] = r;
   return r;
 }
 
-// Rolls shown t sim-seconds into the build-up: the first four additions slow, the rest quick.
-function rollsAt(t) {
-  const k = t < 4 * FIRST ? Math.floor(t / FIRST) : 4 + Math.floor((t - 4 * FIRST) / LATER);
-  return 1 + k;
+// seeded generator (mulberry32), its state kept in the run state so Reset replays the same totals
+function rnd(s) {
+  s.r = (s.r + 0x6D2B79F5) | 0;
+  let t = s.r;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
+function rollTotal(s, P) {
+  const faces = []; let total = 0;
+  for (let k = 0; k < P.n; k++) { const f = P.d.faces[Math.floor(rnd(s) * 6)]; faces.push(f); total += f; }
+  return { faces, total };
+}
+function land(s, P, tot) {
+  const i = Math.round((tot.total - P.minT) / P.gap);
+  s.counts[i] += 1; s.N += 1;
+  const x = P.z(tot.total);
+  s.m1 += x; s.m2 += x * x; s.m3 += x * x * x;
+  s.last = tot;
+}
+// how many totals have landed by sim time t
+function landedBy(t) {
+  if (t <= 0) return PRE;
+  if (t < T_SLOW) { let k = 0; while (k < CUM.length && CUM[k] <= t) k++; return PRE + k; }
+  if (t >= T_SLOW + T_FAST) return NMAX;
+  return Math.min(NMAX, Math.floor(N_FAST0 + (NMAX - N_FAST0) * Math.pow((t - T_SLOW) / T_FAST, 1.5) + 1e-9));
+}
+const fmtInt = (N) => String(N).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
 Kit.sim({
-  // A fresh run: the chart drawn whole at the chosen number of rolls; Play rebuilds it from one roll.
-  state(p) {
-    return { t: 0, shown: clampN(p.rolls), started: false, ended: false };
+  state(p, kit) {
+    const P = phys(p);
+    const s = { t: 0, r: (12345 + 1000 * Number(p.die || 2) + 7919 * P.n) | 0, counts: new Array(P.nb).fill(0),
+                N: 0, m1: 0, m2: 0, m3: 0, last: null, next: null, ended: false };
+    for (let i = 0; i < PRE; i++) land(s, P, rollTotal(s, P));
+    s.next = rollTotal(s, P);
+    return s;
   },
 
   advance(s, p, dt, kit) {
-    const target = clampN(p.rolls);
-    if (!s.started) {
-      s.started = true; s.t = 0; s.shown = 1; s.ended = false;
-      if (target <= 1) { s.ended = true; kit.pause(); }
-      return;
-    }
-    if (s.ended) return;
+    if (s.ended) { kit.pause(); return; }
+    const P = phys(p);
     s.t += dt;
-    s.shown = Math.min(target, rollsAt(s.t));
-    if (s.shown >= target) { s.shown = target; s.ended = true; kit.pause(); }
+    const target = landedBy(s.t);
+    while (s.N < target && s.N < NMAX) { land(s, P, s.next); s.next = rollTotal(s, P); }
+    if (s.N >= NMAX) { s.ended = true; kit.pause(); }
   },
 
-  onParam() { return 'restart'; },
+  onParam(id, v, s, p, kit) { return 'restart'; },
 
-  derive(s, p) {
-    const die = dieOf(p), n = clampN(s.shown), c = chartOf(die, n);
+  formatParam(id, v) {
+    if (id === 'rolls') { const n = Math.round(v); return n === 1 ? '1 roll' : n + ' rolls'; }
+    return undefined;
+  },
+
+  derive(s, p, kit) {
+    const P = phys(p), N = s.N;
+    let sampleLean = '—';
+    if (N >= LEAN_FROM) {
+      const m = s.m1 / N, v2 = s.m2 / N - m * m, c3 = s.m3 / N - 3 * m * s.m2 / N + 2 * m * m * m;
+      sampleLean = v2 > 1e-12 ? c3 / Math.pow(v2, 1.5) : 0;
+    }
+    const phase = s.ended ? 'done' : s.t <= 0 ? 'ready' : s.t < T_SLOW ? 'slow' : 'fast';
+    let facesShown = P.n, dropFrac = null;
+    if (phase === 'slow') {
+      let k = 0; while (k < CUM.length && CUM[k] <= s.t) k++;
+      const u = (s.t - (k ? CUM[k - 1] : 0)) / SLOW[k];
+      if (u < 0.6) facesShown = Math.max(1, Math.min(P.n, Math.ceil(P.n * u / 0.6)));
+      else dropFrac = Math.min(1, (u - 0.6) / 0.4);
+    }
+    const bellShown = N >= BELL_FROM;
     return {
-      rollsShown: n,
-      rollsChosen: clampN(p.rolls),
-      atChosen: n === clampN(p.rolls),
-      built: !!s.ended,
-      buildRunning: s.started && !s.ended,
-      dieName: die.name,
-      dieMean: die.mu,
-      dieSD: die.sigma,
-      totalSD: c.sd,
-      barWidth: c.w,
-      barCount: c.inView,
-      tallestBar: c.tallest ? c.tallest.H : 0,
-      tallestBarAt: c.tallest ? c.tallest.z : 0,
-      bellPeak: phi(0),
-      gapToBell: c.gap,
-      skewness: c.skew,
-      chanceAtMean: c.atMean,
+      totalsSoFar: N, meanTotal: P.mean, spreadTotal: P.sd, sampleLean,
+      exactLean: P.exactLean, bellGap: P.bellGap, bellShown,
+      bellAlpha: bellShown ? Math.min(1, 0.25 + 0.75 * (N - BELL_FROM) / (BELL_FULL - BELL_FROM)) : 0,
+      ended: s.ended, rolls: P.n, die: P.d.name, lastTotal: s.last ? s.last.total : 0,
+      phase, facesShown, dropFrac,
     };
   },
 
   paint: {
-    chart(g, s, p, q, kit) {
-      const die = dieOf(p), n = clampN(s.shown), c = chartOf(die, n);
-      const r = g.inset(null, 28, 64, 58, 72);
-      const v = g.view({ x0: -Z_MAX, x1: Z_MAX, y0: 0, y1: Y_MAX }, r);
+    hist(g, s, p, q, kit) {
+      const P = phys(p);
+      const r = g.inset(null, 44, 56, 62, 120);
+      const v = g.view({ x0: -ZW, x1: ZW, y0: 0, y1: Y1 }, r);
       g.axes(v, {
-        x: { step: 1, labels: [-3, -2, -1, 0, 1, 2, 3], decimals: 0, title: 'standard deviations from the mean' },
-        y: { step: 0.2, labels: false },
-        grid: false,
+        x: { labels: P.ticks.map((T) => P.z(T)), format: (z) => String(Math.round(P.mean + z * P.sd)),
+             title: P.n === 1 ? 'total of 1 roll' : 'total of ' + P.n + ' rolls' },
+        y: { labels: false }, grid: false,
       });
-      g.region('standard deviation scale', { x: v.rect.x, y: v.y(0), w: v.rect.w, h: 46 });
 
-      // the bars of the standardized total, clipped to the view
-      const ctx = g.ctx;
-      ctx.save();
-      ctx.beginPath(); ctx.rect(v.rect.x, v.rect.y - 2, v.rect.w, v.rect.h + 4); ctx.clip();
-      const fill = g.rgba('primary', 0.26), edge = g.rgba('primary', 0.7);
-      const yB = v.y(0);
-      let bx0 = Infinity, bx1 = -Infinity;
-      for (const b of c.bars) {
-        const x0 = v.x(b.z - b.w / 2), x1 = v.x(b.z + b.w / 2);
-        if (x1 < v.rect.x || x0 > v.rect.x + v.rect.w) continue;
-        const yT = v.y(b.H);
-        if (yB - yT < 0.4) continue;
-        g.rect(x0, yT, x1 - x0, yB - yT, { fill, color: edge });
-        g.line(x0, yT, x1, yT, { color: 'primary', width: 2.5, cap: 'butt' });
-        bx0 = Math.min(bx0, x0); bx1 = Math.max(bx1, x1);
+      // the pile: share / bar width (blocks of fixed height until the pile is big enough to share out)
+      const unit = 1 / Math.max(s.N, P.N0) / P.wz;
+      const fill = g.rgba('primary', 0.28);
+      let first = -1, lastI = -1;
+      for (let i = 0; i < P.nb; i++) if (s.counts[i] > 0) { if (first < 0) first = i; lastI = i; }
+      let pts = [];
+      const flush = () => { if (pts.length) { pts.push([pts[pts.length - 1][0], v.y(0)]); g.path(pts, { color: 'primary', width: 2.5 }); pts = []; } };
+      for (let i = Math.max(0, first); first >= 0 && i <= lastI; i++) {
+        const zc = P.z(P.minT + i * P.gap);
+        let zl = zc - P.wz / 2, zr = zc + P.wz / 2;
+        if (zr <= -ZW || zl >= ZW) continue;
+        zl = Math.max(zl, -ZW); zr = Math.min(zr, ZW);
+        const h = Math.min(Y1, s.counts[i] * unit);
+        if (h <= 0) { flush(); continue; }
+        if (!pts.length) pts.push([v.x(zl), v.y(0)]);
+        pts.push([v.x(zl), v.y(h)], [v.x(zr), v.y(h)]);
+        if (h > 0) g.rect(v.x(zl), v.y(h), v.x(zr) - v.x(zl), v.y(0) - v.y(h), { fill });
       }
-      ctx.restore();
+      flush();
 
-      // the fixed reference: the standard normal bell, on top so it reads over the bars
-      g.plot(v, phi, { color: 'neutral', width: 2, dash: [6, 5], alpha: 0.9, samplesPerPx: 2 });
-
-      // still labels with dotted leaders
-      const bellLX = v.x(-2.9), bellLY = v.y(0.30);
-      g.line(v.x(-1.9), v.y(phi(-1.9)), bellLX, bellLY + 2, { color: 'neutral', width: 1, dash: [2, 3] });
-      g.label('the bell', bellLX, bellLY, { anchor: 's', color: 'neutral', size: 13 });
-      g.region('bell curve', { x: v.x(-3.6), y: v.y(0.42), w: v.x(3.6) - v.x(-3.6), h: yB - v.y(0.42) });
-
-      const totLX = v.x(2.9), totLY = v.y(0.52);
-      if (c.tallest) {
-        const tz = Math.max(-Z_MAX, Math.min(Z_MAX, c.tallest.z));
-        const barTopY = v.y(c.tallest.H) - 3;
-        // leave from the label edge that faces the bar, so the leader never crosses the text
-        const above = barTopY < totLY - 16;
-        const sx = above ? totLX - 58 : totLX, sy = above ? totLY - 8 : totLY + 2;
-        g.line(sx, sy, v.x(tz), barTopY, { color: 'neutral', width: 1, dash: [2, 3] });
+      // the block of the total being added falls onto its bar (slow phase only)
+      if (q.phase === 'slow' && q.dropFrac != null && s.next) {
+        const i = Math.round((s.next.total - P.minT) / P.gap);
+        const zc = P.z(s.next.total);
+        if (zc + P.wz / 2 > -ZW && zc - P.wz / 2 < ZW) {
+          const zl = Math.max(-ZW, zc - P.wz / 2), zr = Math.min(ZW, zc + P.wz / 2);
+          const u1 = 1 / Math.max(s.N + 1, P.N0) / P.wz;
+          const hb = Math.min(Y1 - u1, s.counts[i] * u1);
+          const u = q.dropFrac, bottom = hb + (Y1 - u1 - hb) * (1 - u * u);
+          g.rect(v.x(zl), v.y(bottom + u1), v.x(zr) - v.x(zl), v.y(bottom) - v.y(bottom + u1), { fill: 'primary' });
+        }
       }
-      g.label('total of the rolls', totLX, totLY, { anchor: 's', color: 'primary', size: 13 });
-      if (bx0 === Infinity) { bx0 = v.x(-1); bx1 = v.x(1); }
-      const topY = c.tallest ? v.y(c.tallest.H) : v.y(0.4);
-      const rx0 = Math.min(bx0, totLX - 70), rx1 = Math.max(bx1, totLX + 70), ry0 = Math.min(topY, totLY - 22);
-      g.region('bars of the total', { x: rx0, y: ry0, w: rx1 - rx0, h: yB - ry0 });
 
-      // the rolls counter: the only number on the chart
-      g.label('rolls: ' + n, v.x(Z_MAX), v.y(Y_MAX), { anchor: 'ne', font: 'mono', size: 14, color: 'ink' });
-      g.region('rolls counter', { x: v.x(Z_MAX) - 96, y: v.y(Y_MAX) - 2, w: 98, h: 24 });
+      // the bell: appears only once the pile has formed (and the lesson has not hidden it)
+      const hide = (kit.tutor || {}).hideBell;
+      if (q.bellShown && !hide) {
+        g.plot(v, phiD, { x0: -ZW, x1: ZW, color: 'neutral', width: 2, dash: [6, 5], alpha: q.bellAlpha, samplesPerPx: 2 });
+      }
+
+      // the counter, above the plot at the right
+      g.label('totals so far ' + fmtInt(s.N), r.x + r.w, r.y - 10, { size: 13, color: 'inkMid', anchor: 'se', font: 'mono' });
+
+      g.region('pile of totals', v.rect);
+      g.region('bell curve', { x: v.x(-3), y: v.y(0.44), w: v.x(3) - v.x(-3), h: v.y(0) - v.y(0.44) });
+      g.region('totals counter', { x: r.x + r.w - 190, y: r.y - 34, w: 190, h: 28 });
+      g.region('total axis', { x: r.x, y: r.y + r.h, w: r.w, h: 50 });
+    },
+
+    roll(g, s, p, q, kit) {
+      const P = phys(p);
+      g.rect(0, 0, g.w, g.h, { fill: PAL.card });   // opaque light card ground (the card is light in every setting)
+      const rowH = 30;
+      const r = g.inset(null, 12, 14, 46 + rowH, 62);
+      const v = g.view({ x0: -0.7, x1: 6.7, y0: 0, y1: 0.58 }, r);
+      const frac = (y) => (y < 0.01 ? '0' : Math.abs(y - 1 / 6) < 1e-6 ? '1/6' : Math.abs(y - 1 / 3) < 1e-6 ? '1/3' : '1/2');
+      g.axes(v, { x: { labels: [0, 1, 2, 3, 4, 5, 6], title: 'face' },
+                  y: { labels: [0, 1 / 6, 1 / 3, 1 / 2], format: frac, title: 'share' }, grid: false });
+
+      // which faces of the current total are shown
+      let faces = null, total = 0, complete = true;
+      if (q.phase === 'slow' && s.next) { faces = s.next.faces.slice(0, q.facesShown); total = s.next.total; complete = q.dropFrac != null; }
+      else if (q.phase === 'fast' && kit.playing) faces = null;
+      else if (s.last) { faces = s.last.faces; total = s.last.total; complete = true; }
+      const flashing = q.phase === 'slow' && !complete && faces && faces.length ? faces[faces.length - 1] : null;
+
+      const seen = {};
+      for (const f of P.d.faces) seen[f] = (seen[f] || 0) + 1;
+      for (const f of Object.keys(seen).map(Number)) {
+        const h = seen[f] / 6;
+        g.rect(v.x(f - 0.35), v.y(h), v.x(f + 0.35) - v.x(f - 0.35), v.y(0) - v.y(h),
+               { fill: g.rgba('neutral', 0.4), color: f === flashing ? 'primary' : 'neutral' });
+      }
+      g.region('one roll chart', v.rect);
+
+      // the rolls of the latest total, added up
+      const yRow = g.h - rowH / 2 - 2;
+      if (faces && faces.length) {
+        let txt;
+        if (P.n === 1) txt = String(faces[0]);
+        else {
+          txt = faces.length > 6 ? faces.slice(0, 4).join(' + ') + ' + …' : faces.join(' + ');
+          if (complete) txt += ' = ' + total;
+        }
+        g.label('latest total: ' + txt, 10, yRow, { size: 13, color: 'ink', anchor: 'w', font: 'mono' });
+      }
+      g.region('rolled faces', { x: 6, y: g.h - rowH - 2, w: Math.max(40, g.w - 12), h: rowH });
     },
   },
 });</script>
@@ -5761,7 +5851,6 @@ Kit.sim({
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
 .replace(/√/g,'root ')
-.replace(/σ/g,'sigma')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
     .replace(/·/g,' ').replace(/—/g,', ')
@@ -6022,19 +6111,19 @@ const cgSteps = [
     sel: "#box-die",
     mode: "hide",
     title: "Which die",
-    text: "Fair (faces 1 to 6), lopsided (0, 0, 0, 1, 1, 4) or split (1, 1, 1, 6,"
+    text: "Picks the die: fair 1 to 6, lopsided 0,0,0,1,1,4, or split 1,1,1,6,6,6."
   },
   {
     sel: "#box-rolls",
     mode: "hide",
     title: "Number of rolls",
-    text: "How many independent rolls are added into the total, 1 to 32."
+    text: "Sets how many rolls are added into one total, 1 to 32; the pile clears."
   },
   {
     sel: "#panel-readouts",
     mode: "hide",
     title: "Readouts",
-    text: "Live values: Rolls in the total."
+    text: "Live values: Totals so far."
   },
   {
     sel: null,
@@ -6235,9 +6324,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Picks the lopsided die at 32 rolls and plays the build-up from a single roll.", scene: {"die":2,"rolls":32,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the two-peaked split die with 16 rolls per total and starts piling up totals.", scene: {"die":3,"rolls":16,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"chart","region":"bars of the total","label":"one roll of the die"},null,{"target":"chart","region":"bell curve","label":"the fixed bell"},{"target":"chart","region":"bars of the total","label":"the total of 32 rolls"},null,{"target":"chart","region":"bars of the total","label":"the split die's total"},{"target":"chart","region":"bars of the total","label":"the middle bar"},{"target":"chart","region":"bell curve","label":"the same bell"}];</script>
+window.__giSpots = [{"target":"hist","region":"pile of totals","label":"Totals land here"},null,{"target":"hist","region":"pile of totals","label":"The pile"},{"target":"hist","region":"pile of totals","label":"Lumps every 4"},null,{"target":"hist","region":"pile of totals","label":"The pile"},{"target":"hist","region":"bell curve","label":"The bell"},{"target":"hist","region":"pile of totals","label":"Same bell"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6797,7 +6886,7 @@ window.__giSpots = [{"target":"chart","region":"bars of the total","label":"one 
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
 'Welcome to totals of many rolls.',
-'Three very different dice, each rolled again and again. Once the total is put on one scale, what shape does it take?',    'Choose how you would like to begin.',
+'Pick a strange die, roll it again and again, and add up the faces. What shape will the pile of totals take?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];

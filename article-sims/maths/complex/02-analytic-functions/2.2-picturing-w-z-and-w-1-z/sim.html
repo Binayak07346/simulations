@@ -1045,7 +1045,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bending the Grid</title>
+<title>Squaring and Reciprocal Maps</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: graph paper carried step by step by w = z² and by w = 1/z</h2>
+        <h2>About: what w = z² and w = 1/z do to the lines and the crossings of a square grid</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>One complex plane with thin grey real and imaginary axes and the point 0 as a dot. Graph paper has a line every 0.5: upright lines x = c in blue and level lines y = k in orange. Each line is drawn where the map at its current amount carries it. Squaring uses the right half of the paper (x from 0 to 2, y from −2 to 2) in a window of at least −4.5 to 4.5. The reciprocal uses the full paper from −2 to 2 in a window of at least −3 to 3, and each line is drawn as infinitely long, so its image closes up fully.</dd>
-  <dt>Controls</dt><dd>Which map chooses squaring or the reciprocal. How far applied sets the fraction s from 0% (flat paper) to 100% (the full map). For squaring the frame at s is w = r<sup>1+s</sup>e<sup>i(1+s)θ</sup>; for the reciprocal it is w = (z cos a + i sin a)/(i z sin a + cos a) with a = s·90°. ▶ Play snaps the paper flat, then bends it smoothly up to the set amount in about 3 s and holds there.</dd>
-  <dt>Measured</dt><dd>Smallest crossing angle: at every grid crossing whose image lies inside the window, the angle between the tangents of the blue and orange image curves, found by finite differences; the crossing at z = 0 under squaring is left out. Far ends land at: the image of the point at infinity, −i cot a (at infinity for squaring and at 0%).</dd>
+  <dt>On screen</dt><dd>The complex plane, with real and imaginary axes ticked at whole numbers. Grey dashed lines: the straight grid at ±0.5, ±1 and ±1.5. Coloured curves: the same lines carried the chosen fraction of the way to their images (vertical lines solid blue, horizontal lines dashed amber). A dot and a small square sit at the crossing that starts at 1 + i. The square's sides are drawn along the two curves' tangents there.</dd>
+  <dt>Controls</dt><dd>Which map picks w = z² or w = 1/z and sets the view to fit that map. How far applied, from 0 to 100%, moves every grid point z along the straight path (1 − s)z + s·f(z), with s the slider value divided by 100.</dd>
+  <dt>Measured</dt><dd>The angle at the marked crossing is measured between the two curves' tangent directions, found from the map itself. The crossing's position is (1 − s)(1 + i) + s·f(1 + i).</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,7 +1840,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Bending the Grid</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
+      <div class="phys-title"><div class="phys-title-row"><h2>Squaring and Reciprocal Maps</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
       <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
@@ -1848,41 +1848,39 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">Graph paper on the complex plane is carried a little at a time by squaring or by the reciprocal. Following what its straight lines turn into is how we picture a map of the plane.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the curve a grid line becomes depends on the map, squaring or the reciprocal</li><li>How the angle where two grid lines cross depends on the amount of the map applied</li><li>Where the far-away ends of the lines land under the reciprocal, frame by frame</li><li>How the opening of the fan at 0 depends on the amount of squaring</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue curves</b> where the upright grid lines x = c are carried by the map</li><li><span class="ps-chip" style="border-color:#c97a00"></span><b>Orange curves</b> where the level grid lines y = k are carried by the map</li></ul></div></div>
+<p class="lede">A straight square grid in the complex plane is carried part or all of the way to its image under w = z² or w = 1/z. The bending lines show what each map does to the plane, and the marked crossing tests what it does to angles.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>What w = z² makes of the vertical and the horizontal grid lines</li><li>What w = 1/z makes of the same lines</li><li>How the angle at a grid crossing behaves as the map is applied</li><li>Why the lines x = a and x = −a can share one image</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Grey dashed lines</b> the straight grid at ±0.5, ±1 and ±1.5, drawn at every setting</li><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue solid curves</b> the lines that start vertical, carried part of the way to their images</li><li><span class="ps-chip ps-dash" style="border-color:#c97a00"></span><b>Amber dashed curves</b> the lines that start horizontal, carried the same way</li><li><span class="ps-chip" style="border-color:#0f172a"></span><b>Dot and small square</b> the crossing that starts at 1 + i, with sides along the two curves' tangents</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Which map</b></td><td>Chooses squaring (right half of the paper) or the reciprocal (the full paper).</td><td>Squaring / Reciprocal<br><small>opens on Squaring</small></td><td><button type="button" class="ps-loc" data-locate="#box-map" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>How far applied</b></td><td>0% is flat paper, 100% the full map; dragging scrubs the bending by hand.</td><td>0 % to 100 %<br><small>opens at 50 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-amount" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Amount shown now.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Which map</b></td><td>Chooses w = z² or w = 1/z; the slider keeps its place and the view rescales.</td><td>z squared / one over z<br><small>opens on z squared</small></td><td><button type="button" class="ps-loc" data-locate="#box-map" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>How far applied</b></td><td>Moves each point from z toward f(z): 0 is the straight grid, 100 the finished image.</td><td>0 % to 100 %<br><small>opens at 50 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-applied" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Square crossings">
-<div class="ps-h"><span class="ps-no">03</span><h3>Away from 0 the crossings stay square</h3></div>
-<p class="ps-p">Each frame is a map w = F<sub>s</sub>(z): z<sup>1+s</sup> on the right half-plane, or the Möbius map (z cos a + i sin a)/(i z sin a + cos a) with a = sπ/2. Both are differentiable in z, and F<sub>s</sub>′(z) ≠ 0 except at z = 0 for squaring. The reciprocal's derivative, 1/(i z sin a + cos a)², is never 0; only its pole, sent to infinity, is off the picture.</p>
-<p class="ps-p">Near such a point the map acts like multiplying by the single number F<sub>s</sub>′(z): a turn and a stretch, the same for every direction. So two grid lines that cross at 90° become two curves that cross at 90°, however much they bend. At z = 0 squaring breaks this rule: the right angle between the axes opens to (1 + s)·90°, the fan's opening, and becomes a straight angle at 100%.</p>
-<div class="board"><div class="ps-eq" data-tex="F_s(z+h)\approx F_s(z)+F_s'(z)\,h" data-display></div><div class="cap">Near z, every small step h is turned and stretched by the same factor.</div></div>
-<div class="board"><div class="ps-eq" data-tex="x=c\;\mapsto\;u=c^2-\frac{v^2}{4c^2},\qquad y=k\;\mapsto\;u=\frac{v^2}{4k^2}-k^2" data-display></div><div class="cap">At 100% squaring: parabolas opening left and right.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets squaring to 100% and plays the bend from flat paper.<span class="ps-watch">Watch for: the blue and orange curves still crossing square as they bend.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Smallest crossing angle=#ro-angle">▶ Show me in the sim</button></div>
+<section class="ps-sec" data-short="Right angles kept">
+<div class="ps-h"><span class="ps-no">03</span><h3>One complex number turns both directions alike</h3></div>
+<p class="ps-p">Each in-between map g<sub>s</sub>(z) = (1 − s)z + s·f(z) has a complex derivative g<sub>s</sub>′(z) = (1 − s) + s·f′(z). Near a point, a vertical line's direction i becomes g<sub>s</sub>′(z)·i and a horizontal line's direction 1 becomes g<sub>s</sub>′(z)·1.</p>
+<p class="ps-p">Multiplying by one complex number turns both by the same angle and stretches both by the same factor, so the right angle between them survives wherever g<sub>s</sub>′(z) ≠ 0. At 1 + i this number is 1 + s + 2si for z² and 1 − s + si/2 for 1/z, never 0. Whole lines bend into parabolas under z², and into circles through 0 under 1/z, yet every crossing of the grid stays square. Since (−z)² = z², the lines x = a and x = −a land on one parabola, u = a² − v²/(4a²).</p>
+<div class="board"><div class="ps-eq" data-tex="g_s(z)=(1-s)\,z+s\,f(z),\qquad g_s'(z)=(1-s)+s\,f'(z)" data-display></div><div class="cap">Near any point, each in-between map is a turn and a stretch by one complex number.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Applies z squared in full.<span class="ps-watch">Watch for: the square at the dot on the finished parabolas, still square.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Angle=#ro-angle">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Squaring carries flow along a straight wall into flow round a right-angled corner, keeping streamlines square to the pressure contours.</li><li>The Smith chart of radio engineering is a Möbius map: the impedance grid becomes two families of circles that cross at right angles.</li></ul>
+<ul class="pts"><li>Conformal maps carry simple two-dimensional flows of air or water round wing-shaped and other profiles.</li><li>The Smith chart of radio engineering is built on a reciprocal-type map that sends lines to circles.</li><li>Mercator's map projection keeps angles, so a constant compass bearing is a straight line on the chart.</li></ul>
 </section>
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Squaring bends lines into parabolas and the reciprocal into circles through 0, and both keep the crossings square away from squaring's corner at 0.</div>
-<ul class="pts"><li>Under w = z², x = c and y = k become parabolas opening left and right.</li><li>Under the steps to 1/z, every line passes through −i cot a, which reaches 0 at 100%.</li><li>Away from 0 under squaring, every crossing stays at 90°.</li><li>At 0, squaring opens the angle between the axes to (1 + s)·90°.</li></ul>
+<div class="ps-key"><b>In one line.</b> Both maps bend straight lines but keep the right angles where they cross, away from points where the derivative is 0.</div>
+<ul class="pts"><li>Under z², x = a becomes u = a² − v²/(4a²), opening left; y = b becomes u = v²/(4b²) − b², opening right.</li><li>Under 1/z, lines that miss 0 become circles through 0.</li><li>Near a point each map is multiplication by one complex number, so angles survive.</li></ul>
 <h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“Bending lines into curves must skew the grid.”</span>Both maps turn and stretch each small patch evenly, so crossings stay at 90°.</li><li><span>“Under 1/z the far-away parts of a line go off to infinity.”</span>The far ends of every line land at 0, so each line not through 0 closes into a circle through 0.</li></ul>
+<ul class="ps-myth"><li><span>“Squaring doubles every angle, so the grid's right angles become straight angles.”</span>It doubles angles measured at 0 only; away from 0 the angle between two curves is kept.</li></ul>
 <h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Scrub How far applied under squaring and follow the line x = 2 to its parabola.</li><li>Under the reciprocal, stop at 50% and find the two lines that are still straight.</li></ul>
+<ul class="pts"><li>Drag How far applied from 0 to 100 under z squared and follow the square at the dot.</li><li>Switch to one over z at 100 and find where every circle meets.</li></ul>
 </section>
 </article>
     </div>
@@ -1901,7 +1899,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Bending the Grid</div>
+    <div class="shell-title">Squaring and Reciprocal Maps</div>
     <div class="shell-group" hidden>
       
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
@@ -1909,22 +1907,16 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
-        <label style="font-size:11px;">Speed</label>
-        <select id="shell-speed" class="shell-select">
-          <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option>
-          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
-        </select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
-        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-plane">
-  <div class="plot-title">Graph paper under the map<span class="plot-inline">w = z<sup>1+s</sup> or the step towards 1/z</span></div>
+  <div class="plot-title">Grid under the map<span class="plot-inline">each z drawn at (1 − s)z + s·f(z)</span></div>
   <div class="kit-stage" id="stage-plane"><canvas id="plane"></canvas></div>
 </div>
 
@@ -1939,12 +1931,12 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-body">
 <div class="ctrl-box" id="box-map">
   <div class="ctrl-box-head"><span class="ctrl-box-label">Which map</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Which map" data-kit-seg="map"><button type="button" class="kit-seg-btn active" id="p-map--square" aria-label="Which map: Squaring" data-value="square" role="radio" aria-checked="true">Squaring</button><button type="button" class="kit-seg-btn" id="p-map--recip" aria-label="Which map: Reciprocal" data-value="recip" role="radio" aria-checked="false">Reciprocal</button></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Which map" data-kit-seg="map"><button type="button" class="kit-seg-btn active" id="p-map--sq" aria-label="Which map: z squared" data-value="sq" role="radio" aria-checked="true">z squared</button><button type="button" class="kit-seg-btn" id="p-map--inv" aria-label="Which map: one over z" data-value="inv" role="radio" aria-checked="false">one over z</button></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-amount">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">How far applied</span><span class="slider-val" id="p-amount-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-amount" min="0" max="100" step="1" value="50" aria-label="How far applied"></div>
-  <div class="control-range"><span id="p-amount-min">0</span><span id="p-amount-max">100</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-applied">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">How far applied</span><span class="slider-val" id="p-applied-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-applied" min="0" max="100" step="1" value="50" aria-label="How far applied"></div>
+  <div class="control-range"><span id="p-applied-min">0</span><span id="p-applied-max">100</span></div>
 </div>
 
 
@@ -1954,9 +1946,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel" id="panel-readouts">
 <div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-applied"><span class="stat-label"><span>Amount shown now</span></span><span class="stat-value" id="ro-applied">—</span></div>
-<div class="stat-row" id="row-angle"><span class="stat-label"><span>Smallest crossing angle</span></span><span class="stat-value highlight" id="ro-angle">—</span></div>
-<div class="stat-row" id="row-far"><span class="stat-label"><span>Far ends land at</span></span><span class="stat-value" id="ro-far">—</span></div>
+<div class="stat-row" id="row-angle"><span class="stat-label"><span>Angle at the marked crossing</span></span><span class="stat-value highlight" id="ro-angle">—</span></div>
 </div></div>
 </div></div>
 
@@ -5471,238 +5461,181 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Bending the Grid","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"map","type":"segmented","label":"Which map","default":"square","options":[{"value":"square","label":"Squaring"},{"value":"recip","label":"Reciprocal"}],"help":"Chooses squaring (right half of the paper) or the reciprocal (the full paper).","group":"The map","info":"Chooses which map bends the paper","domId":"p-map"},{"id":"amount","type":"slider","label":"How far applied","quantity":"Fraction of map applied","min":0,"max":100,"step":1,"default":50,"decimals":0,"unit":"%","help":"0% is flat paper, 100% the full map; dragging scrubs the bending by hand.","group":"The map","info":"Sets how much of the map acts","domId":"p-amount"}],"readouts":[{"id":"applied","label":"Amount shown now","key":"appliedPct","decimals":0,"unit":"%","domId":"ro-applied","rowId":"row-applied"},{"id":"angle","label":"Smallest crossing angle","key":"minCrossAngleDeg","decimals":1,"unit":"°","highlight":true,"from":3,"domId":"ro-angle","rowId":"row-angle"},{"id":"far","label":"Far ends land at","key":"farPointText","from":6,"domId":"ro-far","rowId":"row-far"}],"buttons":[],"keys":{},"canvases":[{"id":"plane","aspect":null}],"stage":[],"steps":[{"set":{"map":"square","amount":50},"restart":true,"pause":true},{"set":{"map":"square","amount":0},"restart":true,"pause":true},{"set":{"map":"square","amount":0},"pause":true,"try":["amount"]},{"set":{"map":"square","amount":100},"pause":true},{"set":{"map":"square","amount":100},"pause":true},{"set":{"map":"recip","amount":0},"restart":true,"pause":true,"try":["amount"]},{"set":{"map":"recip","amount":100},"pause":true},{"set":{"map":"recip","amount":100},"pause":true}],"audit":null,"tutor":[{"id":"mapLabel","type":"toggle","default":true,"what":"shows the top-left label naming what straight lines become"}],"parts":[{"name":"map label","label":"map label","what":"Short caption in the top-left corner naming what the chosen map does to straight lines."},{"name":"upright lines","label":"upright lines","what":"Blue vertical lines of the graph paper, which bend into left-opening parabolas or into circles as the map applies."},{"name":"level lines","label":"level lines","what":"Orange horizontal lines of the graph paper, which bend into right-opening parabolas or into circles as the map applies."},{"name":"real axis","label":"real axis","what":"Thin grey horizontal axis of the complex plane, marking numbers with zero imaginary part."},{"name":"imaginary axis","label":"imaginary axis","what":"Thin grey vertical axis of the complex plane, marking purely imaginary numbers."},{"name":"point 0","label":"the origin","what":"The marked point 0, centre of the squaring fan and meeting point of all circles under the full reciprocal."},{"name":"one crossing","label":"a crossing","what":"One spot where a blue line meets an orange line, showing the crossing stays a right angle."},{"name":"fan edges","label":"fan edges","what":"The two edges of the squared half-plane, which swing open about 0 toward the negative real axis."}],"state":[{"key":"mapName","meaning":"which map is chosen: squaring or reciprocal","unit":""},{"key":"appliedPct","meaning":"fraction of the map shown in the current frame","unit":"%"},{"key":"setPct","meaning":"target amount set on the How far applied slider","unit":"%"},{"key":"minCrossAngleDeg","meaning":"smallest angle measured where blue and orange lines cross","unit":"°"},{"key":"crossingsMeasured","meaning":"number of blue–orange crossings checked for their angle","unit":""},{"key":"farPointText","meaning":"where the far-away ends of the lines have landed, in words","unit":""},{"key":"farAtInfinity","meaning":"whether the far ends of the lines are still at infinity","unit":""},{"key":"farPointDist","meaning":"distance from 0 to the common point of the far ends","unit":""},{"key":"fanOpeningDeg","meaning":"opening angle of the squared half-plane fan","unit":"°"},{"key":"building","meaning":"whether the bending animation is playing now","unit":""},{"key":"buildDone","meaning":"whether the animation has reached the set amount","unit":""},{"key":"buildsCompleted","meaning":"number of finished play-throughs of the bending","unit":""}]};
-// Bending the Grid: graph paper carried by the frames of w = z^2 and of the steps to w = 1/z.
-// All geometry lives in the functions below; derive() and the painter use the same frame maps.
+window.__SIM_MANIFEST = {"title":"Squaring and Reciprocal Maps","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"map","type":"segmented","label":"Which map","default":"sq","options":[{"value":"sq","label":"z squared"},{"value":"inv","label":"one over z"}],"group":"The map","info":"Picks the map the grid is sent by","help":"Chooses w = z² or w = 1/z; the slider keeps its place and the view rescales.","domId":"p-map"},{"id":"applied","type":"slider","label":"How far applied","quantity":"fraction of the map applied","min":0,"max":100,"step":1,"default":50,"decimals":0,"unit":"%","group":"The map","info":"Slides the grid from straight to its image","help":"Moves each point from z toward f(z): 0 is the straight grid, 100 the finished image.","domId":"p-applied"}],"readouts":[{"id":"angle","label":"Angle at the marked crossing","key":"angleDeg","decimals":1,"unit":"°","highlight":true,"from":2,"domId":"ro-angle","rowId":"row-angle"}],"buttons":[],"keys":{},"canvases":[{"id":"plane","aspect":null}],"stage":[],"steps":[{"set":{"map":"sq","applied":0}},{"set":{"map":"sq","applied":0}},{"set":{"map":"sq","applied":0},"try":["applied"]},{"set":{"map":"sq","applied":100}},{"set":{"map":"sq","applied":0}},{"set":{"map":"sq","applied":0},"try":["applied"]},{"set":{"map":"sq","applied":100}},{"set":{"map":"inv","applied":100}}],"audit":null,"tutor":[{"id":"angleNote","type":"toggle","default":false,"what":"shows the label 'still a right angle' beside the square at the marked crossing"}],"parts":[{"name":"straight grid","label":"straight grid","what":"Faint grey square grid of lines at plus or minus 0.5, 1, 1.5, the fixed unmapped reference."},{"name":"vertical lines","label":"vertical lines","what":"Solid coloured curves that start as the grid's vertical lines and bend as more of the map is applied."},{"name":"horizontal lines","label":"horizontal lines","what":"Dashed coloured curves that start as the grid's horizontal lines and bend as more of the map is applied."},{"name":"vertical line at 1","label":"line at x equals 1","what":"The coloured curve that starts as the vertical line x = 1, shown at its current mapped position."},{"name":"vertical line at minus 1","label":"line at x equals minus 1","what":"The coloured curve that starts as the vertical line x = −1, shown at its current mapped position."},{"name":"origin","label":"origin","what":"The point zero of the complex plane, where no grid line passes and the maps are special."},{"name":"marked crossing","label":"marked crossing","what":"Dot riding with the crossing that starts at 1 + i, with a right-angle square built from the curves' directions."},{"name":"map name","label":"map name","what":"Top-corner label naming the chosen map, w = z² or w = 1/z."}],"state":[{"key":"s","meaning":"fraction of the map applied, from 0 to 1","unit":""},{"key":"appliedPercent","meaning":"how far the map is applied, as a percentage","unit":"%"},{"key":"mapName","meaning":"which map is chosen, z squared or one over z","unit":""},{"key":"angleDeg","meaning":"angle between the two curves at the marked crossing","unit":"°"},{"key":"crossRe","meaning":"real part of the marked crossing's current position","unit":""},{"key":"crossIm","meaning":"imaginary part of the marked crossing's current position","unit":""},{"key":"crossText","meaning":"current position of the marked crossing as a complex number","unit":""},{"key":"stretch","meaning":"local scale factor of the in-between map at the marked crossing","unit":""},{"key":"turnDeg","meaning":"local rotation angle of the in-between map at the marked crossing","unit":"°"},{"key":"mirrorGap","meaning":"separation between the images of the lines x = 1 and x = −1","unit":""},{"key":"mirrorMerged","meaning":"whether the lines x = 1 and x = −1 have landed on one curve","unit":""},{"key":"atStart","meaning":"whether the coloured grid sits on the straight grid (nothing applied)","unit":""},{"key":"finished","meaning":"whether the map is fully applied, showing the finished image","unit":""},{"key":"kept","meaning":"flag for whether the right angle has been seen kept across the slider's range","unit":""}]};
+// The maths: g_s(z) = (1 - s) z + s f(z), with f(z) = z^2 or 1/z, in ONE place used by derive and the painter.
+const LINES = [-1.5, -1, -0.5, 0.5, 1, 1.5];        // grid lines x = a and y = b (none through 0)
+const VIEW = { sq: 4.5, inv: 2.5 };                 // half-width of the fixed view for each map
+const KEEP = { sq: 40, inv: 20 };                   // points farther than this (in units) are far off screen: the line is cut there
+const N = 2400, TAU = Math.asinh(200);              // t = sinh(tau): dense near the crossing, reaching |t| = 200
+const Z0 = [1, 1];                                  // the marked crossing starts at 1 + i
 
-const HALF = { square: 4.5, recip: 3 };                 // the window's half-height (at least), per map
-const UPRIGHT = { square: [0, 0.5, 1, 1.5, 2], recip: [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2] };
-const LEVEL = [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2];
-const T_HOLD = 0.25, T_BEND = 1.4;                      // sim seconds: flat paper shown, then the bend (~3.3 s at 0.5x)
-const N_SAMPLES = 900;
-let BUILDS = 0;                                          // build-ups completed (since step: no run resets it)
-
-// Squaring frame at fraction s: r e^{iθ} -> r^{1+s} e^{i(1+s)θ}, θ in [-90°, 90°] (the right half-plane)
-function powerFrame(s) {
-  const e = 1 + s;
-  return (x, y) => {
-    const r = Math.hypot(x, y);
-    if (r === 0) return [0, 0];
-    const R = Math.pow(r, e), t = e * Math.atan2(y, x);
-    return [R * Math.cos(t), R * Math.sin(t)];
-  };
+function f(map, re, im) {
+  if (map === 'sq') return [re * re - im * im, 2 * re * im];
+  const d = re * re + im * im;
+  return [re / d, -im / d];
 }
-// Reciprocal frame at angle a = s·π/2: w = (z cos a + i sin a) / (i z sin a + cos a); identity at a = 0, 1/z at a = π/2
-function mobiusFrame(a) {
-  const c = Math.cos(a), sn = Math.sin(a);
-  return (x, y) => {
-    const nr = x * c, ni = y * c + sn;                    // numerator
-    const dr = c - y * sn, di = x * sn;                   // denominator i z sin a + cos a
-    const d2 = dr * dr + di * di;
-    if (d2 < 1e-300) return [Infinity, Infinity];
-    return [(nr * dr + ni * di) / d2, (ni * dr - nr * di) / d2];
-  };
+function gs(map, s, re, im) {
+  const w = f(map, re, im);
+  return [(1 - s) * re + s * w[0], (1 - s) * im + s * w[1]];
 }
-function frame(map, s) { return map === 'square' ? powerFrame(s) : mobiusFrame(s * Math.PI / 2); }
-
-// The fraction of the map shown now: the set amount at rest, an eased bend from 0 while Play runs.
-function shownFraction(s, p) {
-  const A = p.amount / 100;
-  if (s.fresh || s.done) return A;
-  const u = Math.min(1, Math.max(0, (s.t - T_HOLD) / T_BEND));
-  return A * u * u * (3 - 2 * u);
+function phys(map, applied) {
+  const s = applied / 100, a = Z0[0], b = Z0[1];
+  const P = gs(map, s, a, b);
+  // f'(z): 2z, or -1/z^2
+  let fp;
+  if (map === 'sq') fp = [2 * a, 2 * b];
+  else { const zr = a * a - b * b, zi = 2 * a * b, d = zr * zr + zi * zi; fp = [-zr / d, zi / d]; }
+  const D = [(1 - s) + s * fp[0], s * fp[1]];
+  // the two curves' actual tangents at the crossing, from the map itself (central differences)
+  const h = 1e-5;
+  const pa = gs(map, s, a + h, b), ma = gs(map, s, a - h, b);
+  const pb = gs(map, s, a, b + h), mb = gs(map, s, a, b - h);
+  const T1 = [(pa[0] - ma[0]) / (2 * h), (pa[1] - ma[1]) / (2 * h)];   // along the horizontal line y = 1
+  const T2 = [(pb[0] - mb[0]) / (2 * h), (pb[1] - mb[1]) / (2 * h)];   // along the vertical line x = 1
+  const n1 = Math.hypot(T1[0], T1[1]), n2 = Math.hypot(T2[0], T2[1]);
+  const c = Math.max(-1, Math.min(1, (T1[0] * T2[0] + T1[1] * T2[1]) / (n1 * n2)));
+  const angleDeg = Math.acos(c) * 180 / Math.PI;
+  const other = gs(map, s, -a, -b);                 // image of -(1 + i)
+  const mirrorGap = Math.hypot(P[0] - other[0], P[1] - other[1]);
+  return { s, P, T1, T2, D, angleDeg, stretch: Math.hypot(D[0], D[1]), turnDeg: Math.atan2(D[1], D[0]) * 180 / Math.PI, mirrorGap };
 }
 
-// Measured crossing angles: tangents of both image curves at each grid crossing in the window (finite differences).
-function crossAngles(map, s) {
-  const F = frame(map, s), H = HALF[map], h = 1e-6;
-  let min = 90, n = 0;
-  for (const x of UPRIGHT[map]) for (const y of LEVEL) {
-    if (map === 'square' && x === 0 && y === 0) continue;          // squaring's corner: not conformal there
-    const w = F(x, y);
-    if (!isFinite(w[0]) || Math.abs(w[0]) > H || Math.abs(w[1]) > H) continue;
-    const p1 = F(x + h, y), p0 = F(x - h, y), q1 = F(x, y + h), q0 = F(x, y - h);
-    const ax = p1[0] - p0[0], ay = p1[1] - p0[1], bx = q1[0] - q0[0], by = q1[1] - q0[1];
-    const la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
-    if (!(la > 0 && lb > 0) || !isFinite(la * lb)) continue;
-    const cos = Math.min(1, Math.abs(ax * bx + ay * by) / (la * lb));
-    min = Math.min(min, Math.acos(cos) * 180 / Math.PI); n++;
+// Image of one grid line, as pieces kept within KEEP (adaptive sampling in t = sinh(tau)).
+let CACHE = { key: null, data: null };
+function images(map, s) {
+  const key = map + '|' + s;
+  if (CACHE.key === key) return CACHE.data;
+  const K = KEEP[map], data = { v: {}, h: {} };
+  for (const kind of ['v', 'h']) for (const c of LINES) {
+    const pieces = []; let cur = null;
+    for (let i = 0; i <= N; i++) {
+      const t = Math.sinh(-TAU + 2 * TAU * i / N);
+      const w = kind === 'v' ? gs(map, s, c, t) : gs(map, s, t, c);
+      if (Math.abs(w[0]) < K && Math.abs(w[1]) < K) { if (!cur) { cur = []; pieces.push(cur); } cur.push(w); }
+      else cur = null;
+    }
+    data[kind][c] = pieces.filter((pc) => pc.length > 1);
   }
-  return { minDeg: min, count: n };
+  CACHE = { key, data };
+  return data;
 }
 
-// The image of the infinite line p0 + t d under the Möbius frame: a circle through −i cot a, or a line.
-function lineImage(a, p0, d) {
-  const F = mobiusFrame(a), c = Math.cos(a), sn = Math.sin(a);
-  const cand = [-2.7, -1.1, 0.35, 1.45, 2.9].map((t) => {
-    const x = p0[0] + d[0] * t, y = p0[1] + d[1] * t;
-    return { den: Math.hypot(c - y * sn, x * sn), w: F(x, y) };
-  }).sort((A, B) => B.den - A.den);
-  const w1 = cand[0].w, w2 = cand[1].w;
-  if (sn < 1e-9) return { kind: 'line', w1, w2 };
-  const w3 = [0, -c / sn];
-  const ax = w1[0], ay = w1[1], bx = w2[0], by = w2[1], cx = w3[0], cy = w3[1];
-  const D = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
-  if (Math.abs(D) < 1e-12) return { kind: 'line', w1, w2 };
-  const A2 = ax * ax + ay * ay, B2 = bx * bx + by * by, C2 = cx * cx + cy * cy;
-  const ux = (A2 * (by - cy) + B2 * (cy - ay) + C2 * (ay - by)) / D;
-  const uy = (A2 * (cx - bx) + B2 * (ax - cx) + C2 * (bx - ax)) / D;
-  return { kind: 'circle', cx: ux, cy: uy, r: Math.hypot(ax - ux, ay - uy), w1, w2 };
-}
-
-function newBox() { return { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }; }
-function grow(b, X, Y, R) {
-  if (X >= R.x && X <= R.x + R.w && Y >= R.y && Y <= R.y + R.h) {
-    if (X < b.x0) b.x0 = X; if (X > b.x1) b.x1 = X; if (Y < b.y0) b.y0 = Y; if (Y > b.y1) b.y1 = Y;
-  }
-}
-function boxRect(b, pad) {
-  if (!isFinite(b.x0)) return null;
-  const w = Math.max(16, b.x1 - b.x0 + 2 * pad), h = Math.max(16, b.y1 - b.y0 + 2 * pad);
-  return { x: (b.x0 + b.x1) / 2 - w / 2, y: (b.y0 + b.y1) / 2 - h / 2, w, h };
-}
+function fmt2(x) { const r = Math.abs(x) < 0.005 ? 0 : x; return Math.abs(r).toFixed(2); }
 
 Kit.sim({
-  state(p, kit) { return { t: 0, fresh: true, done: false }; },
+  state() { return {}; },
 
-  advance(s, p, dt, kit) {
-    if (s.fresh) { s.fresh = false; s.done = false; s.t = 0; return; }   // Play snaps the paper flat
-    s.t += dt;
-    if (s.t >= T_HOLD + T_BEND) { s.t = T_HOLD + T_BEND; s.done = true; BUILDS++; kit.pause(); }
+  onParam() { return 'restart'; },
+
+  formatParam(id, v) {
+    if (id === 'applied') return Math.round(v) + '% of the map';
+    return undefined;
   },
 
-  onParam(id, v, s, p, kit) { return 'restart'; },
-
-  formatParam(id, v) { if (id === 'amount') return Math.round(v) + '% of the map'; return undefined; },
-
   derive(s, p) {
-    const f = shownFraction(s, p);
-    const c = crossAngles(p.map, f);
-    const a = f * Math.PI / 2;
-    let farPointText, farAtInfinity, farPointDist;
-    if (p.map === 'square' || Math.sin(a) < 1e-9) { farPointText = 'at infinity'; farAtInfinity = true; farPointDist = 999; }
-    else {
-      const d = Math.cos(a) / Math.sin(a);                 // −i cot a lies at distance cot a below 0
-      farAtInfinity = false; farPointDist = Math.min(999, d);
-      farPointText = d < 0.005 ? '0' : '−' + d.toFixed(2) + 'i';
-    }
+    const r = phys(p.map, p.applied);
+    const re = r.P[0], im = r.P[1];
+    const crossText = (re < -0.005 ? '−' : '') + fmt2(re) + (im < -0.005 ? ' − ' : ' + ') + fmt2(im) + 'i';
     return {
-      mapName: p.map,
-      appliedPct: f * 100,
-      setPct: p.amount,
-      minCrossAngleDeg: c.minDeg,
-      crossingsMeasured: c.count,
-      farPointText, farAtInfinity, farPointDist,
-      fanOpeningDeg: p.map === 'square' ? (1 + f) * 180 : 0,
-      building: !s.fresh && !s.done,
-      buildDone: s.done,
-      buildsCompleted: BUILDS,
-      t: s.t,
+      s: r.s,
+      appliedPercent: p.applied,
+      mapName: p.map === 'sq' ? 'z squared' : 'one over z',
+      angleDeg: r.angleDeg,
+      crossRe: re,
+      crossIm: im,
+      crossText,
+      stretch: r.stretch,
+      turnDeg: r.turnDeg,
+      mirrorGap: r.mirrorGap,
+      mirrorMerged: p.map === 'sq' && r.mirrorGap < 1e-9,
+      atStart: p.applied === 0,
+      finished: p.applied === 100,
     };
   },
 
   paint: {
     plane(g, s, p, q, kit) {
-      const box = g.inset(null, 24, 24, 24, 24);
-      const H = HALF[p.map], asp = box.w / box.h;
-      const hx = asp >= 1 ? H * asp : H, hy = asp >= 1 ? H : H / asp;
-      const v = g.view({ x0: -hx, x1: hx, y0: -hy, y1: hy }, box, { equal: true });
+      const R = VIEW[p.map];
+      const v = g.view({ x0: -R, x1: R, y0: -R, y1: R }, g.inset(null, 24, 24, 24, 24), { equal: true });
+      const vr = v.rect;
+      const fmtRe = (x) => (Math.abs(x) < 1e-9 ? '' : (x < 0 ? '−' : '') + Math.abs(x));
+      const fmtIm = (y) => (Math.abs(y) < 1e-9 ? '' : (y < 0 ? '−' : '') + (Math.abs(Math.abs(y) - 1) < 1e-9 ? '' : Math.abs(y)) + 'i');
       g.axes(v, { frame: 'origin', grid: false,
-        x: { step: 1, labels: 1 }, y: { step: 1, labels: 1 } });
-      // axis names: still labels right beside the far end of each axis
-      g.label('imaginary', v.x(0) + 8, v.rect.y + 40, { anchor: 'w', size: 12, color: 'muted', backing: true });
-      g.label('real', v.rect.x + v.rect.w - 6, v.y(0) - 8, { anchor: 'se', size: 12, color: 'muted', backing: true });
+                  x: { step: 1, labels: 1, format: fmtRe, title: 'real' },
+                  y: { step: 1, labels: 1, format: fmtIm, title: 'imaginary' } });
 
-      const R = v.rect, f = q.appliedPct / 100, F = frame(p.map, f);
-      const reach = Math.hypot(hx, hy) * 1.05, scale = v.len(1);
-      const blueBox = newBox(), orangeBox = newBox(), fanBox = newBox();
-      const ctx = g.ctx;
-      ctx.save(); ctx.beginPath(); ctx.rect(R.x, R.y, R.w, R.h); ctx.clip();
-
-      // the fixed reference: the flat graph paper before any bending, faint and dashed
-      const xs = UPRIGHT[p.map], xLo = xs[0], xHi = xs[xs.length - 1];
-      const ref = { color: 'neutral', width: 1, dash: [4, 5], alpha: 0.45 };
-      for (const c of xs) g.line(v.x(c), v.y(-2), v.x(c), v.y(2), ref);
-      for (const k of LEVEL) g.line(v.x(xLo), v.y(k), v.x(xHi), v.y(k), ref);
-
-      if (p.map === 'square') {
-        const rMax = Math.pow(reach, 1 / (1 + f));
-        for (const c of UPRIGHT.square) {
-          const Y = Math.sqrt(Math.max(0, rMax * rMax - c * c)), pts = [];
-          for (let i = 0; i <= N_SAMPLES; i++) {
-            const y = -Y + 2 * Y * i / N_SAMPLES, w = F(c, y), X = v.x(w[0]), Yp = v.y(w[1]);
-            pts.push([X, Yp]); grow(blueBox, X, Yp, R);
-            if (c === 0) grow(fanBox, X, Yp, R);
-          }
-          g.path(pts, { color: 'series1', width: 2 });
-        }
-        for (const k of LEVEL) {
-          const Xm = Math.sqrt(Math.max(0, rMax * rMax - k * k)), pts = [];
-          if (Xm <= 0) continue;
-          for (let i = 0; i <= N_SAMPLES; i++) {
-            const x = Xm * i / N_SAMPLES, w = F(x, k), X = v.x(w[0]), Yp = v.y(w[1]);
-            pts.push([X, Yp]); grow(orangeBox, X, Yp, R);
-          }
-          g.path(pts, { color: 'series2', width: 2 });
-        }
-      } else {
-        const a = f * Math.PI / 2;
-        const drawFamily = (lines, color, bb) => {
-          for (const L of lines) {
-            const im = lineImage(a, L.p0, L.d);
-            if (im.kind === 'circle' && im.r * scale < 2e5) {
-              g.arc(v.x(im.cx), v.y(im.cy), im.r * scale, 0, 2 * Math.PI, { color, width: 2 });
-              for (let i = 0; i < 180; i++) {
-                const th = 2 * Math.PI * i / 180;
-                grow(bb, v.x(im.cx + im.r * Math.cos(th)), v.y(im.cy + im.r * Math.sin(th)), R);
-              }
-            } else {
-              let dx = im.w2[0] - im.w1[0], dy = im.w2[1] - im.w1[1];
-              const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
-              const Lx = 2 * reach + Math.hypot(im.w1[0], im.w1[1]);
-              g.line(v.x(im.w1[0] - dx * Lx), v.y(im.w1[1] - dy * Lx), v.x(im.w1[0] + dx * Lx), v.y(im.w1[1] + dy * Lx), { color, width: 2 });
-              for (let i = -60; i <= 60; i++) {
-                const t = Lx * i / 60;
-                grow(bb, v.x(im.w1[0] + dx * t), v.y(im.w1[1] + dy * t), R);
-              }
-            }
-          }
-        };
-        drawFamily(UPRIGHT.recip.map((c) => ({ p0: [c, 0], d: [0, 1] })), 'series1', blueBox);
-        drawFamily(LEVEL.map((k) => ({ p0: [0, k], d: [1, 0] })), 'series2', orangeBox);
+      // the fixed reference: the straight grid, faint and dashed
+      for (const c of LINES) {
+        g.line(v.x(c), vr.y, v.x(c), vr.y + vr.h, { color: 'neutral', width: 1.2, dash: [6, 5], alpha: 0.55 });
+        g.line(vr.x, v.y(c), vr.x + vr.w, v.y(c), { color: 'neutral', width: 1.2, dash: [6, 5], alpha: 0.55 });
       }
+      g.region('straight grid', { x: v.x(-1.5) - 6, y: v.y(1.5) - 6, w: v.x(1.5) - v.x(-1.5) + 12, h: v.y(-1.5) - v.y(1.5) + 12 });
+
+      // the moving grid at the current s, clipped to the plane
+      const data = images(p.map, q.s);
+      const boxes = {};
+      const ctx = g.ctx;
+      ctx.save(); ctx.beginPath(); ctx.rect(vr.x, vr.y, vr.w, vr.h); ctx.clip();
+      const family = (kind, color, dash) => {
+        for (const c of LINES) {
+          const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+          for (const pc of data[kind][c]) {
+            const pts = pc.map((w) => [v.x(w[0]), v.y(w[1])]);
+            for (const [X, Y] of pts) if (X >= vr.x && X <= vr.x + vr.w && Y >= vr.y && Y <= vr.y + vr.h) {
+              if (X < bb.x0) bb.x0 = X; if (X > bb.x1) bb.x1 = X; if (Y < bb.y0) bb.y0 = Y; if (Y > bb.y1) bb.y1 = Y;
+            }
+            g.path(pts, { color, width: 2.4, dash });
+          }
+          boxes[kind + c] = bb;
+        }
+      };
+      family('h', 'series2', [8, 5]);
+      family('v', 'series1', false);
       ctx.restore();
 
-      // the point 0
-      g.dot(v.x(0), v.y(0), 4, 'ink');
+      const toRect = (list) => {
+        const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+        for (const b of list) { bb.x0 = Math.min(bb.x0, b.x0); bb.y0 = Math.min(bb.y0, b.y0); bb.x1 = Math.max(bb.x1, b.x1); bb.y1 = Math.max(bb.y1, b.y1); }
+        if (!isFinite(bb.x0)) return { x: vr.x, y: vr.y, w: vr.w, h: vr.h };
+        const x0 = Math.max(vr.x, bb.x0 - 6), y0 = Math.max(vr.y, bb.y0 - 6);
+        const x1 = Math.min(vr.x + vr.w, bb.x1 + 6), y1 = Math.min(vr.y + vr.h, bb.y1 + 6);
+        return { x: x0, y: y0, w: Math.max(12, x1 - x0), h: Math.max(12, y1 - y0) };
+      };
+      g.region('vertical lines', toRect(LINES.map((c) => boxes['v' + c])));
+      g.region('horizontal lines', toRect(LINES.map((c) => boxes['h' + c])));
+      g.region('vertical line at 1', toRect([boxes['v1']]));
+      g.region('vertical line at minus 1', toRect([boxes['v-1']]));
+      g.region('origin', { x: v.x(0) - 10, y: v.y(0) - 10, w: 20, h: 20 });
 
-      // the one key and the still label naming what lines become
-      g.key([{ text: 'upright lines', color: 'series1', mark: 'line' }, { text: 'level lines', color: 'series2', mark: 'line' }]);
-      const showLabel = !kit.tutor || kit.tutor.mapLabel !== false;
-      if (showLabel) {
-        const text = p.map === 'square' ? 'straight lines become parabolas' : 'straight lines become circles through 0';
-        g.label(text, R.x + 10, R.y + 10, { anchor: 'nw', size: 14, color: 'ink', backing: true });
-        g.region('map label', { x: R.x + 4, y: R.y + 4, w: text.length * 7.4 + 14, h: 26 });
+      // the marked crossing: a dot and a square built on the two curves' actual tangents
+      const r = phys(p.map, p.applied);
+      const X = v.x(r.P[0]), Y = v.y(r.P[1]);
+      const unit = (T) => { const sx = T[0], sy = -T[1], n = Math.hypot(sx, sy) || 1; return [sx / n, sy / n]; };
+      const e1 = unit(r.T1), e2 = unit(r.T2), L = 18;
+      const sq = [[X, Y], [X + L * e1[0], Y + L * e1[1]], [X + L * (e1[0] + e2[0]), Y + L * (e1[1] + e2[1])], [X + L * e2[0], Y + L * e2[1]]];
+      g.polygon(sq, { fill: g.rgba('ink', 0.12), color: 'ink', width: 2 });
+      g.dot(X, Y, 5, 'ink', true);
+      let mx0 = X - 8, my0 = Y - 8, mx1 = X + 8, my1 = Y + 8;
+      for (const [a, b] of sq) { mx0 = Math.min(mx0, a - 3); my0 = Math.min(my0, b - 3); mx1 = Math.max(mx1, a + 3); my1 = Math.max(my1, b + 3); }
+      g.region('marked crossing', { x: mx0, y: my0, w: mx1 - mx0, h: my1 - my0 });
+
+      const tutorOn = !!(kit.tutor && kit.tutor.angleNote);
+      const showNote = q.s > 0 && (tutorOn || (!kit.free && kit.step >= 3));
+      if (showNote) {
+        // up-left of the square, on an opaque backing so no curve shows through the words
+        const lx = mx0 - 10, ly = my0 - 8;
+        g.line(mx0 + 2, my0 + 2, lx + 2, ly + 2, { color: 'inkMid', width: 1, dash: [2, 3] });
+        g.label('still a right angle', lx, ly, { size: 13, color: 'ink', anchor: 'se', backing: true });
       }
 
-      // named parts
-      const rb = boxRect(blueBox, 4); if (rb) g.region('upright lines', rb);
-      const ro = boxRect(orangeBox, 4); if (ro) g.region('level lines', ro);
-      g.region('real axis', { x: R.x, y: v.y(0) - 7, w: R.w, h: 14 });
-      g.region('imaginary axis', { x: v.x(0) - 7, y: R.y, w: 14, h: R.h });
-      g.region('point 0', { x: v.x(0) - 10, y: v.y(0) - 10, w: 20, h: 20 });
-      const wc = F(1, 1);
-      if (isFinite(wc[0]) && Math.abs(wc[0]) < hx && Math.abs(wc[1]) < hy)
-        g.region('one crossing', { x: v.x(wc[0]) - 13, y: v.y(wc[1]) - 13, w: 26, h: 26 });
-      if (p.map === 'square') {
-        const rf = boxRect(fanBox, 6); if (rf) g.region('fan edges', rf);
-      } else {
-        const a = f * Math.PI / 2;
-        if (Math.sin(a) > 1e-9) {
-          const d = Math.cos(a) / Math.sin(a);
-          if (d < hy) g.region('meeting point', { x: v.x(0) - 14, y: v.y(-d) - 14, w: 28, h: 28 });
-        }
-      }
+      // the map's name, top-left
+      g.label(p.map === 'sq' ? 'w = z²' : 'w = 1/z', vr.x + 14, vr.y + 12, { size: 16, color: 'ink', anchor: 'nw', backing: true });
+      g.region('map name', { x: vr.x + 8, y: vr.y + 6, w: 86, h: 30 });
+
+      g.key([
+        { text: 'vertical lines', color: 'series1', mark: 'line' },
+        { text: 'horizontal lines', color: 'series2', mark: 'dash' },
+      ]);
     },
   },
 });</script>
@@ -5814,6 +5747,7 @@ Kit.sim({
   // normalised text, so the recorder and the player must agree on it.
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
+.replace(/±/g,' plus or minus ')
 .replace(/°/g,' degrees')
 .replace(/²/g,' squared')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
@@ -6076,19 +6010,13 @@ const cgSteps = [
     sel: "#box-map",
     mode: "hide",
     title: "Which map",
-    text: "Chooses squaring (right half of the paper) or the reciprocal (the full paper)."
+    text: "Chooses w = z² or w = 1/z; the slider keeps its place and the view rescales."
   },
   {
-    sel: "#box-amount",
+    sel: "#box-applied",
     mode: "hide",
     title: "How far applied",
-    text: "0% is flat paper, 100% the full map; dragging scrubs the bending by hand."
-  },
-  {
-    sel: "#panel-readouts",
-    mode: "hide",
-    title: "Readouts",
-    text: "Live values: Amount shown now."
+    text: "Moves each point from z toward f(z): 0 is the straight grid, 100 the finished image."
   },
   {
     sel: null,
@@ -6289,9 +6217,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets squaring to 100% and plays the bend from flat paper.", scene: {"map":"square","amount":100,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Applies z squared in full.", scene: {"map":"sq","applied":100}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"plane","region":"upright lines","label":"upright lines, half squared"},null,{"target":"plane","region":"one crossing","label":"x = 1 meets y = 1"},{"target":"plane","region":"fan edges","label":"the angle at 0 opens"},null,{"target":"plane","region":"imaginary axis","label":"watch along here"},{"target":"plane","region":"meeting point","label":"every circle passes here"},{"target":"plane","region":"upright lines","label":"circles centred on the real axis"}];</script>
+window.__giSpots = [{"target":"plane","region":"marked crossing","label":"starts at 1 + i"},null,{"target":"plane","region":"marked crossing","label":"watch this square"},{"target":"plane","region":"marked crossing","label":"still 90°"},null,{"target":"plane","region":"vertical line at minus 1","label":"starts at x = −1"},{"target":"plane","region":"vertical line at 1","label":"x = 1 and x = −1"},{"target":"plane","region":"origin","label":"every circle meets here"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6851,7 +6779,7 @@ window.__giSpots = [{"target":"plane","region":"upright lines","label":"upright 
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
 'Welcome to bending the grid.',
-'Graph paper sits on the complex plane, and we square it or invert it a little at a time. What happens to its lines, and to the places where they cross?',    'Choose how you would like to begin.',
+'A straight square grid slides toward its image under z squared or one over z. What becomes of its lines, and of the right angles where they cross?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];

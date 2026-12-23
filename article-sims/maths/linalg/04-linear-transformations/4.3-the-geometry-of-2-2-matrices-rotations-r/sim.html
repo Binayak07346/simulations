@@ -1823,14 +1823,14 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: four linear maps of the plane, each shown by what it does to one square tile and by its 2 × 2 matrix</h2>
+        <h2>About: the two columns of a 2 × 2 matrix and the arrows (1, 0) and (0, 1)</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The plane with the starting unit tile as a dashed grey square with a grey F; the moved tile, lightly shaded, with a black F; a blue arrow from the origin to where (1, 0) lands and a teal arrow to where (0, 1) lands; and the map's 2 × 2 matrix at the top left, its first column in blue and its second in teal. Mirror adds the dashed line x<sub>2</sub> = x<sub>1</sub>; Shadow adds the line through the origin and (2, 1).</dd>
-  <dt>Controls</dt><dd>Which map picks Turn (30° counterclockwise about the origin), Mirror (across the line x<sub>2</sub> = x<sub>1</sub>), Lean (a sideways slide) or Shadow (the drop onto the line through (2, 1)). The tile jumps to that map's image and waits. ▶ Play starts from the untouched tile and carries it to the image in about 3 s; Play never changes the map.</dd>
-  <dt>Measured</dt><dd>The matrix entries are the current entries, rounded to two decimals. During Play, Turn rotates through 30t degrees and the other maps blend (1 − t)·I + t·A, with eased t from 0 to 1.</dd>
+  <dt>On screen</dt><dd>The plane at equal scale, with the unit tile as a dashed square and the moved tile filled, carrying a letter F moved by the same matrix. A blue arrow runs from the origin along the side that started as (1, 0), and a teal arrow along the side that started as (0, 1). The current matrix is in the top-right corner, its first column in blue and its second in teal. Mirror also shows the dashed line y = x, and Shadow shows the dashed line through (2, 1).</dd>
+  <dt>Controls</dt><dd>Which map picks the full map: a quarter turn, the flip over y = x, the lean with slide 1, or the shadow on the line through (2, 1). How far runs from 0 (the untouched tile) to 1 (the full map). Turn sweeps its angle from 0 to 90°. The other maps slide each arrow tip in a straight line, using the matrix (1 − t)I + tA, where t is How far, I is the identity matrix and A is the full map's matrix.</dd>
+  <dt>Measured</dt><dd>The matrix entries and the two arrow tips come from the same matrix, rounded to two decimals. Only the matrix at How far = 1 is the named map. The matrices in between are one chosen path from the identity to it.</dd>
 </dl></div>
     </div>
   </div>
@@ -1848,40 +1848,41 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">A 2 × 2 matrix moves every point of the plane. This sim follows one square tile with an F painted on it through four maps, with each map's matrix beside it.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the four entries of a 2 × 2 matrix relate to the picture of the moved tile</li><li>How a turn, a mirror, a lean and a shadow each move the arrows (1, 0) and (0, 1)</li><li>How the painted F shows which way the moved tile faces</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue arrow</b> where the map sends (1, 0), drawn from the origin</li><li><span class="ps-chip" style="border-color:#00825a"></span><b>Teal arrow</b> where the map sends (0, 1), drawn from the origin</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed grey square</b> the unit tile before the map, with its grey F</li><li><span class="ps-chip" style="border-color:#0f172a"></span><b>Shaded tile and black F</b> the tile after the map (or partway, during Play)</li></ul></div></div>
+<p class="lede">A 2 × 2 matrix moves every point of the plane. This sim follows one square tile with a letter F on it while four different matrices move it.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the columns of a matrix relate to the arrows (1, 0) and (0, 1)</li><li>How the shape of the moved tile depends on the two columns</li><li>How the F shows a turn, a flip, a lean or a squash</li><li>Which of the four maps can be undone</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#1d4ed8"></span><b>Blue arrow</b> from the origin to where (1, 0) lands; the matrix's first column is in the same blue</li><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal arrow</b> from the origin to where (0, 1) lands; the matrix's second column is in the same teal</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed square</b> the unit tile before the map</li><li><span class="ps-chip" style="border-color:#5b6b80"></span><b>Filled tile with F</b> the tile and the letter F after the map</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Which map</b></td><td>Chooses the map; the tile jumps to its image and Play replays the move.</td><td>Turn / Mirror / Lean / Shadow<br><small>opens on Lean</small></td><td><button type="button" class="ps-loc" data-locate="#box-map" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Which map</b></td><td>Picks the map: a quarter turn, a flip over y = x, a lean, or a shadow on a line.</td><td>Turn / Mirror / Lean / Shadow<br><small>opens on Lean</small></td><td><button type="button" class="ps-loc" data-locate="#box-map" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>How far</b></td><td>Moves the tile from untouched at 0 to the full map at 1.</td><td>0.00 to 1.00<br><small>opens at 0.50</small></td><td><button type="button" class="ps-loc" data-locate="#box-howFar" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Readouts</b></td><td>Live values: Where (1, 0) lands, Where (0, 1) lands.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
 <section class="ps-sec" data-short="Columns as arrows">
-<div class="ps-h"><span class="ps-no">03</span><h3>The columns are where the two arrows land</h3></div>
-<p class="ps-p">Feed the map the arrow e<sub>1</sub> = (1, 0) and it returns the first column of A; feed it e<sub>2</sub> = (0, 1) and it returns the second. So the blue arrow's tip is always the first column and the teal arrow's tip the second, at every moment of the motion.</p>
-<p class="ps-p">Every other point x = (x<sub>1</sub>, x<sub>2</sub>) goes to x<sub>1</sub> times the first column plus x<sub>2</sub> times the second. The corner (1, 1) lands on the sum of the columns, so the unit tile lands on the parallelogram the two columns span, and the F is carried along inside it.</p>
-<p class="ps-p">Lean keeps (1, 0) and sends (0, 1) to (1, 1). Turn sends them to (cos 30°, sin 30°) and (−sin 30°, cos 30°). Mirror swaps them. Shadow drops both onto the line through (2, 1), at (0.8, 0.4) and (0.4, 0.2), so the tile is pressed flat.</p>
-<div class="board"><div class="ps-eq" data-tex="A=\begin{bmatrix} T(\mathbf{e}_1) &amp; T(\mathbf{e}_2) \end{bmatrix}" data-display></div><div class="cap">The columns are the images of (1, 0) and (0, 1).</div></div>
-<div class="board"><div class="ps-eq" data-tex="A\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}=x_1\,T(\mathbf{e}_1)+x_2\,T(\mathbf{e}_2)" data-display></div><div class="cap">Every point goes to the same combination of the two columns.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets Turn and plays the 30° rotation from the untouched tile.<span class="ps-watch">Watch for: the blue column's two entries following the blue arrow's tip as it swings up the unit circle.</span></div><button type="button" class="shell-btn seesim" data-show="see1">▶ Show me in the sim</button></div>
+<div class="ps-h"><span class="ps-no">03</span><h3>The columns are where (1, 0) and (0, 1) land</h3></div>
+<p class="ps-p">Multiplying a matrix by (1, 0) picks out its first column, and multiplying by (0, 1) picks out its second. So the matrix can be read as a picture: the blue column is the tip of the blue arrow, and the teal column is the tip of the teal arrow.</p>
+<p class="ps-p">Every point (x, y) of the tile goes to x times the first column plus y times the second. The unit tile therefore lands on the parallelogram with the two columns as its sides. When the columns point along one line, ad − bc = 0 and that parallelogram is flat. When the teal column sits a quarter turn behind the blue one rather than ahead of it, ad − bc is negative and the F reads backward.</p>
+<div class="board"><div class="ps-eq" data-tex="A=\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix},\quad A\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}a\\c\end{bmatrix},\quad A\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}b\\d\end{bmatrix}" data-display></div><div class="cap">The columns are the images of (1, 0) and (0, 1).</div></div>
+<div class="board"><div class="ps-eq" data-tex="A\begin{bmatrix}x\\y\end{bmatrix}=x\begin{bmatrix}a\\c\end{bmatrix}+y\begin{bmatrix}b\\d\end{bmatrix}" data-display></div><div class="cap">Every point lands on a combination of the two columns.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the lean to its full slide.<span class="ps-watch">Watch for: the teal tip and the teal column of the matrix both reading (1, 1).</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Where (0, 1) lands=#ro-col2">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Where it matters">
 <div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Computer graphics moves every glyph and sprite on a screen with a matrix whose columns are the images of the basis arrows.</li><li>A slanted (oblique) typeface can be made from upright type by a shear like Lean.</li></ul>
+<ul class="pts"><li>Computer graphics stores every turn, flip and shear of a sprite or a font as a small matrix.</li><li>Engineers model the shear of a deck of cards, or of a layer of soil, with the matrix [[1, k], [0, 1]].</li></ul>
 </section>
 <section class="ps-sec" data-short="Summary">
 <div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> A 2 × 2 matrix's columns are where (1, 0) and (0, 1) land, and the unit tile lands on the parallelogram they span.</div>
-<ul class="pts"><li>First column: the image of (1, 0). Second column: the image of (0, 1).</li><li>A turn keeps the second arrow a quarter turn ahead of the first; a mirror puts it a quarter turn behind.</li><li>A projection lays both columns along one line and flattens the tile.</li></ul>
+<div class="ps-key"><b>In one line.</b> A matrix's columns are where (1, 0) and (0, 1) land, and the unit tile becomes their parallelogram.</div>
+<ul class="pts"><li>A turn keeps both arrows perpendicular and of length 1.</li><li>A flip puts the second arrow a quarter turn behind the first, so the F reads backward.</li><li>A shear leaves one arrow alone and slides the other.</li><li>A projection lays both arrows along one line, and it cannot be undone.</li></ul>
 <h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“A matrix is a table of numbers with no picture of its own.”</span>Each column is a point in the plane: the tip of a moved basis arrow.</li></ul>
+<ul class="ps-myth"><li><span>“A matrix is four separate numbers that only matter for row-times-column arithmetic.”</span>Its two columns are two points you can see: the images of (1, 0) and (0, 1).</li><li><span>“A matrix keeps a square looking like a square.”</span>The square becomes whatever parallelogram the columns make, and that parallelogram can be leaning, flipped or flat.</li></ul>
 <h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Play each of the four maps and read the matrix against the arrow tips.</li><li>Keep the Turn image, then switch to Mirror and compare where the F faces.</li></ul>
+<ul class="pts"><li>Set Turn to How far 0.33 and check that the blue column is (cos 30°, sin 30°).</li><li>Under Mirror, find the setting where the tile is flat.</li><li>Under Shadow at How far 1, compare the blue column with the teal one.</li></ul>
 </section>
 </article>
     </div>
@@ -1908,23 +1909,17 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
-        <label style="font-size:11px;">Speed</label>
-        <select id="shell-speed" class="shell-select">
-          <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option>
-          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
-        </select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
-        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-plane">
-  <div class="plot-title">Tile in the plane<span class="plot-inline">the unit tile and its image under A</span></div>
-  <div class="kit-stage" id="stage-plane"><canvas id="plane"></canvas></div>
+  <div class="plot-title">Tile and its image<span class="plot-inline">the unit tile and its image under M</span></div>
+  <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
 </div>
 
 
@@ -1940,10 +1935,22 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div class="ctrl-box-head"><span class="ctrl-box-label">Which map</span></div>
   <div class="kit-seg" role="radiogroup" aria-label="Which map" data-kit-seg="map"><button type="button" class="kit-seg-btn" id="p-map--turn" aria-label="Which map: Turn" data-value="turn" role="radio" aria-checked="false">Turn</button><button type="button" class="kit-seg-btn" id="p-map--mirror" aria-label="Which map: Mirror" data-value="mirror" role="radio" aria-checked="false">Mirror</button><button type="button" class="kit-seg-btn active" id="p-map--lean" aria-label="Which map: Lean" data-value="lean" role="radio" aria-checked="true">Lean</button><button type="button" class="kit-seg-btn" id="p-map--shadow" aria-label="Which map: Shadow" data-value="shadow" role="radio" aria-checked="false">Shadow</button></div>
 </div>
+<div class="ctrl-box ctrl-box--slider" id="box-howFar">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">How far</span><span class="slider-val" id="p-howFar-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-howFar" min="0" max="1" step="0.01" value="0.5" aria-label="How far"></div>
+  <div class="control-range"><span id="p-howFar-min">0</span><span id="p-howFar-max">1</span></div>
+</div>
 
 
 
 </div>
+</div>
+<div class="shell-panel" id="panel-readouts">
+<div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
+<div class="shell-panel-body"><div class="ctrl-box">
+<div class="stat-row" id="row-col1"><span class="stat-label"><span>Where (1, 0) lands</span></span><span class="stat-value" id="ro-col1">—</span></div>
+<div class="stat-row" id="row-col2"><span class="stat-label"><span>Where (0, 1) lands</span></span><span class="stat-value highlight" id="ro-col2">—</span></div>
+</div></div>
 </div></div>
 
   </aside>
@@ -5457,191 +5464,182 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Matrices Move a Tile","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"map","type":"segmented","label":"Which map","default":"lean","options":[{"value":"turn","label":"Turn"},{"value":"mirror","label":"Mirror"},{"value":"lean","label":"Lean"},{"value":"shadow","label":"Shadow"}],"help":"Chooses the map; the tile jumps to its image and Play replays the move.","group":"The map","info":"Picks which map moves the tile","domId":"p-map"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"plane","aspect":null}],"stage":[],"steps":[{"set":{"map":"lean"},"restart":true,"pause":true},{"set":{"map":"lean"},"restart":true,"pause":true},{"set":{"map":"lean"},"restart":true,"pause":true,"try":["play"]},{"set":{"map":"lean"}},{"set":{"map":"lean"},"restart":true,"pause":true},{"set":{"map":"lean"},"pause":true,"try":["map","play"]},{"set":{"map":"mirror"},"pause":true},{"set":{"map":"shadow"},"restart":true,"play":true,"try":["map"]}],"audit":null,"tutor":[{"id":"landingMarks","type":"toggle","default":false,"what":"Shows open circles where the two arrow tips will land"},{"id":"hideMatrix","type":"toggle","default":false,"what":"Hides the matrix entries, leaving the empty brackets"}],"keep":{"canvas":"plane"},"parts":[{"name":"starting tile","label":"starting tile","what":"Thin grey outline of the unit square from (0, 0) to (1, 1), always showing where the tile began."},{"name":"moved tile","label":"moved tile","what":"Lightly filled shape that is the unit tile's image under the chosen matrix map."},{"name":"letter F","label":"letter F","what":"The F painted on the tile, grey on the start and bold on the image, showing its facing."},{"name":"blue arrow","label":"blue arrow","what":"Thick arrow from the origin showing where the arrow (1, 0) lands under the map."},{"name":"teal arrow","label":"teal arrow","what":"Thick arrow from the origin showing where the arrow (0, 1) lands under the map."},{"name":"first column","label":"first column","what":"Blue left column of the matrix, whose two entries are the blue arrow's tip coordinates."},{"name":"second column","label":"second column","what":"Teal right column of the matrix, whose two entries are the teal arrow's tip coordinates."},{"name":"matrix","label":"the matrix","what":"The 2 × 2 matrix in the corner that defines the map, with a label naming it."}],"state":[{"key":"mapName","meaning":"name of the chosen map (Turn, Mirror, Lean, Shadow)","unit":""},{"key":"progress","meaning":"fraction of the way from the starting tile to the finished image","unit":""},{"key":"a","meaning":"top-left matrix entry (x of the blue tip)","unit":""},{"key":"b","meaning":"top-right matrix entry (x of the teal tip)","unit":""},{"key":"c","meaning":"bottom-left matrix entry (y of the blue tip)","unit":""},{"key":"d","meaning":"bottom-right matrix entry (y of the teal tip)","unit":""},{"key":"col1x","meaning":"x coordinate of the blue arrow tip, first column top","unit":""},{"key":"col1y","meaning":"y coordinate of the blue arrow tip, first column bottom","unit":""},{"key":"col2x","meaning":"x coordinate of the teal arrow tip, second column top","unit":""},{"key":"col2y","meaning":"y coordinate of the teal arrow tip, second column bottom","unit":""},{"key":"tip1","meaning":"blue arrow tip as a coordinate pair","unit":""},{"key":"tip2","meaning":"teal arrow tip as a coordinate pair","unit":""},{"key":"det","meaning":"determinant of the matrix, signed area scale factor","unit":""},{"key":"tileArea","meaning":"area of the moved tile compared with the unit tile","unit":""},{"key":"fReads","meaning":"whether the F reads correctly, backward, or has vanished","unit":""},{"key":"moving","meaning":"whether the tile is currently animating","unit":""},{"key":"ended","meaning":"whether the play has finished and is holding on the image","unit":""},{"key":"atStart","meaning":"whether the moved tile sits on the starting tile","unit":""},{"key":"runFinished","meaning":"number of plays that ran to the end","unit":""},{"key":"movesCompleted","meaning":"number of completed moves of the tile","unit":""}]};
-// The maths: a point (x, y) goes to x·(first column) + y·(second column). ONE site for every matrix, used by derive and the painter.
-const DEG = Math.PI / 180;
-const HOLD = 0.25, MOVE = 1.5, T_END = HOLD + MOVE;   // sim seconds: a short look at the untouched tile, then the move (≈3.5 s at 0.5×)
-const TARGET = {                                       // entries a b / c d (rows); columns (a, c) and (b, d)
-  turn:   { a: Math.cos(30 * DEG), b: -Math.sin(30 * DEG), c: Math.sin(30 * DEG), d: Math.cos(30 * DEG) },
-  mirror: { a: 0, b: 1, c: 1, d: 0 },
-  lean:   { a: 1, b: 1, c: 0, d: 1 },
-  shadow: { a: 4 / 5, b: 2 / 5, c: 2 / 5, d: 1 / 5 },  // (1/5)[[4, 2], [2, 1]]: the drop onto the line through (2, 1)
+window.__SIM_MANIFEST = {"title":"Matrices Move a Tile","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"map","type":"segmented","label":"Which map","default":"lean","options":[{"value":"turn","label":"Turn"},{"value":"mirror","label":"Mirror"},{"value":"lean","label":"Lean"},{"value":"shadow","label":"Shadow"}],"help":"Picks the map: a quarter turn, a flip over y = x, a lean, or a shadow on a line.","group":"The map","info":"Picks where the two arrows end up","domId":"p-map"},{"id":"howFar","type":"slider","label":"How far","quantity":"How far along the map","min":0,"max":1,"step":0.01,"default":0.5,"decimals":2,"unit":"","help":"Moves the tile from untouched at 0 to the full map at 1.","group":"The map","info":"Moves the tile from start to full map","domId":"p-howFar"}],"readouts":[{"id":"col1","label":"Where (1, 0) lands","key":"col1Text","decimals":2,"unit":"","domId":"ro-col1","rowId":"row-col1"},{"id":"col2","label":"Where (0, 1) lands","key":"col2Text","decimals":2,"unit":"","highlight":true,"domId":"ro-col2","rowId":"row-col2"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"map":"lean","howFar":0.5}},{"set":{"map":"mirror","howFar":0}},{"set":{"map":"mirror","howFar":0},"try":["howFar"]},{"set":{"map":"mirror","howFar":0.5}},{"set":{"map":"shadow","howFar":0}},{"set":{"map":"shadow","howFar":0},"try":["howFar"]},{"set":{"map":"shadow","howFar":1}},{"set":{"map":"turn","howFar":1},"try":["map"]}],"audit":null,"parts":[{"name":"unit tile","label":"unit tile","what":"The thin dashed starting square with corners at the origin, (1, 0), (0, 1) and (1, 1), always shown."},{"name":"moved tile","label":"moved tile","what":"The lightly filled shape the unit tile becomes under the matrix: the parallelogram built from the two arrows."},{"name":"letter F","label":"letter F","what":"A bold F painted on the tile and moved by the same matrix, showing whether the tile turned, flipped, leaned or flattened."},{"name":"origin","label":"origin","what":"The point (0, 0) where both arrows start; the matrix always leaves it in place."},{"name":"blue arrow","label":"blue arrow","what":"Arrow from the origin showing where (1, 0) lands; its tip equals the matrix's first column."},{"name":"teal arrow","label":"teal arrow","what":"Arrow from the origin showing where (0, 1) lands; its tip equals the matrix's second column."},{"name":"matrix","label":"the matrix","what":"The current 2 × 2 matrix in the top-right corner, first column blue and second column teal."}],"state":[{"key":"map","meaning":"which map is chosen: turn, mirror, lean or shadow","unit":""},{"key":"howFar","meaning":"how far along the map, from untouched tile (0) to full map (1)","unit":""},{"key":"a","meaning":"top-left matrix entry (x of where (1, 0) lands)","unit":""},{"key":"b","meaning":"top-right matrix entry (x of where (0, 1) lands)","unit":""},{"key":"c","meaning":"bottom-left matrix entry (y of where (1, 0) lands)","unit":""},{"key":"d","meaning":"bottom-right matrix entry (y of where (0, 1) lands)","unit":""},{"key":"col1x","meaning":"x coordinate of the blue arrow tip","unit":""},{"key":"col1y","meaning":"y coordinate of the blue arrow tip","unit":""},{"key":"col2x","meaning":"x coordinate of the teal arrow tip","unit":""},{"key":"col2y","meaning":"y coordinate of the teal arrow tip","unit":""},{"key":"col1Text","meaning":"first column as shown: where (1, 0) lands","unit":""},{"key":"col2Text","meaning":"second column as shown: where (0, 1) lands","unit":""},{"key":"det","meaning":"determinant of the matrix (signed area scale factor)","unit":""},{"key":"tileArea","meaning":"area of the moved tile compared with the unit tile","unit":""},{"key":"tileFlat","meaning":"whether the tile is squashed flat onto a line","unit":""},{"key":"fBackward","meaning":"whether the F appears mirror-reversed","unit":""},{"key":"turnAngleDeg","meaning":"angle turned so far under the Turn map","unit":"degrees"}]};
+// The maths: one matrix M(t) per map, used by derive() and the painter alike.
+// Turn: rotation through 90t degrees. Mirror, Lean, Shadow: M(t) = (1 - t)I + tA.
+const MAPS = {
+  mirror: [[0, 1], [1, 0]],          // flip over y = x
+  lean:   [[1, 1], [0, 1]],          // shear with slide 1
+  shadow: [[0.8, 0.4], [0.4, 0.2]],  // (1/5)[[4, 2], [2, 1]]: projection onto the line through (2, 1)
 };
-const NAME = { turn: 'Turn 30°', mirror: 'Mirror', lean: 'Lean', shadow: 'Shadow' };
-const TILE = [[0, 0], [1, 0], [1, 1], [0, 1]];
-const F_SHAPE = [[0.25, 0.15], [0.42, 0.15], [0.42, 0.44], [0.62, 0.44], [0.62, 0.57], [0.42, 0.57],
-                 [0.42, 0.70], [0.75, 0.70], [0.75, 0.85], [0.25, 0.85]];
-let movesCompleted = 0;                                 // across runs: rises each time a Play reaches the image
+// The letter F inside the unit square (one closed outline), moved by the same matrix.
+const F_SHAPE = [[0.25, 0.15], [0.4, 0.15], [0.4, 0.42], [0.62, 0.42], [0.62, 0.56], [0.4, 0.56],
+                 [0.4, 0.7], [0.75, 0.7], [0.75, 0.85], [0.25, 0.85]];
+// Still label spots (plane units) for the two tip labels, fixed per map: [x, y, anchor].
+const LBL = {
+  turn:   { c1: [1.3, 0.5, 'w'],  c2: [-0.8, 1.45, 's'] },
+  mirror: { c1: [1.3, -0.3, 'w'], c2: [-0.3, 1.35, 'e'] },
+  lean:   { c1: [1.3, -0.3, 'w'], c2: [0.3, 1.45, 's'] },
+  shadow: { c1: [1.3, -0.3, 'w'], c2: [-0.3, 1.35, 'e'] },
+};
 
-function mapKey(m) { return TARGET[m] ? m : 'lean'; }
-// The matrix at eased progress u in [0, 1]: Turn rotates through 30u degrees (rigid); the rest blend (1 − u)I + uA.
-function matrixAt(map, u) {
-  map = mapKey(map);
-  if (map === 'turn') { const th = 30 * DEG * u, c = Math.cos(th), s = Math.sin(th); return { a: c, b: -s, c: s, d: c }; }
-  const T = TARGET[map];
-  return { a: (1 - u) + u * T.a, b: u * T.b, c: u * T.c, d: (1 - u) + u * T.d };
+function phys(map, t) {
+  const u = Math.min(1, Math.max(0, Number(t) || 0));
+  let a, b, c, d;
+  if (map === 'turn') {
+    const th = (Math.PI / 2) * u;
+    a = Math.cos(th); b = -Math.sin(th); c = Math.sin(th); d = Math.cos(th);
+  } else {
+    const A = MAPS[map] || MAPS.lean;
+    a = (1 - u) + u * A[0][0]; b = u * A[0][1];
+    c = u * A[1][0];           d = (1 - u) + u * A[1][1];
+  }
+  const det = a * d - b * c;
+  return { u, a, b, c, d, det, apply: (x, y) => [a * x + b * y, c * x + d * y] };
 }
-function apply(M, x, y) { return [M.a * x + M.b * y, M.c * x + M.d * y]; }
-function progressOf(s) {
-  if (s.fresh) return 1;                                // landing / after a control change: the finished image
-  const x = Math.min(1, Math.max(0, (s.t - HOLD) / MOVE));
-  return x * x * (3 - 2 * x);
-}
-function fmt2(x) {
-  let r = Math.round(x * 100) / 100;
+
+// at most two decimals, no trailing zeros, true minus sign, never "-0"
+function num(v) {
+  let r = Math.round(v * 100) / 100;
   if (Math.abs(r) < 0.005) r = 0;
-  return (r < 0 ? '−' : '') + String(Math.abs(r));
+  return String(r).replace('-', '\u2212');
 }
-function pair(x, y) { return '(' + fmt2(x) + ', ' + fmt2(y) + ')'; }
-// Clip the line through the origin with direction (dx, dy) to the visible box B.
-function clipThroughOrigin(dx, dy, B) {
-  let lo = -Infinity, hi = Infinity;
-  if (dx) { const t1 = B.X0 / dx, t2 = B.X1 / dx; lo = Math.max(lo, Math.min(t1, t2)); hi = Math.min(hi, Math.max(t1, t2)); }
-  if (dy) { const t1 = B.Y0 / dy, t2 = B.Y1 / dy; lo = Math.max(lo, Math.min(t1, t2)); hi = Math.min(hi, Math.max(t1, t2)); }
-  return [lo, hi];
+
+// true when plane point (x, y) lies inside the moved tile (the parallelogram on the columns)
+function inTile(m, x, y) {
+  if (Math.abs(m.det) < 1e-9) return false;
+  const s = (m.d * x - m.b * y) / m.det, t = (-m.c * x + m.a * y) / m.det;
+  return s >= -0.02 && s <= 1.02 && t >= -0.02 && t <= 1.02;
 }
-function boxOf(pts, pad) {
+
+function box(pts, pad) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-  return { x: x0 - pad, y: y0 - pad, w: (x1 - x0) + 2 * pad, h: (y1 - y0) + 2 * pad };
+  return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
+}
+function unionBox(r1, r2) {
+  const x0 = Math.min(r1.x, r2.x), y0 = Math.min(r1.y, r2.y);
+  const x1 = Math.max(r1.x + r1.w, r2.x + r2.w), y1 = Math.max(r1.y + r1.h, r2.y + r2.h);
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
 Kit.sim({
-  state(p, kit, reason) {
-    return { t: 0, fresh: true, ended: false, finished: 0 };
-  },
+  state() { return {}; },
 
-  advance(s, p, dt, kit) {
-    if (s.fresh) { s.fresh = false; s.t = 0; }          // Play starts from the untouched tile
-    s.t = Math.min(T_END, s.t + dt);
-    if (s.t >= T_END && !s.ended) {
-      s.ended = true; s.finished += 1; movesCompleted += 1;
-      kit.pause();                                      // the image is reached: hold it; ▶ replays from the start
-    }
-  },
-
-  onParam(id, v, s, p, kit) { return 'restart'; },
-  onTutor(id, v, s, p, kit) { return 'keep'; },
+  onParam() { return 'restart'; },
 
   derive(s, p) {
-    const map = mapKey(p.map);
-    const u = progressOf(s);
-    const M = matrixAt(map, u);
-    const det = M.a * M.d - M.b * M.c;
+    const m = phys(p.map, p.howFar);
+    const flat = Math.abs(m.det) < 1e-6;
     return {
-      mapName: NAME[map], progress: u,
-      a: M.a, b: M.b, c: M.c, d: M.d,
-      col1x: M.a, col1y: M.c, col2x: M.b, col2y: M.d,
-      tip1: pair(M.a, M.c), tip2: pair(M.b, M.d),
-      det, tileArea: Math.abs(det),
-      fReads: det > 1e-9 ? 'correctly' : det < -1e-9 ? 'backward' : 'flat',
-      moving: !s.fresh && !s.ended, ended: s.ended, atStart: !s.fresh && u === 0,
-      runFinished: s.finished, movesCompleted,
+      map: p.map, howFar: m.u,
+      a: m.a, b: m.b, c: m.c, d: m.d,
+      col1x: m.a, col1y: m.c, col2x: m.b, col2y: m.d,
+      col1Text: '(' + num(m.a) + ', ' + num(m.c) + ')',
+      col2Text: '(' + num(m.b) + ', ' + num(m.d) + ')',
+      det: m.det,
+      tileArea: Math.abs(m.det),
+      tileFlat: flat,
+      fBackward: !flat && m.det < 0,
+      turnAngleDeg: p.map === 'turn' ? 90 * m.u : 0,
     };
   },
 
   paint: {
-    plane(g, s, p, q, kit) {
-      const tut = kit.tutor || {};
-      const map = mapKey(p.map);
-      const R = g.inset(null, 24, 24, 24, 24);
-      const v = g.view({ x0: -1.1, x1: 2.75, y0: -0.8, y1: 2.05 }, R, { equal: true });
-      const VR = v.rect || R;
-      g.axes(v, { x: { step: 1, labels: [-1, 1, 2], grid: 0.5, title: 'x_1' },
-                  y: { step: 1, labels: [1, 2], grid: 0.5, title: 'x_2' }, frame: 'origin' });
+    scene(g, s, p, q, kit) {
+      // The matrix in the top-right corner: reserve its box before any other label.
+      const colW = 56, rowH = 26, mw = colW * 2 + 20, mh = rowH * 2 + 8;
+      const mx = g.w - 28 - mw, my = 28;
+      g.reserve(mx - 6, my - 6, mw + 12, mh + 12);
 
-      // the visible box in plane coordinates (for lines through the origin)
-      const sx = v.x(1) - v.x(0), sy = v.y(0) - v.y(1);
-      const B = { X0: (VR.x - v.x(0)) / sx, X1: (VR.x + VR.w - v.x(0)) / sx,
-                  Y0: (v.y(0) - (VR.y + VR.h)) / sy, Y1: (v.y(0) - VR.y) / sy };
-      const px = (pt) => [v.x(pt[0]), v.y(pt[1])];
-      const closed = (pts) => pts.concat([pts[0]]);
+      // Equal-scale plane, FIXED from the envelope every setting reaches.
+      // Data spans x in [-1, 2] (turn's (0, 1) tip at -1, lean's far corner at 2) and y in [0, 1.41] (turn at 45 degrees).
+      // The axes are about 1.15 x that envelope plus label room, letterboxed (never stretched) inside the canvas.
+      const r = g.inset(null, 24, 24, 24, 24);
+      const X0 = -1.25, X1 = 2.35, Y0 = -0.45, Y1 = 1.75;
+      const sc = Math.min(r.w / (X1 - X0), r.h / (Y1 - Y0));
+      const pw = (X1 - X0) * sc, ph = (Y1 - Y0) * sc;
+      const pr = { x: r.x + (r.w - pw) / 2, y: r.y + (r.h - ph) / 2, w: pw, h: ph };
+      const v = g.view({ x0: X0, x1: X1, y0: Y0, y1: Y1 }, pr, { equal: true });
+      g.axes(v, {
+        x: { step: 1, labels: 1, grid: 0.5, title: 'x', decimals: 0 },
+        y: { step: 1, labels: (() => { const mm = phys(p.map, p.howFar); return inTile(mm, -0.04, 1) || inTile(mm, -0.12, 1) ? false : 1; })(), grid: 0.5, title: 'y', decimals: 0 },
+        frame: 'origin',
+      });
+      const P = (x, y) => [v.x(x), v.y(y)];
 
-      // the matrix's place, top left: kept free of other labels
-      const cw = 70, rh = 30, mx = VR.x + 14, my = VR.y + 14;
-      const H = 2 * rh + 10, xr = mx + 14 + 2 * cw + 10;
-      g.reserve(mx - 6, my - 6, xr + 110 - mx, H + 12);
-
-      g.key([
-        { text: 'image of (1, 0)', color: 'series1', mark: 'arrow' },
-        { text: 'image of (0, 1)', color: 'series3', mark: 'arrow' },
-        { text: 'starting tile', color: 'neutral', mark: 'dash' },
-      ]);
-
-      // the fixed reference: the unit tile and its grey F
-      const ref = TILE.map(px), refF = F_SHAPE.map(px);
-      g.polygon(refF, { fill: g.rgba('neutral', 0.3) });
-      g.path(closed(ref), { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.8 });
-      g.region('starting tile', boxOf(ref, 4));
-
-      // construction lines for Mirror and Shadow
-      if (map === 'mirror') {
-        const [lo, hi] = clipThroughOrigin(1, 1, B);
-        g.line(v.x(lo), v.y(lo), v.x(hi), v.y(hi), { color: 'neutral', width: 1.5, dash: [6, 5] });
-        g.label('x_2 = x_1', v.x(1.7) + 10, v.y(1.7), { anchor: 'w', color: 'inkMid', size: 13 });
-        g.region('mirror line', boxOf([px([1.3, 1.3]), px([1.95, 1.95]), [v.x(1.7) + 80, v.y(1.7)]], 10));
+      // The map's fixed line, for Mirror and Shadow only.
+      if (p.map === 'mirror') {
+        const A = P(-0.8, -0.8), B = P(1.6, 1.6);
+        g.line(A[0], A[1], B[0], B[1], { color: 'neutral', width: 1.5, dash: [6, 5] });
+        g.label('y = x', B[0] + 6, B[1], { size: 13, color: 'inkMid', anchor: 'w' });
+        g.region('mirror line', box([A, B, [B[0] + 48, B[1] - 10]], 6));
       }
-      if (map === 'shadow') {
-        const [lo, hi] = clipThroughOrigin(2, 1, B);
-        g.line(v.x(2 * lo), v.y(lo), v.x(2 * hi), v.y(hi), { color: 'neutral', width: 1.5 });
-        g.dot(v.x(2), v.y(1), 4, 'neutral');
-        g.label('(2, 1)', v.x(2) + 6, v.y(1) + 8, { anchor: 'nw', color: 'inkMid', size: 13 });
-        g.region('shadow line', boxOf([px([1.5, 0.75]), px([2.4, 1.2]), [v.x(2) + 60, v.y(1) + 30]], 8));
+      if (p.map === 'shadow') {
+        const A = P(-0.9, -0.45), B = P(2.3, 1.15), Q = P(2, 1);
+        g.line(A[0], A[1], B[0], B[1], { color: 'neutral', width: 1.5, dash: [6, 5] });
+        g.dot(Q[0], Q[1], 3.5, 'neutral');
+        g.label('line through (2, 1)', Q[0] - 8, Q[1] - 8, { size: 13, color: 'inkMid', anchor: 'se' });
+        g.region('shadow line', box([A, B, [Q[0] - 145, Q[1] - 30]], 6));
       }
 
-      // a kept run: its tile and F at their true place, faint and dashed
-      const kept = kit.kept;
-      if (kept && kept.q && Number.isFinite(kept.q.a)) {
-        const K = kept.q;
-        const ks = Object.assign({ color: 'neutral', width: 1.5, dash: [4, 4], alpha: 0.7 }, kit.keptStyle || {});
-        const kc = TILE.map(([x, y]) => px(apply(K, x, y)));
-        const kf = F_SHAPE.map(([x, y]) => px(apply(K, x, y)));
-        g.path(closed(kc), ks);
-        g.path(closed(kf), Object.assign({}, ks, { width: 1 }));
-        if (g.drewKept) g.drewKept(boxOf(kc.concat(kf), 6));
-      }
+      // The unit tile before the map: dashed reference at every setting.
+      const U = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)];
+      g.path([...U, U[0]], { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.7 });
+      g.region('unit tile', box(U, 4));
 
-      // the moved tile and its F, from the current matrix
-      const M = { a: q.a, b: q.b, c: q.c, d: q.d };
-      const tile = TILE.map(([x, y]) => px(apply(M, x, y)));
-      const fPts = F_SHAPE.map(([x, y]) => px(apply(M, x, y)));
-      g.polygon(tile, { fill: g.rgba('inkMid', 0.08) });
-      g.path(closed(tile), { color: 'inkMid', width: 2 });
-      g.polygon(fPts, { fill: 'ink' });
-      g.region('moved tile', boxOf(tile, 6));
-      g.region('letter F', boxOf(fPts, 6));
+      // The moved tile: the parallelogram on the two columns.
+      const m = phys(p.map, p.howFar);
+      const c1 = [m.a, m.c], c2 = [m.b, m.d];
+      const O = P(0, 0), T1 = P(c1[0], c1[1]), T2 = P(c2[0], c2[1]);
+      const T = [O, T1, P(c1[0] + c2[0], c1[1] + c2[1]), T2];
+      g.polygon(T, { fill: g.rgba('neutral', 0.14) });
+      g.path([...T, T[0]], { color: 'ink', width: 2 });
+      g.region('moved tile', box(T, 6));
 
-      // the two arrows: the images of (1, 0) and (0, 1), from the origin
-      const O = px([0, 0]), T1 = px([M.a, M.c]), T2 = px([M.b, M.d]);
-      g.arrow(O[0], O[1], T1[0], T1[1], { color: 'series1', width: 3, head: 10 });
-      g.arrow(O[0], O[1], T2[0], T2[1], { color: 'series3', width: 3, head: 10 });
-      g.region('blue arrow', boxOf([O, T1], 8));
-      g.region('teal arrow', boxOf([O, T2], 8));
+      // The letter F, moved by the same matrix (an outline too, so a flat F still shows).
+      const Fp = F_SHAPE.map(([x, y]) => { const w = m.apply(x, y); return P(w[0], w[1]); });
+      g.polygon(Fp, { fill: 'inkMid' });
+      g.path([...Fp, Fp[0]], { color: 'inkMid', width: 1.5 });
+      g.region('letter F', box(Fp, 4));
 
-      // tutor aid: where the tips will land
-      if (tut.landingMarks) {
-        const F = matrixAt(map, 1);
-        g.circle(v.x(F.a), v.y(F.c), 7, { color: 'series1' });
-        g.circle(v.x(F.b), v.y(F.d), 7, { color: 'series3' });
-      }
+      // The two arrows from the origin: blue = image of (1, 0), teal = image of (0, 1).
+      g.arrow(O[0], O[1], T1[0], T1[1], { color: 'blue', width: 3, head: 10 });
+      g.arrow(O[0], O[1], T2[0], T2[1], { color: 'primary', width: 3, head: 10 });
+      g.dot(O[0], O[1], 3.5, 'ink');
+      g.region('origin', { x: O[0] - 8, y: O[1] - 8, w: 16, h: 16 });
 
-      // the matrix: first column blue, second teal, entries rounded to two decimals
-      g.path([[mx + 8, my], [mx, my], [mx, my + H], [mx + 8, my + H]], { color: 'ink', width: 2 });
-      g.path([[xr - 8, my], [xr, my], [xr, my + H], [xr - 8, my + H]], { color: 'ink', width: 2 });
-      const c1x = mx + 14 + cw / 2, c2x = mx + 14 + cw + cw / 2;
-      const r1y = my + 5 + rh / 2, r2y = my + 5 + rh + rh / 2;
-      if (!tut.hideMatrix) {
-        const st1 = { size: 18, font: 'mono', color: 'series1', anchor: 'c', avoid: false };
-        const st2 = { size: 18, font: 'mono', color: 'series3', anchor: 'c', avoid: false };
-        g.label(fmt2(M.a), c1x, r1y, st1);
-        g.label(fmt2(M.c), c1x, r2y, st1);
-        g.label(fmt2(M.b), c2x, r1y, st2);
-        g.label(fmt2(M.d), c2x, r2y, st2);
-      }
-      g.label(NAME[map], xr + 14, my + H / 2, { size: 16, color: 'ink', anchor: 'w', avoid: false });
-      g.region('first column', { x: c1x - cw / 2, y: my - 2, w: cw, h: H + 4 });
-      g.region('second column', { x: c2x - cw / 2, y: my - 2, w: cw, h: H + 4 });
-      g.region('matrix', { x: mx - 4, y: my - 4, w: xr + 100 - mx, h: H + 8 });
+      // Still labels for the moving tips, each joined by a thin dotted leader.
+      const L = LBL[p.map] || LBL.lean;
+      const tipLabel = (spec, tip, text, color) => {
+        const [lx, ly, an] = spec;
+        const X = v.x(lx), Y = v.y(ly);
+        g.label(text, X, Y, { size: 13, color, anchor: an });
+        const sx = an === 'w' ? X - 5 : an === 'e' ? X + 5 : X;
+        const sy = an === 's' ? Y + 3 : Y;
+        const dx = tip[0] - sx, dy = tip[1] - sy, len = Math.hypot(dx, dy);
+        if (len > 16) g.line(sx, sy, tip[0] - (dx / len) * 8, tip[1] - (dy / len) * 8, { color: 'neutral', width: 1, dash: [2, 3] });
+        const tw = text.length * 7.2;
+        return an === 'w' ? { x: X, y: Y - 10, w: tw, h: 20 }
+             : an === 'e' ? { x: X - tw, y: Y - 10, w: tw, h: 20 }
+             : { x: X - tw / 2, y: Y - 20, w: tw, h: 20 };
+      };
+      const lb1 = tipLabel(L.c1, T1, 'where (1, 0) lands', 'blue');
+      const lb2 = tipLabel(L.c2, T2, 'where (0, 1) lands', 'primary');
+      g.region('blue arrow', unionBox(box([O, T1], 8), lb1));
+      g.region('teal arrow', unionBox(box([O, T2], 8), lb2));
+
+      // The matrix itself: first column blue, second teal, the same numbers as the tips.
+      g.path([[mx + 8, my], [mx, my], [mx, my + mh], [mx + 8, my + mh]], { color: 'ink', width: 1.5 });
+      g.path([[mx + mw - 8, my], [mx + mw, my], [mx + mw, my + mh], [mx + mw - 8, my + mh]], { color: 'ink', width: 1.5 });
+      const ex = [mx + 10 + colW / 2, mx + 10 + colW * 1.5];
+      const ey = [my + 4 + rowH / 2, my + 4 + rowH * 1.5];
+      const ent = { size: 16, anchor: 'c', font: 'mono', avoid: false, backing: true };
+      g.label(num(m.a), ex[0], ey[0], Object.assign({ color: 'blue' }, ent));
+      g.label(num(m.c), ex[0], ey[1], Object.assign({ color: 'blue' }, ent));
+      g.label(num(m.b), ex[1], ey[0], Object.assign({ color: 'primary' }, ent));
+      g.label(num(m.d), ex[1], ey[1], Object.assign({ color: 'primary' }, ent));
+      g.region('matrix', { x: mx - 6, y: my - 6, w: mw + 12, h: mh + 12 });
     },
   },
 });</script>
@@ -6013,7 +6011,19 @@ const cgSteps = [
     sel: "#box-map",
     mode: "hide",
     title: "Which map",
-    text: "Chooses the map; the tile jumps to its image and Play replays the move."
+    text: "Picks the map: a quarter turn, a flip over y = x, a lean, or a shadow on"
+  },
+  {
+    sel: "#box-howFar",
+    mode: "hide",
+    title: "How far",
+    text: "Moves the tile from untouched at 0 to the full map at 1."
+  },
+  {
+    sel: "#panel-readouts",
+    mode: "hide",
+    title: "Readouts",
+    text: "Live values: Where (1, 0) lands, Where (0, 1) lands."
   },
   {
     sel: null,
@@ -6214,9 +6224,9 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets Turn and plays the 30° rotation from the untouched tile.", scene: {"map":"turn","launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+  "see1": { msg: "Sets the lean to its full slide.", scene: {"map":"lean","howFar":1}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
 };
-window.__giSpots = [{"target":"plane","region":"moved tile","label":"the moved tile"},null,{"target":"plane","region":"second column","label":"watch this column"},{"target":"plane","region":"teal arrow","label":"where (0, 1) lands"},null,{"target":"plane","region":"matrix","label":"watch the columns"},{"target":"plane","region":"letter F","label":"the F reads backward"},{"target":"plane","region":"moved tile","label":"the flattened tile"}];</script>
+window.__giSpots = [{"target":"scene","region":"matrix","label":"the map's matrix"},null,{"target":"scene","region":"moved tile","label":"the moved tile"},{"target":"scene","region":"moved tile","label":"flat on y = x"},null,{"target":"scene","region":"matrix","label":"blue and teal columns"},{"target":"scene","region":"moved tile","label":"the flattened tile"},{"target":"scene","region":"blue arrow","label":"the first column"}];</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6776,7 +6786,7 @@ window.__giSpots = [{"target":"plane","region":"moved tile","label":"the moved t
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
 'Welcome to matrices move a tile.',
-'Four maps move a square tile with an F painted on it. How do the four numbers in each matrix describe the move?',    'Choose how you would like to begin.',
+'A matrix moves a square tile painted with an F. Can you see what it does just from its four numbers?',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
