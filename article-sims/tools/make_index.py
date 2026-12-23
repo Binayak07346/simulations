@@ -28,9 +28,12 @@ courses = json.load(open(OUT / "courses.json")) if (OUT / "courses.json").exists
 LEVELS = [("high-school", "High school"), ("undergraduate", "Undergraduate"), ("graduate", "Graduate"), ("wiki", "Wiki articles")]
 SOURCES = {"farm-stage-12dec": "farm", "farm-new-pipeline-12dec": "builder", "quantsim-polished-10dec": "polished",
            "wiki-golden-nov": "wiki", "davinci-lab-demo-6dec": "davinci", "maths-pilot-23dec": "maths"}
-SHORT = {"maths": "Maths pilot", "farm": "Farm", "builder": "Builder", "polished": "Polished", "wiki": "Wiki", "davinci": "Da Vinci", "other": "Other"}
-SOURCE_LABEL = {"maths": "Maths pilot (sim builder, 23 Dec)", "farm": "Farm", "builder": "Sim builder (12 Dec)", "polished": "QuantSim polished", "wiki": "Wiki golden",
+SHORT = {"farm": "Farm", "builder": "Builder", "polished": "Polished", "wiki": "Wiki", "davinci": "Da Vinci", "other": "Other"}
+SOURCE_LABEL = {"farm": "Farm", "builder": "Sim builder (12 Dec)", "polished": "QuantSim polished", "wiki": "Wiki golden",
                 "davinci": "Da Vinci demo", "other": "Other"}
+# the maths page's own labels; the physics blob keeps SHORT / SOURCE_LABEL exactly as they were
+MATH_SHORT = {"maths": "Maths pilot", **SHORT}
+MATH_LABEL = {"maths": "Maths pilot (sim builder, 23 Dec)", **SOURCE_LABEL}
 GRADE = {"bar": "bar", "A": "A", "A-": "A−", "B+": "B+", "B": "B", "B-": "B−", "farm": ""}
 NICE = {"quantsim-classical-mechanics": "QuantSim Classical Mechanics", "electromagnetism": "Electromagnetism (wiki)",
         "mechanics": "Mechanics (wiki)", "quantum-mechanics": "Quantum Mechanics (wiki)"}
@@ -130,7 +133,7 @@ for r in mcat["sims"]:
             r["thumb"] = f"{r['path']}/{t}"
 mcourses = json.load(open(OUT / "maths-courses.json")) if (OUT / "maths-courses.json").exists() else {}
 mdata = {"subject": "maths", "levels": build_levels(mcat, mcourses, [("maths", "Undergraduate maths")], every_course=True),
-         "labels": SOURCE_LABEL, "short": SHORT, "count": len(mcat["sims"]), "farm": 0}
+         "labels": MATH_LABEL, "short": MATH_SHORT, "count": len(mcat["sims"]), "farm": 0}
 mblob = json.dumps(mdata, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 PAGE = (Path(__file__).parent / "page.html").read_text()   # the page design; data goes in at __DATA__ (physics), __DATA_MATH__
