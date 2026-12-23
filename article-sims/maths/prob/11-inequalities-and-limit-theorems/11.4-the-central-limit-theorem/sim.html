@@ -5503,7 +5503,6 @@ const sumOf = (P, i) => { let t = 0; for (let j = 0; j < P.n; j++) t += P.f[SIDE
 function draw(s) { for (let j = 0; j < MAXN; j++) SIDES[s.N * MAXN + j] = Math.floor(rnd(s) * 6); }
 function put(s, P) { const t = sumOf(P, s.N); s.N++; s.counts[t] = (s.counts[t] || 0) + 1; s.a += t; s.b += t * t; }
 function recount(s, P) { const N = s.N; s.N = 0; s.a = s.b = 0; s.counts = {}; while (s.N < N) put(s, P); s.round = null; }
-const SLOW = 5;                                                      // rounds shown roll by roll before Play speeds up
 const rollTime = (P) => Math.min(1, 0.35 + P.n * 0.11), FLY = 0.7;
 
 function caption(s, p, P, kit) {
@@ -5514,7 +5513,7 @@ function caption(s, p, P, kit) {
   }
   if (!s.N) return 'Which sums will come up most often? Press Play to roll the first round.';
   if (s.N >= CAP) return '100,000 rounds played. More would not change the shape. Change the die or the rolls to add up.';
-  if (s.N < 300) return s.N < SLOW || !kit.playing ? 'Every round gives a new sum. Watch which bars grow.' : 'The rounds now go faster and faster. Watch which bars grow.';
+  if (s.N < 300) return s.N < 6 || p.pace !== 'slow' ? 'Every round gives a new sum. Watch which bars grow.' : 'Some sums come up again and again. Set the speed to Fast to see the shape.';
   if (n === 1) return 'With only 1 roll there is nothing to add, so this copies the die. Now raise "Rolls to add up".';
   if (n < 8) return n + ' rolls added up: the shape is still uneven. Now drag "Rolls to add up" towards 30.';
   if (n < 20) return n + ' rolls added up: the sums are gathering into one hump. Keep dragging.';
@@ -5563,18 +5562,21 @@ Kit.sim({
       s.round.t += d;
       if (s.round.t >= rollTime(P) + FLY) { put(s, P); s.view = s.N - 1; s.round = null; s.hot = 0.7; s.wait = 0.45; }
     } else {
-      s.wait -= d; s.vt -= d;
-      if (s.N < SLOW) { if (s.wait <= 0) { draw(s); s.round = { t: 0 }; } }
-      else {                                                          // after the first few rounds, each second plays more rounds than the last
-        s.acc += d * Math.min(2000, 3 + (s.N - SLOW) * 0.3); let k = Math.floor(s.acc); s.acc -= k;
-        while (k-- > 0 && s.N < CAP) { draw(s); put(s, P); if (s.N < 60) s.hot = 0.3; }
-        if (s.vt <= 0 || s.N < 20) { s.view = s.N - 1; s.vt = 0.4; }
+      s.wait -= d;
+      if (p.pace === 'fast') {
+        s.acc += d * 2000; let k = Math.floor(s.acc); s.acc -= k;
+        while (k-- > 0 && s.N < CAP) { draw(s); put(s, P); }
+        s.vt -= d; if (s.vt <= 0) { s.view = s.N - 1; s.vt = 0.5; }
+      } else if (s.wait <= 0 && s.N < CAP) {
+        draw(s);
+        if (p.pace === 'medium') { put(s, P); s.view = s.N - 1; s.hot = 0.3; s.wait = 0.33; } else s.round = { t: 0 };
       }
     }
     if (s.N >= CAP) { s.view = s.N - 1; kit.pause(); }
   },
   onParam(id, v, s, p) {
     if (id === 'die' || id === 'rolls') recount(s, phys(p));
+    if (id === 'pace') { s.round = null; s.wait = 0; }
     return 'keep';
   },
   derive(s, p) {
