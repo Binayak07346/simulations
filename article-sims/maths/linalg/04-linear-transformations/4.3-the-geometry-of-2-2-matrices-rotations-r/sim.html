@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="gi-off" data-theme="light" data-fsim-shared="fonts-dmsans-jbmono.v1 hide-tab.v1 ask-euler.v1">
-<head><meta charset="UTF-8">
+<head>
 <!-- FERMI-SIM CSS v1.3.6 BEGIN · design-system/fermi-sim-css · generated, do not edit -->
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script id="fermi-sim-loader">(function(d){var done=0,t;function use(m){if(done)return;done=1;clearTimeout(t);d.documentElement.setAttribute('data-fermi-css',m);if(m!=='cdn'){var s=d.getElementById('fermi-sim-inline');['','-2'].forEach(function(k){var s=d.getElementById('fermi-sim-inline'+k);if(s)s.media='all';var l=d.getElementById('fermi-sim-css'+k);if(l&&l.parentNode)l.parentNode.removeChild(l);});}}window.__fermiCss=use;t=setTimeout(function(){use('inline');},3000);})(document);</script>
 <style id="fermi-sim-inline" media="not all">
 /*! fermi-sim.css v1.3.6 · Fermi simulation design system
@@ -1043,9 +1043,9 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 <link id="fermi-sim-css" rel="stylesheet" href="https://d6jsp0m3kqowo.cloudfront.net/fermi-sim/v1/fermi-sim.css" crossorigin="anonymous" onload="__fermiCss('cdn')" onerror="__fermiCss('inline')">
 <!-- FERMI-SIM CSS v1.3.6 END -->
 
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matrices Move a Tile</title>
+<title>2 × 2 Matrices</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: the two columns of a 2 × 2 matrix and the arrows (1, 0) and (0, 1)</h2>
+        <h2>About: how the columns of a matrix say where the unit square lands</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The plane at equal scale, with the unit tile as a dashed square and the moved tile filled, carrying a letter F moved by the same matrix. A blue arrow runs from the origin along the side that started as (1, 0), and a teal arrow along the side that started as (0, 1). The current matrix is in the top-right corner, its first column in blue and its second in teal. Mirror also shows the dashed line y = x, and Shadow shows the dashed line through (2, 1).</dd>
-  <dt>Controls</dt><dd>Which map picks the full map: a quarter turn, the flip over y = x, the lean with slide 1, or the shadow on the line through (2, 1). How far runs from 0 (the untouched tile) to 1 (the full map). Turn sweeps its angle from 0 to 90°. The other maps slide each arrow tip in a straight line, using the matrix (1 − t)I + tA, where t is How far, I is the identity matrix and A is the full map's matrix.</dd>
-  <dt>Measured</dt><dd>The matrix entries and the two arrow tips come from the same matrix, rounded to two decimals. Only the matrix at How far = 1 is the named map. The matrices in between are one chosen path from the identity to it.</dd>
+  <dt>On screen</dt><dd>The unit square and its image, the matrix, and its determinant.</dd>
+  <dt>Controls</dt><dd>Pick the transformation and set its angle or factor. Play moves one arrow, then the other, then the square.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,49 +1839,44 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Matrices Move a Tile</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
-      <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
+      <div class="phys-title">
+        <h2>The Physics</h2>
+        <p class="phys-kicker" id="phys-kicker">What this sim shows, the physics behind it, and every control</p>
+      </div>
+      <button id="phys-download" class="shell-btn primary" title="Save this sheet as a standalone page — print to PDF from inside it">⬇ Download sheet</button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
     <div class="phys-body">
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">A 2 × 2 matrix moves every point of the plane. This sim follows one square tile with a letter F on it while four different matrices move it.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the columns of a matrix relate to the arrows (1, 0) and (0, 1)</li><li>How the shape of the moved tile depends on the two columns</li><li>How the F shows a turn, a flip, a lean or a squash</li><li>Which of the four maps can be undone</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#1d4ed8"></span><b>Blue arrow</b> from the origin to where (1, 0) lands; the matrix's first column is in the same blue</li><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Teal arrow</b> from the origin to where (0, 1) lands; the matrix's second column is in the same teal</li><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Dashed square</b> the unit tile before the map</li><li><span class="ps-chip" style="border-color:#5b6b80"></span><b>Filled tile with F</b> the tile and the letter F after the map</li></ul></div></div>
+<p class="lede">The two columns of a 2 × 2 matrix say where the arrows (1, 0) and (0, 1) land.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>Two columns, one picture</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#f2622e"></span><b>Orange</b> where (1, 0) lands, column 1</li><li><span class="ps-chip" style="border-color:#2f5bea"></span><b>Blue</b> where (0, 1) lands, column 2</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Which map</b></td><td>Picks the map: a quarter turn, a flip over y = x, a lean, or a shadow on a line.</td><td>Turn / Mirror / Lean / Shadow<br><small>opens on Lean</small></td><td><button type="button" class="ps-loc" data-locate="#box-map" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>How far</b></td><td>Moves the tile from untouched at 0 to the full map at 1.</td><td>0.00 to 1.00<br><small>opens at 0.50</small></td><td><button type="button" class="ps-loc" data-locate="#box-howFar" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Where (1, 0) lands, Where (0, 1) lands.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Transformation</b></td><td>Picks what the matrix does to the plane.</td><td>Rotation / Reflection / Shear / Projection<br><small>opens on Rotation</small></td><td><button type="button" class="ps-loc" data-locate="#box-map" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Rotation angle</b></td><td>Turns the plane about the origin, counterclockwise from its start.</td><td>-180 ° to 180 °<br><small>opens at 30 °</small></td><td><button type="button" class="ps-loc" data-locate="#box-turn" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Angle of the mirror line</b></td><td>Direction of the mirror, measured from the horizontal axis.</td><td>0 ° to 180 °<br><small>opens at 45 °</small></td><td><button type="button" class="ps-loc" data-locate="#box-mirror" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Shear factor</b></td><td>Sets how far a point at height 1 slides sideways.</td><td>-1.5 to 1.5<br><small>opens at 1.0</small></td><td><button type="button" class="ps-loc" data-locate="#box-k" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Angle of the line</b></td><td>Direction of the line, measured from the horizontal axis.</td><td>0 ° to 180 °<br><small>opens at 30 °</small></td><td><button type="button" class="ps-loc" data-locate="#box-line" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Columns as arrows">
-<div class="ps-h"><span class="ps-no">03</span><h3>The columns are where (1, 0) and (0, 1) land</h3></div>
-<p class="ps-p">Multiplying a matrix by (1, 0) picks out its first column, and multiplying by (0, 1) picks out its second. So the matrix can be read as a picture: the blue column is the tip of the blue arrow, and the teal column is the tip of the teal arrow.</p>
-<p class="ps-p">Every point (x, y) of the tile goes to x times the first column plus y times the second. The unit tile therefore lands on the parallelogram with the two columns as its sides. When the columns point along one line, ad − bc = 0 and that parallelogram is flat. When the teal column sits a quarter turn behind the blue one rather than ahead of it, ad − bc is negative and the F reads backward.</p>
-<div class="board"><div class="ps-eq" data-tex="A=\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix},\quad A\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}a\\c\end{bmatrix},\quad A\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}b\\d\end{bmatrix}" data-display></div><div class="cap">The columns are the images of (1, 0) and (0, 1).</div></div>
-<div class="board"><div class="ps-eq" data-tex="A\begin{bmatrix}x\\y\end{bmatrix}=x\begin{bmatrix}a\\c\end{bmatrix}+y\begin{bmatrix}b\\d\end{bmatrix}" data-display></div><div class="cap">Every point lands on a combination of the two columns.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the lean to its full slide.<span class="ps-watch">Watch for: the teal tip and the teal column of the matrix both reading (1, 1).</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Where (0, 1) lands=#ro-col2">▶ Show me in the sim</button></div>
-</section>
-<section class="ps-sec" data-short="Where it matters">
-<div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Computer graphics stores every turn, flip and shear of a sprite or a font as a small matrix.</li><li>Engineers model the shear of a deck of cards, or of a layer of soil, with the matrix [[1, k], [0, 1]].</li></ul>
+<section class="ps-sec" data-short="Two columns, one p">
+<div class="ps-h"><span class="ps-no">03</span><h3>Two columns, one picture</h3></div>
+<p class="ps-p">Every point is a mix of the two arrows, so once their landing points are known, every other point is known too. The unit square lands on the parallelogram whose sides are the two columns. The determinant gives the area of that image, and its sign is negative when the image is mirrored. When it is zero the square is flat and the map cannot be undone.</p>
+<div class="board"><div class="ps-eq" data-tex="A=\begin{bmatrix}T(\mathbf e_1)&amp;T(\mathbf e_2)\end{bmatrix},\qquad A\mathbf x=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)" data-display></div><div class="cap">The columns are where the two arrows land.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Flips the square over the line y = x.<span class="ps-watch">Watch for: the F reading backward.</span></div><button type="button" class="shell-btn seesim" data-show="see1">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Summary">
-<div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> A matrix's columns are where (1, 0) and (0, 1) land, and the unit tile becomes their parallelogram.</div>
-<ul class="pts"><li>A turn keeps both arrows perpendicular and of length 1.</li><li>A flip puts the second arrow a quarter turn behind the first, so the F reads backward.</li><li>A shear leaves one arrow alone and slides the other.</li><li>A projection lays both arrows along one line, and it cannot be undone.</li></ul>
-<h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“A matrix is four separate numbers that only matter for row-times-column arithmetic.”</span>Its two columns are two points you can see: the images of (1, 0) and (0, 1).</li><li><span>“A matrix keeps a square looking like a square.”</span>The square becomes whatever parallelogram the columns make, and that parallelogram can be leaning, flipped or flat.</li></ul>
-<h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Set Turn to How far 0.33 and check that the blue column is (cos 30°, sin 30°).</li><li>Under Mirror, find the setting where the tile is flat.</li><li>Under Shadow at How far 1, compare the blue column with the teal one.</li></ul>
+<div class="ps-h"><span class="ps-no">04</span><h3>Summary</h3></div>
+<div class="ps-key"><b>In one line.</b> Know where two arrows land and you know the whole map.</div>
+<ul class="pts"><li>Know where two arrows land and you know the whole map.</li></ul>
 </section>
 </article>
     </div>
@@ -1901,25 +1895,28 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Matrices Move a Tile</div>
-    <div class="shell-group" hidden>
-      
+    <div class="shell-title">2 × 2 Matrices</div>
+    <div class="shell-group">
+      <a id="ask-euler" class="ask-euler-btn" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Learn this with the AI tutor (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Teach me</span></a>
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
     </div>
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
+        <label style="font-size:11px;">Speed</label>
+        <select id="shell-speed" class="shell-select"><option value="0.25">0.5×</option><option value="0.5" selected>1×</option><option value="1.0">2×</option><option value="2.0">4×</option></select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
+        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-plane">
-  <div class="plot-title">Tile and its image<span class="plot-inline">the unit tile and its image under M</span></div>
-  <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
+<div class="plot-box" id="panel-main">
+  <div class="plot-title">2 × 2 Matrices</div>
+  <div class="kit-stage" id="stage-main"><canvas id="main"></canvas></div>
 </div>
 
 
@@ -1932,25 +1929,33 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box" id="box-map">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Which map</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Which map" data-kit-seg="map"><button type="button" class="kit-seg-btn" id="p-map--turn" aria-label="Which map: Turn" data-value="turn" role="radio" aria-checked="false">Turn</button><button type="button" class="kit-seg-btn" id="p-map--mirror" aria-label="Which map: Mirror" data-value="mirror" role="radio" aria-checked="false">Mirror</button><button type="button" class="kit-seg-btn active" id="p-map--lean" aria-label="Which map: Lean" data-value="lean" role="radio" aria-checked="true">Lean</button><button type="button" class="kit-seg-btn" id="p-map--shadow" aria-label="Which map: Shadow" data-value="shadow" role="radio" aria-checked="false">Shadow</button></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Transformation</span></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Transformation" data-kit-seg="map"><button type="button" class="kit-seg-btn active" id="p-map--rotation" aria-label="Transformation: Rotation" data-value="rotation" role="radio" aria-checked="true">Rotation</button><button type="button" class="kit-seg-btn" id="p-map--reflection" aria-label="Transformation: Reflection" data-value="reflection" role="radio" aria-checked="false">Reflection</button><button type="button" class="kit-seg-btn" id="p-map--shear" aria-label="Transformation: Shear" data-value="shear" role="radio" aria-checked="false">Shear</button><button type="button" class="kit-seg-btn" id="p-map--projection" aria-label="Transformation: Projection" data-value="projection" role="radio" aria-checked="false">Projection</button></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-howFar">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">How far</span><span class="slider-val" id="p-howFar-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-howFar" min="0" max="1" step="0.01" value="0.5" aria-label="How far"></div>
-  <div class="control-range"><span id="p-howFar-min">0</span><span id="p-howFar-max">1</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-turn">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Rotation angle</span><span class="slider-val" id="p-turn-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-turn" min="-180" max="180" step="1" value="30" aria-label="Rotation angle"></div>
+  <div class="control-range"><span id="p-turn-min">-180</span><span id="p-turn-max">180</span></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-mirror">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Angle of the mirror line</span><span class="slider-val" id="p-mirror-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-mirror" min="0" max="180" step="1" value="45" aria-label="Angle of the mirror line"></div>
+  <div class="control-range"><span id="p-mirror-min">0</span><span id="p-mirror-max">180</span></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-k">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Shear factor</span><span class="slider-val" id="p-k-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-k" min="-1.5" max="1.5" step="0.1" value="1" aria-label="Shear factor"></div>
+  <div class="control-range"><span id="p-k-min">-1.5</span><span id="p-k-max">1.5</span></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-line">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Angle of the line</span><span class="slider-val" id="p-line-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-line" min="0" max="180" step="1" value="30" aria-label="Angle of the line"></div>
+  <div class="control-range"><span id="p-line-min">0</span><span id="p-line-max">180</span></div>
 </div>
 
 
 
 </div>
-</div>
-<div class="shell-panel" id="panel-readouts">
-<div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
-<div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-col1"><span class="stat-label"><span>Where (1, 0) lands</span></span><span class="stat-value" id="ro-col1">—</span></div>
-<div class="stat-row" id="row-col2"><span class="stat-label"><span>Where (0, 1) lands</span></span><span class="stat-value highlight" id="ro-col2">—</span></div>
-</div></div>
 </div></div>
 
   </aside>
@@ -5464,182 +5469,134 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Matrices Move a Tile","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"map","type":"segmented","label":"Which map","default":"lean","options":[{"value":"turn","label":"Turn"},{"value":"mirror","label":"Mirror"},{"value":"lean","label":"Lean"},{"value":"shadow","label":"Shadow"}],"help":"Picks the map: a quarter turn, a flip over y = x, a lean, or a shadow on a line.","group":"The map","info":"Picks where the two arrows end up","domId":"p-map"},{"id":"howFar","type":"slider","label":"How far","quantity":"How far along the map","min":0,"max":1,"step":0.01,"default":0.5,"decimals":2,"unit":"","help":"Moves the tile from untouched at 0 to the full map at 1.","group":"The map","info":"Moves the tile from start to full map","domId":"p-howFar"}],"readouts":[{"id":"col1","label":"Where (1, 0) lands","key":"col1Text","decimals":2,"unit":"","domId":"ro-col1","rowId":"row-col1"},{"id":"col2","label":"Where (0, 1) lands","key":"col2Text","decimals":2,"unit":"","highlight":true,"domId":"ro-col2","rowId":"row-col2"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"map":"lean","howFar":0.5}},{"set":{"map":"mirror","howFar":0}},{"set":{"map":"mirror","howFar":0},"try":["howFar"]},{"set":{"map":"mirror","howFar":0.5}},{"set":{"map":"shadow","howFar":0}},{"set":{"map":"shadow","howFar":0},"try":["howFar"]},{"set":{"map":"shadow","howFar":1}},{"set":{"map":"turn","howFar":1},"try":["map"]}],"audit":null,"parts":[{"name":"unit tile","label":"unit tile","what":"The thin dashed starting square with corners at the origin, (1, 0), (0, 1) and (1, 1), always shown."},{"name":"moved tile","label":"moved tile","what":"The lightly filled shape the unit tile becomes under the matrix: the parallelogram built from the two arrows."},{"name":"letter F","label":"letter F","what":"A bold F painted on the tile and moved by the same matrix, showing whether the tile turned, flipped, leaned or flattened."},{"name":"origin","label":"origin","what":"The point (0, 0) where both arrows start; the matrix always leaves it in place."},{"name":"blue arrow","label":"blue arrow","what":"Arrow from the origin showing where (1, 0) lands; its tip equals the matrix's first column."},{"name":"teal arrow","label":"teal arrow","what":"Arrow from the origin showing where (0, 1) lands; its tip equals the matrix's second column."},{"name":"matrix","label":"the matrix","what":"The current 2 × 2 matrix in the top-right corner, first column blue and second column teal."}],"state":[{"key":"map","meaning":"which map is chosen: turn, mirror, lean or shadow","unit":""},{"key":"howFar","meaning":"how far along the map, from untouched tile (0) to full map (1)","unit":""},{"key":"a","meaning":"top-left matrix entry (x of where (1, 0) lands)","unit":""},{"key":"b","meaning":"top-right matrix entry (x of where (0, 1) lands)","unit":""},{"key":"c","meaning":"bottom-left matrix entry (y of where (1, 0) lands)","unit":""},{"key":"d","meaning":"bottom-right matrix entry (y of where (0, 1) lands)","unit":""},{"key":"col1x","meaning":"x coordinate of the blue arrow tip","unit":""},{"key":"col1y","meaning":"y coordinate of the blue arrow tip","unit":""},{"key":"col2x","meaning":"x coordinate of the teal arrow tip","unit":""},{"key":"col2y","meaning":"y coordinate of the teal arrow tip","unit":""},{"key":"col1Text","meaning":"first column as shown: where (1, 0) lands","unit":""},{"key":"col2Text","meaning":"second column as shown: where (0, 1) lands","unit":""},{"key":"det","meaning":"determinant of the matrix (signed area scale factor)","unit":""},{"key":"tileArea","meaning":"area of the moved tile compared with the unit tile","unit":""},{"key":"tileFlat","meaning":"whether the tile is squashed flat onto a line","unit":""},{"key":"fBackward","meaning":"whether the F appears mirror-reversed","unit":""},{"key":"turnAngleDeg","meaning":"angle turned so far under the Turn map","unit":"degrees"}]};
-// The maths: one matrix M(t) per map, used by derive() and the painter alike.
-// Turn: rotation through 90t degrees. Mirror, Lean, Shadow: M(t) = (1 - t)I + tA.
+window.__SIM_MANIFEST = {"title":"2 × 2 Matrices","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"map","type":"segmented","label":"Transformation","options":[{"value":"rotation","label":"Rotation"},{"value":"reflection","label":"Reflection"},{"value":"shear","label":"Shear"},{"value":"projection","label":"Projection"}],"default":"rotation","group":"The map","help":"Picks what the matrix does to the plane.","domId":"p-map"},{"id":"turn","type":"slider","label":"Rotation angle","quantity":"angle","min":-180,"max":180,"step":1,"default":30,"decimals":0,"unit":"°","group":"The map","help":"Turns the plane about the origin, counterclockwise from its start.","showWhen":{"map":"rotation"},"domId":"p-turn"},{"id":"mirror","type":"slider","label":"Angle of the mirror line","quantity":"angle","min":0,"max":180,"step":1,"default":45,"decimals":0,"unit":"°","group":"The map","help":"Direction of the mirror, measured from the horizontal axis.","showWhen":{"map":"reflection"},"domId":"p-mirror"},{"id":"k","type":"slider","label":"Shear factor","quantity":"Shear factor","min":-1.5,"max":1.5,"step":0.1,"default":1,"decimals":1,"unit":"","group":"The map","help":"Sets how far a point at height 1 slides sideways.","showWhen":{"map":"shear"},"domId":"p-k"},{"id":"line","type":"slider","label":"Angle of the line","quantity":"angle","min":0,"max":180,"step":1,"default":30,"decimals":0,"unit":"°","group":"The map","help":"Direction of the line, measured from the horizontal axis.","showWhen":{"map":"projection"},"domId":"p-line"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+// ---- the look: white cards on a soft ground, in the control panel's own style ----
+const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
+            blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
+const FONT = 'DMSansUser,"DM Sans",Inter,system-ui,sans-serif';
+function pen(c) {
+  const text = (t, x, y, size, color, weight, align) => {
+    c.font = (weight || 500) + ' ' + size + 'px ' + FONT; c.fillStyle = color; c.textAlign = align || 'left'; c.textBaseline = 'middle';
+    c.fillText(String(t), x, y); return c.measureText(String(t)).width;
+  };
+  const box = (x, y, w, h, r, fill, stroke, lw) => {
+    c.beginPath(); c.roundRect(x, y, Math.max(0, w), Math.max(0, h), r);
+    if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+  };
+  const lifted = (blur, dy, a, f) => { c.save(); c.shadowColor = 'rgba(31,56,110,' + a + ')'; c.shadowBlur = blur; c.shadowOffsetY = dy; f(); c.restore(); };
+  const fade = (y0, y1, a, b) => { const q = c.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, a); q.addColorStop(1, b); return q; };
+  const card = (x, y, w, h) => { lifted(22, 6, 0.09, () => box(x, y, w, h, 18, C.card)); box(x + 0.5, y + 0.5, w - 1, h - 1, 18, null, C.line); };
+  const title = (num, t, x, y, sub) => {
+    box(x, y - 12, 24, 24, 8, C.tint); text(num, x + 12, y + 1, 13, C.blue, 700, 'center');
+    const w = text(t, x + 34, y + 1, 17, C.ink, 700); if (sub) text(sub, x + 34 + w + 10, y + 1.5, 14.5, C.mid, 500); return x + 34 + w;
+  };
+  // one die: a face with its number; `live` = the die that has just landed
+  const die = (cx, cy, z, v, live, turn, grow) => {
+    c.save(); c.translate(cx, cy); c.rotate(turn || 0); c.scale(grow || 1, grow || 1);
+    lifted(z * 0.22, z * 0.08, 0.2, () => box(-z / 2, -z / 2, z, z, z * 0.26, fade(-z / 2, z / 2, live ? C.hotLo : '#ffffff', live ? C.hot : '#e9effa')));
+    if (!live) box(-z / 2 + 0.5, -z / 2 + 0.5, z - 1, z - 1, z * 0.26, null, '#d3deee');
+    text(v, 0, z * 0.04, Math.max(12, z * 0.46), live ? '#fff' : C.ink, 700, 'center'); c.restore();
+  };
+  // the name of a graph's vertical axis, written along it
+  const side = (t, x, y) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); text(t, 0, 0, 13.5, C.ink, 600, 'center'); c.restore(); };
+  return { text, box, lifted, fade, card, title, die, side };
+}
+
+// Each map is followed along its own natural path: t = 0 is the plane before, t = 1 the finished map. [a, b, c, d] = rows (a, b), (c, d).
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), RAD = Math.PI / 180, ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+// keep the part along the line at angle q, scale the part across it by s: s = -1 is a mirror, s = 0 a projection
+const across = (q, s) => { const c = Math.cos(q), n = Math.sin(q); return [c * c + s * n * n, (1 - s) * c * n, (1 - s) * c * n, n * n + s * c * c]; };
 const MAPS = {
-  mirror: [[0, 1], [1, 0]],          // flip over y = x
-  lean:   [[1, 1], [0, 1]],          // shear with slide 1
-  shadow: [[0.8, 0.4], [0.4, 0.2]],  // (1/5)[[4, 2], [2, 1]]: projection onto the line through (2, 1)
+  rotation: (p, t) => { const q = p.turn * RAD * t, c = Math.cos(q), n = Math.sin(q); return [c, -n, n, c]; },
+  reflection: (p, t) => across(p.mirror * RAD, 1 - 2 * t),
+  shear: (p, t) => [1, p.k * t, 0, 1],
+  projection: (p, t) => across(p.line * RAD, 1 - t),
 };
-// The letter F inside the unit square (one closed outline), moved by the same matrix.
-const F_SHAPE = [[0.25, 0.15], [0.4, 0.15], [0.4, 0.42], [0.62, 0.42], [0.62, 0.56], [0.4, 0.56],
-                 [0.4, 0.7], [0.75, 0.7], [0.75, 0.85], [0.25, 0.85]];
-// Still label spots (plane units) for the two tip labels, fixed per map: [x, y, anchor].
-const LBL = {
-  turn:   { c1: [1.3, 0.5, 'w'],  c2: [-0.8, 1.45, 's'] },
-  mirror: { c1: [1.3, -0.3, 'w'], c2: [-0.3, 1.35, 'e'] },
-  lean:   { c1: [1.3, -0.3, 'w'], c2: [0.3, 1.45, 's'] },
-  shadow: { c1: [1.3, -0.3, 'w'], c2: [-0.3, 1.35, 'e'] },
-};
-
-function phys(map, t) {
-  const u = Math.min(1, Math.max(0, Number(t) || 0));
-  let a, b, c, d;
-  if (map === 'turn') {
-    const th = (Math.PI / 2) * u;
-    a = Math.cos(th); b = -Math.sin(th); c = Math.sin(th); d = Math.cos(th);
-  } else {
-    const A = MAPS[map] || MAPS.lean;
-    a = (1 - u) + u * A[0][0]; b = u * A[0][1];
-    c = u * A[1][0];           d = (1 - u) + u * A[1][1];
-  }
-  const det = a * d - b * c;
-  return { u, a, b, c, d, det, apply: (x, y) => [a * x + b * y, c * x + d * y] };
-}
-
-// at most two decimals, no trailing zeros, true minus sign, never "-0"
-function num(v) {
-  let r = Math.round(v * 100) / 100;
-  if (Math.abs(r) < 0.005) r = 0;
-  return String(r).replace('-', '\u2212');
-}
-
-// true when plane point (x, y) lies inside the moved tile (the parallelogram on the columns)
-function inTile(m, x, y) {
-  if (Math.abs(m.det) < 1e-9) return false;
-  const s = (m.d * x - m.b * y) / m.det, t = (-m.c * x + m.a * y) / m.det;
-  return s >= -0.02 && s <= 1.02 && t >= -0.02 && t <= 1.02;
-}
-
-function box(pts, pad) {
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-  return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
-}
-function unionBox(r1, r2) {
-  const x0 = Math.min(r1.x, r2.x), y0 = Math.min(r1.y, r2.y);
-  const x1 = Math.max(r1.x + r1.w, r2.x + r2.w), y1 = Math.max(r1.y + r1.h, r2.y + r2.h);
-  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-}
-
+const at = (p, t) => (MAPS[p.map] || MAPS.rotation)(p, t), app = (m, x, y) => [m[0] * x + m[1] * y, m[2] * x + m[3] * y];
+const DET = { rotation: 1, reflection: -1, shear: 1, projection: 0 };
+const num = (v) => (v < -0.005 ? '−' : '') + Math.abs(v).toFixed(2);
+// Play, in seconds: arrow 1 moves, its column is written, arrow 2, its column, the square, the determinant
+const MOVE = 1.7, WRITE = 0.7, T = { a: 0.3, b: 0.3 + MOVE + WRITE, sq: 0.3 + 2 * (MOVE + WRITE), end: 0.3 + 2 * (MOVE + WRITE) + MOVE + 0.5 };
+const stages = (s) => { const f = (t0, len) => (s.full ? 1 : clamp((s.t - t0) / len, 0, 1)); return { a: ease(f(T.a, MOVE)), b: ease(f(T.b, MOVE)), sq: ease(f(T.sq, MOVE)), fa: f(T.a + MOVE, WRITE), fb: f(T.b + MOVE, WRITE), det: s.full || s.t >= T.sq + MOVE }; };
+const FSHAPE = [[.28, .18], [.4, .18], [.4, .47], [.64, .47], [.64, .58], [.4, .58], [.4, .73], [.74, .73], [.74, .84], [.28, .84]];
 Kit.sim({
-  state() { return {}; },
-
-  onParam() { return 'restart'; },
-
-  derive(s, p) {
-    const m = phys(p.map, p.howFar);
-    const flat = Math.abs(m.det) < 1e-6;
-    return {
-      map: p.map, howFar: m.u,
-      a: m.a, b: m.b, c: m.c, d: m.d,
-      col1x: m.a, col1y: m.c, col2x: m.b, col2y: m.d,
-      col1Text: '(' + num(m.a) + ', ' + num(m.c) + ')',
-      col2Text: '(' + num(m.b) + ', ' + num(m.d) + ')',
-      det: m.det,
-      tileArea: Math.abs(m.det),
-      tileFlat: flat,
-      fBackward: !flat && m.det < 0,
-      turnAngleDeg: p.map === 'turn' ? 90 * m.u : 0,
-    };
-  },
-
+  state() { return { t: 0, full: true }; },                                       // opens on the finished map
+  advance(s, p, dt, kit) { if (s.full) { s.full = false; s.t = 0; } s.t += dt * 2; if (s.t >= T.end) { s.full = true; kit.pause(); } },
+  onParam(id, v, s, p, kit) { s.full = true; kit.pause(); return 'keep'; },        // a changed setting shows its finished map at once
+  derive(s, p) { const m = at(p, 1); return { a: m[0], b: m[1], c: m[2], d: m[3], det: DET[p.map] }; },
   paint: {
-    scene(g, s, p, q, kit) {
-      // The matrix in the top-right corner: reserve its box before any other label.
-      const colW = 56, rowH = 26, mw = colW * 2 + 20, mh = rowH * 2 + 8;
-      const mx = g.w - 28 - mw, my = 28;
-      g.reserve(mx - 6, my - 6, mw + 12, mh + 12);
-
-      // Equal-scale plane, FIXED from the envelope every setting reaches.
-      // Data spans x in [-1, 2] (turn's (0, 1) tip at -1, lean's far corner at 2) and y in [0, 1.41] (turn at 45 degrees).
-      // The axes are about 1.15 x that envelope plus label room, letterboxed (never stretched) inside the canvas.
-      const r = g.inset(null, 24, 24, 24, 24);
-      const X0 = -1.25, X1 = 2.35, Y0 = -0.45, Y1 = 1.75;
-      const sc = Math.min(r.w / (X1 - X0), r.h / (Y1 - Y0));
-      const pw = (X1 - X0) * sc, ph = (Y1 - Y0) * sc;
-      const pr = { x: r.x + (r.w - pw) / 2, y: r.y + (r.h - ph) / 2, w: pw, h: ph };
-      const v = g.view({ x0: X0, x1: X1, y0: Y0, y1: Y1 }, pr, { equal: true });
-      g.axes(v, {
-        x: { step: 1, labels: 1, grid: 0.5, title: 'x', decimals: 0 },
-        y: { step: 1, labels: (() => { const mm = phys(p.map, p.howFar); return inTile(mm, -0.04, 1) || inTile(mm, -0.12, 1) ? false : 1; })(), grid: 0.5, title: 'y', decimals: 0 },
-        frame: 'origin',
-      });
-      const P = (x, y) => [v.x(x), v.y(y)];
-
-      // The map's fixed line, for Mirror and Shadow only.
-      if (p.map === 'mirror') {
-        const A = P(-0.8, -0.8), B = P(1.6, 1.6);
-        g.line(A[0], A[1], B[0], B[1], { color: 'neutral', width: 1.5, dash: [6, 5] });
-        g.label('y = x', B[0] + 6, B[1], { size: 13, color: 'inkMid', anchor: 'w' });
-        g.region('mirror line', box([A, B, [B[0] + 48, B[1] - 10]], 6));
+    main(g, s, p) {
+      const W = g.w, H = g.h, c = g.ctx, { text, box, lifted, card, title } = pen(c), M = 20, GAP = 14, LOW = 168, st = stages(s), fin = at(p, 1);
+      c.save(); g.rect(0, 0, W, H, { fill: C.ground });
+      // 1. the unit square and where it lands
+      const hh = H - 2 * M - GAP - LOW; card(M, M, W - 2 * M, hh); title(1, 'Unit square and its image', M + 18, M + 29);
+      const x0 = M + 2, x1 = W - M - 2, y0 = M + 54, y1 = M + hh - 12, cx = W / 2, below = p.map === 'shear' ? 0.55 : 1.42, above = p.map === 'shear' ? 1.4 : 1.42;
+      const u = Math.min((y1 - y0) / (below + above), (x1 - x0) / 5.5), cy = y0 + (y1 - y0) * above / (above + below), X = (x) => cx + u * x, Y = (y) => cy - u * y;
+      c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip();
+      for (let i = -8; i <= 8; i++) { c.fillStyle = i ? '#edf2f9' : '#c9d5e6'; const w = i ? 1 : 1.5; c.fillRect(X(i) - w / 2, y0, w, y1 - y0); c.fillRect(x0, Y(i) - w / 2, x1 - x0, w); }
+      text('x', x1 - 16, Y(0) + 15, 14, C.ink, 600, 'center'); text('y', X(0) - 13, y0 + 12, 14, C.ink, 600, 'center');
+      const path = (pts, close) => { c.beginPath(); pts.forEach(([x, y]) => c.lineTo(X(x), Y(y))); if (close) c.closePath(); };
+      // the line of a mirror or a projection
+      if (p.map === 'reflection' || p.map === 'projection') {
+        const q = (p.map === 'reflection' ? p.mirror : p.line) * RAD, L = 9; path([[-L * Math.cos(q), -L * Math.sin(q)], [L * Math.cos(q), L * Math.sin(q)]]); c.strokeStyle = '#7c8ba4'; c.lineWidth = 2; c.setLineDash([12, 5, 2, 5]); c.stroke(); c.setLineDash([]);
       }
-      if (p.map === 'shadow') {
-        const A = P(-0.9, -0.45), B = P(2.3, 1.15), Q = P(2, 1);
-        g.line(A[0], A[1], B[0], B[1], { color: 'neutral', width: 1.5, dash: [6, 5] });
-        g.dot(Q[0], Q[1], 3.5, 'neutral');
-        g.label('line through (2, 1)', Q[0] - 8, Q[1] - 8, { size: 13, color: 'inkMid', anchor: 'se' });
-        g.region('shadow line', box([A, B, [Q[0] - 145, Q[1] - 30]], 6));
-      }
-
-      // The unit tile before the map: dashed reference at every setting.
-      const U = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)];
-      g.path([...U, U[0]], { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.7 });
-      g.region('unit tile', box(U, 4));
-
-      // The moved tile: the parallelogram on the two columns.
-      const m = phys(p.map, p.howFar);
-      const c1 = [m.a, m.c], c2 = [m.b, m.d];
-      const O = P(0, 0), T1 = P(c1[0], c1[1]), T2 = P(c2[0], c2[1]);
-      const T = [O, T1, P(c1[0] + c2[0], c1[1] + c2[1]), T2];
-      g.polygon(T, { fill: g.rgba('neutral', 0.14) });
-      g.path([...T, T[0]], { color: 'ink', width: 2 });
-      g.region('moved tile', box(T, 6));
-
-      // The letter F, moved by the same matrix (an outline too, so a flat F still shows).
-      const Fp = F_SHAPE.map(([x, y]) => { const w = m.apply(x, y); return P(w[0], w[1]); });
-      g.polygon(Fp, { fill: 'inkMid' });
-      g.path([...Fp, Fp[0]], { color: 'inkMid', width: 1.5 });
-      g.region('letter F', box(Fp, 4));
-
-      // The two arrows from the origin: blue = image of (1, 0), teal = image of (0, 1).
-      g.arrow(O[0], O[1], T1[0], T1[1], { color: 'blue', width: 3, head: 10 });
-      g.arrow(O[0], O[1], T2[0], T2[1], { color: 'primary', width: 3, head: 10 });
-      g.dot(O[0], O[1], 3.5, 'ink');
-      g.region('origin', { x: O[0] - 8, y: O[1] - 8, w: 16, h: 16 });
-
-      // Still labels for the moving tips, each joined by a thin dotted leader.
-      const L = LBL[p.map] || LBL.lean;
-      const tipLabel = (spec, tip, text, color) => {
-        const [lx, ly, an] = spec;
-        const X = v.x(lx), Y = v.y(ly);
-        g.label(text, X, Y, { size: 13, color, anchor: an });
-        const sx = an === 'w' ? X - 5 : an === 'e' ? X + 5 : X;
-        const sy = an === 's' ? Y + 3 : Y;
-        const dx = tip[0] - sx, dy = tip[1] - sy, len = Math.hypot(dx, dy);
-        if (len > 16) g.line(sx, sy, tip[0] - (dx / len) * 8, tip[1] - (dy / len) * 8, { color: 'neutral', width: 1, dash: [2, 3] });
-        const tw = text.length * 7.2;
-        return an === 'w' ? { x: X, y: Y - 10, w: tw, h: 20 }
-             : an === 'e' ? { x: X - tw, y: Y - 10, w: tw, h: 20 }
-             : { x: X - tw / 2, y: Y - 20, w: tw, h: 20 };
+      const corners = [[0, 0], [1, 0], [1, 1], [0, 1]], m = at(p, st.sq), img = corners.map((v) => app(m, ...v));
+      path(img, true); c.fillStyle = 'rgba(134,164,251,.24)'; c.fill(); c.strokeStyle = '#a9bdf0'; c.lineWidth = DET[p.map] || st.sq < 1 ? 2 : 5; c.lineJoin = 'round'; c.stroke();
+      if (DET[p.map] || st.sq < 0.98) { path(FSHAPE.map((v) => app(m, ...v)), true); c.fillStyle = C.ink; c.fill(); }
+      path(corners, true); c.setLineDash([6, 6]); c.strokeStyle = '#8293ad'; c.lineWidth = 1.8; c.stroke(); c.setLineDash([]);
+      // the two arrows, each with the path its tip has taken
+      const A = app(at(p, st.a), 1, 0), Bv = app(at(p, st.b), 0, 1), trail = (e, t, col) => { c.beginPath(); for (let j = 0; j <= 60; j++) { const v = app(at(p, t * j / 60), ...e); c.lineTo(X(v[0]), Y(v[1])); } c.strokeStyle = col; c.globalAlpha = 0.45; c.lineWidth = 2; c.setLineDash([2, 5]); c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt'; c.setLineDash([]); c.globalAlpha = 1; };
+      trail([1, 0], st.a, C.hot); trail([0, 1], st.b, C.blue);
+      const flat = Math.abs(A[0] * Bv[1] - A[1] * Bv[0]) < 0.06, off = flat ? 5 : 0;
+      const arrow = (v, col, side) => {
+        const len = Math.hypot(...v) * u, q = Math.atan2(-v[1], v[0]), ox = -Math.sin(q) * side, oy = Math.cos(q) * side, bx = X(0) + ox, by = Y(0) + oy, ex = X(v[0]) + ox, ey = Y(v[1]) + oy;
+        if (len < 3) { c.beginPath(); c.arc(X(0) + side, Y(0), 6, 0, 7); c.fillStyle = col; c.fill(); return; }
+        const h = Math.min(17, len * 0.7), dx = Math.cos(q), dy = Math.sin(q);
+        c.beginPath(); c.moveTo(bx, by); c.lineTo(ex - dx * h * 0.8, ey - dy * h * 0.8); c.strokeStyle = col; c.lineWidth = 5; c.stroke();
+        c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex - dx * h - dy * h * 0.5, ey - dy * h + dx * h * 0.5); c.lineTo(ex - dx * h + dy * h * 0.5, ey - dy * h - dx * h * 0.5); c.closePath(); c.fillStyle = col; c.fill();
       };
-      const lb1 = tipLabel(L.c1, T1, 'where (1, 0) lands', 'blue');
-      const lb2 = tipLabel(L.c2, T2, 'where (0, 1) lands', 'primary');
-      g.region('blue arrow', unionBox(box([O, T1], 8), lb1));
-      g.region('teal arrow', unionBox(box([O, T2], 8), lb2));
-
-      // The matrix itself: first column blue, second teal, the same numbers as the tips.
-      g.path([[mx + 8, my], [mx, my], [mx, my + mh], [mx + 8, my + mh]], { color: 'ink', width: 1.5 });
-      g.path([[mx + mw - 8, my], [mx + mw, my], [mx + mw, my + mh], [mx + mw - 8, my + mh]], { color: 'ink', width: 1.5 });
-      const ex = [mx + 10 + colW / 2, mx + 10 + colW * 1.5];
-      const ey = [my + 4 + rowH / 2, my + 4 + rowH * 1.5];
-      const ent = { size: 16, anchor: 'c', font: 'mono', avoid: false, backing: true };
-      g.label(num(m.a), ex[0], ey[0], Object.assign({ color: 'blue' }, ent));
-      g.label(num(m.c), ex[0], ey[1], Object.assign({ color: 'blue' }, ent));
-      g.label(num(m.b), ex[1], ey[0], Object.assign({ color: 'primary' }, ent));
-      g.label(num(m.d), ex[1], ey[1], Object.assign({ color: 'primary' }, ent));
-      g.region('matrix', { x: mx - 6, y: my - 6, w: mw + 12, h: mh + 12 });
+      const along = A[0] * Bv[0] + A[1] * Bv[1] >= 0 ? 1 : -1;
+      arrow(Bv, C.blue, off * along); arrow(A, C.hot, -off);
+      c.restore();
+      // names: where the arrows start, then which column each has become
+      const tag = (t, x, y, col, al) => { c.font = '700 15px ' + FONT; const w = c.measureText(t).width, l = al === 'right' ? x - w : al === 'center' ? x - w / 2 : x; box(l - 5, y - 11, w + 10, 22, 7, 'rgba(255,255,255,.88)'); text(t, l, y + 1, 15, col, 700); };
+      const far = (v, a) => Math.hypot(v[0] - a[0], v[1] - a[1]);
+      const place = (v, t, col, side) => { if (Math.hypot(...v) < 0.03) { tag(t, X(0) - 12, Y(0) + 22, col, 'right'); return; } const q = Math.atan2(v[1], v[0]); let x = X(v[0]) + Math.cos(q) * 16, y = Y(v[1]) - Math.sin(q) * 20; if (flat) { const f = Math.cos(q) < -0.01 ? -1 : 1; x = X(v[0]) + Math.sin(q) * 50 * side * f; y = Y(v[1]) + Math.cos(q) * 27 * side * f; } tag(t, x, y, col, Math.cos(q) > 0.35 && !flat ? 'left' : Math.cos(q) < -0.35 && !flat ? 'right' : 'center'); };
+      const endA = st.a >= 1, endB = st.b >= 1;
+      if (!endA || far(A, [1, 0]) > 0.02) tag('(1, 0)', X(1), Y(0) + 20, endA ? C.mid : C.hot, 'center'); 
+      if (!endB || far(Bv, [0, 1]) > 0.02) tag('(0, 1)', X(0) - 14, Y(1), endB ? C.mid : C.blue, 'right');
+      if (endA) place(A, 'column 1', C.hot, -1); if (endB) place(Bv, 'column 2', C.blue, 1);
+      // key
+      let kx = W - M - 18; const item = (t, dash, col) => { c.font = '600 13px ' + FONT; kx -= c.measureText(t).width; text(t, kx, M + 30, 13, C.ink, 600); kx -= 36; c.beginPath(); c.moveTo(kx, M + 29); c.lineTo(kx + 28, M + 29); c.setLineDash(dash); c.strokeStyle = col; c.lineWidth = 2; c.stroke(); c.setLineDash([]); kx -= 18; };
+      if (p.map === 'reflection') item('mirror line', [12, 4, 2, 4], '#7c8ba4'); if (p.map === 'projection') item('line projected onto', [12, 4, 2, 4], '#7c8ba4');
+      item('before', [5, 5], '#8293ad');
+      g.region('unit square and its image', { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+      // 2. the matrix: a column is written when its arrow has landed
+      const ty = M + hh + GAP, aw = Math.round((W - 2 * M - GAP) * 0.5), r1 = ty + 69, r2 = ty + 106, my = (r1 + r2) / 2; card(M, ty, aw, LOW); title(2, 'Matrix', M + 18, ty + 28);
+      const mid = M + aw / 2 + 50, cxs = [mid - 72, mid + 72], bw = 150;
+      c.strokeStyle = C.ink; c.lineWidth = 2.5; for (const k of [-1, 1]) { const x = mid + k * bw; c.beginPath(); c.moveTo(x - k * 9, r1 - 22); c.lineTo(x, r1 - 22); c.lineTo(x, r2 + 22); c.lineTo(x - k * 9, r2 + 22); c.stroke(); }
+      const cols = [[[fin[0], fin[2]], st.a >= 1, st.fa, C.hot, C.hotTint, '(1, 0) lands here', A], [[fin[1], fin[3]], st.b >= 1, st.fb, C.blue, C.tint, '(0, 1) lands here', Bv]];
+      cols.forEach(([v, , f, col, tint, lab], j) => {
+        box(cxs[j] - 58, r1 - 19, 116, r2 - r1 + 38, 12, f >= 1 ? tint : C.track);
+        if (f >= 1) { text(num(v[0]), cxs[j], r1 + 1, 21, col, 700, 'center'); text(num(v[1]), cxs[j], r2 + 1, 21, col, 700, 'center'); }
+        text(lab, cxs[j], ty + LOW - 17, 13.5, C.mid, 500, 'center');
+      });
+      g.region('the matrix', { x: M, y: ty, w: aw, h: LOW });
+      // 3. what the determinant says about the image
+      const bx = M + aw + GAP, bwid = W - M - bx, det = DET[p.map]; card(bx, ty, bwid, LOW); title(3, 'Determinant', bx + 18, ty + 28);
+      box(bx + 18, my - 37, 104, 74, 14, C.track);
+      if (st.det) {
+        text(num(det).replace('.00', ''), bx + 70, my + 2, 34, C.ink, 700, 'center');
+        const rows = { rotation: ['area stays 1', 'F not mirrored', 'can be undone'], reflection: ['area stays 1', 'F mirrored, so the sign is minus', 'can be undone'], projection: ['area becomes 0', 'flattened onto the line', 'cannot be undone'] }; rows.shear = rows.rotation;
+        rows[p.map].forEach((t, i) => text(t, bx + 142, my + (i - 1) * 27, 15.5, C.ink, 600));
+      }
+      g.region('the determinant', { x: bx, y: ty, w: bwid, h: LOW });
+      // the landing point travels from the arrow's tip into its column
+      cols.forEach(([v, , f, col, , , tip], j) => {
+        if (f <= 0 || f >= 1) return; const e = ease((f - 0.15) / 0.85), xs = X(tip[0]), ys = Y(tip[1]), x = xs + (cxs[j] - xs) * e, y = ys + (my - ys) * e;
+        lifted(16, 6, 0.3, () => box(x - 62, y - 19, 124, 38, 13, '#fff')); text('(' + num(v[0]) + ', ' + num(v[1]) + ')', x, y + 1.5, 17, col, 700, 'center');
+      });
+      c.restore();
     },
   },
 });</script>
@@ -6010,20 +5967,32 @@ const cgSteps = [
   {
     sel: "#box-map",
     mode: "hide",
-    title: "Which map",
-    text: "Picks the map: a quarter turn, a flip over y = x, a lean, or a shadow on"
+    title: "Transformation",
+    text: "Picks what the matrix does to the plane."
   },
   {
-    sel: "#box-howFar",
+    sel: "#box-turn",
     mode: "hide",
-    title: "How far",
-    text: "Moves the tile from untouched at 0 to the full map at 1."
+    title: "Rotation angle",
+    text: "Turns the plane about the origin, counterclockwise from its start."
   },
   {
-    sel: "#panel-readouts",
+    sel: "#box-mirror",
     mode: "hide",
-    title: "Readouts",
-    text: "Live values: Where (1, 0) lands, Where (0, 1) lands."
+    title: "Angle of the mirror line",
+    text: "Direction of the mirror, measured from the horizontal axis."
+  },
+  {
+    sel: "#box-k",
+    mode: "hide",
+    title: "Shear factor",
+    text: "Sets how far a point at height 1 slides sideways."
+  },
+  {
+    sel: "#box-line",
+    mode: "hide",
+    title: "Angle of the line",
+    text: "Direction of the line, measured from the horizontal axis."
   },
   {
     sel: null,
@@ -6224,9 +6193,8 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets the lean to its full slide.", scene: {"map":"lean","howFar":1}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
-};
-window.__giSpots = [{"target":"scene","region":"matrix","label":"the map's matrix"},null,{"target":"scene","region":"moved tile","label":"the moved tile"},{"target":"scene","region":"moved tile","label":"flat on y = x"},null,{"target":"scene","region":"matrix","label":"blue and teal columns"},{"target":"scene","region":"moved tile","label":"the flattened tile"},{"target":"scene","region":"blue arrow","label":"the first column"}];</script>
+  "see1": { msg: "Flips the square over the line y = x.", scene: {"map":"reflection","mirror":45}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+};</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6456,7 +6424,7 @@ window.__giSpots = [{"target":"scene","region":"matrix","label":"the map's matri
     var html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
       +'<meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>The Physics — '+SIMTITLE+'</title>'
-      +'<link rel="stylesheet" href="about:blank"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
+      +'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
       +'<style>'+SHEET_CSS+'</style></head><body><main>'
       +'<div class="hd"><h1>The Physics<small>'+SIMTITLE+' · saved '+d+'</small></h1>'
       +'<button id="theme" title="Switch light / dark">☾</button></div>'
@@ -6785,8 +6753,8 @@ window.__giSpots = [{"target":"scene","region":"matrix","label":"the map's matri
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to matrices move a tile.',
-'A matrix moves a square tile painted with an F. Can you see what it does just from its four numbers?',    'Choose how you would like to begin.',
+'Welcome to 2 × 2 matrices.',
+'What a 2 × 2 matrix does to the unit square.',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7350,23 +7318,7 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler):hover{background-color:#edf1fc !important;}
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
-<style id="sb-sheet-head">
-/* The Physics sheet header (2026-10-13, owner): ONE line — the sim's short title, "Learn this with the AI tutor"
-   (the tutor link, moved here from the top bar), the icon-only download and ✕. Installed by tools/ux.py sheet_header(). */
-html body #phys-backdrop .phys-head{display:flex;align-items:center;gap:12px;padding:20px 24px 14px;min-height:0;}
-html body #phys-backdrop .phys-head .phys-title{flex:1 1 auto;min-width:0;display:flex;align-items:center;}
-html body #phys-backdrop .phys-head .phys-title-row{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0;}
-html body #phys-backdrop .phys-head .phys-title-row h2{font-size:24px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* the tutor pill: the same look the "Teach me" pill had in the top bar */
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;text-decoration:none;cursor:pointer;
-  white-space:nowrap;background:#fff;color:rgb(47,85,204);border:1px solid rgb(65,105,225);border-radius:999px;box-shadow:none;box-sizing:border-box;
-  font-family:DMSansUser,"DM Sans",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:13px;font-weight:600;letter-spacing:normal;
-  padding:0 10px;height:36px;}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor:hover{filter:brightness(.97);}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor .ask-euler-icon{color:rgb(65,105,225);}
-/* the download: icon only (the Chrome PDF viewer's glyph), in the design system's own round chip */
-html body #phys-backdrop #phys-download.phys-icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px;}
-html body #phys-backdrop #phys-download.phys-icon-btn:hover{filter:brightness(.95);}
-</style>
+<style>#panel-readouts{display:none !important}</style>
+<script>addEventListener('load',()=>setTimeout(()=>document.getElementById('panel-readouts')?.classList.remove('collapsed'),0))</script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="gi-off" data-theme="light" data-fsim-shared="fonts-dmsans-jbmono.v1 hide-tab.v1 ask-euler.v1">
-<head><meta charset="UTF-8">
+<head>
 <!-- FERMI-SIM CSS v1.3.6 BEGIN · design-system/fermi-sim-css · generated, do not edit -->
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script id="fermi-sim-loader">(function(d){var done=0,t;function use(m){if(done)return;done=1;clearTimeout(t);d.documentElement.setAttribute('data-fermi-css',m);if(m!=='cdn'){var s=d.getElementById('fermi-sim-inline');['','-2'].forEach(function(k){var s=d.getElementById('fermi-sim-inline'+k);if(s)s.media='all';var l=d.getElementById('fermi-sim-css'+k);if(l&&l.parentNode)l.parentNode.removeChild(l);});}}window.__fermiCss=use;t=setTimeout(function(){use('inline');},3000);})(document);</script>
 <style id="fermi-sim-inline" media="not all">
 /*! fermi-sim.css v1.3.6 · Fermi simulation design system
@@ -1043,9 +1043,9 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 <link id="fermi-sim-css" rel="stylesheet" href="https://d6jsp0m3kqowo.cloudfront.net/fermi-sim/v1/fermi-sim.css" crossorigin="anonymous" onload="__fermiCss('cdn')" onerror="__fermiCss('inline')">
 <!-- FERMI-SIM CSS v1.3.6 END -->
 
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building a Square Wave</title>
+<title>Fourier Series</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: adding sine waves of odd frequency to build the square wave's Fourier series</h2>
+        <h2>About: how a sum of sine waves approaches a repeating shape</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>One period, x from −π to π. The grey dashed line is the square wave: −1 on the left half, +1 on the right half. The thin blue curves are the single waves (4/π) sin((2k − 1)x)/(2k − 1); the newest is drawn a little stronger. The thick orange curve is their sum.</dd>
-  <dt>Controls</dt><dd>Number of terms sets how many sine waves are added, from 1 to 50. The figure redraws at once.</dd>
-  <dt>Measured</dt><dd>Sum at the top's middle is the sum at x = π/2, (4/π)(1 − 1/3 + 1/5 − … ± 1/(2N − 1)). Highest point of the sum is its value at x = π/(2N), where its slope first falls to zero. All exact.</dd>
+  <dt>On screen</dt><dd>The Fourier components, and below them their sum beside the target wave.</dd>
+  <dt>Controls</dt><dd>Pick the target wave and the number of components.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,50 +1839,41 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Building a Square Wave</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
-      <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
+      <div class="phys-title">
+        <h2>The Physics</h2>
+        <p class="phys-kicker" id="phys-kicker">What this sim shows, the physics behind it, and every control</p>
+      </div>
+      <button id="phys-download" class="shell-btn primary" title="Save this sheet as a standalone page — print to PDF from inside it">⬇ Download sheet</button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
     <div class="phys-body">
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">Thin sine waves, each faster and smaller than the last, are added one by one against a dashed square wave. The sim shows what their sum looks like as the count of waves changes.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the sum at the middle of each top depends on the number of waves</li><li>How the steepness of the sum at x = 0 depends on the number of waves</li><li>How the sum behaves just beside the jump</li><li>Why the waves have odd frequencies and heights falling as one over the frequency</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Grey dashed line</b> the square wave: −1 on the left half, +1 on the right half</li><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Thin blue curves</b> the single sine waves being added; the newest is a little stronger</li><li><span class="ps-chip" style="border-color:#c97a00"></span><b>Thick orange curve</b> the sum of all the blue waves</li></ul></div></div>
+<p class="lede">A repeating shape can be built by adding sine waves of the right heights.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>Waves add up to a shape</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#2f5bea"></span><b>Blue</b> what has been added so far</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Number of terms</b></td><td>Sets how many sine waves are added, 1 to 50; each step adds one faster, smaller wave.</td><td>1 to 50<br><small>opens at 3</small></td><td><button type="button" class="ps-loc" data-locate="#box-nTerms" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Sum at the top's middle.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Target wave</b></td><td>Picks the periodic wave that the sum of sine waves approximates.</td><td>Square / Sawtooth / Triangle<br><small>opens on Square</small></td><td><button type="button" class="ps-loc" data-locate="#box-shape" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Number of components</b></td><td>Sets how many sine waves are summed, starting from the lowest frequency.</td><td>1 to 30<br><small>opens at 3</small></td><td><button type="button" class="ps-loc" data-locate="#box-waves" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Sum to a square">
-<div class="ps-h"><span class="ps-no">03</span><h3>Smooth waves close in on a jump, with an overshoot that stays</h3></div>
-<p class="ps-p">The square wave's Fourier series has only sines of odd frequency, with heights 4/(nπ). Wave k has frequency 2k − 1, so each new wave is faster and smaller than the last.</p>
-<p class="ps-p">At x = π/2 the sum is 4/π times Leibniz's series 1 − 1/3 + 1/5 − …, which hops across 1 and closes in on it: the tops flatten. At x = 0 every sine is zero, so every sum passes through 0, the middle of the jump, with slope 4N/π, which grows without limit.</p>
-<p class="ps-p">Beside the jump the sum's highest point sits at x = π/(2N). It slides in towards the jump, but its height levels off near 1.179, about 9% of the jump of 2 above the top. This is the Gibbs phenomenon. At any fixed x away from the jump, the sum still settles on the square wave.</p>
-<div class="board"><div class="ps-eq" data-tex="S_N(x)=\frac{4}{\pi}\sum_{k=1}^{N}\frac{\sin\big((2k-1)x\big)}{2k-1}" data-display></div><div class="cap">The sum of the first N waves.</div></div>
-<div class="board"><div class="ps-eq" data-tex="S_N\!\left(\tfrac{\pi}{2}\right)=\frac{4}{\pi}\Big(1-\tfrac13+\tfrac15-\cdots\pm\tfrac{1}{2N-1}\Big)\to 1" data-display></div><div class="cap">At the middle of the top the sum closes in on 1.</div></div>
-<div class="board"><div class="ps-eq" data-tex="S_N'(0)=\frac{4N}{\pi},\qquad \max S_N = S_N\!\left(\tfrac{\pi}{2N}\right)\to 1.179" data-display></div><div class="cap">The crossing steepens without limit; the peak beside the jump does not shrink.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Adds all fifty waves.<span class="ps-watch">Watch for: the orange sum lying on the dashed line everywhere except a narrow spike beside each jump.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Highest point of the sum=#ro-peak|Sum at the top's middle=#ro-mid">▶ Show me in the sim</button></div>
-</section>
-<section class="ps-sec" data-short="Where it matters">
-<div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>A synthesiser's square-wave tone is the same odd harmonics 1, 3, 5, … at heights 1, 1/3, 1/5, …</li><li>Ringing beside sharp edges in MRI images and in low-pass filtered signals is this overshoot, called Gibbs ringing.</li></ul>
+<section class="ps-sec" data-short="Waves add up to a ">
+<div class="ps-h"><span class="ps-no">03</span><h3>Waves add up to a shape</h3></div>
+<p class="ps-p">Each wave fits a whole number of cycles into one repeat of the shape. Its height is fixed by the shape. The more waves are added, the closer the sum comes, except for a small overshoot beside each jump.</p>
+<div class="board"><div class="ps-eq" data-tex="f(x)=\frac{4}{\pi}\left(\sin x+\frac{\sin 3x}{3}+\frac{\sin 5x}{5}+\cdots\right)" data-display></div><div class="cap">The square wave.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Adds fifteen waves.<span class="ps-watch">Watch for: the blue line flattening.</span></div><button type="button" class="shell-btn seesim" data-show="see1">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Summary">
-<div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Smooth sines of odd frequency, with heights 4/(nπ), add up to a square wave; only an overshoot beside the jump never leaves.</div>
-<ul class="pts"><li>Every sum passes through 0 at the jump, with slope 4N/π.</li><li>At x = π/2 the sum is 4/π times Leibniz's series and tends to 1.</li><li>The peak beside the jump moves in to x = π/(2N) and levels off near 1.179.</li></ul>
-<h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“Smooth waves can only add up to a smooth, rounded curve.”</span>Each sum is smooth, but its slope at x = 0 grows as 4N/π, so the sums close in on a jump.</li><li><span>“Adding more terms removes the overshoot beside the jump.”</span>The peak squeezes towards the jump, but its height levels off at about 9% of the jump.</li></ul>
-<h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Step the number of terms from 1 to 6 and watch the sum at the top's middle hop across 1.</li><li>Compare the spike beside the jump at 10 and at 50 terms.</li></ul>
+<div class="ps-h"><span class="ps-no">04</span><h3>Summary</h3></div>
+<div class="ps-key"><b>In one line.</b> Enough waves build almost any repeating shape.</div>
+<ul class="pts"><li>Enough waves build almost any repeating shape.</li></ul>
 </section>
 </article>
     </div>
@@ -1902,25 +1892,31 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Building a Square Wave</div>
-    <div class="shell-group" hidden>
-      
+    <div class="shell-title">Fourier Series</div>
+    <div class="shell-group">
+      <a id="ask-euler" class="ask-euler-btn" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Learn this with the AI tutor (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Teach me</span></a>
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
     </div>
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
+        <label style="font-size:11px;">Speed</label>
+        <select id="shell-speed" class="shell-select">
+          <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option>
+          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+        </select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
+        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-scene">
-  <div class="plot-title">Sine waves and their sum<span class="plot-inline">S<sub>N</sub>(x) against x</span></div>
-  <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
+<div class="plot-box" id="panel-main">
+  <div class="plot-title">Fourier Series</div>
+  <div class="kit-stage" id="stage-main"><canvas id="main"></canvas></div>
 </div>
 
 
@@ -1932,22 +1928,19 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div id="aside-controls" class="aside-zone"><div class="shell-panel" id="panel-controls">
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
-<div class="ctrl-box ctrl-box--slider" id="box-nTerms">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Number of terms</span><span class="slider-val" id="p-nTerms-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-nTerms" min="1" max="50" step="1" value="3" aria-label="Number of terms"></div>
-  <div class="control-range"><span id="p-nTerms-min">1</span><span id="p-nTerms-max">50</span></div>
+<div class="ctrl-box" id="box-shape">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Target wave</span></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Target wave" data-kit-seg="shape"><button type="button" class="kit-seg-btn active" id="p-shape--square" aria-label="Target wave: Square" data-value="square" role="radio" aria-checked="true">Square</button><button type="button" class="kit-seg-btn" id="p-shape--saw" aria-label="Target wave: Sawtooth" data-value="saw" role="radio" aria-checked="false">Sawtooth</button><button type="button" class="kit-seg-btn" id="p-shape--triangle" aria-label="Target wave: Triangle" data-value="triangle" role="radio" aria-checked="false">Triangle</button></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-waves">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Number of components</span><span class="slider-val" id="p-waves-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-waves" min="1" max="30" step="1" value="3" aria-label="Number of components"></div>
+  <div class="control-range"><span id="p-waves-min">1</span><span id="p-waves-max">30</span></div>
 </div>
 
 
 
 </div>
-</div>
-<div class="shell-panel" id="panel-readouts">
-<div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
-<div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-mid"><span class="stat-label"><span>Sum at the top's middle</span></span><span class="stat-value highlight" id="ro-mid">—</span></div>
-<div class="stat-row" id="row-peak"><span class="stat-label"><span>Highest point of the sum</span></span><span class="stat-value" id="ro-peak">—</span></div>
-</div></div>
 </div></div>
 
   </aside>
@@ -5461,125 +5454,107 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Building a Square Wave","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"nTerms","type":"slider","label":"Number of terms","quantity":"Number of terms","min":1,"max":50,"step":1,"default":3,"decimals":0,"unit":"","help":"Sets how many sine waves are added, 1 to 50; each step adds one faster, smaller wave.","group":"The sum","info":"Sets how many sine waves are added","domId":"p-nTerms"}],"readouts":[{"id":"mid","label":"Sum at the top's middle","key":"sumAtHalfPi","decimals":3,"unit":"","highlight":true,"domId":"ro-mid","rowId":"row-mid"},{"id":"peak","label":"Highest point of the sum","key":"peakHeight","decimals":2,"unit":"","from":5,"domId":"ro-peak","rowId":"row-peak"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"nTerms":3}},{"set":{"nTerms":3}},{"set":{"nTerms":1},"try":["nTerms"]},{"set":{"nTerms":10}},{"set":{"nTerms":3}},{"set":{"nTerms":3},"try":["nTerms"]},{"set":{"nTerms":50}},{"set":{"nTerms":50}}],"audit":null,"tutor":[{"id":"peakMark","type":"toggle","default":false,"what":"Marks the sum's highest point beside the jump, with its value"},{"id":"midMark","type":"toggle","default":false,"what":"Marks the sum at x = π/2, with its value"}],"keep":{"canvas":"scene","readouts":["peak"]},"parts":[{"name":"target square wave","label":"target square wave","what":"Grey dashed line at minus one left of zero and plus one right of zero; the shape being built."},{"name":"sum of the waves","label":"their sum","what":"Thick orange curve: all the chosen sine waves added together point by point, the partial sum."},{"name":"single waves","label":"single waves","what":"Thin faint blue curves, each one sine wave with odd frequency and height shrinking as one over frequency."},{"name":"newest wave","label":"newest wave","what":"The most recently added blue sine wave, drawn slightly stronger; the fastest and smallest wave in the sum."},{"name":"jump at zero","label":"jump at zero","what":"The middle of the picture at x equals zero, where the square wave leaps from minus one to plus one."},{"name":"middle of the top","label":"middle of the top","what":"The point at x equals pi over two, centre of the flat top, where the sum is compared with one."},{"name":"overshoot beside the jump","label":"overshoot spike","what":"The narrow spike where the orange sum pokes above the flat top just beside the jump."}],"state":[{"key":"nTerms","meaning":"number of sine waves added together","unit":""},{"key":"sumAtHalfPi","meaning":"height of the sum at the middle of the top, x = π/2","unit":""},{"key":"slopeAtZero","meaning":"steepness of the sum as it crosses zero at the jump","unit":""},{"key":"peakX","meaning":"horizontal position of the sum's highest point","unit":""},{"key":"peakHeight","meaning":"highest value the sum reaches","unit":""},{"key":"overshoot","meaning":"how far the sum's peak rises above the flat top at 1","unit":""},{"key":"overshootShareOfJump","meaning":"overshoot as a fraction of the full jump height of 2","unit":""},{"key":"newestFreq","meaning":"frequency of the newest added wave (an odd number)","unit":""},{"key":"newestHeight","meaning":"height (amplitude) of the newest added wave","unit":""},{"key":"topError","meaning":"gap between the sum and 1 at the middle of the top","unit":""},{"key":"sumAtZero","meaning":"value of the sum at x = 0, the midpoint of the jump","unit":""}]};
-// The square wave's Fourier series, exactly: S_N(x) = (4/π) Σ_{k=1}^{N} sin((2k−1)x)/(2k−1).
-const PI = Math.PI, C = 4 / PI;
-const term = (k, x) => { const m = 2 * k - 1; return C * Math.sin(m * x) / m; };
-function partial(N, x) { let s = 0; for (let k = 1; k <= N; k++) { const m = 2 * k - 1; s += Math.sin(m * x) / m; } return C * s; }
-
-// Every number the readouts, the lesson and the painter use, from one place (cached by N).
-const CACHE = new Map();
-function phys(Nraw) {
-  const N = Math.max(1, Math.min(50, Math.round(Nraw)));
-  if (CACHE.has(N)) return CACHE.get(N);
-  let leib = 0; for (let k = 1; k <= N; k++) leib += (k % 2 ? 1 : -1) / (2 * k - 1);
-  const peakX = PI / (2 * N);                     // S_N'(x) = (2/π) sin(2Nx)/sin x: first zero at π/(2N)
-  const peakHeight = partial(N, peakX);
-  let topError = 0;                                // largest |S_N − 1| on the middle of the top, [π/4, 3π/4]
-  for (let i = 0; i <= 400; i++) { const x = PI / 4 + (PI / 2) * i / 400; topError = Math.max(topError, Math.abs(partial(N, x) - 1)); }
-  const r = {
-    nTerms: N,
-    sumAtHalfPi: C * leib,
-    slopeAtZero: C * N,                            // S_N'(0) = (4/π) Σ 1 = 4N/π
-    peakX, peakHeight,
-    overshoot: peakHeight - 1,
-    overshootShareOfJump: (peakHeight - 1) / 2,
-    newestFreq: 2 * N - 1,
-    newestHeight: C / (2 * N - 1),
-    topError,
-    sumAtZero: 0,
+window.__SIM_MANIFEST = {"title":"Fourier Series","time":{"mode":"continuous","timeless":false,"autoplay":true,"onParamChange":"play"},"params":[{"id":"shape","type":"segmented","label":"Target wave","options":[{"value":"square","label":"Square"},{"value":"saw","label":"Sawtooth"},{"value":"triangle","label":"Triangle"}],"default":"square","group":"Target","help":"Picks the periodic wave that the sum of sine waves approximates.","domId":"p-shape"},{"id":"waves","type":"slider","label":"Number of components","quantity":"Number of components","min":1,"max":30,"step":1,"default":3,"decimals":0,"unit":"","group":"Components","help":"Sets how many sine waves are summed, starting from the lowest frequency.","domId":"p-waves"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+// ---- the look: white cards on a soft ground, in the control panel's own style ----
+const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
+            blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
+const FONT = 'DMSansUser,"DM Sans",Inter,system-ui,sans-serif';
+function pen(c) {
+  const text = (t, x, y, size, color, weight, align) => {
+    c.font = (weight || 500) + ' ' + size + 'px ' + FONT; c.fillStyle = color; c.textAlign = align || 'left'; c.textBaseline = 'middle';
+    c.fillText(String(t), x, y); return c.measureText(String(t)).width;
   };
-  CACHE.set(N, r);
-  return r;
+  const box = (x, y, w, h, r, fill, stroke, lw) => {
+    c.beginPath(); c.roundRect(x, y, Math.max(0, w), Math.max(0, h), r);
+    if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+  };
+  const lifted = (blur, dy, a, f) => { c.save(); c.shadowColor = 'rgba(31,56,110,' + a + ')'; c.shadowBlur = blur; c.shadowOffsetY = dy; f(); c.restore(); };
+  const fade = (y0, y1, a, b) => { const q = c.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, a); q.addColorStop(1, b); return q; };
+  const card = (x, y, w, h) => { lifted(22, 6, 0.09, () => box(x, y, w, h, 18, C.card)); box(x + 0.5, y + 0.5, w - 1, h - 1, 18, null, C.line); };
+  const title = (num, t, x, y, sub) => {
+    box(x, y - 12, 24, 24, 8, C.tint); text(num, x + 12, y + 1, 13, C.blue, 700, 'center');
+    const w = text(t, x + 34, y + 1, 17, C.ink, 700); if (sub) text(sub, x + 34 + w + 10, y + 1.5, 14.5, C.mid, 500); return x + 34 + w;
+  };
+  // one die: a face with its number; `live` = the die that has just landed
+  const die = (cx, cy, z, v, live, turn, grow) => {
+    c.save(); c.translate(cx, cy); c.rotate(turn || 0); c.scale(grow || 1, grow || 1);
+    lifted(z * 0.22, z * 0.08, 0.2, () => box(-z / 2, -z / 2, z, z, z * 0.26, fade(-z / 2, z / 2, live ? C.hotLo : '#ffffff', live ? C.hot : '#e9effa')));
+    if (!live) box(-z / 2 + 0.5, -z / 2 + 0.5, z - 1, z - 1, z * 0.26, null, '#d3deee');
+    text(v, 0, z * 0.04, Math.max(12, z * 0.46), live ? '#fff' : C.ink, 700, 'center'); c.restore();
+  };
+  // the name of a graph's vertical axis, written along it
+  const side = (t, x, y) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); text(t, 0, 0, 13.5, C.ink, 600, 'center'); c.restore(); };
+  return { text, box, lifted, fade, card, title, die, side };
 }
 
-const TICKS = { '-2': '−π', '-1': '−π/2', '0': '0', '1': 'π/2', '2': 'π' };
-const fmtPi = (x) => TICKS[String(Math.round(x / (PI / 2)))] || '';
-
+// Exact partial sums. Each shape runs from -1 to 1 and starts at 0; x is counted in repeats.
+const TAU = 2 * Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const SHAPES = {
+  square: { name: 'square wave', k: (i) => 2 * i - 1, b: (k) => 4 / (Math.PI * k), f: (u) => (u < 0.5 ? 1 : -1), pts: [[0, 0], [0, 1], [0.5, 1], [0.5, -1], [1, -1], [1, 0]] },
+  saw: { name: 'sawtooth', k: (i) => i, b: (k) => 2 / (Math.PI * k) * (k % 2 ? 1 : -1), f: (u) => (u < 0.5 ? 2 * u : 2 * u - 2), pts: [[0, 0], [0.5, 1], [0.5, -1], [1, 0]] },
+  triangle: { name: 'triangle wave', k: (i) => 2 * i - 1, b: (k) => 8 / (Math.PI * Math.PI * k * k) * (((k - 1) / 2) % 2 ? -1 : 1), f: (u) => (u < 0.25 ? 4 * u : u < 0.75 ? 2 - 4 * u : 4 * u - 4), pts: [[0, 0], [0.25, 1], [0.75, -1], [1, 0]] },
+};
+const shapeOf = (p) => SHAPES[p.shape] || SHAPES.square, countOf = (p) => clamp(Math.round(p.waves), 1, 30);
+const wave = (F, i, x) => { const k = F.k(i); return F.b(k) * Math.sin(TAU * k * x); };
+function sum(F, n, x) { let y = 0; const m = Math.floor(n + 1e-9); for (let i = 1; i <= m; i++) y += wave(F, i, x); if (n - m > 1e-6) y += (n - m) * wave(F, m + 1, x); return y; }
+const CACHE = {};
+function measure(p) {
+  const F = shapeOf(p), n = countOf(p), key = p.shape + n; if (CACHE[key]) return CACHE[key];
+  let gap = 0, top = -9; const M = 4000; for (let j = 0; j < M; j++) { const u = (j + 0.5) / M, y = sum(F, n, u); gap += Math.abs(y - F.f(u)) / M; top = Math.max(top, y); }
+  return (CACHE[key] = { gap, top });
+}
+// the exact term each tile draws, e.g. 0.42 sin 3x
+const term = (F, i) => { const k = F.k(i), b = F.b(k), a = Math.abs(b); return (b < 0 ? '−' : '') + (a >= 0.1 ? a.toFixed(2) : String(Number(a.toPrecision(2)))) + ' sin ' + (k === 1 ? '' : k) + 'x'; };
 Kit.sim({
-  state() { return { t: 0 }; },
-
-  onParam() { return 'restart'; },
-
-  derive(s, p) {
-    return Object.assign({}, phys(p.nTerms));
-  },
-
+  state(p) { return { t: 0, shown: countOf(p) }; },
+  advance(s, p, dt) { const d = dt * 2, goal = countOf(p), gap = goal - s.shown; s.t += d; if (gap) { const v = Math.max(1.4, Math.abs(gap) * 4) * d; s.shown = Math.abs(gap) <= v ? goal : s.shown + Math.sign(gap) * v; } },
+  onParam() { return 'keep'; },
+  derive(s, p) { const m = measure(p); return { gap: m.gap, highest: m.top, wavesShown: s.shown }; },
   paint: {
-    scene(g, s, p, q, kit) {
-      const N = Math.max(1, Math.min(50, Math.round(p.nTerms)));
-      const r = phys(N);
-      const tut = kit.tutor || {};
-      const rect = g.inset(null, 28, 72, 56, 120);
-      const v = g.view({ x0: -3.3, x1: 3.3, y0: -1.5, y1: 1.5 }, rect);
-
-      g.axes(v, {
-        x: { labels: [-PI, -PI / 2, 0, PI / 2, PI], format: fmtPi, title: 'x' },
-        y: { labels: [-1, 0, 1], format: (y) => (y < 0 ? '−1' : y > 0 ? '1' : '0'), title: 'y' },
-        frame: 'box',
+    main(g, s, p) {
+      const F = shapeOf(p), n = countOf(p), W = g.w, H = g.h, c = g.ctx, { text, box, card, title, side } = pen(c), M = 20, GAP = 14, TOP = H < 780 ? 176 : 196;
+      c.save(); g.rect(0, 0, W, H, { fill: C.ground });
+      const curve = (fn, x, w, y, amp, x1, steps, color, lw) => { c.beginPath(); for (let j = 0; j <= steps; j++) c.lineTo(x + w * j / steps, y - amp * fn(x1 * j / steps)); c.strokeStyle = color; c.lineWidth = lw; c.lineJoin = 'round'; c.stroke(); };
+      // 1. the waves, on one common scale
+      card(M, M, W - 2 * M, TOP); title(1, 'Fourier components', M + 18, M + 28);
+      const slots = 6, gap = 26, tw = (W - 2 * M - 36 - gap * (slots - 1)) / slots, ty = M + 52, th = TOP - 96;
+      const list = n <= 6 ? Array.from({ length: 6 }, (_, j) => (j < n ? j + 1 : 0)) : [1, 2, 3, 4, -1, n];
+      list.forEach((i, j) => {
+        const x = M + 18 + j * (tw + gap), my = ty + th / 2;
+        if (j && i !== 0) text('+', x - gap / 2, my + 1, 18, C.faint, 600, 'center');
+        if (i === 0) { c.setLineDash([4, 4]); box(x + 1, ty + 1, tw - 2, th - 2, 12, null, '#cfdaea', 1.4); c.setLineDash([]); return; }
+        if (i < 0) { text((n - 5) + ' more', x + tw / 2, my - 9, 16, C.ink, 700, 'center'); text('components', x + tw / 2, my + 11, 13, C.mid, 500, 'center'); return; }
+        const hot = i === n;
+        box(x, ty, tw, th, 12, hot ? C.hotTint : C.track); c.fillStyle = hot ? '#f9d3c0' : '#d9e2ef'; c.fillRect(x + 8, my, tw - 16, 1);
+        curve((u) => wave(F, i, u), x + 8, tw - 16, my, (th / 2 - 8) / 1.28, 1, 240, hot ? C.hot : C.blue, 2.4);
+        text(term(F, i), x + tw / 2, ty + th + 18, 14, hot ? C.hot : C.mid, 600, 'center');
       });
-      g.line(v.x(-3.3), v.y(0), v.x(3.3), v.y(0), { color: 'axis', width: 1, alpha: 0.55 });
-
-      // the parts: each wave thin and faint; they fade as their number grows
-      const aOld = Math.max(0.12, Math.min(0.45, 1.35 / N));
-      for (let k = 1; k < N; k++) {
-        g.plot(v, (x) => term(k, x), { x0: -PI, x1: PI, color: 'series1', width: 1, alpha: aOld, samplesPerPx: 3 });
+      g.region('Fourier components', { x: M, y: M, w: W - 2 * M, h: TOP });
+      // 2. added together
+      const hy = M + TOP + GAP, hh = H - M - hy; card(M, hy, W - 2 * M, hh); title(2, n === 1 ? 'First component only' : 'Sum of the first ' + n + ' components', M + 18, hy + 29);
+      const L = M + 58, R = W - M - 40, top = hy + 56, B = H - M - 40, mid = (top + B) / 2, amp = (B - top) / 2 / 1.34, REP = 2, X = (x) => L + (R - L) * x / REP, Y = (y) => mid - amp * y;
+      [1, 0, -1].forEach((y) => { c.fillStyle = y ? '#edf2f9' : '#c9d5e6'; c.fillRect(L, Y(y), R - L, y ? 1 : 1.5); text(y === -1 ? '−1' : y, L - 12, Y(y) + 1, 13, C.mid, 600, 'right'); });
+      ['0', 'π', '2π', '3π'].forEach((t, j) => text(t, X(j / 2), B + 18, 13, C.mid, 600, 'center'));
+      side('f(x)', M + 17, mid); text('x', R - 14, B + 18, 14, C.ink, 600, 'center');
+      const m = Math.max(0, Math.ceil(s.shown - 1e-9) - 1), steps = Math.round((R - L) * 1.5);
+      // orange: the change made by the newest wave
+      c.beginPath(); for (let j = 0; j <= steps; j++) c.lineTo(X(REP * j / steps), Y(sum(F, m, REP * j / steps))); for (let j = steps; j >= 0; j--) c.lineTo(X(REP * j / steps), Y(sum(F, s.shown, REP * j / steps)));
+      c.closePath(); c.fillStyle = 'rgba(242,98,46,.30)'; c.fill();
+      c.beginPath(); for (let r = 0; r < REP; r++) F.pts.forEach(([u, y]) => c.lineTo(X(r + u), Y(y))); c.setLineDash([7, 6]); c.strokeStyle = '#8293ad'; c.lineWidth = 2; c.stroke(); c.setLineDash([]);
+      curve((x) => sum(F, s.shown, x), L, R - L, mid, amp, REP, steps, C.blue, 3.2);
+      // key
+      let kx = W - M - 18; const item = (t, paint) => { c.font = '600 13px ' + FONT; const w = c.measureText(t).width; kx -= w; text(t, kx, hy + 30, 13, C.ink, 600); kx -= 30; paint(kx, hy + 29); kx -= 18; };
+      item('change from the last component', (x, y) => box(x, y - 6, 22, 12, 4, 'rgba(242,98,46,.40)'));
+      item('sum', (x, y) => box(x, y - 1.5, 22, 3.5, 2, C.blue));
+      item('target', (x, y) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 22, y); c.setLineDash([6, 4]); c.strokeStyle = '#8293ad'; c.lineWidth = 2; c.stroke(); c.setLineDash([]); });
+      // the overshoot beside a jump, marked where it happens (first jump down, at x = π)
+      if (p.shape !== 'triangle' && n >= 10 && s.shown === n) {
+        let ux = 0, uy = -9; for (let u = 0.3; u < 0.5; u += 0.0005) { const y = sum(F, n, u); if (y > uy) { uy = y; ux = u; } }
+        const px = X(ux), py = Y(uy); c.beginPath(); c.arc(px, py, 5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = C.ink; c.lineWidth = 2; c.stroke();
+        text('overshoot: ' + ((uy - F.f(ux)) * 50).toFixed(0) + '% of the jump', px + 14, py, 14, C.ink, 600);
       }
-      // the newest wave, a little stronger
-      g.plot(v, (x) => term(N, x), { x0: -PI, x1: PI, color: 'series1', width: N > 15 ? 1 : 1.5, alpha: Math.max(0.35, Math.min(0.8, 4 / N)), samplesPerPx: 3 });
-
-      // a kept run, at its true values, faint and dashed under the live sum
-      if (kit.kept && kit.kept.p && kit.kept.p.nTerms != null) {
-        const Nk = Math.max(1, Math.min(50, Math.round(kit.kept.p.nTerms)));
-        const ks = Object.assign({ color: 'neutral', width: 1.5, dash: [4, 4], alpha: 0.6 }, kit.keptStyle || {});
-        g.plot(v, (x) => partial(Nk, x), Object.assign({}, ks, { x0: -PI, x1: PI, samplesPerPx: 3 }));
-        if (g.drewKept) g.drewKept(v.rect);
-      }
-
-      // the whole: the sum
-      g.plot(v, (x) => partial(N, x), { x0: -PI, x1: PI, color: 'series2', width: 2.8, samplesPerPx: 4 });
-
-      // the fixed reference: the square wave, two flat pieces (no vertical join), drawn at every setting
-      const ref = { color: 'neutral', width: 1.5, dash: [6, 5], alpha: 0.75 };
-      g.line(v.x(-PI), v.y(-1), v.x(0), v.y(-1), ref);
-      g.line(v.x(0), v.y(1), v.x(PI), v.y(1), ref);
-
-      // labels: two still names with short dotted leaders; N is the only number
-      const xs = 2.25, ySum = partial(N, xs), yLab = 1.36;
-      g.line(v.x(xs), v.y(yLab) + 2, v.x(xs), v.y(ySum) - 5, { color: 'neutral', width: 1, dash: [2, 3] });
-      g.label('their sum', v.x(xs), v.y(yLab), { size: 13, color: 'series2', anchor: 's' });
-
-      const xw = -0.45, yTerm = term(N, xw), lx = -0.85, ly = 0.62;
-      g.line(v.x(lx), v.y(ly) + 3, v.x(xw), v.y(yTerm) - 4, { color: 'neutral', width: 1, dash: [2, 3] });
-      g.label(N === 1 ? '1 wave' : N + ' waves', v.x(lx), v.y(ly), { size: 13, color: 'series1', anchor: 's' });
-
-      // tutor-only marks (off for the student)
-      if (tut.midMark) {
-        g.dot(v.x(PI / 2), v.y(r.sumAtHalfPi), 5, 'series2');
-        g.label(kit.fmt(r.sumAtHalfPi, 3), v.x(PI / 2), v.y(Math.max(r.sumAtHalfPi, 1)) - 10, { size: 13, color: 'series2', anchor: 's', font: 'mono' });
-      }
-      if (tut.peakMark) {
-        g.dot(v.x(r.peakX), v.y(r.peakHeight), 5, 'series2');
-        g.label(kit.fmt(r.peakHeight, 3), v.x(r.peakX) + 10, v.y(r.peakHeight) - 8, { size: 13, color: 'series2', anchor: 'sw', font: 'mono' });
-      }
-
-      // named parts, every frame
-      g.region('target square wave', { x: v.x(-PI), y: v.y(1) - 10, w: v.x(PI) - v.x(-PI), h: v.y(-1) - v.y(1) + 20 });
-      {
-        const top = v.y(yLab) - 20, bot = v.y(ySum) + 10;
-        g.region('sum of the waves', { x: v.x(xs) - 46, y: top, w: 92, h: Math.max(30, bot - top) });
-      }
-      {
-        const x0 = v.x(lx) - 40, y0 = v.y(ly) - 22, x1 = v.x(xw) + 12, y1 = v.y(yTerm) + 10;
-        g.region('single waves', { x: Math.min(x0, x1), y: y0, w: Math.abs(x1 - x0), h: y1 - y0 });
-      }
-      {
-        const a = Math.max(r.newestHeight, 0.06);
-        g.region('newest wave', { x: v.x(-2.9), y: v.y(a) - 4, w: v.x(-1.3) - v.x(-2.9), h: v.y(-a) - v.y(a) + 8 });
-      }
-      g.region('jump at zero', { x: v.x(-0.25), y: v.y(1.25), w: v.x(0.25) - v.x(-0.25), h: v.y(-1.25) - v.y(1.25) });
-      g.region('middle of the top', { x: v.x(PI / 2) - 16, y: v.y(r.sumAtHalfPi) - 16, w: 32, h: 32 });
-      g.region('overshoot beside the jump', { x: Math.max(v.x(0) + 1, v.x(r.peakX) - 16), y: v.y(r.peakHeight) - 16, w: 32, h: 32 });
+      g.region('sum of the components', { x: L, y: top, w: R - L, h: B - top }); g.region('target shape', { x: L, y: Y(1), w: R - L, h: Y(-1) - Y(1) });
+      c.restore();
     },
   },
 });</script>
@@ -5691,7 +5666,6 @@ Kit.sim({
   // normalised text, so the recorder and the player must agree on it.
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
-.replace(/π/g,'pi')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
     .replace(/·/g,' ').replace(/—/g,', ')
@@ -5949,16 +5923,16 @@ const cgSteps = [
     text: "Returns every control to its starting value."
   },
   {
-    sel: "#box-nTerms",
+    sel: "#box-shape",
     mode: "hide",
-    title: "Number of terms",
-    text: "Sets how many sine waves are added, 1 to 50; each step adds one faster, smaller wave."
+    title: "Target wave",
+    text: "Picks the periodic wave that the sum of sine waves approximates."
   },
   {
-    sel: "#panel-readouts",
+    sel: "#box-waves",
     mode: "hide",
-    title: "Readouts",
-    text: "Live values: Sum at the top's middle."
+    title: "Number of components",
+    text: "Sets how many sine waves are summed, starting from the lowest frequency."
   },
   {
     sel: null,
@@ -6159,9 +6133,8 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Adds all fifty waves.", scene: {"nTerms":50}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
-};
-window.__giSpots = [{"target":"scene","region":"target square wave","label":"the target"},null,{"target":"scene","region":"newest wave","label":"the newest wave"},{"target":"scene","region":"middle of the top","label":"closing in on 1"},null,{"target":"scene","region":"overshoot beside the jump","label":"the bump"},{"target":"scene","region":"overshoot beside the jump","label":"Gibbs overshoot"},{"target":"scene","region":"sum of the waves","label":"the sum"}];</script>
+  "see1": { msg: "Adds fifteen waves.", scene: {"waves":15,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+};</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6391,7 +6364,7 @@ window.__giSpots = [{"target":"scene","region":"target square wave","label":"the
     var html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
       +'<meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>The Physics — '+SIMTITLE+'</title>'
-      +'<link rel="stylesheet" href="about:blank"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
+      +'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
       +'<style>'+SHEET_CSS+'</style></head><body><main>'
       +'<div class="hd"><h1>The Physics<small>'+SIMTITLE+' · saved '+d+'</small></h1>'
       +'<button id="theme" title="Switch light / dark">☾</button></div>'
@@ -6720,8 +6693,8 @@ window.__giSpots = [{"target":"scene","region":"target square wave","label":"the
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to building a square wave.',
-'We add up smooth sine waves, each one faster and smaller than the last. Can a pile of them ever make flat tops and a sudden jump?',    'Choose how you would like to begin.',
+'Welcome to fourier series.',
+'A periodic wave as a sum of sine waves.',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7285,23 +7258,7 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler):hover{background-color:#edf1fc !important;}
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
-<style id="sb-sheet-head">
-/* The Physics sheet header (2026-10-13, owner): ONE line — the sim's short title, "Learn this with the AI tutor"
-   (the tutor link, moved here from the top bar), the icon-only download and ✕. Installed by tools/ux.py sheet_header(). */
-html body #phys-backdrop .phys-head{display:flex;align-items:center;gap:12px;padding:20px 24px 14px;min-height:0;}
-html body #phys-backdrop .phys-head .phys-title{flex:1 1 auto;min-width:0;display:flex;align-items:center;}
-html body #phys-backdrop .phys-head .phys-title-row{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0;}
-html body #phys-backdrop .phys-head .phys-title-row h2{font-size:24px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* the tutor pill: the same look the "Teach me" pill had in the top bar */
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;text-decoration:none;cursor:pointer;
-  white-space:nowrap;background:#fff;color:rgb(47,85,204);border:1px solid rgb(65,105,225);border-radius:999px;box-shadow:none;box-sizing:border-box;
-  font-family:DMSansUser,"DM Sans",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:13px;font-weight:600;letter-spacing:normal;
-  padding:0 10px;height:36px;}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor:hover{filter:brightness(.97);}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor .ask-euler-icon{color:rgb(65,105,225);}
-/* the download: icon only (the Chrome PDF viewer's glyph), in the design system's own round chip */
-html body #phys-backdrop #phys-download.phys-icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px;}
-html body #phys-backdrop #phys-download.phys-icon-btn:hover{filter:brightness(.95);}
-</style>
+<style>#shell-speed{display:none !important}#shell-play{display:none !important}#panel-readouts{display:none !important}</style>
+<script>addEventListener('load',()=>setTimeout(()=>document.getElementById('panel-readouts')?.classList.remove('collapsed'),0))</script>
 </body>
 </html>

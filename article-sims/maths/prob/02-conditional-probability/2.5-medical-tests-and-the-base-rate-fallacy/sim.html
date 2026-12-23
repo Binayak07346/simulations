@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="gi-off" data-theme="light" data-fsim-shared="fonts-dmsans-jbmono.v1 hide-tab.v1 ask-euler.v1">
-<head><meta charset="UTF-8">
+<head>
 <!-- FERMI-SIM CSS v1.3.6 BEGIN · design-system/fermi-sim-css · generated, do not edit -->
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script id="fermi-sim-loader">(function(d){var done=0,t;function use(m){if(done)return;done=1;clearTimeout(t);d.documentElement.setAttribute('data-fermi-css',m);if(m!=='cdn'){var s=d.getElementById('fermi-sim-inline');['','-2'].forEach(function(k){var s=d.getElementById('fermi-sim-inline'+k);if(s)s.media='all';var l=d.getElementById('fermi-sim-css'+k);if(l&&l.parentNode)l.parentNode.removeChild(l);});}}window.__fermiCss=use;t=setTimeout(function(){use('inline');},3000);})(document);</script>
 <style id="fermi-sim-inline" media="not all">
 /*! fermi-sim.css v1.3.6 · Fermi simulation design system
@@ -1043,7 +1043,7 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 <link id="fermi-sim-css" rel="stylesheet" href="https://d6jsp0m3kqowo.cloudfront.net/fermi-sim/v1/fermi-sim.css" crossorigin="anonymous" onload="__fermiCss('cdn')" onerror="__fermiCss('inline')">
 <!-- FERMI-SIM CSS v1.3.6 END -->
 
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Base-Rate Fallacy</title>
 <meta name="sim-template" content="user-v2">
@@ -1823,14 +1823,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: the chance of disease after a positive test, counted in a crowd of 1,000 people</h2>
+        <h2>About: why most positive results for a rare disease come from healthy people</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>1,000 dots, one per person, in a grid 50 wide and 20 tall, filled column by column from the left: red dots are the sick people, dark grey dots are healthy people who test positive, pale grey dots are everyone else. A thin frame marked 'tested positive' surrounds every red and dark grey dot, and the line under it counts how many of those positives are sick.</dd>
-  <dt>Controls</dt><dd>People with disease sets how many of the 1,000 are sick, 1 to 300. False alarms sets the share of healthy people who test positive, 1% to 20%. Every drag redraws the crowd at once.</dd>
-  <dt>Measured</dt><dd>The test is taken to catch every sick person. False alarms are round(f/100 × (1000 − s)) whole people; the positives are the sick plus the false alarms, and the share is the sick count divided by the positives.</dd>
+  <dt>On screen</dt><dd>A crowd of 1,000 people, the ones who test positive gathered below, and the share of those who are sick.</dd>
+  <dt>Controls</dt><dd>Set how many people are sick and how often healthy people test positive. Play tests the crowd person by person.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,48 +1839,41 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Base-Rate Fallacy</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
-      <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
+      <div class="phys-title">
+        <h2>The Physics</h2>
+        <p class="phys-kicker" id="phys-kicker">What this sim shows, the physics behind it, and every control</p>
+      </div>
+      <button id="phys-download" class="shell-btn primary" title="Save this sheet as a standalone page — print to PDF from inside it">⬇ Download sheet</button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
     <div class="phys-body">
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">A test can catch every sick person and still give mostly false alarms. This sim counts the people in a crowd of 1,000 who test positive and asks how many of them are sick.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How the share of positives who are sick depends on how many people are sick to begin with</li><li>How the false-alarm rate sets the number of healthy people inside the positive group</li><li>Why counting people beats multiplying percentages for a question like this</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#dc2626"></span><b>Red dots</b> the people who have the disease; the test catches all of them</li><li><span class="ps-chip" style="border-color:#475569"></span><b>Dark grey dots</b> healthy people the test wrongly flags as positive</li><li><span class="ps-chip" style="border-color:#cbd5e1"></span><b>Pale grey dots</b> healthy people who test negative</li><li><span class="ps-chip" style="border-color:#0e7490"></span><b>Frame</b> everyone who tested positive, red and dark grey together</li></ul></div></div>
+<p class="lede">What a positive test means depends on how common the disease is.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>Count the people who test positive</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#2f5bea"></span><b>Blue</b> what has been added so far</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>People with disease</b></td><td>Sets how many of the 1,000 people have the disease, 1 to 300.</td><td>1 per 1,000 to 300 per 1,000<br><small>opens at 1 per 1,000</small></td><td><button type="button" class="ps-loc" data-locate="#box-sick" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>False alarms</b></td><td>Sets the share of healthy people the test wrongly flags, 1% to 20%.</td><td>1 % to 20 %<br><small>opens at 5 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-falseAlarm" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Healthy but positive.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Sick people in the 1,000</b></td><td>Sets how many have the disease; the test finds every one of them.</td><td>1 to 300<br><small>opens at 1</small></td><td><button type="button" class="ps-loc" data-locate="#box-sick" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Healthy who test positive</b></td><td>Sets the percentage of healthy people who test positive, rounded to whole people.</td><td>0 % to 20 %<br><small>opens at 5 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-fpr" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Count the frame">
-<div class="ps-h"><span class="ps-no">03</span><h3>The positives are the sick plus the false alarms</h3></div>
-<p class="ps-p">With s sick people in 1,000 and a test that catches all of them, the frame holds the s sick people and the false alarms, a share f of the 1000 − s healthy people.</p>
-<p class="ps-p">So the chance of disease after a positive result is s divided by s + f(1000 − s). When s is small, the false alarms from the huge healthy crowd outnumber the sick, so most positives are healthy even with a good test. Red reaches half the frame only when s is about equal to f(1000 − s): near 48 sick in 1,000 at 5% false alarms.</p>
-<div class="board"><div class="ps-eq" data-tex="P(D\mid T)=\frac{p}{p+f\,(1-p)}" data-display></div><div class="cap">With p = s/1000 the base rate, f the false-alarm rate, and a test that never misses.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets 48 sick people in 1,000 with 5% false alarms.<span class="ps-watch">Watch for: the frame: red and dark grey now fill it in equal numbers.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Healthy but positive=#ro-falsepos">▶ Show me in the sim</button></div>
-</section>
-<section class="ps-sec" data-short="Where it matters">
-<div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Screening mammograms: about 4 in 100 positive screens find a cancer, so a positive screen leads to more tests, not a diagnosis.</li><li>The 1978 Harvard question on a 1-in-1,000 disease and a 5% false-positive rate, answered 95% by many physicians.</li></ul>
+<section class="ps-sec" data-short="Count the people w">
+<div class="ps-h"><span class="ps-no">03</span><h3>Count the people who test positive</h3></div>
+<p class="ps-p">The test finds every sick person here. It is also positive for a small share of healthy people. When the disease is rare, that small share of a large group is more people than all the sick. Then most positive results come from healthy people.</p>
+<div class="board"><div class="ps-eq" data-tex="P(D\mid T)=\frac{P(D)\,P(T\mid D)}{P(D)\,P(T\mid D)+P(D^c)\,P(T\mid D^c)}" data-display></div><div class="cap">Bayes' rule: the chance of disease D after a positive test T.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Makes 48 people sick.<span class="ps-watch">Watch for: half of the positives turning orange.</span></div><button type="button" class="shell-btn seesim" data-show="see1">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Summary">
-<div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> A positive result's meaning depends on the base rate beside the false-alarm rate, not on the test alone.</div>
-<ul class="pts"><li>Positives are true positives plus false positives.</li><li>A rare disease makes the false positives outnumber the sick.</li><li>The same test means more in a crowd where the disease is common.</li></ul>
-<h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“A test with 5% false alarms is right 95% of the time about positives.”</span>95% is the share of healthy people who test negative; the share of positives who are sick also depends on the base rate.</li></ul>
-<h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Find the number of sick people at which half the frame is red.</li><li>Set 1 sick person and compare the frame at 1% and at 20% false alarms.</li></ul>
+<div class="ps-h"><span class="ps-no">04</span><h3>Summary</h3></div>
+<div class="ps-key"><b>In one line.</b> A positive test has to be weighed against how common the disease is.</div>
+<ul class="pts"><li>A positive test has to be weighed against how common the disease is.</li></ul>
 </section>
 </article>
     </div>
@@ -1901,24 +1893,27 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <header class="shell-header">
     <div class="shell-title">Base-Rate Fallacy</div>
-    <div class="shell-group" hidden>
-      
+    <div class="shell-group">
+      <a id="ask-euler" class="ask-euler-btn" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Learn this with the AI tutor (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Teach me</span></a>
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
     </div>
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
+        <label style="font-size:11px;">Speed</label>
+        <select id="shell-speed" class="shell-select"><option value="0.25">0.5×</option><option value="0.5" selected>1×</option><option value="1.0">2×</option><option value="2.0">4×</option></select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
+        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-crowd">
-  <div class="plot-title">Crowd of 1,000 people<span class="plot-inline">s sick, false alarms f of the healthy</span></div>
-  <div class="kit-stage" id="stage-crowd"><canvas id="crowd"></canvas></div>
+<div class="plot-box" id="panel-main">
+  <div class="plot-title">Base-Rate Fallacy</div>
+  <div class="kit-stage" id="stage-main"><canvas id="main"></canvas></div>
 </div>
 
 
@@ -1931,25 +1926,19 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box ctrl-box--slider" id="box-sick">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">People with disease</span><span class="slider-val" id="p-sick-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-sick" min="1" max="300" step="1" value="1" aria-label="People with disease"></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Sick people in the 1,000</span><span class="slider-val" id="p-sick-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-sick" min="1" max="300" step="1" value="1" aria-label="Sick people in the 1,000"></div>
   <div class="control-range"><span id="p-sick-min">1</span><span id="p-sick-max">300</span></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-falseAlarm">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">False alarms</span><span class="slider-val" id="p-falseAlarm-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-falseAlarm" min="1" max="20" step="1" value="5" aria-label="False alarms"></div>
-  <div class="control-range"><span id="p-falseAlarm-min">1</span><span id="p-falseAlarm-max">20</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-fpr">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Healthy who test positive</span><span class="slider-val" id="p-fpr-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-fpr" min="0" max="20" step="1" value="5" aria-label="Healthy who test positive"></div>
+  <div class="control-range"><span id="p-fpr-min">0</span><span id="p-fpr-max">20</span></div>
 </div>
 
 
 
 </div>
-</div>
-<div class="shell-panel" id="panel-readouts">
-<div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
-<div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-falsepos"><span class="stat-label"><span>Healthy but positive</span></span><span class="stat-value highlight" id="ro-falsepos">—</span></div>
-</div></div>
 </div></div>
 
   </aside>
@@ -5463,143 +5452,100 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Base-Rate Fallacy","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"sick","type":"slider","label":"People with disease","quantity":"number of sick people in the crowd","min":1,"max":300,"step":1,"default":1,"decimals":0,"unit":"per 1,000","help":"Sets how many of the 1,000 people have the disease, 1 to 300.","group":"The crowd","info":"Sets how many of 1,000 are sick","domId":"p-sick"},{"id":"falseAlarm","type":"slider","label":"False alarms","quantity":"share of healthy people who test positive","min":1,"max":20,"step":1,"default":5,"decimals":0,"unit":"%","help":"Sets the share of healthy people the test wrongly flags, 1% to 20%.","group":"The test","info":"Sets the share of healthy flagged positive","domId":"p-falseAlarm"}],"readouts":[{"id":"falsepos","label":"Healthy but positive","key":"falsePos","decimals":0,"highlight":true,"domId":"ro-falsepos","rowId":"row-falsepos"}],"buttons":[],"keys":{},"canvases":[{"id":"crowd","aspect":null}],"stage":[],"steps":[{"set":{"sick":1,"falseAlarm":5}},{"set":{"sick":1,"falseAlarm":5}},{"set":{"sick":1,"falseAlarm":5},"try":["sick"]},{"set":{"sick":48,"falseAlarm":5}},{"set":{"sick":1,"falseAlarm":5}},{"set":{"sick":1,"falseAlarm":5},"try":["falseAlarm"]},{"set":{"sick":1,"falseAlarm":1}},{"set":{"sick":1,"falseAlarm":5}}],"audit":null,"tutor":[{"id":"hideCount","type":"toggle","default":false,"what":"hides the count line under the tested-positive frame"}],"keep":{"canvas":"crowd","readouts":["falsepos"]},"parts":[{"name":"crowd","label":"crowd","what":"A grid of 1,000 dots, one per person, showing everyone in the population tested."},{"name":"positive frame","label":"tested positive frame","what":"A thin frame around every red and dark grey dot, enclosing everyone whose test came back positive."},{"name":"sick people","label":"sick people","what":"The red dots at the left edge, the people who actually have the disease; the test catches all of them."},{"name":"false alarms","label":"false alarms","what":"The dark grey dots inside the frame: healthy people the test wrongly flags as positive."},{"name":"count line","label":"count line","what":"A plain sentence under the frame stating how many of those who tested positive are actually sick."}],"state":[{"key":"sick","meaning":"number of sick people in the crowd of 1,000","unit":"per 1,000"},{"key":"healthy","meaning":"number of healthy people in the crowd","unit":"per 1,000"},{"key":"falseAlarmPct","meaning":"share of healthy people who wrongly test positive","unit":"%"},{"key":"falsePos","meaning":"number of healthy people who test positive","unit":""},{"key":"positives","meaning":"total number who tested positive","unit":""},{"key":"negatives","meaning":"number who tested negative","unit":""},{"key":"shareSick","meaning":"fraction of positives who are actually sick","unit":""},{"key":"sharePct","meaning":"percentage of positives who are actually sick","unit":"%"},{"key":"halfOrMore","meaning":"whether sick people make up at least half the positives","unit":""},{"key":"sickOutnumbered","meaning":"whether false alarms outnumber sick people among the positives","unit":""},{"key":"countLine","meaning":"the sentence shown under the frame","unit":""}]};
-// The model: a crowd of 1,000, s sick (all caught by the test), false alarms = round(f/100 × (1000 − s)) whole people.
-const TOTAL = 1000, ROWS = 20, COLS = 50;
-
-function phys(sickIn, fPct) {
-  const sick = Math.round(sickIn);
-  const f = Math.round(fPct);
-  const healthy = TOTAL - sick;
-  const falsePos = Math.round((f * healthy) / 100);
-  const positives = sick + falsePos;
-  return { sick, f, healthy, falsePos, positives, shareSick: sick / positives, sharePct: (100 * sick) / positives };
+window.__SIM_MANIFEST = {"title":"Base-Rate Fallacy","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"sick","type":"slider","label":"Sick people in the 1,000","quantity":"Sick people in the 1,000","min":1,"max":300,"step":1,"default":1,"decimals":0,"unit":"","group":"Base rate","help":"Sets how many have the disease; the test finds every one of them.","domId":"p-sick"},{"id":"fpr","type":"slider","label":"Healthy who test positive","quantity":"Healthy who test positive","min":0,"max":20,"step":1,"default":5,"decimals":0,"unit":"%","group":"False positive rate","help":"Sets the percentage of healthy people who test positive, rounded to whole people.","domId":"p-fpr"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+// ---- the look: white cards on a soft ground, in the control panel's own style ----
+const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
+            blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
+const FONT = 'DMSansUser,"DM Sans",Inter,system-ui,sans-serif';
+function pen(c) {
+  const text = (t, x, y, size, color, weight, align) => {
+    c.font = (weight || 500) + ' ' + size + 'px ' + FONT; c.fillStyle = color; c.textAlign = align || 'left'; c.textBaseline = 'middle';
+    c.fillText(String(t), x, y); return c.measureText(String(t)).width;
+  };
+  const box = (x, y, w, h, r, fill, stroke, lw) => {
+    c.beginPath(); c.roundRect(x, y, Math.max(0, w), Math.max(0, h), r);
+    if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+  };
+  const lifted = (blur, dy, a, f) => { c.save(); c.shadowColor = 'rgba(31,56,110,' + a + ')'; c.shadowBlur = blur; c.shadowOffsetY = dy; f(); c.restore(); };
+  const fade = (y0, y1, a, b) => { const q = c.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, a); q.addColorStop(1, b); return q; };
+  const card = (x, y, w, h) => { lifted(22, 6, 0.09, () => box(x, y, w, h, 18, C.card)); box(x + 0.5, y + 0.5, w - 1, h - 1, 18, null, C.line); };
+  const title = (num, t, x, y, sub) => {
+    box(x, y - 12, 24, 24, 8, C.tint); text(num, x + 12, y + 1, 13, C.blue, 700, 'center');
+    const w = text(t, x + 34, y + 1, 17, C.ink, 700); if (sub) text(sub, x + 34 + w + 10, y + 1.5, 14.5, C.mid, 500); return x + 34 + w;
+  };
+  // one die: a face with its number; `live` = the die that has just landed
+  const die = (cx, cy, z, v, live, turn, grow) => {
+    c.save(); c.translate(cx, cy); c.rotate(turn || 0); c.scale(grow || 1, grow || 1);
+    lifted(z * 0.22, z * 0.08, 0.2, () => box(-z / 2, -z / 2, z, z, z * 0.26, fade(-z / 2, z / 2, live ? C.hotLo : '#ffffff', live ? C.hot : '#e9effa')));
+    if (!live) box(-z / 2 + 0.5, -z / 2 + 0.5, z - 1, z - 1, z * 0.26, null, '#d3deee');
+    text(v, 0, z * 0.04, Math.max(12, z * 0.46), live ? '#fff' : C.ink, 700, 'center'); c.restore();
+  };
+  // the name of a graph's vertical axis, written along it
+  const side = (t, x, y) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); text(t, 0, 0, 13.5, C.ink, 600, 'center'); c.restore(); };
+  return { text, box, lifted, fade, card, title, die, side };
 }
 
-function countText(m) {
-  return m.sick + ' of the ' + m.positives + ' who tested positive ' + (m.sick === 1 ? 'is' : 'are') + ' sick';
+// 1,000 people in 50 columns of 20, tested column by column. Who is sick and who gets a false positive is fixed by two shuffles,
+// so moving a slider adds or removes people and leaves the others as they were.
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+const N = 1000, COLS = 50, ROWS = 20, RATE = 65, FLY = 0.8, SORT = 1.4, PALE = '#c3cfe8';   // RATE: people tested a second
+const shuffle = (seed) => { const a = Array.from({ length: N }, (_, i) => i); let x = seed; for (let i = N - 1; i > 0; i--) { x = (x * 48271) % 2147483647; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SICK = shuffle(1001), FALSE = shuffle(20010), many = (n) => n.toLocaleString('en-US');
+const CACHE = {};
+function crowd(p) {
+  const k = clamp(Math.round(p.sick), 1, 300), f = clamp(Math.round(p.fpr), 0, 20), key = k + ',' + f; if (CACHE[key]) return CACHE[key];
+  const kind = new Array(N).fill(0); for (let i = 0; i < k; i++) kind[SICK[i]] = 2;                     // 2 sick, 1 healthy but positive, 0 healthy and negative
+  const fp = Math.floor((f * (N - k) + 50) / 100); let left = fp; for (const i of FALSE) { if (!left) break; if (!kind[i]) { kind[i] = 1; left--; } }
+  const who = [2, 1].flatMap((t) => kind.map((v, i) => (v === t ? i : -1)).filter((i) => i >= 0));      // final places in card 2: the sick first
+  const came = {}; [...who].sort((a, b) => a - b).forEach((i, j) => { came[i] = j; });                  // places while testing: in order of arrival
+  return (CACHE[key] = { k, fp, kind, who, came, total: k + fp });
 }
-
-// Grid geometry in CSS px, from the canvas size only (fixed at every control value).
-function layout(g) {
-  const top = 64, orb = 110, side = 20, sentH = 48;
-  const availW = Math.max(100, g.w - 2 * side);
-  const availH = Math.max(80, g.h - top - orb - sentH);
-  const d = Math.max(4, Math.min(availW / COLS, availH / ROWS));
-  const gw = d * COLS, gh = d * ROWS;
-  const gx = (g.w - gw) / 2;
-  const gy = top + Math.max(0, (g.h - orb - top - sentH - gh) / 2);
-  return { d, gw, gh, gx, gy, X: (c) => gx + c * d, Y: (r) => gy + r * d };
-}
-
-// Bounding box of grid positions [a, b), filled column by column, 20 per column.
-function boxOf(L, a, b) {
-  if (b <= a) return null;
-  const c0 = Math.floor(a / ROWS), c1 = Math.floor((b - 1) / ROWS);
-  if (c0 === c1) {
-    const r0 = a % ROWS, r1 = (b - 1) % ROWS;
-    return { x: L.X(c0), y: L.Y(r0), w: L.d, h: (r1 - r0 + 1) * L.d };
-  }
-  return { x: L.X(c0), y: L.gy, w: (c1 - c0 + 1) * L.d, h: L.gh };
-}
-
+const testedOf = (s) => (s.full ? N : Math.min(N, Math.floor(s.t * RATE + 1e-6)));
+const landed = (s, i) => s.full || i < s.base || s.t >= (i + 1) / RATE + FLY;
+function count(s, R) { let sick = 0, well = 0; R.who.forEach((i) => { if (landed(s, i)) { if (R.kind[i] === 2) sick++; else well++; } }); return { sick, well, all: sick + well }; }
+const pct = (a, b) => { if (!b) return '–'; const v = 100 * a / b; return (v > 0 && v < 9.95 ? v.toFixed(1) : v.toFixed(0)) + '%'; };
 Kit.sim({
-  state() { return { t: 0 }; },
-
-  onParam() { return 'restart'; },
-
-  formatParam(id, v) {
-    if (id === 'sick') return Math.round(v) + ' per 1,000';
-    if (id === 'falseAlarm') return Math.round(v) + '% of healthy';
-    return undefined;
+  state() { return { t: 0, base: 0, full: false }; },   // opens with nobody tested
+  advance(s, p, dt, kit) {
+    if (s.full) { s.full = false; s.t = 0; s.base = 0; }                                                 // Play after a changed slider: test everyone again
+    s.t += dt * 2; if (s.t >= N / RATE + FLY + SORT) { s.full = true; kit.pause(); }
   },
-
-  derive(s, p) {
-    const m = phys(p.sick, p.falseAlarm);
-    return {
-      sick: m.sick,
-      healthy: m.healthy,
-      falseAlarmPct: m.f,
-      falsePos: m.falsePos,
-      positives: m.positives,
-      negatives: TOTAL - m.positives,
-      shareSick: m.shareSick,
-      sharePct: m.sharePct,
-      halfOrMore: m.sick >= m.falsePos,
-      sickOutnumbered: m.falsePos > m.sick,
-      countLine: countText(m),
-    };
-  },
-
+  onParam(id, v, s, p, kit) { kit.pause(); s.full = true; return 'keep'; },                              // a new crowd or test shows everyone tested at once
+  derive(s, p) { const R = crowd(p), n = count(s, R); return { tested: testedOf(s), sickPositive: n.sick, healthyPositive: n.well, positive: n.all, share: n.all ? 100 * n.sick / n.all : 0 }; },
   paint: {
-    crowd(g, s, p, q, kit) {
-      const m = phys(p.sick, p.falseAlarm);
-      const L = layout(g);
-      const ctx = g.ctx;
-      const rad = L.d * 0.36;
-
-      // The 1,000 people: sick (red), healthy but positive (dark grey), the rest (pale grey).
-      const groups = [
-        { a: 0, b: m.sick, color: g.rgba('bad', 1) },
-        { a: m.sick, b: m.positives, color: g.rgba('inkMid', 0.85) },
-        { a: m.positives, b: TOTAL, color: g.rgba('neutral', 0.3) },
-      ];
-      ctx.save();
-      for (const grp of groups) {
-        if (grp.b <= grp.a) continue;
-        ctx.beginPath();
-        for (let i = grp.a; i < grp.b; i++) {
-          const cx = L.X(Math.floor(i / ROWS) + 0.5), cy = L.Y((i % ROWS) + 0.5);
-          ctx.moveTo(cx + rad, cy);
-          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        }
-        ctx.fillStyle = grp.color;
-        ctx.fill();
-      }
-      ctx.restore();
-      g.region('crowd', { x: L.gx, y: L.gy, w: L.gw, h: L.gh });
-
-      // The frame around the first s + FP positions; its right edge steps at a part-filled column.
-      const pad = Math.max(3, L.d * 0.14);
-      const N = m.positives, c = Math.floor(N / ROWS), r = N % ROWS;
-      const Lx = L.gx - pad, T = L.gy - pad, B = L.gy + L.gh + pad;
-      let pts;
-      if (r === 0) pts = [[Lx, T], [L.X(c), T], [L.X(c), B], [Lx, B]];
-      else if (c === 0) pts = [[Lx, T], [L.X(1), T], [L.X(1), L.Y(r)], [Lx, L.Y(r)]];
-      else pts = [[Lx, T], [L.X(c + 1), T], [L.X(c + 1), L.Y(r)], [L.X(c), L.Y(r)], [L.X(c), B], [Lx, B]];
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-      ctx.closePath();
-      ctx.strokeStyle = g.rgba('primary', 1);
-      ctx.lineWidth = 2;
-      ctx.lineJoin = 'miter';
-      ctx.stroke();
-      ctx.restore();
-      g.label('tested positive', Lx, T - 6, { anchor: 'sw', color: 'primary', size: 13 });
-      const frameRight = L.X(r === 0 ? c : c + 1);
-      const frameBottom = c === 0 ? L.Y(r) : B;
-      g.region('positive frame', { x: Lx - 2, y: T - 24, w: Math.max(150, frameRight - Lx + 4), h: frameBottom - T + 26 });
-
-      // The two pieces of the frame.
-      const sb = boxOf(L, 0, m.sick);
-      if (sb) g.region('sick people', sb);
-      const fb = boxOf(L, m.sick, m.positives);
-      if (fb) g.region('false alarms', fb);
-
-      // The count, directly under the frame.
-      const hide = kit.tutor && kit.tutor.hideCount;
-      if (!hide) {
-        const text = countText(m);
-        g.label(text, Lx, B + 12, { anchor: 'nw', size: 16, color: 'ink' });
-        g.region('count line', { x: Lx, y: B + 6, w: Math.min(g.w - Lx - 8, 9 * text.length + 20), h: 30 });
-      }
-
-      g.key([
-        { text: 'sick', color: 'bad', mark: 'dot' },
-        { text: 'healthy but positive', color: 'inkMid', mark: 'dot' },
-      ]);
+    main(g, s, p) {
+      const R = crowd(p), n = count(s, R), tested = testedOf(s), W = g.w, H = g.h, c = g.ctx, { text, box, card, title } = pen(c), M = 20, GAP = 14;
+      const person = (x, y, z) => { c.moveTo(x + z * 0.19, y - z * 0.2); c.arc(x, y - z * 0.2, z * 0.19, 0, 7); c.roundRect(x - z * 0.31, y + z * 0.05, z * 0.62, z * 0.37, [z * 0.22, z * 0.22, z * 0.06, z * 0.06]); };
+      const COL = [PALE, C.blue, C.hot];
+      c.save(); g.rect(0, 0, W, H, { fill: C.ground });
+      // 1. the crowd
+      const zx = (W - 2 * M - 36) / COLS, z = Math.min(zx, (H - 2 * M - GAP - 224 - 94) / ROWS), x0 = M + 18, y0 = M + 52, hh = 52 + ROWS * z + 42, X = (i) => x0 + (Math.floor(i / ROWS) + 0.5) * zx, Y = (i) => y0 + (i % ROWS + 0.5) * z;
+      card(M, M, W - 2 * M, hh); title(1, '1,000 people: ' + many(R.k) + ' sick, ' + many(N - R.k) + ' healthy', M + 18, M + 29, tested < N && s.t > 0 ? many(tested) + ' tested so far' : '');
+      if (tested < N && s.t > 0) { const e = X(tested) + (tested % ROWS ? zx / 2 : -zx / 2); c.fillStyle = C.track; c.fillRect(e, y0 - 2, x0 + COLS * zx - e, ROWS * z + 4); c.fillStyle = C.mid; c.fillRect(e - 1, y0 - 4, 2, ROWS * z + 8); }
+      [0, 1, 2].forEach((t) => { c.beginPath(); for (let i = 0; i < N; i++) if ((R.kind[i] === 1 && i >= tested ? 0 : R.kind[i]) === t) person(X(i), Y(i), z); c.fillStyle = COL[t]; c.fill(); });
+      const ky = y0 + ROWS * z + 21; let kx = x0; [['sick', 2], ['healthy', 0], ...(s.t > 0 || s.full ? [['healthy, but tested positive', 1]] : [])].forEach(([t, v]) => { c.beginPath(); person(kx + 8, ky, 19); c.fillStyle = COL[v]; c.fill(); kx += 22 + text(t, kx + 22, ky + 1, 13, C.ink, 600) + 22; });
+      text('the test finds every sick person', W - M - 18, ky + 1, 13, C.mid, 500, 'right');
+      g.region('the crowd', { x: x0, y: y0, w: COLS * zx, h: ROWS * z });
+      // 2. everyone who tested positive, in one place
+      const cy = M + hh + GAP, LOW = H - M - cy, aw = Math.round((W - 2 * M - GAP) * 0.62), ix = M + 18, iy = cy + 50, iw = aw - 36, ih = LOW - 64;
+      const over = s.full || s.t >= N / RATE + FLY, sorted = s.full ? 1 : ease(clamp((s.t - N / RATE - FLY - 0.4) / (SORT - 0.5), 0, 1)); let q = 50; while (q > 6 && Math.floor(iw / q) * Math.floor(ih / q) < R.total) q -= 0.5;
+      card(M, cy, aw, LOW); const idle = !s.full && s.t === 0; title(2, idle ? 'Tested positive' : many(n.all) + ' tested positive' + (over ? '' : ' so far'), M + 18, cy + 28, idle ? 'nobody tested yet' : n.well + ' of them healthy');
+      const cols = Math.floor(iw / q), AX = (j) => ix + (j % cols + 0.5) * q, AY = (j) => iy + (Math.floor(j / cols) + 0.5) * q;
+      const PX = (i, j) => AX(R.came[i]) + (AX(j) - AX(R.came[i])) * sorted, PY = (i, j) => AY(R.came[i]) + (AY(j) - AY(R.came[i])) * sorted;
+      [1, 2].forEach((t) => { c.beginPath(); R.who.forEach((i, j) => { if (R.kind[i] === t && landed(s, i)) person(PX(i, j), PY(i, j), q); }); c.fillStyle = COL[t]; c.fill(); });
+      g.region('people who tested positive', { x: ix, y: iy, w: iw, h: ih });
+      // 3. the share of them who are sick
+      const bx = M + aw + GAP, bw = W - M - bx, mid = cy + 28 + (LOW - 28) * 0.4, pw = (bw - 36 - 56) / 3; card(bx, cy, bw, LOW); title(3, 'Positive predictive value', bx + 18, cy + 28);
+      const pill = (j, v, lab, bg, col) => { const x = bx + 18 + j * (pw + 28); box(x, mid - 24, pw, 48, 13, bg); text(v, x + pw / 2, mid + 1, 22, col, 700, 'center'); text(lab, x + pw / 2, mid + 41, 13, C.mid, 500, 'center'); if (j < 2) text(j ? '=' : '÷', x + pw + 14, mid + 1, 19, C.mid, 600, 'center'); };
+      pill(0, idle ? '?' : n.sick, 'sick', C.hotTint, C.hot); pill(1, idle ? '?' : n.all, 'tested positive', C.track, C.ink); pill(2, s.full ? pct(n.sick, n.all) : '?', '', C.hotTint, C.hot);
+      const ty = mid + 76; text('the chance that a person', bx + bw / 2, ty, 14.5, C.mid, 500, 'center'); text('who tests positive is sick', bx + bw / 2, ty + 20, 14.5, C.mid, 500, 'center');
+      g.region('positive predictive value', { x: bx, y: cy, w: bw, h: LOW });
+      // on their way from the crowd to card 2
+      if (!s.full) R.who.forEach((i, j) => {
+        if (i < s.base || i >= tested || landed(s, i)) return; const e = ease(clamp((s.t - (i + 1) / RATE) / FLY, 0, 1)), v = z + (q - z) * e;
+        c.beginPath(); person(X(i) + (PX(i, j) - X(i)) * e, Y(i) + (PY(i, j) - Y(i)) * e, v); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); c.fillStyle = COL[R.kind[i]]; c.fill();
+      });
+      c.restore();
     },
   },
 });</script>
@@ -5970,20 +5916,14 @@ const cgSteps = [
   {
     sel: "#box-sick",
     mode: "hide",
-    title: "People with disease",
-    text: "Sets how many of the 1,000 people have the disease, 1 to 300."
+    title: "Sick people in the 1,000",
+    text: "Sets how many have the disease; the test finds every one of them."
   },
   {
-    sel: "#box-falseAlarm",
+    sel: "#box-fpr",
     mode: "hide",
-    title: "False alarms",
-    text: "Sets the share of healthy people the test wrongly flags, 1% to 20%."
-  },
-  {
-    sel: "#panel-readouts",
-    mode: "hide",
-    title: "Readouts",
-    text: "Live values: Healthy but positive."
+    title: "Healthy who test positive",
+    text: "Sets the percentage of healthy people who test positive, rounded to whole people."
   },
   {
     sel: null,
@@ -6184,9 +6124,8 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets 48 sick people in 1,000 with 5% false alarms.", scene: {"sick":48,"falseAlarm":5}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
-};
-window.__giSpots = [{"target":"crowd","region":"positive frame","label":"everyone who tested positive"},null,{"target":"crowd","region":"count line","label":"the count of positives"},{"target":"crowd","region":"false alarms","label":"healthy but positive"},null,{"target":"crowd","region":"sick people","label":"the one sick person"},{"target":"crowd","region":"false alarms","label":"still outnumber the sick"},{"target":"crowd","region":"positive frame","label":"sick plus false alarms"}];</script>
+  "see1": { msg: "Makes 48 people sick.", scene: {"sick":48}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+};</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6416,7 +6355,7 @@ window.__giSpots = [{"target":"crowd","region":"positive frame","label":"everyon
     var html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
       +'<meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>The Physics — '+SIMTITLE+'</title>'
-      +'<link rel="stylesheet" href="about:blank"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
+      +'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
       +'<style>'+SHEET_CSS+'</style></head><body><main>'
       +'<div class="hd"><h1>The Physics<small>'+SIMTITLE+' · saved '+d+'</small></h1>'
       +'<button id="theme" title="Switch light / dark">☾</button></div>'
@@ -6746,7 +6685,7 @@ window.__giSpots = [{"target":"crowd","region":"positive frame","label":"everyon
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
 'Welcome to base-rate fallacy.',
-'A thousand people, a rare disease, and a test that wrongly flags five percent of healthy people. If your result is positive, how likely is it that you are sick?',    'Choose how you would like to begin.',
+'How many of the people who test positive are really sick.',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7310,23 +7249,7 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler):hover{background-color:#edf1fc !important;}
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
-<style id="sb-sheet-head">
-/* The Physics sheet header (2026-10-13, owner): ONE line — the sim's short title, "Learn this with the AI tutor"
-   (the tutor link, moved here from the top bar), the icon-only download and ✕. Installed by tools/ux.py sheet_header(). */
-html body #phys-backdrop .phys-head{display:flex;align-items:center;gap:12px;padding:20px 24px 14px;min-height:0;}
-html body #phys-backdrop .phys-head .phys-title{flex:1 1 auto;min-width:0;display:flex;align-items:center;}
-html body #phys-backdrop .phys-head .phys-title-row{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0;}
-html body #phys-backdrop .phys-head .phys-title-row h2{font-size:24px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* the tutor pill: the same look the "Teach me" pill had in the top bar */
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;text-decoration:none;cursor:pointer;
-  white-space:nowrap;background:#fff;color:rgb(47,85,204);border:1px solid rgb(65,105,225);border-radius:999px;box-shadow:none;box-sizing:border-box;
-  font-family:DMSansUser,"DM Sans",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:13px;font-weight:600;letter-spacing:normal;
-  padding:0 10px;height:36px;}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor:hover{filter:brightness(.97);}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor .ask-euler-icon{color:rgb(65,105,225);}
-/* the download: icon only (the Chrome PDF viewer's glyph), in the design system's own round chip */
-html body #phys-backdrop #phys-download.phys-icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px;}
-html body #phys-backdrop #phys-download.phys-icon-btn:hover{filter:brightness(.95);}
-</style>
+<style>#panel-readouts{display:none !important}</style>
+<script>addEventListener('load',()=>setTimeout(()=>document.getElementById('panel-readouts')?.classList.remove('collapsed'),0))</script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="gi-off" data-theme="light" data-fsim-shared="fonts-dmsans-jbmono.v1 hide-tab.v1 ask-euler.v1">
-<head><meta charset="UTF-8">
+<head>
 <!-- FERMI-SIM CSS v1.3.6 BEGIN · design-system/fermi-sim-css · generated, do not edit -->
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script id="fermi-sim-loader">(function(d){var done=0,t;function use(m){if(done)return;done=1;clearTimeout(t);d.documentElement.setAttribute('data-fermi-css',m);if(m!=='cdn'){var s=d.getElementById('fermi-sim-inline');['','-2'].forEach(function(k){var s=d.getElementById('fermi-sim-inline'+k);if(s)s.media='all';var l=d.getElementById('fermi-sim-css'+k);if(l&&l.parentNode)l.parentNode.removeChild(l);});}}window.__fermiCss=use;t=setTimeout(function(){use('inline');},3000);})(document);</script>
 <style id="fermi-sim-inline" media="not all">
 /*! fermi-sim.css v1.3.6 · Fermi simulation design system
@@ -1043,9 +1043,9 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 <link id="fermi-sim-css" rel="stylesheet" href="https://d6jsp0m3kqowo.cloudfront.net/fermi-sim/v1/fermi-sim.css" crossorigin="anonymous" onload="__fermiCss('cdn')" onerror="__fermiCss('inline')">
 <!-- FERMI-SIM CSS v1.3.6 END -->
 
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Definite Integral</title>
+<title>Riemann Sums</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: Riemann sums with random strip widths and random sample points, on a curve that crosses the axis</h2>
+        <h2>About: how adding up rectangles gives the area under a curve</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The curve f(x) = 0.4 + (x − 0.5)(x − 3)(x − 5.5)/4 on [0, 6] in dark grey. The interval is cut into strips of random widths. Each strip has a dark dot on the curve at its random sample point, and a rectangle from the axis up or down to the curve's height there. Rectangles above the axis are shaded blue and those below are hatched red. A label at the top right gives the sum of strips.</dd>
-  <dt>Controls</dt><dd>Widest strip (0.03 to 1.5) re-cuts [0, 6] at once into random strips. Each width is drawn between 0.3 and 1 times the setting, and the last strip is trimmed to end at 6. ▶ Play deals a fresh random cut with fresh sample points about every 0.8 s at the default speed. It never moves the setting.</dd>
-  <dt>Measured</dt><dd>Sum of strips is Σ f(t<sub>i</sub>)Δx<sub>i</sub> over the current cut, shown to two decimals. Spread over recent deals is the largest minus the smallest sum among the last 6 deals.</dd>
+  <dt>On screen</dt><dd>The curve cut into rectangles, one rectangle measured, and the sum of their areas.</dd>
+  <dt>Controls</dt><dd>Pick the curve, the number of rectangles and where each height is taken. Play adds the rectangles one by one.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,49 +1839,43 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Definite Integral</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
-      <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
+      <div class="phys-title">
+        <h2>The Physics</h2>
+        <p class="phys-kicker" id="phys-kicker">What this sim shows, the physics behind it, and every control</p>
+      </div>
+      <button id="phys-download" class="shell-btn primary" title="Save this sheet as a standalone page — print to PDF from inside it">⬇ Download sheet</button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
     <div class="phys-body">
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">Cut the interval under a curve into strips of any widths, read each strip's height at any point in it, and add width × height. This sim deals such cuts at random so you can test whether the choice of cut matters.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How much the sum changes between random deals at each widest strip</li><li>How strips below the axis enter the sum</li><li>What the cut and the sample points do to the sum as strips thin</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#475569"></span><b>Grey curve</b> f(x) = 0.4 + (x − 0.5)(x − 3)(x − 5.5)/4 on [0, 6]</li><li><span class="ps-chip" style="border-color:#2563eb"></span><b>Blue strips</b> rectangles whose sampled height is above the axis</li><li><span class="ps-chip" style="border-color:#dc2626"></span><b>Red hatched strips</b> rectangles whose sampled height is below the axis</li><li><span class="ps-chip" style="border-color:#0f172a"></span><b>Dark dots</b> the random sample point in each strip, on the curve</li></ul></div></div>
+<p class="lede">The area under a curve can be estimated by adding rectangles.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>Thinner rectangles, better area</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#2f5bea"></span><b>Blue</b> what has been added so far</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Widest strip</b></td><td>Sets the widest strip allowed; the interval is re-cut at once.</td><td>0.03 to 1.50<br><small>opens at 0.60</small></td><td><button type="button" class="ps-loc" data-locate="#box-maxWidth" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Readouts</b></td><td>Live values: Sum of strips.</td><td>read only</td><td><button type="button" class="ps-loc" data-locate="#panel-readouts" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Curve</b></td><td>Picks the curve; the last one also goes below the axis.</td><td>Climb / Hill / Dip<br><small>opens on Climb</small></td><td><button type="button" class="ps-loc" data-locate="#box-curve" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Number of rectangles</b></td><td>Sets how many equal rectangles the curve is cut into, from left to right.</td><td>1 to 60<br><small>opens at 6</small></td><td><button type="button" class="ps-loc" data-locate="#box-count" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Height taken from</b></td><td>Sets where in each rectangle the curve's height is measured.</td><td>Left / Middle / Right<br><small>opens on Left</small></td><td><button type="button" class="ps-loc" data-locate="#box-edge" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Show exact area</b></td><td>Shades the exact area and shows how far off the rectangles are; area below the axis counts as minus.</td><td>on / off<br><small>opens off</small></td><td><button type="button" class="ps-loc" data-locate="#box-exact" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Any cut agrees">
-<div class="ps-h"><span class="ps-no">03</span><h3>Thin strips leave no room for the cut to matter</h3></div>
-<p class="ps-p">Inside a strip of width Δx<sub>i</sub> the curve moves only between its least value m<sub>i</sub> and its greatest M<sub>i</sub> on that strip. Wherever the height is read, the strip's term lies within (M<sub>i</sub> − m<sub>i</sub>)Δx<sub>i</sub> of every other choice. Added over all strips, every Riemann sum lies within 6 × max(M<sub>i</sub> − m<sub>i</sub>) of the integral. Because f is continuous on the closed interval [0, 6], that largest change goes to 0 as the widest strip ‖P‖ does.</p>
-<p class="ps-p">So random cuts and random sample points all approach one number. Terms with f(x<sub>i</sub>*) &lt; 0 are negative, so the number is the area above the axis minus the area below. Here the cubic part is odd about x = 3 and cancels exactly, leaving 0.4 × 6.</p>
-<div class="board"><div class="ps-eq" data-tex="S=\sum_{i=1}^{n} f(x_i^*)\,\Delta x_i" data-display></div><div class="cap">The Riemann sum: any widths, any sample points, signs kept.</div></div>
-<div class="board"><div class="ps-eq" data-tex="\Big|S-\int_0^6 f(x)\,dx\Big|\le 6\,\max_i\,(M_i-m_i)" data-display></div><div class="cap">The error is capped by the largest change of f across one strip.</div></div>
-<div class="board"><div class="ps-eq" data-tex="\int_0^6 f(x)\,dx=0.4\times 6=2.40" data-display></div><div class="cap">The cubic part integrates to 0 over [0, 6].</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets the widest strip to 0.05 and deals fresh random cuts.<span class="ps-watch">Watch for: the sum of strips holding near one number while the strips reshuffle.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Sum of strips=#ro-sum|Spread over recent deals=#ro-spread">▶ Show me in the sim</button></div>
-</section>
-<section class="ps-sec" data-short="Where it matters">
-<div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Numerical integration in software uses uneven, adaptive cuts and trusts that any fine cut gives the same integral.</li><li>Displacement from a velocity record is a signed sum: backing up subtracts.</li></ul>
+<section class="ps-sec" data-short="Thinner rectangles">
+<div class="ps-h"><span class="ps-no">03</span><h3>Thinner rectangles, better area</h3></div>
+<p class="ps-p">Each rectangle is as wide as its strip and as high as the curve at one point of it. Rectangles below the axis count as negative. As the strips get thinner, the sum settles on the integral.</p>
+<div class="board"><div class="ps-eq" data-tex="\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n} f(x_i)\,\Delta x" data-display></div><div class="cap">The definite integral.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Uses sixty rectangles.<span class="ps-watch">Watch for: the gaps closing.</span></div><button type="button" class="shell-btn seesim" data-show="see1">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Summary">
-<div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> As the widest strip shrinks, every Riemann sum approaches one signed number, the definite integral.</div>
-<ul class="pts"><li>Many strips are not enough: the widest strip must shrink.</li><li>Where the height is read stops mattering in thin strips.</li><li>Strips below the axis count as minus.</li></ul>
-<h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“Different cuts and different sample points are different methods with different answers.”</span>They differ only while strips are wide; all approach the same integral.</li></ul>
-<h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Deal several cuts at 1.5, then at 0.05, and compare the spread.</li><li>Watch the red strips at a thin setting and compare the sum with the blue area alone.</li></ul>
+<div class="ps-h"><span class="ps-no">04</span><h3>Summary</h3></div>
+<div class="ps-key"><b>In one line.</b> More, thinner rectangles come closer to the exact area.</div>
+<ul class="pts"><li>More, thinner rectangles come closer to the exact area.</li></ul>
 </section>
 </article>
     </div>
@@ -1901,19 +1894,16 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Definite Integral</div>
-    <div class="shell-group" hidden>
-      
+    <div class="shell-title">Riemann Sums</div>
+    <div class="shell-group">
+      <a id="ask-euler" class="ask-euler-btn" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Learn this with the AI tutor (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Teach me</span></a>
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
     </div>
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
         <label style="font-size:11px;">Speed</label>
-        <select id="shell-speed" class="shell-select">
-          <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option>
-          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
-        </select>
+        <select id="shell-speed" class="shell-select"><option value="0.25">0.5×</option><option value="0.5" selected>1×</option><option value="1.0">2×</option><option value="2.0">4×</option></select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
@@ -1924,8 +1914,8 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
 <div class="plot-box" id="panel-main">
-  <div class="plot-title">Strips under the curve<span class="plot-inline">f(x) on [0, 6]</span></div>
-  <div class="kit-stage" id="stage-strips"><canvas id="strips"></canvas></div>
+  <div class="plot-title">Riemann Sums</div>
+  <div class="kit-stage" id="stage-main"><canvas id="main"></canvas></div>
 </div>
 
 
@@ -1937,24 +1927,26 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div id="aside-controls" class="aside-zone"><div class="shell-panel" id="panel-controls">
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
-<div class="ctrl-box ctrl-box--slider" id="box-maxWidth">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Widest strip</span><span class="slider-val" id="p-maxWidth-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-maxWidth" min="0.03" max="1.5" step="0.01" value="0.6" aria-label="Widest strip"></div>
-  <div class="control-range"><span id="p-maxWidth-min">0.03</span><span id="p-maxWidth-max">1.5</span></div>
+<div class="ctrl-box" id="box-curve">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Curve</span></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Curve" data-kit-seg="curve"><button type="button" class="kit-seg-btn active" id="p-curve--climb" aria-label="Curve: Climb" data-value="climb" role="radio" aria-checked="true">Climb</button><button type="button" class="kit-seg-btn" id="p-curve--hill" aria-label="Curve: Hill" data-value="hill" role="radio" aria-checked="false">Hill</button><button type="button" class="kit-seg-btn" id="p-curve--dip" aria-label="Curve: Dip" data-value="dip" role="radio" aria-checked="false">Dip</button></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-count">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Number of rectangles</span><span class="slider-val" id="p-count-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-count" min="1" max="60" step="1" value="6" aria-label="Number of rectangles"></div>
+  <div class="control-range"><span id="p-count-min">1</span><span id="p-count-max">60</span></div>
+</div>
+<div class="ctrl-box" id="box-edge">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Height taken from</span></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Height taken from" data-kit-seg="edge"><button type="button" class="kit-seg-btn active" id="p-edge--left" aria-label="Height taken from: Left" data-value="left" role="radio" aria-checked="true">Left</button><button type="button" class="kit-seg-btn" id="p-edge--middle" aria-label="Height taken from: Middle" data-value="middle" role="radio" aria-checked="false">Middle</button><button type="button" class="kit-seg-btn" id="p-edge--right" aria-label="Height taken from: Right" data-value="right" role="radio" aria-checked="false">Right</button></div>
+</div>
+<div class="ctrl-box" id="box-exact" data-no-reset>
+  <label class="kit-toggle"><span class="ctrl-box-label">Show exact area</span><input type="checkbox" id="p-exact"></label>
 </div>
 
 
 
 </div>
-</div>
-<div class="shell-panel" id="panel-readouts">
-<div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
-<div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-sum"><span class="stat-label"><span>Sum of strips</span></span><span class="stat-value highlight" id="ro-sum">—</span></div>
-<div class="stat-row" id="row-spread"><span class="stat-label"><span>Spread over recent deals</span></span><span class="stat-value" id="ro-spread">—</span></div>
-<div class="stat-row" id="row-blueArea"><span class="stat-label"><span>Area of blue strips</span></span><span class="stat-value" id="ro-blueArea">—</span></div>
-<div class="stat-row" id="row-redArea"><span class="stat-label"><span>Area of red strips</span></span><span class="stat-value" id="ro-redArea">—</span></div>
-</div></div>
 </div></div>
 
   </aside>
@@ -5468,176 +5460,110 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Definite Integral","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"maxWidth","type":"slider","label":"Widest strip","quantity":"Maximum strip width","min":0.03,"max":1.5,"step":0.01,"default":0.6,"decimals":2,"unit":"","view":false,"help":"Sets the widest strip allowed; the interval is re-cut at once.","group":"The strips","info":"Caps the width of every strip","domId":"p-maxWidth"}],"readouts":[{"id":"sum","label":"Sum of strips","key":"sum","decimals":2,"unit":"","highlight":true,"domId":"ro-sum","rowId":"row-sum"},{"id":"spread","label":"Spread over recent deals","key":"spread","decimals":2,"unit":"","from":2,"domId":"ro-spread","rowId":"row-spread"},{"id":"blueArea","label":"Area of blue strips","key":"sumAbove","decimals":2,"unit":"","from":5,"domId":"ro-blueArea","rowId":"row-blueArea"},{"id":"redArea","label":"Area of red strips","key":"sumBelow","decimals":2,"unit":"","from":5,"domId":"ro-redArea","rowId":"row-redArea"}],"buttons":[],"keys":{},"canvases":[{"id":"strips","aspect":null}],"stage":[],"steps":[{"set":{"maxWidth":0.6},"restart":true,"pause":true},{"set":{"maxWidth":0.6},"restart":true,"pause":true},{"set":{"maxWidth":0.6},"restart":true,"pause":true,"try":["play","maxWidth"]},{"set":{"maxWidth":0.05},"restart":true,"play":true},{"set":{"maxWidth":0.6},"restart":true,"pause":true},{"set":{"maxWidth":0.05},"restart":true,"pause":true,"try":["play"]},{"set":{"maxWidth":0.05},"play":true},{"set":{"maxWidth":0.05}}],"audit":null,"tutor":[{"id":"hideLimit","type":"toggle","default":false,"what":"hides the 'settles on 2.40' tag shown after 6 deals at thin strips"}],"keep":{"canvas":"strips","readouts":["sum"]},"parts":[{"name":"curve","label":"the curve","what":"The dark grey graph of f(x) from zero to six, the fixed reference the strips try to match."},{"name":"x axis","label":"x axis","what":"The horizontal line where f is zero; strip heights are measured up or down from it."},{"name":"strips above the axis","label":"blue strips","what":"Solid blue rectangles whose sampled height is above the axis; their areas count as plus in the sum."},{"name":"strips below the axis","label":"red strips","what":"Hatched red rectangles whose sampled height is below the axis; their areas count as minus in the sum."},{"name":"sample point","label":"sample point","what":"A small dot on the curve at the randomly chosen point in a strip where its height is read."},{"name":"widest strip","label":"widest strip","what":"Outlines the widest strip in the current cut; no strip is wider than the Widest strip setting."},{"name":"sum of strips","label":"sum of strips","what":"Readout of blue rectangle areas minus red rectangle areas, recomputed on every new random cut."}],"state":[{"key":"t","meaning":"elapsed play time","unit":"s"},{"key":"sum","meaning":"signed sum of strip areas, blue minus red","unit":""},{"key":"sumAbove","meaning":"total area of blue strips above the axis","unit":""},{"key":"sumBelow","meaning":"total area of red strips below the axis","unit":""},{"key":"strips","meaning":"number of strips in the current cut","unit":""},{"key":"widestDealt","meaning":"width of the widest strip actually in the current cut","unit":""},{"key":"deals","meaning":"number of random cuts dealt at the current setting","unit":""},{"key":"dealsTotal","meaning":"total number of random cuts dealt","unit":""},{"key":"spread","meaning":"spread of the sum over recent deals, as displayed","unit":""},{"key":"spreadKnown","meaning":"whether enough deals exist to measure the spread","unit":""},{"key":"spreadValue","meaning":"spread of the sum over recent deals, numeric","unit":""},{"key":"lastChange","meaning":"change in the sum from the previous deal","unit":""},{"key":"settled","meaning":"whether the widest-strip setting is at or below 0.05, where the figure can name the limit","unit":""},{"key":"limitShown","meaning":"whether the readout shows the settled value 2.40","unit":""},{"key":"errorFromLimit","meaning":"sum minus the exact integral 2.40","unit":""}]};
-// The model: signed Riemann sums of f on [0, 6] over random cuts, in ONE function used by derive and the painter.
-const A = 0, B = 6;                       // the interval
-const EXACT = 2.4;                        // ∫₀⁶ f dx: the cubic is odd about x = 3, so only 0.4 × 6 remains
-const SETTLE = 0.05;                      // widest strip at or below which the figure names the limit (spread ≈ ±0.01 there)
-const DEAL = 0.4;                         // sim seconds between deals: about 0.8 s of wall time at the page's 0.5×
-const RECENT = 6;                         // deals kept for the spread
-const SEED = 20261223;
-const VIEW = { x0: -0.3, x1: 6.3, y0: -1.95, y1: 2.95 };
-let DEALS_TOTAL = 0;                      // sim-level counter across runs (since: step)
-
-const f = (x) => 0.4 + (x - 0.5) * (x - 3) * (x - 5.5) / 4;
-
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+window.__SIM_MANIFEST = {"title":"Riemann Sums","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"curve","type":"segmented","label":"Curve","options":[{"value":"climb","label":"Climb"},{"value":"hill","label":"Hill"},{"value":"dip","label":"Dip"}],"default":"climb","group":"The curve","help":"Picks the curve; the last one also goes below the axis.","domId":"p-curve"},{"id":"count","type":"slider","label":"Number of rectangles","quantity":"Number of rectangles","min":1,"max":60,"step":1,"default":6,"decimals":0,"unit":"","group":"The rectangles","help":"Sets how many equal rectangles the curve is cut into, from left to right.","domId":"p-count"},{"id":"edge","type":"segmented","label":"Height taken from","options":[{"value":"left","label":"Left"},{"value":"middle","label":"Middle"},{"value":"right","label":"Right"}],"default":"left","group":"The rectangles","help":"Sets where in each rectangle the curve's height is measured.","domId":"p-edge"},{"id":"exact","type":"toggle","label":"Show exact area","default":false,"view":true,"group":"Compare","help":"Shades the exact area and shows how far off the rectangles are; area below the axis counts as minus.","domId":"p-exact"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+// ---- the look: white cards on a soft ground, in the control panel's own style ----
+const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
+            blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
+const FONT = 'DMSansUser,"DM Sans",Inter,system-ui,sans-serif';
+function pen(c) {
+  const text = (t, x, y, size, color, weight, align) => {
+    c.font = (weight || 500) + ' ' + size + 'px ' + FONT; c.fillStyle = color; c.textAlign = align || 'left'; c.textBaseline = 'middle';
+    c.fillText(String(t), x, y); return c.measureText(String(t)).width;
   };
+  const box = (x, y, w, h, r, fill, stroke, lw) => {
+    c.beginPath(); c.roundRect(x, y, Math.max(0, w), Math.max(0, h), r);
+    if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+  };
+  const lifted = (blur, dy, a, f) => { c.save(); c.shadowColor = 'rgba(31,56,110,' + a + ')'; c.shadowBlur = blur; c.shadowOffsetY = dy; f(); c.restore(); };
+  const fade = (y0, y1, a, b) => { const q = c.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, a); q.addColorStop(1, b); return q; };
+  const card = (x, y, w, h) => { lifted(22, 6, 0.09, () => box(x, y, w, h, 18, C.card)); box(x + 0.5, y + 0.5, w - 1, h - 1, 18, null, C.line); };
+  const title = (num, t, x, y, sub) => {
+    box(x, y - 12, 24, 24, 8, C.tint); text(num, x + 12, y + 1, 13, C.blue, 700, 'center');
+    const w = text(t, x + 34, y + 1, 17, C.ink, 700); if (sub) text(sub, x + 34 + w + 10, y + 1.5, 14.5, C.mid, 500); return x + 34 + w;
+  };
+  // one die: a face with its number; `live` = the die that has just landed
+  const die = (cx, cy, z, v, live, turn, grow) => {
+    c.save(); c.translate(cx, cy); c.rotate(turn || 0); c.scale(grow || 1, grow || 1);
+    lifted(z * 0.22, z * 0.08, 0.2, () => box(-z / 2, -z / 2, z, z, z * 0.26, fade(-z / 2, z / 2, live ? C.hotLo : '#ffffff', live ? C.hot : '#e9effa')));
+    if (!live) box(-z / 2 + 0.5, -z / 2 + 0.5, z - 1, z - 1, z * 0.26, null, '#d3deee');
+    text(v, 0, z * 0.04, Math.max(12, z * 0.46), live ? '#fff' : C.ink, 700, 'center'); c.restore();
+  };
+  // the name of a graph's vertical axis, written along it
+  const side = (t, x, y) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); text(t, 0, 0, 13.5, C.ink, 600, 'center'); c.restore(); };
+  return { text, box, lifted, fade, card, title, die, side };
 }
 
-// Deal k of a cut with widest-strip setting w: widths uniform in (0.3w, w], the last trimmed to end at 6,
-// one uniform sample point per strip; S = Σ f(t_i) Δx_i with signs kept.
-function phys(w, k) {
-  const rng = mulberry32((SEED + Math.imul(k + 1, 2654435761)) >>> 0);
-  const xs = [A], ts = [], hs = [];
-  let x = A, sum = 0, above = 0, below = 0, mesh = 0, widest = 0;
-  while (x < B) {
-    let x1 = x + w * (0.3 + 0.7 * (1 - rng()));
-    if (x1 > B - 1e-9) x1 = B;
-    const dx = x1 - x, t = x + rng() * dx, h = f(t);
-    if (dx > mesh) { mesh = dx; widest = ts.length; }
-    sum += h * dx;
-    if (h >= 0) above += h * dx; else below += -h * dx;
-    xs.push(x1); ts.push(t); hs.push(h);
-    x = x1;
-  }
-  return { xs, ts, hs, sum, above, below, mesh, widest, n: ts.length };
+// Equal strips on [0, 6]; the sum and the exact area come from the same three formulas.
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), END = 6;
+const CURVES = {
+  climb: { f: (x) => 0.6 + x * x / 9, exact: 11.6, y0: 0, y1: 5 },
+  hill: { f: (x) => x * (6 - x) / 2, exact: 18, y0: 0, y1: 5 },
+  dip: { f: (x) => 3 * Math.sin(Math.PI * x / 4), exact: 12 / Math.PI, y0: -3.4, y1: 3.4 },
+};
+const num = (v, d) => (v < 0 && Math.abs(v) >= 0.5 * 10 ** -(d ?? 2) ? '−' : '') + Math.abs(v).toFixed(d ?? 2);
+function phys(p) {
+  const F = CURVES[p.curve] || CURVES.climb, n = clamp(Math.round(p.count), 1, 60), w = END / n, at = p.edge === 'right' ? 1 : p.edge === 'middle' ? 0.5 : 0;
+  const rects = Array.from({ length: n }, (_, i) => { const x = i * w, s = x + at * w, h = F.f(s), v = Math.abs(h) < 1e-9 ? 0 : h; return { x, s, h: v, area: v * w }; });
+  return { F, n, w, rects, total: rects.reduce((a, r) => a + r.area, 0) };
 }
-
-function dealNext(s, p) {
-  s.prevSum = s.cut.sum;
-  s.deals += 1; DEALS_TOTAL += 1;
-  s.cut = phys(p.maxWidth, s.deals);
-  s.sums.push(s.cut.sum);
-  if (s.sums.length > RECENT) s.sums.shift();
-}
-
+const rects0 = (P, s) => P.rects.slice(0, s.full ? P.n : s.done);
+const stepTime = (n) => clamp(9 / n, 0.06, 1.5);          // seconds for one rectangle: 1.5 s up to 6 of them
 Kit.sim({
-  state(p) {
-    const cut = phys(p.maxWidth, 0);
-    return { t: 0, deals: 0, cut, sums: [cut.sum], prevSum: null };
+  state(p) { return { t: 0, u: 0, done: 0, full: false }; },     // opens with nothing measured
+  advance(s, p, dt, kit) {
+    const P = phys(p); let d = dt * 2; s.t += d;
+    if (s.full) { if (P.n === 1) { kit.pause(); return; } s.full = false; s.done = 0; s.u = 0; }
+    s.u += d / stepTime(P.n); while (s.u >= 1 && s.done < P.n) { s.u -= 1; s.done++; }
+    if (s.done >= P.n) { s.u = 0; s.full = true; kit.pause(); }
   },
-
-  advance(s, p, dt) {
-    s.t += dt;
-    const target = Math.floor(s.t / DEAL);
-    if (target - s.deals > 4) { s.deals = target - 1; }   // a long frame: deal only the last one
-    while (s.deals < target) dealNext(s, p);
-  },
-
-  onParam() { return 'restart'; },
-
-  derive(s, p, kit) {
-    const c = s.cut;
-    const settled = p.maxWidth <= SETTLE + 1e-9;
-    const hide = !!(kit && kit.tutor && kit.tutor.hideLimit);
-    const lo = Math.min(...s.sums), hi = Math.max(...s.sums);
-    const spreadKnown = s.sums.length >= 2;
-    return {
-      t: s.t,
-      sum: c.sum,
-      sumAbove: c.above,
-      sumBelow: c.below,
-      strips: c.n,
-      widestDealt: c.mesh,
-      deals: s.deals,
-      dealsTotal: DEALS_TOTAL,
-      spread: spreadKnown ? hi - lo : '—',
-      spreadKnown,
-      spreadValue: spreadKnown ? hi - lo : 0,
-      lastChange: s.prevSum == null ? 0 : Math.abs(c.sum - s.prevSum),
-      settled,
-      limitShown: settled && !hide && s.sums.length >= RECENT,
-      errorFromLimit: c.sum - EXACT,
-    };
-  },
-
+  onParam(id, v, s, p, kit) { if (id !== 'exact') { kit.pause(); s.full = true; s.done = phys(p).n; s.u = 0; } return 'keep'; },  // a changed setting shows its whole sum at once
+  derive(s, p) { const P = phys(p); return { width: P.w, total: P.total, sumText: num(rects0(P, s).reduce((a, r) => a + r.area, 0)) + ' (' + (s.full ? 'all ' + P.n : s.done + ' of ' + P.n) + ')', exactArea: P.F.exact, added: s.done, error: P.total - P.F.exact }; },
   paint: {
-    strips(g, s, p, q, kit) {
-      const k2 = kit.k2;
-      const rect = g.inset(null, 24, 28, 46, 72);
-      const v = g.view(VIEW, rect);
-      g.axes(v, {
-        x: { labels: [0, 1, 2, 3, 4, 5, 6], step: 1, title: 'x', decimals: 0 },
-        y: { labels: [-1, 0, 1, 2], step: 1, title: 'y', decimals: 0 },
-        frame: 'box',
+    main(g, s, p, q, kit) {
+      const P = phys(p), { F, n, w, rects } = P, W = g.w, H = g.h, c = g.ctx, { text, box, lifted, fade, card, title, side } = pen(c), M = 20, GAP = 14, LOW = 168;
+      const NEG = '#8a4fe0', NEGLO = '#c3a3f5'; c.save(); g.rect(0, 0, W, H, { fill: C.ground });
+      const cur = s.full ? n - 1 : s.u > 0 ? Math.min(n - 1, s.done) : Math.max(0, s.done - 1), R0 = rects[cur], adding = !s.full && s.u > 0, idle = !s.full && s.done === 0 && s.u === 0;
+      // 1. the curve and its rectangles
+      const hh = H - 2 * M - GAP - LOW; card(M, M, W - 2 * M, hh); title(1, 'Curve cut into ' + n + (n === 1 ? ' rectangle' : ' rectangles'), M + 18, M + 29);
+      if (p.curve === 'dip') { const t = 'below the axis, counts as minus', x = W - M - 18; text(t, x, M + 30, 13, C.ink, 600, 'right'); c.font = '600 13px ' + FONT; box(x - c.measureText(t).width - 30, M + 23, 22, 12, 4, NEG); }
+      const L = M + 58, R = W - M - 44, top = M + 60, B = M + hh - 36, X = (x) => L + (R - L) * x / END, Y = (y) => B - (y - F.y0) / (F.y1 - F.y0) * (B - top);
+      for (let y = Math.ceil(F.y0); y <= F.y1; y++) { c.fillStyle = y ? '#edf2f9' : '#c9d5e6'; c.fillRect(L, Y(y), R - L, y ? 1 : 1.5); text(num(y, 0), L - 12, Y(y) + 1, 13, C.mid, 600, 'right'); }
+      for (let x = 0; x <= END; x++) text(x, X(x), B + 19, 13, C.mid, 600, 'center');
+      side('f(x)', M + 17, (top + B) / 2); text('x', R + 22, B + 19, 14, C.ink, 600, 'center');
+      const trace = (from, to) => { for (let j = 0; j <= 400; j++) { const x = from + (to - from) * j / 400; c.lineTo(X(x), Y(F.f(x))); } };
+      if (p.exact) { c.beginPath(); c.moveTo(X(0), Y(0)); trace(0, END); c.lineTo(X(END), Y(0)); c.closePath(); c.fillStyle = 'rgba(16,160,120,.22)'; c.fill(); }
+      const g1 = n > 40 ? 0.5 : 1;
+      rects.forEach((r, i) => {
+        const x = X(r.x) + g1, bw = X(r.x + w) - X(r.x) - 2 * g1, y = Math.min(Y(0), Y(r.h)), h = Math.abs(Y(r.h) - Y(0)); if (h < 0.5) return;
+        const added = s.full || i < s.done, now = !s.full && !idle && i === cur, rad = Math.min(6, bw / 4, h / 2), rr = r.h >= 0 ? [rad, rad, 0, 0] : [0, 0, rad, rad];
+        c.globalAlpha = p.exact ? 0.55 : 0.88;
+        if (now) box(x, y, bw, h, rr, fade(y, y + h, C.hotLo, C.hot)); else if (added) box(x, y, bw, h, rr, r.h >= 0 ? fade(y, y + h, C.blueLo, C.blue) : fade(y, y + h, NEG, NEGLO));
+        else box(x, y, bw, h, rr, C.track, '#d5dfed', 1.2); c.globalAlpha = 1;
       });
-
-      const c = s.cut, y0 = v.y(0), ctx = g.ctx;
-      const pos = new Path2D(), neg = new Path2D();
-      for (let i = 0; i < c.n; i++) {
-        const xl = v.x(c.xs[i]), xr = v.x(c.xs[i + 1]), yh = v.y(c.hs[i]);
-        if (c.hs[i] >= 0) pos.rect(xl, yh, xr - xl, y0 - yh);
-        else neg.rect(xl, y0, xr - xl, yh - y0);
+      c.beginPath(); trace(0, END); c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 7; c.stroke(); c.strokeStyle = C.ink; c.lineWidth = 3; c.stroke();
+      if (n <= 24) rects.forEach((r, i) => { c.beginPath(); c.arc(X(r.s), Y(r.h), 4.5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = !s.full && !idle && i === cur ? C.hot : C.ink; c.lineWidth = 2.2; c.stroke(); });   // where the height is read
+      g.region('the rectangles', { x: L, y: top, w: R - L, h: B - top }); g.region('the curve', { x: L, y: top, w: R - L, h: B - top });
+      // 2. one rectangle
+      const cy = M + hh + GAP, aw = Math.min(410, (W - 2 * M - GAP) * 0.42), mid = cy + 92; card(M, cy, aw, LOW); title(2, idle ? 'Area of one rectangle' : 'Rectangle ' + (cur + 1) + ' of ' + n, M + 18, cy + 28);
+      const pill = (x, wd, v, lab, hot) => { box(x, mid - 22, wd, 44, 13, hot ? C.hotTint : C.track); text(idle ? '?' : v, x + wd / 2, mid + 1, 20, hot ? C.hot : C.ink, 700, 'center'); text(lab, x + wd / 2, mid + 40, 13, C.mid, 500, 'center'); };
+      const pw = (aw - 36 - 60) / 3, x1 = M + 18; pill(x1, pw, num(w), 'width'); text('×', x1 + pw + 15, mid + 1, 19, C.mid, 600, 'center'); pill(x1 + pw + 30, pw, num(R0.h), 'height'); text('=', x1 + 2 * pw + 45, mid + 1, 19, C.mid, 600, 'center'); pill(x1 + 2 * pw + 60, pw, num(R0.area), 'area', !s.full);
+      g.region('one rectangle', { x: M, y: cy, w: aw, h: LOW });
+      // 3. add them up: the bar grows by one piece per rectangle
+      const bx = M + aw + GAP, bw = W - M - bx, ix = bx + 18, iw = bw - 36; card(bx, cy, bw, LOW); title(3, 'Riemann sum', ix, cy + 28, s.full ? '' : s.done + ' of ' + n + ' added');
+      let run = 0; rects.slice(0, s.full ? n : s.done).forEach((r) => { run += r.area; });
+      const most = Math.max(F.exact * 1.12, P.total * 1.04, ...rects.map((r, i) => rects.slice(0, i + 1).reduce((a, z) => a + z.area, 0) * 1.04)), barW = iw - 104, V = (v) => ix + barW * v / most;
+      box(ix, mid - 22, barW, 44, 10, C.track);
+      if (p.curve === 'dip') { if (run > 0) box(ix, mid - 22, V(run) - ix, 44, 10, fade(mid - 22, mid + 22, C.blueLo, C.blue)); }
+      else { let a = 0; rects.slice(0, s.full ? n : s.done).forEach((r, i) => { const l = V(a), e = V(a + r.area), z = n > 30 ? 0.5 : 1.5; if (e - l > z) box(l, mid - 22, e - l - z, 44, Math.min(7, (e - l) / 4), fade(mid - 22, mid + 22, !s.full && i === cur ? C.hotLo : C.blueLo, !s.full && i === cur ? C.hot : C.blue)); a += r.area; }); }
+      text(num(run), ix + iw, mid + 1, 28, C.ink, 700, 'right'); 
+      if (p.exact) { const e = V(F.exact); c.fillStyle = '#0f8f6c'; c.fillRect(e - 1.5, mid - 29, 3, 58); text('exact area ' + num(F.exact) + (s.full ? ',  difference ' + num(Math.abs(P.total - F.exact)) : ''), ix, mid + 42, 14, '#0f8f6c', 700); }
+      g.region('sum of the areas', { x: bx, y: cy, w: bw, h: LOW });
+      // the area travels from its rectangle into the bar
+      if (adding && stepTime(n) > 0.4) {
+        const a = clamp((s.u - 0.35) / 0.65, 0, 1), e = a < 0.5 ? 2 * a * a : 1 - (2 - 2 * a) ** 2 / 2, xs = X(R0.x + w / 2), ys = (Y(0) + Y(R0.h)) / 2, xe = V(Math.max(0, run)), x = xs + (xe - xs) * e, y = ys + (mid - ys) * e;
+        lifted(16, 6, 0.3, () => box(x - 32, y - 19, 64, 38, 13, '#fff')); text(num(R0.area), x, y + 1.5, 18, C.hot, 700, 'center');
       }
-      const meanPx = (v.x(B) - v.x(A)) / c.n;
-      const edgeA = meanPx >= 6 ? 0.75 : 0.45, edgeW = meanPx < 3 ? 0.6 : 1;
-
-      ctx.save();
-      ctx.fillStyle = g.rgba('blue', 0.22); ctx.fill(pos);
-      ctx.fillStyle = g.rgba('negative', 0.12); ctx.fill(neg);
-      // red strips hatched: diagonal lines clipped to the strips below the axis
-      ctx.save();
-      ctx.clip(neg);
-      ctx.beginPath();
-      for (let d = -rect.h; d < rect.w + rect.h; d += 7) {
-        ctx.moveTo(rect.x + d, rect.y + rect.h);
-        ctx.lineTo(rect.x + d + rect.h, rect.y);
-      }
-      ctx.strokeStyle = g.rgba('negative', 0.55); ctx.lineWidth = 1; ctx.stroke();
-      ctx.restore();
-      ctx.lineWidth = edgeW;
-      ctx.strokeStyle = g.rgba('blue', edgeA); ctx.stroke(pos);
-      ctx.strokeStyle = g.rgba('negative', edgeA); ctx.stroke(neg);
-      ctx.restore();
-
-      // the baseline of the strips: the interval [0, 6] on the axis
-      g.line(v.x(A), y0, v.x(B), y0, { color: 'axis', width: 1 });
-
-      // the curve
-      g.plot(v, f, { x0: A, x1: B, color: 'inkMid', width: 2.5, samplesPerPx: 2 });
-
-      // sample points: small solid dots on the curve
-      const r = Math.max(1.6, Math.min(3.5, 0.3 * meanPx));
-      const dots = new Path2D();
-      for (let i = 0; i < c.n; i++) {
-        const X = v.x(c.ts[i]), Y = v.y(c.hs[i]);
-        dots.moveTo(X + r, Y); dots.arc(X, Y, r, 0, 2 * Math.PI);
-      }
-      ctx.save(); ctx.fillStyle = g.rgba('ink', 0.9); ctx.fill(dots); ctx.restore();
-
-      // named parts (fixed boxes for the two signed regions so their labels stay still)
-      g.region('curve', { x: v.x(A), y: v.y(2.55), w: v.x(B) - v.x(A), h: v.y(-1.75) - v.y(2.55) });
-      g.region('x axis', { x: v.x(A), y: y0 - 4, w: v.x(B) - v.x(A), h: 8 });
-      g.region('strips above the axis', { x: v.x(0.38), y: v.y(2.4), w: v.x(3.26) - v.x(0.38), h: y0 - v.y(2.4) });
-      g.region('strips below the axis', { x: v.x(3.26), y: y0, w: v.x(5.35) - v.x(3.26), h: v.y(-1.65) - y0 });
-
-      let iS = 0;
-      while (iS < c.n - 1 && c.xs[iS + 1] < 1.5) iS++;
-      const SX = v.x(c.ts[iS]), SY = v.y(c.hs[iS]);
-      g.region('sample point', { x: SX - 8, y: SY - 8, w: 16, h: 16 });
-
-      const wi = c.widest, wl = v.x(c.xs[wi]), wr = v.x(c.xs[wi + 1]), wy = v.y(c.hs[wi]);
-      const top = Math.min(wy, y0), hgt = Math.max(6, Math.abs(wy - y0));
-      g.region('widest strip', { x: wl, y: top, w: Math.max(4, wr - wl), h: hgt });
-
-      // still labels naming the signs, beside the axis on each side; held back until the sign prediction is committed
-      if (kit.free || kit.step >= 5) {
-        g.label('counts plus', v.x(1.55), v.y(2.05), { size: 13, color: 'blue', anchor: 's', backing: true });
-        g.label('counts minus', v.x(4.4), v.y(-1.3), { size: 13, color: 'negative', anchor: 'n', backing: true });
-      }
-
-      // the sum, written on the figure at the top right
-      const text = 'sum of strips ' + kit.fmt(q.sum, 2) + (q.limitShown ? ' · settles on 2.40' : '');
-      const LX = v.x(VIEW.x1) - 4, LY = v.y(VIEW.y1) + 4;
-      g.label(text, LX, LY, { size: 14, color: 'primary', anchor: 'ne', backing: true });
-      const tw = text.length * 7.6 + 12;
-      g.region('sum of strips', { x: LX - tw, y: LY - 2, w: tw + 4, h: 26 });
+      c.restore();
     },
   },
 });</script>
@@ -5749,8 +5675,6 @@ Kit.sim({
   // normalised text, so the recorder and the player must agree on it.
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
-.replace(/Δ/g,'delta ')
-.replace(/₀/g,' zero')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
     .replace(/·/g,' ').replace(/—/g,', ')
@@ -6008,16 +5932,28 @@ const cgSteps = [
     text: "Returns every control to its starting value."
   },
   {
-    sel: "#box-maxWidth",
+    sel: "#box-curve",
     mode: "hide",
-    title: "Widest strip",
-    text: "Sets the widest strip allowed; the interval is re-cut at once."
+    title: "Curve",
+    text: "Picks the curve; the last one also goes below the axis."
   },
   {
-    sel: "#panel-readouts",
+    sel: "#box-count",
     mode: "hide",
-    title: "Readouts",
-    text: "Live values: Sum of strips."
+    title: "Number of rectangles",
+    text: "Sets how many equal rectangles the curve is cut into, from left to right."
+  },
+  {
+    sel: "#box-edge",
+    mode: "hide",
+    title: "Height taken from",
+    text: "Sets where in each rectangle the curve's height is measured."
+  },
+  {
+    sel: "#box-exact",
+    mode: "hide",
+    title: "Show exact area",
+    text: "Shades the exact area and shows how far off the rectangles are; area below the axis counts as"
   },
   {
     sel: null,
@@ -6218,9 +6154,8 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets the widest strip to 0.05 and deals fresh random cuts.", scene: {"maxWidth":0.05,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
-};
-window.__giSpots = [{"target":"strips","region":"sample point","label":"height read here"},null,{"target":"strips","region":"sum of strips","label":"watch this number"},{"target":"strips","region":"widest strip","label":"the widest strip"},null,{"target":"strips","region":"strips below the axis","label":"counts minus"},{"target":"strips","region":"sum of strips","label":"blue minus red"},{"target":"strips","region":"curve","label":"f on [0, 6]"}];</script>
+  "see1": { msg: "Uses sixty rectangles.", scene: {"count":60}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+};</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6450,7 +6385,7 @@ window.__giSpots = [{"target":"strips","region":"sample point","label":"height r
     var html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
       +'<meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>The Physics — '+SIMTITLE+'</title>'
-      +'<link rel="stylesheet" href="about:blank"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
+      +'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
       +'<style>'+SHEET_CSS+'</style></head><body><main>'
       +'<div class="hd"><h1>The Physics<small>'+SIMTITLE+' · saved '+d+'</small></h1>'
       +'<button id="theme" title="Switch light / dark">☾</button></div>'
@@ -6779,8 +6714,8 @@ window.__giSpots = [{"target":"strips","region":"sample point","label":"height r
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to definite integral.',
-'Strips of random widths sit under a curve, and some hang below the axis. Does their total depend on how you cut them?',    'Choose how you would like to begin.',
+'Welcome to area from rectangles.',
+'The area under a curve as a sum of rectangles.',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7344,23 +7279,7 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler):hover{background-color:#edf1fc !important;}
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
-<style id="sb-sheet-head">
-/* The Physics sheet header (2026-10-13, owner): ONE line — the sim's short title, "Learn this with the AI tutor"
-   (the tutor link, moved here from the top bar), the icon-only download and ✕. Installed by tools/ux.py sheet_header(). */
-html body #phys-backdrop .phys-head{display:flex;align-items:center;gap:12px;padding:20px 24px 14px;min-height:0;}
-html body #phys-backdrop .phys-head .phys-title{flex:1 1 auto;min-width:0;display:flex;align-items:center;}
-html body #phys-backdrop .phys-head .phys-title-row{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0;}
-html body #phys-backdrop .phys-head .phys-title-row h2{font-size:24px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* the tutor pill: the same look the "Teach me" pill had in the top bar */
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;text-decoration:none;cursor:pointer;
-  white-space:nowrap;background:#fff;color:rgb(47,85,204);border:1px solid rgb(65,105,225);border-radius:999px;box-shadow:none;box-sizing:border-box;
-  font-family:DMSansUser,"DM Sans",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:13px;font-weight:600;letter-spacing:normal;
-  padding:0 10px;height:36px;}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor:hover{filter:brightness(.97);}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor .ask-euler-icon{color:rgb(65,105,225);}
-/* the download: icon only (the Chrome PDF viewer's glyph), in the design system's own round chip */
-html body #phys-backdrop #phys-download.phys-icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px;}
-html body #phys-backdrop #phys-download.phys-icon-btn:hover{filter:brightness(.95);}
-</style>
+<style>#panel-readouts{display:none !important}</style>
+<script>addEventListener('load',()=>setTimeout(()=>document.getElementById('panel-readouts')?.classList.remove('collapsed'),0))</script>
 </body>
 </html>

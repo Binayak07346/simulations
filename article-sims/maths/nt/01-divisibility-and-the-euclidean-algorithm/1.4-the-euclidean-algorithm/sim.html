@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="gi-off" data-theme="light" data-fsim-shared="fonts-dmsans-jbmono.v1 hide-tab.v1 ask-euler.v1">
-<head><meta charset="UTF-8">
+<head>
 <!-- FERMI-SIM CSS v1.3.6 BEGIN · design-system/fermi-sim-css · generated, do not edit -->
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script id="fermi-sim-loader">(function(d){var done=0,t;function use(m){if(done)return;done=1;clearTimeout(t);d.documentElement.setAttribute('data-fermi-css',m);if(m!=='cdn'){var s=d.getElementById('fermi-sim-inline');['','-2'].forEach(function(k){var s=d.getElementById('fermi-sim-inline'+k);if(s)s.media='all';var l=d.getElementById('fermi-sim-css'+k);if(l&&l.parentNode)l.parentNode.removeChild(l);});}}window.__fermiCss=use;t=setTimeout(function(){use('inline');},3000);})(document);</script>
 <style id="fermi-sim-inline" media="not all">
 /*! fermi-sim.css v1.3.6 · Fermi simulation design system
@@ -1043,9 +1043,9 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 <link id="fermi-sim-css" rel="stylesheet" href="https://d6jsp0m3kqowo.cloudfront.net/fermi-sim/v1/fermi-sim.css" crossorigin="anonymous" onload="__fermiCss('cdn')" onerror="__fermiCss('inline')">
 <!-- FERMI-SIM CSS v1.3.6 END -->
 
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cutting Off Squares</title>
+<title>Euclidean Algorithm</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: cutting the largest square off a whole-number rectangle again and again, and what the last square says about its sides</h2>
+        <h2>About: how repeated division finds the greatest common divisor of two numbers</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The rectangle on a faint unit grid, with its width written under the bottom edge and its height beside the left edge. Each batch of equal squares has its own flat colour. The part not yet cut is pale grey and outlined in dark ink. One label under the rectangle names the strip left, and names the last square's side once nothing is left.</dd>
-  <dt>Controls</dt><dd>Width and Height set the two whole-number sides, from 1 to 120. Changing either one redraws the rectangle at its first cut and pauses. ▶ Play cuts the later batches one square at a time, until nothing is left.</dd>
-  <dt>Measured</dt><dd>Batches cut counts the batches of equal squares, one for each division. Last square side is the side of the squares in the final batch, shown once nothing is left.</dd>
+  <dt>On screen</dt><dd>A rectangle being cut into squares, one line of division for each size of square, and the greatest common divisor.</dd>
+  <dt>Controls</dt><dd>Set the two sides of the rectangle. Play cuts off the largest square that fits, again and again.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,48 +1839,42 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Cutting Off Squares</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
-      <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
+      <div class="phys-title">
+        <h2>The Physics</h2>
+        <p class="phys-kicker" id="phys-kicker">What this sim shows, the physics behind it, and every control</p>
+      </div>
+      <button id="phys-download" class="shell-btn primary" title="Save this sheet as a standalone page — print to PDF from inside it">⬇ Download sheet</button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
     <div class="phys-body">
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">A rectangle with whole-number sides is cut by taking off the largest square that fits, again and again, until nothing is left. This sim shows how the cutting ends and what its last square says about the two sides.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>How each batch of equal squares matches one division with remainder</li><li>How the strip left over shrinks from one batch to the next</li><li>How the last square depends on both sides together</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Coloured squares</b> one batch of equal squares, with a new colour for each batch</li><li><span class="ps-chip" style="border-color:#5b6b80"></span><b>Grey strip</b> the part not yet cut, outlined in dark ink</li></ul></div></div>
+<p class="lede">The greatest common divisor of two numbers can be found by dividing again and again.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>One division keeps the common divisors</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#2f5bea"></span><b>Blue</b> what has been added so far</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Width</b></td><td>Sets the rectangle's width, 1 to 120; the figure returns to its first cut.</td><td>1 to 120<br><small>opens at 102</small></td><td><button type="button" class="ps-loc" data-locate="#box-width" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>Height</b></td><td>Sets the rectangle's height, 1 to 120; the figure returns to its first cut.</td><td>1 to 120<br><small>opens at 42</small></td><td><button type="button" class="ps-loc" data-locate="#box-height" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Long side</b></td><td>Sets the long side of the rectangle, the first of the two numbers.</td><td>60 to 120<br><small>opens at 102</small></td><td><button type="button" class="ps-loc" data-locate="#box-a" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Short side</b></td><td>Sets the short side of the rectangle, the second of the two numbers.</td><td>10 to 60<br><small>opens at 42</small></td><td><button type="button" class="ps-loc" data-locate="#box-b" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Tile with gcd squares</b></td><td>Covers the whole rectangle with squares whose side is the greatest common divisor.</td><td>on / off<br><small>opens off</small></td><td><button type="button" class="ps-loc" data-locate="#box-tiles" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="One division">
-<div class="ps-h"><span class="ps-no">03</span><h3>Each batch of squares is one division</h3></div>
-<p class="ps-p">Take a strip L long and s wide. Cutting a batch of squares of side s off it is the division of L by s: the number of squares is the quotient q, and the strip left over is r wide, the remainder.</p>
-<p class="ps-p">Any square that tiles a rectangle also tiles each batch, so it tiles the strip too. Going the other way, a square that tiles the last strip tiles every side above it. So the pairs (L, s) and (s, r) have the same common divisors, and the side of the last square, cut when r = 0, is gcd(a, b). For 102 and 42 the run is 102 = 2·42 + 18, 42 = 2·18 + 6, 18 = 3·6, and the last square has side 6.</p>
-<div class="board"><div class="ps-eq" data-tex="L = q\,s + r,\qquad 0 \le r &lt; s" data-display></div><div class="cap">One batch: q squares of side s, and a strip r wide left over.</div></div>
-<div class="board"><div class="ps-eq" data-tex="\gcd(L, s) = \gcd(s, r)" data-display></div><div class="cap">A cut keeps every common divisor of the pair.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Sets up the 102-by-42 rectangle and runs the cutting.<span class="ps-watch">Watch for: the last square's outline stamped across the whole rectangle once nothing is left.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Last square side=#ro-last">▶ Show me in the sim</button></div>
-</section>
-<section class="ps-sec" data-short="Where it matters">
-<div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Reducing a fraction to lowest terms without factoring its numerator or denominator</li><li>Setting up RSA keys, where the extended Euclidean algorithm finds modular inverses</li></ul>
+<section class="ps-sec" data-short="One division keeps">
+<div class="ps-h"><span class="ps-no">03</span><h3>One division keeps the common divisors</h3></div>
+<p class="ps-p">Divide a by b and keep the remainder r. Every common divisor of a and b also divides r, so the pair b, r has the same greatest common divisor. Repeat until the remainder is 0. The last number divided by is the answer.</p>
+<div class="board"><div class="ps-eq" data-tex="a=qb+r\;\Rightarrow\;\gcd(a,b)=\gcd(b,r)" data-display></div><div class="cap">One step of the Euclidean algorithm.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Uses the sides 89 and 55.<span class="ps-watch">Watch for: nine sizes of square, down to side 1.</span></div><button type="button" class="shell-btn seesim" data-show="see1">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Summary">
-<div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Cutting the largest square again and again is the Euclidean algorithm, and the last square's side is gcd(a, b).</div>
-<ul class="pts"><li>One batch of squares is one division: the count is the quotient and the strip's width is the remainder.</li><li>A cut never changes the common divisors of the pair.</li><li>With whole-number sides the strips keep shrinking, so the cutting always ends.</li></ul>
-<h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“Finding a greatest common divisor needs both numbers factored into primes.”</span>The cutting uses only divisions with remainder and never finds a single factor.</li><li><span>“The last square is a scrap that fits only the last strip.”</span>It tiles every strip above it, and so the whole rectangle.</li></ul>
-<h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Set equal sides and see how many batches the cutting takes.</li><li>Set width 120 and height 60, then change the height by one and compare the last squares.</li></ul>
+<div class="ps-h"><span class="ps-no">04</span><h3>Summary</h3></div>
+<div class="ps-key"><b>In one line.</b> The side of the last square is the greatest common divisor.</div>
+<ul class="pts"><li>The side of the last square is the greatest common divisor.</li></ul>
 </section>
 </article>
     </div>
@@ -1900,19 +1893,16 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Cutting Off Squares</div>
-    <div class="shell-group" hidden>
-      
+    <div class="shell-title">Euclidean Algorithm</div>
+    <div class="shell-group">
+      <a id="ask-euler" class="ask-euler-btn" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Learn this with the AI tutor (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Teach me</span></a>
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
     </div>
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
         <label style="font-size:11px;">Speed</label>
-        <select id="shell-speed" class="shell-select">
-          <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option>
-          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
-        </select>
+        <select id="shell-speed" class="shell-select"><option value="0.25">0.5×</option><option value="0.5" selected>1×</option><option value="1.0">2×</option><option value="2.0">4×</option></select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
@@ -1922,9 +1912,9 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-scene">
-  <div class="plot-title">Rectangle cut into squares<span class="plot-inline">a × b rectangle on a unit grid</span></div>
-  <div class="kit-stage" id="stage-scene"><canvas id="scene"></canvas></div>
+<div class="plot-box" id="panel-main">
+  <div class="plot-title">Euclidean Algorithm</div>
+  <div class="kit-stage" id="stage-main"><canvas id="main"></canvas></div>
 </div>
 
 
@@ -1936,27 +1926,23 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
     <div id="aside-controls" class="aside-zone"><div class="shell-panel" id="panel-controls">
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
-<div class="ctrl-box ctrl-box--slider" id="box-width">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Width</span><span class="slider-val" id="p-width-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-width" min="1" max="120" step="1" value="102" aria-label="Width"></div>
-  <div class="control-range"><span id="p-width-min">1</span><span id="p-width-max">120</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-a">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Long side</span><span class="slider-val" id="p-a-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-a" min="60" max="120" step="1" value="102" aria-label="Long side"></div>
+  <div class="control-range"><span id="p-a-min">60</span><span id="p-a-max">120</span></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-height">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Height</span><span class="slider-val" id="p-height-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-height" min="1" max="120" step="1" value="42" aria-label="Height"></div>
-  <div class="control-range"><span id="p-height-min">1</span><span id="p-height-max">120</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-b">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Short side</span><span class="slider-val" id="p-b-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-b" min="10" max="60" step="1" value="42" aria-label="Short side"></div>
+  <div class="control-range"><span id="p-b-min">10</span><span id="p-b-max">60</span></div>
+</div>
+<div class="ctrl-box" id="box-tiles" data-no-reset>
+  <label class="kit-toggle"><span class="ctrl-box-label">Tile with gcd squares</span><input type="checkbox" id="p-tiles"></label>
 </div>
 
 
 
 </div>
-</div>
-<div class="shell-panel" id="panel-readouts">
-<div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
-<div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-divisions"><span class="stat-label"><span>Batches cut</span></span><span class="stat-value" id="ro-divisions">—</span></div>
-<div class="stat-row" id="row-last"><span class="stat-label"><span>Last square side</span></span><span class="stat-value highlight" id="ro-last">—</span></div>
-</div></div>
 </div></div>
 
   </aside>
@@ -5470,172 +5456,124 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Cutting Off Squares","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"width","type":"slider","label":"Width","quantity":"Width of the rectangle","min":1,"max":120,"step":1,"default":102,"decimals":0,"unit":"","help":"Sets the rectangle's width, 1 to 120; the figure returns to its first cut.","group":"The rectangle","info":"Sets the width in grid squares","domId":"p-width"},{"id":"height","type":"slider","label":"Height","quantity":"Height of the rectangle","min":1,"max":120,"step":1,"default":42,"decimals":0,"unit":"","help":"Sets the rectangle's height, 1 to 120; the figure returns to its first cut.","group":"The rectangle","info":"Sets the height in grid squares","domId":"p-height"}],"readouts":[{"id":"divisions","label":"Batches cut","key":"divisions","decimals":0,"unit":"","from":5,"domId":"ro-divisions","rowId":"row-divisions"},{"id":"last","label":"Last square side","key":"lastSideText","decimals":0,"unit":"","highlight":true,"from":2,"domId":"ro-last","rowId":"row-last"}],"buttons":[],"keys":{},"canvases":[{"id":"scene","aspect":null}],"stage":[],"steps":[{"set":{"width":102,"height":42},"restart":true,"pause":true},{"set":{"width":102,"height":42},"restart":true,"pause":true},{"set":{"width":102,"height":42},"pause":true,"try":["play"]},{"set":{"width":102,"height":42}},{"set":{"width":102,"height":42},"pause":true},{"set":{"width":102,"height":43},"restart":true,"pause":true,"try":["play"]},{"set":{"width":102,"height":43}},{"set":{}}],"audit":null,"tutor":[{"id":"stamp","type":"toggle","default":true,"what":"Shows the last square's outline repeated over the rectangle once the cutting ends"}],"keep":{"canvas":"scene","readouts":["last"]},"parts":[{"name":"rectangle","label":"rectangle","what":"The whole-number rectangle drawn to scale over a unit grid, with its width and height written along its edges."},{"name":"first squares","label":"first squares","what":"The first batch of largest squares cut off the rectangle, each with side equal to the shorter side, in one flat colour."},{"name":"strip left","label":"strip left","what":"The pale grey leftover strip after a batch is cut, which becomes the next rectangle to cut squares from."},{"name":"last squares","label":"last squares","what":"The final batch of equal squares that leaves no strip; their side is the greatest common divisor of both sides."},{"name":"strip label","label":"strip label","what":"Text under the rectangle giving the leftover strip's size, then the last square's side once nothing is left."}],"state":[{"key":"squaresCut","meaning":"number of squares cut off so far","unit":""},{"key":"divisions","meaning":"number of batches of equal squares cut so far","unit":""},{"key":"finished","meaning":"whether the cutting has ended with no strip left","unit":""},{"key":"lastSide","meaning":"side of the last square, the greatest common divisor (0 until finished)","unit":""},{"key":"lastSideText","meaning":"last square side as shown in the readout (a dash until finished)","unit":""},{"key":"stripWidth","meaning":"width of the current leftover strip","unit":""},{"key":"stripHeight","meaning":"height of the current leftover strip","unit":""},{"key":"stripText","meaning":"size of the leftover strip as written in the label","unit":""},{"key":"cutSide","meaning":"side of the squares in the batch being cut","unit":""},{"key":"tilesAcross","meaning":"copies of the last square across the rectangle's width in the final stamp","unit":""},{"key":"tilesUp","meaning":"copies of the last square up the rectangle's height in the final stamp","unit":""},{"key":"width","meaning":"width of the rectangle","unit":""},{"key":"height","meaning":"height of the rectangle","unit":""}]};
-// Euclid's dissection: cut the largest square off the rectangle, again and again, until nothing is left.
-// Everything drawn and read out comes from euclid() (the cuts and their timing) and progress() (how far the run has got).
-const OUTLINE = 0.45;            // sim-seconds a new strip is shown outlined before its batch is cut
-const STAMP = 0.6;               // sim-seconds the last square's stamp takes to fade in
-const BATCH = ['series1', 'series2', 'series3', 'series4'];   // one flat colour per batch (one division each)
-const roleOf = (k) => BATCH[k % BATCH.length];
-const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+window.__SIM_MANIFEST = {"title":"Euclidean Algorithm","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"a","type":"slider","label":"Long side","quantity":"Long side","min":60,"max":120,"step":1,"default":102,"decimals":0,"unit":"","group":"The rectangle","help":"Sets the long side of the rectangle, the first of the two numbers.","domId":"p-a"},{"id":"b","type":"slider","label":"Short side","quantity":"Short side","min":10,"max":60,"step":1,"default":42,"decimals":0,"unit":"","group":"The rectangle","help":"Sets the short side of the rectangle, the second of the two numbers.","domId":"p-b"},{"id":"tiles","type":"toggle","label":"Tile with gcd squares","default":false,"view":true,"group":"Check","help":"Covers the whole rectangle with squares whose side is the greatest common divisor.","domId":"p-tiles"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+// ---- the look: white cards on a soft ground, in the control panel's own style ----
+const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
+            blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
+const FONT = 'DMSansUser,"DM Sans",Inter,system-ui,sans-serif';
+function pen(c) {
+  const text = (t, x, y, size, color, weight, align) => {
+    c.font = (weight || 500) + ' ' + size + 'px ' + FONT; c.fillStyle = color; c.textAlign = align || 'left'; c.textBaseline = 'middle';
+    c.fillText(String(t), x, y); return c.measureText(String(t)).width;
+  };
+  const box = (x, y, w, h, r, fill, stroke, lw) => {
+    c.beginPath(); c.roundRect(x, y, Math.max(0, w), Math.max(0, h), r);
+    if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+  };
+  const lifted = (blur, dy, a, f) => { c.save(); c.shadowColor = 'rgba(31,56,110,' + a + ')'; c.shadowBlur = blur; c.shadowOffsetY = dy; f(); c.restore(); };
+  const fade = (y0, y1, a, b) => { const q = c.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, a); q.addColorStop(1, b); return q; };
+  const card = (x, y, w, h) => { lifted(22, 6, 0.09, () => box(x, y, w, h, 18, C.card)); box(x + 0.5, y + 0.5, w - 1, h - 1, 18, null, C.line); };
+  const title = (num, t, x, y, sub) => {
+    box(x, y - 12, 24, 24, 8, C.tint); text(num, x + 12, y + 1, 13, C.blue, 700, 'center');
+    const w = text(t, x + 34, y + 1, 17, C.ink, 700); if (sub) text(sub, x + 34 + w + 10, y + 1.5, 14.5, C.mid, 500); return x + 34 + w;
+  };
+  // one die: a face with its number; `live` = the die that has just landed
+  const die = (cx, cy, z, v, live, turn, grow) => {
+    c.save(); c.translate(cx, cy); c.rotate(turn || 0); c.scale(grow || 1, grow || 1);
+    lifted(z * 0.22, z * 0.08, 0.2, () => box(-z / 2, -z / 2, z, z, z * 0.26, fade(-z / 2, z / 2, live ? C.hotLo : '#ffffff', live ? C.hot : '#e9effa')));
+    if (!live) box(-z / 2 + 0.5, -z / 2 + 0.5, z - 1, z - 1, z * 0.26, null, '#d3deee');
+    text(v, 0, z * 0.04, Math.max(12, z * 0.46), live ? '#fff' : C.ink, 700, 'center'); c.restore();
+  };
+  // the name of a graph's vertical axis, written along it
+  const side = (t, x, y) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); text(t, 0, 0, 13.5, C.ink, 600, 'center'); c.restore(); };
+  return { text, box, lifted, fade, card, title, die, side };
+}
 
-// Whole-number sides a (width) and b (height): the batches of the standard dissection, each strip at the far end of the last.
-function euclid(a, b) {
-  const batches = [];
-  let x0 = 0, y0 = 0, w = a, h = b;
-  while (w > 0 && h > 0) {
-    const along = w >= h ? 'x' : 'y';
-    const s = Math.min(w, h), L = Math.max(w, h), q = Math.floor(L / s), r = L - q * s;   // L = q s + r
-    const squares = [];
-    for (let j = 0; j < q; j++) squares.push(along === 'x' ? { x: x0 + j * s, y: y0, s } : { x: x0, y: y0 + j * s, s });
-    const region = { x: x0, y: y0, w, h };
-    const cutBox = along === 'x' ? { x: x0, y: y0, w: q * s, h: s } : { x: x0, y: y0, w: s, h: q * s };
-    let strip = null;
-    if (r > 0) strip = along === 'x' ? { x: x0 + q * s, y: y0, w: r, h } : { x: x0, y: y0 + q * s, w, h: r };
-    batches.push({ along, s, L, q, r, squares, region, cutBox, strip });
-    if (!strip) break;
-    x0 = strip.x; y0 = strip.y; w = strip.w; h = strip.h;
+// A rectangle a by b is cut into the largest squares that fit; each size of square is one line of the division.
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+const CACHE = {};
+function run(p) {
+  const a = Math.round(p.a), b = Math.round(p.b), key = a + ',' + b; if (CACHE[key]) return CACHE[key];
+  const lines = [], cuts = []; let L = a, S = b, x = 0, y = 0, across = true;      // the piece still to cut: L long, S short
+  while (S > 0) {
+    const q = Math.floor(L / S), r = L % S; lines.push({ L, S, q, r, first: cuts.length });
+    for (let i = 1; i <= q; i++) {
+      cuts.push({ x, y, side: S, line: lines.length - 1, across, i, left: L - i * S }); if (across) x += S; else y += S;
+    }
+    across = !across; L = S; S = r;
   }
-  // timeline: batch 0 is cut at landing; each later batch: outline the strip, then one square at a time
-  let t = 0;
-  batches.forEach((B, k) => {
-    if (k === 0) { B.t0 = 0; B.cut0 = 0; B.D = 1; B.t1 = 0; return; }
-    B.D = Math.min(0.4, 1.6 / B.q);
-    B.t0 = t; B.cut0 = t + OUTLINE; B.t1 = B.cut0 + B.q * B.D; t = B.t1;
-  });
-  return { a, b, batches, d: batches[batches.length - 1].s, endCut: t, total: t + STAMP };
+  return (CACHE[key] = { a, b, lines, cuts, gcd: L });
 }
-
-// How far the cutting has got at time t
-function progress(P, t) {
-  const n = P.batches.length;
-  let done = 1, cut = P.batches[0].q;
-  for (let k = 1; k < n; k++) {
-    const B = P.batches[k];
-    if (t >= B.t1 - 1e-9) { done++; cut += B.q; continue; }
-    cut += clamp(Math.floor((t - B.cut0) / B.D + 1e-9), 0, B.q);
-    break;
-  }
-  const finished = done === n;
-  return { n, done, cut, finished, strip: finished ? null : P.batches[done - 1].strip };
-}
-
-// Fraction of square j of batch k that is cut at time t (a wipe along the strip)
-function squareFrac(P, k, j, t) {
-  if (k === 0) return 1;
-  const B = P.batches[k];
-  return clamp((t - B.cut0 - j * B.D) / B.D, 0, 1);
-}
-
+const LEAD = 1;                                                                   // seconds the numbers take to move down a line
+const cutTime = (q) => clamp(4.5 / q, 0.07, 1.1), leadOf = (R, k) => (k < R.cuts.length && k > 0 && R.lines[R.cuts[k].line].first === k ? LEAD : 0);
 Kit.sim({
-  state(p) {
-    const a = Math.round(p.width), b = Math.round(p.height);
-    return { t: 0, plan: euclid(a, b) };
-  },
-
+  state() { return { k: 0, u: 0, pop: 1 }; },   // opens uncut
   advance(s, p, dt, kit) {
-    s.t += dt;
-    if (s.t >= s.plan.total) { s.t = s.plan.total; kit.pause(); }   // the run is over: ▶ starts again from the first cut
+    const R = run(p), n = R.cuts.length; let d = dt * 2;
+    if (s.k >= n && s.u === 0 && s.pop >= 1) { s.k = 0; }                          // Play after a changed slider: cut it again from the start
+    s.pop = Math.min(1, s.pop + d / 0.25);
+    if (s.k < n) { s.u += d; while (s.k < n) { const need = leadOf(R, s.k) + cutTime(R.lines[R.cuts[s.k].line].q); if (s.u < need) break; s.u -= need; s.k++; s.pop = 0; } if (s.k >= n) s.u = 1e-9; }
+    else if (s.pop >= 1) { s.u = 0; kit.pause(); }
   },
-
-  onParam() { return 'restart'; },
-
-  derive(s, p) {
-    const P = s.plan, pr = progress(P, s.t);
-    const strip = pr.strip;
-    const cutting = pr.finished ? P.batches[pr.n - 1] : P.batches[Math.min(pr.done, pr.n - 1)];
-    return {
-      squaresCut: pr.cut,
-      divisions: pr.done,
-      finished: pr.finished,
-      lastSide: pr.finished ? P.d : 0,
-      lastSideText: pr.finished ? String(P.d) : '—',
-      stripWidth: strip ? strip.w : 0,
-      stripHeight: strip ? strip.h : 0,
-      stripText: strip ? strip.w + ' by ' + strip.h : 'none',
-      cutSide: cutting.s,
-      tilesAcross: pr.finished ? P.a / P.d : 0,
-      tilesUp: pr.finished ? P.b / P.d : 0,
-      width: P.a,
-      height: P.b,
-    };
-  },
-
+  onParam(id, v, s, p, kit) { if (id !== 'tiles') { kit.pause(); s.k = run(p).cuts.length; s.u = 0; s.pop = 1; } return 'keep'; },   // new sides show the finished cutting at once
+  derive(s, p) { const R = run(p); return { gcd: R.gcd, squares: R.cuts.length, cut: s.k, divisions: R.lines.length }; },
   paint: {
-    scene(g, s, p, q, kit) {
-      const P = s.plan, a = P.a, b = P.b, t = s.t, pr = progress(P, t), n = pr.n;
-      // composition: the rectangle fills the stage at one scale in x and y; 120 px left and 96 px below stay clear (orb, labels)
-      const R = g.inset(null, 28, 36, 100, 64);
-      const k = Math.min(R.w / a, R.h / b);
-      const ox = R.x + (R.w - a * k) / 2, oy = R.y + (R.h + b * k) / 2;
-      const X = (x) => ox + x * k, Y = (y) => oy - y * k;
-      const box = (r) => ({ x: X(r.x), y: Y(r.y + r.h), w: r.w * k, h: r.h * k });
-      const full = box({ x: 0, y: 0, w: a, h: b });
-
-      // the uncut rectangle: pale grey
-      g.rect(full.x, full.y, full.w, full.h, { fill: g.rgba('neutral', 0.12) });
-
-      // faint unit grid, inside the rectangle only
-      if (k >= 5) {
-        const c = g.ctx;
-        c.save(); c.strokeStyle = g.rgba('neutral', 0.18); c.lineWidth = 1; c.beginPath();
-        for (let i = 1; i < a; i++) { const x = X(i); c.moveTo(x, Y(b)); c.lineTo(x, Y(0)); }
-        for (let i = 1; i < b; i++) { const y = Y(i); c.moveTo(X(0), y); c.lineTo(X(a), y); }
-        c.stroke(); c.restore();
+    main(g, s, p) {
+      const R = run(p), { a, b, lines, cuts } = R, n = cuts.length, k = Math.min(s.k, n), W = g.w, H = g.h, c = g.ctx, { text, box, fade, card, title } = pen(c), M = 20, GAP = 14, LOW = 216;
+      const done = k >= n, next = done ? null : cuts[k], lead = done ? 0 : leadOf(R, k), moving = next && s.u > 0;
+      const now = done ? lines.length - 1 : moving || k === 0 ? next.line : cuts[k - 1].line, leadT = lead ? clamp(s.u / lead, 0, 1) : 1;   // the line being worked on
+      c.save(); g.rect(0, 0, W, H, { fill: C.ground });
+      // 1. the rectangle and its squares
+      const hh = H - 2 * M - GAP - LOW; card(M, M, W - 2 * M, hh); title(1, a + ' × ' + b + (k || s.u > 0 ? ' rectangle cut into squares' : ' rectangle, to cut into squares'), M + 18, M + 29, 'always the largest square that fits');
+      const top = M + 84, bot = M + hh - 42, x0 = M + 60, x1 = W - M - 60, z = Math.min((x1 - x0) / a, (bot - top) / b), ox = (x0 + x1 - a * z) / 2, oy = (top + bot - b * z) / 2, X = (v) => ox + v * z, Y = (v) => oy + v * z;
+      const span = (u0, u1, at, side, t, color) => {                              // a length marked outside the rectangle
+        const o = side === 'top' || side === 'left' ? -1 : 1, flat = side === 'top' || side === 'bottom', d = at + o * 10; c.strokeStyle = color; c.lineWidth = 1.5; c.beginPath();
+        if (flat) { c.moveTo(u0, d - 4); c.lineTo(u0, d + 4); c.moveTo(u0, d); c.lineTo(u1, d); c.moveTo(u1, d - 4); c.lineTo(u1, d + 4); } else { c.moveTo(d - 4, u0); c.lineTo(d + 4, u0); c.moveTo(d, u0); c.lineTo(d, u1); c.moveTo(d - 4, u1); c.lineTo(d + 4, u1); }
+        c.stroke(); const m = (u0 + u1) / 2; if (flat) text(t, m, d + o * 15, 16, color, 700, 'center'); else text(t, d + o * 11, m + 1, 16, color, 700, o < 0 ? 'right' : 'left');
+      };
+      box(X(0), Y(0), a * z, b * z, 4, C.track, '#d5dfed', 1.2);
+      span(X(0), X(a), Y(0), 'top', a, C.ink); span(Y(0), Y(b), X(0), 'left', b, C.ink);
+      cuts.slice(0, k).forEach((q, i) => {
+        const w = q.side * z, e = w > 30 ? 1.5 : w > 12 ? 1 : 0.6, hot = q.line === now, x = X(q.x) + e, y = Y(q.y) + e, v = w - 2 * e;
+        c.globalAlpha = i === k - 1 ? 0.25 + 0.75 * s.pop : 1; box(x, y, v, v, Math.min(7, v / 6), fade(y, y + v, hot ? C.hotLo : C.blueLo, hot ? C.hot : C.blue)); c.globalAlpha = 1;
+      });
+      if (!done) {                                                                 // the piece still to cut, and the cut being made
+        const rx = next.x, ry = next.y, lw = X(a) - X(rx), lh = Y(b) - Y(ry), lastCut = k ? cuts[k - 1] : null;
+        c.setLineDash([6, 5]); box(X(rx) + 1.5, Y(ry) + 1.5, lw - 3, lh - 3, 4, null, C.mid, 1.6); c.setLineDash([]);
+        if (lastCut) { if (lastCut.across) span(X(rx), X(a), Y(b), 'bottom', lastCut.left, C.mid); else span(Y(ry), Y(b), X(a), 'right', lastCut.left, C.mid); }
+        const T = cutTime(lines[next.line].q), f = clamp((s.u - lead) / T, 0, 1), side = next.side * z;
+        if (f > 0.15) { const e = ease(clamp((f - 0.15) / 0.7, 0, 1)); c.strokeStyle = C.hot; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); if (next.across) { c.moveTo(X(rx) + side, Y(ry)); c.lineTo(X(rx) + side, Y(ry) + side * e); } else { c.moveTo(X(rx), Y(ry) + side); c.lineTo(X(rx) + side * e, Y(ry) + side); } c.stroke(); c.lineCap = 'butt'; }
       }
-
-      // the squares, batch by batch: batch 0 at landing, later ones wiped in one square at a time
-      const lastK = pr.finished ? n - 1 : pr.done;
-      for (let kb = 0; kb <= lastK; kb++) {
-        const B = P.batches[kb], role = roleOf(kb);
-        const ew = B.s * k < 14 ? 1 : 1.5;
-        B.squares.forEach((sq, j) => {
-          const f = squareFrac(P, kb, j, t);
-          if (f <= 0) return;
-          const part = B.along === 'x' ? { x: sq.x, y: sq.y, w: sq.s * f, h: sq.s } : { x: sq.x, y: sq.y, w: sq.s, h: sq.s * f };
-          const r = box(part);
-          g.rect(r.x, r.y, r.w, r.h, { fill: g.rgba(role, 0.42), color: role, width: ew });
-        });
+      if (p.tiles) {
+        c.strokeStyle = 'rgba(15,31,61,.55)'; c.lineWidth = R.gcd * z > 14 ? 1.4 : 0.8; c.beginPath(); for (let v = 0; v <= a; v += R.gcd) { c.moveTo(X(v), Y(0)); c.lineTo(X(v), Y(b)); } for (let v = 0; v <= b; v += R.gcd) { c.moveTo(X(0), Y(v)); c.lineTo(X(a), Y(v)); } c.stroke();
+        const t = R.gcd + ' × ' + R.gcd + ' squares', x = W - M - 18; text(t, x, M + 30, 13, C.ink, 600, 'right'); c.font = '600 13px ' + FONT; box(x - c.measureText(t).width - 22, M + 22, 14, 14, 1, null, '#59657d', 1.4);
       }
-
-      // the strip being worked on: outlined in ink
-      if (pr.strip) {
-        const r = box(pr.strip);
-        g.rect(r.x, r.y, r.w, r.h, { color: 'ink', width: 2.2 });
-      }
-
-      // the conclusion: the last square's outline stamped across the whole rectangle
-      const lastRole = roleOf(n - 1);
-      if (pr.finished && !(kit.tutor && kit.tutor.stamp === false)) {
-        const alpha = P.endCut === 0 ? 1 : clamp((t - P.endCut) / STAMP, 0, 1);
-        if (alpha > 0) {
-          const d = P.d, wl = d * k < 12 ? 1 : 1.5;
-          for (let x = d; x < a; x += d) g.line(X(x), Y(0), X(x), Y(b), { color: lastRole, width: wl, alpha: 0.75 * alpha });
-          for (let y = d; y < b; y += d) g.line(X(0), Y(y), X(a), Y(y), { color: lastRole, width: wl, alpha: 0.75 * alpha });
+      cuts.slice(0, k).forEach((q) => { const w = q.side * z; if (w >= 24) text(q.side, X(q.x) + w / 2, Y(q.y) + w / 2 + 1, clamp(w * 0.3, 13, 34), '#fff', 700, 'center'); });
+      g.region('the rectangle', { x: X(0), y: Y(0), w: a * z, h: b * z }); g.region('the squares', { x: X(0), y: Y(0), w: a * z, h: b * z });
+      // 2. one line of division for each size of square
+      const cy = M + hh + GAP, aw = Math.round((W - 2 * M - GAP) * 0.62), ROWS = 5, one = lines.length <= ROWS, colW = one ? Math.min(400, aw - 36) : (aw - 60) / 2, fs = one ? 20 : 18, rowH = 27, u = colW / 285; card(M, cy, aw, LOW); title(2, 'Divisions', M + 18, cy + 28, 'one line for each size of square');
+      const at = (j) => ({ x: M + 18 + Math.floor(j / ROWS) * (colW + 24), y: cy + 84 + (j % ROWS) * rowH }), CX = { L: 26, eq: 58, q: 97, x: 135, S: 170, plus: 206, r: 251 };
+      const shown = lines.slice(0, k || s.u > 0 ? now + 1 : 0);
+      for (let j = 0; j < shown.length; j += ROWS) { const o = at(j); text('quotient', o.x + CX.q * u, cy + 57, 13, C.mid, 500, 'center'); text('remainder', o.x + CX.r * u, cy + 57, 13, C.mid, 500, 'center'); }
+      shown.forEach((l, j) => {
+        const o = at(j), hot = j === now, cut = Math.min(l.q, k - l.first), whole = cut >= l.q, put = (t, key, col, w) => text(t, o.x + CX[key] * u, o.y + 1, fs, col || C.ink, w || 700, 'center');
+        if (hot) box(o.x, o.y - 13, colW, 26, 9, C.hotTint);
+        const t = hot && lead && moving ? leadT : 1, down = ease(clamp(t * 2, 0, 1)), over = ease(clamp(t * 2 - 1, 0, 1));
+        if (t < 1) {                                                               // the last divisor and remainder move down to be divided next
+          if (j % ROWS === 0) { c.globalAlpha = t; put(l.L, 'L', C.hot); put(l.S, 'S', C.hot); c.globalAlpha = 1; return; }   // a new column: they appear in place
+          const v = at(j - 1), go = (n1, from, to) => text(n1, v.x + CX[from] * u + (o.x - v.x + (CX[to] - CX[from]) * u) * over, v.y + 1 + (o.y - v.y) * down, fs, C.hot, 700, 'center'); go(l.L, 'S', 'L'); go(l.S, 'r', 'S'); return;
         }
-      }
-
-      // the rectangle's edge
-      g.rect(full.x, full.y, full.w, full.h, { color: 'ink', width: 1.5 });
-
-      // side lengths along the bottom and left edges
-      g.label(String(a), (X(0) + X(a)) / 2, Y(0) + 8, { anchor: 'n', size: 14, color: 'inkMid', font: 'mono' });
-      g.label(String(b), X(0) - 8, (Y(0) + Y(b)) / 2, { anchor: 'e', size: 14, color: 'inkMid', font: 'mono' });
-
-      // the one status label under the rectangle
-      const cx = (X(0) + X(a)) / 2, ly = Y(0) + 36;
-      if (pr.finished) g.label('last square: side ' + P.d, cx, ly, { anchor: 'n', size: 15, color: lastRole });
-      else g.label('strip left: ' + pr.strip.w + ' by ' + pr.strip.h, cx, ly, { anchor: 'n', size: 15, color: 'ink' });
-
-      // named parts (from landing, every frame)
-      g.region('rectangle', { x: full.x - 40, y: full.y, w: full.w + 40, h: full.h + 28 });
-      g.region('first squares', box(P.batches[0].cutBox));
-      if (n > 1) {
-        const stripNow = pr.strip || P.batches[n - 1].region;
-        g.region('strip left', box(stripNow));
-        g.region('last squares', box(P.batches[n - 1].cutBox));
-      }
-      g.region('strip label', { x: cx - 110, y: ly - 4, w: 220, h: 26 });
+        put(l.L, 'L'); put('=', 'eq', C.mid, 600); put(cut || '…', 'q', !cut ? C.faint : hot ? C.hot : C.blue); put('×', 'x', C.mid, 600); put(l.S, 'S'); put('+', 'plus', C.mid, 600); put(whole ? l.r : '…', 'r', whole ? C.ink : C.faint);
+      });
+      g.region('the divisions', { x: M, y: cy, w: aw, h: LOW });
+      // 3. the answer
+      const bx = M + aw + GAP, bw = W - M - bx, know = done || p.tiles, mx = bx + bw / 2; card(bx, cy, bw, LOW); title(3, 'Greatest common divisor', bx + 18, cy + 28);
+      const lab = 'gcd(' + a + ', ' + b + ') = ', big = 29, val = know ? String(R.gcd) : '?'; c.font = '700 ' + big + 'px ' + FONT; const w1 = c.measureText(lab).width, w2 = c.measureText(val).width, sx = mx - (w1 + w2) / 2;
+      text(lab, sx, cy + 96, big, C.ink, 700); text(val, sx + w1, cy + 96, big, know ? C.hot : C.faint, 700);
+      text('the side of the last square', mx, cy + 130, 15, C.mid, 500, 'center');
+      if (p.tiles) text(a + ' = ' + a / R.gcd + ' × ' + R.gcd + '      ' + b + ' = ' + b / R.gcd + ' × ' + R.gcd, mx, cy + 166, 16, C.ink, 700, 'center');
+      g.region('greatest common divisor', { x: bx, y: cy, w: bw, h: LOW });
+      c.restore();
     },
   },
 });</script>
@@ -6004,16 +5942,22 @@ const cgSteps = [
     text: "Returns every control to its starting value."
   },
   {
-    sel: "#box-width",
+    sel: "#box-a",
     mode: "hide",
-    title: "Width",
-    text: "Sets the rectangle's width, 1 to 120; the figure returns to its first cut."
+    title: "Long side",
+    text: "Sets the long side of the rectangle, the first of the two numbers."
   },
   {
-    sel: "#box-height",
+    sel: "#box-b",
     mode: "hide",
-    title: "Height",
-    text: "Sets the rectangle's height, 1 to 120; the figure returns to its first cut."
+    title: "Short side",
+    text: "Sets the short side of the rectangle, the second of the two numbers."
+  },
+  {
+    sel: "#box-tiles",
+    mode: "hide",
+    title: "Tile with gcd squares",
+    text: "Covers the whole rectangle with squares whose side is the greatest common divisor."
   },
   {
     sel: null,
@@ -6214,9 +6158,8 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Sets up the 102-by-42 rectangle and runs the cutting.", scene: {"width":102,"height":42,"launch":true}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
-};
-window.__giSpots = [{"target":"scene","region":"strip left","label":"the strip left"},null,{"target":"scene","region":"strip left","label":"watch this strip"},{"target":"scene","region":"last squares","label":"the last batch"},null,{"target":"scene","region":"rectangle","label":"102 by 43"},{"target":"scene","region":"last squares","label":"squares of side 1"},{"target":"scene","region":"rectangle","label":"the whole rectangle"}];</script>
+  "see1": { msg: "Uses the sides 89 and 55.", scene: {"a":89,"b":55}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+};</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6446,7 +6389,7 @@ window.__giSpots = [{"target":"scene","region":"strip left","label":"the strip l
     var html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
       +'<meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>The Physics — '+SIMTITLE+'</title>'
-      +'<link rel="stylesheet" href="about:blank"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
+      +'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
       +'<style>'+SHEET_CSS+'</style></head><body><main>'
       +'<div class="hd"><h1>The Physics<small>'+SIMTITLE+' · saved '+d+'</small></h1>'
       +'<button id="theme" title="Switch light / dark">☾</button></div>'
@@ -6775,8 +6718,8 @@ window.__giSpots = [{"target":"scene","region":"strip left","label":"the strip l
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to cutting off squares.',
-'We keep cutting the largest square that fits off a rectangle, again and again. How does the cutting end?',    'Choose how you would like to begin.',
+'Welcome to euclidean algorithm.',
+'Finding a greatest common divisor by cutting squares off a rectangle.',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7340,23 +7283,7 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler):hover{background-color:#edf1fc !important;}
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
-<style id="sb-sheet-head">
-/* The Physics sheet header (2026-10-13, owner): ONE line — the sim's short title, "Learn this with the AI tutor"
-   (the tutor link, moved here from the top bar), the icon-only download and ✕. Installed by tools/ux.py sheet_header(). */
-html body #phys-backdrop .phys-head{display:flex;align-items:center;gap:12px;padding:20px 24px 14px;min-height:0;}
-html body #phys-backdrop .phys-head .phys-title{flex:1 1 auto;min-width:0;display:flex;align-items:center;}
-html body #phys-backdrop .phys-head .phys-title-row{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0;}
-html body #phys-backdrop .phys-head .phys-title-row h2{font-size:24px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* the tutor pill: the same look the "Teach me" pill had in the top bar */
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;text-decoration:none;cursor:pointer;
-  white-space:nowrap;background:#fff;color:rgb(47,85,204);border:1px solid rgb(65,105,225);border-radius:999px;box-shadow:none;box-sizing:border-box;
-  font-family:DMSansUser,"DM Sans",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:13px;font-weight:600;letter-spacing:normal;
-  padding:0 10px;height:36px;}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor:hover{filter:brightness(.97);}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor .ask-euler-icon{color:rgb(65,105,225);}
-/* the download: icon only (the Chrome PDF viewer's glyph), in the design system's own round chip */
-html body #phys-backdrop #phys-download.phys-icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px;}
-html body #phys-backdrop #phys-download.phys-icon-btn:hover{filter:brightness(.95);}
-</style>
+<style>#panel-readouts{display:none !important}</style>
+<script>addEventListener('load',()=>setTimeout(()=>document.getElementById('panel-readouts')?.classList.remove('collapsed'),0))</script>
 </body>
 </html>

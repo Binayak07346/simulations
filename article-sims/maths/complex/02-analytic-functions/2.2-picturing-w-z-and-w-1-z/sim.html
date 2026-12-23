@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="gi-off" data-theme="light" data-fsim-shared="fonts-dmsans-jbmono.v1 hide-tab.v1 ask-euler.v1">
-<head><meta charset="UTF-8">
+<head>
 <!-- FERMI-SIM CSS v1.3.6 BEGIN · design-system/fermi-sim-css · generated, do not edit -->
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script id="fermi-sim-loader">(function(d){var done=0,t;function use(m){if(done)return;done=1;clearTimeout(t);d.documentElement.setAttribute('data-fermi-css',m);if(m!=='cdn'){var s=d.getElementById('fermi-sim-inline');['','-2'].forEach(function(k){var s=d.getElementById('fermi-sim-inline'+k);if(s)s.media='all';var l=d.getElementById('fermi-sim-css'+k);if(l&&l.parentNode)l.parentNode.removeChild(l);});}}window.__fermiCss=use;t=setTimeout(function(){use('inline');},3000);})(document);</script>
 <style id="fermi-sim-inline" media="not all">
 /*! fermi-sim.css v1.3.6 · Fermi simulation design system
@@ -1043,9 +1043,9 @@ html.sb-collapsed:where([data-fsim-shared~="hide-tab.v2"]) .sb-target{display:no
 <link id="fermi-sim-css" rel="stylesheet" href="https://d6jsp0m3kqowo.cloudfront.net/fermi-sim/v1/fermi-sim.css" crossorigin="anonymous" onload="__fermiCss('cdn')" onerror="__fermiCss('inline')">
 <!-- FERMI-SIM CSS v1.3.6 END -->
 
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Squaring and Reciprocal Maps</title>
+<title>Mapping Complex Numbers</title>
 <meta name="sim-template" content="user-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1823,14 +1823,13 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
   <div id="shell-info-modal" class="shell-modal-backdrop">
     <div class="shell-modal" role="dialog" aria-modal="true" aria-label="About this simulation">
       <div class="shell-modal-head">
-        <h2>About: what w = z² and w = 1/z do to the lines and the crossings of a square grid</h2>
+        <h2>About: how a complex function moves points and bends a grid</h2>
         <button id="shell-info-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The complex plane, with real and imaginary axes ticked at whole numbers. Grey dashed lines: the straight grid at ±0.5, ±1 and ±1.5. Coloured curves: the same lines carried the chosen fraction of the way to their images (vertical lines solid blue, horizontal lines dashed amber). A dot and a small square sit at the crossing that starts at 1 + i. The square's sides are drawn along the two curves' tangents there.</dd>
-  <dt>Controls</dt><dd>Which map picks w = z² or w = 1/z and sets the view to fit that map. How far applied, from 0 to 100%, moves every grid point z along the straight path (1 − s)z + s·f(z), with s the slider value divided by 100.</dd>
-  <dt>Measured</dt><dd>The angle at the marked crossing is measured between the two curves' tangent directions, found from the map itself. The crossing's position is (1 − s)(1 + i) + s·f(1 + i).</dd>
+  <dt>On screen</dt><dd>The z-plane, the w-plane, and how the distance and angle change.</dd>
+  <dt>Controls</dt><dd>Pick the function and place z. Play draws the grid one line at a time, with its image.</dd>
 </dl></div>
     </div>
   </div>
@@ -1840,47 +1839,42 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div id="phys-backdrop" role="dialog" aria-modal="true" aria-label="The Physics: what this sim shows, the physics behind it, and every control">
   <div class="phys-modal">
     <div class="phys-head">
-      <div class="phys-title"><div class="phys-title-row"><h2>Squaring and Reciprocal Maps</h2><a id="ask-euler" class="ask-euler-btn phys-tutor" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Start a session with the AI tutor on this topic (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Learn this with the AI tutor</span></a></div><p class="phys-kicker" id="phys-kicker" hidden></p></div>
-      <button id="phys-download" class="shell-btn phys-icon-btn" title="Save this sheet as a standalone page — print to PDF from inside it" aria-label="Download sheet"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
+      <div class="phys-title">
+        <h2>The Physics</h2>
+        <p class="phys-kicker" id="phys-kicker">What this sim shows, the physics behind it, and every control</p>
+      </div>
+      <button id="phys-download" class="shell-btn primary" title="Save this sheet as a standalone page — print to PDF from inside it">⬇ Download sheet</button>
       <button id="phys-close" class="shell-btn shell-modal-close" title="Close (Esc)">✕</button>
     </div>
     <div class="phys-body">
       <article class="phys-art" id="phys-art" data-gate-from="2">
 <section class="ps-sec" data-short="At a glance">
 <div class="ps-h"><span class="ps-no">01</span><h3>At a glance</h3></div>
-<p class="lede">A straight square grid in the complex plane is carried part or all of the way to its image under w = z² or w = 1/z. The bending lines show what each map does to the plane, and the marked crossing tests what it does to angles.</p>
-<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>What w = z² makes of the vertical and the horizontal grid lines</li><li>What w = 1/z makes of the same lines</li><li>How the angle at a grid crossing behaves as the map is applied</li><li>Why the lines x = a and x = −a can share one image</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip ps-dash" style="border-color:#5b6b80"></span><b>Grey dashed lines</b> the straight grid at ±0.5, ±1 and ±1.5, drawn at every setting</li><li><span class="ps-chip" style="border-color:#0b5a98"></span><b>Blue solid curves</b> the lines that start vertical, carried part of the way to their images</li><li><span class="ps-chip ps-dash" style="border-color:#c97a00"></span><b>Amber dashed curves</b> the lines that start horizontal, carried the same way</li><li><span class="ps-chip" style="border-color:#0f172a"></span><b>Dot and small square</b> the crossing that starts at 1 + i, with sides along the two curves' tangents</li></ul></div></div>
+<p class="lede">A complex function sends each point z of one plane to a point w of another.</p>
+<div class="ps-glance"><div class="ps-card"><h4>What you’ll learn</h4><ul class="pts"><li>Distance and angle</li></ul></div><div class="ps-card"><h4>What’s on screen</h4><ul class="ps-keys"><li><span class="ps-chip" style="border-color:#f2622e"></span><b>Orange</b> the point or line being followed</li><li><span class="ps-chip" style="border-color:#2f5bea"></span><b>Blue</b> grid lines already drawn, and their images</li></ul></div></div>
 </section>
 <section class="ps-sec" data-short="The controls">
 <div class="ps-h"><span class="ps-no">02</span><h3>The controls</h3></div>
 <p class="ps-p">Every control, what it changes and where it starts. Press ⌖ to find one in the sim.</p>
 <table class="ps-ctl"><thead><tr><th>Control</th><th>What it changes</th><th>Range</th><th></th></tr></thead><tbody>
-<tr><td><b>Which map</b></td><td>Chooses w = z² or w = 1/z; the slider keeps its place and the view rescales.</td><td>z squared / one over z<br><small>opens on z squared</small></td><td><button type="button" class="ps-loc" data-locate="#box-map" title="Show it in the sim">⌖</button></td></tr>
-<tr><td><b>How far applied</b></td><td>Moves each point from z toward f(z): 0 is the straight grid, 100 the finished image.</td><td>0 % to 100 %<br><small>opens at 50 %</small></td><td><button type="button" class="ps-loc" data-locate="#box-applied" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Function</b></td><td>Picks the rule that sends z to w.</td><td>w = z² / w = 1/z<br><small>opens on w = z²</small></td><td><button type="button" class="ps-loc" data-locate="#box-map" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Distance from 0</b></td><td>Straight-line distance, measured from 0.</td><td>0.00 to 1.50<br><small>opens at 1.30</small></td><td><button type="button" class="ps-loc" data-locate="#box-r" title="Show it in the sim">⌖</button></td></tr>
+<tr><td><b>Angle</b></td><td>Measured counterclockwise from the positive real axis.</td><td>-180 ° to 180 °<br><small>opens at 35 °</small></td><td><button type="button" class="ps-loc" data-locate="#box-ang" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Play / Pause</b></td><td>Runs or freezes the simulation.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-play" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Speed</b></td><td>How fast the simulation runs on screen.</td><td>a drop-down</td><td><button type="button" class="ps-loc" data-locate="#shell-speed" title="Show it in the sim">⌖</button></td></tr>
 <tr><td><b>Reset</b></td><td>Returns every control to its starting value.</td><td>button</td><td><button type="button" class="ps-loc" data-locate="#shell-reset" title="Show it in the sim">⌖</button></td></tr>
 </tbody></table>
 </section>
-<section class="ps-sec" data-short="Right angles kept">
-<div class="ps-h"><span class="ps-no">03</span><h3>One complex number turns both directions alike</h3></div>
-<p class="ps-p">Each in-between map g<sub>s</sub>(z) = (1 − s)z + s·f(z) has a complex derivative g<sub>s</sub>′(z) = (1 − s) + s·f′(z). Near a point, a vertical line's direction i becomes g<sub>s</sub>′(z)·i and a horizontal line's direction 1 becomes g<sub>s</sub>′(z)·1.</p>
-<p class="ps-p">Multiplying by one complex number turns both by the same angle and stretches both by the same factor, so the right angle between them survives wherever g<sub>s</sub>′(z) ≠ 0. At 1 + i this number is 1 + s + 2si for z² and 1 − s + si/2 for 1/z, never 0. Whole lines bend into parabolas under z², and into circles through 0 under 1/z, yet every crossing of the grid stays square. Since (−z)² = z², the lines x = a and x = −a land on one parabola, u = a² − v²/(4a²).</p>
-<div class="board"><div class="ps-eq" data-tex="g_s(z)=(1-s)\,z+s\,f(z),\qquad g_s'(z)=(1-s)+s\,f'(z)" data-display></div><div class="cap">Near any point, each in-between map is a turn and a stretch by one complex number.</div></div>
-<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Applies z squared in full.<span class="ps-watch">Watch for: the square at the dot on the finished parabolas, still square.</span></div><button type="button" class="shell-btn seesim" data-show="see1" data-live="Angle=#ro-angle">▶ Show me in the sim</button></div>
-</section>
-<section class="ps-sec" data-short="Where it matters">
-<div class="ps-h"><span class="ps-no">04</span><h3>Where it matters</h3></div>
-<ul class="pts"><li>Conformal maps carry simple two-dimensional flows of air or water round wing-shaped and other profiles.</li><li>The Smith chart of radio engineering is built on a reciprocal-type map that sends lines to circles.</li><li>Mercator's map projection keeps angles, so a constant compass bearing is a straight line on the chart.</li></ul>
+<section class="ps-sec" data-short="Distance and angle">
+<div class="ps-h"><span class="ps-no">03</span><h3>Distance and angle</h3></div>
+<p class="ps-p">Squaring z squares its distance from 0 and doubles its angle, so vertical and horizontal lines become parabolas, and z and −z land on the same point. The reciprocal 1/z turns the distance r into 1/r and reverses the angle, so lines that miss 0 become circles through 0. Away from 0 both maps keep the right angles of the grid.</p>
+<div class="board"><div class="ps-eq" data-tex="z^2=r^2(\cos 2\theta+i\sin 2\theta),\qquad \frac1z=\frac1r(\cos\theta-i\sin\theta)" data-display></div><div class="cap">The two maps in polar form.</div></div>
+<div class="ps-try"><div class="ps-try-txt"><span class="ps-try-tag">See it</span>Puts z on the unit circle under 1/z.<span class="ps-watch">Watch for: w staying on the unit circle, mirrored.</span></div><button type="button" class="shell-btn seesim" data-show="see1">▶ Show me in the sim</button></div>
 </section>
 <section class="ps-sec" data-short="Summary">
-<div class="ps-h"><span class="ps-no">05</span><h3>Summary</h3></div>
-<div class="ps-key"><b>In one line.</b> Both maps bend straight lines but keep the right angles where they cross, away from points where the derivative is 0.</div>
-<ul class="pts"><li>Under z², x = a becomes u = a² − v²/(4a²), opening left; y = b becomes u = v²/(4b²) − b², opening right.</li><li>Under 1/z, lines that miss 0 become circles through 0.</li><li>Near a point each map is multiplication by one complex number, so angles survive.</li></ul>
-<h4 class="ps-sub">Common mix-ups</h4>
-<ul class="ps-myth"><li><span>“Squaring doubles every angle, so the grid's right angles become straight angles.”</span>It doubles angles measured at 0 only; away from 0 the angle between two curves is kept.</li></ul>
-<h4 class="ps-sub">Things to try on your own</h4>
-<ul class="pts"><li>Drag How far applied from 0 to 100 under z squared and follow the square at the dot.</li><li>Switch to one over z at 100 and find where every circle meets.</li></ul>
+<div class="ps-h"><span class="ps-no">04</span><h3>Summary</h3></div>
+<div class="ps-key"><b>In one line.</b> Watch the distance and the angle, and the picture follows.</div>
+<ul class="pts"><li>Watch the distance and the angle, and the picture follows.</li></ul>
 </section>
 </article>
     </div>
@@ -1899,25 +1893,28 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 </div>
 
   <header class="shell-header">
-    <div class="shell-title">Squaring and Reciprocal Maps</div>
-    <div class="shell-group" hidden>
-      
+    <div class="shell-title">Mapping Complex Numbers</div>
+    <div class="shell-group">
+      <a id="ask-euler" class="ask-euler-btn" data-tutor-pending="1" target="_blank" rel="noopener noreferrer" title="Learn this with the AI tutor (opens in a new tab)"><span class="ask-euler-icon" aria-hidden="true">✦</span><span class="ask-euler-label">Teach me</span></a>
       <button id="shell-theme" class="shell-btn" title="Toggle light / dark theme">☾</button>
     </div>
     <div class="shell-controls"><div class="shell-group">
         <button id="shell-maximize" class="shell-btn">⛶ Maximize</button>
         <button id="toggle-formal" class="shell-btn" title="Open the revision sheet">⚛︎ The Physics</button>
+        <label style="font-size:11px;">Speed</label>
+        <select id="shell-speed" class="shell-select"><option value="0.25">0.5×</option><option value="0.5" selected>1×</option><option value="1.0">2×</option><option value="2.0">4×</option></select>
       </div>
       <div class="shell-sep"></div>
       <div class="shell-group">
         <button id="shell-reset" class="shell-btn">↻ Reset</button>
+        <button id="shell-play" class="shell-btn">⏸ Pause</button>
       </div><button id="shell-fullscreen" class="shell-btn shell-icon-btn" type="button" data-no-reset title="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-off" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </header>
 
   <main class="shell-hero"><div class="kit-hero" id="kit-hero">
-<div class="plot-box" id="panel-plane">
-  <div class="plot-title">Grid under the map<span class="plot-inline">each z drawn at (1 − s)z + s·f(z)</span></div>
-  <div class="kit-stage" id="stage-plane"><canvas id="plane"></canvas></div>
+<div class="plot-box" id="panel-main">
+  <div class="plot-title">Mapping Complex Numbers</div>
+  <div class="kit-stage" id="stage-main"><canvas id="main"></canvas></div>
 </div>
 
 
@@ -1930,24 +1927,23 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
 <div class="shell-panel-head"><h3>Controls</h3><span class="shell-caret">▾</span></div>
 <div class="shell-panel-body">
 <div class="ctrl-box" id="box-map">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">Which map</span></div>
-  <div class="kit-seg" role="radiogroup" aria-label="Which map" data-kit-seg="map"><button type="button" class="kit-seg-btn active" id="p-map--sq" aria-label="Which map: z squared" data-value="sq" role="radio" aria-checked="true">z squared</button><button type="button" class="kit-seg-btn" id="p-map--inv" aria-label="Which map: one over z" data-value="inv" role="radio" aria-checked="false">one over z</button></div>
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Function</span></div>
+  <div class="kit-seg" role="radiogroup" aria-label="Function" data-kit-seg="map"><button type="button" class="kit-seg-btn active" id="p-map--square" aria-label="Function: w = z²" data-value="square" role="radio" aria-checked="true">w = z²</button><button type="button" class="kit-seg-btn" id="p-map--inverse" aria-label="Function: w = 1/z" data-value="inverse" role="radio" aria-checked="false">w = 1/z</button></div>
 </div>
-<div class="ctrl-box ctrl-box--slider" id="box-applied">
-  <div class="ctrl-box-head"><span class="ctrl-box-label">How far applied</span><span class="slider-val" id="p-applied-val">—</span></div>
-  <div class="ctrl-slider-row"><input type="range" id="p-applied" min="0" max="100" step="1" value="50" aria-label="How far applied"></div>
-  <div class="control-range"><span id="p-applied-min">0</span><span id="p-applied-max">100</span></div>
+<div class="ctrl-box ctrl-box--slider" id="box-r">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Distance from 0</span><span class="slider-val" id="p-r-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-r" min="0" max="1.5" step="0.05" value="1.3" aria-label="Distance from 0"></div>
+  <div class="control-range"><span id="p-r-min">0</span><span id="p-r-max">1.5</span></div>
+</div>
+<div class="ctrl-box ctrl-box--slider" id="box-ang">
+  <div class="ctrl-box-head"><span class="ctrl-box-label">Angle</span><span class="slider-val" id="p-ang-val">—</span></div>
+  <div class="ctrl-slider-row"><input type="range" id="p-ang" min="-180" max="180" step="1" value="35" aria-label="Angle"></div>
+  <div class="control-range"><span id="p-ang-min">-180</span><span id="p-ang-max">180</span></div>
 </div>
 
 
 
 </div>
-</div>
-<div class="shell-panel" id="panel-readouts">
-<div class="shell-panel-head"><h3>Readouts</h3><span class="shell-caret">▾</span></div>
-<div class="shell-panel-body"><div class="ctrl-box">
-<div class="stat-row" id="row-angle"><span class="stat-label"><span>Angle at the marked crossing</span></span><span class="stat-value highlight" id="ro-angle">—</span></div>
-</div></div>
 </div></div>
 
   </aside>
@@ -5461,181 +5457,124 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Squaring and Reciprocal Maps","time":{"mode":"timeless","timeless":true,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"map","type":"segmented","label":"Which map","default":"sq","options":[{"value":"sq","label":"z squared"},{"value":"inv","label":"one over z"}],"group":"The map","info":"Picks the map the grid is sent by","help":"Chooses w = z² or w = 1/z; the slider keeps its place and the view rescales.","domId":"p-map"},{"id":"applied","type":"slider","label":"How far applied","quantity":"fraction of the map applied","min":0,"max":100,"step":1,"default":50,"decimals":0,"unit":"%","group":"The map","info":"Slides the grid from straight to its image","help":"Moves each point from z toward f(z): 0 is the straight grid, 100 the finished image.","domId":"p-applied"}],"readouts":[{"id":"angle","label":"Angle at the marked crossing","key":"angleDeg","decimals":1,"unit":"°","highlight":true,"from":2,"domId":"ro-angle","rowId":"row-angle"}],"buttons":[],"keys":{},"canvases":[{"id":"plane","aspect":null}],"stage":[],"steps":[{"set":{"map":"sq","applied":0}},{"set":{"map":"sq","applied":0}},{"set":{"map":"sq","applied":0},"try":["applied"]},{"set":{"map":"sq","applied":100}},{"set":{"map":"sq","applied":0}},{"set":{"map":"sq","applied":0},"try":["applied"]},{"set":{"map":"sq","applied":100}},{"set":{"map":"inv","applied":100}}],"audit":null,"tutor":[{"id":"angleNote","type":"toggle","default":false,"what":"shows the label 'still a right angle' beside the square at the marked crossing"}],"parts":[{"name":"straight grid","label":"straight grid","what":"Faint grey square grid of lines at plus or minus 0.5, 1, 1.5, the fixed unmapped reference."},{"name":"vertical lines","label":"vertical lines","what":"Solid coloured curves that start as the grid's vertical lines and bend as more of the map is applied."},{"name":"horizontal lines","label":"horizontal lines","what":"Dashed coloured curves that start as the grid's horizontal lines and bend as more of the map is applied."},{"name":"vertical line at 1","label":"line at x equals 1","what":"The coloured curve that starts as the vertical line x = 1, shown at its current mapped position."},{"name":"vertical line at minus 1","label":"line at x equals minus 1","what":"The coloured curve that starts as the vertical line x = −1, shown at its current mapped position."},{"name":"origin","label":"origin","what":"The point zero of the complex plane, where no grid line passes and the maps are special."},{"name":"marked crossing","label":"marked crossing","what":"Dot riding with the crossing that starts at 1 + i, with a right-angle square built from the curves' directions."},{"name":"map name","label":"map name","what":"Top-corner label naming the chosen map, w = z² or w = 1/z."}],"state":[{"key":"s","meaning":"fraction of the map applied, from 0 to 1","unit":""},{"key":"appliedPercent","meaning":"how far the map is applied, as a percentage","unit":"%"},{"key":"mapName","meaning":"which map is chosen, z squared or one over z","unit":""},{"key":"angleDeg","meaning":"angle between the two curves at the marked crossing","unit":"°"},{"key":"crossRe","meaning":"real part of the marked crossing's current position","unit":""},{"key":"crossIm","meaning":"imaginary part of the marked crossing's current position","unit":""},{"key":"crossText","meaning":"current position of the marked crossing as a complex number","unit":""},{"key":"stretch","meaning":"local scale factor of the in-between map at the marked crossing","unit":""},{"key":"turnDeg","meaning":"local rotation angle of the in-between map at the marked crossing","unit":"°"},{"key":"mirrorGap","meaning":"separation between the images of the lines x = 1 and x = −1","unit":""},{"key":"mirrorMerged","meaning":"whether the lines x = 1 and x = −1 have landed on one curve","unit":""},{"key":"atStart","meaning":"whether the coloured grid sits on the straight grid (nothing applied)","unit":""},{"key":"finished","meaning":"whether the map is fully applied, showing the finished image","unit":""},{"key":"kept","meaning":"flag for whether the right angle has been seen kept across the slider's range","unit":""}]};
-// The maths: g_s(z) = (1 - s) z + s f(z), with f(z) = z^2 or 1/z, in ONE place used by derive and the painter.
-const LINES = [-1.5, -1, -0.5, 0.5, 1, 1.5];        // grid lines x = a and y = b (none through 0)
-const VIEW = { sq: 4.5, inv: 2.5 };                 // half-width of the fixed view for each map
-const KEEP = { sq: 40, inv: 20 };                   // points farther than this (in units) are far off screen: the line is cut there
-const N = 2400, TAU = Math.asinh(200);              // t = sinh(tau): dense near the crossing, reaching |t| = 200
-const Z0 = [1, 1];                                  // the marked crossing starts at 1 + i
-
-function f(map, re, im) {
-  if (map === 'sq') return [re * re - im * im, 2 * re * im];
-  const d = re * re + im * im;
-  return [re / d, -im / d];
-}
-function gs(map, s, re, im) {
-  const w = f(map, re, im);
-  return [(1 - s) * re + s * w[0], (1 - s) * im + s * w[1]];
-}
-function phys(map, applied) {
-  const s = applied / 100, a = Z0[0], b = Z0[1];
-  const P = gs(map, s, a, b);
-  // f'(z): 2z, or -1/z^2
-  let fp;
-  if (map === 'sq') fp = [2 * a, 2 * b];
-  else { const zr = a * a - b * b, zi = 2 * a * b, d = zr * zr + zi * zi; fp = [-zr / d, zi / d]; }
-  const D = [(1 - s) + s * fp[0], s * fp[1]];
-  // the two curves' actual tangents at the crossing, from the map itself (central differences)
-  const h = 1e-5;
-  const pa = gs(map, s, a + h, b), ma = gs(map, s, a - h, b);
-  const pb = gs(map, s, a, b + h), mb = gs(map, s, a, b - h);
-  const T1 = [(pa[0] - ma[0]) / (2 * h), (pa[1] - ma[1]) / (2 * h)];   // along the horizontal line y = 1
-  const T2 = [(pb[0] - mb[0]) / (2 * h), (pb[1] - mb[1]) / (2 * h)];   // along the vertical line x = 1
-  const n1 = Math.hypot(T1[0], T1[1]), n2 = Math.hypot(T2[0], T2[1]);
-  const c = Math.max(-1, Math.min(1, (T1[0] * T2[0] + T1[1] * T2[1]) / (n1 * n2)));
-  const angleDeg = Math.acos(c) * 180 / Math.PI;
-  const other = gs(map, s, -a, -b);                 // image of -(1 + i)
-  const mirrorGap = Math.hypot(P[0] - other[0], P[1] - other[1]);
-  return { s, P, T1, T2, D, angleDeg, stretch: Math.hypot(D[0], D[1]), turnDeg: Math.atan2(D[1], D[0]) * 180 / Math.PI, mirrorGap };
+window.__SIM_MANIFEST = {"title":"Mapping Complex Numbers","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"map","type":"segmented","label":"Function","options":[{"value":"square","label":"w = z²"},{"value":"inverse","label":"w = 1/z"}],"default":"square","group":"The map","help":"Picks the rule that sends z to w.","domId":"p-map"},{"id":"r","type":"slider","label":"Distance from 0","quantity":"distance","min":0,"max":1.5,"step":0.05,"default":1.3,"decimals":2,"unit":"","group":"The point z","help":"Straight-line distance, measured from 0.","domId":"p-r"},{"id":"ang","type":"slider","label":"Angle","quantity":"angle","min":-180,"max":180,"step":1,"default":35,"decimals":0,"unit":"°","group":"The point z","help":"Measured counterclockwise from the positive real axis.","domId":"p-ang"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+// ---- the look: white cards on a soft ground, in the control panel's own style ----
+const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
+            blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
+const FONT = 'DMSansUser,"DM Sans",Inter,system-ui,sans-serif';
+function pen(c) {
+  const text = (t, x, y, size, color, weight, align) => {
+    c.font = (weight || 500) + ' ' + size + 'px ' + FONT; c.fillStyle = color; c.textAlign = align || 'left'; c.textBaseline = 'middle';
+    c.fillText(String(t), x, y); return c.measureText(String(t)).width;
+  };
+  const box = (x, y, w, h, r, fill, stroke, lw) => {
+    c.beginPath(); c.roundRect(x, y, Math.max(0, w), Math.max(0, h), r);
+    if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+  };
+  const lifted = (blur, dy, a, f) => { c.save(); c.shadowColor = 'rgba(31,56,110,' + a + ')'; c.shadowBlur = blur; c.shadowOffsetY = dy; f(); c.restore(); };
+  const fade = (y0, y1, a, b) => { const q = c.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, a); q.addColorStop(1, b); return q; };
+  const card = (x, y, w, h) => { lifted(22, 6, 0.09, () => box(x, y, w, h, 18, C.card)); box(x + 0.5, y + 0.5, w - 1, h - 1, 18, null, C.line); };
+  const title = (num, t, x, y, sub) => {
+    box(x, y - 12, 24, 24, 8, C.tint); text(num, x + 12, y + 1, 13, C.blue, 700, 'center');
+    const w = text(t, x + 34, y + 1, 17, C.ink, 700); if (sub) text(sub, x + 34 + w + 10, y + 1.5, 14.5, C.mid, 500); return x + 34 + w;
+  };
+  // one die: a face with its number; `live` = the die that has just landed
+  const die = (cx, cy, z, v, live, turn, grow) => {
+    c.save(); c.translate(cx, cy); c.rotate(turn || 0); c.scale(grow || 1, grow || 1);
+    lifted(z * 0.22, z * 0.08, 0.2, () => box(-z / 2, -z / 2, z, z, z * 0.26, fade(-z / 2, z / 2, live ? C.hotLo : '#ffffff', live ? C.hot : '#e9effa')));
+    if (!live) box(-z / 2 + 0.5, -z / 2 + 0.5, z - 1, z - 1, z * 0.26, null, '#d3deee');
+    text(v, 0, z * 0.04, Math.max(12, z * 0.46), live ? '#fff' : C.ink, 700, 'center'); c.restore();
+  };
+  // the name of a graph's vertical axis, written along it
+  const side = (t, x, y) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); text(t, 0, 0, 13.5, C.ink, 600, 'center'); c.restore(); };
+  return { text, box, lifted, fade, card, title, die, side };
 }
 
-// Image of one grid line, as pieces kept within KEEP (adaptive sampling in t = sinh(tau)).
-let CACHE = { key: null, data: null };
-function images(map, s) {
-  const key = map + '|' + s;
-  if (CACHE.key === key) return CACHE.data;
-  const K = KEEP[map], data = { v: {}, h: {} };
-  for (const kind of ['v', 'h']) for (const c of LINES) {
-    const pieces = []; let cur = null;
-    for (let i = 0; i <= N; i++) {
-      const t = Math.sinh(-TAU + 2 * TAU * i / N);
-      const w = kind === 'v' ? gs(map, s, c, t) : gs(map, s, t, c);
-      if (Math.abs(w[0]) < K && Math.abs(w[1]) < K) { if (!cur) { cur = []; pieces.push(cur); } cur.push(w); }
-      else cur = null;
-    }
-    data[kind][c] = pieces.filter((pc) => pc.length > 1);
-  }
-  CACHE = { key, data };
-  return data;
-}
-
-function fmt2(x) { const r = Math.abs(x) < 0.005 ? 0 : x; return Math.abs(r).toFixed(2); }
-
+// Points are [re, im]. A grid line is {v: vertical?, c}; tau in [0, 1] runs along it from one far end to the other.
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), RAD = Math.PI / 180;
+const F = { square: ([x, y]) => [x * x - y * y, 2 * x * y], inverse: ([x, y]) => { const q = x * x + y * y; return q < 1e-12 ? null : [x / q, -y / q]; } };
+const ln = (axis, c) => ({ v: axis === 'x', c });
+const LINES = [ln('x', 1), ln('y', 1), ln('x', 0.5), ln('x', 1.5), ln('x', 0), ln('y', 0.5), ln('y', 1.5), ln('y', 0), ln('x', -0.5), ln('x', -1), ln('x', -1.5), ln('y', -0.5), ln('y', -1), ln('y', -1.5)];
+const N = LINES.length, runTime = (k) => (k < 2 ? 5 : 1), restTime = (k) => (k < 2 ? 1.4 : 0.15);
+// squaring: far ends leave the picture, so the middle gets more of the time; 1/z: equal steps of angle go evenly round the image circle
+const spot = (map, L, tau) => { const e = 2 * tau - 1, t = map === 'inverse' ? (L.c ? Math.abs(L.c) : 1) * Math.tan(e * 89.7 * RAD) : 3.6 * Math.sign(e) * Math.abs(e) ** 1.5; return L.v ? [L.c, t] : [t, L.c]; };
+const num = (v, d) => (v < 0 && Math.abs(v) >= 0.5 * 10 ** -(d ?? 2) ? '−' : '') + Math.abs(v).toFixed(d ?? 2);
+const becomes = (map, L) => {
+  const same = L.c < 0 && map === 'square';
+  if (map === 'square') return L.c === 0 ? (L.v ? 'the negative half of the real axis' : 'the positive half of the real axis') : same ? 'the same parabola as ' + (L.v ? 'x' : 'y') + ' = ' + -L.c : L.v ? 'a parabola opening left' : 'a parabola opening right';
+  return L.c === 0 ? (L.v ? 'the imaginary axis' : 'the real axis') : 'a circle through 0';
+};
 Kit.sim({
-  state() { return {}; },
-
-  onParam() { return 'restart'; },
-
-  formatParam(id, v) {
-    if (id === 'applied') return Math.round(v) + '% of the map';
-    return undefined;
+  state() { return { done: 0, u: 0, run: false }; },                          // opens with one point and its image
+  advance(s, p, dt, kit) {
+    if (s.done >= N) { s.done = 0; s.u = 0; } s.run = true; s.u += dt * 2;
+    if (s.u >= runTime(s.done) + restTime(s.done)) { s.u = 0; s.done++; if (s.done >= N) { s.run = false; kit.pause(); } }
   },
-
-  derive(s, p) {
-    const r = phys(p.map, p.applied);
-    const re = r.P[0], im = r.P[1];
-    const crossText = (re < -0.005 ? '−' : '') + fmt2(re) + (im < -0.005 ? ' − ' : ' + ') + fmt2(im) + 'i';
-    return {
-      s: r.s,
-      appliedPercent: p.applied,
-      mapName: p.map === 'sq' ? 'z squared' : 'one over z',
-      angleDeg: r.angleDeg,
-      crossRe: re,
-      crossIm: im,
-      crossText,
-      stretch: r.stretch,
-      turnDeg: r.turnDeg,
-      mirrorGap: r.mirrorGap,
-      mirrorMerged: p.map === 'sq' && r.mirrorGap < 1e-9,
-      atStart: p.applied === 0,
-      finished: p.applied === 100,
-    };
-  },
-
+  onParam(id, v, s, p, kit) { s.run = false; s.u = 0; kit.pause(); return 'keep'; },   // back to the point; lines already drawn stay
+  derive(s, p) { const a = p.ang * RAD, z = [p.r * Math.cos(a), p.r * Math.sin(a)], w = (F[p.map] || F.square)(z); return { x: z[0], y: z[1], u: w ? w[0] : NaN, v: w ? w[1] : NaN, lines: s.done }; },
   paint: {
-    plane(g, s, p, q, kit) {
-      const R = VIEW[p.map];
-      const v = g.view({ x0: -R, x1: R, y0: -R, y1: R }, g.inset(null, 24, 24, 24, 24), { equal: true });
-      const vr = v.rect;
-      const fmtRe = (x) => (Math.abs(x) < 1e-9 ? '' : (x < 0 ? '−' : '') + Math.abs(x));
-      const fmtIm = (y) => (Math.abs(y) < 1e-9 ? '' : (y < 0 ? '−' : '') + (Math.abs(Math.abs(y) - 1) < 1e-9 ? '' : Math.abs(y)) + 'i');
-      g.axes(v, { frame: 'origin', grid: false,
-                  x: { step: 1, labels: 1, format: fmtRe, title: 'real' },
-                  y: { step: 1, labels: 1, format: fmtIm, title: 'imaginary' } });
-
-      // the fixed reference: the straight grid, faint and dashed
-      for (const c of LINES) {
-        g.line(v.x(c), vr.y, v.x(c), vr.y + vr.h, { color: 'neutral', width: 1.2, dash: [6, 5], alpha: 0.55 });
-        g.line(vr.x, v.y(c), vr.x + vr.w, v.y(c), { color: 'neutral', width: 1.2, dash: [6, 5], alpha: 0.55 });
-      }
-      g.region('straight grid', { x: v.x(-1.5) - 6, y: v.y(1.5) - 6, w: v.x(1.5) - v.x(-1.5) + 12, h: v.y(-1.5) - v.y(1.5) + 12 });
-
-      // the moving grid at the current s, clipped to the plane
-      const data = images(p.map, q.s);
-      const boxes = {};
-      const ctx = g.ctx;
-      ctx.save(); ctx.beginPath(); ctx.rect(vr.x, vr.y, vr.w, vr.h); ctx.clip();
-      const family = (kind, color, dash) => {
-        for (const c of LINES) {
-          const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-          for (const pc of data[kind][c]) {
-            const pts = pc.map((w) => [v.x(w[0]), v.y(w[1])]);
-            for (const [X, Y] of pts) if (X >= vr.x && X <= vr.x + vr.w && Y >= vr.y && Y <= vr.y + vr.h) {
-              if (X < bb.x0) bb.x0 = X; if (X > bb.x1) bb.x1 = X; if (Y < bb.y0) bb.y0 = Y; if (Y > bb.y1) bb.y1 = Y;
-            }
-            g.path(pts, { color, width: 2.4, dash });
-          }
-          boxes[kind + c] = bb;
-        }
+    main(g, s, p) {
+      const W = g.w, H = g.h, c = g.ctx, { text, box, card, title } = pen(c), M = 20, GAP = 14, LOW = 146, f = F[p.map] || F.square, sq = p.map !== 'inverse', name = sq ? 'w = z²' : 'w = 1/z';
+      c.save(); g.rect(0, 0, W, H, { fill: C.ground });
+      const cw = (W - 2 * M - GAP) / 2, ch = H - 2 * M - GAP - LOW, hx = 2.45, top = M + 50, bot = M + ch - 8, u = Math.min((cw - 4) / 2 / hx, (bot - top) / 2 / 2.45), hy = (bot - top) / 2 / u, cy = (top + bot) / 2, now = s.run ? LINES[s.done] : null, tau = now ? clamp(s.u / runTime(s.done), 0, 1) : 0;
+      const a = p.ang * RAD, z = [p.r * Math.cos(a), p.r * Math.sin(a)], w = f(z);
+      const plane = (x0, k, head, draw) => {
+        card(x0, M, cw, ch); title(k, head, x0 + 18, M + 28); const cx = x0 + cw / 2, X = (v) => cx + u * v[0], Y = (v) => cy - u * v[1];
+        c.save(); c.beginPath(); c.rect(x0 + 2, top, cw - 4, bot - top); c.clip();
+        c.fillStyle = '#c9d5e6'; c.fillRect(x0, cy - 0.75, cw, 1.5); c.fillRect(cx - 0.75, top, 1.5, bot - top);
+        const poly = (pts, col, lw, dash) => { c.beginPath(); let up = true; pts.forEach((v) => { if (!v || Math.abs(v[0]) > 60 || Math.abs(v[1]) > 60) { up = true; return; } if (up) c.moveTo(X(v), Y(v)); else c.lineTo(X(v), Y(v)); up = false; }); c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; if (dash) c.setLineDash(dash); c.stroke(); c.setLineDash([]); };
+        const ring = Array.from({ length: 121 }, (_, j) => [Math.cos(j * Math.PI / 60), Math.sin(j * Math.PI / 60)]);
+        draw({ X, Y, poly, cx, under: () => {
+          poly(ring, '#8293ad', 1.6, [5, 5]); const mark = (t, x, y, al) => { c.font = '600 13px ' + FONT; c.textAlign = al; c.textBaseline = 'middle'; c.strokeStyle = '#fff'; c.lineWidth = 5; c.lineJoin = 'round'; c.strokeText(t, x, y); text(t, x, y, 13, C.mid, 600, al); };
+          mark('real', x0 + cw - 10, cy - 13, 'right'); mark('imaginary', cx - 9, top + 11, 'right');
+          for (const t of [-2, -1, 1, 2]) { mark(t < 0 ? '−' + -t : t, X([t, 0]) + (t === 1 ? 9 : t === -1 ? -11 : 0), cy + 14, 'center'); mark((t < 0 ? '−' : '') + (Math.abs(t) === 1 ? '' : Math.abs(t)) + 'i', cx - 9, Y([0, t]) + (t === 1 ? -9 : t === -1 ? 11 : 0), 'right'); }
+        } });
+        c.restore(); if (k === 1) { c.font = '600 13px ' + FONT; const t = 'unit circle', tw = c.measureText(t).width, r = x0 + cw - 18; text(t, r, M + 29, 13, C.ink, 600, 'right'); c.beginPath(); c.moveTo(r - tw - 36, M + 28); c.lineTo(r - tw - 8, M + 28); c.setLineDash([5, 5]); c.strokeStyle = '#8293ad'; c.lineWidth = 2; c.stroke(); c.setLineDash([]); }
+        g.region(head, { x: x0 + 2, y: top, w: cw - 4, h: bot - top });
       };
-      family('h', 'series2', [8, 5]);
-      family('v', 'series1', false);
-      ctx.restore();
-
-      const toRect = (list) => {
-        const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-        for (const b of list) { bb.x0 = Math.min(bb.x0, b.x0); bb.y0 = Math.min(bb.y0, b.y0); bb.x1 = Math.max(bb.x1, b.x1); bb.y1 = Math.max(bb.y1, b.y1); }
-        if (!isFinite(bb.x0)) return { x: vr.x, y: vr.y, w: vr.w, h: vr.h };
-        const x0 = Math.max(vr.x, bb.x0 - 6), y0 = Math.max(vr.y, bb.y0 - 6);
-        const x1 = Math.min(vr.x + vr.w, bb.x1 + 6), y1 = Math.min(vr.y + vr.h, bb.y1 + 6);
-        return { x: x0, y: y0, w: Math.max(12, x1 - x0), h: Math.max(12, y1 - y0) };
+      const arrow = (P, v, col, lw, head, dash) => {
+        const len = Math.hypot(...v) * u, q = Math.atan2(-v[1], v[0]), dx = Math.cos(q), dy = Math.sin(q), ex = P.X(v), ey = P.Y(v), h = Math.min(head, len * 0.7); if (len < 1) return;
+        c.beginPath(); c.moveTo(P.cx, cy); c.lineTo(ex - dx * h * 0.8, ey - dy * h * 0.8); c.strokeStyle = col; c.lineWidth = lw; if (dash) c.setLineDash(dash); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex - dx * h - dy * h * 0.5, ey - dy * h + dx * h * 0.5); c.lineTo(ex - dx * h + dy * h * 0.5, ey - dy * h - dx * h * 0.5); c.closePath(); c.fillStyle = col; c.fill();
       };
-      g.region('vertical lines', toRect(LINES.map((c) => boxes['v' + c])));
-      g.region('horizontal lines', toRect(LINES.map((c) => boxes['h' + c])));
-      g.region('vertical line at 1', toRect([boxes['v1']]));
-      g.region('vertical line at minus 1', toRect([boxes['v-1']]));
-      g.region('origin', { x: v.x(0) - 10, y: v.y(0) - 10, w: 20, h: 20 });
-
-      // the marked crossing: a dot and a square built on the two curves' actual tangents
-      const r = phys(p.map, p.applied);
-      const X = v.x(r.P[0]), Y = v.y(r.P[1]);
-      const unit = (T) => { const sx = T[0], sy = -T[1], n = Math.hypot(sx, sy) || 1; return [sx / n, sy / n]; };
-      const e1 = unit(r.T1), e2 = unit(r.T2), L = 18;
-      const sq = [[X, Y], [X + L * e1[0], Y + L * e1[1]], [X + L * (e1[0] + e2[0]), Y + L * (e1[1] + e2[1])], [X + L * e2[0], Y + L * e2[1]]];
-      g.polygon(sq, { fill: g.rgba('ink', 0.12), color: 'ink', width: 2 });
-      g.dot(X, Y, 5, 'ink', true);
-      let mx0 = X - 8, my0 = Y - 8, mx1 = X + 8, my1 = Y + 8;
-      for (const [a, b] of sq) { mx0 = Math.min(mx0, a - 3); my0 = Math.min(my0, b - 3); mx1 = Math.max(mx1, a + 3); my1 = Math.max(my1, b + 3); }
-      g.region('marked crossing', { x: mx0, y: my0, w: mx1 - mx0, h: my1 - my0 });
-
-      const tutorOn = !!(kit.tutor && kit.tutor.angleNote);
-      const showNote = q.s > 0 && (tutorOn || (!kit.free && kit.step >= 3));
-      if (showNote) {
-        // up-left of the square, on an opaque backing so no curve shows through the words
-        const lx = mx0 - 10, ly = my0 - 8;
-        g.line(mx0 + 2, my0 + 2, lx + 2, ly + 2, { color: 'inkMid', width: 1, dash: [2, 3] });
-        g.label('still a right angle', lx, ly, { size: 13, color: 'ink', anchor: 'se', backing: true });
+      const dot = (P, v) => { c.beginPath(); c.arc(P.X(v), P.Y(v), 7.5, 0, 7); c.fillStyle = C.hot; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke(); };
+      const arc = (P, deg, R, col) => { if (!deg) return; c.beginPath(); c.moveTo(P.cx, cy); c.arc(P.cx, cy, R, 0, -deg * RAD, deg > 0); c.closePath(); c.fillStyle = col; c.globalAlpha = 0.22; c.fill(); c.globalAlpha = 1; };
+      const tag = (t, x, y, col, x0) => { c.font = '700 18px ' + FONT; const tw = c.measureText(t).width; const x2 = clamp(x, x0 + tw / 2 + 12, x0 + cw - tw / 2 - 12); if (Math.abs(x2 - x) > 8 && tw < 40) y -= 24; x = x2; y = clamp(y, top + 14, bot - 14); box(x - tw / 2 - 5, y - 12, tw + 10, 24, 7, 'rgba(255,255,255,.85)'); text(t, x, y + 1, 18, col, 700, 'center'); };
+      const beyond = (P, v, d) => { const q = Math.hypot(...v) < 0.02 ? Math.PI / 4 : Math.atan2(v[1], v[0]); return [P.X(v) + Math.cos(q) * d, P.Y(v) - Math.sin(q) * d]; };
+      const col = (L) => (L.v ? C.blue : '#86a4fb'), taus = (to) => Array.from({ length: 401 }, (_, j) => to * j / 400);
+      const spotNow = now && spot(p.map, now, tau), xa = M, xb = M + cw + GAP;
+      // 1. z
+      plane(xa, 1, 'z-plane', (P) => {
+        LINES.forEach((L, k) => { if (k >= s.done) P.poly(L.v ? [[L.c, -9], [L.c, 9]] : [[-9, L.c], [9, L.c]], '#dfe7f2', 1.4); });
+        LINES.forEach((L, k) => { if (k < s.done) P.poly(L.v ? [[L.c, -9], [L.c, 9]] : [[-9, L.c], [9, L.c]], col(L), 2); }); P.under();
+        if (now) { P.poly([now.v ? [now.c, -9] : [-9, now.c], [clamp(spotNow[0], -9, 9), clamp(spotNow[1], -9, 9)]], C.hot, 3.5); dot(P, spotNow); return; }
+        arc(P, p.ang, Math.min(46, p.r * u * 0.8), C.hot); arrow(P, z, C.hot, 4, 0.01); dot(P, z); tag('z', ...beyond(P, z, 24), C.hot, xa);
+      });
+      // 2. w, on the same scale
+      plane(xb, 2, 'w-plane, ' + name, (P) => {
+        LINES.forEach((L, k) => { if (k < s.done) P.poly(taus(1).map((t) => f(spot(p.map, L, t))), col(L), 2); }); P.under();
+        if (now) { P.poly(taus(tau).map((t) => f(spot(p.map, now, t))), C.hot, 3.5); const v = f(spotNow); if (v) dot(P, v); return; }
+        if (!w) { text('1/z has no value at z = 0', P.cx, cy - u * 1.35, 17, C.ink, 700, 'center'); return; }
+        const R = Math.hypot(...w); arc(P, sq ? 2 * p.ang : -p.ang, Math.min(46, R * u * 0.8), C.hot);
+        const k = Math.min(1, (hx - 0.06) / Math.max(1e-9, Math.abs(w[0])), (hy - 0.06) / Math.max(1e-9, Math.abs(w[1])));
+        if (k < 1) { const e = [w[0] * k, w[1] * k]; arrow(P, e, C.hot, 4, 18); const m = [w[0] * k * 0.62, w[1] * k * 0.62]; tag('w is outside the picture', P.X(m), P.Y(m) + (Math.abs(w[1]) > Math.abs(w[0]) ? 0 : 26), C.hot, xb); return; }
+        arrow(P, w, C.hot, 4, 0.01); dot(P, w); tag('w', ...beyond(P, w, 24), C.hot, xb);
+      });
+      // 3. the rule, or the line being drawn
+      const ty = M + ch + GAP, mid = ty + 80; card(M, ty, W - 2 * M, LOW);
+      const pill = (x, wd, v, hot, size) => { box(x, mid - 22, wd, 44, 13, hot ? C.hotTint : C.track); text(v, x + wd / 2, mid + 1, size || 20, hot ? C.hot : C.ink, 700, 'center'); };
+      const link = (x, wd, t) => { text(t, x + wd / 2, mid - 13, 14, C.mid, 600, 'center'); c.strokeStyle = C.faint; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 12, mid + 4); c.lineTo(x + wd - 12, mid + 4); c.moveTo(x + wd - 18, mid - 1); c.lineTo(x + wd - 12, mid + 4); c.lineTo(x + wd - 18, mid + 9); c.stroke(); };
+      if (now) {
+        title(3, 'A grid line and its image', M + 18, ty + 28, 'z = x + iy'); const lab = (now.v ? 'x' : 'y') + ' = ' + num(now.c, now.c % 1 ? 1 : 0);
+        pill(M + 18, 150, lab); link(M + 168, 130, 'becomes'); pill(M + 298, 360, becomes(p.map, now), true, 18);
+      } else {
+        title(3, 'From z to w', M + 18, ty + 28); const gw = (W - 2 * M - 36 - 40) / 2, pw = Math.min(128, gw * 0.29), lw = gw - 2 * pw, zero = p.r < 1e-9, under = (x, t) => text(t, x + pw / 2, mid + 40, 13, C.mid, 500, 'center');
+        const xs = [M + 18, M + 18 + gw + 40], out = sq ? p.r * p.r : zero ? null : 1 / p.r, deg = sq ? 2 * p.ang : -p.ang;
+        pill(xs[0], pw, num(p.r)); link(xs[0] + pw, lw, sq ? 'squared' : '1 ÷ distance'); pill(xs[0] + pw + lw, pw, out === null ? 'none' : (out > 0 && out < 0.01 ? String(Number(out.toPrecision(2))) : num(out)), true); under(xs[0], 'distance of z'); under(xs[0] + pw + lw, 'distance of w');
+        pill(xs[1], pw, zero ? 'none' : num(p.ang, 0) + '°'); link(xs[1] + pw, lw, sq ? 'doubled' : 'sign reversed'); pill(xs[1] + pw + lw, pw, zero ? 'none' : num(deg, 0) + '°', true); under(xs[1], 'angle of z'); under(xs[1] + pw + lw, 'angle of w');
       }
-
-      // the map's name, top-left
-      g.label(p.map === 'sq' ? 'w = z²' : 'w = 1/z', vr.x + 14, vr.y + 12, { size: 16, color: 'ink', anchor: 'nw', backing: true });
-      g.region('map name', { x: vr.x + 8, y: vr.y + 6, w: 86, h: 30 });
-
-      g.key([
-        { text: 'vertical lines', color: 'series1', mark: 'line' },
-        { text: 'horizontal lines', color: 'series2', mark: 'dash' },
-      ]);
+      g.region('from z to w', { x: M, y: ty, w: W - 2 * M, h: LOW });
+      c.restore();
     },
   },
 });</script>
@@ -5747,9 +5686,6 @@ Kit.sim({
   // normalised text, so the recorder and the player must agree on it.
   const norm = s => s
 // Generated by the v2 compiler from the glyphs in this sim's cards, guide and welcome text.
-.replace(/±/g,' plus or minus ')
-.replace(/°/g,' degrees')
-.replace(/²/g,' squared')
 .replace(/[▶◀⏸↻↺⛶⚛︎]/g,' ')    .replace(/−/g,' minus ').replace(/×/g,' times ')
     .replace(/≈/g,' approximately ').replace(/→/g,' to ')
     .replace(/·/g,' ').replace(/—/g,', ')
@@ -6009,14 +5945,20 @@ const cgSteps = [
   {
     sel: "#box-map",
     mode: "hide",
-    title: "Which map",
-    text: "Chooses w = z² or w = 1/z; the slider keeps its place and the view rescales."
+    title: "Function",
+    text: "Picks the rule that sends z to w."
   },
   {
-    sel: "#box-applied",
+    sel: "#box-r",
     mode: "hide",
-    title: "How far applied",
-    text: "Moves each point from z toward f(z): 0 is the straight grid, 100 the finished image."
+    title: "Distance from 0",
+    text: "Straight-line distance, measured from 0."
+  },
+  {
+    sel: "#box-ang",
+    mode: "hide",
+    title: "Angle",
+    text: "Measured counterclockwise from the positive real axis."
   },
   {
     sel: null,
@@ -6217,9 +6159,8 @@ const cgSteps = [
 
 <script id="phys-show">/* The Physics sheet: See-it staging (manifest.physics). scene = params the sim sets as a hand would; view = the hero panel to fill. */
 window.__psShow = {
-  "see1": { msg: "Applies z squared in full.", scene: {"map":"sq","applied":100}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
-};
-window.__giSpots = [{"target":"plane","region":"marked crossing","label":"starts at 1 + i"},null,{"target":"plane","region":"marked crossing","label":"watch this square"},{"target":"plane","region":"marked crossing","label":"still 90°"},null,{"target":"plane","region":"vertical line at minus 1","label":"starts at x = −1"},{"target":"plane","region":"vertical line at 1","label":"x = 1 and x = −1"},{"target":"plane","region":"origin","label":"every circle meets here"}];</script>
+  "see1": { msg: "Puts z on the unit circle under 1/z.", scene: {"map":"inverse","r":1}, run() { const sel = document.getElementById('kit-view'); if (sel) { sel.value = "all"; sel.dispatchEvent(new Event('change')); } } }
+};</script>
 <script>
 /* Guided Inquiry annotation: a card's manifest "spot" (window.__giSpots[i] = {target, region|box, label}) is outlined on the simulation once the
    card's set-up has landed (SimKit calls __giSpot(i); -1 clears it). `region` names a part the painter drew with g.region(): the outline follows it
@@ -6449,7 +6390,7 @@ window.__giSpots = [{"target":"plane","region":"marked crossing","label":"starts
     var html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
       +'<meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>The Physics — '+SIMTITLE+'</title>'
-      +'<link rel="stylesheet" href="about:blank"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
+      +'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">'
       +'<style>'+SHEET_CSS+'</style></head><body><main>'
       +'<div class="hd"><h1>The Physics<small>'+SIMTITLE+' · saved '+d+'</small></h1>'
       +'<button id="theme" title="Switch light / dark">☾</button></div>'
@@ -6778,8 +6719,8 @@ window.__giSpots = [{"target":"plane","region":"marked crossing","label":"starts
   try { if(WELCOME_ONCE && localStorage.getItem(WELCOME_KEY)) { ov.classList.add('hidden'); return; } } catch(e){}
   const playBtn = $('welcome-speak'), prevBtn = $('welcome-prev'), nextBtn = $('welcome-next'), prog = $('welcome-progress');
   const script = [
-'Welcome to bending the grid.',
-'A straight square grid slides toward its image under z squared or one over z. What becomes of its lines, and of the right angles where they cross?',    'Choose how you would like to begin.',
+'Welcome to w = z² and w = 1/z.',
+'Where two complex functions send points and lines.',    'Choose how you would like to begin.',
     'Simulation Guide gives you a tour of what is on screen, and then introduces every control, one at a time.',
     'Free Exploration opens everything from the start, so you can experiment entirely on your own.'
   ];
@@ -7343,23 +7284,7 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler):hover{background-color:#edf1fc !important;}
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
-<style id="sb-sheet-head">
-/* The Physics sheet header (2026-10-13, owner): ONE line — the sim's short title, "Learn this with the AI tutor"
-   (the tutor link, moved here from the top bar), the icon-only download and ✕. Installed by tools/ux.py sheet_header(). */
-html body #phys-backdrop .phys-head{display:flex;align-items:center;gap:12px;padding:20px 24px 14px;min-height:0;}
-html body #phys-backdrop .phys-head .phys-title{flex:1 1 auto;min-width:0;display:flex;align-items:center;}
-html body #phys-backdrop .phys-head .phys-title-row{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0;}
-html body #phys-backdrop .phys-head .phys-title-row h2{font-size:24px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* the tutor pill: the same look the "Teach me" pill had in the top bar */
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;text-decoration:none;cursor:pointer;
-  white-space:nowrap;background:#fff;color:rgb(47,85,204);border:1px solid rgb(65,105,225);border-radius:999px;box-shadow:none;box-sizing:border-box;
-  font-family:DMSansUser,"DM Sans",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:13px;font-weight:600;letter-spacing:normal;
-  padding:0 10px;height:36px;}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor:hover{filter:brightness(.97);}
-html body #phys-backdrop .phys-head a#ask-euler.phys-tutor .ask-euler-icon{color:rgb(65,105,225);}
-/* the download: icon only (the Chrome PDF viewer's glyph), in the design system's own round chip */
-html body #phys-backdrop #phys-download.phys-icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px;}
-html body #phys-backdrop #phys-download.phys-icon-btn:hover{filter:brightness(.95);}
-</style>
+<style>#panel-readouts{display:none !important}</style>
+<script>addEventListener('load',()=>setTimeout(()=>document.getElementById('panel-readouts')?.classList.remove('collapsed'),0))</script>
 </body>
 </html>
