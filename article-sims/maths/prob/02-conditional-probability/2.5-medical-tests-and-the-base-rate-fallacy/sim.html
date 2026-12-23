@@ -5504,13 +5504,14 @@ const testedOf = (s) => (s.full ? N : Math.min(N, Math.floor(s.t * RATE + 1e-6))
 const landed = (s, i) => s.full || i < s.base || s.t >= (i + 1) / RATE + FLY;
 function count(s, R) { let sick = 0, well = 0; R.who.forEach((i) => { if (landed(s, i)) { if (R.kind[i] === 2) sick++; else well++; } }); return { sick, well, all: sick + well }; }
 const pct = (a, b) => { if (!b) return '–'; const v = 100 * a / b; return (v > 0 && v < 9.95 ? v.toFixed(1) : v.toFixed(0)) + '%'; };
+let seen = false;                                                  // has Play finished once? Until then a changed setting does not give the answer away
 Kit.sim({
-  state() { return { t: 0, base: 0, full: false }; },   // opens with nobody tested
+  state(p, kit, why) { if (why !== 'restart') seen = false; return { t: 0, base: 0, full: false }; },   // opens with nobody tested
   advance(s, p, dt, kit) {
     if (s.full) { s.full = false; s.t = 0; s.base = 0; }                                                 // Play after a changed slider: test everyone again
-    s.t += dt * 2; if (s.t >= N / RATE + FLY + SORT) { s.full = true; kit.pause(); }
+    s.t += dt * 2; if (s.t >= N / RATE + FLY + SORT) { s.full = seen = true; kit.pause(); }
   },
-  onParam(id, v, s, p, kit) { kit.pause(); s.full = true; return 'keep'; },                              // a new crowd or test shows everyone tested at once
+  onParam(id, v, s, p, kit) { kit.pause(); s.full = seen; s.t = 0; s.base = 0; return 'keep'; },         // before that: back to nobody tested; after it: everyone tested at once
   derive(s, p) { const R = crowd(p), n = count(s, R); return { tested: testedOf(s), sickPositive: n.sick, healthyPositive: n.well, positive: n.all, share: n.all ? 100 * n.sick / n.all : 0 }; },
   paint: {
     main(g, s, p) {

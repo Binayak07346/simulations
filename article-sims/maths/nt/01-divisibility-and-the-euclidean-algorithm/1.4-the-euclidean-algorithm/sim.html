@@ -5515,7 +5515,7 @@ Kit.sim({
     if (s.k < n) { s.u += d; while (s.k < n) { const need = leadOf(R, s.k) + cutTime(R.lines[R.cuts[s.k].line].q); if (s.u < need) break; s.u -= need; s.k++; s.pop = 0; } if (s.k >= n) s.u = 1e-9; }
     else if (s.pop >= 1) { s.u = 0; kit.pause(); }
   },
-  onParam(id, v, s, p, kit) { if (id !== 'tiles') { kit.pause(); s.k = run(p).cuts.length; s.u = 0; s.pop = 1; } return 'keep'; },   // new sides show the finished cutting at once
+  onParam(id, v, s, p, kit) { if (id !== 'tiles') { kit.pause(); s.k = 0; s.u = 0; s.pop = 1; } return 'keep'; },   // new sides are a new question: back to the uncut rectangle
   derive(s, p) { const R = run(p); return { gcd: R.gcd, squares: R.cuts.length, cut: s.k, divisions: R.lines.length }; },
   paint: {
     main(g, s, p) {
@@ -5544,7 +5544,8 @@ Kit.sim({
         const T = cutTime(lines[next.line].q), f = clamp((s.u - lead) / T, 0, 1), side = next.side * z;
         if (f > 0.15) { const e = ease(clamp((f - 0.15) / 0.7, 0, 1)); c.strokeStyle = C.hot; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); if (next.across) { c.moveTo(X(rx) + side, Y(ry)); c.lineTo(X(rx) + side, Y(ry) + side * e); } else { c.moveTo(X(rx), Y(ry) + side); c.lineTo(X(rx) + side * e, Y(ry) + side); } c.stroke(); c.lineCap = 'butt'; }
       }
-      if (p.tiles) {
+      if (p.tiles && !done) text('gcd squares appear when the cutting is done', W - M - 18, M + 30, 13, C.mid, 500, 'right');
+      if (p.tiles && done) {
         c.strokeStyle = 'rgba(15,31,61,.55)'; c.lineWidth = R.gcd * z > 14 ? 1.4 : 0.8; c.beginPath(); for (let v = 0; v <= a; v += R.gcd) { c.moveTo(X(v), Y(0)); c.lineTo(X(v), Y(b)); } for (let v = 0; v <= b; v += R.gcd) { c.moveTo(X(0), Y(v)); c.lineTo(X(a), Y(v)); } c.stroke();
         const t = R.gcd + ' × ' + R.gcd + ' squares', x = W - M - 18; text(t, x, M + 30, 13, C.ink, 600, 'right'); c.font = '600 13px ' + FONT; box(x - c.measureText(t).width - 22, M + 22, 14, 14, 1, null, '#59657d', 1.4);
       }
@@ -5567,11 +5568,11 @@ Kit.sim({
       });
       g.region('the divisions', { x: M, y: cy, w: aw, h: LOW });
       // 3. the answer
-      const bx = M + aw + GAP, bw = W - M - bx, know = done || p.tiles, mx = bx + bw / 2; card(bx, cy, bw, LOW); title(3, 'Greatest common divisor', bx + 18, cy + 28);
+      const bx = M + aw + GAP, bw = W - M - bx, know = done, mx = bx + bw / 2; card(bx, cy, bw, LOW); title(3, 'Greatest common divisor', bx + 18, cy + 28);
       const lab = 'gcd(' + a + ', ' + b + ') = ', big = 29, val = know ? String(R.gcd) : '?'; c.font = '700 ' + big + 'px ' + FONT; const w1 = c.measureText(lab).width, w2 = c.measureText(val).width, sx = mx - (w1 + w2) / 2;
       text(lab, sx, cy + 96, big, C.ink, 700); text(val, sx + w1, cy + 96, big, know ? C.hot : C.faint, 700);
       text('the side of the last square', mx, cy + 130, 15, C.mid, 500, 'center');
-      if (p.tiles) text(a + ' = ' + a / R.gcd + ' × ' + R.gcd + '      ' + b + ' = ' + b / R.gcd + ' × ' + R.gcd, mx, cy + 166, 16, C.ink, 700, 'center');
+      if (p.tiles && done) text(a + ' = ' + a / R.gcd + ' × ' + R.gcd + '      ' + b + ' = ' + b / R.gcd + ' × ' + R.gcd, mx, cy + 166, 16, C.ink, 700, 'center');
       g.region('greatest common divisor', { x: bx, y: cy, w: bw, h: LOW });
       c.restore();
     },

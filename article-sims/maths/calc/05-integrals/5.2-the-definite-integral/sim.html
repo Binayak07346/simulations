@@ -5508,15 +5508,16 @@ function phys(p) {
 }
 const rects0 = (P, s) => P.rects.slice(0, s.full ? P.n : s.done);
 const stepTime = (n) => clamp(9 / n, 0.06, 1.5);          // seconds for one rectangle: 1.5 s up to 6 of them
+let seen = false;                                                  // has Play finished once? Until then a changed setting does not give the sum away
 Kit.sim({
-  state(p) { return { t: 0, u: 0, done: 0, full: false }; },     // opens with nothing measured
+  state(p, kit, why) { if (why !== 'restart') seen = false; return { t: 0, u: 0, done: 0, full: false }; },     // opens with nothing measured
   advance(s, p, dt, kit) {
     const P = phys(p); let d = dt * 2; s.t += d;
     if (s.full) { if (P.n === 1) { kit.pause(); return; } s.full = false; s.done = 0; s.u = 0; }
     s.u += d / stepTime(P.n); while (s.u >= 1 && s.done < P.n) { s.u -= 1; s.done++; }
-    if (s.done >= P.n) { s.u = 0; s.full = true; kit.pause(); }
+    if (s.done >= P.n) { s.u = 0; s.full = seen = true; kit.pause(); }
   },
-  onParam(id, v, s, p, kit) { if (id !== 'exact') { kit.pause(); s.full = true; s.done = phys(p).n; s.u = 0; } return 'keep'; },  // a changed setting shows its whole sum at once
+  onParam(id, v, s, p, kit) { if (id !== 'exact') { kit.pause(); s.full = seen; s.done = seen ? phys(p).n : 0; s.u = 0; } return 'keep'; },  // before that: back to the start; after it: the whole sum at once
   derive(s, p) { const P = phys(p); return { width: P.w, total: P.total, sumText: num(rects0(P, s).reduce((a, r) => a + r.area, 0)) + ' (' + (s.full ? 'all ' + P.n : s.done + ' of ' + P.n) + ')', exactArea: P.F.exact, added: s.done, error: P.total - P.F.exact }; },
   paint: {
     main(g, s, p, q, kit) {
