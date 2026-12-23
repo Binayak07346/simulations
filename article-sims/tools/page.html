@@ -11,7 +11,7 @@
 /* Fermi's own tokens (stage.fermi.ai): navy header, primary blue, navy ink, pale blue canvas, white cards */
 :root{color-scheme:light;--navy:#0a1929;--canvas:#f4f9fd;--card:#fff;--sunk:#eef4f9;--line:#e2ebf3;--line2:#d3e0ea;
 --ink:#0e2a48;--sub:#3a4a5a;--muted:#6d7d8c;--blue:#0e7ec7;--blue2:#e1edf5;--track:#e6eef5;--hover:#dfe3f7;
---farm:#0e7ec7;--builder:#7b8fe0;--polished:#2aa79b;--wiki:#9b7be0;--davinci:#e0a23a;--other:#6d7d8c;--warn:#9a5b00;
+--maths:#c2410c;--farm:#0e7ec7;--builder:#7b8fe0;--polished:#2aa79b;--wiki:#9b7be0;--davinci:#e0a23a;--other:#6d7d8c;--warn:#9a5b00;
 --shadow:0 1px 2px rgba(14,42,72,.05);--lift:0 10px 28px rgba(14,42,72,.10)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -22,6 +22,10 @@ button,input,select{font:inherit;color:inherit}
 .top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:0 max(2vw,16px);height:64px;flex:none}
 .top b{font-weight:600;font-size:17px;letter-spacing:.01em}
 .top span{color:#9fb3c8;font-size:14px}
+.subj{display:flex;background:#13263a;border:1px solid #2a3d52;border-radius:12px;padding:3px;gap:2px}
+.subj a{padding:6px 16px;border-radius:9px;text-decoration:none;color:#9fb3c8;font-size:14px;font-weight:500}
+.subj a:hover{color:#fff}
+.subj a[aria-current=page]{background:#fff;color:var(--navy)}
 .top input{margin-left:auto;width:min(300px,45vw);height:40px;padding:0 14px;border-radius:11px;border:1px solid #2a3d52;background:#13263a;color:#fff;font-size:16px}
 .top input::placeholder{color:#8aa0b6}
 .app{display:grid;grid-template-columns:256px minmax(0,1fr);flex:1;min-height:0}
@@ -111,7 +115,7 @@ details li{padding:3px 0;break-inside:avoid}details li b{color:var(--muted);font
 </style>
 </head>
 <body>
-<header class="top"><b>Article simulations</b><span id="bsub"></span><input id="q" type="search" placeholder="Search every sim" aria-label="Search every sim"></header>
+<header class="top"><b>Article simulations</b><nav class="subj" aria-label="Subject"><a id="sw-maths" href="?subject=maths">Maths</a><a id="sw-physics" href="?subject=physics">Physics</a></nav><span id="bsub"></span><input id="q" type="search" placeholder="Search every sim" aria-label="Search every sim"></header>
 <div class="app">
 <aside><nav id="nav"></nav></aside>
 <main id="main">
@@ -121,10 +125,19 @@ details li{padding:3px 0;break-inside:avoid}details li b{color:var(--muted);font
 </main>
 </div>
 <script id="data" type="application/json">__DATA__</script>
+<script id="data-math" type="application/json">__DATA_MATH__</script>
 <script>
 {
-const D = JSON.parse(document.getElementById('data').textContent), L = D.labels, SH = D.short;
-const order = ['farm', 'builder', 'polished', 'wiki', 'davinci', 'other'];
+// Maths or physics (owner, 23 Dec: one page, a switch at the top, maths first). ?subject=physics picks physics; a link from before the
+// switch (#<physics course> with no ?subject) still opens physics.
+const P = JSON.parse(document.getElementById('data').textContent), M = JSON.parse(document.getElementById('data-math').textContent);
+const asked = new URLSearchParams(location.search).get('subject'), hid = location.hash.slice(1).split('~')[0];
+const inP = hid && P.levels.some(l => l.courses.some(c => c.id === hid));
+const SUBJ = asked === 'physics' || (!asked && inP) ? 'physics' : 'maths';
+const D = SUBJ === 'maths' ? M : P, L = D.labels, SH = D.short;
+document.getElementById('sw-' + SUBJ).setAttribute('aria-current', 'page');
+document.title = (SUBJ === 'maths' ? 'Maths' : 'Physics') + ' simulations';
+const order = ['maths', 'farm', 'builder', 'polished', 'wiki', 'davinci', 'other'];
 const courses = [], all = [];
 D.levels.forEach(l => l.courses.forEach(c => { c.level = l.name; courses.push(c); c.modules.forEach(m => m.sims.forEach(s => { s.c = c; all.push(s); })); }));
 const stage = courses.filter(c => c.total), rest = courses.filter(c => !c.total);
@@ -159,7 +172,19 @@ function crow(c) {
   return `<a class="crow" href="#${h(c.id)}"><span class="n">${h(c.name)}<small>${h(c.level)}</small></span><span class="t">${segs}</span><span class="v">${c.done}<small>of ${c.total}</small></span></a>`;
 }
 
+function mathsOverview() {
+  const tot = stage.reduce((a, c) => a + c.total, 0), done = stage.reduce((a, c) => a + c.done, 0);
+  const built = stage.filter(c => c.count), recent = all.slice().sort((a, b) => b.o - a.o);
+  return `<h1><b>${D.count}</b> maths simulations, a first pilot</h1>
+<p class="lede">Built end to end by the sim pipeline from undergraduate maths articles, no hand edits: each shows one core idea with one big figure, one or two plain controls, and Play running the moment it clicks. Open one and tell us what you think it shows, before reading anything.</p>
+<div class="figs"><div>${D.count}<span>simulations</span></div><div>${built.length}<span>courses started</span></div><div>${done}<span>of ${tot} articles with a sim</span></div></div>
+<h2>All maths simulations</h2><p class="note">Newest first. Each card opens the sim.</p><div class="grid">${recent.map(s => card(s, true)).join('')}</div>
+<h2>Coverage by course</h2><p class="note">Click a course to see its modules, sims and the articles still to build.</p>
+<div class="chart">${stage.map(crow).join('')}</div>`;
+}
+
 function overview() {
+  if (SUBJ === 'maths') return mathsOverview();
   const tot = stage.reduce((a, c) => a + c.total, 0), done = stage.reduce((a, c) => a + c.done, 0);
   const recent = all.filter(s => s.s === 'farm').sort((a, b) => b.o - a.o).slice(0, 8);
   return `<h1><b>${done}</b> of ${tot} stage articles have a simulation</h1>
@@ -206,7 +231,7 @@ function render() {
 }
 
 const cnt = {}; all.forEach(s => cnt[s.s] = (cnt[s.s] || 0) + 1);
-document.getElementById('bsub').textContent = `${D.count} sims · ${courses.length} courses`;
+document.getElementById('bsub').textContent = `${D.count} sims · ${SUBJ === 'maths' ? courses.filter(c => c.count).length : courses.length} courses`;
 document.getElementById('chips').innerHTML = '<button type="button" id="src-all" data-s="all" aria-pressed="true">All</button>' +
   order.filter(k => cnt[k]).map(k => `<button type="button" id="src-${k}" data-s="${k}" aria-pressed="false">${dot(k)}${h(L[k])} <em>${cnt[k]}</em></button>`).join('');
 document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; src = b.dataset.s;
