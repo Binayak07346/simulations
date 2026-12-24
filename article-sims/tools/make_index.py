@@ -132,7 +132,9 @@ for r in mcat["sims"]:
         if (OUT / r["path"] / t).exists():
             r["thumb"] = f"{r['path']}/{t}"
 mcourses = json.load(open(OUT / "maths-courses.json")) if (OUT / "maths-courses.json").exists() else {}
-mdata = {"subject": "maths", "levels": build_levels(mcat, mcourses, [("maths", "Undergraduate maths")], every_course=True),
+hcourses = json.load(open(OUT / "maths-courses-hs.json")) if (OUT / "maths-courses-hs.json").exists() else {}
+mdata = {"subject": "maths", "levels": build_levels(mcat, mcourses, [("maths", "Undergraduate maths")], every_course=True)
+         + build_levels(mcat, hcourses, [("maths-hs", "High school maths")], every_course=True),
          "labels": MATH_LABEL, "short": MATH_SHORT, "count": len(mcat["sims"]), "farm": 0}
 mblob = json.dumps(mdata, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
