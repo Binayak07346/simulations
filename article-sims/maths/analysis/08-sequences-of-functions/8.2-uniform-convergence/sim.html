@@ -5451,7 +5451,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Uniform Convergence","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"curve","type":"segmented","label":"Curves","default":"powers","help":"Powers are y = xⁿ for x from 0 to 0.9. Tents have height 1 and stand on 0 to 1/n.","options":[{"value":"powers","label":"Powers"},{"value":"tents","label":"Tents"}],"domId":"p-curve"},{"id":"eps","type":"slider","label":"Band half-width","min":0.15,"max":0.45,"step":0.1,"default":0.25,"decimals":2,"unit":"","help":"Sets how far the band reaches above and below the limit.","quantity":"Band half-width","domId":"p-eps"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title": "Uniform Convergence", "time": {"mode": "continuous", "timeless": false, "autoplay": false, "onParamChange": "keep"}, "params": [{"id": "curve", "type": "segmented", "label": "Curves", "default": "powers", "help": "Powers are y = xⁿ for x from 0 to 0.9. Tents have height 1 and stand on 0 to 1/n.", "options": [{"value": "powers", "label": "Powers"}, {"value": "tents", "label": "Tents"}], "domId": "p-curve"}, {"id": "eps", "type": "slider", "label": "Band half-width", "min": 0.15, "max": 0.45, "step": 0.1, "default": 0.25, "decimals": 2, "unit": "", "help": "Sets how far the band reaches above and below the limit.", "quantity": "Band half-width", "domId": "p-eps"}], "readouts": [{"id": "live-n", "domId": "ro-live-n", "rowId": "row-live-n", "label": "number of the curve now drawn", "key": "n", "decimals": 0, "unit": ""}, {"id": "live-left", "domId": "ro-live-left", "rowId": "row-live-left", "label": "n from which the leftmost marked point stays inside the band", "key": "left", "decimals": 0, "unit": ""}, {"id": "live-middle", "domId": "ro-live-middle", "rowId": "row-live-middle", "label": "n from which the middle marked point stays inside the band", "key": "middle", "decimals": 0, "unit": ""}, {"id": "live-right", "domId": "ro-live-right", "rowId": "row-live-right", "label": "n from which the rightmost marked point stays inside the band", "key": "right", "decimals": 0, "unit": ""}, {"id": "live-whole", "domId": "ro-live-whole", "rowId": "row-live-whole", "label": "n from which the whole curve stays inside the band; 0 means never", "key": "whole", "decimals": 0, "unit": ""}, {"id": "live-uniform", "domId": "ro-live-uniform", "rowId": "row-live-uniform", "label": "whether convergence is uniform: yes, no, or ? until Play ends", "key": "uniform", "decimals": 0, "unit": ""}], "buttons": [], "keys": {}, "canvases": [{"id": "main", "aspect": null}], "stage": [], "steps": [], "audit": null, "parts": [{"name": "the value of n and the formula", "label": "n and the formula", "what": "The number n of the curve now drawn, then its rule or shape and the x values it covers."}, {"name": "the colour key", "label": "colour key", "what": "What the curve colours mean: orange is outside the band, blue is inside, grey is a curve for an earlier n."}, {"name": "the curve", "label": "the curve", "what": "The curve for the current n, orange where it is outside the band and blue where it is inside."}, {"name": "the band", "label": "the band", "what": "The strip reaching equally far above and below the limit; it stands for the allowed distance from the limit."}, {"name": "the limit", "label": "the limit", "what": "The line y = 0, the value every single point of the curve settles on as n grows."}, {"name": "the earlier curves", "label": "earlier curves", "what": "The thin grey curves for smaller values of n, left behind to show how the curve has changed."}, {"name": "the three points", "label": "three points", "what": "Three points on the curve at fixed x values; each moves only up or down as n changes."}, {"name": "the left point", "label": "left point", "what": "The marked point with the smallest x of the three; blue when inside the band, orange when outside."}, {"name": "the middle point", "label": "middle point", "what": "The marked point with the middle x of the three; blue when inside the band, orange when outside."}, {"name": "the right point", "label": "right point", "what": "The marked point with the largest x of the three; blue when inside the band, orange when outside."}, {"name": "the highest point", "label": "highest point", "what": "The highest place on the current curve, farthest from the limit; it decides whether the whole curve is inside."}, {"name": "the x axis", "label": "x axis", "what": "The x values the curve is drawn over, with those of the three points in bold."}, {"name": "the y axis", "label": "y axis", "what": "The height y of the curve, which is also its distance from the limit at 0."}, {"name": "the record", "label": "the record", "what": "A table with a row for each point and the whole curve, and a cell for each n."}, {"name": "the row of the left point", "label": "left point's row", "what": "The left point inside or outside the band at each n, then the n it stays in from."}, {"name": "the row of the middle point", "label": "middle point's row", "what": "The middle point inside or outside the band at each n, then the n it stays in from."}, {"name": "the row of the right point", "label": "right point's row", "what": "The right point inside or outside the band at each n, then the n it stays in from."}, {"name": "the row of the whole curve", "label": "whole curve row", "what": "A cell is blue only if every part of the curve is inside the band at that n, otherwise orange."}, {"name": "the cells for this n", "label": "cells for this n", "what": "The column of the record for the current n: the three points and the whole curve, inside or outside."}, {"name": "where each point stays in from", "label": "each point's n", "what": "For each of the three points, the n from which it stays inside this band; shown when Play ends."}, {"name": "where the whole curve stays in from", "label": "whole curve's n", "what": "The one n from which the whole curve stays inside this band, or never; shown when Play ends."}, {"name": "the two kinds of convergence", "label": "two kinds of convergence", "what": "The card comparing two questions: does each point stay in, and does the whole curve stay in, for every band?"}, {"name": "pointwise convergence", "label": "pointwise convergence", "what": "The question whether each point stays inside every band from its own n on; answered when Play ends."}, {"name": "uniform convergence", "label": "uniform convergence", "what": "The question whether the whole curve stays inside every band from one n on; answered when Play ends."}], "state": [{"key": "n", "meaning": "number of the curve now drawn", "unit": ""}, {"key": "left", "meaning": "n from which the leftmost marked point stays inside the band", "unit": ""}, {"key": "middle", "meaning": "n from which the middle marked point stays inside the band", "unit": ""}, {"key": "right", "meaning": "n from which the rightmost marked point stays inside the band", "unit": ""}, {"key": "whole", "meaning": "n from which the whole curve stays inside the band; 0 means never", "unit": ""}, {"key": "uniform", "meaning": "whether convergence is uniform: yes, no, or ? until Play ends", "unit": ""}]};
 // ---- the look: white cards on a soft ground, in the control panel's own style ----
 const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
             blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
@@ -5523,11 +5523,13 @@ Kit.sim({
       const hh = H - 2 * M - GAP - LOW; card(M, M, W - 2 * M, hh);
       const [name, power, where] = S.name(n); let nx = title(1, 'Curve for n = ' + n, M + 18, M + 29) + 14;
       nx += text(name, nx, M + 30.5, 16, C.mid, 500) + 1; nx += text(power, nx, M + 23, 13, C.mid, 600); text(where, nx + (name ? 7 : -1),M + 30.5, 14.5, C.mid, 500);
+      g.region('the value of n and the formula', { x: M + 49, y: M + 13, w: nx + (name ? 7 : -1) + c.measureText(where).width - (M + 49) + 3, h: 29 });
       const L = M + 62, R = W - M - 72, T = M + 58, B = M + hh - 34, X = (x) => L + (R - L) * x / S.end, Y = (y) => B - (y + 0.55) / 1.6 * (B - T), OLD = '#c2ccdb';
       let kx = W - M - 18;
       for (const [t, col] of [['earlier n', OLD], ['inside', C.blue], ['outside the band', C.hot]]) {
         text(t, kx, M + 30, 13.5, C.ink, 600, 'right'); kx -= c.measureText(t).width + 10; box(kx - 20, M + 26, 20, 6, 3, col); kx -= 36;
       }
+      g.region('the colour key', { x: kx + 13, y: M + 18, w: W - M - 18 - kx - 10, h: 24 });
       for (const y of [-0.5, 0.5, 1]) { c.fillStyle = '#edf2f9'; c.fillRect(L, Y(y), R - L, 1); }
       for (const y of [-0.5, 0, 0.5, 1]) text(y < 0 ? '−0.5' : y, L - 12, Y(y) + 1, 13, C.mid, 600, 'right');
       box(L, Y(eps), R - L, Y(-eps) - Y(eps), 0, 'rgba(47,91,234,.12)');
@@ -5551,7 +5553,15 @@ Kit.sim({
       for (const x of S.pts) {
         const y = S.f(x, n); c.beginPath(); c.arc(X(x), Y(y), 8, 0, 7); c.fillStyle = inside(y, eps) ? C.blue : C.hot; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke();
       }
-      g.region('the curve', { x: L, y: T, w: R - L, h: B - T }); g.region('the band', { x: L, y: Y(eps), w: R - L, h: Y(-eps) - Y(eps) });
+      const top = Y(S.f(S.top(n), n)), top1 = Y(S.f(S.top(1), 1)), py = S.pts.map((x) => Y(S.f(x, n)));
+      g.region('the curve', { x: L - 3, y: top - 4, w: R - L + 6, h: Y(0) - top + 8 }); g.region('the band', { x: L, y: Y(eps), w: R - L, h: Y(-eps) - Y(eps) });
+      g.region('the limit', { x: L, y: Y(0) - 9, w: R - L + 50, h: 18 });
+      g.region('the earlier curves', { x: L, y: top1 - 2, w: R - L, h: Y(0) - top1 + 4 });
+      g.region('the three points', { x: X(S.pts[0]) - 11, y: Math.min(...py) - 11, w: X(S.pts[2]) - X(S.pts[0]) + 22, h: Math.max(...py) - Math.min(...py) + 22 });
+      ['the left point', 'the middle point', 'the right point'].forEach((t, i) => g.region(t, { x: X(S.pts[i]) - 11, y: py[i] - 11, w: 22, h: 22 }));
+      g.region('the highest point', { x: X(S.top(n)) - 10, y: top - 10, w: 20, h: 20 });
+      g.region('the x axis', { x: L - 8, y: B + 6, w: R - L + 38, h: 21 });
+      g.region('the y axis', { x: M + 9, y: Y(1) - 9, w: L - M - 17, h: Y(-0.5) - Y(1) + 19 });
 
       // an answer: "?" until Play has ended
       const answer = (v, x, y, size) => text(s.over ? (v ? 'n = ' + v : 'never') : '?', x, y, size, s.over ? (v ? C.blue : C.hot) : C.faint, 700, 'center');
@@ -5568,6 +5578,11 @@ Kit.sim({
         answer(G[i], ax, my + 1, 16);
       });
       g.region('the record', { x: M, y: cy, w: rw, h: LOW });
+      ['the row of the left point', 'the row of the middle point', 'the row of the right point'].forEach((t, i) => g.region(t, { x: cl - 62, y: ry + i * rh, w: ax + 32 - (cl - 62), h: rh }));
+      g.region('the row of the whole curve', { x: cl - 97, y: ry + 3 * rh, w: cr - cl + 99, h: rh });
+      g.region('the cells for this n', { x: cl + (n - 1) * z - 1, y: ry, w: z + 2, h: 4 * rh });
+      g.region('where each point stays in from', { x: ax - 32, y: ry, w: 64, h: 3 * rh });
+      g.region('where the whole curve stays in from', { x: ax - 32, y: ry + 3 * rh, w: 64, h: rh });
 
       // 3. the two questions, each with its name
       const vx = M + rw + GAP, x0 = vx + 18; card(vx, cy, vw, LOW); title(3, 'Stays in, for every band?', x0, cy + 28);
@@ -5577,6 +5592,8 @@ Kit.sim({
         text(s.over ? (yes ? 'Yes' : 'No') : '?', vx + vw - 18, y + 11, 22, s.over ? (yes ? C.blue : C.hot) : C.faint, 700, 'right');
       });
       g.region('the two kinds of convergence', { x: vx, y: cy, w: vw, h: LOW });
+      g.region('pointwise convergence', { x: x0 - 5, y: cy + 56, w: vw - 26, h: 44 });
+      g.region('uniform convergence', { x: x0 - 5, y: cy + 116, w: vw - 26, h: 44 });
       c.restore();
     },
   },
@@ -7282,5 +7299,6 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>#panel-readouts{display:none !important}</style>
+<div id="tutor-values" hidden><span id="ro-live-n">—</span><span id="ro-live-left">—</span><span id="ro-live-middle">—</span><span id="ro-live-right">—</span><span id="ro-live-whole">—</span><span id="ro-live-uniform">—</span></div>
 </body>
 </html>

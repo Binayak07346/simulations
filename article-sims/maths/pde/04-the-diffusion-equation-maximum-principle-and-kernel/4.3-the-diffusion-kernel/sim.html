@@ -5452,7 +5452,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Diffusion Kernel","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"reach","type":"slider","label":"Spread to reach","min":2,"max":5,"step":1,"default":4,"decimals":0,"unit":" mm","help":"Play stops when the spread gets this far.","quantity":"Spread to reach","domId":"p-reach"},{"id":"rate","type":"slider","label":"Diffusion rate","min":0.5,"max":2,"step":0.5,"default":0.5,"decimals":1,"unit":" mm²/h","help":"The spread squared grows at twice this rate.","quantity":"Diffusion rate","domId":"p-rate"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title": "Diffusion Kernel", "time": {"mode": "continuous", "timeless": false, "autoplay": false, "onParamChange": "keep"}, "params": [{"id": "reach", "type": "slider", "label": "Spread to reach", "min": 2, "max": 5, "step": 1, "default": 4, "decimals": 0, "unit": " mm", "help": "Play stops when the spread gets this far.", "quantity": "Spread to reach", "domId": "p-reach"}, {"id": "rate", "type": "slider", "label": "Diffusion rate", "min": 0.5, "max": 2, "step": 0.5, "default": 0.5, "decimals": 1, "unit": " mm²/h", "help": "The spread squared grows at twice this rate.", "quantity": "Diffusion rate", "domId": "p-rate"}], "readouts": [{"id": "live-hoursNow", "domId": "ro-live-hoursNow", "rowId": "row-live-hoursNow", "label": "time since the drop landed", "key": "hoursNow", "decimals": 2, "unit": "h"}, {"id": "live-widthNow", "domId": "ro-live-widthNow", "rowId": "row-live-widthNow", "label": "spread now, from the middle to one line", "key": "widthNow", "decimals": 2, "unit": "mm"}, {"id": "live-snapshots", "domId": "ro-live-snapshots", "rowId": "row-live-snapshots", "label": "number of snapshots completed so far", "key": "snapshots", "decimals": 0, "unit": ""}, {"id": "live-hoursToFirst", "domId": "ro-live-hoursToFirst", "rowId": "row-live-hoursToFirst", "label": "time needed for a spread of 1 mm", "key": "hoursToFirst", "decimals": 2, "unit": "h"}, {"id": "live-peakAtFirst", "domId": "ro-live-peakAtFirst", "rowId": "row-live-peakAtFirst", "label": "peak when the spread is 1 mm", "key": "peakAtFirst", "decimals": 2, "unit": "% of the ink per mm"}, {"id": "live-hoursToReach", "domId": "ro-live-hoursToReach", "rowId": "row-live-hoursToReach", "label": "time needed for the spread to reach", "key": "hoursToReach", "decimals": 0, "unit": "h"}, {"id": "live-peakAtReach", "domId": "ro-live-peakAtReach", "rowId": "row-live-peakAtReach", "label": "peak at the spread to reach", "key": "peakAtReach", "decimals": 2, "unit": "% of the ink per mm"}], "buttons": [], "keys": {}, "canvases": [{"id": "main", "aspect": null}], "stage": [], "steps": [], "audit": null, "parts": [{"name": "time now", "label": "time", "what": "The clock: hours passed since the drop landed in the water."}, {"name": "ink drop", "label": "drop of ink", "what": "The single drop of ink that falls into the middle of the channel, or the place where it landed."}, {"name": "the channel", "label": "channel", "what": "The channel of still water in which the ink spreads both ways from the middle."}, {"name": "ink smear", "label": "ink smear", "what": "The ink in the water: stronger orange means more ink in that millimetre, and there is no sharp edge."}, {"name": "spread lines", "label": "spread lines", "what": "Two black lines, one spread to each side of the middle, with 68% of the ink between them."}, {"name": "spread", "label": "spread", "what": "The black arrow from the middle to one black line: how far the ink has spread, in millimetres."}, {"name": "spread to reach", "label": "spread to reach", "what": "Dashed orange arrow and lines marking the chosen spread where Play stops; they vanish once it is reached."}, {"name": "ink axis", "label": "ink axis", "what": "The vertical axis: the share of the whole drop found in one millimetre, in percent."}, {"name": "distance axis", "label": "distance axis", "what": "The horizontal axis: millimetres to either side of where the drop fell, lined up with the channel above."}, {"name": "diffusion kernel", "label": "diffusion kernel", "what": "Orange bell curve: how the ink is shared out along the channel now; its area is always the whole drop."}, {"name": "middle share", "label": "middle 68%", "what": "The darker area under the curve between the two spread lines: it stands for 68% of the ink."}, {"name": "peak", "label": "peak", "what": "The curve's highest point: the ink per millimetre at the middle; an arrow means it is above the graph."}, {"name": "comparison", "label": "comparison", "what": "The line comparing the newest completed snapshot with the first, in time and peak; shown from the second on."}, {"name": "snapshots", "label": "snapshots", "what": "The row of cards, one for each whole millimetre of spread, each with its curve, time and peak."}, {"name": "first snapshot", "label": "first snapshot", "what": "The card for a spread of 1 mm, the one that later snapshots are compared with."}, {"name": "second snapshot", "label": "second snapshot", "what": "The card for a spread of 2 mm, twice the spread of the first."}, {"name": "third snapshot", "label": "third snapshot", "what": "The card for 3 mm of spread; if Play stops at 2 mm, the 2 mm card stands in."}, {"name": "last snapshot", "label": "last snapshot", "what": "The card for the spread to reach, filled when the ink has spread that far."}, {"name": "first time", "label": "first time", "what": "The hours to reach 1 mm of spread, or a question mark: the time that later times are compared with."}, {"name": "first peak", "label": "first peak", "what": "The peak at 1 mm of spread, or a question mark: the height that later peaks are compared with."}, {"name": "second time", "label": "second time", "what": "The hours to reach 2 mm of spread, twice the first spread; a question mark means not reached yet."}, {"name": "second peak", "label": "second peak", "what": "The peak at 2 mm of spread, twice the first spread; a question mark means not reached yet."}, {"name": "latest time", "label": "latest time", "what": "Time to reach the newest card's spread, or a question mark; after a rate change, the previous run's time too."}, {"name": "latest peak", "label": "latest peak", "what": "The height of the newest card's curve at the middle; a question mark means not reached yet."}], "state": [{"key": "hoursNow", "meaning": "time since the drop landed", "unit": "h"}, {"key": "widthNow", "meaning": "spread now, from the middle to one line", "unit": "mm"}, {"key": "snapshots", "meaning": "number of snapshots completed so far", "unit": ""}, {"key": "hoursToFirst", "meaning": "time needed for a spread of 1 mm", "unit": "h"}, {"key": "peakAtFirst", "meaning": "peak when the spread is 1 mm", "unit": "% of the ink per mm"}, {"key": "hoursToReach", "meaning": "time needed for the spread to reach", "unit": "h"}, {"key": "peakAtReach", "meaning": "peak at the spread to reach", "unit": "% of the ink per mm"}]};
 // ---- the look: white cards on a soft ground, in the control panel's own style ----
 const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
             blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
@@ -5522,6 +5522,7 @@ Kit.sim({
       const L = M + 76, R = W - M - 30, x0 = (L + R) / 2, sx = (R - L) / (2 * SPAN), X = (x) => x0 + sx * x;
       const lift = tight ? 14 : 22, chY = M + (tight ? 60 : 92), chH = tight ? 32 : 56, goalY = chY + chH + (tight ? 12 : 17), dimY = goalY + (tight ? 18 : 23), gT = dimY + (tight ? 11 : 18), B = M + hh - 48, sy = (B - gT) / TOP;
       const cw = text((s.hold || s.end || !on ? short(s.h) : s.h.toFixed(1)) + ' h', W - M - 22, M + 31, 26, C.ink, 700, 'right'); text('time', W - M - 22 - cw - 10, M + 32, 14, C.mid, 600, 'right');
+      g.region('time now', { x: W - M - 22 - cw - 46, y: M + 15, w: cw + 50, h: 30 });
       box(L, chY, R - L, chH, 0, '#e4edfb');
       if (on) {                                       // more ink in a mm, stronger colour: water, pale orange, orange
         const tone = (v) => { const u = v ** 0.65; return 'rgb(' + [[228, 255, 242], [237, 205, 98], [251, 176, 46]].map((q) => Math.round((1 - u) ** 2 * q[0] + 2 * u * (1 - u) * q[1] + u * u * q[2])).join(',') + ')'; };
@@ -5531,6 +5532,13 @@ Kit.sim({
       }
       line(L, chY, R, chY, '#a9c0e6', 2); line(L, chY + chH, R, chY + chH, '#a9c0e6', 2);
       g.region('the channel', { x: L, y: chY, w: R - L, h: chH });
+      // boxes for the tutor: v is the spread now, or almost nothing while the drop still falls, so each box waits where its part will appear
+      const v = on ? w : 0.01, dropR = tight ? 8 : 12, dropY = chY - lift + s.fall * s.fall * (chH / 2 + lift), smear = Math.max(12, sx * Math.min(SPAN, 2.5 * v)), half = Math.max(8, sx * v + 3);
+      g.region('ink drop', { x: x0 - dropR - 2, y: dropY - 2 * dropR - 2, w: 2 * dropR + 4, h: 3 * dropR + 4 });
+      g.region('ink smear', { x: x0 - smear, y: chY, w: 2 * smear, h: chH });
+      g.region('spread lines', { x: x0 - half, y: chY, w: 2 * half, h: dimY + 8 - chY });
+      g.region('spread', { x: x0 - 3, y: dimY - 9, w: sx * v + 64, h: 18 });
+      g.region('spread to reach', { x: X(-n) - 3, y: chY, w: 2 * sx * n + 123, h: goalY + 9 - chY });
       if (!on) {
         const r = tight ? 8 : 12, y = chY - lift + s.fall * s.fall * (chH / 2 + lift);
         c.beginPath(); c.moveTo(x0, y - 2 * r); c.bezierCurveTo(x0 + r * 0.5, y - r, x0 + r, y - r * 0.5, x0 + r, y); c.arc(x0, y, r, 0, Math.PI); c.bezierCurveTo(x0 - r, y - r * 0.5, x0 - r * 0.5, y - r, x0, y - 2 * r); c.fillStyle = C.hot; c.fill();
@@ -5539,6 +5547,8 @@ Kit.sim({
       side('share of ink per mm', M + 20, (gT + B) / 2);
       for (let x = -SPAN; x <= SPAN; x++) text(Math.abs(x), X(x), B + 16, 13, C.mid, 600, 'center');
       text('mm from where the drop fell', x0, B + 35, 13.5, C.ink, 600, 'center');
+      g.region('ink axis', { x: M + 12, y: gT, w: L - M - 12, h: B - gT + 8 });
+      g.region('distance axis', { x: L - 9, y: B + 7, w: R - L + 18, h: 37 });
       // a spread: two lines with 68% of the ink between them, and the distance from the middle to one of them. The one to reach is drawn the same way as the one now.
       const head = (pts, col) => { c.beginPath(); pts.forEach((q) => c.lineTo(q[0], q[1])); c.closePath(); c.fillStyle = col; c.fill(); };
       const spread = (v, y, col, lw, dash, name, share) => {
@@ -5559,12 +5569,17 @@ Kit.sim({
         // the curve's name sits on its left slope and moves with it
         const nx = Math.max(X(-1.8 * w) - 20, L + 246), ny = B - sy * ink((nx - x0) / sx, w) - 32; text('diffusion kernel', nx, ny, 15, C.hot, 700, 'right'); text('area under it: always the whole drop', nx, ny + 19, 13.5, C.mid, 500, 'right');
       }
-      g.region('ink per mm', { x: L, y: gT, w: R - L, h: B - gT });
+      const top = ink(0, v), topY = B - sy * Math.min(TOP, top), reachX = Math.max(8, sx * Math.min(SPAN, 3 * v)), nameY = Math.max(gT + 7, topY - 9);
+      g.region('diffusion kernel', { x: x0 - reachX, y: topY - 3, w: 2 * reachX, h: B - topY + 5 });
+      g.region('middle share', { x: x0 - half, y: topY, w: 2 * half, h: B - topY });
+      const peakX = top < TOP ? x0 - 12 : Math.min(X(-v), X(-v * Math.sqrt(2 * Math.log(top / TOP)))) - 12;
+      g.region('peak', { x: peakX - 36, y: top < TOP ? nameY - 10 : gT - 3, w: x0 + 9 - peakX + 36, h: top < TOP ? topY + 18 - nameY : 39 });
 
       // 2. a snapshot at every whole mm of spread
       const cy = M + hh + GAP, k = s.done; card(M, cy, W - 2 * M, LOW);
       const tEnd = title(2, 'A snapshot at each mm of spread', M + 18, cy + 28);
       if (k > 1) text('From 1 mm to ' + k + ' mm:  ' + k * k + ' times the time,  1/' + k + ' of the peak', tEnd + 18, cy + 29, 15, C.blue, 700);
+      g.region('comparison', { x: tEnd + 15, y: cy + 18, w: k > 3 ? 399 : 390, h: 22 });
       const px = M + 18, pw = (W - 72 - px - 12 * (n - 1)) / n, py = cy + 50, ph = LOW - 66;
       for (let i = 1; i <= n; i++) {
         const x = px + (i - 1) * (pw + 12), mid = x + pw / 2, now = i === k + 1 && s.hold > 0, have = i <= k || now;
@@ -5576,8 +5591,19 @@ Kit.sim({
         [[was ? (pw < 190 ? was : 'time, ' + was) : 'time', short(hoursFor(p.rate, i)) + ' h', 0.29], ['peak', pct(ink(0, i)), 0.75]].forEach(([lab, v, f]) => {
           text(have ? v : '?', x + pw * f, py + ph - 35, 20, have ? (now ? C.hot : C.ink) : C.faint, 700, 'center'); text(lab, x + pw * f, py + ph - 13, 13, C.mid, 500, 'center');
         });
-        g.region('snapshot at ' + i + ' mm', { x, y: py, w: pw, h: ph });
       }
+      const at = (i) => px + (i - 1) * (pw + 12), late = clamp(k + (s.hold > 0 ? 1 : 0), 1, n), lx = at(late), timeHalf = (i) => s.was && s.was.rate !== p.rate && i <= s.was.done && pw >= 190 ? 54 : 36;
+      g.region('snapshots', { x: px, y: py, w: n * (pw + 12) - 12, h: ph });
+      g.region('first snapshot', { x: at(1), y: py, w: pw, h: ph });
+      g.region('second snapshot', { x: at(2), y: py, w: pw, h: ph });
+      g.region('third snapshot', { x: at(Math.min(3, n)), y: py, w: pw, h: ph });
+      g.region('last snapshot', { x: at(n), y: py, w: pw, h: ph });
+      g.region('first time', { x: at(1) + pw * 0.29 - timeHalf(1), y: py + ph - 48, w: 2 * timeHalf(1), h: 44 });
+      g.region('first peak', { x: at(1) + pw * 0.75 - 27, y: py + ph - 48, w: 54, h: 44 });
+      g.region('second time', { x: at(2) + pw * 0.29 - timeHalf(2), y: py + ph - 48, w: 2 * timeHalf(2), h: 44 });
+      g.region('second peak', { x: at(2) + pw * 0.75 - 27, y: py + ph - 48, w: 54, h: 44 });
+      g.region('latest time', { x: lx + pw * 0.29 - timeHalf(late), y: py + ph - 48, w: 2 * timeHalf(late), h: 44 });
+      g.region('latest peak', { x: lx + pw * 0.75 - 27, y: py + ph - 48, w: 54, h: 44 });
       c.restore();
     },
   },
@@ -7283,5 +7309,6 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>#panel-readouts{display:none !important}</style>
+<div id="tutor-values" hidden><span id="ro-live-hoursNow">—</span><span id="ro-live-widthNow">—</span><span id="ro-live-snapshots">—</span><span id="ro-live-hoursToFirst">—</span><span id="ro-live-peakAtFirst">—</span><span id="ro-live-hoursToReach">—</span><span id="ro-live-peakAtReach">—</span></div>
 </body>
 </html>

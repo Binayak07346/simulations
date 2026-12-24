@@ -5457,7 +5457,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Mapping Complex Numbers","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"pause"},"params":[{"id":"map","type":"segmented","label":"Function","options":[{"value":"square","label":"w = z²"},{"value":"inverse","label":"w = 1/z"}],"default":"square","group":"The map","help":"Picks the rule that sends z to w.","domId":"p-map"},{"id":"r","type":"slider","label":"Distance from 0","quantity":"distance","min":0,"max":1.5,"step":0.05,"default":1.3,"decimals":2,"unit":"","group":"The point z","help":"Straight-line distance, measured from 0.","domId":"p-r"},{"id":"ang","type":"slider","label":"Angle","quantity":"angle","min":-180,"max":180,"step":1,"default":35,"decimals":0,"unit":"°","group":"The point z","help":"Measured counterclockwise from the positive real axis.","domId":"p-ang"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title": "Mapping Complex Numbers", "time": {"mode": "continuous", "timeless": false, "autoplay": false, "onParamChange": "pause"}, "params": [{"id": "map", "type": "segmented", "label": "Function", "options": [{"value": "square", "label": "w = z²"}, {"value": "inverse", "label": "w = 1/z"}], "default": "square", "group": "The map", "help": "Picks the rule that sends z to w.", "domId": "p-map"}, {"id": "r", "type": "slider", "label": "Distance from 0", "quantity": "distance", "min": 0, "max": 1.5, "step": 0.05, "default": 1.3, "decimals": 2, "unit": "", "group": "The point z", "help": "Straight-line distance, measured from 0.", "domId": "p-r"}, {"id": "ang", "type": "slider", "label": "Angle", "quantity": "angle", "min": -180, "max": 180, "step": 1, "default": 35, "decimals": 0, "unit": "°", "group": "The point z", "help": "Measured counterclockwise from the positive real axis.", "domId": "p-ang"}], "readouts": [{"id": "live-x", "domId": "ro-live-x", "rowId": "row-live-x", "label": "real part of the z set by the controls", "key": "x", "decimals": 2, "unit": ""}, {"id": "live-y", "domId": "ro-live-y", "rowId": "row-live-y", "label": "imaginary part of the z set by the controls", "key": "y", "decimals": 3, "unit": ""}, {"id": "live-u", "domId": "ro-live-u", "rowId": "row-live-u", "label": "real part of w for that z, if w exists", "key": "u", "decimals": 2, "unit": ""}, {"id": "live-v", "domId": "ro-live-v", "rowId": "row-live-v", "label": "imaginary part of w for that z, if w exists", "key": "v", "decimals": 2, "unit": ""}, {"id": "live-lines", "domId": "ro-live-lines", "rowId": "row-live-lines", "label": "number of grid lines already drawn with their images", "key": "lines", "decimals": 0, "unit": ""}], "buttons": [], "keys": {}, "canvases": [{"id": "main", "aspect": null}], "stage": [], "steps": [], "audit": null, "parts": [{"name": "z-plane", "label": "the z-plane", "what": "The plane of inputs z, with its grid lines: blue once drawn, pale before that."}, {"name": "w-plane", "label": "the w-plane", "what": "The plane of results w, on the same scale; images of drawn grid lines stay here in blue."}, {"name": "real axis of the z-plane", "label": "real axis, z-plane", "what": "The horizontal line through 0, where z has no imaginary part."}, {"name": "imaginary axis of the z-plane", "label": "imaginary axis, z-plane", "what": "The vertical line through 0, where z has no real part."}, {"name": "real axis of the w-plane", "label": "real axis, w-plane", "what": "The horizontal line through 0, where w has no imaginary part."}, {"name": "imaginary axis of the w-plane", "label": "imaginary axis, w-plane", "what": "The vertical line through 0, where w has no real part."}, {"name": "unit circle in the z-plane", "label": "unit circle for z", "what": "The dashed circle of all points z at distance 1 from 0."}, {"name": "unit circle in the w-plane", "label": "unit circle for w", "what": "The dashed circle of all points w at distance 1 from 0."}, {"name": "point z", "label": "point z", "what": "The input z as a point, set by the controls or running along a grid line during Play."}, {"name": "point w", "label": "point w", "what": "The image of z under the chosen function; it can lie outside the picture or not exist."}, {"name": "arrow from 0 to z", "label": "line to z", "what": "The line from 0 to z; its length is the distance of z, its direction the angle."}, {"name": "arrow from 0 to w", "label": "line to w", "what": "The line from 0 to w at w's angle, cut off at the picture's edge if w is outside."}, {"name": "angle wedge of z", "label": "wedge for z", "what": "The shaded wedge from the positive real axis to the line to z, showing the angle of z."}, {"name": "angle wedge of w", "label": "wedge for w", "what": "The shaded wedge from the positive real axis to the line to w, showing the angle of w."}, {"name": "grid line being drawn", "label": "the grid line", "what": "The grid line that z runs along during Play, orange while it is being drawn."}, {"name": "image of the grid line being drawn", "label": "image of the line", "what": "The path w traces while z runs along the grid line, orange while it is being drawn."}, {"name": "from z to w", "label": "from z to w", "what": "The card that puts the step from z to w in numbers, or in words during Play."}, {"name": "distance of z", "label": "distance of z", "what": "How far z is from 0, which is the length of the line to z."}, {"name": "distance rule", "label": "distance rule", "what": "What the chosen function does to the distance of z to give the distance of w."}, {"name": "distance of w", "label": "distance of w", "what": "How far w is from 0, worked out from the distance of z."}, {"name": "angle of z", "label": "angle of z", "what": "The angle of z in degrees, measured from the positive real axis."}, {"name": "angle rule", "label": "angle rule", "what": "What the chosen function does to the angle of z to give the angle of w."}, {"name": "angle of w", "label": "angle of w", "what": "The angle of w in degrees, worked out from the angle of z."}, {"name": "line and what it becomes", "label": "line and its image", "what": "The equation of the grid line being drawn, and the name of the shape its image makes."}], "state": [{"key": "x", "meaning": "real part of the z set by the controls", "unit": ""}, {"key": "y", "meaning": "imaginary part of the z set by the controls", "unit": ""}, {"key": "u", "meaning": "real part of w for that z, if w exists", "unit": ""}, {"key": "v", "meaning": "imaginary part of w for that z, if w exists", "unit": ""}, {"key": "lines", "meaning": "number of grid lines already drawn with their images", "unit": ""}]};
 // ---- the look: white cards on a soft ground, in the control panel's own style ----
 const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
             blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
@@ -5530,7 +5530,7 @@ Kit.sim({
           for (const t of [-2, -1, 1, 2]) { mark(t < 0 ? '−' + -t : t, X([t, 0]) + (t === 1 ? 9 : t === -1 ? -11 : 0), cy + 14, 'center'); mark((t < 0 ? '−' : '') + (Math.abs(t) === 1 ? '' : Math.abs(t)) + 'i', cx - 9, Y([0, t]) + (t === 1 ? -9 : t === -1 ? 11 : 0), 'right'); }
         } });
         c.restore(); if (k === 1) { c.font = '600 13px ' + FONT; const t = 'unit circle', tw = c.measureText(t).width, r = x0 + cw - 18; text(t, r, M + 29, 13, C.ink, 600, 'right'); c.beginPath(); c.moveTo(r - tw - 36, M + 28); c.lineTo(r - tw - 8, M + 28); c.setLineDash([5, 5]); c.strokeStyle = '#8293ad'; c.lineWidth = 2; c.stroke(); c.setLineDash([]); }
-        g.region(head, { x: x0 + 2, y: top, w: cw - 4, h: bot - top });
+        g.region(k === 1 ? 'z-plane' : 'w-plane', { x: x0 + 2, y: top, w: cw - 4, h: bot - top });
       };
       const arrow = (P, v, col, lw, head, dash) => {
         const len = Math.hypot(...v) * u, q = Math.atan2(-v[1], v[0]), dx = Math.cos(q), dy = Math.sin(q), ex = P.X(v), ey = P.Y(v), h = Math.min(head, len * 0.7); if (len < 1) return;
@@ -5543,8 +5543,22 @@ Kit.sim({
       const beyond = (P, v, d) => { const q = Math.hypot(...v) < 0.02 ? Math.PI / 4 : Math.atan2(v[1], v[0]); return [P.X(v) + Math.cos(q) * d, P.Y(v) - Math.sin(q) * d]; };
       const col = (L) => (L.v ? C.blue : '#86a4fb'), taus = (to) => Array.from({ length: 401 }, (_, j) => to * j / 400);
       const spotNow = now && spot(p.map, now, tau), xa = M, xb = M + cw + GAP;
+      // names for the tutor: boxes only, nothing is drawn. around() is the tight box of plane points, kept inside the picture
+      const next = LINES[s.done % N], inside = (v) => { const k = Math.min(1, (hx - 0.06) / Math.max(1e-9, Math.abs(v[0])), (hy - 0.06) / Math.max(1e-9, Math.abs(v[1]))); return [v[0] * k, v[1] * k]; };
+      const around = (P, pts, pad) => { const xs = pts.map((v) => P.X(v)), ys = pts.map((v) => P.Y(v)), l = Math.max(P.cx - cw / 2 + 2, Math.min(...xs) - pad), t = Math.max(top, Math.min(...ys) - pad), r = Math.min(P.cx + cw / 2 - 2, Math.max(...xs) + pad), b = Math.min(bot, Math.max(...ys) + pad); return { x: l, y: t, w: r - l, h: b - t }; };
+      const wedge = (deg, R) => [[0, 0], ...Array.from({ length: 73 }, (_, j) => [R / u * Math.cos(deg * RAD * j / 72), R / u * Math.sin(deg * RAD * j / 72)])];
+      const planeParts = (P, n, v, deg) => {
+        g.region('real axis of the ' + n + '-plane', { x: P.cx - cw / 2 + 2, y: cy - 21, w: cw - 4, h: 43 });
+        g.region('imaginary axis of the ' + n + '-plane', { x: P.cx - 73, y: top, w: 77, h: bot - top });
+        g.region('unit circle in the ' + n + '-plane', around(P, [[-1, -1], [1, 1]], 2));
+        g.region('arrow from 0 to ' + n, around(P, [[0, 0], v ? inside(v) : [0, 0]], 6));
+        g.region('angle wedge of ' + n, around(P, wedge(deg, v ? Math.min(46, Math.hypot(...v) * u * 0.8) : 0), 4));
+      };
       // 1. z
       plane(xa, 1, 'z-plane', (P) => {
+        planeParts(P, 'z', z, p.ang);
+        g.region('grid line being drawn', around(P, next.v ? [[next.c, -9], [next.c, 9]] : [[-9, next.c], [9, next.c]], 5));
+        g.region('point z', around(P, [now ? [clamp(spotNow[0], -hx, hx), clamp(spotNow[1], -hy, hy)] : z], 10));
         LINES.forEach((L, k) => { if (k >= s.done) P.poly(L.v ? [[L.c, -9], [L.c, 9]] : [[-9, L.c], [9, L.c]], '#dfe7f2', 1.4); });
         LINES.forEach((L, k) => { if (k < s.done) P.poly(L.v ? [[L.c, -9], [L.c, 9]] : [[-9, L.c], [9, L.c]], col(L), 2); }); P.under();
         if (now) { P.poly([now.v ? [now.c, -9] : [-9, now.c], [clamp(spotNow[0], -9, 9), clamp(spotNow[1], -9, 9)]], C.hot, 3.5); dot(P, spotNow); return; }
@@ -5552,6 +5566,11 @@ Kit.sim({
       });
       // 2. w, on the same scale
       plane(xb, 2, 'w-plane, ' + name, (P) => {
+        planeParts(P, 'w', w, sq ? 2 * p.ang : -p.ang);
+        const seen = Array.from({ length: 1601 }, (_, j) => ({ t: j / 1600, v: f(spot(p.map, next, j / 1600)) })).filter(({ v }) => v && Math.abs(v[0]) <= hx && Math.abs(v[1]) <= hy);   // the image inside the picture
+        g.region('image of the grid line being drawn', around(P, seen.map((o) => o.v), 5));
+        const wNow = now ? seen.reduce((m, o) => (Math.abs(o.t - tau) < Math.abs(m.t - tau) ? o : m)).v : w; c.font = '700 17px ' + FONT; const none = c.measureText('1/z has no value at z = 0').width;
+        g.region('point w', wNow ? around(P, [inside(wNow)], 10) : { x: P.cx - none / 2 - 4, y: cy - u * 1.35 - 13, w: none + 8, h: 26 });   // no w: the words that say so
         LINES.forEach((L, k) => { if (k < s.done) P.poly(taus(1).map((t) => f(spot(p.map, L, t))), col(L), 2); }); P.under();
         if (now) { P.poly(taus(tau).map((t) => f(spot(p.map, now, t))), C.hot, 3.5); const v = f(spotNow); if (v) dot(P, v); return; }
         if (!w) { text('1/z has no value at z = 0', P.cx, cy - u * 1.35, 17, C.ink, 700, 'center'); return; }
@@ -5573,6 +5592,14 @@ Kit.sim({
         pill(xs[0], pw, num(p.r)); link(xs[0] + pw, lw, sq ? 'squared' : '1 ÷ distance'); pill(xs[0] + pw + lw, pw, out === null ? 'none' : (out > 0 && out < 0.01 ? String(Number(out.toPrecision(2))) : num(out)), true); under(xs[0], 'distance of z'); under(xs[0] + pw + lw, 'distance of w');
         pill(xs[1], pw, zero ? 'none' : num(p.ang, 0) + '°'); link(xs[1] + pw, lw, sq ? 'doubled' : 'sign reversed'); pill(xs[1] + pw + lw, pw, zero ? 'none' : num(deg, 0) + '°', true); under(xs[1], 'angle of z'); under(xs[1] + pw + lw, 'angle of w');
       }
+      const gwT = (W - 2 * M - 36 - 40) / 2, pwT = Math.min(128, gwT * 0.29), lwT = gwT - 2 * pwT;
+      ['distance', 'angle'].forEach((q, i) => {
+        const x = M + 18 + i * (gwT + 40);
+        g.region(q + ' of z', { x, y: mid - 22, w: pwT, h: 70 });
+        g.region(q + ' rule', { x: x + pwT + 8, y: mid - 23, w: lwT - 16, h: 35 });
+        g.region(q + ' of w', { x: x + pwT + lwT, y: mid - 22, w: pwT, h: 70 });
+      });
+      g.region('line and what it becomes', { x: M + 18, y: mid - 22, w: 640, h: 44 });
       g.region('from z to w', { x: M, y: ty, w: W - 2 * M, h: LOW });
       c.restore();
     },
@@ -7286,5 +7313,6 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 }</style>
 <style>#panel-readouts{display:none !important}</style>
 <script>addEventListener('load',()=>setTimeout(()=>document.getElementById('panel-readouts')?.classList.remove('collapsed'),0))</script>
+<div id="tutor-values" hidden><span id="ro-live-x">—</span><span id="ro-live-y">—</span><span id="ro-live-u">—</span><span id="ro-live-v">—</span><span id="ro-live-lines">—</span></div>
 </body>
 </html>

@@ -5456,7 +5456,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Trace–Determinant Plane","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"tr","type":"slider","label":"Trace","min":-5,"max":5,"step":1,"default":-1,"decimals":0,"unit":"","group":"The matrix","help":"Sets the bottom right entry, so that the main diagonal adds up to this.","quantity":"Trace","domId":"p-tr"},{"id":"det","type":"slider","label":"Determinant","min":-4.5,"max":4.5,"step":1,"default":3.5,"decimals":1,"unit":"","group":"The matrix","help":"Sets the bottom left entry, so that the main diagonal multiplied, minus the other diagonal multiplied, is this.","quantity":"Determinant","domId":"p-det"},{"id":"all","type":"toggle","label":"Name every motion","group":"The map","help":"Writes the names on the whole map, also the ones not played yet.","default":false,"view":true,"domId":"p-all"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title": "Trace–Determinant Plane", "time": {"mode": "continuous", "timeless": false, "autoplay": false, "onParamChange": "keep"}, "params": [{"id": "tr", "type": "slider", "label": "Trace", "min": -5, "max": 5, "step": 1, "default": -1, "decimals": 0, "unit": "", "group": "The matrix", "help": "Sets the bottom right entry, so that the main diagonal adds up to this.", "quantity": "Trace", "domId": "p-tr"}, {"id": "det", "type": "slider", "label": "Determinant", "min": -4.5, "max": 4.5, "step": 1, "default": 3.5, "decimals": 1, "unit": "", "group": "The matrix", "help": "Sets the bottom left entry, so that the main diagonal multiplied, minus the other diagonal multiplied, is this.", "quantity": "Determinant", "domId": "p-det"}, {"id": "all", "type": "toggle", "label": "Name every motion", "group": "The map", "help": "Writes the names on the whole map, also the ones not played yet.", "default": false, "view": true, "domId": "p-all"}], "readouts": [{"id": "live-trace", "domId": "ro-live-trace", "rowId": "row-live-trace", "label": "trace of the present matrix", "key": "trace", "decimals": 0, "unit": ""}, {"id": "live-determinant", "domId": "ro-live-determinant", "rowId": "row-live-determinant", "label": "determinant of the present matrix", "key": "determinant", "decimals": 2, "unit": ""}, {"id": "live-kind", "domId": "ro-live-kind", "rowId": "row-live-kind", "label": "kind of motion this matrix gives", "key": "kind", "decimals": 0, "unit": ""}, {"id": "live-comeCloser", "domId": "ro-live-comeCloser", "rowId": "row-live-comeCloser", "label": "number of dots whose starting velocity brings them closer to the…", "key": "comeCloser", "decimals": 0, "unit": "dots"}, {"id": "live-inMiddle", "domId": "ro-live-inMiddle", "rowId": "row-live-inMiddle", "label": "number of dots that have reached the middle now", "key": "inMiddle", "decimals": 0, "unit": "dots"}], "buttons": [], "keys": {}, "canvases": [{"id": "main", "aspect": null}], "stage": [], "steps": [], "audit": null, "parts": [{"name": "velocity rule", "label": "the velocity rule", "what": "The equation saying that a dot's velocity is the matrix times the dot's position."}, {"name": "the matrix", "label": "the matrix", "what": "The two by two matrix of numbers that turns a dot's position into its velocity."}, {"name": "bottom row", "label": "the bottom row", "what": "The two matrix entries the sliders set: the left follows the determinant slider, the right follows the trace slider."}, {"name": "trace sum", "label": "the trace", "what": "The working and value of the trace, the sum of the two entries on the main diagonal."}, {"name": "determinant sum", "label": "the determinant", "what": "The working and value of the determinant: the main diagonal's product minus the other diagonal's product."}, {"name": "the plane", "label": "the plane", "what": "The x and y plane in which the dots move; a place on it is a dot's position."}, {"name": "the dots", "label": "the dots", "what": "The orange dots, each given its velocity by the matrix; a dot that travels beyond the plane's edge is hidden."}, {"name": "velocity arrows", "label": "the velocity arrows", "what": "Arrows shown before Play: each gives a dot's starting direction, and longer means faster within this picture."}, {"name": "the paths", "label": "the paths", "what": "The blue curves traced by the dots since Play; arrowheads at the end show the direction of travel."}, {"name": "the middle", "label": "the middle", "what": "The point where x and y are both zero; a dot exactly here has zero velocity."}, {"name": "what the dots do", "label": "what they do", "what": "The line that says in words how the dots moved, shown as a question mark until Play ends."}, {"name": "the map", "label": "the map", "what": "The map of matrices: trace goes across, determinant goes up, and each region is one kind of motion."}, {"name": "trace axis", "label": "the trace axis", "what": "The scale along the bottom of the map, giving the trace of a matrix."}, {"name": "determinant axis", "label": "the determinant axis", "what": "The scale up the left side of the map, giving the determinant of a matrix."}, {"name": "the curve", "label": "the curve", "what": "The parabola where trace squared equals four times the determinant, a border between kinds of motion."}, {"name": "trace zero line", "label": "the trace zero line", "what": "The upright line where the trace is zero and the determinant is positive; it has its own motion."}, {"name": "determinant zero line", "label": "the determinant zero line", "what": "The level line where the determinant is zero, the border between the upper and lower regions."}, {"name": "left region inside the curve", "label": "left inside the curve", "what": "The map region above the curve with negative trace; its motion is named once found or revealed."}, {"name": "right region inside the curve", "label": "right inside the curve", "what": "The map region above the curve with positive trace; its motion is named once found or revealed."}, {"name": "left region under the curve", "label": "left under the curve", "what": "The region between curve and determinant zero line with negative trace; its motion is named once found or revealed."}, {"name": "right region under the curve", "label": "right under the curve", "what": "The region between curve and determinant zero line with positive trace; its motion is named once found or revealed."}, {"name": "lower region", "label": "the lower region", "what": "The map region where the determinant is negative; its motion is named once found or revealed."}, {"name": "matrix point", "label": "this matrix's point", "what": "The orange point that marks the present matrix on the map by its trace and determinant."}, {"name": "color key", "label": "the color key", "what": "The key to the map's colors, blue for stable and grey for not stable, listed once on the map."}], "state": [{"key": "trace", "meaning": "trace of the present matrix", "unit": ""}, {"key": "determinant", "meaning": "determinant of the present matrix", "unit": ""}, {"key": "kind", "meaning": "kind of motion this matrix gives", "unit": ""}, {"key": "comeCloser", "meaning": "number of dots whose starting velocity brings them closer to the middle", "unit": "dots"}, {"key": "inMiddle", "meaning": "number of dots that have reached the middle now", "unit": "dots"}]};
 // ---- the look: white cards on a soft ground, in the control panel's own style ----
 const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
             blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
@@ -5548,7 +5548,11 @@ Kit.sim({
       const right = M + wT - 18, left = Math.min(M + (wT + GAP) / 2 + 18, right - 454), wt = 148, wd = right - left - wt - 12;
       sum(right - wd, wd, 'determinant', par(A[0]) + ' × ' + par(A[3]) + ' − ' + par(A[1]) + ' × ' + par(A[2]), num(D));
       sum(left, wt, 'trace', num(A[0]) + ' + ' + par(A[3]), num(T));
-      g.region('the matrix', { x: M, y: M, w: wT, h: TOP });
+      g.region('velocity rule', { x: M + 16, y: my - 32, w: x + wide('position', 15.5, 600) + 4 - (M + 16), h: 64 });
+      g.region('the matrix', { x: l - 3, y: my - 31, w: r - l + 6, h: 62 });
+      g.region('bottom row', { x: l + 7, y: my + 2, w: r - l - 14, h: 23 });
+      g.region('trace sum', { x: left, y: my - 32, w: wt, h: 64 });
+      g.region('determinant sum', { x: right - wd, y: my - 32, w: wd, h: 64 });
 
       // 2. the dots
       const y2 = M + TOP + GAP, h2 = H - M - y2, w2 = (wT - GAP) / 2; card(M, y2, w2, h2); title(2, 'The dots', M + 18, y2 + 28, still ? 'arrows show velocity' : '');
@@ -5578,7 +5582,16 @@ Kit.sim({
       const mark = (t, x, y, col, w) => { box(x - 12, y - 9, 24, 18, 5, 'rgba(255,255,255,.88)'); text(t, x, y + 1, 13, col, w, 'center'); };
       for (const v of [-2, 0, 2]) { mark(num(v), X([v, 0]), py1 - 10, C.mid, 600); mark(num(v), px0 + 16, Y([0, v]), C.mid, 600); }
       mark('x', px1 - 14, py1 - 10, C.ink, 700); mark('y', px0 + 16, py0 + 10, C.ink, 700);
-      c.restore(); g.region('the dots', { x: px0, y: py0, w: px1 - px0, h: py1 - py0 });
+      c.restore(); g.region('the plane', { x: px0, y: py0, w: px1 - px0, h: py1 - py0 });
+      // the box around some places of the plane, kept inside the card
+      const around = (pts, m) => { const xs = pts.map((v) => X(v)), ys = pts.map((v) => Y(v)), a = Math.max(px0, Math.min(...xs) - m), b = Math.min(px1, Math.max(...xs) + m), d = Math.max(py0, Math.min(...ys) - m), e = Math.min(py1, Math.max(...ys) + m); return { x: a, y: d, w: b - a, h: e - d }; };
+      const inView = (v) => X(v) > px0 && X(v) < px1 && Y(v) > py0 && Y(v) < py1, now = DOTS.map((v) => flow(A, timeAt(T, D, s.u), v)).filter(inView);
+      const speeds = DOTS.map((v) => [A[0] * v[0] + A[1] * v[1], A[2] * v[0] + A[3] * v[1]]), fastest = Math.max(...speeds.map((v) => Math.hypot(...v))) || 1;
+      const trail = DOTS.flatMap((v) => Array.from({ length: 81 }, (_, j) => flow(A, timeAt(T, D, (still ? 1 : s.u) * j / 80), v))).filter(inView);
+      g.region('the dots', now.length ? around(now, 8) : { x: px0, y: py0, w: px1 - px0, h: py1 - py0 });      // all escaped: the whole plane they left
+      g.region('velocity arrows', around([...DOTS, ...DOTS.map((v, i) => [v[0] + 1.15 * speeds[i][0] / fastest, v[1] + 1.15 * speeds[i][1] / fastest])], 7));
+      g.region('the paths', around(trail, 4));
+      g.region('the middle', { x: cx - 13, y: cy - 13, w: 26, h: 26 });
       const by = y2 + h2 - 52; box(M + 14, by, w2 - 28, 40, 12, C.track);
       const lw = text('What they do', M + 28, by + 21, 14, C.mid, 600); if (done) text(sayOf(T, D), M + 28 + lw + 16, by + 21, 17, C.ink, 700); else text('?', M + 28 + lw + 16, by + 21, 20, C.faint, 700);
       g.region('what the dots do', { x: M + 14, y: by, w: w2 - 28, h: 40 });
@@ -5615,10 +5628,24 @@ Kit.sim({
       const X3 = MX(T), Y3 = MY(D);
       c.beginPath(); c.arc(X3, Y3, uy < 35 ? 6.5 : 8, 0, 7); c.fillStyle = C.hot; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke();
       g.region('the map', { x: mx0, y: my0, w: mx1 - mx0, h: my1 - my0 });
+      g.region('trace axis', { x: mx0, y: my1 + 3, w: mx1 - mx0 + 2, h: 20 });
+      g.region('determinant axis', { x: x3 + 6, y: my0, w: mx0 - 4 - (x3 + 6), h: my1 - my0 });
+      g.region('the curve', { x: MX(-edge), y: my0, w: 2 * edge * ux, h: oy - my0 + 2 });
+      const wc = named('center') ? wide('Center', 14, 700) + 18 : 22;
+      g.region('trace zero line', { x: ox - wc / 2, y: my0, w: wc, h: oy - my0 });
+      g.region('determinant zero line', { x: mx0, y: oy - 6, w: mx1 - mx0, h: 12 });
+      // the four upper regions: the box holds the region's name and portrait, so that neighbors along the curve stay apart
+      g.region('left region inside the curve', { x: MX(-3.4), y: my0, w: 3.4 * ux, h: MY(2.2) - my0 });
+      g.region('right region inside the curve', { x: ox, y: my0, w: 3.4 * ux, h: MY(2.2) - my0 });
+      g.region('left region under the curve', { x: mx0, y: MY(2.8), w: MX(-2.65) - mx0, h: oy - MY(2.8) });
+      g.region('right region under the curve', { x: MX(2.65), y: MY(2.8), w: mx1 - MX(2.65), h: oy - MY(2.8) });
+      g.region('lower region', { x: mx0, y: oy, w: mx1 - mx0, h: my1 - oy });
+      g.region('matrix point', { x: X3 - 11, y: Y3 - 11, w: 22, h: 22 });
       const yk = y2 + h2 - 21, seen = Object.keys(s.found); let xk = mx0;                    // the key: a color is listed once it is on the map
       const key = (t, fill, line) => { box(xk, yk - 8, 18, 14, 4, fill, line, 1.5); xk += 25; xk += text(t, xk, yk, 14, C.ink, 600) + 16; };
       if (p.all || seen.some((k) => k.startsWith('stable'))) key('stable: all end in the middle', '#d6e1ff', C.blue);
       if (p.all || seen.some((k) => !k.startsWith('stable'))) key('not stable', '#e6ebf3', GREY);
+      g.region('color key', { x: mx0 - 3, y: yk - 12, w: (xk > mx0 ? xk - 16 - mx0 : 25 + wide('stable: all end in the middle', 14, 600)) + 6, h: 22 });
       c.restore();
     },
   },
@@ -7330,5 +7357,6 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>#panel-readouts{display:none !important}</style>
+<div id="tutor-values" hidden><span id="ro-live-trace">—</span><span id="ro-live-determinant">—</span><span id="ro-live-kind">—</span><span id="ro-live-comeCloser">—</span><span id="ro-live-inMiddle">—</span></div>
 </body>
 </html>

@@ -5452,7 +5452,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Lagrange's Theorem","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"n","type":"slider","label":"Hours on the clock","min":12,"max":24,"step":1,"default":12,"decimals":0,"unit":"","help":"Sets how many hours the clock has, counted from 0.","quantity":"Hours on the clock","domId":"p-n"},{"id":"jump","type":"slider","label":"Hours in one jump","min":1,"max":11,"step":1,"default":8,"decimals":0,"unit":"","help":"Sets how many hours forward each jump goes.","quantity":"Hours in one jump","domId":"p-jump"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title": "Lagrange's Theorem", "time": {"mode": "continuous", "timeless": false, "autoplay": false, "onParamChange": "keep"}, "params": [{"id": "n", "type": "slider", "label": "Hours on the clock", "min": 12, "max": 24, "step": 1, "default": 12, "decimals": 0, "unit": "", "help": "Sets how many hours the clock has, counted from 0.", "quantity": "Hours on the clock", "domId": "p-n"}, {"id": "jump", "type": "slider", "label": "Hours in one jump", "min": 1, "max": 11, "step": 1, "default": 8, "decimals": 0, "unit": "", "help": "Sets how many hours forward each jump goes.", "quantity": "Hours in one jump", "domId": "p-jump"}], "readouts": [{"id": "live-hours", "domId": "ro-live-hours", "rowId": "row-live-hours", "label": "hours on the clock, the group's size", "key": "hours", "decimals": 0, "unit": "hours"}, {"id": "live-size", "domId": "ro-live-size", "rowId": "row-live-size", "label": "hours on each loop, the subgroup's size", "key": "size", "decimals": 0, "unit": "hours"}, {"id": "live-loops", "domId": "ro-live-loops", "rowId": "row-live-loops", "label": "loops needed to use every hour, counting the subgroup", "key": "loops", "decimals": 0, "unit": "loops"}, {"id": "live-used", "domId": "ro-live-used", "rowId": "row-live-used", "label": "hours already on a loop so far", "key": "used", "decimals": 0, "unit": "hours"}], "buttons": [], "keys": {}, "canvases": [{"id": "main", "aspect": null}], "stage": [], "steps": [], "audit": null, "parts": [{"name": "the clock", "label": "the clock", "what": "The group: hours counted from 0, where adding past the last hour wraps round to 0."}, {"name": "message under the title", "label": "the message", "what": "A short line saying what is happening on the clock at this moment."}, {"name": "loop from 0", "label": "the subgroup loop", "what": "The hours reached from 0 by equal jumps, joined by arrows; these hours form the subgroup."}, {"name": "loop from 1", "label": "the loop from 1", "what": "If the subgroup leaves hours unused: the hours reached by the same jumps started at 1, which form a coset."}, {"name": "newest loop", "label": "the newest loop", "what": "The loop being made now, or the last one made once every hour is used."}, {"name": "closing jump arrow", "label": "the closing jump", "what": "The straight arrow of the jump that lands back on 0 and closes the loop from 0."}, {"name": "jump arc", "label": "the jump arc", "what": "The middle of the curved arrow outside the clock, which sweeps forward over the hours of one jump."}, {"name": "jump arc arrowhead", "label": "the jump arc's tip", "what": "The tip of the curved arrow outside the clock, at the hour where the jump lands."}, {"name": "jump size", "label": "the jump size", "what": "The number beside the curved arrow: how many hours forward each jump goes."}, {"name": "first jump arrow", "label": "the first jump", "what": "The straight arrow from hour 0 to the hour that one jump reaches."}, {"name": "hour 0", "label": "hour zero", "what": "The hour where the first loop starts; adding it to any hour changes nothing."}, {"name": "hour reached now", "label": "the hour reached", "what": "The hour where the jumping has got to on the newest loop."}, {"name": "hours on each loop", "label": "the list of loops", "what": "The card listing the hours of each loop, one row for each loop."}, {"name": "subgroup row", "label": "the subgroup row", "what": "The hours on the loop from 0, in the order the jumps reach them."}, {"name": "subgroup sum", "label": "the subgroup sum", "what": "Two hours of the subgroup added, to test whether the answer is on the same loop."}, {"name": "other coset rows", "label": "the other cosets", "what": "The rows for loops started at other hours, if the subgroup leaves any hours unused."}, {"name": "other coset sum", "label": "the coset sum", "what": "If the subgroup leaves hours unused: two hours of the loop from 1 added, to see where the answer lands."}, {"name": "newest row", "label": "the newest row", "what": "The hours of the newest loop, listed in the order the jumps reach them."}, {"name": "the count", "label": "the count", "what": "The card that multiplies the hours on each loop by the loops to give the clock's hours."}, {"name": "size of each loop", "label": "hours on each loop", "what": "The number of hours on one loop, which is also the size of the subgroup."}, {"name": "number of loops", "label": "number of loops", "what": "How many separate loops, counting the subgroup, it takes to use every hour."}, {"name": "size of the group", "label": "hours on the clock", "what": "The number of hours on the whole clock, which is the size of the group."}, {"name": "theorem sentence", "label": "Lagrange's theorem", "what": "The conclusion in words: how the subgroup's size is related to the group's size."}], "state": [{"key": "hours", "meaning": "hours on the clock, the group's size", "unit": "hours"}, {"key": "size", "meaning": "hours on each loop, the subgroup's size", "unit": "hours"}, {"key": "loops", "meaning": "loops needed to use every hour, counting the subgroup", "unit": "loops"}, {"key": "used", "meaning": "hours already on a loop so far", "unit": "hours"}]};
 // ---- the look: white cards on a soft ground, in the control panel's own style ----
 const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
             blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
@@ -5550,6 +5550,22 @@ Kit.sim({
         text(h, x, y + 1, Math.max(13, dot * 0.8), L ? L.ink : C.ink, 700, 'center');
       }
       g.region('the clock', { x: cx - full, y: cy - full, w: 2 * full, h: 2 * full });
+      const around = (pts, pad) => { const xs = pts.map((v) => v[0]), ys = pts.map((v) => v[1]), l = Math.min(...xs) - pad, u = Math.min(...ys) - pad; return { x: l, y: u, w: Math.max(...xs) + pad - l, h: Math.max(...ys) + pad - u }; };
+      const last = q.done ? R.loops - 1 : q.k, loopBox = (k) => around(Array.from({ length: size }, (_, j) => at(k + j * jump)), dot + 3);
+      const from = q.k >= 0 && q.made < size ? q.k + q.made * jump : q.full < R.loops ? q.full : 0, onArc = (h, d) => [cx + Math.cos(ang(h)) * d, cy + Math.sin(ang(h)) * d], [px, py] = onArc(from + jump / 2, ra + 19);
+      const [ax, ay] = at(0), [ex, ey] = at(jump), al = Math.hypot(ex - ax, ey - ay), ix = (ex - ax) / al * dot, iy = (ey - ay) / al * dot;
+      g.region('message under the title', { x: M + 48, y: M + 43, w: Math.min(392, lw - 60), h: 24 });
+      g.region('loop from 0', loopBox(0));
+      g.region('loop from 1', loopBox(1));
+      g.region('newest loop', loopBox(last));
+      const [zx, zy] = at(-jump), jx = (ax - zx) / al * dot, jy = (ay - zy) / al * dot, bit = Math.min(jump / 2, 0.07 * n / (2 * Math.PI));       // bit: half the stretch of the arc that is boxed; a box around a long arc would cover the clock
+      g.region('closing jump arrow', around([[zx + jx, zy + jy], [ax - jx, ay - jy]], 7));
+      g.region('jump arc', around([-1, 0, 1].map((e) => onArc(from + jump / 2 + e * bit, ra)), 5));
+      g.region('jump arc arrowhead', around([onArc(from + jump, ra), onArc(from + jump - 12 / ra * n / (2 * Math.PI), ra)], 9));
+      g.region('jump size', { x: px - 18, y: py - 13, w: 36, h: 24 });
+      g.region('first jump arrow', around([[ax + ix, ay + iy], [ex - ix, ey - iy]], 7));
+      g.region('hour 0', around([at(0)], dot + 3));
+      g.region('hour reached now', around([at(last + q.made * jump)], dot + 3));
       // 2. the hours on each loop, one box for each loop
       const x2 = M + lw + GAP, h2 = hh - GAP - LOW; card(x2, M, rw, h2); title(2, 'Hours on each loop', x2 + 18, M + 29);
       const lines = Math.ceil(size / 12), NAME = 30, top = M + 50, room = h2 - 50 - 12 - NAME * (R.loops > 1 ? 2 : 1), cols = room / (R.loops * lines) < 29 && size < 7 ? 2 : 1, deep = Math.ceil((R.loops - 1) / cols);
@@ -5572,6 +5588,16 @@ Kit.sim({
         if (open && (hs.length < size || ask)) { const [x, v] = spot(hs.length); text('?', x, v + 1, 17, C.faint, 700, 'center'); }
       }
       g.region('hours on each loop', { x: x2, y: M, w: rw, h: h2 });
+      const rowBox = (k) => {
+        const col = k ? Math.floor((k - 1) / deep) : 0, line = k ? 1 + (k - 1) % deep : 0, open = k === q.k && q.made < size, m = k === q.k ? Math.min(size, q.made + 1) : size, some = m + (open && (m < size || k === 0) ? 1 : 0);
+        return { x: bx + col * (wide / 2 + 6), y: top + NAME + line * lines * rowH + (k ? NAME : 0), w: 8 + cell * Math.min(12, some), h: Math.ceil(some / 12) * rowH };
+      };
+      const under = Math.min(top + 2 * NAME + lines * rowH, M + h2 - 12 - rowH), across = deep ? Math.ceil((R.loops - 1) / deep) : 1;       // where the other cosets are, or would be
+      g.region('subgroup row', rowBox(0));
+      g.region('subgroup sum', { x: bx - 4, y: top + 1, w: 342, h: 24 });
+      g.region('other coset rows', { x: bx, y: under, w: (across - 1) * (wide / 2 + 6) + 8 + cell * Math.min(12, size), h: deep ? deep * lines * rowH : rowH });
+      g.region('other coset sum', { x: bx - 4, y: under - 27, w: 330, h: 24 });
+      g.region('newest row', rowBox(last));
       // 3. the count
       const y3 = M + h2 + GAP; card(x2, y3, rw, LOW); title(3, q.done ? 'Lagrange’s theorem' : 'Count the hours', x2 + 18, y3 + 28);
       const sg = 30, bw = (rw - 36 - 2 * sg) / 3, by = y3 + 48, bh = 46;
@@ -5581,6 +5607,8 @@ Kit.sim({
       });
       if (q.done) text('The subgroup’s size divides the group’s size.', x2 + 18, y3 + LOW - 26, 14, C.ink, 600);
       g.region('the count', { x: x2, y: y3, w: rw, h: LOW });
+      ['size of each loop', 'number of loops', 'size of the group'].forEach((name, j) => g.region(name, { x: x2 + 18 + j * (bw + sg), y: by, w: bw, h: bh + 24 }));
+      g.region('theorem sentence', { x: x2 + 14, y: y3 + LOW - 38, w: 306, h: 24 });
       c.restore();
     },
   },
@@ -7286,5 +7314,6 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>#panel-readouts{display:none !important}</style>
+<div id="tutor-values" hidden><span id="ro-live-hours">—</span><span id="ro-live-size">—</span><span id="ro-live-loops">—</span><span id="ro-live-used">—</span></div>
 </body>
 </html>

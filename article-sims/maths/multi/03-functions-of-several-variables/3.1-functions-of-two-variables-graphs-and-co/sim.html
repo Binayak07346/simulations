@@ -5452,7 +5452,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Contour Maps","time":{"mode":"continuous","timeless":false,"autoplay":false,"onParamChange":"keep"},"params":[{"id":"k","type":"slider","label":"Steepness of right side","min":1,"max":4,"step":0.1,"default":2,"decimals":1,"unit":"× left side","group":"The hill","help":"Sets how many times steeper the right side is than the left side.","quantity":"Steepness of right side","domId":"p-k"},{"id":"h","type":"slider","label":"Height","min":250,"max":600,"step":50,"default":500,"decimals":0,"unit":" m","group":"The hill","help":"Height of the top, measured from the foot.","quantity":"Height","domId":"p-h"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title": "Contour Maps", "time": {"mode": "continuous", "timeless": false, "autoplay": false, "onParamChange": "keep"}, "params": [{"id": "k", "type": "slider", "label": "Steepness of right side", "min": 1, "max": 4, "step": 0.1, "default": 2, "decimals": 1, "unit": "× left side", "group": "The hill", "help": "Sets how many times steeper the right side is than the left side.", "quantity": "Steepness of right side", "domId": "p-k"}, {"id": "h", "type": "slider", "label": "Height", "min": 250, "max": 600, "step": 50, "default": 500, "decimals": 0, "unit": " m", "group": "The hill", "help": "Height of the top, measured from the foot.", "quantity": "Height", "domId": "p-h"}], "readouts": [{"id": "live-left", "domId": "ro-live-left", "rowId": "row-live-left", "label": "distance between neighbouring contours on the left side", "key": "left", "decimals": 0, "unit": "m"}, {"id": "live-right", "domId": "ro-live-right", "rowId": "row-live-right", "label": "distance between neighbouring contours on the right side", "key": "right", "decimals": 1, "unit": "m"}, {"id": "live-cuts", "domId": "ro-live-cuts", "rowId": "row-live-cuts", "label": "number of cuts the whole hill needs, counting the one at height 0", "key": "cuts", "decimals": 0, "unit": ""}, {"id": "live-onMap", "domId": "ro-live-onMap", "rowId": "row-live-onMap", "label": "number of cuts that have landed on the map so far", "key": "onMap", "decimals": 0, "unit": ""}], "buttons": [], "keys": {}, "canvases": [{"id": "main", "aspect": null}], "stage": [], "steps": [], "audit": null, "parts": [{"name": "the hill", "label": "the hill", "what": "A cone-shaped hill seen from the side and slightly above; it is the real ground that the map describes."}, {"name": "left side of the hill", "label": "left side", "what": "The hill's left slope; its foot always stays the same distance from the point under the top."}, {"name": "right side of the hill", "label": "right side", "what": "The hill's right slope; the steepness control says how many times as steep as the left it is."}, {"name": "top of the hill", "label": "the top", "what": "The hill's highest point, a single point whose level on the scale is the height of the hill."}, {"name": "height scale", "label": "height scale", "what": "The upright scale in metres that shows how high each level of the hill is above its foot."}, {"name": "one step of height", "label": "one step up", "what": "The part of the scale from 0 to 100 m: the equal climb between any two neighbouring cuts."}, {"name": "level lines", "label": "level lines", "what": "Horizontal lines, one for each cut, joining a height on the scale to the same height on the hill."}, {"name": "cutting plane", "label": "cutting plane", "what": "The orange level sheet that rises through the hill and slices it at one height at a time."}, {"name": "cuts on the hill", "label": "cuts on the hill", "what": "The curves around the hill where it is sliced; every point on one curve has the same height."}, {"name": "newest cut on the hill", "label": "newest cut", "what": "The single curve around the hill at the height being cut now, or at the latest height cut."}, {"name": "falling cut", "label": "falling cut", "what": "A flat copy of the newest cut, which drops from the hill to the paper without changing size."}, {"name": "path of the fall", "label": "path of the fall", "what": "The space straight below the newest cut, through which its copy falls from the hill to the paper."}, {"name": "the contour map", "label": "the map", "what": "The flat sheet of paper below the hill, where the cuts land and together make the contour map."}, {"name": "contour curves", "label": "contours", "what": "The curves on the paper, called contours; each one joins places on the hill of equal height."}, {"name": "curves on the left", "label": "left contours", "what": "The left half of the contours; their spacing shows how steep the left side of the hill is."}, {"name": "curves on the right", "label": "right contours", "what": "The right half of the contours; their spacing shows how steep the right side of the hill is."}, {"name": "heights on the map", "label": "contour heights", "what": "The numbers beside the contours; each is the height in metres of the cut that made that curve."}, {"name": "left dashed lines", "label": "left dashed lines", "what": "Two vertical lines carrying the lowest two cuts on the left side straight down to the map's edge."}, {"name": "right dashed lines", "label": "right dashed lines", "what": "Two vertical lines carrying the lowest two cuts on the right side straight down to the map's edge."}, {"name": "left distance", "label": "left distance", "what": "The bracket and number for the level distance between neighbouring contours on the left side, in metres."}, {"name": "right distance", "label": "right distance", "what": "The bracket and number for the level distance between neighbouring contours on the right side, in metres."}, {"name": "distance between curves", "label": "both distances", "what": "The left and right contour distances side by side, for comparing how steep the two sides are."}], "state": [{"key": "left", "meaning": "distance between neighbouring contours on the left side", "unit": "m"}, {"key": "right", "meaning": "distance between neighbouring contours on the right side", "unit": "m"}, {"key": "cuts", "meaning": "number of cuts the whole hill needs, counting the one at height 0", "unit": ""}, {"key": "onMap", "meaning": "number of cuts that have landed on the map so far", "unit": ""}]};
 // ---- the look: white cards on a soft ground, in the control panel's own style ----
 const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
             blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
@@ -5522,12 +5522,20 @@ Kit.sim({
       const onHill = (z, col, lw) => { c.beginPath(); facets.forEach((f) => { go(f.j, at(z), z, hy, true); go(f.j + 1, at(z), z, hy); }); c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt'; };
       const plate = (z, o, sx, sd) => { c.beginPath(); [[-sx, -sd], [sx, -sd], [sx, sd], [-sx, sd]].forEach(([x, y]) => c.lineTo(X(x, y), Y(y, z, o))); c.closePath(); };
       const drop = (z, col, end) => { const f = at(z); c.setLineDash([4, 5]); c.strokeStyle = col; c.lineWidth = 1.4; c.beginPath(); for (const x of [-LEFT * f, R * f]) { c.moveTo(X(x), Y(0, z, hy)); c.lineTo(X(x), end); } c.stroke(); c.setLineDash([]); };
+      // boxes for the named parts: around points, a flat cut, the visible front of a cut on the hill; now: the cut being made, or the last one made
+      const around = (pts, m) => { const xs = pts.map((v) => v[0]), ys = pts.map((v) => v[1]), x = Math.min(...xs) - m, y = Math.min(...ys) - m; return { x, y, w: Math.max(...xs) + m - x, h: Math.max(...ys) + m - y }; };
+      const flat = (z, o) => rim.map(([x, y]) => [X(x * at(z), y * at(z)), Y(y * at(z), 0, o)]), front = (z) => { const all = flat(z, Y(0, z, hy)); return facets.flatMap((f) => [all[f.j], all[(f.j + 1) % N]]); };
+      const last = (n - 1) * STEP, now = (s.done ? n - 1 : Math.max(0, i)) * STEP;
       c.save(); c.lineJoin = 'round'; g.rect(0, 0, W, H, { fill: C.ground }); card(M, M, cw, ch);
       title(1, (live || s.done ? 'Hill cut' : 'Hill, to cut') + ' every 100 m of height', M + 18, M + 29);
       // the sheet of paper, lying flat below the hill
       c.save(); c.shadowColor = 'rgba(31,56,110,.22)'; c.shadowBlur = 18; c.shadowOffsetY = 7; plate(0, sy, SHX, SHY); c.fillStyle = '#fff'; c.fill(); c.restore(); plate(0, sy, SHX, SHY); c.strokeStyle = '#cfdaea'; c.lineWidth = 1.2; c.stroke();
       const yb = Y(-SHY, 0, sy); for (let j = 0; j < landed; j++) { ring(j * STEP, sy); c.strokeStyle = C.blue; c.lineWidth = 2.2; c.stroke(); }
-      g.region('the contour map', { x: X(-SHX), y: Y(SHY, 0, sy), w: 2 * SHX * u, h: 2 * SHY * SD * u });
+      g.region('the contour map', around([[X(-SHX, -SHY), Y(-SHY, 0, sy)], [X(SHX, -SHY), Y(SHY, 0, sy)]], 1));
+      const curves = around(flat(0, sy), 2);
+      g.region('contour curves', curves);
+      g.region('curves on the left', { x: curves.x, y: curves.y, w: cx - curves.x, h: curves.h });
+      g.region('curves on the right', { x: cx, y: curves.y, w: curves.x + curves.w - cx, h: curves.h });
       const rx = X(-AXIS), levels = (j0, j1, hot) => { for (let j = j0; j < j1; j++) { const z = j * STEP; c.strokeStyle = hot ? C.hot : '#cbd3e0'; c.lineWidth = hot ? 1.8 : 1; c.beginPath(); c.moveTo(rx, Y(0, z, hy)); c.lineTo(X(-LEFT * at(z)), Y(0, z, hy)); c.stroke(); } };
       levels(landed, n);                                                             // cuts still to come: their level lines stop behind the hill
       // the hill, with the cutting plane through it
@@ -5537,28 +5545,45 @@ Kit.sim({
         c.globalAlpha = plane; plate(zc, hy, SHX - 25, DEEP + 20); c.fillStyle = 'rgba(255,160,102,.26)'; c.fill(); c.strokeStyle = 'rgba(242,98,46,.6)'; c.lineWidth = 1.4; c.stroke(); c.globalAlpha = 1; slab(zc, h);
       } else { slab(0, h); for (let j = 0; j < landed; j++) onHill(j * STEP, C.blue, 2); }
       if (live && q >= RISE * 0.9) onHill(i * STEP, C.hot, 3.5);
-      g.region('the hill', { x: X(-LEFT), y: Y(0, h, hy), w: (LEFT + R) * u, h: h * CD * u + DEEP * SD * u });
+      const hill = around([...front(0), [cx, Y(0, h, hy)]], 2), zp = live ? zc : now;
+      g.region('the hill', hill);
+      g.region('left side of the hill', { x: hill.x, y: hill.y, w: cx - hill.x, h: hill.h });
+      g.region('right side of the hill', { x: cx, y: hill.y, w: hill.x + hill.w - cx, h: hill.h });
+      g.region('top of the hill', { x: cx - 12, y: Y(0, h, hy) - 6, w: 24, h: 20 });
+      g.region('cuts on the hill', around([...front(0), ...front(last)], 2));
+      g.region('newest cut on the hill', around(front(now), 3));
+      g.region('cutting plane', around([[X(25 - SHX, -DEEP - 20), Y(-DEEP - 20, zp, hy)], [X(SHX - 25, -DEEP - 20), Y(DEEP + 20, zp, hy)]], 1));
       if (s.done) for (const z of [0, STEP]) drop(z, 'rgba(15,31,61,.5)', yb + 5);   // one step followed from the hill down to its distance on the map
+      [['left dashed lines', -LEFT], ['right dashed lines', R]].forEach(([name, x]) => g.region(name, around([[X(x), Y(0, 0, hy)], [X(x * at(STEP)), Y(0, STEP, hy)], [X(x), yb + 5]], 3)));
       title(2, 'Map', M + 18, Y(SHY, 0, sy) - 11);
       for (let j = 0; j < landed; j++) text(j * STEP, X(-LEFT * at(j * STEP)) - 7, sy + 1, 13.5, C.blue, 700, 'right');   // each height beside its curve
+      g.region('heights on the map', { x: X(-LEFT) - 18, y: sy - 9, w: X(-LEFT * at(last)) - X(-LEFT) + 13, h: 20 });
       // the height scale, with a level line from each mark to the hill
       levels(0, landed); if (live && q >= RISE) levels(i, i + 1, true);
       c.lineWidth = 1.5; c.strokeStyle = C.faint; c.lineWidth = 1.5; c.beginPath(); c.moveTo(rx, Y(0, 0, hy)); c.lineTo(rx, Y(0, HMAX, hy)); c.stroke();
       for (let z = 0; z <= HMAX; z += STEP) { const y = Y(0, z, hy), hot = live && z === i * STEP && q >= RISE; c.strokeStyle = C.faint; c.beginPath(); c.moveTo(rx - 5, y); c.lineTo(rx, y); c.stroke(); text(z, rx - 9, y + 1, 13.5, hot ? C.hot : C.mid, hot ? 700 : 600, 'right'); }
       text('height (m)', rx + 12, Y(0, HMAX, hy) + 1, 13.5, C.ink, 600);
+      g.region('height scale', { x: rx - 38, y: Y(0, HMAX, hy) - 9, w: 42, h: HMAX * CD * u + 18 });
+      g.region('one step of height', { x: rx - 38, y: Y(0, STEP, hy) - 9, w: 42, h: STEP * CD * u + 18 });
+      g.region('level lines', around([[rx, Y(0, 0, hy)], [X(-LEFT * at(last)), Y(0, last, hy)]], 2));
       // the cut, falling straight down
       if (live && q >= RISE + HOLD) {
         const z = i * STEP, y0 = Y(0, z, hy), yy = y0 + (sy - y0) * ease((q - RISE - HOLD) / FALL);
         c.beginPath(); for (let j = N / 2; j <= N; j++) go(j, at(z), z, hy, j === N / 2); for (let j = N; j >= N / 2; j--) go(j, at(z), 0, yy); c.closePath(); c.fillStyle = 'rgba(255,140,80,.24)'; c.fill();   // the path it has fallen
         drop(z, 'rgba(242,98,46,.85)', yy); ring(z, yy); c.strokeStyle = C.hot; c.lineWidth = 3; c.stroke();
       }
+      const from = Y(0, now, hy), fallen = s.done ? 1 : live ? ease((q - RISE - HOLD) / FALL) : 0;
+      g.region('falling cut', around(flat(now, from + (sy - from) * fallen), 3));
+      g.region('path of the fall', around([...flat(now, from), ...flat(now, sy)], 2));
       // what the map shows: the distance from one curve to the next, on each side
       [[-1, LEFT], [1, R]].forEach(([d, run]) => {
         const a = X(d * run), b = X(d * run * at(STEP)), y = yb + 11;
         if (s.done) { c.strokeStyle = C.ink; c.lineWidth = 1.6; c.beginPath(); c.moveTo(a, y - 5); c.lineTo(a, y + 5); c.moveTo(a, y); c.lineTo(b, y); c.moveTo(b, y - 5); c.lineTo(b, y + 5); c.stroke(); }
         text((d < 0 ? 'Left' : 'Right') + ' side: contours ' + (s.done ? Math.round(run * STEP / h) : '?') + ' m apart', clamp((a + b) / 2, M + 130, W - M - 160), yb + 30, 15, s.done ? C.ink : C.mid, 700, 'center');
+        const mid = clamp((a + b) / 2, M + 130, W - M - 160); g.region(d < 0 ? 'left distance' : 'right distance', around([[mid - 116, yb + 21], [mid + 116, yb + 39], [a, y - 5], [b, y + 5]], 1));
       });
-      g.region('distance between curves', { x: X(-LEFT), y: yb, w: (LEFT + R) * u, h: 40 });
+      const midOf = (x) => clamp((X(x) + X(x * at(STEP))) / 2, M + 130, W - M - 160);
+      g.region('distance between curves', around([[midOf(-LEFT) - 116, yb + 6], [midOf(R) + 116, yb + 39], [X(R), yb + 16]], 1));
       c.restore();
     },
   },
@@ -7264,5 +7289,6 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.upper-menu,header.sim-header,header.top-bar-app,div.header,body > header) :is(#ask-euler,.ask-euler) .ask-euler-icon{color:#4169e1 !important;background:none !important;-webkit-text-fill-color:#4169e1 !important;}
 }</style>
 <style>#panel-readouts{display:none !important}</style>
+<div id="tutor-values" hidden><span id="ro-live-left">—</span><span id="ro-live-right">—</span><span id="ro-live-cuts">—</span><span id="ro-live-onMap">—</span></div>
 </body>
 </html>

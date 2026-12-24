@@ -5455,7 +5455,7 @@ window.Kit = (function () {
 </script>
 <script id="sim-ops"></script>
 <script>/* v2 sim sim — manifest compiled by pipeline/v2/compile.mjs; physics + painters by the build model. */
-window.__SIM_MANIFEST = {"title":"Gradient of a Function","time":{"mode":"continuous","timeless":false,"autoplay":true,"onParamChange":"play"},"params":[{"id":"point","type":"segmented","label":"Where you stand","options":[{"value":"steep","label":"Steep side"},{"value":"gentle","label":"Gentle side"},{"value":"top","label":"Top"}],"default":"steep","group":"On the hill","help":"Moves you to a steep side, a gentle side or the top of the hill.","domId":"p-point"},{"id":"dir","type":"slider","label":"Direction you face","quantity":"Direction you face","min":0,"max":360,"step":1,"default":270,"decimals":0,"unit":"°","group":"On the hill","help":"Turns you on the spot, counterclockwise from the dashed line (0°).","domId":"p-dir"},{"id":"grad","type":"toggle","label":"Show gradient","default":false,"view":true,"group":"The gradient","help":"Shows the steepest way up and the slope that way.","domId":"p-grad"}],"readouts":[],"buttons":[],"keys":{},"canvases":[{"id":"main","aspect":null}],"stage":[],"steps":[],"audit":null};
+window.__SIM_MANIFEST = {"title": "Gradient of a Function", "time": {"mode": "continuous", "timeless": false, "autoplay": true, "onParamChange": "play"}, "params": [{"id": "point", "type": "segmented", "label": "Where you stand", "options": [{"value": "steep", "label": "Steep side"}, {"value": "gentle", "label": "Gentle side"}, {"value": "top", "label": "Top"}], "default": "steep", "group": "On the hill", "help": "Moves you to a steep side, a gentle side or the top of the hill.", "domId": "p-point"}, {"id": "dir", "type": "slider", "label": "Direction you face", "quantity": "Direction you face", "min": 0, "max": 360, "step": 1, "default": 270, "decimals": 0, "unit": "°", "group": "On the hill", "help": "Turns you on the spot, counterclockwise from the dashed line (0°).", "domId": "p-dir"}, {"id": "grad", "type": "toggle", "label": "Show gradient", "default": false, "view": true, "group": "The gradient", "help": "Shows the steepest way up and the slope that way.", "domId": "p-grad"}], "readouts": [{"id": "live-direction", "domId": "ro-live-direction", "rowId": "row-live-direction", "label": "direction you face, counterclockwise from east", "key": "direction", "decimals": 0, "unit": "°"}, {"id": "live-height", "domId": "ro-live-height", "rowId": "row-live-height", "label": "height of the hill where you stand", "key": "height", "decimals": 2, "unit": ""}, {"id": "live-slope", "domId": "ro-live-slope", "rowId": "row-live-slope", "label": "slope in the direction you face, negative when downhill", "key": "slope", "decimals": 2, "unit": ""}, {"id": "live-steepest", "domId": "ro-live-steepest", "rowId": "row-live-steepest", "label": "slope in the steepest direction, the length of the gradient", "key": "steepest", "decimals": 2, "unit": ""}], "buttons": [], "keys": {}, "canvases": [{"id": "main", "aspect": null}], "stage": [], "steps": [], "audit": null, "parts": [{"name": "the hill", "label": "the hill", "what": "The green surface; its height above each point of the ground is the value of the function there."}, {"name": "top of the hill", "label": "top of the hill", "what": "The highest point of the hill, where the function has its largest value."}, {"name": "lines of equal height", "label": "lines of equal height", "what": "White lines on the hill; every point on one line is at the same height."}, {"name": "line of equal height at your feet", "label": "line at your feet", "what": "All the places as high as your feet; a white line is drawn there only on the Steep side."}, {"name": "key to the white lines", "label": "key", "what": "The key saying that the white lines on the hill join points of equal height."}, {"name": "you on the hill", "label": "you", "what": "The person standing on the hill; the feet mark the point where the slopes are measured."}, {"name": "the way you face", "label": "the way you face", "what": "The orange arrow at your feet; it shows the direction you face, not how steep it is."}, {"name": "zero direction", "label": "zero direction", "what": "The dashed line where directions start: 0° is east, and angles grow counterclockwise seen from above."}, {"name": "gradient arrow", "label": "gradient arrow", "what": "Blue arrow pointing the steepest way up, its length standing for that slope; at the top there is none."}, {"name": "slope the way you face", "label": "slope card", "what": "The card showing the ground at your feet from the side, along the direction you face."}, {"name": "slope number", "label": "slope", "what": "The slope in the direction you face: height gained for 1 forward, negative when you go down."}, {"name": "uphill or downhill", "label": "uphill or downhill", "what": "The word saying whether the ground rises, falls or stays level in the direction you face."}, {"name": "the ramp", "label": "the ramp", "what": "The orange arrow seen from the side; its tilt is the slope in the direction you face."}, {"name": "one step forward", "label": "1 forward", "what": "The dashed level line: a distance of 1 forward, measured horizontally in the direction you face."}, {"name": "height gained or lost", "label": "height change", "what": "The dashed upright line: how far the ramp goes up or down over 1 forward."}, {"name": "the gradient", "label": "gradient card", "what": "The card for the gradient at your point: its direction and its slope; at the top it has no direction."}, {"name": "steepest way up", "label": "steepest way up", "what": "The gradient's direction as an angle from the 0° line, or none at the top; hidden until shown."}, {"name": "slope the steepest way", "label": "slope that way", "what": "The slope in the steepest direction, which is the gradient's length; hidden until the gradient is shown."}], "state": [{"key": "direction", "meaning": "direction you face, counterclockwise from east", "unit": "°"}, {"key": "height", "meaning": "height of the hill where you stand", "unit": ""}, {"key": "slope", "meaning": "slope in the direction you face, negative when downhill", "unit": ""}, {"key": "steepest", "meaning": "slope in the steepest direction, the length of the gradient", "unit": ""}]};
 // ---- the look: white cards on a soft ground, in the control panel's own style ----
 const C = { ground: '#f1f5fb', card: '#ffffff', line: '#e3eaf4', ink: '#0f1f3d', mid: '#5a6b86', faint: '#a9b6ca', track: '#f0f4fa',
             blue: '#2f5bea', blueLo: '#86a4fb', tint: '#e8eeff', hot: '#f2622e', hotLo: '#ffa066', hotTint: '#fff0e8' };
@@ -5506,6 +5506,8 @@ for (let i = 0; i < RINGS; i++) for (let j = 0; j < SPOKES; j++) {
   MESH.push({ d: mid[0] * CA + mid[1] * SA, c: 'rgb(' + mix(88, 206) + ',' + mix(140, 232) + ',' + mix(112, 196) + ')', v: [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)].map(([x, y]) => flat(x, y, f(x, y))) });
 }
 MESH.sort((a, b) => a.d - b.d);
+// the box around some points, for g.region
+const around = (pts, pad = 0) => { const X = pts.map((q) => q[0]), Y = pts.map((q) => q[1]), x = Math.min(...X) - pad, y = Math.min(...Y) - pad; return { x, y, w: Math.max(...X) + pad - x, h: Math.max(...Y) + pad - y }; };
 Kit.sim({
   state(p) { return { shown: goalOf(p) }; },
   advance(s, p, dt) { const goal = goalOf(p), gap = goal - s.shown; if (gap) { const v = Math.max(40, Math.abs(gap) * 5) * dt * 2; s.shown = Math.abs(gap) <= v ? goal : s.shown + Math.sign(gap) * v; } },
@@ -5551,7 +5553,27 @@ Kit.sim({
       man('#fff', 5); man(C.ink, 0); c.restore();
       if (gr) { tag('gradient', gr.e[0] + gr.i * 16, gr.e[1] + gr.j * 20 - 6, C.blue, 16); }
       { c.font = '600 13px ' + FONT; const t = 'lines of equal height'; const x = M + w1 - 18 - c.measureText(t).width; text(t, x, M + 30, 13, C.ink, 600); stroke([[x - 34, M + 29], [x - 9, M + 29]], '#8fb79f', 6); stroke([[x - 34, M + 29], [x - 9, M + 29]], '#fff', 2); }
-      g.region('the hill', { x: M, y: top, w: w1, h: bot - top });
+      { const place = ([x, y]) => [ox + U * x, oy + U * y], lines = [];
+        for (let h = 0.5; h < 4; h += 0.5) for (let i = 0; i <= 160; i++) { const r = Math.sqrt(4 - h), q = i / 160 * 2 * Math.PI, x = r * Math.cos(q), y = 2 * r * Math.sin(q); if (seen(x, y)) lines.push(on(x, y)); }
+        // the outline of an arrow as ground() draws it, also when it is not shown
+        const arrow = (deg, L, w) => {
+          const level = p.point === 'top', q = run(a, b, Math.cos(deg * RAD), Math.sin(deg * RAD), level && L ? 1.6 : L).map((v) => (level ? S(...v, 4) : on(...v))), e = q[40];
+          let k = 39; while (k > 0 && Math.hypot(e[0] - q[k][0], e[1] - q[k][1]) < w * 2.4) k--;
+          const D = Math.hypot(e[0] - q[k][0], e[1] - q[k][1]) || 1, i = (e[0] - q[k][0]) / D, j = (e[1] - q[k][1]) / D, z = w * 1.7, n = w / 2 + 2;
+          return { e, i, j, pts: [...q.slice(0, k + 1).flatMap(([x, y]) => [[x - n, y - n], [x + n, y + n]]), e, [q[k][0] - j * z, q[k][1] + i * z], [q[k][0] + j * z, q[k][1] - i * z]] };
+        };
+        const blue = arrow(best, 0.5 * len, 8), tx = blue.e[0] + blue.i * 16, ty = blue.e[1] + blue.j * 20 - 6; c.font = '700 16px ' + FONT; const tw = c.measureText('gradient').width / 2 + 8;
+        const [sx, sy] = on(0, 0); c.font = '600 13px ' + FONT; const kw = c.measureText('lines of equal height').width + 34;
+        g.region('the hill', around(MESH.flatMap((q) => q.v).map(place), 2));
+        g.region('top of the hill', { x: sx - U * 0.3, y: sy - U * 0.2, w: U * 0.6, h: U * 0.4 });
+        g.region('lines of equal height', around(lines, 2));
+        const mine = [[px - 6, py - 6], [px + 6, py + 6]], r0 = Math.sqrt(4 - f(a, b)); for (let i = 0; i <= 160; i++) { const q = i / 160 * 2 * Math.PI, x = r0 * Math.cos(q), y = 2 * r0 * Math.sin(q); if (seen(x, y)) mine.push(on(x, y)); }
+        g.region('line of equal height at your feet', around(mine, 2));
+        g.region('key to the white lines', { x: M + w1 - 18 - kw - 4, y: M + 19, w: kw + 8, h: 22 });
+        g.region('you on the hill', { x: px - z * 0.245 - 3, y: py - z * 1.14 - 3, w: z * 0.49 + 6, h: z * 1.2 + 6 });
+        g.region('the way you face', around(arrow(th, 0.75, 6).pts, 1));
+        g.region('zero direction', around([...zero, [z0[0] - 22, z0[1] + 1], [z0[0] - 4, z0[1] + 17]], 2));
+        g.region('gradient arrow', around(len ? [...blue.pts, [tx - tw, ty - 13.6], [tx + tw, ty + 13.6]] : blue.pts, 1)); }
       // 2. the slope in the direction faced: the ground at your feet, seen from the side
       const x2 = M + w1 + GAP, h3 = 176, h2 = hh - GAP - h3; card(x2, M, w2, h2); title(2, 'Slope the way you face', x2 + 18, M + 29);
       const word = Math.abs(m) < 0.005 ? 'level' : Math.abs(m) < 0.03 ? 'almost level' : m > 0 ? 'uphill' : 'downhill', mc = x2 + w2 / 2, small = h2 < 380;
@@ -5562,10 +5584,17 @@ Kit.sim({
       { const D = Math.hypot(R, rise), i = R / D, j = -rise / D; stroke([[L, base], [tip[0] - i * 12, tip[1] - j * 12]], C.hot, 6); c.beginPath(); c.moveTo(tip[0] + i * 2, tip[1] + j * 2); c.lineTo(tip[0] - i * 16 - j * 10, tip[1] - j * 16 + i * 10); c.lineTo(tip[0] - i * 16 + j * 10, tip[1] - j * 16 - i * 10); c.closePath(); c.fillStyle = C.hot; c.fill(); }
       text('1 forward', L + R / 2, base + (m >= 0 ? 19 : -17), 14, C.ink, 600, 'center'); if (Math.abs(m) >= 0.005) text(two(m) + (m > 0 ? ' up' : ' down'), L + R + 10, base - rise / 2, 14, C.hot, 700);
       g.region('slope the way you face', { x: x2, y: M, w: w2, h: h2 });
+      { const D = Math.hypot(R, rise), i = R / D, j = -rise / D; c.font = '700 14px ' + FONT; const uw = c.measureText(two(m) + (m > 0 ? ' up' : ' down')).width, rh = Math.max(Math.abs(rise) + 4, 20);
+        g.region('slope number', { x: nx - 4, y: ny - 21, w: nw + 8, h: 38 });
+        g.region('uphill or downhill', { x: nx + nw + 9, y: ny - 7, w: ww + 6, h: 25 });
+        g.region('the ramp', around([[L, base], [L + R, base], tip, [tip[0] - i * 16 - j * 10, tip[1] - j * 16 + i * 10], [tip[0] - i * 16 + j * 10, tip[1] - j * 16 - i * 10]], 3));
+        g.region('one step forward', { x: L - 2, y: m >= 0 ? base - 3 : base - 27, w: R + 4, h: 31 });
+        g.region('height gained or lost', { x: L + R - 3, y: base - rise / 2 - rh / 2, w: uw + 17, h: rh }); }
       // 3. the gradient: a direction and a slope
       const y3 = M + h2 + GAP; card(x2, y3, w2, h3); title(3, 'Gradient', x2 + 18, y3 + 29);
       [['steepest way up', p.grad ? (len ? Math.round(best) + '°' : 'none') : '?'], ['slope that way', p.grad ? (len ? two(len) : '0') : '?']].forEach(([t, v], i) => { const y = y3 + 70 + i * 48; text(t, x2 + 18, y + 1, 15.5, C.ink, 600); box(x2 + w2 - 114, y - 21, 96, 42, 12, p.grad ? C.tint : C.track); text(v, x2 + w2 - 66, y + 1.5, 20, p.grad ? C.blue : C.faint, 700, 'center'); });
       g.region('the gradient', { x: x2, y: y3, w: w2, h: h3 });
+      ['steepest way up', 'slope the steepest way'].forEach((name, i) => g.region(name, { x: x2 + 14, y: y3 + 47 + i * 48, w: w2 - 28, h: 46 }));
       c.restore();
     },
   },
@@ -7279,5 +7308,6 @@ html body :is(.shell-header,.top-bar,.title-bar,.app-header,.header-bar,header.u
 }</style>
 <style>#shell-speed,#shell-play{display:none !important}#panel-readouts{display:none !important}</style>
 <script>addEventListener('load',()=>setTimeout(()=>document.getElementById('panel-readouts')?.classList.remove('collapsed'),0))</script>
+<div id="tutor-values" hidden><span id="ro-live-direction">—</span><span id="ro-live-height">—</span><span id="ro-live-slope">—</span><span id="ro-live-steepest">—</span></div>
 </body>
 </html>
