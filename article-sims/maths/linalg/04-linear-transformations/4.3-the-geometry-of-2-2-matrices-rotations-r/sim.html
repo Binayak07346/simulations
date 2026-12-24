@@ -1828,7 +1828,7 @@ html.no-voice #inq-voice, html.no-voice #inq-auto, html.no-voice .cg-row-voice, 
       </div>
       <div class="shell-modal-body"><h3>About this simulation</h3>
 <dl class="shell-info-dl">
-  <dt>On screen</dt><dd>The unit square and its image, the matrix, and its determinant.</dd>
+  <dt>On screen</dt><dd>The unit square before and after the map, the matrix, and its determinant.</dd>
   <dt>Controls</dt><dd>Pick the transformation and set its angle or factor. Play moves one arrow, then the other, then the square.</dd>
 </dl></div>
     </div>
@@ -5514,7 +5514,7 @@ const MAPS = {
 };
 const at = (p, t) => (MAPS[p.map] || MAPS.rotation)(p, t), app = (m, x, y) => [m[0] * x + m[1] * y, m[2] * x + m[3] * y];
 const DET = { rotation: 1, reflection: -1, shear: 1, projection: 0 };
-const num = (v) => (v < -0.005 ? '−' : '') + Math.abs(v).toFixed(2);
+const num = (v) => { const a = Math.abs(v).toFixed(2).replace('.00', ''); return (v < 0 && a !== '0' ? '−' : '') + a; }, pair = (v) => '(' + num(v[0]) + ', ' + num(v[1]) + ')';
 // Play, in seconds: arrow 1 moves, its column is written, arrow 2, its column, the square, the determinant
 const MOVE = 1.7, WRITE = 0.7, T = { a: 0.3, b: 0.3 + MOVE + WRITE, sq: 0.3 + 2 * (MOVE + WRITE), end: 0.3 + 2 * (MOVE + WRITE) + MOVE + 0.5 };
 const stages = (s) => { const f = (t0, len) => (s.full ? 1 : clamp((s.t - t0) / len, 0, 1)); return { a: ease(f(T.a, MOVE)), b: ease(f(T.b, MOVE)), sq: ease(f(T.sq, MOVE)), fa: f(T.a + MOVE, WRITE), fb: f(T.b + MOVE, WRITE), det: s.full || s.t >= T.sq + MOVE }; };
@@ -5528,73 +5528,69 @@ Kit.sim({
     main(g, s, p) {
       const W = g.w, H = g.h, c = g.ctx, { text, box, lifted, card, title } = pen(c), M = 20, GAP = 14, LOW = 168, st = stages(s), fin = at(p, 1);
       c.save(); g.rect(0, 0, W, H, { fill: C.ground });
-      // 1. the unit square and where it lands
-      const hh = H - 2 * M - GAP - LOW; card(M, M, W - 2 * M, hh); title(1, 'Unit square and its image', M + 18, M + 29);
-      const x0 = M + 2, x1 = W - M - 2, y0 = M + 54, y1 = M + hh - 12, cx = W / 2, below = p.map === 'shear' ? 0.55 : 1.42, above = p.map === 'shear' ? 1.4 : 1.42;
-      const u = Math.min((y1 - y0) / (below + above), (x1 - x0) / 5.5), cy = y0 + (y1 - y0) * above / (above + below), X = (x) => cx + u * x, Y = (y) => cy - u * y;
-      c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip();
-      for (let i = -8; i <= 8; i++) { c.fillStyle = i ? '#edf2f9' : '#c9d5e6'; const w = i ? 1 : 1.5; c.fillRect(X(i) - w / 2, y0, w, y1 - y0); c.fillRect(x0, Y(i) - w / 2, x1 - x0, w); }
-      text('x', x1 - 16, Y(0) + 15, 14, C.ink, 600, 'center'); text('y', X(0) - 13, y0 + 12, 14, C.ink, 600, 'center');
-      const path = (pts, close) => { c.beginPath(); pts.forEach(([x, y]) => c.lineTo(X(x), Y(y))); if (close) c.closePath(); };
-      // the line of a mirror or a projection
-      if (p.map === 'reflection' || p.map === 'projection') {
-        const q = (p.map === 'reflection' ? p.mirror : p.line) * RAD, L = 9; path([[-L * Math.cos(q), -L * Math.sin(q)], [L * Math.cos(q), L * Math.sin(q)]]); c.strokeStyle = '#7c8ba4'; c.lineWidth = 2; c.setLineDash([12, 5, 2, 5]); c.stroke(); c.setLineDash([]);
-      }
-      const corners = [[0, 0], [1, 0], [1, 1], [0, 1]], m = at(p, st.sq), img = corners.map((v) => app(m, ...v));
-      path(img, true); c.fillStyle = 'rgba(134,164,251,.24)'; c.fill(); c.strokeStyle = '#a9bdf0'; c.lineWidth = DET[p.map] || st.sq < 1 ? 2 : 5; c.lineJoin = 'round'; c.stroke();
-      if (DET[p.map] || st.sq < 0.98) { path(FSHAPE.map((v) => app(m, ...v)), true); c.fillStyle = C.ink; c.fill(); }
-      path(corners, true); c.setLineDash([6, 6]); c.strokeStyle = '#8293ad'; c.lineWidth = 1.8; c.stroke(); c.setLineDash([]);
-      // the two arrows, each with the path its tip has taken
-      const A = app(at(p, st.a), 1, 0), Bv = app(at(p, st.b), 0, 1), trail = (e, t, col) => { c.beginPath(); for (let j = 0; j <= 60; j++) { const v = app(at(p, t * j / 60), ...e); c.lineTo(X(v[0]), Y(v[1])); } c.strokeStyle = col; c.globalAlpha = 0.45; c.lineWidth = 2; c.setLineDash([2, 5]); c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt'; c.setLineDash([]); c.globalAlpha = 1; };
-      trail([1, 0], st.a, C.hot); trail([0, 1], st.b, C.blue);
-      const flat = Math.abs(A[0] * Bv[1] - A[1] * Bv[0]) < 0.06, off = flat ? 5 : 0;
-      const arrow = (v, col, side) => {
-        const len = Math.hypot(...v) * u, q = Math.atan2(-v[1], v[0]), ox = -Math.sin(q) * side, oy = Math.cos(q) * side, bx = X(0) + ox, by = Y(0) + oy, ex = X(v[0]) + ox, ey = Y(v[1]) + oy;
-        if (len < 3) { c.beginPath(); c.arc(X(0) + side, Y(0), 6, 0, 7); c.fillStyle = col; c.fill(); return; }
-        const h = Math.min(17, len * 0.7), dx = Math.cos(q), dy = Math.sin(q);
-        c.beginPath(); c.moveTo(bx, by); c.lineTo(ex - dx * h * 0.8, ey - dy * h * 0.8); c.strokeStyle = col; c.lineWidth = 5; c.stroke();
-        c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex - dx * h - dy * h * 0.5, ey - dy * h + dx * h * 0.5); c.lineTo(ex - dx * h + dy * h * 0.5, ey - dy * h - dx * h * 0.5); c.closePath(); c.fillStyle = col; c.fill();
+      // 1 and 2. the same square before and after the map, on two planes of the same scale
+      const hh = H - 2 * M - GAP - LOW, pw = (W - 2 * M - GAP) / 2, NAME = { rotation: 'rotation', reflection: 'reflection', shear: 'shear', projection: 'projection' }[p.map] || 'rotation';
+      const y0 = M + 50, y1 = M + hh - 10, cy = (y0 + y1) / 2, u = Math.min((pw - 4) / 2 / (p.map === 'shear' ? 2.75 : 1.95), (y1 - y0) / 2 / 1.62), Y = (y) => cy - u * y;
+      const corners = [[0, 0], [1, 0], [1, 1], [0, 1]], tips = [];
+      const plane = (k, left) => {
+        const x0 = left + 2, x1 = left + pw - 2, cx = (x0 + x1) / 2, X = (x) => cx + u * x, after = k === 1; card(left, M, pw, hh); title(k + 1, after ? 'After the ' + NAME : 'Before', left + 18, M + 29, after ? '' : 'the unit square');
+        const m = after ? at(p, st.sq) : [1, 0, 0, 1], A = after ? app(at(p, st.a), 1, 0) : [1, 0], Bv = after ? app(at(p, st.b), 0, 1) : [0, 1];
+        c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip();
+        for (let i = -8; i <= 8; i++) { c.fillStyle = i ? '#edf2f9' : '#c9d5e6'; const w = i ? 1 : 1.5; c.fillRect(X(i) - w / 2, y0, w, y1 - y0); c.fillRect(x0, Y(i) - w / 2, x1 - x0, w); }
+        text('x', x1 - 14, Y(0) + 15, 14, C.ink, 600, 'center'); text('y', X(0) - 13, y0 + 12, 14, C.ink, 600, 'center');
+        const path = (pts, close) => { c.beginPath(); pts.forEach(([x, y]) => c.lineTo(X(x), Y(y))); if (close) c.closePath(); };
+        if (p.map === 'reflection' || p.map === 'projection') {                   // the line of a mirror or a projection
+          const q = (p.map === 'reflection' ? p.mirror : p.line) * RAD, L = 9; path([[-L * Math.cos(q), -L * Math.sin(q)], [L * Math.cos(q), L * Math.sin(q)]]); c.strokeStyle = '#7c8ba4'; c.lineWidth = 2; c.setLineDash([12, 5, 2, 5]); c.stroke(); c.setLineDash([]);
+        }
+        const solid = !after || DET[p.map] || st.sq < 0.98;
+        path(corners.map((v) => app(m, ...v)), true); c.fillStyle = 'rgba(134,164,251,.24)'; c.fill(); c.strokeStyle = '#a9bdf0'; c.lineWidth = solid ? 2 : 5; c.lineJoin = 'round'; c.stroke();
+        if (solid) { path(FSHAPE.map((v) => app(m, ...v)), true); c.fillStyle = C.ink; c.fill(); }
+        const trail = (e, t, col) => { c.beginPath(); for (let n = 0; n <= 60; n++) { const v = app(at(p, t * n / 60), ...e); c.lineTo(X(v[0]), Y(v[1])); } c.strokeStyle = col; c.globalAlpha = 0.45; c.lineWidth = 2; c.setLineDash([2, 5]); c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt'; c.setLineDash([]); c.globalAlpha = 1; };
+        if (after && !s.full) { trail([1, 0], st.a, C.hot); trail([0, 1], st.b, C.blue); }   // while Play runs: the path each tip has taken
+        const flat = Math.abs(A[0] * Bv[1] - A[1] * Bv[0]) < 0.06, off = flat ? 5 : 0;
+        const arrow = (v, col, side) => {
+          const len = Math.hypot(...v) * u, q = Math.atan2(-v[1], v[0]), ox = -Math.sin(q) * side, oy = Math.cos(q) * side, bx = X(0) + ox, by = Y(0) + oy, ex = X(v[0]) + ox, ey = Y(v[1]) + oy;
+          if (len < 3) { c.beginPath(); c.arc(X(0) + side, Y(0), 6, 0, 7); c.fillStyle = col; c.fill(); return; }
+          const h = Math.min(17, len * 0.7), dx = Math.cos(q), dy = Math.sin(q);
+          c.beginPath(); c.moveTo(bx, by); c.lineTo(ex - dx * h * 0.8, ey - dy * h * 0.8); c.strokeStyle = col; c.lineWidth = 5; c.stroke();
+          c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex - dx * h - dy * h * 0.5, ey - dy * h + dx * h * 0.5); c.lineTo(ex - dx * h + dy * h * 0.5, ey - dy * h - dx * h * 0.5); c.closePath(); c.fillStyle = col; c.fill();
+        };
+        arrow(Bv, C.blue, off * (A[0] * Bv[0] + A[1] * Bv[1] >= 0 ? 1 : -1)); arrow(A, C.hot, -off);
+        c.restore();
+        // each arrow carries the coordinates of its tip, in its own colour
+        const tag = (t, x, y, col, al) => { c.font = '700 15px ' + FONT; const w = c.measureText(t).width; let l = al === 'right' ? x - w : al === 'center' ? x - w / 2 : x; l = clamp(l, x0 + 8, x1 - w - 8); box(l - 5, y - 11, w + 10, 22, 7, 'rgba(255,255,255,.88)'); text(t, l, y + 1, 15, col, 700); };
+        const place = (v, col, side) => { const t = pair(v); if (Math.hypot(...v) < 0.03) { tag(t, X(0) - 12, Y(0) + 22, col, 'right'); return; } const q = Math.atan2(v[1], v[0]); let x = X(v[0]) + Math.cos(q) * 16, y = Y(v[1]) - Math.sin(q) * 20; if (flat) { const f = Math.cos(q) < -0.01 ? -1 : 1; x = X(v[0]) + Math.sin(q) * 58 * side * f; y = Y(v[1]) + Math.cos(q) * 27 * side * f; } tag(t, x, y, col, Math.cos(q) > 0.35 && !flat ? 'left' : Math.cos(q) < -0.35 && !flat ? 'right' : 'center'); };
+        if (!after || st.a <= 0 || st.a >= 1) place(A, C.hot, -1); if (!after || st.b <= 0 || st.b >= 1) place(Bv, C.blue, 1);
+        const key = after && { reflection: 'mirror line', projection: 'projection line' }[p.map];
+        if (key) { c.font = '600 13px ' + FONT; const x = left + pw - 18 - c.measureText(key).width; text(key, x, M + 30, 13, C.ink, 600); c.beginPath(); c.moveTo(x - 36, M + 29); c.lineTo(x - 8, M + 29); c.setLineDash([12, 4, 2, 4]); c.strokeStyle = '#7c8ba4'; c.lineWidth = 2; c.stroke(); c.setLineDash([]); }
+        g.region(after ? 'the square after the map' : 'the unit square before', { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+        if (after) tips.push([X(A[0]), Y(A[1])], [X(Bv[0]), Y(Bv[1])]);
       };
-      const along = A[0] * Bv[0] + A[1] * Bv[1] >= 0 ? 1 : -1;
-      arrow(Bv, C.blue, off * along); arrow(A, C.hot, -off);
-      c.restore();
-      // names: where the arrows start, then which column each has become
-      const tag = (t, x, y, col, al) => { c.font = '700 15px ' + FONT; const w = c.measureText(t).width, l = al === 'right' ? x - w : al === 'center' ? x - w / 2 : x; box(l - 5, y - 11, w + 10, 22, 7, 'rgba(255,255,255,.88)'); text(t, l, y + 1, 15, col, 700); };
-      const far = (v, a) => Math.hypot(v[0] - a[0], v[1] - a[1]);
-      const place = (v, t, col, side) => { if (Math.hypot(...v) < 0.03) { tag(t, X(0) - 12, Y(0) + 22, col, 'right'); return; } const q = Math.atan2(v[1], v[0]); let x = X(v[0]) + Math.cos(q) * 16, y = Y(v[1]) - Math.sin(q) * 20; if (flat) { const f = Math.cos(q) < -0.01 ? -1 : 1; x = X(v[0]) + Math.sin(q) * 50 * side * f; y = Y(v[1]) + Math.cos(q) * 27 * side * f; } tag(t, x, y, col, Math.cos(q) > 0.35 && !flat ? 'left' : Math.cos(q) < -0.35 && !flat ? 'right' : 'center'); };
-      const endA = st.a >= 1, endB = st.b >= 1;
-      if (!endA || far(A, [1, 0]) > 0.02) tag('(1, 0)', X(1), Y(0) + 20, endA ? C.mid : C.hot, 'center'); 
-      if (!endB || far(Bv, [0, 1]) > 0.02) tag('(0, 1)', X(0) - 14, Y(1), endB ? C.mid : C.blue, 'right');
-      if (endA) place(A, 'column 1', C.hot, -1); if (endB) place(Bv, 'column 2', C.blue, 1);
-      // key
-      let kx = W - M - 18; const item = (t, dash, col) => { c.font = '600 13px ' + FONT; kx -= c.measureText(t).width; text(t, kx, M + 30, 13, C.ink, 600); kx -= 36; c.beginPath(); c.moveTo(kx, M + 29); c.lineTo(kx + 28, M + 29); c.setLineDash(dash); c.strokeStyle = col; c.lineWidth = 2; c.stroke(); c.setLineDash([]); kx -= 18; };
-      if (p.map === 'reflection') item('mirror line', [12, 4, 2, 4], '#7c8ba4'); if (p.map === 'projection') item('line projected onto', [12, 4, 2, 4], '#7c8ba4');
-      item('before', [5, 5], '#8293ad');
-      g.region('unit square and its image', { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
-      // 2. the matrix: a column is written when its arrow has landed
-      const ty = M + hh + GAP, aw = Math.round((W - 2 * M - GAP) * 0.5), r1 = ty + 69, r2 = ty + 106, my = (r1 + r2) / 2; card(M, ty, aw, LOW); title(2, 'Matrix', M + 18, ty + 28);
+      plane(0, M); plane(1, M + pw + GAP);
+      // 3. the matrix: a column is written when its arrow has landed
+      const ty = M + hh + GAP, aw = Math.round((W - 2 * M - GAP) * 0.5), r1 = ty + 69, r2 = ty + 106, my = (r1 + r2) / 2; card(M, ty, aw, LOW); title(3, 'Matrix', M + 18, ty + 28);
       const mid = M + aw / 2 + 50, cxs = [mid - 72, mid + 72], bw = 150;
       c.strokeStyle = C.ink; c.lineWidth = 2.5; for (const k of [-1, 1]) { const x = mid + k * bw; c.beginPath(); c.moveTo(x - k * 9, r1 - 22); c.lineTo(x, r1 - 22); c.lineTo(x, r2 + 22); c.lineTo(x - k * 9, r2 + 22); c.stroke(); }
-      const cols = [[[fin[0], fin[2]], st.a >= 1, st.fa, C.hot, C.hotTint, '(1, 0) lands here', A], [[fin[1], fin[3]], st.b >= 1, st.fb, C.blue, C.tint, '(0, 1) lands here', Bv]];
+      const cols = [[[fin[0], fin[2]], st.a >= 1, st.fa, C.hot, C.hotTint, 'where (1, 0) goes', tips[0]], [[fin[1], fin[3]], st.b >= 1, st.fb, C.blue, C.tint, 'where (0, 1) goes', tips[1]]];
       cols.forEach(([v, , f, col, tint, lab], j) => {
         box(cxs[j] - 58, r1 - 19, 116, r2 - r1 + 38, 12, f >= 1 ? tint : C.track);
         if (f >= 1) { text(num(v[0]), cxs[j], r1 + 1, 21, col, 700, 'center'); text(num(v[1]), cxs[j], r2 + 1, 21, col, 700, 'center'); }
         text(lab, cxs[j], ty + LOW - 17, 13.5, C.mid, 500, 'center');
       });
       g.region('the matrix', { x: M, y: ty, w: aw, h: LOW });
-      // 3. what the determinant says about the image
-      const bx = M + aw + GAP, bwid = W - M - bx, det = DET[p.map]; card(bx, ty, bwid, LOW); title(3, 'Determinant', bx + 18, ty + 28);
+      // 4. what the determinant says about the image
+      const bx = M + aw + GAP, bwid = W - M - bx, det = DET[p.map]; card(bx, ty, bwid, LOW); title(4, 'Determinant', bx + 18, ty + 28);
       box(bx + 18, my - 37, 104, 74, 14, C.track);
       if (st.det) {
-        text(num(det).replace('.00', ''), bx + 70, my + 2, 34, C.ink, 700, 'center');
-        const rows = { rotation: ['area stays 1', 'F not mirrored', 'can be undone'], reflection: ['area stays 1', 'F mirrored, so the sign is minus', 'can be undone'], projection: ['area becomes 0', 'flattened onto the line', 'cannot be undone'] }; rows.shear = rows.rotation;
-        rows[p.map].forEach((t, i) => text(t, bx + 142, my + (i - 1) * 27, 15.5, C.ink, 600));
+        text(num(det), bx + 70, my + 2, 34, C.ink, 700, 'center');
+        const rows = { rotation: ['area stays 1', 'F not mirrored, so the sign is plus'], reflection: ['area stays 1', 'F mirrored, so the sign is minus'], projection: ['area becomes 0', 'flattened onto the line'] }; rows.shear = rows.rotation;
+        rows[p.map].forEach((t, i) => text(t, bx + 142, my + (i - 0.5) * 28, 15.5, C.ink, 600));
       }
       g.region('the determinant', { x: bx, y: ty, w: bwid, h: LOW });
       // the landing point travels from the arrow's tip into its column
       cols.forEach(([v, , f, col, , , tip], j) => {
-        if (f <= 0 || f >= 1) return; const e = ease((f - 0.15) / 0.85), xs = X(tip[0]), ys = Y(tip[1]), x = xs + (cxs[j] - xs) * e, y = ys + (my - ys) * e;
-        lifted(16, 6, 0.3, () => box(x - 62, y - 19, 124, 38, 13, '#fff')); text('(' + num(v[0]) + ', ' + num(v[1]) + ')', x, y + 1.5, 17, col, 700, 'center');
+        if (f <= 0 || f >= 1) return; const e = ease((f - 0.15) / 0.85), xs = tip[0], ys = tip[1], x = xs + (cxs[j] - xs) * e, y = ys + (my - ys) * e;
+        lifted(16, 6, 0.3, () => box(x - 62, y - 19, 124, 38, 13, '#fff')); text(pair(v), x, y + 1.5, 17, col, 700, 'center');
       });
       c.restore();
     },
